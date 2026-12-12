@@ -94,3 +94,7 @@ Se vincularon las once filas del [índice](../incidencias/indice.md#registro-mae
 ## PR-02 — Ensayo offline de fase 0
 
 El 2026-12-12 se conciliaron doce entradas ficticias. El [registro de relectura](ensayo-sintetico/README.md#relectura-y-límites) documenta la decisión sobre versiones y la propuesta de columnas. Continúan pendientes las comprobaciones externas de [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2).
+
+## PR-02 — Adopción del instrumento
+
+2026-12-12. Se migraron las tres filas del piloto conservando sus siete valores históricos por fila y sus estados P/A. La [enmienda](../01-protocolo-investigacion/enmiendas.md#instrumento-de-selección) vincula la decisión al ensayo; la [lista de reanudación](balance-piloto.md#lista-de-reanudación) identifica las entradas externas pendientes.
