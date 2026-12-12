@@ -21,7 +21,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 | Modelos empresariales y estándares | Caso OCDS analizado | [PR-05 · #9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | 2026-12-12 | [SRC-0008](02-bibliografia/SRC-0008.md). Contraste documentado en PR-07. |
 | Identidad entre procesos | Casos verificados | [PR-07 · #10](https://github.com/xiidigital/PartyRole-Spec/issues/10) | 2026-12-12 | [Cinco casos](registro-investigacion/PR-07-casos.json). Las asignaciones reales requieren cotejo registral. |
 | Ontologías semánticas y modelos sectoriales | Relevo analizado | [PR-06 · #12](https://github.com/xiidigital/PartyRole-Spec/issues/12) | 2026-12-12 | [Popolo](02-bibliografia/SRC-0009.md). Reutilizar el caso de vacante en fase 5. |
-| Implementaciones como evidencia | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Analizar como evidencia conceptual, no como recomendación tecnológica. |
+| Implementaciones como evidencia | Claves verificadas | [PR-08 · #13](https://github.com/xiidigital/PartyRole-Spec/issues/13) | 2026-12-12 | [OFBiz](02-bibliografia/SRC-0010.md). Evaluar continuidad ante correcciones en fase 5. |
 | Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](incidencias/indice.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |
 | Convención documental | Corregida localmente | [PR-09 — borrador local](incidencias/borradores/PR-09-convencion-nombres.md); vínculo remoto pendiente | 2026-12-12 | Mantener los nombres canónicos en inglés y el contenido en español. |
 

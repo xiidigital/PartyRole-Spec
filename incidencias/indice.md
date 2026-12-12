@@ -25,7 +25,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 | PR-05 | Modelos empresariales y estándares | Caso verificado | [#9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | César Benjamín | 2026-12-12 | [Caso OCDS verificado](../02-bibliografia/SRC-0008.md). Véase PR-07. |
 | PR-06 | Ontologías semánticas y modelos sectoriales | Relevo analizado | [#12](https://github.com/xiidigital/PartyRole-Spec/issues/12) | César Benjamín | 2026-12-12 | [SRC-0009](../02-bibliografia/SRC-0009.md). Conservar el caso para validación. |
 | PR-07 | Identidad, temporalidad y relaciones | Casos verificados | [#10](https://github.com/xiidigital/PartyRole-Spec/issues/10) | César Benjamín | 2026-12-12 | [Resultados](../02-bibliografia/SRC-0008.md). Queda fuera del ensayo la verificación registral real. |
-| PR-08 | Implementaciones existentes | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar el análisis. |
+| PR-08 | Implementaciones existentes | Claves verificadas | [#13](https://github.com/xiidigital/PartyRole-Spec/issues/13) | César Benjamín | 2026-12-12 | [SRC-0010](../02-bibliografia/SRC-0010.md). Retomar correcciones de inicio en fase 5. |
 | PR-09 | Convención de nombres de archivos canónicos | Corrección local completada; issue remoto pendiente | — | Investigador | 2026-12-12 | Abrir el issue cuando se pueda confirmar la atribución a la cuenta del usuario. |
 
 ## Antecedentes locales de las incidencias

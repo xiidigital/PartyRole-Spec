@@ -74,3 +74,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-06
 
 [Incidencia #12](https://github.com/xiidigital/PartyRole-Spec/issues/12). Se verificaron dos copias de SRC-0009 contra sus identificadores Git y se evaluaron tres fechas en dos escenarios. La inferencia de vacante depende de la cobertura del registro. Pendiente la integración del caso en la validación posterior.
+
+## 2026-12-12 — PR-08
+
+[Incidencia #13](https://github.com/xiidigital/PartyRole-Spec/issues/13). Se cotejaron los tres archivos de SRC-0010 con sus identificadores Git. Se verificaron las claves del modelo y cinco variaciones respecto de un caso base. El ensayo no cubre reglas de servicios.

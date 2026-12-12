@@ -3,6 +3,7 @@
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
 ## 2026-12-12
+- Se compararon cinco variaciones de la clave de relación en [Apache OFBiz](02-bibliografia/SRC-0010.md).
 - Se contrastaron una vacante y una fecha de salida desconocida en [Popolo](02-bibliografia/SRC-0009.md).
 - Se comprobaron cinco [casos de identidad entre procesos](02-bibliografia/SRC-0008.md) con referencias locales válidas.
 - Se verificaron cuatro casos de [referencias de partes en OCDS](02-bibliografia/SRC-0008.md).
