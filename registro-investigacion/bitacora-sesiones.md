@@ -90,3 +90,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — Trazabilidad editorial
 
 Se vincularon las once filas del [índice](../incidencias/indice.md#registro-maestro) con su estado y su evidencia. El [PR #11](https://github.com/xiidigital/PartyRole-Spec/pull/11) reúne los casos OCDS, Popolo y OFBiz, el balance del piloto y el control documental. Se conservaron los bloqueos y los criterios de avance de la [hoja de ruta](../ROADMAP.md).
+
+## PR-02 — Ensayo offline de fase 0
+
+El 2026-12-12 se conciliaron doce entradas ficticias. El [registro de relectura](ensayo-sintetico/README.md#relectura-y-límites) documenta la decisión sobre versiones y la propuesta de columnas. Continúan pendientes las comprobaciones externas de [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2).
