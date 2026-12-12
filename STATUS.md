@@ -12,7 +12,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 
 | Línea de trabajo | Estado | Issue trazable | Última actualización | Siguiente paso / bloqueo |
 |---|---|---|---|---|
-| <a id="pr-01"></a>Consolidación de antecedentes | Julio cotejado parcialmente | PR-01 · [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | 2026-12-12 | [Cotejo del 12 de julio](00-proyecto/discusiones-previas.md#cotejo-julio). Pendientes las demás atribuciones de marzo–noviembre. [Índice](incidencias/indice.md#pr-01). |
+| <a id="pr-01"></a>Consolidación de antecedentes | Julio y noviembre cotejados parcialmente | PR-01 · [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | 2026-12-12 | [Cotejo del 12 de julio](00-proyecto/discusiones-previas.md#cotejo-julio). [Cotejo del 11 y 14 de noviembre](00-proyecto/discusiones-previas.md#cotejo-noviembre). Pendientes marzo–mayo y las afirmaciones restantes. [Índice](incidencias/indice.md#pr-01). |
 | <a id="pr-02"></a>Protocolo y metodología | Versión 1.0 en piloto | PR-02 · [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. [Índice](incidencias/indice.md#pr-02). [Ensayo sintético](registro-investigacion/ensayo-sintetico/README.md#resultados-esperados-y-observados). [Instrumento adoptado y reanudación](registro-investigacion/balance-piloto.md#lista-de-reanudación). |
 | <a id="pr-03"></a>Teoría de roles | Acceso pendiente | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. [Índice](incidencias/indice.md#pr-03). |
 | <a id="ops-01"></a>Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). [Índice](incidencias/indice.md#ops-01). |
@@ -34,7 +34,7 @@ El proyecto cuenta con preguntas de investigación, un protocolo metodológico 1
 - La búsqueda bibliográfica inicial fue exploratoria y no exhaustiva. No se consultaron Scopus ni Web of Science.
 - El contenido de algunas fuentes se verificó mediante página editorial o repositorio institucional; la ficha indica el nivel de lectura.
 - Faltan términos de búsqueda validados, cribado reproducible, segunda persona revisora y registro de exclusiones.
-- Los antecedentes de marzo–noviembre se reconstruyen a partir de una nota retrospectiva del 2026-12-12; la especificación Django del 12 de julio corrobora solo los puntos delimitados en el cotejo. Faltan las transcripciones originales. Esta síntesis no permite verificar formulaciones literales, contexto por intercambio ni versiones de propuestas.
+- Los antecedentes de marzo–noviembre se reconstruyen a partir de una nota retrospectiva del 2026-12-12; la especificación Django del 12 de julio corrobora solo los puntos delimitados en el cotejo. Las discusiones del 11 y del 14 de noviembre respaldan las afirmaciones fechadas en su cotejo. El resto conserva su carácter retrospectivo.
 
 ## Siguiente trabajo
 
