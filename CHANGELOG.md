@@ -3,6 +3,7 @@
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
 ## 2026-12-12
+- Se comprobaron cinco [casos de identidad entre procesos](02-bibliografia/SRC-0008.md) con referencias locales válidas.
 - Se verificaron cuatro casos de [referencias de partes en OCDS](02-bibliografia/SRC-0008.md).
 - Se distinguieron tipo compartido y rol particular en el [contraste de gUFO y BFO](02-bibliografia/SRC-0007.md).
 - Se documentó la distinción entre participación y realización en [BFO 2020](02-bibliografia/SRC-0006.md).

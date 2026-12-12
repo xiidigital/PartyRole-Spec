@@ -66,3 +66,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-05
 
 [Incidencia #9](https://github.com/xiidigital/PartyRole-Spec/issues/9). Se verificó el archivo SRC-0008 contra el objeto Git 38a70b5c58c42a24ae609b92f0dcb82618f742bb. Tres variantes aceptadas y una rechazada en la [prueba de referencias](../02-bibliografia/SRC-0008.md). La continuidad de identidad entre publicaciones queda pendiente para PR-07.
+
+## 2026-12-12 — PR-07
+
+[Incidencia #10](https://github.com/xiidigital/PartyRole-Spec/issues/10). Cinco publicaciones sintéticas superaron la validación estructural de SRC-0008. Se verificaron diez referencias locales. Los casos r2 y r3 muestran por qué la coincidencia local y la registral deben evaluarse por separado. No se consultaron registros reales.
