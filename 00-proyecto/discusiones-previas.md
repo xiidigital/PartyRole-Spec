@@ -1,6 +1,6 @@
 # Antecedentes de discusión
 
-Este registro distingue la orientación metodológica vigente de las propuestas exploratorias anteriores. La reconstrucción histórica combina notas retrospectivas con un cotejo acotado del diseño de julio; por ello, las atribuciones y fechas se presentan con el grado de certeza que permiten esos registros.
+Este registro distingue la orientación metodológica vigente de las propuestas exploratorias anteriores. La reconstrucción histórica combina notas retrospectivas con cotejos acotados del diseño de julio y de dos discusiones de noviembre; por ello, las atribuciones y fechas se presentan con el grado de certeza que permiten esos registros.
 
 ## 2026-03 a 2026-05 — Búsqueda de un modelo general
 
@@ -28,6 +28,19 @@ El documento acredita qué se propuso en ese momento. La evaluación independien
 La bitácora retrospectiva ubica en noviembre el retorno a la definición conceptual antes de la implementación y la decisión de no construir una plataforma ni elegir tecnología antes de reconstruir el problema. Registra como candidatos de comparación Party, RoleType, RoleAssignment, Relationship y OrganizationalPost, además de preguntas sobre contexto, temporalidad, roles acreditados y declarados y la diferencia entre asignación de rol y relación entre partes. Los nombres de entidades son inventario de propuestas, no terminología adoptada.
 
 En una discusión sobre Arches, según la misma reconstrucción, se planteó que sus capacidades para personas, organizaciones y relaciones podrían no cubrir todas las cuestiones de roles contextualizados, temporalidad histórica, delegación y validación. La idea de usar Arches como proyección semántica con un núcleo independiente fue una sugerencia previa. No se presenta aquí como evaluación verificada de Arches ni como requisito tecnológico: ambas cuestiones requieren fuentes y análisis propios.
+
+<a id="cotejo-noviembre"></a>
+
+### Cotejo del 11 y del 14 de noviembre de 2026
+
+| Fecha y punto de la síntesis | Qué permite afirmar el cotejo |
+|---|---|
+| 11 de noviembre · Independencia tecnológica y categorías candidatas | La propuesta 0.5 planteaba independencia de Django. Distinguía asignación de rol, vínculo entre partes, membresía y puesto, que podía estar vacante. También distinguía concesión de facultades, delegación, identidad digital y autorización. Eran hipótesis de diseño. |
+| 11 de noviembre · Alcance de la comparación | Se pidió incluir a OMG, IBM y Oracle en el contraste. La petición documenta qué referentes se quería examinar. Su evaluación y cualquier afirmación de conformidad requieren evidencia independiente. |
+| 11 de noviembre · Asignaciones y relaciones | Quedaron abiertas dos preguntas: ¿debe toda asignación tener entidad propia? ¿Puede una relación participar en otra? La discusión dejó ambas sin solución adoptada. |
+| 14 de noviembre · Papel de Arches | Se corroboró la posibilidad de usar Arches como plataforma semántica opcional manteniendo independiente el núcleo. Quedó abierta la capacidad de su modelo para resolver Party–Role. Las posibles limitaciones concretas enumeradas en la síntesis anterior siguen siendo hipótesis. |
+
+El cotejo se limita a estas afirmaciones. Las demás atribuciones de noviembre, incluidas las relativas a roles acreditados y declarados, conservan su respaldo retrospectivo. [Procedencia](#seguimiento-pr-01) · [Seguimiento en #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
 
 ## 2026-12-12 — Del diseño preliminar a la investigación del estado del arte
 
@@ -59,8 +72,9 @@ En cambio, las listas de clases, atributos, patrones, estándares y productos de
 |---|---|---|---|
 | Síntesis de conversaciones de marzo–mayo, julio y noviembre de 2026 | Bitácora de sesiones, entrada «Consolidación de antecedentes y criterio editorial», 2026-12-12; incorporada en el commit `d529d9b` | Fuente interna secundaria que documenta los antecedentes recuperados y resume propuestas | No están las transcripciones, fechas y participantes por intercambio ni enlaces a mensajes originales; el cotejo de julio se delimita en la fila siguiente |
 | Diseño del 2026-07-12 | Especificación de implementación | [Cotejo de julio](#cotejo-julio) sobre tecnología, roles y referentes del diseño | Los demás detalles y las conversaciones del periodo siguen pendientes |
+| Discusiones del 11 y 14 de noviembre | Antecedentes de diseño | [Cotejo por fecha y afirmación](#cotejo-noviembre) | Otras atribuciones y evaluación externa pendientes |
 | Replanteamiento del 2026-12-12 | Bitácora de sesiones, misma entrada; documentos vigentes `00-proyecto/antecedentes.md`, `00-proyecto/preguntas-investigacion.md` y `01-protocolo-investigacion/protocolo-investigacion.md` | La bitácora permite reconstruir la corrección de alcance; los documentos del repositorio registran las decisiones metodológicas actuales | Sin transcripción no es posible citar literalmente ni reconstruir todos los intercambios |
 | Exploración conceptual de roles | Fuentes SRC-0001 a SRC-0003; metadatos y nivel de lectura en `02-bibliografia/registro-fuentes.md` | Bibliografía primaria localizada que puede fundamentar el análisis conceptual una vez leída; no acredita por sí misma lo dicho en conversaciones | Los textos completos todavía no se han leído críticamente; no sostienen conclusiones de síntesis |
 | Estándares y sistemas mencionados en etapas tempranas | Lista retrospectiva en esta nota | Evidencia de que fueron registrados como temas a explorar, no de sus contenidos, versiones o pertinencia | Faltan citas, versiones, fuentes oficiales y evaluación documental de cada material |
 
-El repositorio conserva una reconstrucción suficiente para delimitar la investigación y evitar tratar diseños preliminares como requisitos. No conserva material primario suficiente para una historia exhaustiva de las conversaciones. Si aparecen exportaciones o documentos originales, PR-01 deberá cotejar fechas, atribuciones, formulaciones y versiones, corregir esta síntesis y añadir referencias verificables. Fuera del cotejo delimitado de julio, la reconstrucción de marzo–noviembre conserva su carácter retrospectivo.
+El repositorio conserva una reconstrucción suficiente para delimitar la investigación y evitar tratar diseños preliminares como requisitos. No conserva material primario suficiente para una historia exhaustiva de las conversaciones. Si aparecen exportaciones o documentos originales, PR-01 deberá cotejar fechas, atribuciones, formulaciones y versiones, corregir esta síntesis y añadir referencias verificables. Fuera de los cotejos delimitados de julio y noviembre, la reconstrucción de marzo–noviembre conserva su carácter retrospectivo.

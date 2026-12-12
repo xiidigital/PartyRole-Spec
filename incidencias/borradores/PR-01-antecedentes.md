@@ -34,3 +34,7 @@ Seguimiento vigente en [#4](https://github.com/xiidigital/PartyRole-Spec/issues/
 ## Cotejo parcial de julio
 
 La especificación de implementación del 2026-07-12 permite precisar las distinciones entre parte y rol, la vigencia de las asignaciones y la prioridad histórica de los referentes. El [cotejo por afirmación](../../00-proyecto/discusiones-previas.md#cotejo-julio) delimita los detalles pendientes de julio. Las conversaciones restantes de marzo–noviembre siguen pendientes en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
+
+## Cotejo parcial de noviembre
+
+El [registro por fecha y afirmación](../../00-proyecto/discusiones-previas.md#cotejo-noviembre) distingue las hipótesis de la propuesta 0.5 del 11 de noviembre y el papel opcional de Arches discutido el día 14. [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4) mantiene pendientes las atribuciones restantes.
