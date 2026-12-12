@@ -1,6 +1,6 @@
 # Índice y seguimiento de issues
 
-Este índice conecta el trabajo documental con las discusiones particulares en GitHub. `ESTADO.md` es la vista dinámica de progreso; aquí se conserva el registro maestro y el vínculo entre identificador local e issue remoto.
+Este índice conecta el trabajo documental con las discusiones particulares en GitHub. `STATUS.md` es la vista dinámica de progreso; aquí se conserva el registro maestro y el vínculo entre identificador local e issue remoto.
 
 ## Reglas de trazabilidad
 
@@ -8,7 +8,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 - Registrar avances, decisiones, evidencia, desacuerdos y bloqueos como comentarios cronológicos en el issue.
 - En el cuerpo del issue mantener problema, objetivo, alcance y criterios de cierre; actualizarlo si cambia el alcance.
 - Cada issue debe apuntar a documentos, fuentes `SRC-*`, preguntas `RQ*` y hallazgos `F-*` pertinentes.
-- Los documentos deben enlazar al issue. `ESTADO.md` refleja estado y siguiente paso; `CAMBIOS.md` resume solo hitos consolidados.
+- Los documentos deben enlazar al issue. `STATUS.md` refleja estado y siguiente paso; `CHANGELOG.md` resume solo hitos consolidados.
 - El número y URL remotos se incorporan únicamente después de confirmar el issue creado y su atribución a la cuenta del usuario. Hasta entonces se usa el ID local `PR-*` y se marca «pendiente de apertura».
 - No realizar commits ni publicar contenido bajo una identidad distinta de la del usuario.
 
@@ -24,6 +24,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 | PR-06 | Ontologías semánticas y modelos sectoriales | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
 | PR-07 | Identidad, temporalidad y relaciones | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
 | PR-08 | Implementaciones existentes | Aún no iniciado | — | — | Abrir issue antes de iniciar el análisis. |
+| PR-09 | Convención de nombres de archivos canónicos | Corrección local completada; issue remoto pendiente | — | 2026-12-12 | Abrir el issue cuando se pueda confirmar la atribución a la cuenta del usuario. |
 
 ## Borradores locales pendientes de publicar
 

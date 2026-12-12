@@ -2,12 +2,17 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-12
+
+- Se restauraron los nombres convencionales en inglés `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`. El contenido sigue redactándose en español; la excepción quedó explícita en `AGENTS.md`.
+- Se actualizó la documentación para apuntar a los nombres canónicos. La discusión específica queda registrada como PR-09, con vínculo remoto pendiente.
+
 ## Cambios en curso
 
 - Establecida la estructura inicial de investigación, el protocolo borrador y los registros de evidencia.
 - Definida la organización de referencias públicas (`ref/pub/`) y restringidas (`ref/priv/`, ignorada por Git).
 - Adoptado el flujo de issues de GitHub para discusiones de trabajo por tema, con comentarios como bitácora y este changelog como resumen general.
-- Vinculadas las líneas activas de `ESTADO.md` a borradores locales de issue e incorporado un índice maestro para mantener referencias remotas, estado y siguiente acción.
+- Vinculadas las líneas activas de `STATUS.md` a borradores locales de issue e incorporado un índice maestro para mantener referencias remotas, estado y siguiente acción.
 
 ## Convenciones de registro
 

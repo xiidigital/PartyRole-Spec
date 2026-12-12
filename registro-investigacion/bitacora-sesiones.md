@@ -11,13 +11,13 @@
 
 ## 2026-12-12 — Convenciones de idioma y atribución
 
-- **Trabajo realizado:** se tradujeron al español los títulos y encabezados documentales; se creó una regla lingüística permanente en `AGENTS.md` y `LEEME.md`; se aclaró que toda acción remota debe quedar bajo la cuenta del usuario.
+- **Trabajo realizado:** se tradujeron al español los títulos y encabezados documentales; se creó una regla lingüística permanente en `AGENTS.md` y `README.md`; se aclaró que toda acción remota debe quedar bajo la cuenta del usuario.
 - **Decisión:** mantener en inglés solo nombres propios, títulos originales de publicaciones, términos técnicos necesarios, identificadores y nomenclatura de implementación internacional.
 - **Pendiente:** revisar nombres de archivo/rutas solo si el usuario también desea traducirlos; por ahora se mantienen como identificadores de organización ya existentes.
 
 ## 2026-12-12 — Trazabilidad dinámica mediante issues
 
-- **Trabajo realizado:** `ESTADO.md` ahora organiza el trabajo por línea con estado, referencia trazable, fecha, siguiente paso y bloqueo. Se creó `incidencias/indice.md` como índice maestro y borradores locales PR-01–PR-03 para antecedentes, protocolo y teoría de roles.
+- **Trabajo realizado:** `STATUS.md` ahora organiza el trabajo por línea con estado, referencia trazable, fecha, siguiente paso y bloqueo. Se creó `incidencias/indice.md` como índice maestro y borradores locales PR-01–PR-03 para antecedentes, protocolo y teoría de roles.
 - **Decisión:** ningún número de issue se inventa. Los borradores se quedan marcados como pendientes hasta confirmar que la publicación se hará bajo la cuenta del usuario.
 - **Pendiente:** convertir PR-01–PR-03 en issues remotos y completar la columna de enlaces cuando se confirme su creación; mantener índice y estado sincronizados con comentarios y cambios de estado.
 
@@ -29,3 +29,9 @@
 - PR-01 permanece en curso: el material disponible permitió redactar una primera síntesis, pero la recuperación de conversaciones y documentos anteriores aún no está completa.
 
 La recuperación histórica incorporó conversaciones de marzo–mayo, julio y noviembre de 2026. En ellas aparecen propuestas provisionales de modelos Party, comparaciones de estándares empresariales y una especificación previa para Django. La consulta recuperó síntesis fechadas, no transcripciones completas; por ello, las atribuciones se resumen y las decisiones de diseño se conservan como antecedentes sujetos a cotejo.
+
+## 2026-12-12 — Convención de nombres canónicos
+
+- **Trabajo realizado:** se renombraron los documentos principales a `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`; se actualizaron sus referencias y se precisó en `AGENTS.md` que la convención afecta los nombres de archivo, no el idioma del contenido.
+- **Decisión:** esos nombres se mantienen en inglés por convención del repositorio. La documentación continúa en español.
+- **Seguimiento:** PR-09 quedó registrado en el índice; el issue remoto está pendiente de apertura.

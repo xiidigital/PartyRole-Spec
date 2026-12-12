@@ -6,7 +6,7 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
-La investigación se encuentra en la fase de consolidación de antecedentes y definición metodológica. El protocolo está en elaboración y todavía no se ha iniciado el cribado formal de fuentes. El [estado de la investigación](ESTADO.md) y la [hoja de ruta](RUTA.md) registran sus líneas y productos.
+La investigación se encuentra en la fase de consolidación de antecedentes y definición metodológica. El protocolo está en elaboración y todavía no se ha iniciado el cribado formal de fuentes. El [estado de la investigación](STATUS.md) y la [hoja de ruta](ROADMAP.md) registran sus líneas y productos.
 
 ## Planteamiento
 
@@ -21,7 +21,7 @@ El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fun
 - [Registro de fuentes](02-bibliografia/registro-fuentes.md)
 - [Hallazgos preliminares](08-vacios-investigacion/registro-hallazgos.md)
 - [Bitácora de investigación](registro-investigacion/bitacora-sesiones.md)
-- [Registro general de cambios](CAMBIOS.md)
+- [Registro general de cambios](CHANGELOG.md)
 - [Plantilla para issues](plantillas/plantilla-incidencia.md)
 
 ## Corpus documental
@@ -30,7 +30,7 @@ Las copias de fuentes públicas se guardan en `ref/pub/`. Los textos completos d
 
 ## Trazabilidad del trabajo
 
-Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El [índice de incidencias](incidencias/indice.md) conecta cada tema con su referencia remota o borrador, y `ESTADO.md` muestra la situación actual y siguiente acción por línea. El registro general de cambios resume hitos consolidados y no reemplaza las discusiones particulares.
+Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El [índice de incidencias](incidencias/indice.md) conecta cada tema con su referencia remota o borrador, y `STATUS.md` muestra la situación actual y siguiente acción por línea. El registro general de cambios resume hitos consolidados y no reemplaza las discusiones particulares.
 
 ## Idioma y convenciones de escritura
 
