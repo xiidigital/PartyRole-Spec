@@ -12,7 +12,7 @@ La trazabilidad externa vive en el [índice de issues](issues/README.md). Esta t
 
 | Línea de trabajo | Estado | Issue trazable | Última actualización | Siguiente paso / bloqueo |
 |---|---|---|---|---|
-| Consolidación de antecedentes | Pendiente | [PR-01 — borrador local](issues/drafts/PR-01-antecedentes.md); falta emitir issue remoto | 2026-12-12 | Recuperar conversaciones/documentos previos y registrar fuentes. |
+| Consolidación de antecedentes | En curso | [PR-01 — borrador local](issues/drafts/PR-01-antecedentes.md); vínculo remoto pendiente | 2026-12-12 | Completar recuperación de conversaciones y documentos anteriores. |
 | Protocolo y metodología | Borrador | [PR-02 — borrador local](issues/drafts/PR-02-protocolo.md); falta emitir issue remoto | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
 | Teoría de roles | Exploración inicial | [PR-03 — borrador local](issues/drafts/PR-03-teoria-de-roles.md); falta emitir issue remoto | 2026-12-12 | Leer textos completos de SRC-0001, SRC-0002 y SRC-0003; ver [registro de fuentes](02-bibliography/source-register.md). |
 | Ontologías fundacionales | No iniciada | Por abrir; agrupada en [índice](issues/README.md) | 2026-12-12 | Crear issue propio cuando inicie esta línea. |
@@ -21,14 +21,9 @@ La trazabilidad externa vive en el [índice de issues](issues/README.md). Esta t
 | Implementaciones como evidencia | No iniciada | Por abrir; agrupada en [índice](issues/README.md) | 2026-12-12 | Analizar como evidencia conceptual, no como recomendación tecnológica. |
 | Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](issues/README.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |
 
-## Archivos creados
+## Productos de investigación
 
-- `README.md`, `AGENTS.md`, `STATUS.md`, `ROADMAP.md`.
-- Protocolo, preguntas, registro semilla, fichas iniciales y bitácora.
-- Estructura local `ref/pub/` y `ref/priv/`; `ref/priv/` está excluido de Git.
-- Flujo de issues y comentarios documentado; creado `CHANGELOG.md` como resumen general y plantilla de issue.
-- Convención lingüística actualizada: títulos, encabezados y documentación del proyecto en español; se conservan nombres propios y términos técnicos necesarios. Las acciones remotas deben ejecutarse solo bajo la cuenta del usuario.
-- Índice de issues y borradores locales preparados para las tres líneas de trabajo activas; todavía no hay referencias GitHub verificadas.
+El proyecto cuenta con preguntas de investigación, un protocolo metodológico en borrador, un registro bibliográfico semilla, instrumentos de extracción y un primer planteamiento del problema. La trazabilidad de discusiones se mantiene en el índice de issues; los documentos de trabajo distinguen antecedentes y planteamientos preliminares de resultados documentados.
 
 ## Limitaciones
 
@@ -38,4 +33,4 @@ La trazabilidad externa vive en el [índice de issues](issues/README.md). Esta t
 
 ## Siguiente trabajo
 
-Las acciones están asignadas a PR-01–PR-03 en la tabla de líneas y en [issues/README.md](issues/README.md). El orden es: (1) consolidar antecedentes; (2) cerrar el protocolo 1.0 antes del cribado; (3) analizar fuentes semilla, solicitando al usuario los textos restringidos cuando sean necesarios. Después, ampliar genealogía/snowballing con registro reproducible. No iniciar nuevas líneas sin su issue correspondiente.
+La prioridad inmediata es completar PR-01 mediante la recuperación de antecedentes y documentos previos. A continuación, PR-02 debe conducir a un protocolo fechado antes de iniciar el cribado; PR-03 aborda la lectura crítica de las fuentes semilla. El [índice de issues](issues/README.md) registra el estado de cada línea y sus vínculos remotos pendientes.

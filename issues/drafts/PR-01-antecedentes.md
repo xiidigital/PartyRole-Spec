@@ -1,12 +1,12 @@
 # PR-01 — Consolidar antecedentes de PartyRole
 
-## Situación
+## Planteamiento
 
-El repositorio contiene antecedentes parciales procedentes de conversaciones previas, pero no un registro consolidado que permita separar decisiones provisionales, hipótesis, preguntas y referencias.
+La formulación inicial del proyecto reúne preguntas, propuestas y decisiones de enfoque surgidas en conversaciones previas. Para establecer una base investigable, esos antecedentes deben distinguirse de los resultados que solo podrán afirmarse tras revisar las fuentes.
 
-## Objetivo
+## Propósito
 
-Recuperar y organizar las conversaciones y documentos previos sobre PartyRole, Party Model, Party Archetype y los antecedentes de Party/Role en Terraforma, conservando trazabilidad y señalando lo que no pueda recuperarse.
+Consolidar las conversaciones y documentos sobre PartyRole, Party Model, Party Archetype y los antecedentes de Party/Role en Terraforma, con registro de procedencia y separación entre preguntas, hipótesis, decisiones de enfoque y evidencia bibliográfica.
 
 ## Alcance
 
@@ -14,11 +14,10 @@ Recuperar y organizar las conversaciones y documentos previos sobre PartyRole, P
 - Tratar decisiones anteriores como hipótesis sujetas a revisión.
 - Actualizar `00-project/background.md` y `00-project/previous-discussions.md` cuando se verifique el material.
 
-## Criterios de cierre
+## Productos esperados
 
-- [ ] Fuentes de antecedentes registradas con fecha y procedencia.
-- [ ] Propuestas y decisiones separadas de hechos comprobados.
-- [ ] Limitaciones de recuperación documentadas.
-- [ ] `STATUS.md` actualizado.
+- Registro de antecedentes con fechas y procedencia identificable.
+- Distinción entre propuestas preliminares y afirmaciones respaldadas por fuentes.
+- Descripción de los límites de recuperación documental.
 
-Estado: borrador local, pendiente de issue remoto.
+Referencia de seguimiento: PR-01. El borrador remoto queda pendiente de incorporación al índice cuando pueda registrarse bajo la cuenta del investigador.

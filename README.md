@@ -6,18 +6,16 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
-La investigación está en **Fase 0: consolidación y protocolo**. El repositorio acaba de recibir su estructura documental inicial; aún no existe una revisión sistemática completada ni una propuesta propia validada. Consulta [STATUS.md](STATUS.md) y [ROADMAP.md](ROADMAP.md).
+La investigación se encuentra en la fase de consolidación de antecedentes y definición metodológica. El protocolo está en elaboración y todavía no se ha iniciado el cribado formal de fuentes. El [estado de la investigación](STATUS.md) y la [hoja de ruta](ROADMAP.md) registran sus líneas y productos.
 
-## Principios
+## Planteamiento
 
-- La evidencia precede a las decisiones de diseño.
-- Los antecedentes de conversaciones previas son hipótesis y preguntas, no requisitos.
-- Se distingue evidencia de fuente, interpretación, inferencia e hipótesis.
-- Cada conclusión debe poder rastrearse a fuentes verificables.
-- No se inicia implementación en esta etapa.
+El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fundamentos suficientes para representar actores, identidades, roles, relaciones y participación entre dominios. Las propuestas previas constituyen antecedentes de investigación, no requisitos del resultado. La investigación mantiene separados la evidencia documental, el análisis y la eventual formulación conceptual; la implementación permanece fuera de esta etapa.
 
 ## Navegación
 
+- [Antecedentes y planteamiento](00-project/background.md)
+- [Antecedentes de discusión](00-project/previous-discussions.md)
 - [Protocolo de investigación](01-research-protocol/research-protocol.md)
 - [Preguntas de investigación](00-project/research-questions.md)
 - [Registro de fuentes](02-bibliography/source-register.md)
@@ -26,11 +24,11 @@ La investigación está en **Fase 0: consolidación y protocolo**. El repositori
 - [Registro general de cambios](CHANGELOG.md)
 - [Plantilla para issues](templates/issue-template.md)
 
-## Textos de referencia
+## Corpus documental
 
 Las copias de fuentes públicas se guardan en `ref/pub/`. Los textos completos de acceso restringido que facilite el usuario se guardan en `ref/priv/`, directorio excluido de Git. Si una fuente restringida es necesaria para continuar, se solicitará por su ID y referencia bibliográfica para que el usuario la obtenga mediante Biblioteca UNAM.
 
-## Seguimiento del trabajo
+## Trazabilidad del trabajo
 
 Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El [índice de issues](issues/README.md) conecta cada tema con su referencia remota o borrador, y `STATUS.md` muestra la situación actual y siguiente acción por línea. El registro general de cambios resume hitos consolidados y no reemplaza los issues.
 

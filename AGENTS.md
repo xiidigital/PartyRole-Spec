@@ -1,4 +1,4 @@
-# Instrucciones del proyecto PartyRole
+# Marco de investigación de PartyRole
 
 ## Propósito y alcance
 
@@ -8,6 +8,10 @@ Este repositorio es un espacio de investigación y fundamentación conceptual. I
 
 Redactar en español el proyecto, la investigación y toda la documentación, incluidos títulos, encabezados, etiquetas de tablas y explicaciones. Conservar en inglés solo nombres propios, títulos originales de publicaciones, términos técnicos cuando traducirlos afecte la precisión, identificadores estables, nombres oficiales de estándares y tecnologías, y nomenclatura de la futura implementación internacional. Si se incorpora una expresión técnica inglesa, explicar su sentido en español en su primera aparición cuando sea útil.
 
+## Criterio editorial
+
+La documentación del proyecto mantendrá una voz académica, directa y coherente con una investigación conducida por sus responsables. Expondrá el problema, el argumento, la evidencia y sus límites con precisión; evitará fórmulas burocráticas, listas de cumplimiento, instrucciones dirigidas a herramientas, comentarios sobre la producción del texto y afirmaciones genéricas sin sustento. Las hipótesis se formularán como hipótesis y las conclusiones como conclusiones respaldadas. Los documentos de seguimiento conservarán solo la información necesaria para comprender el estado científico y documental del trabajo.
+
 ## Reglas de trabajo
 
 1. Recuperar y revisar `README.md`, `STATUS.md`, `ROADMAP.md` y los registros pertinentes antes de continuar.
@@ -15,7 +19,7 @@ Redactar en español el proyecto, la investigación y toda la documentación, in
 3. No priorizar TM Forum SID ni otras propuestas por popularidad o familiaridad.
 4. Verificar fuentes originales, registrar DOI/URL, versión, fecha de acceso y nivel de lectura.
 5. Guardar copias locales de fuentes públicas en `ref/pub/`, con nombre de archivo que incluya el ID de fuente (por ejemplo, `SRC-0001_steimann-2000.pdf`). Las fuentes de acceso restringido que facilite el usuario se colocan en `ref/priv/`; esa ruta está ignorada por Git y sus documentos no se agregan al repositorio. Si hace falta el texto completo de una fuente restringida, informar al usuario con el ID y la cita/DOI para que pueda obtenerla mediante Biblioteca UNAM.
-6. No inventar bibliografía, resultados de búsqueda, citas, páginas ni conclusiones.
+6. La bibliografía, las citas, los resultados y las conclusiones deberán corresponder a fuentes verificables.
 7. Marcar cada afirmación como evidencia de fuente, interpretación, inferencia, hipótesis o cuestión abierta cuando aplique.
 8. Registrar cadenas y criterios de búsqueda, decisiones de selección y cambios del protocolo.
 9. Separar mapa del campo, síntesis crítica y formulación teórica; no declarar terminada una revisión sistemática antes de ejecutar y documentar el protocolo.

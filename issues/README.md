@@ -16,7 +16,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 | ID local | Tema | Estado | Issue GitHub | Actualizado | Próxima acción |
 |---|---|---|---|---|---|
-| PR-01 | Consolidación de antecedentes | Borrador local; issue remoto pendiente | — | 2026-12-12 | Recuperar conversaciones y documentos. |
+| PR-01 | Consolidación de antecedentes | En curso; borrador local, issue remoto pendiente | — | 2026-12-12 | Completar recuperación de conversaciones y documentos. |
 | PR-02 | Protocolo metodológico | Borrador local; issue remoto pendiente | — | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
 | PR-03 | Fundamentos y teoría de roles | Borrador local; issue remoto pendiente | — | 2026-12-12 | Leer fuentes semilla; solicitar textos restringidos cuando se necesiten. |
 | PR-04 | Ontologías fundacionales | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
