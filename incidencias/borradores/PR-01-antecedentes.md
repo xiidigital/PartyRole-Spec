@@ -30,3 +30,7 @@ Quedan como orientación vigente estudiar el campo antes de proponer un modelo, 
 **Pendiente:** cotejar transcripciones o documentos originales si se incorporan al espacio de trabajo; identificar versiones y citas oficiales para los estándares y sistemas mencionados; completar la lectura primaria antes de formular hallazgos teóricos.
 
 Seguimiento vigente en [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
+
+## Cotejo parcial de julio
+
+La especificación de implementación del 2026-07-12 permite precisar las distinciones entre parte y rol, la vigencia de las asignaciones y la prioridad histórica de los referentes. El [cotejo por afirmación](../../00-proyecto/discusiones-previas.md#cotejo-julio) delimita los detalles pendientes de julio. Las conversaciones restantes de marzo–noviembre siguen pendientes en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).

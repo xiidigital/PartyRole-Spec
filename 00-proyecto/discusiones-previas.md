@@ -1,6 +1,6 @@
 # Antecedentes de discusión
 
-Este registro distingue la orientación metodológica vigente de las propuestas exploratorias anteriores. La reconstrucción histórica se basa en notas internas, no en transcripciones completas; por ello, las atribuciones y fechas se presentan con el grado de certeza que permiten esos registros.
+Este registro distingue la orientación metodológica vigente de las propuestas exploratorias anteriores. La reconstrucción histórica combina notas retrospectivas con un cotejo acotado del diseño de julio; por ello, las atribuciones y fechas se presentan con el grado de certeza que permiten esos registros.
 
 ## 2026-03 a 2026-05 — Búsqueda de un modelo general
 
@@ -10,7 +10,18 @@ La misma síntesis enumera OASIS Open-edi, UN/CEFACT CCTS y UBL, ISO 20022, OMG 
 
 ## 2026-07 — Especificación preliminar de implementación
 
-La bitácora retrospectiva del 2026-12-12 afirma que en julio se redactó, a petición del investigador, una especificación para una posible implementación en Django. Resume que separaba Party de roles, usuarios y tenants, e incluía asignaciones de rol, relaciones, identificaciones, contactos, direcciones y procedencia, con implementación por fases. La especificación no está entre los archivos recuperados y no se dispone de su versión o fecha exacta. Esta descripción tiene, por ello, carácter secundario. Aun si se recupera, su contenido será antecedente de implementación y no modelo conceptual validado.
+<a id="cotejo-julio"></a>
+
+El cotejo de la especificación de implementación del **12 de julio de 2026** precisa la fecha y permite distinguir tres niveles de respaldo histórico.
+
+| Punto de la síntesis publicada | Resultado del cotejo de julio |
+|---|---|
+| Diseño Django y separación entre la parte, sus roles, usuarios y tenants | Corroborado. La propuesta distinguía Party de PartyRole, User y Tenant. Su alcance era una implementación en Django. |
+| Asignaciones de rol y simultaneidad | La síntesis de julio ya mencionaba las asignaciones. El cotejo precisa que eran contextuales, tenían vigencia temporal y admitían varios roles simultáneos. Esto acredita la propuesta en julio; su atribución a marzo–mayo sigue pendiente. |
+| Referentes mencionados en la reconstrucción previa | Para este diseño, TM Forum SID tenía prioridad. ARTS ODM servía de apoyo estructural, UN/CEFACT CCTS de apoyo semántico y Open-edi orientaba los escenarios de actor, rol y transacción. REA se reservaba para módulos futuros. Esta jerarquía corresponde a julio. |
+| Relaciones, identificaciones, contactos, direcciones, procedencia y ejecución por fases | La nota retrospectiva atribuye estos detalles al diseño. Quedan pendientes de cotejo específico. |
+
+El documento acredita qué se propuso en ese momento. La evaluación independiente de los estándares y la justificación de cualquier modelo corresponden al plan de investigación vigente. [Procedencia y seguimiento](#seguimiento-pr-01).
 
 ## 2026-11 — Replanteamiento conceptual
 
@@ -46,9 +57,10 @@ En cambio, las listas de clases, atributos, patrones, estándares y productos de
 
 | Material | Procedencia disponible | Alcance probatorio | Vacío |
 |---|---|---|---|
-| Síntesis de conversaciones de marzo–mayo, julio y noviembre de 2026 | Bitácora de sesiones, entrada «Consolidación de antecedentes y criterio editorial», 2026-12-12; incorporada en el commit `d529d9b` | Fuente interna secundaria que documenta los antecedentes recuperados y resume propuestas | No están las transcripciones, fechas y participantes por intercambio ni enlaces a mensajes originales; falta la especificación de julio |
+| Síntesis de conversaciones de marzo–mayo, julio y noviembre de 2026 | Bitácora de sesiones, entrada «Consolidación de antecedentes y criterio editorial», 2026-12-12; incorporada en el commit `d529d9b` | Fuente interna secundaria que documenta los antecedentes recuperados y resume propuestas | No están las transcripciones, fechas y participantes por intercambio ni enlaces a mensajes originales; el cotejo de julio se delimita en la fila siguiente |
+| Diseño del 2026-07-12 | Especificación de implementación | [Cotejo de julio](#cotejo-julio) sobre tecnología, roles y referentes del diseño | Los demás detalles y las conversaciones del periodo siguen pendientes |
 | Replanteamiento del 2026-12-12 | Bitácora de sesiones, misma entrada; documentos vigentes `00-proyecto/antecedentes.md`, `00-proyecto/preguntas-investigacion.md` y `01-protocolo-investigacion/protocolo-investigacion.md` | La bitácora permite reconstruir la corrección de alcance; los documentos del repositorio registran las decisiones metodológicas actuales | Sin transcripción no es posible citar literalmente ni reconstruir todos los intercambios |
 | Exploración conceptual de roles | Fuentes SRC-0001 a SRC-0003; metadatos y nivel de lectura en `02-bibliografia/registro-fuentes.md` | Bibliografía primaria localizada que puede fundamentar el análisis conceptual una vez leída; no acredita por sí misma lo dicho en conversaciones | Los textos completos todavía no se han leído críticamente; no sostienen conclusiones de síntesis |
 | Estándares y sistemas mencionados en etapas tempranas | Lista retrospectiva en esta nota | Evidencia de que fueron registrados como temas a explorar, no de sus contenidos, versiones o pertinencia | Faltan citas, versiones, fuentes oficiales y evaluación documental de cada material |
 
-El repositorio conserva una reconstrucción suficiente para delimitar la investigación y evitar tratar diseños preliminares como requisitos. No conserva material primario suficiente para una historia exhaustiva de las conversaciones. Si aparecen exportaciones o documentos originales, PR-01 deberá cotejar fechas, atribuciones, formulaciones y versiones, corregir esta síntesis y añadir referencias verificables. Hasta entonces, las afirmaciones históricas se mantienen como reporte de una fuente interna secundaria.
+El repositorio conserva una reconstrucción suficiente para delimitar la investigación y evitar tratar diseños preliminares como requisitos. No conserva material primario suficiente para una historia exhaustiva de las conversaciones. Si aparecen exportaciones o documentos originales, PR-01 deberá cotejar fechas, atribuciones, formulaciones y versiones, corregir esta síntesis y añadir referencias verificables. Fuera del cotejo delimitado de julio, la reconstrucción de marzo–noviembre conserva su carácter retrospectivo.

@@ -98,3 +98,7 @@ El 2026-12-12 se conciliaron doce entradas ficticias. El [registro de relectura]
 ## PR-02 — Adopción del instrumento
 
 2026-12-12. Se migraron las tres filas del piloto conservando sus siete valores históricos por fila y sus estados P/A. La [enmienda](../01-protocolo-investigacion/enmiendas.md#instrumento-de-selección) vincula la decisión al ensayo; la [lista de reanudación](balance-piloto.md#lista-de-reanudación) identifica las entradas externas pendientes.
+
+## Cotejo parcial de julio
+
+La especificación de implementación del 2026-07-12 permite precisar las distinciones entre parte y rol, la vigencia de las asignaciones y la prioridad histórica de los referentes. El [cotejo por afirmación](../00-proyecto/discusiones-previas.md#cotejo-julio) delimita los detalles pendientes de julio. Las conversaciones restantes de marzo–noviembre siguen pendientes en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
