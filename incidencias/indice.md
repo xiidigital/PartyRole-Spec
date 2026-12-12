@@ -17,7 +17,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 | ID local | Tema | Estado | Issue GitHub | Responsable | Actualizado | Próxima acción / bloqueo |
 |---|---|---|---|---|---|---|
 | PR-01 | Consolidación de antecedentes | Síntesis disponible | [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | César Benjamín | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. |
-| PR-02 | Protocolo metodológico | Versión 1.0 en piloto | [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | César Benjamín | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. |
+| PR-02 | Protocolo metodológico | Versión 1.0 en piloto | [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | César Benjamín | 2026-12-12 | [Balance](../registro-investigacion/balance-piloto.md). Habilitar índices y contrastar las guías. |
 | PR-03 | Fundamentos y teoría de roles | Acceso pendiente | [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | César Benjamín | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
 | OPS-01 | Planificación de iteraciones | Acceso pendiente | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](../CALENDARIO.md). |
 | OPS-02 | Atribución de commits | Control de publicación | [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | César Benjamín | 2026-12-12 | Comprobar autor y confirmador en GitHub tras cada publicación. |

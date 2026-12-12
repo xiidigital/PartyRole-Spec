@@ -78,3 +78,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-08
 
 [Incidencia #13](https://github.com/xiidigital/PartyRole-Spec/issues/13). Se cotejaron los tres archivos de SRC-0010 con sus identificadores Git. Se verificaron las claves del modelo y cinco variaciones respecto de un caso base. El ensayo no cubre reglas de servicios.
+
+## 2026-12-12 — Control del piloto
+
+[PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2). Se normalizaron las comillas CSV de S-0001 y S-0002 y se verificaron las consultas literales. Se corrigió la procedencia de SRC-0009 en E04. El [balance](balance-piloto.md) concilia diez fuentes. S-0012 a S-0015 documentan el rechazo del proxy antes de alcanzar los índices.

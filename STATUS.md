@@ -38,4 +38,4 @@ El proyecto cuenta con preguntas de investigación, un protocolo metodológico 1
 
 ## Siguiente trabajo
 
-César Benjamín coordina las [iteraciones](CALENDARIO.md). El piloto local comprende tres registros pendientes de texto completo. La consulta externa falló en ambas plataformas. Se requiere repetirla antes de ampliar el cribado. La autoría de Git y la cuenta de GitHub se verificaron el 2026-12-12.
+César Benjamín coordina las [iteraciones](CALENDARIO.md). El piloto local comprende tres registros pendientes de texto completo. La consulta externa falló en ambas plataformas. El [balance del piloto](registro-investigacion/balance-piloto.md) separa las cinco fuentes dirigidas y especifica cómo repetir las consultas. La autoría de Git y la cuenta de GitHub se verificaron el 2026-12-12.
