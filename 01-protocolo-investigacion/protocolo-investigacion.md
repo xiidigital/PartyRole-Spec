@@ -26,7 +26,7 @@ Fuentes iniciales: OpenAlex, Crossref, Semantic Scholar y buscadores académicos
 
 Familias de consulta iniciales: `party model`, `party role`, `party relationship`, `actor model`, `agent model`, `social role`, `role ontology`, `organizational ontology`, `identity and individuation`, `context-dependent role`, `institutional role`, `participation modeling`, `entity resolution`, `conceptual modeling`.
 
-Registrar consulta literal, plataforma, fecha/hora y zona horaria, filtros, resultados recuperados, exportación o URL de resultados y cambios de consulta en `research-log/search-log.csv`. Sin fecha inferior predefinida; corte superior inicial 2026-12-12.
+Registrar consulta literal, plataforma, fecha/hora y zona horaria, filtros, resultados recuperados, exportación o URL de resultados y cambios de consulta en `registro-investigacion/bitacora-busquedas.csv`. Sin fecha inferior predefinida; corte superior inicial 2026-12-12.
 
 ## Criterios provisionales
 
@@ -44,10 +44,10 @@ Evaluar por separado: autoridad/procedencia, claridad del propósito, transparen
 
 ## Extracción y síntesis
 
-Aplicar `templates/source-review.md`. Extraer afirmaciones con ubicación verificable, compromiso ontológico, definiciones, estructura, identidad, rol, contexto, tiempo, relaciones, evidencia de validación, límites y vínculos con RQ. Distinguir afirmación de fuente, interpretación e inferencia.
+Aplicar `plantillas/plantilla-analisis-fuentes.md`. Extraer afirmaciones con ubicación verificable, compromiso ontológico, definiciones, estructura, identidad, rol, contexto, tiempo, relaciones, evidencia de validación, límites y vínculos con RQ. Distinguir afirmación de fuente, interpretación e inferencia.
 
 La síntesis combinará clasificación temática, comparación conceptual argumentada y genealogía. No comparar propuestas de propósitos incompatibles sin explicar el eje de comparación. Marcar soporte explícito, derivable, parcial, extensión requerida, ausente, no aplicable o evidencia insuficiente.
 
 ## Reproducibilidad y enmiendas
 
-Conservar consultas, fechas, filtros, decisiones, razones, versiones y acceso. Toda modificación de pregunta, estrategia, criterio o código de extracción se registra en `01-research-protocol/amendments.md` con fecha, motivo e impacto. Este borrador no autoriza declarar exhaustividad; definir cierre/saturación operacional antes de la síntesis final.
+Conservar consultas, fechas, filtros, decisiones, razones, versiones y acceso. Toda modificación de pregunta, estrategia, criterio o código de extracción se registra en `01-protocolo-investigacion/enmiendas.md` con fecha, motivo e impacto. Este borrador no autoriza declarar exhaustividad; definir cierre/saturación operacional antes de la síntesis final.

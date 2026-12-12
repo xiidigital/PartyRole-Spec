@@ -1,0 +1,36 @@
+# Estado de la investigación
+
+Fecha de actualización: 2026-12-12
+
+## Estado general
+
+**Fase 0 — en curso.** Se creó la base documental y un protocolo inicial. Se localizaron fuentes primarias para una primera lectura sobre teoría de roles y se verificaron datos bibliográficos preliminares. No se ha ejecutado una revisión sistemática ni se ha evaluado exhaustivamente el corpus.
+
+La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md). Cada línea de trabajo remite a una discusión externa o, mientras esta no esté abierta, a su borrador local.
+
+## Líneas
+
+| Línea de trabajo | Estado | Issue trazable | Última actualización | Siguiente paso / bloqueo |
+|---|---|---|---|---|
+| Consolidación de antecedentes | En curso | [PR-01 — borrador local](incidencias/borradores/PR-01-antecedentes.md); vínculo remoto pendiente | 2026-12-12 | Completar recuperación de conversaciones y documentos anteriores. |
+| Protocolo y metodología | Borrador | [PR-02 — borrador local](incidencias/borradores/PR-02-protocolo.md); falta emitir issue remoto | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
+| Teoría de roles | Exploración inicial | [PR-03 — borrador local](incidencias/borradores/PR-03-teoria-de-roles.md); falta emitir issue remoto | 2026-12-12 | Leer textos completos de SRC-0001, SRC-0002 y SRC-0003; ver [registro de fuentes](02-bibliografia/registro-fuentes.md). |
+| Ontologías fundacionales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue propio cuando inicie esta línea. |
+| Modelos empresariales y estándares | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Verificar versiones, alcance y acceso normativo. |
+| Ontologías semánticas y modelos sectoriales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue antes de iniciar búsquedas sustantivas. |
+| Implementaciones como evidencia | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Analizar como evidencia conceptual, no como recomendación tecnológica. |
+| Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](incidencias/indice.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |
+
+## Productos de investigación
+
+El proyecto cuenta con preguntas de investigación, un protocolo metodológico en borrador, un registro bibliográfico semilla, instrumentos de extracción y un primer planteamiento del problema. La trazabilidad de discusiones se mantiene en el índice de issues; los documentos de trabajo distinguen antecedentes y planteamientos preliminares de resultados documentados.
+
+## Limitaciones
+
+- La búsqueda bibliográfica inicial fue exploratoria y no exhaustiva. No se consultaron Scopus ni Web of Science.
+- El contenido de algunas fuentes se verificó mediante página editorial o repositorio institucional; la ficha indica el nivel de lectura.
+- Faltan términos de búsqueda validados, cribado reproducible, segunda persona revisora y registro de exclusiones.
+
+## Siguiente trabajo
+
+La síntesis de antecedentes ya recoge la secuencia principal: exploración de un modelo Party general, especificaciones de implementación formuladas en una etapa anterior y posterior decisión de estudiar primero el estado del arte. PR-01 continúa abierto para incorporar documentos previos que aún no forman parte del corpus. Después corresponde completar el protocolo metodológico y, con este definido, iniciar la lectura crítica de las fuentes semilla. El [índice de incidencias](incidencias/indice.md) conserva la trazabilidad de esas líneas.

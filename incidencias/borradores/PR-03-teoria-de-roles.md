@@ -14,12 +14,8 @@ Se localizaron fuentes sobre distintas concepciones del rol, pero todavía no se
 
 Analizar definiciones, compromisos ontológicos, estructuras, facetas, portadores, dependencia, temporalidad, contexto y límites directamente desde los textos primarios; vincular afirmaciones a páginas/secciones.
 
-## Criterios de cierre
+## Resultado esperado
 
-- [ ] Se dispone del texto completo o se registra claramente la limitación de acceso.
-- [ ] Se crea una ficha crítica por fuente usando la plantilla del proyecto.
-- [ ] Se separan afirmaciones de autor, interpretación e inferencias.
-- [ ] Se revisa F-0001 a la luz de la evidencia.
-- [ ] Se documentan referencias retrospectivas y prospectivas para snowballing.
+El análisis producirá una ficha crítica por fuente con referencias a secciones o páginas, una comparación de los compromisos atribuidos a cada propuesta y una revisión de F-0001. Las referencias retrospectivas y prospectivas pertinentes se incorporarán al registro bibliográfico. La falta de acceso a un texto completo se consignará como límite de evidencia.
 
-Estado: borrador local, pendiente de issue remoto. Se solicitarán al usuario, por fuente/ID y cita, los textos restringidos cuando sean necesarios; podrán colocarse en `ref/priv/`.
+Referencia de seguimiento: PR-03. Los textos de acceso restringido se identificarán por su registro bibliográfico y se incorporarán al corpus cuando estén disponibles.

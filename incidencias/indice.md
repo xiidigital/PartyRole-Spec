@@ -1,6 +1,6 @@
 # Índice y seguimiento de issues
 
-Este índice conecta el trabajo documental con las discusiones particulares en GitHub. `STATUS.md` es la vista dinámica de progreso; aquí se conserva el registro maestro y el vínculo entre identificador local e issue remoto.
+Este índice conecta el trabajo documental con las discusiones particulares en GitHub. `ESTADO.md` es la vista dinámica de progreso; aquí se conserva el registro maestro y el vínculo entre identificador local e issue remoto.
 
 ## Reglas de trazabilidad
 
@@ -8,7 +8,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 - Registrar avances, decisiones, evidencia, desacuerdos y bloqueos como comentarios cronológicos en el issue.
 - En el cuerpo del issue mantener problema, objetivo, alcance y criterios de cierre; actualizarlo si cambia el alcance.
 - Cada issue debe apuntar a documentos, fuentes `SRC-*`, preguntas `RQ*` y hallazgos `F-*` pertinentes.
-- Los documentos deben enlazar al issue. `STATUS.md` refleja estado y siguiente paso; `CHANGELOG.md` resume solo hitos consolidados.
+- Los documentos deben enlazar al issue. `ESTADO.md` refleja estado y siguiente paso; `CAMBIOS.md` resume solo hitos consolidados.
 - El número y URL remotos se incorporan únicamente después de confirmar el issue creado y su atribución a la cuenta del usuario. Hasta entonces se usa el ID local `PR-*` y se marca «pendiente de apertura».
 - No realizar commits ni publicar contenido bajo una identidad distinta de la del usuario.
 
@@ -16,7 +16,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 | ID local | Tema | Estado | Issue GitHub | Actualizado | Próxima acción |
 |---|---|---|---|---|---|
-| PR-01 | Consolidación de antecedentes | En curso; borrador local, issue remoto pendiente | — | 2026-12-12 | Completar recuperación de conversaciones y documentos. |
+| PR-01 | Consolidación de antecedentes | En curso; síntesis histórica incorporada, vínculo remoto pendiente | — | 2026-12-12 | Integrar documentos previos aún no recuperados y afinar la procedencia de cada antecedente. |
 | PR-02 | Protocolo metodológico | Borrador local; issue remoto pendiente | — | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
 | PR-03 | Fundamentos y teoría de roles | Borrador local; issue remoto pendiente | — | 2026-12-12 | Leer fuentes semilla; solicitar textos restringidos cuando se necesiten. |
 | PR-04 | Ontologías fundacionales | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
@@ -27,8 +27,8 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Borradores locales pendientes de publicar
 
-- [PR-01 — Consolidar antecedentes](drafts/PR-01-antecedentes.md)
-- [PR-02 — Refinar protocolo](drafts/PR-02-protocolo.md)
-- [PR-03 — Analizar teoría de roles](drafts/PR-03-teoria-de-roles.md)
+- [PR-01 — Consolidar antecedentes](borradores/PR-01-antecedentes.md)
+- [PR-02 — Refinar protocolo](borradores/PR-02-protocolo.md)
+- [PR-03 — Analizar teoría de roles](borradores/PR-03-teoria-de-roles.md)
 
 Estos borradores no son issues de GitHub ni generan números remotos. La publicación queda pendiente hasta comprobar que la cuenta conectada es la del usuario.

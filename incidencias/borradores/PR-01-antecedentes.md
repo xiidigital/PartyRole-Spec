@@ -12,7 +12,7 @@ Consolidar las conversaciones y documentos sobre PartyRole, Party Model, Party A
 
 - Identificar antecedentes, referencias, propuestas, preguntas y decisiones.
 - Tratar decisiones anteriores como hipótesis sujetas a revisión.
-- Actualizar `00-project/background.md` y `00-project/previous-discussions.md` cuando se verifique el material.
+- Actualizar `00-proyecto/antecedentes.md` y `00-proyecto/discusiones-previas.md` cuando se verifique el material.
 
 ## Productos esperados
 

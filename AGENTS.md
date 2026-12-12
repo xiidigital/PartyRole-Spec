@@ -10,11 +10,11 @@ Redactar en español el proyecto, la investigación y toda la documentación, in
 
 ## Criterio editorial
 
-La documentación del proyecto mantendrá una voz académica, directa y coherente con una investigación conducida por sus responsables. Expondrá el problema, el argumento, la evidencia y sus límites con precisión; evitará fórmulas burocráticas, listas de cumplimiento, instrucciones dirigidas a herramientas, comentarios sobre la producción del texto y afirmaciones genéricas sin sustento. Las hipótesis se formularán como hipótesis y las conclusiones como conclusiones respaldadas. Los documentos de seguimiento conservarán solo la información necesaria para comprender el estado científico y documental del trabajo.
+La documentación del proyecto mantendrá una voz académica, directa y coherente con una investigación conducida por sus responsables. Expondrá el problema, el argumento, la evidencia y sus límites con precisión; evitará fórmulas burocráticas, listas de cumplimiento, comentarios sobre la elaboración de los documentos y afirmaciones genéricas sin sustento. Las hipótesis se formularán como hipótesis y las conclusiones como conclusiones respaldadas. Los documentos de seguimiento conservarán solo la información necesaria para comprender el estado científico y documental del trabajo.
 
 ## Reglas de trabajo
 
-1. Recuperar y revisar `README.md`, `STATUS.md`, `ROADMAP.md` y los registros pertinentes antes de continuar.
+1. Recuperar y revisar `LEEME.md`, `ESTADO.md`, `RUTA.md` y los registros pertinentes antes de continuar.
 2. No asumir que Party, Role, PartyRole o PartyRelationship son conceptos fundamentales.
 3. No priorizar TM Forum SID ni otras propuestas por popularidad o familiaridad.
 4. Verificar fuentes originales, registrar DOI/URL, versión, fecha de acceso y nivel de lectura.
@@ -24,14 +24,14 @@ La documentación del proyecto mantendrá una voz académica, directa y coherent
 8. Registrar cadenas y criterios de búsqueda, decisiones de selección y cambios del protocolo.
 9. Separar mapa del campo, síntesis crítica y formulación teórica; no declarar terminada una revisión sistemática antes de ejecutar y documentar el protocolo.
 10. Mantener identificadores persistentes y trazabilidad entre fuentes, hallazgos, preguntas y conclusiones.
-11. Actualizar `STATUS.md` y la bitácora al cerrar cada sesión.
+11. Actualizar `ESTADO.md` y la bitácora al cerrar cada sesión.
 12. No realizar commits, publicaciones ni cambios remotos sin autorización expresa.
 13. Abrir un issue de GitHub por cada tema de trabajo con objetivo, pregunta o decisión propia; usar comentarios para avances, evidencia, dudas, acuerdos y cambios de criterio. No abrir issues de trámite por cada archivo ni mezclar discusiones independientes.
 14. Toda acción remota (issues, comentarios, commits, PRs, publicaciones) debe quedar atribuida a la cuenta del usuario. Antes de actuar, comprobar que la conexión opera bajo esa identidad; si no puede confirmarse, preparar el contenido localmente y no enviarlo.
-15. Antes de iniciar trabajo sustantivo, registrar el tema en `issues/README.md` y vincularlo con un issue remoto existente o un borrador local identificado como pendiente. No inventar números ni enlaces.
-16. El índice `issues/README.md` y `STATUS.md` deben reflejar estado, responsable, fechas, referencias, próxima acción y bloqueos. Cada comentario de GitHub relevante debe registrarse en el issue remoto; las decisiones que cambien el protocolo o una conclusión también se incorporan al documento fuente y se enlazan al issue.
-17. Referenciar el issue correspondiente en registros documentales y PRs cuando aplique. Al cerrar un issue, resumir resultado, documentos afectados y pendientes; reflejar hitos cerrados en `CHANGELOG.md`.
-18. `CHANGELOG.md` (registro general de cambios) es un resumen cronológico de cambios relevantes ya completados; no sustituye la conversación, el registro de evidencia ni el historial detallado del issue.
+15. Antes de iniciar trabajo sustantivo, registrar el tema en `incidencias/indice.md` y vincularlo con un issue remoto existente o un borrador local identificado como pendiente. No asignar números ni enlaces sin confirmación.
+16. El índice `incidencias/indice.md` y `ESTADO.md` deben reflejar estado, responsable, fechas, referencias, próxima acción y bloqueos. Cada comentario relevante se registra en el issue correspondiente; las decisiones que cambien el protocolo o una conclusión también se incorporan al documento fuente y se enlazan al issue.
+17. Referenciar el issue correspondiente en registros documentales y PRs cuando aplique. Al cerrar un issue, resumir resultado, documentos afectados y pendientes; reflejar hitos cerrados en `CAMBIOS.md`.
+18. `CAMBIOS.md` (registro general de cambios) es un resumen cronológico de cambios relevantes ya completados; no sustituye la conversación, el registro de evidencia ni el historial detallado del issue.
 19. Si no hay acceso al remoto de GitHub o no se puede confirmar que la acción se hará con la identidad del usuario, preparar el título y cuerpo localmente, marcar el vínculo remoto como pendiente y no afirmar que se creó.
 
 ## Etapas

@@ -24,4 +24,4 @@ No se establece una fecha inicial de publicación: los antecedentes históricos 
 
 ## Estado de los antecedentes
 
-Este documento consolida el planteamiento que consta en el material disponible al inicio del proyecto. No pretende sustituir la recuperación documental completa de conversaciones previas. Las propuestas y decisiones anteriores se consideran antecedentes sujetos a revisión; su procedencia específica se registra en [discusiones previas](previous-discussions.md).
+Las conversaciones previas muestran una transición desde el diseño preliminar de un Party Model hacia una investigación conceptual independiente de la implementación. El investigador cuestionó las recomendaciones inconsistentes entre estándares y sistemas, y pidió reconstruir primero el problema y sus fundamentos. Por eso, las propuestas anteriores se conservan como antecedentes sujetos a revisión y no como requisitos del resultado. La secuencia y procedencia disponibles se describen en [discusiones previas](discusiones-previas.md).

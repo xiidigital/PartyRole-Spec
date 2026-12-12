@@ -7,7 +7,7 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 - Establecida la estructura inicial de investigación, el protocolo borrador y los registros de evidencia.
 - Definida la organización de referencias públicas (`ref/pub/`) y restringidas (`ref/priv/`, ignorada por Git).
 - Adoptado el flujo de issues de GitHub para discusiones de trabajo por tema, con comentarios como bitácora y este changelog como resumen general.
-- Vinculadas las líneas activas de `STATUS.md` a borradores locales de issue e incorporado un índice maestro para mantener referencias remotas, estado y siguiente acción.
+- Vinculadas las líneas activas de `ESTADO.md` a borradores locales de issue e incorporado un índice maestro para mantener referencias remotas, estado y siguiente acción.
 
 ## Convenciones de registro
 
