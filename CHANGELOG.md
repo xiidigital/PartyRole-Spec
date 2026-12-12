@@ -3,6 +3,11 @@
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
 ## 2026-12-12
+- Se verificaron cuatro casos de [referencias de partes en OCDS](02-bibliografia/SRC-0008.md).
+- Se distinguieron tipo compartido y rol particular en el [contraste de gUFO y BFO](02-bibliografia/SRC-0007.md).
+- Se documentó la distinción entre participación y realización en [BFO 2020](02-bibliografia/SRC-0006.md).
+
+- Se fijó el [protocolo 1.0](01-protocolo-investigacion/protocolo-investigacion.md) y se registraron las primeras decisiones del piloto ([#2](https://github.com/xiidigital/PartyRole-Spec/issues/2)).
 
 - Se consolidaron los antecedentes recuperables de PR-01, distinguiendo decisiones metodológicas vigentes de propuestas exploratorias anteriores y documentando la procedencia secundaria y los vacíos de recuperación.
 - Se restauraron los nombres convencionales en inglés `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`. El contenido sigue redactándose en español; la excepción quedó explícita en `AGENTS.md`.

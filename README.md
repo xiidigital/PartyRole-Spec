@@ -6,7 +6,7 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
-La investigación se encuentra en la fase de consolidación de antecedentes y definición metodológica. El protocolo está en elaboración y todavía no se ha iniciado el cribado formal de fuentes. El [estado de la investigación](STATUS.md) y la [hoja de ruta](ROADMAP.md) registran sus líneas y productos.
+La investigación se encuentra en la fase de consolidación de antecedentes y definición metodológica. El protocolo 1.0 está en piloto. El [calendario](CALENDARIO.md) organiza las revisiones. El [estado de la investigación](STATUS.md) y la [hoja de ruta](ROADMAP.md) registran sus líneas y productos.
 
 ## Planteamiento
 

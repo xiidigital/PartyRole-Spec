@@ -44,3 +44,25 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 - **Trabajo realizado:** se renombraron los documentos principales a `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`; se actualizaron sus referencias y se precisó en `AGENTS.md` que la convención afecta los nombres de archivo, no el idioma del contenido.
 - **Decisión:** esos nombres se mantienen en inglés por convención del repositorio. La documentación continúa en español.
 - **Seguimiento:** PR-09 quedó registrado en el índice; el issue remoto está pendiente de apertura.
+
+## 2026-12-12 — Protocolo y piloto
+
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). La versión 1.0 fija las reglas del piloto. En el [registro](piloto.csv) pasaron tres títulos distintos de tres, sin exclusiones. Los tres esperan lectura completa. S-0005 y S-0006 devolvieron HTTP 403. Falta la muestra externa de diez registros.
+
+[PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3). El enlace institucional de Masolo y los DOI de Steimann y Toyoshima devolvieron 403 incluso al reintentar. Se desconoce el régimen de acceso de los textos. F-0001 sigue provisional.
+
+[OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5). Se verificaron cuenta, autor y confirmador. Las consultas GraphQL y REST del proyecto fallaron por permisos. Se asignaron cuatro incidencias a dos hitos y se definió el [calendario](../CALENDARIO.md).
+
+[OPS-02](https://github.com/xiidigital/PartyRole-Spec/issues/7). GitHub atribuye el PR #6 al investigador, pero no enlazó d6ff3cf ni 103011b con su perfil. Se configuró la dirección privada derivada del identificador de GitHub para las publicaciones posteriores. Se conserva el historial original.
+
+## 2026-12-12 — PR-04
+
+[Incidencia #8](https://github.com/xiidigital/PartyRole-Spec/issues/8). La consulta dirigida S-0007 recuperó [SRC-0006](../02-bibliografia/SRC-0006.md). Se verificaron identidad del archivo y declaraciones OWL. Falta contrastar otra ontología. El PR #6 continúa abierto y el acceso a Projects sigue denegado.
+
+## 2026-12-12 — Contraste de ontologías en PR-04
+
+[Incidencia #8](https://github.com/xiidigital/PartyRole-Spec/issues/8). S-0008 incorporó [gUFO](../02-bibliografia/SRC-0007.md). Se comprobó la identidad del archivo y se verificaron con RDFLib siete triples en gUFO y tres en BFO sobre clasificación, disyunción y participación. La revisión de F-0001 sigue abierta a las fuentes de PR-03. No se realizó una prueba de consistencia global.
+
+## 2026-12-12 — PR-05
+
+[Incidencia #9](https://github.com/xiidigital/PartyRole-Spec/issues/9). Se verificó el archivo SRC-0008 contra el objeto Git 38a70b5c58c42a24ae609b92f0dcb82618f742bb. Tres variantes aceptadas y una rechazada en la [prueba de referencias](../02-bibliografia/SRC-0008.md). La continuidad de identidad entre publicaciones queda pendiente para PR-07.
