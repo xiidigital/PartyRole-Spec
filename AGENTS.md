@@ -12,7 +12,11 @@ Redactar en español el proyecto, la investigación y toda la documentación, in
 
 La documentación del proyecto mantendrá una voz académica, directa y coherente con una investigación conducida por sus responsables. Expondrá el problema, el argumento, la evidencia y sus límites con precisión; evitará fórmulas burocráticas, listas de cumplimiento, comentarios sobre la elaboración de los documentos y afirmaciones genéricas sin sustento. Las hipótesis se formularán como hipótesis y las conclusiones como conclusiones respaldadas. Los documentos de seguimiento conservarán solo la información necesaria para comprender el estado científico y documental del trabajo.
 
+<a id="seguimiento-ops-02"></a>
+
 ## Reglas de trabajo
+
+[Incidencia OPS-02 · #7](https://github.com/xiidigital/PartyRole-Spec/issues/7) · [Fila del índice](./incidencias/indice.md#ops-02) · [Estado](./STATUS.md#ops-02)
 
 1. Recuperar y revisar `README.md`, `STATUS.md`, `ROADMAP.md` y los registros pertinentes antes de continuar.
 2. No asumir que Party, Role, PartyRole o PartyRelationship son conceptos fundamentales.

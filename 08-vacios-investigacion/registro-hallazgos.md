@@ -2,7 +2,11 @@
 
 Los hallazgos están numerados y versionados. Ninguno se considera resultado definitivo hasta completar lectura primaria y trazabilidad.
 
+<a id="seguimiento-pr-03"></a>
+
 ## F-0001 — Pluralidad de interpretaciones de “rol”
+
+[Incidencia PR-03 · #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Fila del índice](../incidencias/indice.md#pr-03) · [Estado](../STATUS.md#pr-03)
 
 - **Contraste dirigido del 2026-12-12** ([#8](https://github.com/xiidigital/PartyRole-Spec/issues/8)). [E6.1](../02-bibliografia/SRC-0006.md) describe un rol particular dependiente de un portador. [E7.1](../02-bibliografia/SRC-0007.md) clasifica tipos de aplicación contingente. Esta diferencia de nivel exige especificar la unidad de comparación.
 

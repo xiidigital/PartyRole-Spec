@@ -11,6 +11,10 @@
 
 Las diez fuentes catalogadas tienen identificadores distintos. Los dos documentos de Popolo describen una misma edición. Las licencias y los avisos legales se excluyen del recuento documental. La búsqueda exploratoria inicial carece de exportaciones completas. Por ello no se puede calcular su tasa de exclusión ni estimar la prevalencia de las características observadas.
 
+<a id="seguimiento-pr-02"></a>
+
 ## Reanudación
+
+[Incidencia PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Fila del índice](../incidencias/indice.md#pr-02) · [Estado](../STATUS.md#pr-02)
 
 El proxy rechazó la conexión a ambos índices antes de recibir resultados. Tras habilitar los dominios, repetir las consultas de [OpenAlex](https://api.openalex.org/works?search=%22social%20roles%22%20ontology&filter=to_publication_date:2026-12-12&per_page=100&cursor=*) y [Crossref](https://api.crossref.org/works?query.bibliographic=%22social%20roles%22%20ontology&filter=until-pub-date:2026-12-12&rows=100&cursor=*). Conservar el orden, la fecha UTC, el total declarado y los identificadores de la primera página. Eliminar duplicados según el protocolo y revisar los diez primeros registros distintos de OpenAlex antes de ampliar el cribado. Mantener la muestra de Crossref separada para el contraste.

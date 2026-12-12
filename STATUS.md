@@ -12,18 +12,18 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 
 | Línea de trabajo | Estado | Issue trazable | Última actualización | Siguiente paso / bloqueo |
 |---|---|---|---|---|
-| Consolidación de antecedentes | Síntesis disponible | PR-01 · [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. |
-| Protocolo y metodología | Versión 1.0 en piloto | PR-02 · [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. |
-| Teoría de roles | Acceso pendiente | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
-| Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). |
-| Atribución de commits | Control de publicación | OPS-02 · [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | 2026-12-12 | Verificar la asociación al perfil en cada publicación. |
-| Ontologías fundacionales | Lectura focalizada | [PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | 2026-12-12 | [Contraste BFO y gUFO](02-bibliografia/SRC-0007.md) documentado. Cotejar con PR-03 al recuperar textos. |
-| Modelos empresariales y estándares | Caso OCDS analizado | [PR-05 · #9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | 2026-12-12 | [SRC-0008](02-bibliografia/SRC-0008.md). Contraste documentado en PR-07. |
-| Identidad entre procesos | Casos verificados | [PR-07 · #10](https://github.com/xiidigital/PartyRole-Spec/issues/10) | 2026-12-12 | [Cinco casos](registro-investigacion/PR-07-casos.json). Las asignaciones reales requieren cotejo registral. |
-| Ontologías semánticas y modelos sectoriales | Relevo analizado | [PR-06 · #12](https://github.com/xiidigital/PartyRole-Spec/issues/12) | 2026-12-12 | [Popolo](02-bibliografia/SRC-0009.md). Reutilizar el caso de vacante en fase 5. |
-| Implementaciones como evidencia | Claves verificadas | [PR-08 · #13](https://github.com/xiidigital/PartyRole-Spec/issues/13) | 2026-12-12 | [OFBiz](02-bibliografia/SRC-0010.md). Evaluar continuidad ante correcciones en fase 5. |
+| <a id="pr-01"></a>Consolidación de antecedentes | Síntesis disponible | PR-01 · [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. [Índice](incidencias/indice.md#pr-01). |
+| <a id="pr-02"></a>Protocolo y metodología | Versión 1.0 en piloto | PR-02 · [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. [Índice](incidencias/indice.md#pr-02). |
+| <a id="pr-03"></a>Teoría de roles | Acceso pendiente | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. [Índice](incidencias/indice.md#pr-03). |
+| <a id="ops-01"></a>Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). [Índice](incidencias/indice.md#ops-01). |
+| <a id="ops-02"></a>Atribución de commits | Control de publicación | OPS-02 · [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | 2026-12-12 | Verificar la asociación al perfil en cada publicación. [Índice](incidencias/indice.md#ops-02). |
+| <a id="pr-04"></a>Ontologías fundacionales | Lectura focalizada | [PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | 2026-12-12 | [Contraste BFO y gUFO](02-bibliografia/SRC-0007.md) documentado. Cotejar con PR-03 al recuperar textos. [Índice](incidencias/indice.md#pr-04). |
+| <a id="pr-05"></a>Modelos empresariales y estándares | Caso OCDS analizado | [PR-05 · #9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | 2026-12-12 | [SRC-0008](02-bibliografia/SRC-0008.md). Contraste documentado en PR-07. [Índice](incidencias/indice.md#pr-05). |
+| <a id="pr-07"></a>Identidad entre procesos | Casos verificados | [PR-07 · #10](https://github.com/xiidigital/PartyRole-Spec/issues/10) | 2026-12-12 | [Cinco casos](registro-investigacion/PR-07-casos.json). Las asignaciones reales requieren cotejo registral. [Índice](incidencias/indice.md#pr-07). |
+| <a id="pr-06"></a>Ontologías semánticas y modelos sectoriales | Relevo analizado | [PR-06 · #12](https://github.com/xiidigital/PartyRole-Spec/issues/12) | 2026-12-12 | [Popolo](02-bibliografia/SRC-0009.md). Reutilizar el caso de vacante en fase 5. [Índice](incidencias/indice.md#pr-06). |
+| <a id="pr-08"></a>Implementaciones como evidencia | Claves verificadas | [PR-08 · #13](https://github.com/xiidigital/PartyRole-Spec/issues/13) | 2026-12-12 | [OFBiz](02-bibliografia/SRC-0010.md). Evaluar continuidad ante correcciones en fase 5. [Índice](incidencias/indice.md#pr-08). |
 | Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](incidencias/indice.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |
-| Convención documental | Verificada | [PR-09 · #14](https://github.com/xiidigital/PartyRole-Spec/issues/14) | 2026-12-12 | Mantener las rutas canónicas y el contenido en español. |
+| <a id="pr-09"></a>Convención documental | Verificada | [PR-09 · #14](https://github.com/xiidigital/PartyRole-Spec/issues/14) | 2026-12-12 | Mantener las rutas canónicas y el contenido en español. [Índice](incidencias/indice.md#pr-09). |
 
 ## Productos de investigación
 
@@ -39,3 +39,5 @@ El proyecto cuenta con preguntas de investigación, un protocolo metodológico 1
 ## Siguiente trabajo
 
 César Benjamín coordina las [iteraciones](CALENDARIO.md). El piloto local comprende tres registros pendientes de texto completo. La consulta externa falló en ambas plataformas. El [balance del piloto](registro-investigacion/balance-piloto.md) separa las cinco fuentes dirigidas y especifica cómo repetir las consultas. La autoría de Git y la cuenta de GitHub se verificaron el 2026-12-12.
+
+La [hoja de ruta](ROADMAP.md) mantiene la fase 0 en curso. El responsable de cada línea figura en su fila del índice. Los casos sectoriales aportan evidencia dirigida dentro de sus supuestos. La recuperación reproducible y el análisis primario siguen pendientes para la fase 1.

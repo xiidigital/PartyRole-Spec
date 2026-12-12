@@ -12,7 +12,11 @@ Mantener los nombres convencionales `README.md`, `STATUS.md`, `ROADMAP.md` y `CH
 
 La corrección cubre los nombres de archivo, las referencias internas y la regla editorial en `AGENTS.md`. No modifica el idioma del contenido documental.
 
+<a id="seguimiento-pr-09"></a>
+
 ## Criterio de cierre
+
+[Incidencia PR-09 · #14](https://github.com/xiidigital/PartyRole-Spec/issues/14) · [Fila del índice](../../incidencias/indice.md#pr-09) · [Estado](../../STATUS.md#pr-09)
 
 Los cuatro archivos existen con sus nombres canónicos; las referencias internas apuntan a ellos; `AGENTS.md` distingue explícitamente nombres de archivo e idioma del contenido.
 

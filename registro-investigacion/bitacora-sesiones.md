@@ -86,3 +86,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-09
 
 [Incidencia #14](https://github.com/xiidigital/PartyRole-Spec/issues/14). La revisión confirmó los nombres canónicos en Git, la distinción editorial en AGENTS.md y los destinos locales de los enlaces Markdown. Las rutas existentes se conservaron.
+
+## 2026-12-12 — Trazabilidad editorial
+
+Se vincularon las once filas del [índice](../incidencias/indice.md#registro-maestro) con su estado y su evidencia. El [PR #11](https://github.com/xiidigital/PartyRole-Spec/pull/11) reúne los casos OCDS, Popolo y OFBiz, el balance del piloto y el control documental. Se conservaron los bloqueos y los criterios de avance de la [hoja de ruta](../ROADMAP.md).
