@@ -82,3 +82,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — Control del piloto
 
 [PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2). Se normalizaron las comillas CSV de S-0001 y S-0002 y se verificaron las consultas literales. Se corrigió la procedencia de SRC-0009 en E04. El [balance](balance-piloto.md) concilia diez fuentes. S-0012 a S-0015 documentan el rechazo del proxy antes de alcanzar los índices.
+
+## 2026-12-12 — PR-09
+
+[Incidencia #14](https://github.com/xiidigital/PartyRole-Spec/issues/14). La revisión confirmó los nombres canónicos en Git, la distinción editorial en AGENTS.md y los destinos locales de los enlaces Markdown. Las rutas existentes se conservaron.

@@ -18,4 +18,4 @@ Los cuatro archivos existen con sus nombres canónicos; las referencias internas
 
 ## Estado
 
-Borrador local PR-09. Issue remoto pendiente de apertura y de confirmar atribución a la cuenta del usuario.
+El 2026-12-12 se verificaron los cuatro nombres, los destinos locales y la regla de idioma de [AGENTS.md](../../AGENTS.md). Seguimiento en [PR-09 · #14](https://github.com/xiidigital/PartyRole-Spec/issues/14).
