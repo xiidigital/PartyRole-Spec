@@ -11,8 +11,9 @@ Consolidar las conversaciones y documentos sobre PartyRole, Party Model, Party A
 ## Alcance
 
 - Identificar antecedentes, referencias, propuestas, preguntas y decisiones.
-- Tratar decisiones anteriores como hipótesis sujetas a revisión.
-- Actualizar `00-proyecto/antecedentes.md` y `00-proyecto/discusiones-previas.md` cuando se verifique el material.
+- Separar las decisiones metodológicas que rigen hoy de las propuestas conceptuales y de implementación registradas en etapas previas.
+- Distinguir el testimonio de las notas internas de la evidencia bibliográfica primaria.
+- Actualizar `00-proyecto/antecedentes.md` y `00-proyecto/discusiones-previas.md` con procedencia, nivel de certeza y vacíos.
 
 ## Productos esperados
 
@@ -20,4 +21,12 @@ Consolidar las conversaciones y documentos sobre PartyRole, Party Model, Party A
 - Distinción entre propuestas preliminares y afirmaciones respaldadas por fuentes.
 - Descripción de los límites de recuperación documental.
 
-Referencia de seguimiento: PR-01. El borrador remoto queda pendiente de incorporación al índice cuando pueda registrarse bajo la cuenta del investigador.
+## Avance consolidado — 2026-12-12
+
+La secuencia disponible se consolidó en `00-proyecto/discusiones-previas.md` y se sintetizó en `00-proyecto/antecedentes.md`. La reconstrucción cubre la exploración de un modelo Party general (marzo–mayo), una especificación preliminar para Django (julio), el replanteamiento conceptual (noviembre) y la prioridad del estado del arte (diciembre). La fuente de los periodos anteriores es una nota retrospectiva en `registro-investigacion/bitacora-sesiones.md`, asentada en el commit `d529d9b`; no se recuperaron transcripciones ni la especificación de julio. Por tanto, sus detalles quedan expresamente atribuidos a una fuente secundaria interna.
+
+Quedan como orientación vigente estudiar el campo antes de proponer un modelo, no privilegiar una ontología o estándar de antemano, mantener abierta la necesidad de una contribución nueva y aplazar Django. Las listas de entidades, atributos, estándares y soluciones de las discusiones anteriores son propuestas por evaluar, no requisitos. Las fuentes SRC-0001–SRC-0003 son literatura primaria localizada sobre teorías de roles, pero aún no se han leído críticamente y no validan por sí solas las decisiones o conversaciones históricas.
+
+**Pendiente:** cotejar transcripciones o documentos originales si se incorporan al espacio de trabajo; identificar versiones y citas oficiales para los estándares y sistemas mencionados; completar la lectura primaria antes de formular hallazgos teóricos. El issue remoto continúa pendiente de apertura.
+
+Referencia de seguimiento: PR-01. El borrador remoto queda pendiente de incorporación al índice cuando se confirme la publicación bajo la cuenta del investigador.

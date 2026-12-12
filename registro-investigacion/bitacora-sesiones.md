@@ -1,5 +1,14 @@
 # Bitácora de sesiones
 
+## 2026-12-12 — Recuperación documental de PR-01
+
+- Se avanzó desde el `main` más reciente (`1484aac`, «Restaurar nombres canónicos de documentos») tras actualizar la referencia remota y hacer avance rápido de `work`.
+- Se consolidó la secuencia histórica de marzo–mayo, julio y noviembre a partir de la nota retrospectiva de la sesión del 2026-12-12, y se separó de las decisiones metodológicas vigentes. Las propuestas anteriores de modelos, componentes, estándares y Arches permanecen como candidatos, no como requisitos.
+- Se documentaron procedencia y límites: no están las transcripciones originales ni la especificación de Django de julio; las fuentes SRC-0001–SRC-0003 aún no se han leído críticamente y no verifican por sí mismas las conversaciones.
+- Se actualizaron `00-proyecto/antecedentes.md`, `00-proyecto/discusiones-previas.md`, `incidencias/borradores/PR-01-antecedentes.md`, `incidencias/indice.md`, `STATUS.md` y `CHANGELOG.md`.
+- **Identidad Git:** `git var` informó un nombre efectivo distinto del nombre del perfil GitHub; el correo efectivo sí coincide con el del perfil. El conector y `gh auth status` confirmaron por separado la cuenta `cesarbenjamindotnet` para GitHub/Git HTTPS. Al no coincidir el nombre de autoría, no se crearon commits ni se hizo push. Pendiente: confirmar que el nombre de Git corresponde al investigador o configurar el `user.name` efectivo con el nombre confirmado.
+- **Pendiente de PR-01:** cotejar documentos originales si se recuperan y verificar fuentes primarias de cada estándar o sistema mencionado.
+
 ## 2026-12-12 — Inicio documental y búsqueda piloto
 
 - **Trabajo realizado:** revisado repositorio inicial (solo archivo LEEME inicial); creado documento principal del proyecto, instrucciones, estado, hoja de ruta, preguntas RQ, protocolo borrador, registro semilla, BibTeX/CSV, plantilla de ficha, registro de hallazgos y bitácora de búsqueda.
