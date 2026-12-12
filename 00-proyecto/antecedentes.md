@@ -18,10 +18,16 @@ El análisis comprende teorías de roles, ontologías sociales y fundacionales, 
 
 La investigación mantiene abiertas, entre otras, las siguientes cuestiones: qué distingue una entidad participante de su identidad o representación; si un rol es una entidad, una relación, una clasificación o una combinación de facetas; cómo intervienen el contexto y el tiempo; y cómo se representan relaciones n-arias, participación, delegación, derechos, responsabilidades y evidencia.
 
+## Decisiones vigentes y propuestas anteriores
+
+Las decisiones vigentes de esta etapa son metodológicas: estudiar primero el estado del arte; tratar modelos, estándares y sistemas como objetos de análisis sin privilegiar uno de antemano; mantener abierta la necesidad de una contribución conceptual nueva; y aplazar cualquier diseño o implementación para Django hasta que la evidencia y una especificación neutral a tecnología lo justifiquen. Estas decisiones delimitan el trabajo actual, pero no anticipan sus resultados.
+
+Las propuestas de construir un modelo Party general, separar Party de User, Identity y Account, permitir roles simultáneos, incluir asignaciones, relaciones, identificaciones, contactos y direcciones, o usar Arches como proyección semántica pertenecen a etapas exploratorias previas. Se conservan para reconstruir la génesis del problema y orientar preguntas, no como requisitos ni decisiones de diseño. El registro de su procedencia y de los límites documentales está en [antecedentes de discusión](discusiones-previas.md) y en el [borrador PR-01](../incidencias/borradores/PR-01-antecedentes.md).
+
 ## Alcance temporal y tecnológico
 
 No se establece una fecha inicial de publicación: los antecedentes históricos pueden ser necesarios para reconstruir las genealogías conceptuales. La fecha de corte de las búsquedas se fijará y registrará en el protocolo. El estudio es independiente de plataformas, lenguajes, bases de datos y marcos de desarrollo. La posible aplicación en Django se considerará solo después de formular y evaluar una especificación conceptual.
 
 ## Estado de los antecedentes
 
-Las conversaciones previas muestran una transición desde el diseño preliminar de un Party Model hacia una investigación conceptual independiente de la implementación. El investigador cuestionó las recomendaciones inconsistentes entre estándares y sistemas, y pidió reconstruir primero el problema y sus fundamentos. Por eso, las propuestas anteriores se conservan como antecedentes sujetos a revisión y no como requisitos del resultado. La secuencia y procedencia disponibles se describen en [discusiones previas](discusiones-previas.md).
+El registro interno disponible describe una transición desde el diseño preliminar de un Party Model hacia una investigación conceptual independiente de la implementación. Sin transcripciones completas, la secuencia es una reconstrucción documental provisional: no permite atribuir con precisión cada formulación ni recuperar el contexto íntegro de las recomendaciones. Por ello, solo las orientaciones metodológicas reiteradas y asentadas en los documentos vigentes rigen el trabajo actual; las especificaciones anteriores permanecen como propuestas históricas. La procedencia y los vacíos se detallan en [antecedentes de discusión](discusiones-previas.md).

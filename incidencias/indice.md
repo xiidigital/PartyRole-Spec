@@ -14,17 +14,17 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
-| ID local | Tema | Estado | Issue GitHub | Actualizado | Próxima acción |
-|---|---|---|---|---|---|
-| PR-01 | Consolidación de antecedentes | En curso; síntesis histórica incorporada, vínculo remoto pendiente | — | 2026-12-12 | Integrar documentos previos aún no recuperados y afinar la procedencia de cada antecedente. |
-| PR-02 | Protocolo metodológico | Borrador local; issue remoto pendiente | — | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
-| PR-03 | Fundamentos y teoría de roles | Borrador local; issue remoto pendiente | — | 2026-12-12 | Leer fuentes semilla; solicitar textos restringidos cuando se necesiten. |
-| PR-04 | Ontologías fundacionales | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
-| PR-05 | Modelos empresariales y estándares | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
-| PR-06 | Ontologías semánticas y modelos sectoriales | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
-| PR-07 | Identidad, temporalidad y relaciones | Aún no iniciado | — | — | Abrir issue antes de iniciar la investigación. |
-| PR-08 | Implementaciones existentes | Aún no iniciado | — | — | Abrir issue antes de iniciar el análisis. |
-| PR-09 | Convención de nombres de archivos canónicos | Corrección local completada; issue remoto pendiente | — | 2026-12-12 | Abrir el issue cuando se pueda confirmar la atribución a la cuenta del usuario. |
+| ID local | Tema | Estado | Issue GitHub | Responsable | Actualizado | Próxima acción / bloqueo |
+|---|---|---|---|---|---|---|
+| PR-01 | Consolidación de antecedentes | Síntesis documental consolidada; recuperación primaria incompleta; issue remoto pendiente | — | Investigador | 2026-12-12 | Cotejar transcripciones y especificación de julio si se recuperan. El autor/committer Git efectivo requiere aclaración antes de commit; véanse `STATUS.md` y la bitácora. Referencias: `00-proyecto/antecedentes.md`, `00-proyecto/discusiones-previas.md`, `registro-investigacion/bitacora-sesiones.md`, SRC-0001–SRC-0003. |
+| PR-02 | Protocolo metodológico | Borrador local; issue remoto pendiente | — | Investigador | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
+| PR-03 | Fundamentos y teoría de roles | Borrador local; issue remoto pendiente | — | Investigador | 2026-12-12 | Leer fuentes semilla; solicitar textos restringidos cuando se necesiten. |
+| PR-04 | Ontologías fundacionales | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
+| PR-05 | Modelos empresariales y estándares | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
+| PR-06 | Ontologías semánticas y modelos sectoriales | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
+| PR-07 | Identidad, temporalidad y relaciones | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
+| PR-08 | Implementaciones existentes | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar el análisis. |
+| PR-09 | Convención de nombres de archivos canónicos | Corrección local completada; issue remoto pendiente | — | Investigador | 2026-12-12 | Abrir el issue cuando se pueda confirmar la atribución a la cuenta del usuario. |
 
 ## Borradores locales pendientes de publicar
 
