@@ -20,3 +20,12 @@ Las diez fuentes catalogadas tienen identificadores distintos. Los dos documento
 El proxy rechazó la conexión a ambos índices antes de recibir resultados. Tras habilitar los dominios, repetir las consultas de [OpenAlex](https://api.openalex.org/works?search=%22social%20roles%22%20ontology&filter=to_publication_date:2026-12-12&per_page=100&cursor=*) y [Crossref](https://api.crossref.org/works?query.bibliographic=%22social%20roles%22%20ontology&filter=until-pub-date:2026-12-12&rows=100&cursor=*). Conservar el orden, la fecha UTC, el total declarado y los identificadores de la primera página. Eliminar duplicados según el protocolo y revisar los diez primeros registros distintos de OpenAlex antes de ampliar el cribado. Mantener la muestra de Crossref separada para el contraste.
 
 El [ensayo sintético de selección](ensayo-sintetico/README.md#resultados-esperados-y-observados) contrasta las reglas con entradas ficticias contabilizadas por separado.
+
+## Lista de reanudación
+
+- [ ] Cuando haya acceso a los índices, ejecutar las consultas de la sección [Reanudación](#reanudación). Guardar fecha UTC, filtros, orden, identificadores, paginación, exportaciones y totales declarados. Distinguir una respuesta vacía de un fallo. Mantener separadas las procedencias de OpenAlex y Crossref.
+- [ ] Con las exportaciones, aplicar la [regla de registro](../01-protocolo-investigacion/protocolo-investigacion.md#registro-de-decisiones). Conservar versiones con diferencias conceptuales. Revisar los diez primeros distintos de OpenAlex y contrastar por separado con Crossref. Releer dudosos y cada décimo ingreso.
+- [ ] Al disponer de los textos, cotejar SRC-0004 y SRC-0005 y documentar las decisiones sobre SRC-0001–SRC-0003 con pasajes. Mantener A o L mientras subsista el impedimento.
+- [ ] Por lote, conciliar entradas = duplicados + únicos; únicos = exclusiones de primera etapa + pases a texto; pases = exclusiones de segunda etapa + pendientes + incluidos. Contrastar las sumas con los ID y explicar cualquier diferencia antes de ampliar el cribado.
+
+Con el instrumento adoptado se agota la preparación offline identificada para PR-02. El siguiente avance requiere exportaciones o textos. PR-01 depende de los originales históricos. La fase 0 sigue abierta según la [hoja de ruta](../ROADMAP.md). [Seguimiento de PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2).

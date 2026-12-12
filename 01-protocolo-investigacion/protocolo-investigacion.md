@@ -74,6 +74,15 @@ Agrupar por DOI normalizado en minúsculas sin prefijo URL. Si falta, cotejar t�
 
 Pilotar con SRC-0001 a 0003 y después con los diez primeros registros distintos de la primera consulta de roles en OpenAlex. Un responsable revisará de nuevo los dudosos y cada décimo registro por orden de ingreso antes de ampliar el corpus. Registrar discrepancias y su resolución con pasaje justificativo. Si cambia un criterio, repetir las decisiones afectadas. La segunda lectura del mismo responsable no permite estimar acuerdo entre revisores.
 
+#### Registro de decisiones
+
+El [instrumento de selección](../registro-investigacion/piloto.csv) conserva las siete columnas históricas en su orden original. Para leer exportaciones previas, tratar las dos columnas finales ausentes como vacías. Los lectores que exijan exactamente siete columnas pueden seleccionar las siete primeras por nombre.
+
+- `motivo` documenta la decisión de título, resumen y metadatos. Si se asigna D, `duplicado_de` debe identificar directamente otra fila retenida del mismo registro. Conservar ambas procedencias y cotejar versiones antes de fusionar. En las demás filas se deja vacío.
+- `motivo_etapa2` recoge el fundamento específico de una decisión de texto completo con el pasaje localizable cuando corresponda. Ante A o L, registrar el impedimento conocido al documentarlo. `pendiente` conserva la acción por realizar. En las tres semillas migradas se mantienen vacíos ambos campos nuevos: las filas históricas carecen de duplicado y de justificación de segunda etapa registrada por separado.
+
+La [enmienda del instrumento](enmiendas.md#instrumento-de-selección) registra el fundamento. La [lista de reanudación](../registro-investigacion/balance-piloto.md#lista-de-reanudación) indica cómo conciliar las decisiones.
+
 ### Cierre y comparación
 
 Para cada texto elegible revisar referencias y citas entrantes en OpenAlex mediante el filtro `cites` con su ID y el mismo corte. Registrar pares origen–destino y dirección. Repetir sobre incorporaciones hasta una ronda completa sin nuevas obras elegibles. Si faltan índices o textos, informar cobertura parcial y pendientes por separado. Conciliar recuperados con duplicados y registros únicos, y estos con excluidos por etapa, pendientes e incluidos.
