@@ -16,17 +16,17 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 | ID local | Tema | Estado | Issue GitHub | Responsable | Actualizado | Próxima acción / bloqueo |
 |---|---|---|---|---|---|---|
-| PR-01 | Consolidación de antecedentes | Síntesis disponible | [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | César Benjamín | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. |
-| PR-02 | Protocolo metodológico | Versión 1.0 en piloto | [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | César Benjamín | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. |
-| PR-03 | Fundamentos y teoría de roles | Acceso pendiente | [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | César Benjamín | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
-| OPS-01 | Planificación de iteraciones | Acceso pendiente | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](../CALENDARIO.md). |
-| OPS-02 | Atribución de commits | Control de publicación | [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | César Benjamín | 2026-12-12 | Comprobar autor y confirmador en GitHub tras cada publicación. |
-| PR-04 | Ontologías fundacionales | Lectura focalizada | [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | César Benjamín | 2026-12-12 | [Contraste dirigido](../02-bibliografia/SRC-0007.md) completo. Revisar F-0001 con PR-03. |
-| PR-05 | Modelos empresariales y estándares | Caso verificado | [#9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | César Benjamín | 2026-12-12 | [Caso OCDS verificado](../02-bibliografia/SRC-0008.md). Retomar identidad en PR-07. |
-| PR-06 | Ontologías semánticas y modelos sectoriales | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
-| PR-07 | Identidad, temporalidad y relaciones | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
-| PR-08 | Implementaciones existentes | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar el análisis. |
-| PR-09 | Convención de nombres de archivos canónicos | Corrección local completada; issue remoto pendiente | — | Investigador | 2026-12-12 | Abrir el issue cuando se pueda confirmar la atribución a la cuenta del usuario. |
+| <a id="pr-01"></a>[PR-01](../STATUS.md#pr-01) | Consolidación de antecedentes | Síntesis disponible | [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | César Benjamín | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. [Evidencia](../00-proyecto/discusiones-previas.md#seguimiento-pr-01). |
+| <a id="pr-02"></a>[PR-02](../STATUS.md#pr-02) | Protocolo metodológico | Versión 1.0 en piloto | [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | César Benjamín | 2026-12-12 | [Balance](../registro-investigacion/balance-piloto.md). Habilitar índices y contrastar las guías. [Evidencia](../registro-investigacion/balance-piloto.md#seguimiento-pr-02). |
+| <a id="pr-03"></a>[PR-03](../STATUS.md#pr-03) | Fundamentos y teoría de roles | Acceso pendiente | [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | César Benjamín | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. [Evidencia](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03). |
+| <a id="ops-01"></a>[OPS-01](../STATUS.md#ops-01) | Planificación de iteraciones | Acceso pendiente | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](../CALENDARIO.md). [Evidencia](../CALENDARIO.md#seguimiento-ops-01). |
+| <a id="ops-02"></a>[OPS-02](../STATUS.md#ops-02) | Atribución de commits | Control de publicación | [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | César Benjamín | 2026-12-12 | Comprobar autor y confirmador en GitHub tras cada publicación. [Evidencia](../AGENTS.md#seguimiento-ops-02). |
+| <a id="pr-04"></a>[PR-04](../STATUS.md#pr-04) | Ontologías fundacionales | Lectura focalizada | [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | César Benjamín | 2026-12-12 | [Contraste dirigido](../02-bibliografia/SRC-0007.md) completo. Revisar F-0001 con PR-03. [Evidencia](../02-bibliografia/SRC-0007.md#seguimiento-pr-04). |
+| <a id="pr-05"></a>[PR-05](../STATUS.md#pr-05) | Modelos empresariales y estándares | Caso verificado | [#9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | César Benjamín | 2026-12-12 | [Caso OCDS verificado](../02-bibliografia/SRC-0008.md). Véase PR-07. [Evidencia](../02-bibliografia/SRC-0008.md#seguimiento-pr-05). |
+| <a id="pr-06"></a>[PR-06](../STATUS.md#pr-06) | Ontologías semánticas y modelos sectoriales | Relevo analizado | [#12](https://github.com/xiidigital/PartyRole-Spec/issues/12) | César Benjamín | 2026-12-12 | [SRC-0009](../02-bibliografia/SRC-0009.md). Conservar el caso para validación. [Evidencia](../02-bibliografia/SRC-0009.md#seguimiento-pr-06). |
+| <a id="pr-07"></a>[PR-07](../STATUS.md#pr-07) | Identidad, temporalidad y relaciones | Casos verificados | [#10](https://github.com/xiidigital/PartyRole-Spec/issues/10) | César Benjamín | 2026-12-12 | [Resultados](../02-bibliografia/SRC-0008.md). Queda fuera del ensayo la verificación registral real. [Evidencia](../02-bibliografia/SRC-0008.md#seguimiento-pr-07). |
+| <a id="pr-08"></a>[PR-08](../STATUS.md#pr-08) | Implementaciones existentes | Claves verificadas | [#13](https://github.com/xiidigital/PartyRole-Spec/issues/13) | César Benjamín | 2026-12-12 | [SRC-0010](../02-bibliografia/SRC-0010.md). Retomar correcciones de inicio en fase 5. [Evidencia](../02-bibliografia/SRC-0010.md#seguimiento-pr-08). |
+| <a id="pr-09"></a>[PR-09](../STATUS.md#pr-09) | Convención documental | Verificada | [#14](https://github.com/xiidigital/PartyRole-Spec/issues/14) | César Benjamín | 2026-12-12 | [Criterios satisfechos](borradores/PR-09-convencion-nombres.md). Mantener las rutas en futuras ediciones. [Evidencia](../incidencias/borradores/PR-09-convencion-nombres.md#seguimiento-pr-09). |
 
 ## Antecedentes locales de las incidencias
 
@@ -35,3 +35,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 - [PR-03 — Analizar teoría de roles](borradores/PR-03-teoria-de-roles.md)
 
 El registro maestro enlaza las discusiones vigentes.
+
+## Enlaces entre documentos e incidencias
+
+Cada fila tiene un ancla estable formada por su identificador local en minúsculas. El índice y el estado se enlazan por esa ancla. La sección de evidencia devuelve al issue y a ambas filas. En GitHub se usan enlaces absolutos al archivo y al ancla; entre documentos, rutas relativas. Una discusión que abarque varios bloques enlaza el PR de GitHub por número y las incidencias por separado.

@@ -66,3 +66,27 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-05
 
 [Incidencia #9](https://github.com/xiidigital/PartyRole-Spec/issues/9). Se verificó el archivo SRC-0008 contra el objeto Git 38a70b5c58c42a24ae609b92f0dcb82618f742bb. Tres variantes aceptadas y una rechazada en la [prueba de referencias](../02-bibliografia/SRC-0008.md). La continuidad de identidad entre publicaciones queda pendiente para PR-07.
+
+## 2026-12-12 — PR-07
+
+[Incidencia #10](https://github.com/xiidigital/PartyRole-Spec/issues/10). Cinco publicaciones sintéticas superaron la validación estructural de SRC-0008. Se verificaron diez referencias locales. Los casos r2 y r3 muestran por qué la coincidencia local y la registral deben evaluarse por separado. No se consultaron registros reales.
+
+## 2026-12-12 — PR-06
+
+[Incidencia #12](https://github.com/xiidigital/PartyRole-Spec/issues/12). Se verificaron dos copias de SRC-0009 contra sus identificadores Git y se evaluaron tres fechas en dos escenarios. La inferencia de vacante depende de la cobertura del registro. Pendiente la integración del caso en la validación posterior.
+
+## 2026-12-12 — PR-08
+
+[Incidencia #13](https://github.com/xiidigital/PartyRole-Spec/issues/13). Se cotejaron los tres archivos de SRC-0010 con sus identificadores Git. Se verificaron las claves del modelo y cinco variaciones respecto de un caso base. El ensayo no cubre reglas de servicios.
+
+## 2026-12-12 — Control del piloto
+
+[PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2). Se normalizaron las comillas CSV de S-0001 y S-0002 y se verificaron las consultas literales. Se corrigió la procedencia de SRC-0009 en E04. El [balance](balance-piloto.md) concilia diez fuentes. S-0012 a S-0015 documentan el rechazo del proxy antes de alcanzar los índices.
+
+## 2026-12-12 — PR-09
+
+[Incidencia #14](https://github.com/xiidigital/PartyRole-Spec/issues/14). La revisión confirmó los nombres canónicos en Git, la distinción editorial en AGENTS.md y los destinos locales de los enlaces Markdown. Las rutas existentes se conservaron.
+
+## 2026-12-12 — Trazabilidad editorial
+
+Se vincularon las once filas del [índice](../incidencias/indice.md#registro-maestro) con su estado y su evidencia. El [PR #11](https://github.com/xiidigital/PartyRole-Spec/pull/11) reúne los casos OCDS, Popolo y OFBiz, el balance del piloto y el control documental. Se conservaron los bloqueos y los criterios de avance de la [hoja de ruta](../ROADMAP.md).

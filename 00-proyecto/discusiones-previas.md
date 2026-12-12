@@ -38,7 +38,11 @@ El estado documental vigente y las instrucciones del proyecto fijan estas decisi
 
 En cambio, las listas de clases, atributos, patrones, estándares y productos descritas en las secciones históricas son propuestas anteriores o candidatos de comparación. No se incorporan como decisiones vigentes. La selección y evaluación de cada uno dependen de las preguntas de investigación y de fuentes primarias.
 
+<a id="seguimiento-pr-01"></a>
+
 ## Procedencia y límites de recuperación
+
+[Incidencia PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4) · [Fila del índice](../incidencias/indice.md#pr-01) · [Estado](../STATUS.md#pr-01)
 
 | Material | Procedencia disponible | Alcance probatorio | Vacío |
 |---|---|---|---|
