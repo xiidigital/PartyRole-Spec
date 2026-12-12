@@ -70,3 +70,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-07
 
 [Incidencia #10](https://github.com/xiidigital/PartyRole-Spec/issues/10). Cinco publicaciones sintéticas superaron la validación estructural de SRC-0008. Se verificaron diez referencias locales. Los casos r2 y r3 muestran por qué la coincidencia local y la registral deben evaluarse por separado. No se consultaron registros reales.
+
+## 2026-12-12 — PR-06
+
+[Incidencia #12](https://github.com/xiidigital/PartyRole-Spec/issues/12). Se verificaron dos copias de SRC-0009 contra sus identificadores Git y se evaluaron tres fechas en dos escenarios. La inferencia de vacante depende de la cobertura del registro. Pendiente la integración del caso en la validación posterior.

@@ -21,3 +21,5 @@ Las afirmaciones de esta tabla son descripciones de alcance observadas en regist
 [SRC-0007 · gUFO](SRC-0007.md). S-0008 recuperó un archivo único. Se incluye por sus distinciones expresas entre tipos de rol y criterios de identidad. Aporta un contraste dirigido con SRC-0006, independiente del piloto académico.
 
 [SRC-0008 · OCDS 1.1.5](SRC-0008.md). S-0009 recuperó un esquema oficial con roles por proceso y referencias por adjudicación. Se incluye por permitir contrastar las reglas documentadas con la validación estructural.
+
+[SRC-0009 · Popolo](SRC-0009.md). S-0010 recuperó dos documentos de una especificación sectorial. La selección dirigida se funda en el tratamiento separado del cargo y de la relación de ocupación.
