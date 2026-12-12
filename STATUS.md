@@ -17,7 +17,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 | Teoría de roles | Acceso pendiente | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
 | Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). |
 | Atribución de commits | Control de publicación | OPS-02 · [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | 2026-12-12 | Verificar la asociación al perfil en cada publicación. |
-| Ontologías fundacionales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue propio cuando inicie esta línea. |
+| Ontologías fundacionales | Lectura focalizada | [PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | 2026-12-12 | [BFO 2020](02-bibliografia/SRC-0006.md) documentada. Contrastar con otra ontología. |
 | Modelos empresariales y estándares | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Verificar versiones, alcance y acceso normativo. |
 | Ontologías semánticas y modelos sectoriales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue antes de iniciar búsquedas sustantivas. |
 | Implementaciones como evidencia | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Analizar como evidencia conceptual, no como recomendación tecnológica. |

@@ -13,3 +13,7 @@ Este registro inicial no es un corpus exhaustivo ni el resultado de cribado form
 ## Límites de evidencia
 
 Las afirmaciones de esta tabla son descripciones de alcance observadas en registros editoriales/institucionales y resultados accesibles, no fichas de lectura completa. Antes de incorporarlas a una síntesis, confirmar en los textos primarios y anotar páginas/secciones.
+
+## Artefactos de selección dirigida
+
+[SRC-0006 · BFO 2020](SRC-0006.md). S-0007 recuperó un archivo único. Se incluye por contener clases y propiedades explícitas sobre roles y participación. La lectura se limita a las declaraciones citadas. Queda fuera del recuento del piloto académico.

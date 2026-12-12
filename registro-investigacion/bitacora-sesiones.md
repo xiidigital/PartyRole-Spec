@@ -54,3 +54,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 [OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5). Se verificaron cuenta, autor y confirmador. Las consultas GraphQL y REST del proyecto fallaron por permisos. Se asignaron cuatro incidencias a dos hitos y se definió el [calendario](../CALENDARIO.md).
 
 [OPS-02](https://github.com/xiidigital/PartyRole-Spec/issues/7). GitHub atribuye el PR #6 al investigador, pero no enlazó d6ff3cf ni 103011b con su perfil. Se configuró la dirección privada derivada del identificador de GitHub para las publicaciones posteriores. Se conserva el historial original.
+
+## 2026-12-12 — PR-04
+
+[Incidencia #8](https://github.com/xiidigital/PartyRole-Spec/issues/8). La consulta dirigida S-0007 recuperó [SRC-0006](../02-bibliografia/SRC-0006.md). Se verificaron identidad del archivo y declaraciones OWL. Falta contrastar otra ontología. El PR #6 continúa abierto y el acceso a Projects sigue denegado.
