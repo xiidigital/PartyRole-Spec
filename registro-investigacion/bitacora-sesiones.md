@@ -58,3 +58,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — PR-04
 
 [Incidencia #8](https://github.com/xiidigital/PartyRole-Spec/issues/8). La consulta dirigida S-0007 recuperó [SRC-0006](../02-bibliografia/SRC-0006.md). Se verificaron identidad del archivo y declaraciones OWL. Falta contrastar otra ontología. El PR #6 continúa abierto y el acceso a Projects sigue denegado.
+
+## 2026-12-12 — Contraste de ontologías en PR-04
+
+[Incidencia #8](https://github.com/xiidigital/PartyRole-Spec/issues/8). S-0008 incorporó [gUFO](../02-bibliografia/SRC-0007.md). Se comprobó la identidad del archivo y se verificaron con RDFLib siete triples en gUFO y tres en BFO sobre clasificación, disyunción y participación. La revisión de F-0001 sigue abierta a las fuentes de PR-03. No se realizó una prueba de consistencia global.

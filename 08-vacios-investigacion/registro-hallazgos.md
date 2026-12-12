@@ -4,6 +4,8 @@ Los hallazgos están numerados y versionados. Ninguno se considera resultado def
 
 ## F-0001 — Pluralidad de interpretaciones de “rol”
 
+- **Contraste dirigido del 2026-12-12** ([#8](https://github.com/xiidigital/PartyRole-Spec/issues/8)). [E6.1](../02-bibliografia/SRC-0006.md) describe un rol particular dependiente de un portador. [E7.1](../02-bibliografia/SRC-0007.md) clasifica tipos de aplicación contingente. Esta diferencia de nivel exige especificar la unidad de comparación.
+
 - **Estado:** provisional; indicio de literatura, no síntesis cerrada.
 - **Base observada:** Steimann (2000) aborda propiedades del concepto y mediación entre relación y participantes; Masolo et al. (2004) consideran roles sociales reificados y descripciones; Toyoshima (2021) distingue posición, especificación y potencial.
 - **Interpretación preliminar:** la palabra “rol” cubre compromisos conceptuales no necesariamente equivalentes. Comparar modelos exige explicitar qué faceta o entidad designa cada uno.
