@@ -31,3 +31,7 @@ No se establece una fecha inicial de publicación: los antecedentes históricos 
 ## Estado de los antecedentes
 
 El registro interno disponible describe una transición desde el diseño preliminar de un Party Model hacia una investigación conceptual independiente de la implementación. Sin transcripciones completas, la secuencia es una reconstrucción documental provisional: no permite atribuir con precisión cada formulación ni recuperar el contexto íntegro de las recomendaciones. Por ello, solo las orientaciones metodológicas reiteradas y asentadas en los documentos vigentes rigen el trabajo actual; las especificaciones anteriores permanecen como propuestas históricas. La procedencia y los vacíos se detallan en [antecedentes de discusión](discusiones-previas.md).
+
+## Cotejo parcial de julio
+
+La especificación de implementación del 2026-07-12 permite precisar las distinciones entre parte y rol, la vigencia de las asignaciones y la prioridad histórica de los referentes. El [cotejo por afirmación](discusiones-previas.md#cotejo-julio) delimita los detalles pendientes de julio. Las conversaciones restantes de marzo–noviembre siguen pendientes en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
