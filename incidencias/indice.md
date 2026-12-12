@@ -22,7 +22,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 | OPS-01 | Planificación de iteraciones | Acceso pendiente | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](../CALENDARIO.md). |
 | OPS-02 | Atribución de commits | Control de publicación | [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | César Benjamín | 2026-12-12 | Comprobar autor y confirmador en GitHub tras cada publicación. |
 | PR-04 | Ontologías fundacionales | Lectura focalizada | [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | César Benjamín | 2026-12-12 | [Contraste dirigido](../02-bibliografia/SRC-0007.md) completo. Revisar F-0001 con PR-03. |
-| PR-05 | Modelos empresariales y estándares | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
+| PR-05 | Modelos empresariales y estándares | Caso verificado | [#9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | César Benjamín | 2026-12-12 | [Caso OCDS verificado](../02-bibliografia/SRC-0008.md). Retomar identidad en PR-07. |
 | PR-06 | Ontologías semánticas y modelos sectoriales | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
 | PR-07 | Identidad, temporalidad y relaciones | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
 | PR-08 | Implementaciones existentes | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar el análisis. |

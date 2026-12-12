@@ -18,7 +18,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 | Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). |
 | Atribución de commits | Control de publicación | OPS-02 · [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | 2026-12-12 | Verificar la asociación al perfil en cada publicación. |
 | Ontologías fundacionales | Lectura focalizada | [PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | 2026-12-12 | [Contraste BFO y gUFO](02-bibliografia/SRC-0007.md) documentado. Cotejar con PR-03 al recuperar textos. |
-| Modelos empresariales y estándares | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Verificar versiones, alcance y acceso normativo. |
+| Modelos empresariales y estándares | Caso OCDS analizado | [PR-05 · #9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | 2026-12-12 | [SRC-0008](02-bibliografia/SRC-0008.md). Contrastar persistencia entre procesos en PR-07. |
 | Ontologías semánticas y modelos sectoriales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue antes de iniciar búsquedas sustantivas. |
 | Implementaciones como evidencia | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Analizar como evidencia conceptual, no como recomendación tecnológica. |
 | Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](incidencias/indice.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |

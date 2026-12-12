@@ -62,3 +62,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 ## 2026-12-12 — Contraste de ontologías en PR-04
 
 [Incidencia #8](https://github.com/xiidigital/PartyRole-Spec/issues/8). S-0008 incorporó [gUFO](../02-bibliografia/SRC-0007.md). Se comprobó la identidad del archivo y se verificaron con RDFLib siete triples en gUFO y tres en BFO sobre clasificación, disyunción y participación. La revisión de F-0001 sigue abierta a las fuentes de PR-03. No se realizó una prueba de consistencia global.
+
+## 2026-12-12 — PR-05
+
+[Incidencia #9](https://github.com/xiidigital/PartyRole-Spec/issues/9). Se verificó el archivo SRC-0008 contra el objeto Git 38a70b5c58c42a24ae609b92f0dcb82618f742bb. Tres variantes aceptadas y una rechazada en la [prueba de referencias](../02-bibliografia/SRC-0008.md). La continuidad de identidad entre publicaciones queda pendiente para PR-07.
