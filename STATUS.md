@@ -16,6 +16,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 | Protocolo y metodología | Versión 1.0 en piloto | PR-02 · [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. |
 | Teoría de roles | Acceso pendiente | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
 | Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). |
+| Atribución de commits | Control de publicación | OPS-02 · [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | 2026-12-12 | Verificar la asociación al perfil en cada publicación. |
 | Ontologías fundacionales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue propio cuando inicie esta línea. |
 | Modelos empresariales y estándares | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Verificar versiones, alcance y acceso normativo. |
 | Ontologías semánticas y modelos sectoriales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue antes de iniciar búsquedas sustantivas. |

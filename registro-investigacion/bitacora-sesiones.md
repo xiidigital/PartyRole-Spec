@@ -52,3 +52,5 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 [PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3). El enlace institucional de Masolo y los DOI de Steimann y Toyoshima devolvieron 403 incluso al reintentar. Se desconoce el régimen de acceso de los textos. F-0001 sigue provisional.
 
 [OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5). Se verificaron cuenta, autor y confirmador. Las consultas GraphQL y REST del proyecto fallaron por permisos. Se asignaron cuatro incidencias a dos hitos y se definió el [calendario](../CALENDARIO.md).
+
+[OPS-02](https://github.com/xiidigital/PartyRole-Spec/issues/7). GitHub atribuye el PR #6 al investigador, pero no enlazó d6ff3cf ni 103011b con su perfil. Se configuró la dirección privada derivada del identificador de GitHub para las publicaciones posteriores. Se conserva el historial original.
