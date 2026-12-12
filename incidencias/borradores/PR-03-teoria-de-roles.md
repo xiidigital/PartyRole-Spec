@@ -18,4 +18,4 @@ Analizar definiciones, compromisos ontológicos, estructuras, facetas, portadore
 
 El análisis producirá una ficha crítica por fuente con referencias a secciones o páginas, una comparación de los compromisos atribuidos a cada propuesta y una revisión de F-0001. Las referencias retrospectivas y prospectivas pertinentes se incorporarán al registro bibliográfico. La falta de acceso a un texto completo se consignará como límite de evidencia.
 
-Referencia de seguimiento: PR-03. Los textos de acceso restringido se identificarán por su registro bibliográfico y se incorporarán al corpus cuando estén disponibles.
+Seguimiento vigente en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).

@@ -44,3 +44,11 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 - **Trabajo realizado:** se renombraron los documentos principales a `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`; se actualizaron sus referencias y se precisó en `AGENTS.md` que la convención afecta los nombres de archivo, no el idioma del contenido.
 - **Decisión:** esos nombres se mantienen en inglés por convención del repositorio. La documentación continúa en español.
 - **Seguimiento:** PR-09 quedó registrado en el índice; el issue remoto está pendiente de apertura.
+
+## 2026-12-12 — Protocolo y piloto
+
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). La versión 1.0 fija las reglas del piloto. En el [registro](piloto.csv) pasaron tres títulos distintos de tres, sin exclusiones. Los tres esperan lectura completa. S-0005 y S-0006 devolvieron HTTP 403. Falta la muestra externa de diez registros.
+
+[PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3). El enlace institucional de Masolo y los DOI de Steimann y Toyoshima devolvieron 403 incluso al reintentar. Se desconoce el régimen de acceso de los textos. F-0001 sigue provisional.
+
+[OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5). Se verificaron cuenta, autor y confirmador. Las consultas GraphQL y REST del proyecto fallaron por permisos. Se asignaron cuatro incidencias a dos hitos y se definió el [calendario](../CALENDARIO.md).

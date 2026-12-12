@@ -4,6 +4,8 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 ## 2026-12-12
 
+- Se fijó el [protocolo 1.0](01-protocolo-investigacion/protocolo-investigacion.md) y se registraron las primeras decisiones del piloto ([#2](https://github.com/xiidigital/PartyRole-Spec/issues/2)).
+
 - Se consolidaron los antecedentes recuperables de PR-01, distinguiendo decisiones metodológicas vigentes de propuestas exploratorias anteriores y documentando la procedencia secundaria y los vacíos de recuperación.
 - Se restauraron los nombres convencionales en inglés `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`. El contenido sigue redactándose en español; la excepción quedó explícita en `AGENTS.md`.
 - Se actualizó la documentación para apuntar a los nombres canónicos. La discusión específica queda registrada como PR-09, con vínculo remoto pendiente.

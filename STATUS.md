@@ -12,9 +12,10 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 
 | Línea de trabajo | Estado | Issue trazable | Última actualización | Siguiente paso / bloqueo |
 |---|---|---|---|---|
-| Consolidación de antecedentes | Síntesis documental consolidada; recuperación primaria incompleta | [PR-01 — borrador local](incidencias/borradores/PR-01-antecedentes.md); vínculo remoto pendiente | 2026-12-12 | Cotejar transcripciones y especificación de julio si se recuperan; abrir issue cuando pueda publicarse bajo la cuenta del investigador. |
-| Protocolo y metodología | Borrador | [PR-02 — borrador local](incidencias/borradores/PR-02-protocolo.md); falta emitir issue remoto | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
-| Teoría de roles | Exploración inicial | [PR-03 — borrador local](incidencias/borradores/PR-03-teoria-de-roles.md); falta emitir issue remoto | 2026-12-12 | Leer textos completos de SRC-0001, SRC-0002 y SRC-0003; ver [registro de fuentes](02-bibliografia/registro-fuentes.md). |
+| Consolidación de antecedentes | Síntesis disponible | PR-01 · [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. |
+| Protocolo y metodología | Versión 1.0 en piloto | PR-02 · [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. |
+| Teoría de roles | Acceso pendiente | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
+| Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). |
 | Ontologías fundacionales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue propio cuando inicie esta línea. |
 | Modelos empresariales y estándares | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Verificar versiones, alcance y acceso normativo. |
 | Ontologías semánticas y modelos sectoriales | No iniciada | Por abrir; agrupada en [índice](incidencias/indice.md) | 2026-12-12 | Crear issue antes de iniciar búsquedas sustantivas. |
@@ -24,7 +25,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 
 ## Productos de investigación
 
-El proyecto cuenta con preguntas de investigación, un protocolo metodológico en borrador, un registro bibliográfico semilla, instrumentos de extracción y un primer planteamiento del problema. La trazabilidad de discusiones se mantiene en el índice de issues; los documentos de trabajo distinguen antecedentes y planteamientos preliminares de resultados documentados.
+El proyecto cuenta con preguntas de investigación, un protocolo metodológico 1.0 en piloto, un registro bibliográfico semilla, instrumentos de extracción y un primer planteamiento del problema. La trazabilidad de discusiones se mantiene en el índice de issues; los documentos de trabajo distinguen antecedentes y planteamientos preliminares de resultados documentados.
 
 ## Limitaciones
 
@@ -32,8 +33,7 @@ El proyecto cuenta con preguntas de investigación, un protocolo metodológico e
 - El contenido de algunas fuentes se verificó mediante página editorial o repositorio institucional; la ficha indica el nivel de lectura.
 - Faltan términos de búsqueda validados, cribado reproducible, segunda persona revisora y registro de exclusiones.
 - Los antecedentes de marzo–noviembre se reconstruyen a partir de una nota retrospectiva del 2026-12-12; no están disponibles las transcripciones originales ni la especificación preliminar de Django de julio. Esta síntesis no permite verificar formulaciones literales, contexto por intercambio ni versiones de propuestas.
-- La cuenta conectada para GitHub fue confirmada como `cesarbenjamindotnet`. La identidad efectiva de autor y committer de Git presenta un nombre distinto al del perfil, aunque el correo coincide; por ello no se ha hecho commit ni push mientras se aclara la autoría.
 
 ## Siguiente trabajo
 
-La síntesis de antecedentes recoge la secuencia documentada y distingue las decisiones metodológicas vigentes de las propuestas exploratorias previas. PR-01 permanece abierto para el cotejo de documentos primarios si se recuperan. Antes de crear commits, debe aclararse la diferencia entre el nombre efectivo de Git y el perfil autenticado, o configurarse Git con la identidad confirmada. Después corresponde completar el protocolo metodológico y, con este definido, iniciar la lectura crítica de las fuentes semilla. El [índice de incidencias](incidencias/indice.md) conserva la trazabilidad de esas líneas.
+César Benjamín coordina las [iteraciones](CALENDARIO.md). El piloto local comprende tres registros pendientes de texto completo. La consulta externa falló en ambas plataformas. Se requiere repetirla antes de ampliar el cribado. La autoría de Git y la cuenta de GitHub se verificaron el 2026-12-12.

@@ -27,6 +27,6 @@ La secuencia disponible se consolidó en `00-proyecto/discusiones-previas.md` y 
 
 Quedan como orientación vigente estudiar el campo antes de proponer un modelo, no privilegiar una ontología o estándar de antemano, mantener abierta la necesidad de una contribución nueva y aplazar Django. Las listas de entidades, atributos, estándares y soluciones de las discusiones anteriores son propuestas por evaluar, no requisitos. Las fuentes SRC-0001–SRC-0003 son literatura primaria localizada sobre teorías de roles, pero aún no se han leído críticamente y no validan por sí solas las decisiones o conversaciones históricas.
 
-**Pendiente:** cotejar transcripciones o documentos originales si se incorporan al espacio de trabajo; identificar versiones y citas oficiales para los estándares y sistemas mencionados; completar la lectura primaria antes de formular hallazgos teóricos. El issue remoto continúa pendiente de apertura.
+**Pendiente:** cotejar transcripciones o documentos originales si se incorporan al espacio de trabajo; identificar versiones y citas oficiales para los estándares y sistemas mencionados; completar la lectura primaria antes de formular hallazgos teóricos.
 
-Referencia de seguimiento: PR-01. El borrador remoto queda pendiente de incorporación al índice cuando se confirme la publicación bajo la cuenta del investigador.
+Seguimiento vigente en [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4).

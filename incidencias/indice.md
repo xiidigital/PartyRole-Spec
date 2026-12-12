@@ -16,9 +16,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 | ID local | Tema | Estado | Issue GitHub | Responsable | Actualizado | Próxima acción / bloqueo |
 |---|---|---|---|---|---|---|
-| PR-01 | Consolidación de antecedentes | Síntesis documental consolidada; recuperación primaria incompleta; issue remoto pendiente | — | Investigador | 2026-12-12 | Cotejar transcripciones y especificación de julio si se recuperan. El autor/committer Git efectivo requiere aclaración antes de commit; véanse `STATUS.md` y la bitácora. Referencias: `00-proyecto/antecedentes.md`, `00-proyecto/discusiones-previas.md`, `registro-investigacion/bitacora-sesiones.md`, SRC-0001–SRC-0003. |
-| PR-02 | Protocolo metodológico | Borrador local; issue remoto pendiente | — | Investigador | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
-| PR-03 | Fundamentos y teoría de roles | Borrador local; issue remoto pendiente | — | Investigador | 2026-12-12 | Leer fuentes semilla; solicitar textos restringidos cuando se necesiten. |
+| PR-01 | Consolidación de antecedentes | Síntesis disponible | [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | César Benjamín | 2026-12-12 | Cotejar originales de marzo a noviembre y especificación de julio cuando se recuperen. |
+| PR-02 | Protocolo metodológico | Versión 1.0 en piloto | [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | César Benjamín | 2026-12-12 | Repetir S-0005 y S-0006 tras HTTP 403 y contrastar las guías. |
+| PR-03 | Fundamentos y teoría de roles | Acceso pendiente | [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | César Benjamín | 2026-12-12 | Recuperar SRC-0001 a SRC-0003 para lectura primaria. |
+| OPS-01 | Planificación de iteraciones | Acceso pendiente | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](../CALENDARIO.md). |
 | PR-04 | Ontologías fundacionales | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
 | PR-05 | Modelos empresariales y estándares | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
 | PR-06 | Ontologías semánticas y modelos sectoriales | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar la investigación. |
@@ -26,10 +27,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 | PR-08 | Implementaciones existentes | Aún no iniciado | — | Por asignar | — | Abrir issue antes de iniciar el análisis. |
 | PR-09 | Convención de nombres de archivos canónicos | Corrección local completada; issue remoto pendiente | — | Investigador | 2026-12-12 | Abrir el issue cuando se pueda confirmar la atribución a la cuenta del usuario. |
 
-## Borradores locales pendientes de publicar
+## Antecedentes locales de las incidencias
 
 - [PR-01 — Consolidar antecedentes](borradores/PR-01-antecedentes.md)
 - [PR-02 — Refinar protocolo](borradores/PR-02-protocolo.md)
 - [PR-03 — Analizar teoría de roles](borradores/PR-03-teoria-de-roles.md)
 
-Estos borradores no son issues de GitHub ni generan números remotos. La publicación queda pendiente hasta comprobar que la cuenta conectada es la del usuario.
+El registro maestro enlaza las discusiones vigentes.
