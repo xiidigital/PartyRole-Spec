@@ -38,3 +38,7 @@ La especificación de implementación del 2026-07-12 permite precisar las distin
 ## Cotejo parcial de noviembre
 
 El [registro por fecha y afirmación](../../00-proyecto/discusiones-previas.md#cotejo-noviembre) distingue las hipótesis de la propuesta 0.5 del 11 de noviembre y el papel opcional de Arches discutido el día 14. [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4) mantiene pendientes las atribuciones restantes.
+
+## Cotejo de marzo–mayo
+
+La [cronología de marzo–mayo](../../00-proyecto/discusiones-previas.md#cotejo-marzo-mayo) fecha las opciones de diseño y delimita qué atribuciones siguen pendientes. Se propone consolidar el registro de los pasajes disponibles. El cotejo de las discrepancias restantes continúa en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).

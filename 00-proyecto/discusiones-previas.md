@@ -1,12 +1,25 @@
 # Antecedentes de discusión
 
-Este registro distingue la orientación metodológica vigente de las propuestas exploratorias anteriores. La reconstrucción histórica combina notas retrospectivas con cotejos acotados del diseño de julio y de dos discusiones de noviembre; por ello, las atribuciones y fechas se presentan con el grado de certeza que permiten esos registros.
+Este registro distingue la orientación metodológica vigente de las propuestas exploratorias anteriores. La reconstrucción histórica combina notas retrospectivas con cotejos acotados de marzo–mayo, julio y noviembre; por ello, las atribuciones y fechas se presentan con el grado de certeza que permiten esos registros.
 
 ## 2026-03 a 2026-05 — Búsqueda de un modelo general
 
 La bitácora retrospectiva del 2026-12-12 sitúa en este periodo la exploración de un modelo Party para CRM, ERP y sistemas de gestión pública. Resume el interés por representar una misma entidad como cliente, proveedor, contratista, funcionario o ciudadano, sin atar el concepto a identificadores nacionales como RFC o CURP; también registra las propuestas de separar Party de User, Identity y Account y permitir varios roles simultáneos. No se conservaron en el repositorio las conversaciones originales ni sus marcas de fecha; estas formulaciones se atribuyen a la síntesis retrospectiva, no a transcripciones cotejadas.
 
 La misma síntesis enumera OASIS Open-edi, UN/CEFACT CCTS y UBL, ISO 20022, OMG ARTS Operational Data Model y TM Forum SID como materiales discutidos; señala que recomendaciones diferentes entre conversaciones generaron confusión. Odoo y ERPNext aparecen como referentes considerados. No hay en el corpus actual análisis de fuentes primarias que permita validar esas propuestas ni establecer que alguna selección se consolidara. Ninguna recibe prioridad por haber aparecido en la exploración.
+
+<a id="cotejo-marzo-mayo"></a>
+
+### Cotejo de marzo a mayo de 2026
+
+| Fecha del antecedente | Propuesta o pregunta corroborada | Alcance de la atribución |
+|---|---|---|
+| 11 de marzo | Ante la pregunta por una librería enchufable, se propuso una aplicación Django reutilizable que separara Party, Person, Organization, PartyRole, dirección y contacto. | Se documenta una opción de diseño. La madurez de los paquetes disponibles requiere una evaluación independiente. |
+| 12 de marzo, Ciudad de México (13 de marzo, 03:57 UTC) | Se discutió cómo localizar Open-edi y su pertinencia para estudiar roles de participantes e intercambios entre organizaciones. | Quedan sin verificar la genealogía o equivalencia técnica con ebXML y la fecha de la arquitectura completa. |
+| 23 de abril y 1 de mayo, Ciudad de México (24 de abril, 00:57 UTC y 2 de mayo, 03:30 UTC, respectivamente) | La propuesta genérica en Django distinguía identidad, tipo, rol y asignación. Preveía identificadores y contactos extensibles, direcciones desacopladas y roles simultáneos. ARTS ODM y modelos IBM figuraban como referentes candidatos. | Estas fechas respaldan la simultaneidad ya mencionada en la reconstrucción. Siguen sin corroborarse una conversación del 15 de abril y una decisión de independencia respecto de UBL en esa fecha. |
+| 23 de mayo, 06:17 UTC | Para CRM, ERP y gobierno se recomendó TM Forum SID para el modelo interno y UBL únicamente para el intercambio documental. | La recomendación pertenece a ese escenario y fecha. El cotejo deja sin determinar cualquier decisión sobre IAM o Keycloak. |
+
+**Cierre documental propuesto.** Para los pasajes disponibles se cumple el criterio de registrar fecha, propuesta y límite de atribución. La cronología puede darse por consolidada con ese alcance. En [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4) queda pendiente localizar y cotejar las atribuciones restantes, entre ellas las de abril indicadas en la tabla, los detalles de julio y las hipótesis restantes de noviembre. El contraste técnico de estándares corresponde a investigación posterior con fuentes propias. [Procedencia](#seguimiento-pr-01).
 
 ## 2026-07 — Especificación preliminar de implementación
 
@@ -17,7 +30,7 @@ El cotejo de la especificación de implementación del **12 de julio de 2026** p
 | Punto de la síntesis publicada | Resultado del cotejo de julio |
 |---|---|
 | Diseño Django y separación entre la parte, sus roles, usuarios y tenants | Corroborado. La propuesta distinguía Party de PartyRole, User y Tenant. Su alcance era una implementación en Django. |
-| Asignaciones de rol y simultaneidad | La síntesis de julio ya mencionaba las asignaciones. El cotejo precisa que eran contextuales, tenían vigencia temporal y admitían varios roles simultáneos. Esto acredita la propuesta en julio; su atribución a marzo–mayo sigue pendiente. |
+| Asignaciones de rol y simultaneidad | La síntesis de julio ya mencionaba las asignaciones. El cotejo precisa que eran contextuales, tenían vigencia temporal y admitían varios roles simultáneos. El [cotejo de abril y mayo](#cotejo-marzo-mayo) también respalda la simultaneidad en esas fechas. |
 | Referentes mencionados en la reconstrucción previa | Para este diseño, TM Forum SID tenía prioridad. ARTS ODM servía de apoyo estructural, UN/CEFACT CCTS de apoyo semántico y Open-edi orientaba los escenarios de actor, rol y transacción. REA se reservaba para módulos futuros. Esta jerarquía corresponde a julio. |
 | Relaciones, identificaciones, contactos, direcciones, procedencia y ejecución por fases | La nota retrospectiva atribuye estos detalles al diseño. Quedan pendientes de cotejo específico. |
 
@@ -70,11 +83,12 @@ En cambio, las listas de clases, atributos, patrones, estándares y productos de
 
 | Material | Procedencia disponible | Alcance probatorio | Vacío |
 |---|---|---|---|
-| Síntesis de conversaciones de marzo–mayo, julio y noviembre de 2026 | Bitácora de sesiones, entrada «Consolidación de antecedentes y criterio editorial», 2026-12-12; incorporada en el commit `d529d9b` | Fuente interna secundaria que documenta los antecedentes recuperados y resume propuestas | No están las transcripciones, fechas y participantes por intercambio ni enlaces a mensajes originales; el cotejo de julio se delimita en la fila siguiente |
+| Síntesis de conversaciones de marzo–mayo, julio y noviembre de 2026 | Bitácora de sesiones, entrada «Consolidación de antecedentes y criterio editorial», 2026-12-12; incorporada en el commit `d529d9b` | Fuente interna secundaria que documenta los antecedentes recuperados y resume propuestas | No están las transcripciones, fechas y participantes por intercambio ni enlaces a mensajes originales; los cotejos por periodo se delimitan a continuación |
+| Propuestas de marzo–mayo | Antecedentes de diseño | [Cuatro pasajes cotejados](#cotejo-marzo-mayo) | Atribuciones restantes y evaluación independiente pendientes |
 | Diseño del 2026-07-12 | Especificación de implementación | [Cotejo de julio](#cotejo-julio) sobre tecnología, roles y referentes del diseño | Los demás detalles y las conversaciones del periodo siguen pendientes |
 | Discusiones del 11 y 14 de noviembre | Antecedentes de diseño | [Cotejo por fecha y afirmación](#cotejo-noviembre) | Otras atribuciones y evaluación externa pendientes |
 | Replanteamiento del 2026-12-12 | Bitácora de sesiones, misma entrada; documentos vigentes `00-proyecto/antecedentes.md`, `00-proyecto/preguntas-investigacion.md` y `01-protocolo-investigacion/protocolo-investigacion.md` | La bitácora permite reconstruir la corrección de alcance; los documentos del repositorio registran las decisiones metodológicas actuales | Sin transcripción no es posible citar literalmente ni reconstruir todos los intercambios |
 | Exploración conceptual de roles | Fuentes SRC-0001 a SRC-0003; metadatos y nivel de lectura en `02-bibliografia/registro-fuentes.md` | Bibliografía primaria localizada que puede fundamentar el análisis conceptual una vez leída; no acredita por sí misma lo dicho en conversaciones | Los textos completos todavía no se han leído críticamente; no sostienen conclusiones de síntesis |
 | Estándares y sistemas mencionados en etapas tempranas | Lista retrospectiva en esta nota | Evidencia de que fueron registrados como temas a explorar, no de sus contenidos, versiones o pertinencia | Faltan citas, versiones, fuentes oficiales y evaluación documental de cada material |
 
-El repositorio conserva una reconstrucción suficiente para delimitar la investigación y evitar tratar diseños preliminares como requisitos. No conserva material primario suficiente para una historia exhaustiva de las conversaciones. Si aparecen exportaciones o documentos originales, PR-01 deberá cotejar fechas, atribuciones, formulaciones y versiones, corregir esta síntesis y añadir referencias verificables. Fuera de los cotejos delimitados de julio y noviembre, la reconstrucción de marzo–noviembre conserva su carácter retrospectivo.
+El repositorio conserva una reconstrucción suficiente para delimitar la investigación y evitar tratar diseños preliminares como requisitos. No conserva material primario suficiente para una historia exhaustiva de las conversaciones. Si aparecen exportaciones o documentos originales, PR-01 deberá cotejar fechas, atribuciones, formulaciones y versiones, corregir esta síntesis y añadir referencias verificables. Fuera de los cotejos delimitados de marzo–mayo, julio y noviembre, la reconstrucción de marzo–noviembre conserva su carácter retrospectivo.
