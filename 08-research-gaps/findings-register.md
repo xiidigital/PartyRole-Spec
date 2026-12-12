@@ -1,0 +1,19 @@
+# Registro de hallazgos
+
+Los hallazgos están numerados y versionados. Ninguno se considera resultado definitivo hasta completar lectura primaria y trazabilidad.
+
+## F-0001 — Pluralidad de interpretaciones de “rol”
+
+- **Estado:** provisional; indicio de literatura, no síntesis cerrada.
+- **Base observada:** Steimann (2000) aborda propiedades del concepto y mediación entre relación y participantes; Masolo et al. (2004) consideran roles sociales reificados y descripciones; Toyoshima (2021) distingue posición, especificación y potencial.
+- **Interpretación preliminar:** la palabra “rol” cubre compromisos conceptuales no necesariamente equivalentes. Comparar modelos exige explicitar qué faceta o entidad designa cada uno.
+- **Pendiente:** leer textos completos, extraer definiciones y contrastar fuentes históricas citadas.
+- **Relacionado:** RQ03, RQ04, RQ06.
+
+## F-0002 — Mapeo y revisión sistemática tienen objetivos distintos
+
+- **Estado:** respaldado a nivel de resumen metodológico; verificar texto completo.
+- **Base observada:** Petersen et al. (2015) describe SMS como estructura/clasificación de un área y SLR como síntesis de evidencia.
+- **Consecuencia metodológica:** el proyecto requiere un mapeo inicial y análisis crítico focalizado; no llamar SLR a toda la investigación sin un procedimiento de síntesis adecuado.
+- **Pendiente:** leer guías de 2008/2015 y establecer criterios operativos específicos para este campo interdisciplinario.
+- **Relacionado:** protocolo, RQ01.

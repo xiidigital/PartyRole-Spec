@@ -1,0 +1,15 @@
+# Registro de fuentes — corpus semilla
+
+Este registro inicial no es un corpus exhaustivo ni el resultado de cribado formal. Los estados distinguen metadatos verificados de lectura completa.
+
+| ID | Referencia abreviada | Tipo | Estado / evidencia inicial | Relevancia |
+|---|---|---|---|---|
+| SRC-0001 | Steimann (2000), “On the Representation of Roles in Object-Oriented and Conceptual Modelling” | Artículo revisado por pares | Metadatos confirmados por editorial y página institucional; texto completo localizado en PDF institucional, pendiente lectura crítica | Examina propiedades del rol y su función como intermediario entre relaciones y participantes. |
+| SRC-0002 | Masolo et al. (2004), “Social Roles and their Descriptions” | Artículo de conferencia KR 2004 | Registro institucional y PDF primario localizados; lectura pendiente | Trata roles sociales reificados y descripciones/convenciones que los definen. |
+| SRC-0003 | Toyoshima (2021), “Roles and their Three Facets: A Foundational Perspective” | Artículo revisado por pares | Metadatos y resumen editorial verificados; PDF editorial localizado; lectura completa pendiente | Distingue facetas de posición, especificación y potencial del rol. |
+| SRC-0004 | Petersen, Feldt, Mujtaba y Mattsson (2008), “Systematic Mapping Studies in Software Engineering” | Método | DOI y registro de publicación localizados; lectura pendiente | Fuente metodológica para SMS. |
+| SRC-0005 | Petersen, Vakkalanka y Kuzniarz (2015), “Guidelines for Conducting Systematic Mapping Studies in Software Engineering: An Update” | Artículo metodológico | Editorial y DOI confirmados; resumen consultado; lectura completa pendiente | Actualización de guía; distingue mapeo (estructura/clasificación) de síntesis de evidencia propia de SLR. |
+
+## Límites de evidencia
+
+Las afirmaciones de esta tabla son descripciones de alcance observadas en registros editoriales/institucionales y resultados accesibles, no fichas de lectura completa. Antes de incorporarlas a una síntesis, confirmar en los textos primarios y anotar páginas/secciones.
