@@ -6,18 +6,20 @@ Fecha de actualización: 2026-12-12
 
 **Fase 0 — en curso.** Se creó la base documental y un protocolo inicial. Se localizaron fuentes primarias para una primera lectura sobre teoría de roles y se verificaron datos bibliográficos preliminares. No se ha ejecutado una revisión sistemática ni se ha evaluado exhaustivamente el corpus.
 
+La trazabilidad externa vive en el [índice de issues](issues/README.md). Esta tabla es la vista de situación: cada línea debe apuntar a un issue de GitHub; si todavía no se creó, aparece como pendiente de apertura y enlaza al borrador local. No se inventan números de issue.
+
 ## Líneas
 
-| Línea | Estado | Nota |
-|---|---|---|
-| Antecedentes del proyecto | Inicial | Antecedentes conversacionales pendientes de recuperación detallada. |
-| Protocolo y metodología | Borrador | Debe revisarse y congelarse antes del cribado formal. |
-| Teoría de roles | Exploración inicial | Steimann, Masolo et al. y Toyoshima localizados; análisis completos pendientes. |
-| Ontologías fundacionales | No iniciada | UFO, DOLCE, BFO, GFO, OntoClean, BORO, DnS y SUMO. |
-| Modelos empresariales y estándares | No iniciada | Verificar versiones, alcance y acceso a fuentes normativas. |
-| Ontologías semánticas y modelos sectoriales | No iniciada | Inventario semilla pendiente de búsqueda. |
-| Implementaciones | No iniciada | Analizar como evidencia de materialización, no como recomendación tecnológica. |
-| Síntesis / marco teórico / implementación | No iniciada | Condicionadas a resultados de investigación. |
+| Línea de trabajo | Estado | Issue trazable | Última actualización | Siguiente paso / bloqueo |
+|---|---|---|---|---|
+| Consolidación de antecedentes | Pendiente | [PR-01 — borrador local](issues/drafts/PR-01-antecedentes.md); falta emitir issue remoto | 2026-12-12 | Recuperar conversaciones/documentos previos y registrar fuentes. |
+| Protocolo y metodología | Borrador | [PR-02 — borrador local](issues/drafts/PR-02-protocolo.md); falta emitir issue remoto | 2026-12-12 | Refinar y fechar versión 1.0 antes del cribado. |
+| Teoría de roles | Exploración inicial | [PR-03 — borrador local](issues/drafts/PR-03-teoria-de-roles.md); falta emitir issue remoto | 2026-12-12 | Leer textos completos de SRC-0001, SRC-0002 y SRC-0003; ver [registro de fuentes](02-bibliography/source-register.md). |
+| Ontologías fundacionales | No iniciada | Por abrir; agrupada en [índice](issues/README.md) | 2026-12-12 | Crear issue propio cuando inicie esta línea. |
+| Modelos empresariales y estándares | No iniciada | Por abrir; agrupada en [índice](issues/README.md) | 2026-12-12 | Verificar versiones, alcance y acceso normativo. |
+| Ontologías semánticas y modelos sectoriales | No iniciada | Por abrir; agrupada en [índice](issues/README.md) | 2026-12-12 | Crear issue antes de iniciar búsquedas sustantivas. |
+| Implementaciones como evidencia | No iniciada | Por abrir; agrupada en [índice](issues/README.md) | 2026-12-12 | Analizar como evidencia conceptual, no como recomendación tecnológica. |
+| Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](issues/README.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |
 
 ## Archivos creados
 
@@ -25,6 +27,8 @@ Fecha de actualización: 2026-12-12
 - Protocolo, preguntas, registro semilla, fichas iniciales y bitácora.
 - Estructura local `ref/pub/` y `ref/priv/`; `ref/priv/` está excluido de Git.
 - Flujo de issues y comentarios documentado; creado `CHANGELOG.md` como resumen general y plantilla de issue.
+- Convención lingüística actualizada: títulos, encabezados y documentación del proyecto en español; se conservan nombres propios y términos técnicos necesarios. Las acciones remotas deben ejecutarse solo bajo la cuenta del usuario.
+- Índice de issues y borradores locales preparados para las tres líneas de trabajo activas; todavía no hay referencias GitHub verificadas.
 
 ## Limitaciones
 
@@ -34,8 +38,4 @@ Fecha de actualización: 2026-12-12
 
 ## Siguiente trabajo
 
-1. Recuperar las conversaciones y documentos previos relacionados con PartyRole.
-2. Refinar y fechar la versión 1.0 del protocolo antes de iniciar selección formal.
-3. Obtener y leer textos completos de las fuentes semilla, comenzando por Steimann, Masolo et al. y Toyoshima.
-4. Ampliar genealogía y snowballing; verificar cada referencia mediante fuente primaria.
-5. Construir el registro de búsquedas y el esquema de extracción antes de ampliar el corpus.
+Las acciones están asignadas a PR-01–PR-03 en la tabla de líneas y en [issues/README.md](issues/README.md). El orden es: (1) consolidar antecedentes; (2) cerrar el protocolo 1.0 antes del cribado; (3) analizar fuentes semilla, solicitando al usuario los textos restringidos cuando sean necesarios. Después, ampliar genealogía/snowballing con registro reproducible. No iniciar nuevas líneas sin su issue correspondiente.

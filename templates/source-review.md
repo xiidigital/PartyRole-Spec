@@ -1,18 +1,18 @@
-# Source review template
+# Plantilla de análisis de fuentes
 
-## Identification
+## Identificación
 - Source ID:
 - Complete citation / DOI / canonical URL:
 - Version, date, source type:
 - Access date and access level (metadata / abstract / partial / full):
 - Related RQ / model IDs:
 
-## Context and claim
+## Contexto y planteamiento
 - Problem, purpose and scope:
 - Historical/intellectual antecedents:
 - Method or formalism:
 
-## Conceptual extraction
+## Extracción conceptual
 - Terms and source definitions (with page/section):
 - Entities/categories and relations:
 - Identity, individuation and persistence:
@@ -21,17 +21,17 @@
 - Constraints, axioms and assumptions:
 - Evidence/validation and interoperability claims:
 
-## Critical assessment
+## Evaluación crítica
 - Capabilities supported by source:
 - Limitations stated by source:
 - Limitations inferred by reviewer:
 - Conflicts / correspondences with other sources:
 - Open questions and possible reusable ideas:
 
-## Evidence ledger
-| Claim | Kind (source claim / interpretation / inference / hypothesis) | Exact location | RQ | Confidence / limitation |
+## Registro de evidencia
+| Afirmación | Tipo (afirmación de fuente / interpretación / inferencia / hipótesis) | Ubicación exacta | RQ | Confianza / limitación |
 |---|---|---|---|---|
 
-## Review status
-- Next action:
-- Reviewer/date:
+## Estado del análisis
+- Siguiente acción:
+- Persona revisora/fecha:

@@ -23,7 +23,7 @@ La investigación está en **Fase 0: consolidación y protocolo**. El repositori
 - [Registro de fuentes](02-bibliography/source-register.md)
 - [Hallazgos preliminares](08-research-gaps/findings-register.md)
 - [Bitácora de investigación](research-log/session-log.md)
-- [Changelog general](CHANGELOG.md)
+- [Registro general de cambios](CHANGELOG.md)
 - [Plantilla para issues](templates/issue-template.md)
 
 ## Textos de referencia
@@ -32,8 +32,8 @@ Las copias de fuentes públicas se guardan en `ref/pub/`. Los textos completos d
 
 ## Seguimiento del trabajo
 
-Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El changelog resume hitos consolidados y no reemplaza los issues.
+Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El [índice de issues](issues/README.md) conecta cada tema con su referencia remota o borrador, y `STATUS.md` muestra la situación actual y siguiente acción por línea. El registro general de cambios resume hitos consolidados y no reemplaza los issues.
 
-## Convenciones
+## Idioma y convenciones de escritura
 
-Documentación en español; identificadores, nombres de archivo y rutas en inglés. Fechas ISO 8601. Las citas bibliográficas completas se mantienen en `02-bibliography/references.bib` y las fuentes consultadas en `02-bibliography/sources.csv`.
+El proyecto, la investigación, los documentos, sus títulos, encabezados, tablas y explicaciones se redactan en español. Se conservan en inglés los nombres propios, títulos bibliográficos originales, términos técnicos cuya traducción reduzca precisión, identificadores estables, estándares, nombres oficiales de tecnologías y la nomenclatura de una eventual implementación internacional. Los nombres de rutas y archivos actuales son identificadores de organización heredados; los títulos visibles dentro de los documentos van en español. Fechas ISO 8601. Las citas bibliográficas completas se mantienen en `02-bibliography/references.bib` y las fuentes consultadas en `02-bibliography/sources.csv`.
