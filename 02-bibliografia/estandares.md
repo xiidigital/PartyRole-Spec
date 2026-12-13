@@ -13,7 +13,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 | Fuente | Localizador | Evidencia | Límite o comprobación |
 |---|---|---|---|
 | [SRC-0015 · OMG · Logical 07000 - Core Customer Entities](https://www.omg.org/retail-depository/arts-odm-73/logical_07000.htm) | ARTS ODM, vista 7.0/7.1 en repositorio 7.3 · Subject Area Concepts | Party representa persona u organización. PartyRole caracteriza su interacción con el minorista. | No generalizar el punto de vista del minorista a toda relación. |
-| [SRC-0027 · OMG · Commons Ontology Library](https://www.omg.org/spec/Commons) | 1.3 · Normative Machine Readable Documents | Enumera PartiesAndSituations en RDF y TTL. | Falta contrastar axiomas con ARTS. |
+| [SRC-0027 · OMG · Commons Ontology Library](https://www.omg.org/spec/Commons) | 1.3 · Normative Machine Readable Documents | Enumera PartiesAndSituations en RDF y TTL. | [Prueba de situaciones](commons.md#prueba-reproducible). |
 | [SRC-0016 · TM Forum · Party ABE](https://www.tmforum.org/Browsable_HTML_SID_R20.0/content/_3E3F0EC000E93D812BC602C5-content.html) | SID R20.0 · Common Domain, Party ABE | Incluye individuo, organización y unidad organizativa. Considera roles directos e indirectos respecto de la empresa. | Verificar en otra edición si la unidad conserva identidad propia. |
 | [SRC-0028 · TM Forum · Information Framework (SID) Excel Format v26.0 (GB922)](https://www.tmforum.org/resources/reference/information-framework-sid-excel-format-v26-0-gb922/) | Descripción del activo | La ficha rotula v26.0 y describe un anexo de Release 25.5. | Resolver la edición contra el modelo antes de trasladar lo visto en R20. |
 | [SRC-0017 · TM Forum · Open API Directory](https://www.tmforum.org/open-digital-architecture/open-apis) | Directorio · TMF632 y TMF669 | El catálogo distingue gestión de partes y de roles, con v4 y v5. | Solo catálogo. Las cardinalidades requieren cotejar los contratos de API. |
@@ -70,7 +70,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 ## Cobertura pendiente
 
-- Recuperar el modelo de SID y contratos TMF632/TMF669, inspeccionar PartiesAndSituations y verificar claves y renovaciones en los productos. Extender el contraste a Odoo y ERPNext.
+- Confirmar la edición del modelo SID y verificar claves y renovaciones en los productos. Extender el contraste a Odoo y ERPNext.
 - Examinar las familias OMG SBVR y UML, FIBO, ArchiMate, REA, OASIS UBL y ebXML completos, UN/CEFACT CCL y Cross Industry Invoice, ISO 20022 por mensaje y UN/EDIFACT por directorio. Distinguir versiones históricas de ediciones vigentes.
 - Ampliar la comparación semántica con W3C OWL, SKOS, OWL-Time y SHACL como instrumentos de expresión, FOAF y Schema.org como vocabularios separados, y SEMIC Core Person y Core Business. Examinar Arches como plataforma. Contrastar autorización con RBAC, ABAC y XACML.
 - Para cada familia registrar emisor, versión, estatus, unidad de análisis, evidencia localizada y contraejemplo. Marcar exclusiones razonadas, restricciones de acceso y solapamientos. Mantener abierto el mapa mientras queden familias sin decisión. La selección de un referente preferente queda fuera de este bloque.
@@ -78,3 +78,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · Dos episodios en ORG, PROV-O, UBL y Peppol](episodios.md#caso-y-criterio).
 
 [PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).
+
+[PR-10 · OMG Commons 1.3 y la identidad de una situación](commons.md).
