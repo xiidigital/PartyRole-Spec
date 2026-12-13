@@ -138,3 +138,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · Rastreo retrospectivo de PR-03
 
 [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [14 obras identificadas](../02-bibliografia/rastreo-semillas.md#referencias) en los pasajes delimitados. Ninguna disponible para cotejo bilateral. Sin consulta externa ni altas en el piloto.
+
+## 2026-12-13 · Contraste dirigido de PR-03
+
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [SRC-0011 a SRC-0014](../02-bibliografia/complementos.md). Se distinguieron capacidad y ejercicio, dependencia del portador y persistencia de posiciones. Sin altas en el piloto. Los 14 originales del rastreo siguen pendientes.
