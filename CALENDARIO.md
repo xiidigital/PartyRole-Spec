@@ -6,7 +6,7 @@
 
 [Importar las revisiones](revisiones.ics) · [Hitos de GitHub](https://github.com/xiidigital/PartyRole-Spec/milestones) · [Seguimiento](incidencias/indice.md)
 
-En [Track](README.md#track) (requiere acceso), consultar la [iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1), la [siguiente](https://github.com/orgs/xiidigital/projects/1/views/2) y la [hoja de ruta de incidencias planificadas](https://github.com/orgs/xiidigital/projects/1/views/4). La [incidencia de seguimiento](https://github.com/xiidigital/PartyRole-Spec/issues/5) documenta la conciliación.
+En [Track](README.md#track) (lectura pública y edición solo para personas autorizadas), consultar la [iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1), la [siguiente](https://github.com/orgs/xiidigital/projects/1/views/2) y la [hoja de ruta de incidencias planificadas](https://github.com/orgs/xiidigital/projects/1/views/4). La [incidencia de seguimiento](https://github.com/xiidigital/PartyRole-Spec/issues/5) documenta la conciliación.
 
 Las fechas son objetivos de revisión en Ciudad de México. El trabajo puede adelantarse según la disponibilidad de evidencia. Responsable de las dos iteraciones, César Benjamín.
 
@@ -19,7 +19,7 @@ Cada bloque comienza con una incidencia identificada por PR-NN para investigaci�
 
 ## Cronología real
 
-La [vista Cronología real](https://github.com/orgs/xiidigital/projects/1/views/7) requiere acceso. Al 13 de diciembre de 2026, el cotejo del tablero y el recuento independiente de [incidencias](https://github.com/xiidigital/PartyRole-Spec/issues?q=is%3Aissue) y [PR](https://github.com/xiidigital/PartyRole-Spec/pulls?q=is%3Apr) hasta el #62 cubren 12 incidencias y 50 PR fusionados. I01 agrupa #2, #5, #7 y #14. I02 agrupa #3, #4, #8, #9, #10, #12 y #13. [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) permanece abierta sin iteración asignada.
+La [vista Cronología real](https://github.com/orgs/xiidigital/projects/1/views/7) es pública. Al 13 de diciembre de 2026, el cotejo del tablero y el recuento independiente de [incidencias](https://github.com/xiidigital/PartyRole-Spec/issues?q=is%3Aissue) y [PR](https://github.com/xiidigital/PartyRole-Spec/pulls?q=is%3Apr) hasta el #62 cubren 12 incidencias y 50 PR fusionados. I01 agrupa #2, #5, #7 y #14. I02 agrupa #3, #4, #8, #9, #10, #12 y #13. [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) permanece abierta sin iteración asignada.
 
 ```mermaid
 flowchart LR

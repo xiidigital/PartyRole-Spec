@@ -8,7 +8,7 @@ Fecha de actualización: 2026-12-13
 
 La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md). Cada línea de trabajo remite a una discusión externa o, mientras esta no esté abierta, a su borrador local.
 
-Para coordinar el trabajo, consultar [Track](README.md#track) con acceso al proyecto · [Iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1) · [Asignaciones abiertas](https://github.com/orgs/xiidigital/projects/1/views/6) · [PR abiertos y revisores registrados](https://github.com/orgs/xiidigital/projects/1/views/5). [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) sigue activa sin iteración asignada.
+Para coordinar el trabajo, consultar [Track](README.md#track) (lectura pública y edición solo para personas autorizadas) · [Iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1) · [Asignaciones abiertas](https://github.com/orgs/xiidigital/projects/1/views/6) · [PR abiertos y revisores registrados](https://github.com/orgs/xiidigital/projects/1/views/5). [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) sigue activa sin iteración asignada.
 
 ## Líneas
 
