@@ -198,3 +198,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y facturación
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/facturas.md#prueba-manual). S-0139–0147. Lectura del subconjunto XSD CII, del diccionario UBL 2.4 CS01 y de reglas europeas para CII y UBL 2.1. No se comprobó equivalencia con CCL.
+
+## 2026-12-13 · PR-10 y cobro por terceros
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Ensayo](../02-bibliografia/cobro.md#ensayo-reproducible). S-0148–0149. Las dos transformaciones detectaron la omisión de cuenta para 30 y 58 con diagnósticos distintos. Los fragmentos tienen errores de base.
