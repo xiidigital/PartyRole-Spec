@@ -93,3 +93,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [SRC-0115 y SRC-0116 · LADM](ladm.md#evidencia-y-edición).
 
 [SRC-0033 y SRC-0117–0119 · FHIR R5](fhir.md#alcance-de-cada-periodo).
+
+[PR-10 · Relevo, SRC-0009 y SRC-0023](relevo.md#evidencia-por-artefacto).

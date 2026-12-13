@@ -50,3 +50,5 @@ La prueba identifica qué información se pierde al cambiar de representación. 
 [PR-10 · Intervalos y validación con OWL-Time y SHACL](tiempo.md#ensayo-ejecutado).
 
 [Matriz PR-10 · continuidad y episodios](matriz-contrastes.md#dos-episodios).
+
+[PR-10 · Relevo, SRC-0009 y SRC-0023](relevo.md#evidencia-por-artefacto).
