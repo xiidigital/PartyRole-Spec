@@ -299,3 +299,13 @@ flowchart LR
   P[Solo id] -->|Obligación heredada| F[Falla]
   P -->|Obligación eliminada| A[Pasa]
 ```
+
+## 2026-12-13 · PR-10 y tipos de referencia
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0239](../02-bibliografia/asignaciones.md#tipo-de-referencia-y-tipo-referido). Dos controles de documento y diez de cuerpos sintéticos.
+
+```mermaid
+flowchart LR
+  A[Diez casos] --> B[Siete pasan estructura]
+  B --> C[Cinco pasan también la regla local]
+```
