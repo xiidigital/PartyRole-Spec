@@ -95,3 +95,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [SRC-0033 y SRC-0117–0119 · FHIR R5](fhir.md#alcance-de-cada-periodo).
 
 [PR-10 · Relevo, SRC-0009 y SRC-0023](relevo.md#evidencia-por-artefacto).
+
+[PR-10 · Proveedor y destinos, SRC-0008 y SRC-0120](proveedor.md#seis-controles).

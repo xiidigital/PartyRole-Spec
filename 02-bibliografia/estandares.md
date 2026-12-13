@@ -70,7 +70,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 1. **Renovación.** Una organización contrata dos veces a la misma persona en el mismo papel tras una interrupción. [OFBiz E10.1–3](SRC-0010.md#evidencia-declarativa) incluye el inicio en la clave de PartyRelationship y carece de fechas en PartyRole. SRC-0020 fecha el vínculo y SRC-0021 expone vigencia de la asignación. Por ello hay que probar por separado si se conservan dos episodios al repetir el rol y qué ocurre al corregir la fecha inicial. Solo se comprobaron las claves de OFBiz.
 2. **Relevo.** [Popolo E9.1–3](SRC-0009.md#evidencia) admite cargo sin titular. SRC-0023 permite fechar la membresía. [Control de Post, holds y heldBy frente a los esquemas Popolo](relevo.md#resultados). La vacancia exige justificar cobertura.
-3. **Proveedor.** [OCDS](SRC-0008.md) distingue referencias y partes. SRC-0022 contextualiza funciones documentales y SRC-0037 exige un destino electrónico en el perfil consultado. Probar una misma persona jurídica con dos direcciones de entrega antes de equiparar identificadores.
+3. **Proveedor.** [OCDS](SRC-0008.md) distingue referencias y partes. SRC-0022 contextualiza funciones documentales y SRC-0037 exige un destino electrónico en el perfil consultado. [SRC-0120 · Dos destinos por partidas y controles de referencia](proveedor.md#seis-controles).
 
 ## Cobertura pendiente
 

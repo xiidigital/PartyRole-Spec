@@ -238,3 +238,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y relevo
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Relevo ORG y Popolo](../02-bibliografia/relevo.md#resultados). S-0189–0194. Se ejecutaron cuatro grafos y los esquemas de cargo y membresía. Se aisló la hipótesis local de cobertura.
+
+## 2026-12-13 · PR-10 y entrega por partida
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Seis controles OCDS](../02-bibliografia/proveedor.md#seis-controles). S-0195–0200. Se distinguieron forma de la dirección y resolución del proveedor.
