@@ -37,3 +37,5 @@ El contraste utiliza NAD D.00A y distingue los identificadores de entidad, funci
 [PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).
 
 [PR-10 · Contexto y roles en pagos](pagos.md#prueba-manual).
+
+[PR-10 · Identidad, credenciales y mandato](autorizacion.md#prueba-manual).
