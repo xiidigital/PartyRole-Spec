@@ -68,6 +68,8 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 ## Pruebas comparativas
 
+[TMF669 y OpenAPI 3.0.1 · obligación heredada de @type](asignaciones.md#control-de-herencia).
+
 [FIX 4.4 EP311 · SRC-0135](fix.md#control-local) · Funciones de partes en mensajes financieros.
 
 ```mermaid

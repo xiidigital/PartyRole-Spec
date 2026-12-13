@@ -120,3 +120,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 flowchart LR
   A[Grupo 1012] --> B[Nota de unicidad en 453]
 ```
+
+[SRC-0136 · OpenAPI 3.0.1 y la composición de PartyRef](asignaciones.md#control-de-herencia).

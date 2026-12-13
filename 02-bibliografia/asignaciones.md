@@ -45,7 +45,7 @@ Para aislar las restricciones estructurales se aplicó jsonschema 4.26.0 Draft4V
 | Sustituir el inicio de B por el 1 de mayo a medianoche UTC, después por mal | La fecha posterior al fin pasa. La cadena mal falla el formato. |
 | Repetir A exactamente o sustituir solo el id de B por A | Ambos controles pasan pese a repetir el identificador. |
 
-**Límite.** Una respuesta estructuralmente admisible puede contradecir la unicidad descrita en prosa o presentar un intervalo invertido. Las pruebas no demuestran que un proveedor admita ambos episodios, mantenga el fin al aplicar el parche, conceda permisos o conserve versiones. Queda pendiente resolver los discriminadores con una herramienta independiente. La edición del SID requiere evidencia propia.
+**Límite.** Una respuesta estructuralmente admisible puede contradecir la unicidad descrita en prosa o presentar un intervalo invertido. Las pruebas no demuestran que un proveedor admita ambos episodios, mantenga el fin al aplicar el parche, conceda permisos o conserve versiones. El [control posterior](#control-de-herencia) aísla un diagnóstico del segundo motor sin completar la validación. La edición del SID requiere evidencia propia.
 
 SHA-256 de los contratos descargados desde las revisiones enlazadas.
 
@@ -55,3 +55,63 @@ SHA-256 de los contratos descargados desde las revisiones enlazadas.
 [Matriz PR-10 · identidad tras la corrección](matriz-contrastes.md#corrección-del-inicio).
 
 [Actualización de PR-10 · SID R20.0 y v22.0, SRC-0124–0127](sid.md#evidencia-de-clase) · [Límite de atribución a 25.5 y 26.0](sid.md#procedencia-de-los-informes).
+
+## Control de herencia
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Matriz](matriz-contrastes.md#dependencias-de-prueba) · [S-0238](../registro-investigacion/bitacora-busquedas.csv). Seguimiento del [PR #47](https://github.com/xiidigital/PartyRole-Spec/pull/47), 2026-12-13.
+
+**Evidencia.** [OpenAPI 3.0.1, Schema Object, composición (SRC-0136)](https://spec.openapis.org/oas/v3.0.1.html#schema-object) exige satisfacer los esquemas de `allOf` conjuntamente. En el [YAML de TMF669 5.0.0 (SRC-0045)](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4688-L4696), PartyRef declara el discriminador. EntityRef requiere id (2114–2134) y Extensible requiere @type (2649–2665). Esta última obligación también alcanza a la referencia de la parte P en A y B.
+
+```mermaid
+flowchart LR
+  P[PartyRef] -->|allOf| E[EntityRef exige id]
+  E -->|allOf| X[Extensible exige @type]
+  E -->|allOf| A[Addressable]
+```
+
+**Reproducción sin conexión.** Guardar el YAML original como TMF669, SHA-256 `bcd250ef6a3337ef063e572198da1d2c9e7aa1fdd2c0ab8eba87d9fb92dd8645`. En Node 24.22.3 con openapi-enforcer 1.23.0, la carga completa mediante `E('./TMF669',{fullResult:true})` devuelve errores de definición antes de probar instancias. Entre ellos figura la exigencia de declarar @type como obligatorio en engagedParty del cuerpo PartyRole_FVO. Para aislar el diagnóstico ejecutar este bloque CommonJS con js-yaml 4.3.3 pasando la ruta del YAML como primer argumento.
+
+```js
+const E = require('openapi-enforcer')
+const yaml = require('js-yaml')
+const fs = require('node:fs')
+async function prueba() {
+  const original = yaml.load(fs.readFileSync(process.argv[2], 'utf8'))
+  for (const caso of ['heredado','reiterado','ausente']) {
+    const schemas = {}
+    for (const k of ['PartyRef','EntityRef','Extensible','Addressable'])
+      schemas[k] = structuredClone(original.components.schemas[k])
+    if (caso === 'reiterado') schemas.PartyRef.required = ['@type']
+    if (caso === 'ausente') delete schemas.Extensible.required
+    const doc = {openapi:'3.0.1',info:{title:'Caso',version:'1'},
+      paths:{},components:{schemas}}
+    const r = await E(doc,{fullResult:true})
+    console.log(caso,String(r.error))
+  }
+}
+prueba()
+```
+
+Contrastar con PyYAML 6.0.3 y jsonschema 4.26.0, mismo argumento. Este segundo control evalúa solo estructura. Omite la selección por discriminador.
+
+```python
+import sys, yaml
+from jsonschema import Draft4Validator
+s = yaml.safe_load(open(sys.argv[1]))['components']['schemas']
+for caso in ('heredado', 'reiterado', 'ausente'):
+    from copy import deepcopy
+    t = deepcopy(s)
+    if caso == 'reiterado': t['PartyRef']['required'] = ['@type']
+    if caso == 'ausente': del t['Extensible']['required']
+    v = Draft4Validator({'components': {'schemas': t}, **t['PartyRef']})
+    print(caso, [v.is_valid(x) for x in
+                 [{'id':'P','@type':'PartyRef'}, {'id':'P'}, {'@type':'PartyRef'}]])
+```
+
+| Variante en memoria | Error de definición en PartyRef | id y @type | Solo id | Solo @type |
+|---|---|---|---|---|
+| Heredado, componentes originales | Exige @type obligatorio | Pasa | Falla | Falla |
+| Reiterado en PartyRef | Ninguno en el recorte | Pasa | Falla | Falla |
+| Ausente en Extensible | Exige @type obligatorio | Pasa | Pasa | Falla |
+
+**Interpretación.** En estos nueve controles, reiterar la obligación cambia el diagnóstico sin cambiar las tres respuestas estructurales. Eliminarla cambia la respuesta para solo id. El aviso aislado no permite concluir que falte la obligación en el contrato. La prueba localiza un problema distinto de la recursión del primer motor. Sigue pendiente validar el contrato completo con resolución de discriminadores. No se modificó el YAML ni se consultó un servicio de negocio.

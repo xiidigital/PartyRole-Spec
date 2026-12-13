@@ -289,3 +289,13 @@ flowchart LR
 flowchart LR
   A[Dos entradas iguales en un grupo] --> B[Una repetición]
 ```
+
+## 2026-12-13 · PR-10 y composición en TMF669
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0238 y nueve controles](../02-bibliografia/asignaciones.md#control-de-herencia). El diagnóstico de definición no distingue obligación heredada y ausente.
+
+```mermaid
+flowchart LR
+  P[Solo id] -->|Obligación heredada| F[Falla]
+  P -->|Obligación eliminada| A[Pasa]
+```
