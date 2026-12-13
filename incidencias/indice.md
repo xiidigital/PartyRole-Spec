@@ -2,7 +2,7 @@
 
 Este índice conecta el trabajo documental con las discusiones particulares en GitHub. `STATUS.md` es la vista dinámica de progreso; aquí se conserva el registro maestro y el vínculo entre identificador local e issue remoto.
 
-[Track](../README.md#track) requiere acceso al proyecto. Consultar [incidencias abiertas por prioridad y tamaño](https://github.com/orgs/xiidigital/projects/1/views/3) y [asignaciones abiertas](https://github.com/orgs/xiidigital/projects/1/views/6). El tamaño expresa esfuerzo relativo. Mantener `Estimate` vacío mientras falte una escala acordada y evitar conversiones a horas. [Criterio de seguimiento de OPS-01](../CALENDARIO.md#cronología-real) · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5).
+[Track](../README.md#track) es de lectura pública. Solo las personas autorizadas pueden editarlo. Consultar [incidencias abiertas por prioridad y tamaño](https://github.com/orgs/xiidigital/projects/1/views/3) y [asignaciones abiertas](https://github.com/orgs/xiidigital/projects/1/views/6). El tamaño expresa esfuerzo relativo. Mantener `Estimate` vacío mientras falte una escala acordada y evitar conversiones a horas. [Criterio de seguimiento de OPS-01](../CALENDARIO.md#cronología-real) · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5).
 
 ## Reglas de trazabilidad
 

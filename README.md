@@ -30,7 +30,7 @@ Las copias de fuentes públicas se guardan en `ref/pub/`. Los textos completos d
 
 ## Track
 
-Las vistas de Track requieren acceso al proyecto. El [calendario](CALENDARIO.md#seguimiento-ops-01) y el [índice](incidencias/indice.md) permiten consultar la planificación y las incidencias desde el repositorio.
+Cualquier persona puede consultar Track. Solo las personas autorizadas pueden editarlo. El [calendario](CALENDARIO.md#seguimiento-ops-01) y el [índice](incidencias/indice.md) permiten consultar la planificación y las incidencias desde el repositorio.
 
 - Planificar · [Iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1) · [Siguiente iteración](https://github.com/orgs/xiidigital/projects/1/views/2) · [Pendientes por prioridad y tamaño](https://github.com/orgs/xiidigital/projects/1/views/3)
 - Coordinar · [Hoja de ruta](https://github.com/orgs/xiidigital/projects/1/views/4) · [PR abiertos y revisores registrados](https://github.com/orgs/xiidigital/projects/1/views/5) · [Asignaciones abiertas](https://github.com/orgs/xiidigital/projects/1/views/6)
