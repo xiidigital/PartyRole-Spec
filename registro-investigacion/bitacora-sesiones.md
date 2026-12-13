@@ -126,3 +126,7 @@ Se precisó el [renglón pendiente de julio](../00-proyecto/discusiones-previas.
 ## 2026-12-13 — Recuperación dirigida de PR-03
 
 El [inventario](../02-bibliografia/registro-fuentes.md#recuperación-de-textos-sobre-roles) reúne seis candidatos de descarga y la obra de 2021 pendiente en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). Se conservaron SRC-0001–SRC-0003 y se añadieron SRC-0011–SRC-0014. La identificación en línea precede al control de integridad y a la lectura crítica.
+
+## 2026-12-13 — Recepción de siete textos de PR-03
+
+Se conservaron los originales y se verificó la extracción de 143 páginas. El [inventario](../02-bibliografia/registro-fuentes.md#recuperación-de-textos-sobre-roles) distingue la copia con permiso explícito. La lectura crítica sigue en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).
