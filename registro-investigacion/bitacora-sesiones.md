@@ -280,3 +280,12 @@ flowchart LR
   Total[12 incidencias] --> Plan[11 con hito]
   Total --> Libre[PR-10 sin hito]
 ```
+
+## 2026-12-13 · PR-10 y FIX
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [SRC-0135 y S-0237](../02-bibliografia/fix.md#control-local). Cuatro controles sobre ternas ficticias.
+
+```mermaid
+flowchart LR
+  A[Dos entradas iguales en un grupo] --> B[Una repetición]
+```
