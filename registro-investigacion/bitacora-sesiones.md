@@ -328,3 +328,7 @@ flowchart LR
 flowchart LR
   A[XML bien formado con P8] --> B[Cero coincidencias locales]
 ```
+
+## 2026-12-13 · PR-02 y lectura de segunda etapa
+
+[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de Biblioteca UNAM.
