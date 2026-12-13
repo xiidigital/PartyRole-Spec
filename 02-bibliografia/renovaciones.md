@@ -23,4 +23,6 @@ Se conserva el [caso de dos episodios](episodios.md#caso-y-criterio) para RQ03�
 
 En [OFBiz 24.09.09, E10.1–3](SRC-0010.md#evidencia-declarativa) el inicio forma parte de la clave de PartyRelationship. Cambiar del 1 al 2 altera la clave declarada. En contraste, la dirección del recurso de TMF669 admite formular la actualización manteniendo el id y TCA documenta una edición funcional. Ninguna de estas dos observaciones acredita una clave física equivalente a la de OFBiz.
 
-El siguiente cotejo independiente es examinar PartiesAndSituations de OMG Commons (SRC-0027) para determinar si una situación distingue dos participaciones con los mismos extremos. Continúan pendientes las pruebas de escritura que requieran instalaciones y la identificación de la edición del modelo SID.
+El cotejo de Commons se planteó para examinar PartiesAndSituations de OMG Commons (SRC-0027) para determinar si una situación distingue dos participaciones con los mismos extremos. Continúan pendientes las pruebas de escritura que requieran instalaciones y la identificación de la edición del modelo SID.
+
+[PR-10 · OMG Commons 1.3 y la identidad de una situación](commons.md).

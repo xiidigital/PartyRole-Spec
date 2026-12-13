@@ -154,3 +154,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y renovación empresarial
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Contraste manual](../02-bibliografia/renovaciones.md). S-0060 a S-0069. Dos contratos OpenAPI y dos transacciones IBM complementan el mapa. La regla de TCA se limita a relaciones de la misma expresión y partes. No se ejecutaron operaciones de escritura en productos.
+
+## 2026-12-13 · PR-10 y OMG Commons
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/commons.md#prueba-reproducible). S-0070 a S-0076. Cuatro módulos Turtle legibles mediante lector web. Dos periodos no fuerzan dos situaciones distintas. Pendiente el contraste de procesos y transacciones.
