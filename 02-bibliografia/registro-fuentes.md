@@ -81,3 +81,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).
 
 [PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
+
+[PR-10 · CPPA, ebMS y AS4 · SRC-0108–0110](ebxml.md#prueba-manual).
