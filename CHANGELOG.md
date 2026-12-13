@@ -2,6 +2,15 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-13
+
+[OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5) distingue [planificación y cronología](CALENDARIO.md#cronología-real). Las plantillas incorporan la [pauta visual](README.md#diagramas-de-investigación).
+
+```mermaid
+flowchart LR
+  Evidencia[Evidencia enlazada] --> Diagrama[Mermaid versionado]
+```
+
 ## 2026-12-12
 - Se verificaron las rutas canónicas y los enlaces internos en [PR-09](https://github.com/xiidigital/PartyRole-Spec/issues/14).
 - Se compararon cinco variaciones de la clave de relación en [Apache OFBiz](02-bibliografia/SRC-0010.md).

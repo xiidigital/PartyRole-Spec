@@ -10,9 +10,24 @@ Las fechas son objetivos de revisión en Ciudad de México. El trabajo puede ade
 
 | Iteración | Periodo | Trabajo | Decisión al cierre |
 |---|---|---|---|
-| [I01](https://github.com/xiidigital/PartyRole-Spec/milestone/1) | 14–18 dic 2026 | PR-02, PR-09, OPS-01 y OPS-02 | Ampliar el cribado si el piloto es reproducible. Revisar el acceso al tablero. |
+| [I01](https://github.com/xiidigital/PartyRole-Spec/milestone/1) | 14–18 dic 2026 | PR-02, PR-09, OPS-01 y OPS-02 | Ampliar el cribado si el piloto es reproducible. Cotejar el seguimiento del tablero. |
 | [I02](https://github.com/xiidigital/PartyRole-Spec/milestone/2) | 21 dic 2026–8 ene 2027 | PR-03, PR-04, PR-05, PR-06, PR-07, PR-08 y PR-01 | Verificar fichas y pasajes. Separar pendientes de acceso de discrepancias conceptuales. |
 
 Cada bloque comienza con una incidencia identificada por PR-NN para investigación u OPS-NN para operación. Las dudas independientes tienen incidencia propia. Al terminar el bloque se documentan las pruebas y se presenta un PR de work a main. Si hay un PR abierto sobre esas ramas, GitHub incorpora los commits a la revisión existente. Al cierre se justifican pendientes y se elige el siguiente bloque según la hoja de ruta.
 
-La sincronización del proyecto vinculado depende de [OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5). El calendario contiene fechas de revisión, sin avisos automáticos.
+## Cronología real
+
+La [vista Cronología real](https://github.com/orgs/xiidigital/projects/1/views/7) requiere acceso. Al 13 de diciembre de 2026, el cotejo del tablero y el recuento independiente de [incidencias](https://github.com/xiidigital/PartyRole-Spec/issues?q=is%3Aissue) y [PR](https://github.com/xiidigital/PartyRole-Spec/pulls?q=is%3Apr) hasta el #62 cubren 12 incidencias y 50 PR fusionados. I01 agrupa #2, #5, #7 y #14. I02 agrupa #3, #4, #8, #9, #10, #12 y #13. [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) permanece abierta sin iteración asignada.
+
+```mermaid
+flowchart LR
+  Plan[Calendario e hitos] --> Revision[Revisión prevista]
+  Apertura[Apertura en GitHub] --> Inicio[Inicio real]
+  Evento[Cierre o fusión] --> Fin[Fin real]
+```
+
+**Planificación.** La tabla fija los intervalos. Los hitos agrupan las incidencias y el [calendario importable](revisiones.ics) conserva los días de revisión sin alarmas. Un cierre anticipado conserva la fecha prevista.
+
+**Ejecución.** Consultar el estado en GitHub y convertir los instantes a `America/Mexico_City`. Usar `created_at` para apertura, `merged_at` para fusión y `closed_at` para incidencias cerradas o PR cerrados sin fusión. Mantener vacío el fin de los abiertos. Ante reapertura, conservar el evento anterior en el historial y retirar el fin vigente.
+
+**Seguimiento.** La incorporación automática recoge nuevas incidencias y PR abiertos. La vigilancia coteja los eventos posteriores. En cada revisión, comparar por repositorio y número, comprobar altas y reaperturas, conciliar discrepancias con el historial y documentar excepciones en [OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5). Asignar iteración solo cuando exista planificación explícita.
