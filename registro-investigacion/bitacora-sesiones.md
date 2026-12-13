@@ -242,3 +242,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y entrega por partida
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Seis controles OCDS](../02-bibliografia/proveedor.md#seis-controles). S-0195–0200. Se distinguieron forma de la dirección y resolución del proveedor.
+
+## 2026-12-13 · PR-10 y trazabilidad de transferencias
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [EPCIS y CBV](../02-bibliografia/epcis.md#contraste-sintético). S-0206–0213. Dos transferencias y dos controles locales. Pendiente validación estructural.
