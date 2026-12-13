@@ -60,6 +60,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 | Fuente | Localizador | Evidencia | Límite o comprobación |
 |---|---|---|---|
+| [SRC-0128 y SRC-0129 · OneRoster](oneroster.md#dos-niveles-de-participación) | Rostering 1.2 y CSV 1.2.1 | Usuario, rol en la organización y matrícula en clase. | [Interrupción por nivel](oneroster.md#dos-episodios). |
 | [SRC-0033 · HL7 · PractitionerRole](https://www.hl7.org/fhir/practitionerrole.html) | FHIR R5 5.0.0 · §8.5, Trial Use | Contextualiza actividad profesional por organización, servicios, lugares y periodo. | [Periodos por ubicación y contraste con OrganizationAffiliation](fhir.md#dos-ubicaciones), SRC-0117–0119. |
 | [SRC-0034 · OMG · Business Process Model and Notation](https://www.omg.org/spec/BPMN/) | 2.0.2 · Specification Documents | §9.3.1 y tabla 9.2 cotejados. | [Distinguir participante e instancia](procesos.md#prueba-reproducible). |
 | [SRC-0115 y SRC-0116 · LADM](ladm.md#evidencia-y-edición) | ISO 19152-1 y -2, XMI Edition 1 | Parte, RRR y unidad. | [Recurrencia y versiones](ladm.md#dos-episodios). |
