@@ -68,6 +68,8 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 ## Pruebas comparativas
 
+[DDEX ERN 4.3.2 · referencia de parte y alcance del instrumento](ddex.md#edición-y-evidencia).
+
 [TMF669 y OpenAPI 3.0.1 · obligación heredada de @type](asignaciones.md#control-de-herencia) y [tipo de referencia frente a tipo referido](asignaciones.md#tipo-de-referencia-y-tipo-referido).
 
 [FIX 4.4 EP311 · SRC-0135](fix.md#control-local) · Funciones de partes en mensajes financieros.
