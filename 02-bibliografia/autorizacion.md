@@ -33,6 +33,8 @@ En el [caso de compras](procesos.md#prueba-reproducible), C es la empresa compra
 
 ## Cobertura pendiente
 
-- **Políticas y delegación.** Contrastar las funciones de las partes en ODRL con la decisión de acceso. El cotejo de INCITS 359 requiere acceso autorizado al texto de la edición elegida.
-- **Organización y semántica.** Examinar SEMIC Core Person y Core Business junto con el vocabulario de organizaciones públicas. Separar vocabularios de descripción y reglas de identificación.
+- **Políticas y delegación.** Se cotejaron las funciones en ODRL. El cotejo de INCITS 359 requiere acceso autorizado al texto de la edición elegida.
+- **Organización y semántica.** Se cotejaron tres vocabularios SEMIC. Separar vocabularios de descripción y reglas de identificación.
 - **Dependencias documentales.** Persisten las cláusulas ISO de Open-edi, la edición SID, los esquemas de UBL y el informe definitivo del mensaje de pagos. Los resultados de escritura en productos exigen instalaciones autorizadas.
+
+[PR-10 · Trámite, permiso y representación en SEMIC y ODRL](tramite.md#prueba-manual).
