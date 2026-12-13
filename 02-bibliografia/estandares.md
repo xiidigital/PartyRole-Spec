@@ -42,8 +42,8 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 | [SRC-0023 · W3C · The Organization Ontology](https://www.w3.org/TR/vocab-org/) | ORG · Property: memberDuring y registro de cambios | La propiedad permite expresar el periodo de pertenencia. El intervalo temporal sugerido no es un rango obligatorio. | Una pertenencia sin periodo no acredita continuidad. |
 | [SRC-0029 · W3C · PROV-O: The PROV Ontology](https://www.w3.org/TR/prov-o/) | Association, hadRole | Vincula la responsabilidad de un agente con una actividad. | Una intervención puntual no prueba un cargo permanente. |
 | [SRC-0043 · W3C · vCard Ontology - for describing People and Organizations](https://www.w3.org/TR/vcard-rdf/) | hasMember | Vocabulario de contacto con una propiedad de pertenencia. | Comprobar si permite cualificar la pertenencia. |
-| [SRC-0042 · W3C · ODRL Information Model 2.2](https://www.w3.org/TR/odrl-model/) | Party · assigner y assignee | Distingue funciones de las partes en una política. | Verificar el alcance por regla. |
-| [SRC-0035 · SEMIC · Core Public Organisation Vocabulary](https://semiceu.github.io/CPOV/releases/2.00/) | 2.00 · Summary | Orienta el intercambio de información sobre organizaciones públicas. | Falta comprobar unidades y competencias. |
+| [SRC-0042 · W3C · ODRL Information Model 2.2](https://www.w3.org/TR/odrl-model/) | Party · assigner y assignee | Distingue funciones de las partes en una política. | [Regla y activo](tramite.md#política-y-alcance). |
+| [SRC-0035 · SEMIC · Core Public Organisation Vocabulary](https://semiceu.github.io/CPOV/releases/2.00/) | 2.00 · Organizational Unit | Orienta el intercambio de información sobre organizaciones públicas. | [Unidad y matriz](tramite.md#entidades-y-relaciones). Competencias pendientes. |
 | [SRC-0032 · GLEIF · Download the Concatenated Files](https://www.gleif.org/en/lei-data/gleif-concatenated-file/download-the-concatenated-file) | Level 2 · RR-CDF y excepciones | Distingue matriz directa y última por consolidación contable y registra excepciones. | La falta de enlace no basta para negar una matriz. |
 
 ## Identificación, cuentas y credenciales
@@ -72,7 +72,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 - Confirmar la edición del modelo SID y verificar claves y renovaciones en los productos. Extender el contraste a Odoo y ERPNext.
 - Examinar las familias OMG SBVR y UML, FIBO, ArchiMate, REA, OASIS UBL y ebXML completos, UN/CEFACT CCL y Cross Industry Invoice, ISO 20022 por mensaje y UN/EDIFACT por directorio. Distinguir versiones históricas de ediciones vigentes.
-- Ampliar la comparación semántica con W3C OWL, SKOS, OWL-Time y SHACL como instrumentos de expresión, FOAF y Schema.org como vocabularios separados, y SEMIC Core Person y Core Business. Examinar Arches como plataforma. Ampliar el contraste de políticas con ODRL.
+- Ampliar la comparación semántica con W3C OWL, SKOS, OWL-Time y SHACL como instrumentos de expresión, FOAF y Schema.org como vocabularios separados, y SEMIC Core Person y Core Business. Examinar Arches como plataforma. Contrastar mecanismos de clasificación de funciones.
 - Para cada familia registrar emisor, versión, estatus, unidad de análisis, evidencia localizada y contraejemplo. Marcar exclusiones razonadas, restricciones de acceso y solapamientos. Mantener abierto el mapa mientras queden familias sin decisión. La selección de un referente preferente queda fuera de este bloque.
 
 [PR-10 · Dos episodios en ORG, PROV-O, UBL y Peppol](episodios.md#caso-y-criterio).
@@ -88,3 +88,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · Intervalos y validación con OWL-Time y SHACL](tiempo.md#ensayo-ejecutado).
 
 [PR-10 · Identidad, credenciales y mandato](autorizacion.md#prueba-manual).
+
+[PR-10 · Trámite, permiso y representación en SEMIC y ODRL](tramite.md#prueba-manual).

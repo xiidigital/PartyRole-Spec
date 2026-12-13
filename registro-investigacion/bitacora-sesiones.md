@@ -178,3 +178,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y autorización
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro variantes manuales](../02-bibliografia/autorizacion.md#prueba-manual). S-0097 a S-0103. Se aislaron la política y el alcance del mandato. RBAC por fuente explicativa de NIST. Sin pruebas en sistemas.
+
+## 2026-12-13 · PR-10 y trámites
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro variantes manuales](../02-bibliografia/tramite.md#prueba-manual). S-0104 a S-0108. Se distinguieron pertenencia de la unidad, destinatario de lectura, uso por terceros y alcance del mandato.

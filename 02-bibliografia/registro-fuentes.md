@@ -67,3 +67,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Intervalos y validación con OWL-Time y SHACL](tiempo.md#ensayo-ejecutado).
 
 [PR-10 · Identidad, credenciales y mandato](autorizacion.md#prueba-manual).
+
+[PR-10 · Trámite, permiso y representación en SEMIC y ODRL](tramite.md#prueba-manual).
