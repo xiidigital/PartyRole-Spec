@@ -142,3 +142,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · Contraste dirigido de PR-03
 
 [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [SRC-0011 a SRC-0014](../02-bibliografia/complementos.md). Se distinguieron capacidad y ejercicio, dependencia del portador y persistencia de posiciones. Sin altas en el piloto. Los 14 originales del rastreo siguen pendientes.
+
+## 2026-12-13 · PR-10
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Mapa empresarial](../02-bibliografia/estandares.md). S-0024 a S-0052 registran las consultas con resultado retenido. Solo se registra la fecha local de consulta. El buscador no devolvió coincidencias útiles para DID, ODRL y vCard en el primer intento y se consultaron las páginas directamente. La consulta de UBL 2.5 quedó sin resolver. No se modifica el piloto.
