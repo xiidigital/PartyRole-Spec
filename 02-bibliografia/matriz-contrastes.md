@@ -66,7 +66,7 @@
 
 | Pregunta abierta | Evidencia concreta que falta |
 |---|---|
-| [Identidad después de escribir](asignaciones.md#ensayo-sin-conexión) | Resolver la recursión de discriminadores OpenAPI con un validador independiente. Para persistencia, cotejar altas, rectificación, lecturas y auditoría autorizadas. El [anexo SID](renovaciones.md#evidencia-y-límites) que aclare Release 25.5 frente a v26.0 es otra dependencia. |
+| [Identidad después de escribir](asignaciones.md#ensayo-sin-conexión) | Resolver la recursión de discriminadores OpenAPI con un validador independiente. Para persistencia, cotejar altas, rectificación, lecturas y auditoría autorizadas. [SID R20.0](sid.md#evidencia-de-clase) declara ID propio, estado y vigencia. v22.0 corrobora estos dos últimos. Falta identificar el [modelo fuente de GB922-16](sid.md#procedencia-de-los-informes) y comprobar la conservación del ID al corregir fechas. |
 | [Factura UBL 2.1](instancias.md#control-de-procedencia-ubl) | S-0160–0163. El túnel devolvió 403 para OASIS. Falta UBL-Invoice-2.1.xsd con sus dependencias. El ZIP europeo carece de XSD. Su XSLT añade UBL-SR-59 al de Git, de modo que los [diagnósticos de fragmentos](cobro.md#ensayo-reproducible) deben conservar su huella original. |
 | [ISO 20022 pain.001.001.11](pagos.md#mensaje-y-grado-de-comprobación) | El intento anterior del 13 de diciembre obtuvo dos 403 de conexión, sin bytes, para [el mensaje 22096](https://www.iso20022.org/message/22096/download) y [el conjunto 1031](https://www.iso20022.org/message-set/1031/download). Faltan el XSD exacto, el informe aprobado y los controles de iniciador, deudor y deudor último. SRC-0058 es catálogo y SRC-0059 es borrador. No se incorporan resultados de validación. |
 

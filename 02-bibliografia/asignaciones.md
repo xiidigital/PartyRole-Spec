@@ -53,3 +53,5 @@ SHA-256 de los contratos descargados desde las revisiones enlazadas.
 - TMF669 · `bcd250ef6a3337ef063e572198da1d2c9e7aa1fdd2c0ab8eba87d9fb92dd8645`
 
 [Matriz PR-10 · identidad tras la corrección](matriz-contrastes.md#corrección-del-inicio).
+
+[Actualización de PR-10 · SID R20.0 y v22.0, SRC-0124–0127](sid.md#evidencia-de-clase) · [Límite de atribución a 25.5 y 26.0](sid.md#procedencia-de-los-informes).
