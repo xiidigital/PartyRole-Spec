@@ -110,3 +110,7 @@ El [registro por fecha y afirmación](../00-proyecto/discusiones-previas.md#cote
 ## Cotejo de marzo–mayo
 
 La [cronología de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-marzo-mayo) fecha las opciones de diseño y delimita qué atribuciones siguen pendientes. Se propone consolidar el registro de los pasajes disponibles. El cotejo de las discrepancias restantes continúa en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
+
+## 2026-12-12 — Piloto literal de índices y enmienda E05 (PR-02)
+
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). A las 19:56, hora de México, OpenAlex y Crossref respondieron a la consulta literal tras los HTTP 403 de S-0005, S-0006 y S-0012 a S-0015. A las 20:34 se descargó la primera página completa de cada índice (S-0016: 100 de 31 552 declarados; S-0017: 100 de 3 501 970 declarados), con parámetro de selección de campos declarado como desviación instrumental. Precisión por título: OpenAlex 36 % (70 %, 55 % y 14 % por tramo); Crossref 0 %, sin solape de DOI entre ambas páginas. Decisiones de primera etapa de los diez primeros de OpenAlex en `piloto.csv`: 8 pases, 1 exclusión E1 y 1 duplicado de SRC-0002. Con esa evidencia se formuló la enmienda E05 de recuperación para la fase 1 y la convención de registrar en hora de México. Pendiente: cotejo de guías SRC-0004 y SRC-0005, relectura de dudosos y de cada décimo ingreso, contraste de resúmenes de los pases. La fase 0 sigue abierta.

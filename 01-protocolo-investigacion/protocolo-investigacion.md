@@ -26,7 +26,7 @@ Fuentes iniciales: OpenAlex, Crossref, Semantic Scholar y buscadores académicos
 
 Familias de consulta iniciales: `party model`, `party role`, `party relationship`, `actor model`, `agent model`, `social role`, `role ontology`, `organizational ontology`, `identity and individuation`, `context-dependent role`, `institutional role`, `participation modeling`, `entity resolution`, `conceptual modeling`.
 
-Registrar consulta literal, plataforma, fecha/hora y zona horaria, filtros, resultados recuperados, exportación o URL de resultados y cambios de consulta en `registro-investigacion/bitacora-busquedas.csv`. Sin fecha inferior predefinida; corte superior inicial 2026-12-12.
+Registrar consulta literal, plataforma, fecha y hora de México (America/Mexico_City), filtros, resultados recuperados, exportación o URL de resultados y cambios de consulta en `registro-investigacion/bitacora-busquedas.csv`. Sin fecha inferior predefinida; corte superior inicial 2026-12-12.
 
 ## Criterios de elegibilidad
 
@@ -58,7 +58,13 @@ El mapeo responde a RQ01 y separa la distribución de contribuciones de la evalu
 
 ### Recuperación
 
-En OpenAlex (/works) ejecutar por separado cada cadena del cuadro con el parámetro `search`. Usar `filter=to_publication_date:2026-12-12`, `per_page=100` y `cursor=*`. Seguir cada cursor hasta agotar resultados. En Crossref (/works) repetir con `query.bibliographic`, `filter=until-pub-date:2026-12-12`, `rows=100` y cursor inicial `*`. Para controlar el ruido de coincidencias parciales en Crossref, conservar solo los primeros 100 por relevancia de cada consulta como contraste. Informar el sesgo de ordenación. Conservar identificadores por página, orden, total declarado y fecha de descarga. Distinguir fallos de consultas sin resultados.
+La recuperación siguiente rige para la fase 1 según la enmienda E05 (2026-12-12), formulada tras ejecutar el piloto literal de la primera consulta de roles (S-0016 y S-0017, con precisión por título de 36 % en OpenAlex y 0 % en Crossref). El piloto ya ejecutado no se reclasifica.
+
+En OpenAlex (/works) ejecutar por separado cada cadena del cuadro restringida a título y resumen, con el filtro `title_and_abstract.search` en vez del parámetro `search` sobre texto completo; la frase entrecomillada se conserva como frase dentro de ese campo. Usar `filter=to_publication_date:2026-12-12`, `per_page=100` y `cursor=*`. En Crossref (/works) no usar `query.bibliographic`, que no impone frase ni términos: usar `query.title` con los términos de la cadena y `query.container-title` solo cuando se busque una sede concreta, con `filter=until-pub-date:2026-12-12`, `rows=100` y cursor inicial `*`; Crossref actúa como contraste de cobertura por título, no como réplica de la consulta de OpenAlex, y ambas procedencias se conservan separadas.
+
+Regla de parada: no seguir el cursor hasta agotar el total declarado cuando este supere los miles. Recuperar páginas de 100 en orden de relevancia, clasificar por título cada página completa y detenerse cuando una página completa arroje menos de 10 % de títulos pertinentes o cuando se alcancen 500 registros por consulta e índice, lo que ocurra primero; registrar la página de parada, su precisión y el total declarado como límite de cobertura, no como corpus agotado. Informar siempre el sesgo de ordenación por relevancia de cada índice: la precisión observada en el piloto se degradó de 70 % a 14 % entre el primer tramo y el tercero, de modo que la muestra recuperada sobrerrepresenta lo que el índice juzga relevante.
+
+Exportar por página, en CSV bajo `registro-investigacion/exportaciones/`, orden, identificador del índice, DOI normalizado, título, año, autor inicial y clasificación por título; si se usa el parámetro de selección de campos (`select`) para hacer manejable la respuesta, declararlo en la bitácora como desviación instrumental y verificar que total y primer registro coinciden con la consulta sin `select`. Conservar la URL exacta, los filtros, el total declarado y la fecha y hora de México (America/Mexico_City) de la descarga. Deduplicar por DOI normalizado en minúsculas sin prefijo URL y, a falta de DOI, por título, autor inicial y año, conservando procedencias. Distinguir fallos de consultas sin resultados.
 
 | Línea | Consultas literales independientes |
 |---|---|
