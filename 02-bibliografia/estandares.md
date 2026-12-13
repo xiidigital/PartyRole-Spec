@@ -29,7 +29,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 | [SRC-0022 · OASIS · Universal Business Language Version 2.4](https://docs.oasis-open.org/ubl/UBL-2.4.html) | UBL 2.4 · Customer Party, Accounting Customer | Distingue al responsable de liquidación y su referencia en pedido y respuesta. | La obligación documental no determina la duración del rol en datos maestros. |
 | [SRC-0037 · OpenPeppol · Peppol BIS Billing 3.0](https://docs.peppol.eu/poacc/billing/3.0/2026-Q4/syntax/ubl-creditnote/cac-AccountingSupplierParty/cac-Party/cbc-EndpointID/) | 2026-Q4 · UBL CreditNote, AccountingSupplierParty/Party/EndpointID | La dirección electrónica del vendedor tiene cardinalidad 1..1. | No extender al UBL base ni usarla como identidad legal. |
 | [SRC-0036 · UNECE · UN/EDIFACT Segment: NAD](https://service.unece.org/trade/untdid/d00a/trsd/trsdnad.htm) | D.00A · NAD 010 | El calificador 3035 de función es obligatorio en el segmento. | Edición histórica. Revisar el directorio aplicable al mensaje. |
-| [SRC-0039 · OASIS · AS4 Profile of ebMS 3.0 Version 1.0](https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/profiles/AS4-profile/v1.0/cos01/AS4-profile-v1.0-cos01.html) | cos01 · perfiles de conformidad | Localizado el perfil de mensajería. | Cotejar PartyInfo en el núcleo ebMS y la edición aprobada. |
+| [SRC-0039 · OASIS · AS4 Profile of ebMS 3.0 Version 1.0](https://docs.oasis-open.org/ebxml-msg/ebms/v3.0/profiles/AS4-profile/v1.0/cos01/AS4-profile-v1.0-cos01.html) | cos01 · perfiles de conformidad | Localizado el perfil de mensajería. | [PartyInfo y AS4 aprobado](ebxml.md#evidencia-directa). |
 | [SRC-0024 · ISO/IEC · Information technology — Open-edi reference model](https://www.iso.org/standard/55290.html) | ISO/IEC 14662:2010 · Abstract | El catálogo identifica el marco de interoperabilidad Open-edi bajo ISO/IEC. | Corregir la atribución histórica a OASIS al citar la norma. Falta el cotejo de las cláusulas sobre participantes. |
 | [SRC-0025 · UN/CEFACT · Core Components Technical Specification](https://unece.org/trade/documents/2009/09/uncefact-core-components-technical-specification-version-30) | CCTS 3.0 · ficha UNECE | Se identificó la especificación de componentes semánticos. | [Contexto de BIE](pagos.md#componente-y-contexto). Falta cotejar la biblioteca. |
 | [SRC-0040 · ISO/IEC · Business transaction scenarios — Accounting and economic ontology](https://www.iso.org/standard/67199.html) | 15944-4:2015 · Abstract | La ficha identifica la segunda edición y diagramas UML. | Contrastar agente económico con REA sin presumir equivalencia. |
@@ -71,7 +71,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 ## Cobertura pendiente
 
 - Confirmar la edición del modelo SID y verificar claves y renovaciones en los productos.
-- Completar los cotejos parciales de UML, ArchiMate y REA. Examinar OASIS UBL y ebXML completos, UN/CEFACT CCL y Cross Industry Invoice, ISO 20022 por mensaje y UN/EDIFACT por directorio. Distinguir versiones históricas de ediciones vigentes.
+- Completar los cotejos parciales de UML, ArchiMate y REA. Completar la revisión de UBL y delimitar la cobertura de ebXML, UN/CEFACT CCL y Cross Industry Invoice, ISO 20022 por mensaje y UN/EDIFACT por directorio. Distinguir versiones históricas de ediciones vigentes.
 - Ampliar la comparación semántica con W3C OWL más allá de los casos dirigidos ya examinados. Examinar Arches como plataforma.
 - Para cada familia registrar emisor, versión, estatus, unidad de análisis, evidencia localizada y contraejemplo. Marcar exclusiones razonadas, restricciones de acceso y solapamientos. Mantener abierto el mapa mientras queden familias sin decisión. La selección de un referente preferente queda fuera de este bloque.
 
@@ -102,3 +102,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).
 
 [PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
+
+[PR-10 · CPPA, ebMS y AS4 · SRC-0108–0110](ebxml.md#prueba-manual).
