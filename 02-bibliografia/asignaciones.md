@@ -1,0 +1,53 @@
+# Dos asignaciones y una corrección de inicio
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Caso anterior](renovaciones.md#caso) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Mapa](estandares.md#pruebas-comparativas) · [Fuentes](fuentes.csv) · [S-0156–0159](../registro-investigacion/bitacora-busquedas.csv)
+
+## Clave declarada en ARTS
+
+El diccionario de OMG alojado en ARTS ODM 7.3 permite precisar lo que quedó pendiente en la vista 07000. En Data Definition y Relationships de [PartyRoleAssignment, SRC-0111](https://www.omg.org/retail-depository/arts-odm-73/%7BBC41808A-3A09-4435-A4EE-3C664952F2D2%7D%2B00000000.html), PA_RO_PRTY registra la relación temporal con el minorista. La clave primaria es PartyRoleAssignmentID (ID_PRTY_RO_ASGMT, entero). PartyID y PartyRoleTypeCode son claves foráneas. [PartyRole, SRC-0112](https://www.omg.org/retail-depository/arts-odm-73/%7B5DA72FD2-24DF-4CEC-A180-74B459BEDA7E%7D%2B00000000.html) declara PartyRoleTypeCode como clave primaria del tipo. StatusCode, EffectiveDate y ExpirationDate son atributos de la asignación.
+
+Prueba manual con valores ficticios. En un mismo minorista, suponer existentes la organización 17 y el tipo VENDOR (seis caracteres). Usar asignaciones 101 y 102 con esa misma pareja, vigentes respectivamente del 1 de enero al 1 de febrero y del 1 de marzo al 1 de abril de 2026. Las claves primarias difieren. Rectificar EffectiveDate de 102 al 2 de marzo conserva todos los componentes de la clave. La ficha no basta para descartar índices únicos adicionales, confirmar escrituras ni recuperar el valor anterior. No se ejecutó una base de datos.
+
+## Contratos fijados
+
+Ambos documentos declaran OpenAPI 3.0.1 y versión 5.0.0. Las letras P, A y B corresponden en el ejemplo a 17, 101 y 102 por convención local. El minorista permanece fijo fuera de los cuerpos. No se prueba la identificación de la contraparte mediante relatedParty.
+
+- SRC-0044 · [TMF632, GET /organization/{id}](https://github.com/tmforum-apis/TMF632_PartyManagement/blob/11c6a0ecf2b9a7007f43e86601b37e45d9f39b1e/TMF632-Party_Management-v5.0.0.oas.yaml#L401), [respuesta 200](https://github.com/tmforum-apis/TMF632_PartyManagement/blob/11c6a0ecf2b9a7007f43e86601b37e45d9f39b1e/TMF632-Party_Management-v5.0.0.oas.yaml#L4913-L4919) y [Organization](https://github.com/tmforum-apis/TMF632_PartyManagement/blob/11c6a0ecf2b9a7007f43e86601b37e45d9f39b1e/TMF632-Party_Management-v5.0.0.oas.yaml#L2642). Se ensaya `{"@type":"Organization","id":"P"}`. La resolución de la referencia de TMF669 a este recurso es un supuesto.
+- SRC-0045 · [TMF669, GET /partyRole](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L207-L216) devuelve en [200PartyRoleArray](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L6420-L6433) una lista de [PartyRole](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4737-L4805). [Addressable](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L550-L559) describe id como único, pero no lo exige estructuralmente. [EntityRef](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L2114-L2134) sí exige id para [PartyRef](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4688-L4696). La lista no declara uniqueItems ni una restricción por id o por pareja de parte y función.
+- [POST /partyRole](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L238-L242) usa [PartyRole_FVO](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L5161-L5169) con name y engagedParty obligatorios. [PATCH /partyRole/{id}](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L297-L307) exige [id de ruta de tipo cadena](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L6163-L6169). Para [application/merge-patch+json](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L6199-L6211) remite a PartyRole_MVO, que [admite validFor](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L5236-L5243) y hereda de [Entity_MVO](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L2466-L2469) la obligación de [@type](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L2649-L2665). [TimePeriod](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L6053-L6066) tipa ambos extremos como date-time sin compararlos.
+
+## Ensayo sin conexión
+
+Lista sintética para GET y cuerpo de corrección dirigido a /partyRole/B. El segundo cuerpo solo cambia el inicio y conserva el discriminador de tipo.
+
+```json
+[
+  {"@type": "PartyRole", "id": "A", "role": "VENDOR", "name": "A", "engagedParty": {"@type": "PartyRef", "id": "P", "@referredType": "Organization"}, "validFor": {"startDateTime": "2026-01-01T00:00:00Z", "endDateTime": "2026-02-01T00:00:00Z"}},
+  {"@type": "PartyRole", "id": "B", "role": "VENDOR", "name": "B", "engagedParty": {"@type": "PartyRef", "id": "P", "@referredType": "Organization"}, "validFor": {"startDateTime": "2026-03-01T00:00:00Z", "endDateTime": "2026-04-01T00:00:00Z"}}
+]
+```
+
+```json
+{"@type":"PartyRole","validFor":{"startDateTime":"2026-03-02T00:00:00Z"}}
+```
+
+El 13 de diciembre de 2026 se leyeron los YAML con PyYAML 6.0.3. Para repetir, tomar cada esquema indicado como raíz con components del mismo archivo para resolver referencias locales. Activar FORMAT_CHECKER. Con openapi-schema-validator 0.9.0, OAS30Validator validó directamente los dos TimePeriod y el del cambio, y rechazó el inicio `mal`. En Organization, la lista y PartyRole_MVO se produjo RecursionError al resolver discriminadores. Por ejemplo, [PartyRole se remite a sí mismo](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4801-L4805). El fallo del validador deja inconclusa la validación OpenAPI integral.
+
+Para aislar las restricciones estructurales se aplicó jsonschema 4.26.0 Draft4Validator sobre los esquemas originales, sin interpretación del discriminador OpenAPI. Se repitió con OAS30Validator sobre una copia en memoria retirando solo discriminator de los esquemas con allOf en components.schemas. Se conservaron referencias, propiedades y campos requeridos. Las dos comprobaciones parciales coincidieron. Las correspondencias de @type se revisaron aparte en los mapas de Party, PartyRole, PartyRef y sus variantes de entrada.
+
+| Prueba estructural | Resultado observado |
+|---|---|
+| Organization P y lista A, B | Sin errores. |
+| POST simulado con A sin id, luego sin engagedParty | Primero sin errores. Después falta engagedParty. |
+| PartyRole A sin id propio, luego A original sin engagedParty.id | Se admite la primera omisión y se rechaza la segunda. |
+| Cuerpo de corrección con y sin @type | Sin errores con el tipo. Falta @type al suprimirlo. |
+| Sustituir localmente solo el inicio de B por el 2 de marzo y volver a evaluar la lista | Sin errores. B conserva su id por construcción. |
+| Sustituir el inicio de B por el 1 de mayo a medianoche UTC, después por mal | La fecha posterior al fin pasa. La cadena mal falla el formato. |
+| Repetir A exactamente o sustituir solo el id de B por A | Ambos controles pasan pese a repetir el identificador. |
+
+**Límite.** Una respuesta estructuralmente admisible puede contradecir la unicidad descrita en prosa o presentar un intervalo invertido. Las pruebas no demuestran que un proveedor admita ambos episodios, mantenga el fin al aplicar el parche, conceda permisos o conserve versiones. Queda pendiente resolver los discriminadores con una herramienta independiente. La edición del SID requiere evidencia propia.
+
+SHA-256 de los contratos descargados desde las revisiones enlazadas.
+
+- TMF632 · `629e0236773c10ddade53598bd3d3c254f0e097e6e5c178aa51eeb8b297aecc2`
+- TMF669 · `bcd250ef6a3337ef063e572198da1d2c9e7aa1fdd2c0ab8eba87d9fb92dd8645`

@@ -210,3 +210,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y ebXML
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/ebxml.md#prueba-manual). S-0153–0155. Tres mensajes se agrupan en dos conversaciones bajo dos CPA. El número de pedidos depende de la correlación de negocio.
+
+## 2026-12-13 · PR-10 y corrección de vigencia
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Ensayo](../02-bibliografia/asignaciones.md#ensayo-sin-conexión). S-0156–0159. ARTS separa clave y fecha. Dos comprobaciones parciales de TMF669 admitieron id duplicado. La recursión del validador impidió confirmar OpenAPI integralmente.
