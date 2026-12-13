@@ -51,3 +51,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 ## Estándares y modelos empresariales
 
 [PR-10 · SRC-0015 a SRC-0043](estandares.md) y reutilización de SRC-0008 a SRC-0010. Las fichas de catálogo se distinguen de las lecturas parciales.
+
+[PR-10 · Dos episodios en ORG, PROV-O, UBL y Peppol](episodios.md#caso-y-criterio).

@@ -146,3 +146,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Mapa empresarial](../02-bibliografia/estandares.md). S-0024 a S-0052 registran las consultas con resultado retenido. Solo se registra la fecha local de consulta. El buscador no devolvió coincidencias útiles para DID, ODRL y vCard en el primer intento y se consultaron las páginas directamente. La consulta de UBL 2.5 quedó sin resolver. No se modifica el piloto.
+
+## 2026-12-13 · PR-10 y la interrupción de una asignación
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · S-0053 a S-0059. [Contraste manual](../02-bibliografia/episodios.md). Dos actividades o notas admiten continuidad. Las membresías fechadas permiten explicitar la interrupción bajo cobertura completa. Multiplicidades del informe oficial, sin ejecutar esquemas.

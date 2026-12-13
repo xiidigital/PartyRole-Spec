@@ -24,7 +24,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 | <a id="pr-08"></a>Implementaciones como evidencia | Claves verificadas | [PR-08 · #13](https://github.com/xiidigital/PartyRole-Spec/issues/13) | 2026-12-12 | [OFBiz](02-bibliografia/SRC-0010.md). Evaluar continuidad ante correcciones en fase 5. [Índice](incidencias/indice.md#pr-08). |
 | Síntesis, marco teórico y especificación | No iniciada | Condicionada; [índice](incidencias/indice.md) | 2026-12-12 | No iniciar hasta completar evidencia y cerrar criterios de avance. |
 | <a id="pr-09"></a>Convención documental | Verificada | [PR-09 · #14](https://github.com/xiidigital/PartyRole-Spec/issues/14) | 2026-12-12 | Mantener las rutas canónicas y el contenido en español. [Índice](incidencias/indice.md#pr-09). |
-| <a id="pr-10"></a>Estándares y modelos empresariales | Mapa inicial | [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) | 2026-12-13 | [Mapa por familias](02-bibliografia/estandares.md). Verificar ediciones y probar renovaciones. [Índice](incidencias/indice.md#pr-10). |
+| <a id="pr-10"></a>Estándares y modelos empresariales | Contraste de episodios | [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) | 2026-12-13 | [Mapa por familias](02-bibliografia/estandares.md). [Dos episodios](02-bibliografia/episodios.md). Pendiente validar XSD y reglas del perfil. [Índice](incidencias/indice.md#pr-10). |
 
 ## Productos de investigación
 
