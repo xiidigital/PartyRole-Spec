@@ -170,3 +170,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y pagos
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/pagos.md#prueba-manual). S-0090 a S-0093. CCTS 3.0 por extractos. V11 identificada en archivo. C34–C36 cotejadas en borrador, sin validar XSD.
+
+## 2026-12-13 · PR-10 y temporalidad
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro grafos y dos formas](../02-bibliografia/tiempo.md#ensayo-ejecutado). S-0094 a S-0096. Cinco conformidades y tres violaciones previstas. Sin inferencia OWL.

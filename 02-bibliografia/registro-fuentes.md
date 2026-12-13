@@ -63,3 +63,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).
 
 [PR-10 · Contexto y roles en pagos](pagos.md#prueba-manual).
+
+[PR-10 · Intervalos y validación con OWL-Time y SHACL](tiempo.md#ensayo-ejecutado).
