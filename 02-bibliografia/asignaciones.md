@@ -115,3 +115,80 @@ for caso in ('heredado', 'reiterado', 'ausente'):
 | Ausente en Extensible | Exige @type obligatorio | Pasa | Pasa | Falla |
 
 **Interpretación.** En estos nueve controles, reiterar la obligación cambia el diagnóstico sin cambiar las tres respuestas estructurales. Eliminarla cambia la respuesta para solo id. El aviso aislado no permite concluir que falte la obligación en el contrato. La prueba localiza un problema distinto de la recursión del primer motor. Sigue pendiente validar el contrato completo con resolución de discriminadores. No se modificó el YAML ni se consultó un servicio de negocio.
+
+## Tipo de referencia y tipo referido
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0239](../registro-investigacion/bitacora-busquedas.csv) · [Matriz](matriz-contrastes.md#dependencias-de-prueba) · [Datos originales](#ensayo-sin-conexión). RQ03 y RQ05, 2026-12-13.
+
+**Pregunta.** Si P identifica una organización, ¿puede sustituirse el tipo de la referencia por el de la organización? En SRC-0045, [EntityRef, líneas 2114–2134](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L2114-L2134) reserva `@referredType` al tipo del objeto referido. El [mapa de PartyRef](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4688-L4696) usa `@type` y declara la entrada PartyRef. El [mapa de PartyRole](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4801-L4809) incluye Supplier. La función VENDOR se mantiene en el atributo role durante el contraste.
+
+```mermaid
+flowchart LR
+  B[Asignación B] -->|engagedParty| R[Referencia de tipo PartyRef]
+  R -->|id P| P[Organización supuesta]
+  R -->|@referredType| T[Organization]
+```
+
+**Documento.** Con el mismo [YAML y digest](#control-de-herencia), Swagger Parser aceptó la definición completa. Como control negativo, repetir la llamada a validate tras eliminar únicamente `info.title` de una copia en memoria. El motor rechazó la copia por falta de título. Este resultado depende de la herramienta y es compatible con el [diagnóstico distinto del PR #66](https://github.com/xiidigital/PartyRole-Spec/pull/66).
+
+**Cuerpos.** Ajv evalúa cada raíz con el diccionario original de esquemas, sin incorporar ejemplos de otras secciones como esquemas. Su primera columna ignora el discriminador. La segunda añade una regla local que exige entrada explícita en el mapa correspondiente y comprueba el destino una vez por objeto, sin volver a despachar sobre la misma referencia. Una falta de correspondencia indica que esta prueba no resolvió el tipo. Las filas GET cambian solo B respecto de la lista original.
+
+| Caso en orden de ejecución | Estructura | Con regla local |
+|---|---|---|
+| GET original | Pasa | Pasa |
+| GET con id A repetido | Pasa | Pasa |
+| GET con tipo Supplier | Pasa | Pasa |
+| GET con tipo Desconocido | Pasa | Falla |
+| GET con Organization en @type de engagedParty, manteniendo @referredType | Pasa | Falla |
+| POST de A sin id | Pasa | Pasa |
+| POST con engagedParty nulo | Falla | Falla |
+| PATCH de inicio de B | Pasa | Pasa |
+| PATCH sin @type | Falla | Falla |
+| PATCH con inicio mal formado | Falla | Falla |
+
+**Reproducción.** Node 24.22.3, CommonJS, @apidevtools/swagger-parser 12.1.0, js-yaml 4.3.3, ajv 8.17.1, ajv-draft-04 1.0.0 y ajv-formats 3.0.1. Pasar al bloque como argumentos la ruta del YAML y la de este Markdown, en ese orden. El aviso sobre el formato base64 ignorado afecta a una propiedad content ausente de los ejemplos.
+
+```js
+const fs = require('node:fs'), S = require('@apidevtools/swagger-parser')
+const leer = p => fs.readFileSync(p, 'utf8')
+const doc = require('js-yaml').load(leer(process.argv[2]))
+const [lista, parche] = [...leer(process.argv[3]).matchAll(/```json\n([\s\S]*?)```/g)]
+  .slice(0,2).map(m => JSON.parse(m[1]))
+const Ajv = require('ajv-draft-04')
+const ajv = require('ajv-formats')(new Ajv({strict:false}))
+const c = doc.components, s = c.schemas
+const validar = schema => ajv.compile({components:{schemas:s}, ...schema})
+const get = validar(c.responses['200PartyRoleArray'].content['application/json'].schema)
+const post = validar(s.PartyRole_FVO), patch = validar(s.PartyRole_MVO)
+function mapa(nombre, valor) {
+  const d = s[nombre].discriminator
+  const ruta = d.mapping[valor[d.propertyName]]
+  return !!ruta && validar({$ref:ruta})(valor)
+}
+async function ensayo() {
+  const base = await S.validate(structuredClone(doc), {resolve:{external:false}})
+  console.log(base.info.version)
+  const [a,b] = lista, {id,...alta} = a
+  for (const [op, cuerpo] of [
+    ['GET',lista], ['GET',[a,{...b,id:a.id}]],
+    ['GET',[a,{...b,'@type':'Supplier'}]],
+    ['GET',[a,{...b,'@type':'Desconocido'}]],
+    ['GET',[a,{...b,engagedParty:{...b.engagedParty,'@type':'Organization'}}]],
+    ['POST',alta], ['POST',{...alta,engagedParty:null}],
+    ['PATCH',parche], ['PATCH',{validFor:parche.validFor}],
+    ['PATCH',{...parche,validFor:{startDateTime:'mal'}}]
+  ]) {
+    const suf = {GET:'', POST:'_FVO', PATCH:'_MVO'}[op]
+    const evaluar = {GET:get, POST:post, PATCH:patch}[op]
+    const estructura = evaluar(cuerpo)
+    const filas = op === 'GET' ? cuerpo : [cuerpo]
+    const combinado = estructura && filas.every(x =>
+      mapa('PartyRole'+suf,x) &&
+      (!x.engagedParty || mapa('PartyRef'+suf,x.engagedParty)))
+    console.log(op, estructura, combinado)
+  }
+}
+ensayo()
+```
+
+**Alcance.** La distinción entre referencia y objeto cambia el resultado aun cuando se conserva P. La comprobación del mapa deja pasar un id repetido. Para afirmar que P existe o que la corrección conserva el vínculo hacen falta evidencias del servicio. Quedan fuera la selección automática de discriminadores por un motor OpenAPI integral, las cabeceras, los permisos y la persistencia. No se transmitió ninguna solicitud.
