@@ -54,7 +54,7 @@ Conservar consultas, fechas, filtros, decisiones, razones, versiones y acceso. T
 
 ## Plan de ejecución
 
-El mapeo responde a RQ01 y separa la distribución de contribuciones de la evaluación de sus argumentos. Esta distinción se apoya en el resumen de [SRC-0005](../02-bibliografia/registro-fuentes.md). SRC-0004 es un antecedente bibliográfico. Falta cotejar ambas guías completas. Los límites, rutas y reglas siguientes son decisiones del proyecto.
+El mapeo responde a RQ01 y separa la distribución de contribuciones de la evaluación de sus argumentos. El [balance del piloto](../registro-investigacion/balance-piloto.md#cotejo-de-guías-src-0004-y-src-0005-2026-12-12) delimita la lectura reportada de las dos guías. La [propuesta E06](enmiendas.md#e06--cotejo-con-las-guías-sms-y-ajustes-previos-a-la-ampliación-del-cribado) queda pendiente de ratificación. Para la recuperación sigue vigente E05. Los límites, rutas y reglas siguientes son decisiones del proyecto.
 
 ### Recuperación
 
