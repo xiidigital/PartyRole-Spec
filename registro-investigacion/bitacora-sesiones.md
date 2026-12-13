@@ -319,3 +319,12 @@ flowchart LR
   A[Cuatro documentos] --> B[Tres aceptados]
   A --> C[Uno sin destination rechazado]
 ```
+
+## 2026-12-13 · PR-10 y DDEX ERN
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0241–0244 y cuatro controles locales](../02-bibliografia/ddex.md#cuatro-controles-locales). Pendientes XSD y AVS.
+
+```mermaid
+flowchart LR
+  A[XML bien formado con P8] --> B[Cero coincidencias locales]
+```

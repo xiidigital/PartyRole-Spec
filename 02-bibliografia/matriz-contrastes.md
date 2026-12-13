@@ -51,6 +51,7 @@ flowchart LR
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
+| [DDEX ERN y guías 4.3.x](ddex.md#cuatro-controles-locales) | Texto y XML local. El instrumento bajo Role identifica la función a la que se atribuye. | La referencia puede repetirse entre mensajes. El crédito no acredita facultades de explotación. XSD pendiente. |
 | [FIX 4.4 EP311 · SRC-0135](fix.md#control-local) | Anotación del grupo y control local. Dos ternas iguales producen una repetición juntas y cero en mensajes separados. | La recurrencia documental admite tanto un vínculo continuo como dos episodios. |
 | [GS1 EPCIS y CBV](epcis.md#contraste-sintético) | Modelo y control local. Puede variar la parte poseedora sin variar la propietaria y viceversa. Varios eventos pueden describir una transferencia. | Los extremos previstos no garantizan entrega ni continuidad. La fecha de registro tampoco delimita vigencia. El [esquema JSON](epcis.md#validación-json) admite posesión discontinua y rechaza una entrada sin destino. |
 | [BSP v22A y CII D16B](bsp.md#ocho-identificadores) | Metadatos y XSD. Tres asociaciones distintas de comprador, vendedor y beneficiario remiten al mismo agregado de parte en cada artefacto. | El identificador del componente no identifica al titular. Pendiente cotejar la biblioteca UN/CCL 16B. |
