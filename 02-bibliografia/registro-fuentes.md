@@ -77,3 +77,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · SBVR, UML, FIBO, ArchiMate y REA · SRC-0088–0094](conceptos.md#prueba-manual).
 
 [PR-10 · CII D16B, UBL y reglas europeas · SRC-0095–0103](facturas.md#prueba-manual).
+
+[PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).

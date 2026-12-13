@@ -29,4 +29,6 @@ SRC-0103. [ConnectingEurope v1.3.17, carpetas de sintaxis](https://github.com/Co
 3. **Contraejemplo.** Conservar exactamente esos campos, pero asignar B/77 a otra empresa Q que comparte servicio de cobro y contacto. Sin la correspondencia externa ambas historias dejan la misma observación. No se puede concluir identidad legal, sucesión, autorización para cobrar ni representación.
 4. **Control de reglas.** Retirar la dirección del vendedor de F2. La cardinalidad local de CII lo permite y BR-08 falla en ambas sintaxis. En UBL 2.1 dejar únicamente un ID de esquema SEPA sin registro legal ni IVA tampoco satisface BR-CO-26. Resultados por lectura de expresiones, sin validar instancias completas.
 
-El contraste con [NAD y GLN](identificacion.md#evidencia-por-nivel) se limita a separar función, esquema y objeto identificado. Una dirección postal no determina qué identifica un GLN. No se verificó correspondencia de componentes con una edición de CCL. El siguiente cotejo reproducible en el mismo paquete es revisar las restricciones de sintaxis de cuentas de pago y beneficiarios contra las reglas de modelo.
+El contraste con [NAD y GLN](identificacion.md#evidencia-por-nivel) se limita a separar función, esquema y objeto identificado. Una dirección postal no determina qué identifica un GLN. No se verificó correspondencia de componentes con una edición de CCL.
+
+[PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).
