@@ -114,3 +114,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · Asignaciones ARTS y ensayo de TMF632/TMF669](asignaciones.md#ensayo-sin-conexión).
 
 [PR-10 · Diferencia UBL-SR-59 entre el XSLT de Git y el ZIP europeo](instancias.md#control-de-procedencia-ubl).
+
+[PR-10 · BSP v22A y CII D16B, SRC-0132 y SRC-0096](bsp.md#ocho-identificadores). La correspondencia con UN/CCL sigue pendiente.

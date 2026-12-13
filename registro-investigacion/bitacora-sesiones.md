@@ -258,3 +258,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y tarjetas de grupo
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [vCard y JSContact](../02-bibliografia/tarjetas.md#un-contacto-y-dos-historias). S-0222–0224. Proyecciones locales y referencia de organización sin inferir vigencia.
+
+## 2026-12-13 · PR-10 y partes comerciales
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [BSP frente a CII](../02-bibliografia/bsp.md#extracción-local). S-0225–0230. Ocho identificadores del vocabulario. No se obtuvo UN/CCL 16B.
