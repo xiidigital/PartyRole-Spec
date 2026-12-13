@@ -34,4 +34,6 @@ Se conservan los [pedidos de enero y marzo](procesos.md#prueba-reproducible). El
 
 En [UBL y Peppol](episodios.md#función-documental), la dirección electrónica del vendedor identifica un destino de comunicación. Incluso cuando coincida su valor con otro identificador, hay que comprobar la ruta, el esquema y su referente antes de equipararlos. Tampoco se deduce una dirección física de recepción del destino electrónico.
 
-Quedan por comprobar la estructura de un mensaje concreto y sus restricciones de repetición. El contraste siguiente del mapa comprende CCTS y un mensaje versionado de ISO 20022. Las reglas de tiempo y validación constituyen un grupo separado.
+Quedan por comprobar la estructura de un mensaje concreto y sus restricciones de repetición. El contraste de pagos aborda CCTS y un mensaje versionado de ISO 20022. Las reglas de tiempo y validación constituyen un grupo separado.
+
+[PR-10 · Contexto y roles en pagos](pagos.md#prueba-manual).

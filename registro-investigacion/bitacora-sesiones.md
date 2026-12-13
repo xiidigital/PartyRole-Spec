@@ -166,3 +166,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 e identificación de partes
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/identificacion.md#prueba-manual). S-0083 a S-0089. Se contrastó la mudanza con identificadores separados y combinados. Los campos de UNECE proceden de extractos oficiales indexados. Sin consulta de entidades reales.
+
+## 2026-12-13 · PR-10 y pagos
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/pagos.md#prueba-manual). S-0090 a S-0093. CCTS 3.0 por extractos. V11 identificada en archivo. C34–C36 cotejadas en borrador, sin validar XSD.
