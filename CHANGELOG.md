@@ -19,6 +19,8 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 ## Cambios en curso
 
+- Piloto literal de índices ejecutado en [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) (S-0016 y S-0017) y enmienda de recuperación E05 formulada; pendiente de revisión e incorporación.
+
 - Establecida la estructura inicial de investigación, el protocolo borrador y los registros de evidencia.
 - Definida la organización de referencias públicas (`ref/pub/`) y restringidas (`ref/priv/`, ignorada por Git).
 - Adoptado el flujo de issues de GitHub para discusiones de trabajo por tema, con comentarios como bitácora y este changelog como resumen general.
