@@ -266,3 +266,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y delegación de procedencia
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Tres grafos y dos alcances de un mandato supuesto](../02-bibliografia/delegacion.md#control-de-contexto). S-0231–0233. Se distinguieron cierre OWL RL y política local.
+
+## 2026-12-13 · PR-10 y relaciones en Fusion
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cinco controles locales](../02-bibliografia/fusion.md#cinco-controles). S-0234–0236. Se separaron identidad de fila, relación y validaciones de negocio no observadas.
