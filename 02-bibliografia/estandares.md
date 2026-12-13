@@ -106,3 +106,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · CPPA, ebMS y AS4 · SRC-0108–0110](ebxml.md#prueba-manual).
 
 [PR-10 · Asignaciones ARTS y ensayo de TMF632/TMF669](asignaciones.md#ensayo-sin-conexión).
+
+[PR-10 · Diferencia UBL-SR-59 entre el XSLT de Git y el ZIP europeo](instancias.md#control-de-procedencia-ubl).
