@@ -30,3 +30,25 @@ En el [ejemplo 01, líneas 387–406](https://github.com/ConnectingEurope/eInvoi
 ## Límites
 
 Los resultados solo cubren estas instancias y artefactos. No certifican productos ni perfiles nacionales o Peppol. Para UBL, el [paquete europeo](https://github.com/ConnectingEurope/eInvoicing-EN16931/tree/d0dea7300c2ad60d50af4a4f31e122fdbf7c0ed3/ubl) incluye ejemplos y reglas pero carece de XSD. La conexión para descargar UBL-2.1.zip de OASIS devolvió 403 (S-0152). Para repetir ambos controles se necesita UBL-Invoice-2.1.xsd con sus dependencias y verificar la licencia del ejemplo elegido. El diccionario 2.4 CS01 no sustituye ese esquema.
+
+## Control de procedencia UBL
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0160–0163](../registro-investigacion/bitacora-busquedas.csv) · [SRC-0105 y SRC-0113](fuentes.csv) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10)
+
+**Resultado del 13 de diciembre de 2026.** La conexión al [paquete OASIS UBL 2.1](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.zip) falló con 403 al establecer el túnel. No se obtuvieron bytes para verificar su huella o licencia. La búsqueda del nombre UBL-Invoice-2.1.xsd en los repositorios indexados de oasis-tcs y ConnectingEurope no produjo coincidencias. El [directorio de esquemas europeo](https://github.com/ConnectingEurope/eInvoicing-EN16931/blob/d0dea7300c2ad60d50af4a4f31e122fdbf7c0ed3/ubl/schema/README.md) remite a OASIS. El [antecedente de esa decisión](https://github.com/ConnectingEurope/eInvoicing-EN16931/issues/145) explica la remisión.
+
+Se comprobó la integridad de [SRC-0113](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/download/validation-1.3.17/en16931-ubl-1.3.17.zip) con unzip -t y se enumeraron con unzip -Z1 las 31 entradas, incluidos directorios. Ninguna es XSD. Las cabeceras de examples/guide-example1.xml y examples/guide-example2.xml declaran EUPL 1.2. Esa comprobación no determina la licencia del paquete externo de OASIS.
+
+### Dos artefactos bajo una etiqueta
+
+Para reproducir, cotejar el SHA-256 del ZIP con el publicado en la [entrega europea](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/tag/validation-1.3.17). Extraer xslt/EN16931-UBL-validation.xslt sin modificar sus bytes y comparar mediante diff con [SRC-0105 en la revisión de Git](https://github.com/ConnectingEurope/eInvoicing-EN16931/blob/d0dea7300c2ad60d50af4a4f31e122fdbf7c0ed3/ubl/xslt/EN16931-UBL-validation.xslt#L14997).
+
+| Archivo | SHA-256 |
+|---|---|
+| ZIP oficial, activo 633724982 | bf02a0e3f6cbe692a4a28e70be7bdcaded5612b4169b543e13d6cb4f33c29e92 |
+| XSLT dentro del ZIP | fc4e6cfa8596bba0c2abd19038a98960c6ee9fc1f44566787c115efd4f4aca7c |
+| XSLT del commit d0dea7300c2ad60d50af4a4f31e122fdbf7c0ed3 | 60341f616c6e716dd43a1c5270d26bb2e532e4fe56b073162cca7477780993b6 |
+
+La única diferencia observada es la inserción de las líneas 14998–15012 del XSLT distribuido. En la plantilla cac:PaymentMeans, modo M12, UBL-SR-59 marca un fallo fatal si hay cac:PayeeFinancialAccount y el recuento de sus cbc:ID en ese medio de pago difiere de uno. Se cotejó la expresión estáticamente. Los [recuentos de los fragmentos](cobro.md#ensayo-reproducible) corresponden al archivo de Git. No se trasladan al ZIP.
+
+**Condición para reanudar.** Obtener el XSD raíz de Invoice 2.1 con todas sus dependencias y procedencia comprobable. Aplicarlo a dos facturas propias y por separado ejecutar la transformación del ZIP fijada arriba, con un control sin identificador de cuenta. Este bloque no validó instancias UBL completas ni aplicó reglas de Peppol o de países concretos.

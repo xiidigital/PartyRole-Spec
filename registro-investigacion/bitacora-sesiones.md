@@ -214,3 +214,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y corrección de vigencia
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Ensayo](../02-bibliografia/asignaciones.md#ensayo-sin-conexión). S-0156–0159. ARTS separa clave y fecha. Dos comprobaciones parciales de TMF669 admitieron id duplicado. La recursión del validador impidió confirmar OpenAPI integralmente.
+
+## 2026-12-13 · PR-10 y procedencia de UBL 2.1
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Control](../02-bibliografia/instancias.md#control-de-procedencia-ubl). S-0160–0163. El ZIP europeo no incluye el XSD. Su XSLT incorpora UBL-SR-59 frente al de Git. Sin validación integral de UBL.
