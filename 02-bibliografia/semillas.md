@@ -42,3 +42,5 @@ La posición se entiende respecto de una entidad de referencia, como la instituc
 **Contraste provisional.** F-0001 recibe apoyo para distinguir el lugar relacional, el concepto social y las facetas analíticas. El caso de empleos simultáneos separa identidad y multiplicidad de participaciones, pero no establece una correspondencia unívoca entre las tres propuestas. Falta completar el rastreo de citas, cotejar los antecedentes en sus originales y comprobar si otros pasajes modifican estos límites. La lectura dirigida no altera la selección del piloto.
 
 [PR-03 · Rastreo inicial y límites del cotejo](rastreo-semillas.md#alcance).
+
+[Contraste dirigido de SRC-0011 a SRC-0014](complementos.md).
