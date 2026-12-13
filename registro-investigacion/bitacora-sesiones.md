@@ -222,3 +222,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y comparación transversal
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Matriz de extracción](../02-bibliografia/matriz-contrastes.md). Relectura local de los casos hasta #48. Se separaron claves, intervalos, referencias documentales y permisos. El [registro de dependencias](../02-bibliografia/matriz-contrastes.md#dependencias-de-prueba) recoge los dos 403 previos de ISO 20022. Sin consultas nuevas ni repetición de ensayos.
+
+## 2026-12-13 · PR-10 e intercambio BIM
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Siete variantes IFC 4.3 ADD2](../02-bibliografia/ifc.md#ensayo-reproducible). S-0164–0169. Se distinguieron identidad de relación, agrupación de tareas y vigencia. Cuatro variantes sin diagnóstico y tres controles negativos.
