@@ -100,3 +100,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · CII D16B, UBL y reglas europeas · SRC-0095–0103](facturas.md#prueba-manual).
 
 [PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).
+
+[PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
