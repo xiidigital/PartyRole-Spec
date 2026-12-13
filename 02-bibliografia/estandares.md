@@ -60,7 +60,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 | Fuente | Localizador | Evidencia | Límite o comprobación |
 |---|---|---|---|
 | [SRC-0033 · HL7 · PractitionerRole](https://www.hl7.org/fhir/practitionerrole.html) | FHIR R5 5.0.0 · §8.5, Trial Use | Contextualiza actividad profesional por organización, servicios, lugares y periodo. | Comprobar si dos ubicaciones comparten periodo. |
-| [SRC-0034 · OMG · Business Process Model and Notation](https://www.omg.org/spec/BPMN/) | 2.0.2 · Specification Documents | Ficha de especificación identificada. | Contrastar Participant y Pool con una parte persistente. |
+| [SRC-0034 · OMG · Business Process Model and Notation](https://www.omg.org/spec/BPMN/) | 2.0.2 · Specification Documents | §9.3.1 y tabla 9.2 cotejados. | [Distinguir participante e instancia](procesos.md#prueba-reproducible). |
 
 ## Pruebas comparativas
 
@@ -80,3 +80,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).
 
 [PR-10 · OMG Commons 1.3 y la identidad de una situación](commons.md).
+
+[PR-10 · BPMN, Open-edi y representación en dos compras](procesos.md#fuentes-y-alcance).

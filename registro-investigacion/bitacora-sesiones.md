@@ -158,3 +158,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y OMG Commons
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/commons.md#prueba-reproducible). S-0070 a S-0076. Cuatro módulos Turtle legibles mediante lector web. Dos periodos no fuerzan dos situaciones distintas. Pendiente el contraste de procesos y transacciones.
+
+## 2026-12-13 · PR-10 y la representación en compras
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · S-0077 a S-0082. [Ensayo manual](../02-bibliografia/procesos.md#prueba-reproducible) con tres envíos y dos pedidos. BPMN 2.0.2 cotejado por sección. ISO/IEC 14662 y 15944-4 limitadas a fichas y resúmenes.

@@ -42,3 +42,5 @@ Prueba de contraste manual. Mantener fijos P, O, R, actividades y notas. Sustitu
 La prueba identifica qué información se pierde al cambiar de representación. No establece equivalencias normativas ni compara instalaciones. Falta cotejar los esquemas y reglas ejecutables y documentar la autoridad que concilia identificadores entre sistemas.
 
 [PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).
+
+[PR-10 · BPMN, Open-edi y representación en dos compras](procesos.md#fuentes-y-alcance).
