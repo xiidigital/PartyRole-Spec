@@ -107,3 +107,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [SRC-0043 y SRC-0130–0131 · Tarjetas de contacto](tarjetas.md#alcance-de-la-declaración).
 
 [PR-10 · BSP v22A y CII D16B, SRC-0132 y SRC-0096](bsp.md#ocho-identificadores). La correspondencia con UN/CCL sigue pendiente.
+
+[SRC-0029 y SRC-0133 · Delegación en PROV](delegacion.md#qué-se-registra).

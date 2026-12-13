@@ -59,6 +59,7 @@
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
+| [PROV-O y PROV-DM de 2013](delegacion.md#control-de-contexto) | Cierre OWL RL. Una o dos delegaciones cualificadas entre los mismos agentes producen la misma relación directa. | Dos registros no cuentan mandatos. Con un único mandato supuesto, cambiar su alcance cambia la cobertura sin alterar el grafo. |
 | [SCIM RFC 7643 y NIST SP 800-162, actualización de 2019](autorizacion.md#prueba-manual) | Políticas sintéticas, prueba manual. Con la misma constancia y grupo, cambiar la condición de ámbito cambia Permit por Deny. Conservar la política y limitar la constancia a cotizaciones conserva Permit. | El primer resultado no demuestra revocación del mandato. En el segundo falta respaldo para consultar el expediente. No se ejecutó un motor. |
 | [ODRL 2.2, SRC-0042 y 0069](tramite.md#prueba-manual) | Modelo de política y prueba manual. Al retirar la constancia sigue documentada la lectura de X para P. Al conceder grantUse a C no aparece automáticamente una regla de lectura para P. | Presentar por C, leer X y conceder uso a terceros son acciones distintas. La falta de constancia deja la representación indeterminada. |
 | [AS4 1.0, §2.1.3.1 y ebMS 3.0, PartyInfo](ebxml.md#evidencia-directa) | Perfil técnico. Se exige soporte de parámetros de parte y rol. La cabecera expresa una función en el intercambio. | Con iguales cabeceras pueden cambiar los encargos de quien actúa. Falta la evidencia independiente de sus facultades. |
