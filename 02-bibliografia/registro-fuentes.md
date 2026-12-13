@@ -111,3 +111,12 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [SRC-0029 y SRC-0133 · Delegación en PROV](delegacion.md#qué-se-registra).
 
 [SRC-0020 y SRC-0134 · Oracle Fusion F77850-20, clave e índices](fusion.md#edición-y-restricciones).
+
+## FIX 44 EP311
+
+[FIX 4.4 EP311 · SRC-0135](fix.md#control-local) · [XML, grupo 1012](https://github.com/FIXTradingCommunity/orchestrations/blob/ed111f1bd84bb4e7209e52f939aefe83b86cbc7f/FIX%20Standard/OrchestraFIX44.xml#L19894-L19923) · [Inventario](fuentes.csv).
+
+```mermaid
+flowchart LR
+  A[Grupo 1012] --> B[Nota de unicidad en 453]
+```

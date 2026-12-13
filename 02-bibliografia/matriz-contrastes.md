@@ -42,10 +42,16 @@
 
 ## Documento y relación
 
+```mermaid
+flowchart LR
+  A[Dos mensajes con la misma terna] --> B[Número de asignaciones indeterminado]
+```
+
 **RQ03 y RQ05.** Mantener el contenido observado. ¿Qué se puede contar sin resolver previamente la identidad de las partes o de la operación?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
+| [FIX 4.4 EP311 · SRC-0135](fix.md#control-local) | Anotación del grupo y control local. Dos ternas iguales producen una repetición juntas y cero en mensajes separados. | La recurrencia documental admite tanto un vínculo continuo como dos episodios. |
 | [GS1 EPCIS y CBV](epcis.md#contraste-sintético) | Modelo y control local. Puede variar la parte poseedora sin variar la propietaria y viceversa. Varios eventos pueden describir una transferencia. | Los extremos previstos no garantizan entrega ni continuidad. La fecha de registro tampoco delimita vigencia. Sin validación de esquema. |
 | [BSP v22A y CII D16B](bsp.md#ocho-identificadores) | Metadatos y XSD. Tres asociaciones distintas de comprador, vendedor y beneficiario remiten al mismo agregado de parte en cada artefacto. | El identificador del componente no identifica al titular. Pendiente cotejar la biblioteca UN/CCL 16B. |
 | [OCDS 1.1.5 y Location v1.1.5](proveedor.md#seis-controles) | JSON Schema draft-04. Dos partidas con destinos distintos conservan un proveedor. Solo el esquema ampliado rechaza una lista en deliveryAddress. | Ambos aceptan referencias con cero o dos coincidencias. Contar destinos no identifica sociedades. |

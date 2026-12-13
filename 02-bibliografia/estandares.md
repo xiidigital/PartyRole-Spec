@@ -68,6 +68,13 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 ## Pruebas comparativas
 
+[FIX 4.4 EP311 · SRC-0135](fix.md#control-local) · Funciones de partes en mensajes financieros.
+
+```mermaid
+flowchart LR
+  A[Mensaje] --> B[Grupo Parties]
+```
+
 [Matriz transversal](matriz-contrastes.md) · [Corrección](matriz-contrastes.md#corrección-del-inicio) · [Episodios](matriz-contrastes.md#dos-episodios) · [Documentos](matriz-contrastes.md#documento-y-relación) · [Mandato](matriz-contrastes.md#permiso-y-mandato).
 
 1. **Renovación.** Una organización contrata dos veces a la misma persona en el mismo papel tras una interrupción. [OFBiz E10.1–3](SRC-0010.md#evidencia-declarativa) incluye el inicio en la clave de PartyRelationship y carece de fechas en PartyRole. SRC-0020 fecha el vínculo y SRC-0021 expone vigencia de la asignación. Por ello hay que probar por separado si se conservan dos episodios al repetir el rol y qué ocurre al corregir la fecha inicial. Véanse también los [controles de unicidad de Fusion](fusion.md#cinco-controles).
