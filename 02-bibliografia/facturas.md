@@ -36,3 +36,5 @@ El contraste con [NAD y GLN](identificacion.md#evidencia-por-nivel) se limita a 
 [PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
 
 [Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).
+
+[PR-10 · BSP v22A y CII D16B, SRC-0132 y SRC-0096](bsp.md#ocho-identificadores). La correspondencia con UN/CCL sigue pendiente.
