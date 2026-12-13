@@ -71,3 +71,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Trámite, permiso y representación en SEMIC y ODRL](tramite.md#prueba-manual).
 
 [PR-10 · FOAF, Schema.org y SKOS · SRC-0070–0074](perfiles.md#prueba-manual).
+
+[PR-10 · Odoo y ERPNext · SRC-0075–0087](empresa.md#prueba-manual).
