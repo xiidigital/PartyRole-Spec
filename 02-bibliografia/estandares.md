@@ -84,3 +84,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · BPMN, Open-edi y representación en dos compras](procesos.md#fuentes-y-alcance).
 
 [PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).
+
+[PR-10 · Intervalos y validación con OWL-Time y SHACL](tiempo.md#ensayo-ejecutado).
