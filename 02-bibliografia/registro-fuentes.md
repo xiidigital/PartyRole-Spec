@@ -122,3 +122,5 @@ flowchart LR
 ```
 
 [SRC-0136 · OpenAPI 3.0.1 y la composición de PartyRef](asignaciones.md#control-de-herencia).
+
+[SRC-0137 · EPCIS 2.0.1, esquema JSON y controles](epcis.md#validación-json).
