@@ -59,3 +59,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · OMG Commons 1.3 y la identidad de una situación](commons.md).
 
 [PR-10 · BPMN, Open-edi y representación en dos compras](procesos.md#fuentes-y-alcance).
+
+[PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).

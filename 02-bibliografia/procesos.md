@@ -32,4 +32,6 @@ Las dos fichas ISO indicaban vigencia al corte. La previsualización OBP solicit
 
 ## Siguiente contraste
 
-Examinar el calificador de función y la identificación de parte en UN/EDIFACT NAD junto con GS1 partyGLN. Fijar directorio y tipo de identificador para comprobar si varios mensajes permiten reconocer a C. Este paso es independiente del acceso pendiente a las cláusulas ISO.
+El contraste utiliza NAD D.00A y distingue los identificadores de entidad, función y ubicación.
+
+[PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).
