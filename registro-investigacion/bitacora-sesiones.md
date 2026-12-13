@@ -226,3 +226,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 e intercambio BIM
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Siete variantes IFC 4.3 ADD2](../02-bibliografia/ifc.md#ensayo-reproducible). S-0164–0169. Se distinguieron identidad de relación, agrupación de tareas y vigencia. Cuatro variantes sin diagnóstico y tres controles negativos.
+
+## 2026-12-13 · PR-10 y administración de tierras
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [LADM](../02-bibliografia/ladm.md#dos-episodios). S-0170–0174. Dos modelos XMI cotejados. Se distinguieron pertenencia, ejercicio recurrente y versión sin validar instancias.

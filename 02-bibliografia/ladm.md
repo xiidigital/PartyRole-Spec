@@ -1,0 +1,29 @@
+# LADM y la recurrencia del ejercicio de un derecho
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Mapa](estandares.md#pruebas-comparativas) · [Matriz](matriz-contrastes.md#dos-episodios) · [Fuentes](fuentes.csv) · [S-0170–0174](../registro-investigacion/bitacora-busquedas.csv)
+
+## Evidencia y edición
+
+Las fichas de [ISO 19152-1:2024](https://www.iso.org/standard/81263.html) (SRC-0115, enero) y [19152-2:2025](https://www.iso.org/standard/81264.html) (SRC-0116, mayo) distinguen modelo genérico y registro de tierras. Véase también el [registro del comité](https://committee.iso.org/sites/tc211/home/projects/projects---complete-list/iso-19152-2.html). Una unidad administrativa básica y una unidad espacial son conceptos distintos. La prueba se refiere a la primera.
+
+Cotejo estático de los modelos armonizados de ISO/TC 211, HMMG, XMI 1.1, exportados el 25 de julio de 2025. Se fijó el árbol b240feb810d09f69689c99012b87b406588dbb1f y se usaron los paquetes Edition 1 de cada parte. Queda pendiente cotejar las cláusulas completas y posibles diferencias editoriales con los modelos. Se excluyeron la edición de 2012, los borradores CD y los perfiles nacionales.
+
+Para reproducir, descargar los dos archivos enlazados sin conversión, verificar con `git hash-object` y analizar como XML con la codificación declarada windows-1252. Ambos originales se analizaron íntegramente. Una respuesta recodificada falló en la línea 15838 del segundo archivo y se descartó por discrepancia de hash. Resolver los extremos de asociación por `type` y las generalizaciones por `subtype` y `supertype` contra `xmi.id`, incluidos los enlaces externos EAStub.
+
+- [Parte 1](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml), objeto Git `e25834eb35b3555742b70c58244cb79c9b25325e`. En [members](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml#L4653), cada grupo reúne 2..* partes y una parte puede integrar 0..* grupos. La etiqueta associationclass apunta a LA_PartyMember (4816, share). LA_GroupParty especializa LA_Party. El atributo role de LA_Party (4914) y esa pertenencia por sí solos no identifican un derecho sobre una unidad.
+- [rrrParty](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml#L5517) enlaza una parte con 0..* RRR y cada RRR con 0..1 parte. [unitRrr](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml#L8769) asocia cada RRR con una unidad y cada unidad con 1..* RRR. LA_Right, LA_Restriction y LA_Responsibility especializan LA_RRR (8483). Los identificadores pID, rID y uID (LA_BAUnit, 9002) distinguen los objetos descritos. No se comprobó una clave física ni una política de conservación tras correcciones.
+- [Parte 2](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-2%20Edition%201.xml#L76246), objeto Git `7f341e03bc11b52ab59f316a34a5047ccbaec1a7`. LA_PartyToPropertyRight especializa LA_PrivateRight (76269), que especializa LA_Right (76681). El [EAStub](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-2%20Edition%201.xml#L95646) comparte identificador UML con [LA_Right de la parte 1](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml#L7117). Esta conexión permite rastrear el tipo hasta el modelo genérico. No convierte cualquier vínculo en derecho privado.
+- En la parte 1 LA_RRR deriva de [VersionedObject](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml#L1718). beginLifespanVersion y endLifespanVersion delimitan una versión. beginRealWorldLifespanVersion y endRealWorldLifespanVersion distinguen su tiempo en el mundo real. La descripción de [timeSpec](https://github.com/ISO-TC211/HMMG/blob/b240feb810d09f69689c99012b87b406588dbb1f/XMI/ConceptualModels/ISO%2019152-1%20Edition%201.xml#L8620) contempla patrones recurrentes de ejercicio. Son dimensiones distintas. Ninguna fecha aislada acredita por sí misma vigencia jurídica.
+
+## Dos episodios
+
+Prueba manual de discriminación conceptual. Fijar parte P, unidad U y dos usos observados en enero de años consecutivos. Comparar las lecturas siguientes manteniendo los mismos usos.
+
+| Variación sintética | Resultado por inspección | Límite |
+| --- | --- | --- |
+| P integra G y solo G figura en el derecho sobre U | members permite seguir la pertenencia. El extremo de rrrParty remite a G. | No se deriva un derecho individual de P. |
+| P figura en un derecho R sobre U con ejercicio cada enero | Una sola especificación recurrente explica ambos usos. | El silencio entre usos no demuestra extinción. |
+| P figura en R1 y R2 sobre U con periodos reales disjuntos declarados | Las multiplicidades examinadas admiten distinguir dos RRR. La separación procede de los periodos aportados. | Dos identificadores sin periodos tampoco prueban interrupción. |
+| Cambia la versión registrada de R y se mantiene su patrón anual | Contar versiones y contar periodos de uso da medidas independientes. | La edición del registro no demuestra renovación. |
+
+**Inferencia del proyecto.** Para distinguir recurrencia de dos derechos sucesivos se necesitan el vínculo parte–RRR–unidad, la identidad de cada RRR y evidencia temporal de cada uno. Para sostener efectos jurídicos faltaría contrastar los actos y fuentes registrales aplicables. No se validaron instancias, todas las restricciones UML ni el comportamiento de un registro.
