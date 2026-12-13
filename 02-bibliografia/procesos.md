@@ -35,3 +35,5 @@ Las dos fichas ISO indicaban vigencia al corte. La previsualización OBP solicit
 El contraste utiliza NAD D.00A y distingue los identificadores de entidad, función y ubicación.
 
 [PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).
+
+[PR-10 · Contexto y roles en pagos](pagos.md#prueba-manual).
