@@ -262,3 +262,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y partes comerciales
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [BSP frente a CII](../02-bibliografia/bsp.md#extracción-local). S-0225–0230. Ocho identificadores del vocabulario. No se obtuvo UN/CCL 16B.
+
+## 2026-12-13 · PR-10 y delegación de procedencia
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Tres grafos y dos alcances de un mandato supuesto](../02-bibliografia/delegacion.md#control-de-contexto). S-0231–0233. Se distinguieron cierre OWL RL y política local.
