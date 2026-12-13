@@ -130,3 +130,7 @@ El [inventario](../02-bibliografia/registro-fuentes.md#recuperación-de-textos-s
 ## 2026-12-13 — Recepción de siete textos de PR-03
 
 Se conservaron los originales y se verificó la extracción de 143 páginas. El [inventario](../02-bibliografia/registro-fuentes.md#recuperación-de-textos-sobre-roles) distingue la copia con permiso explícito. La lectura crítica sigue en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).
+
+## 2026-12-13 · Lectura dirigida de PR-03
+
+[Incidencia #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Fichas y matriz](../02-bibliografia/semillas.md#matriz-rq03rq06). Cotejo visual de SRC-0001 (pp. 98–99), SRC-0002 (PDF 6–7) y SRC-0003 (pp. 166–167). F-0001 conserva carácter provisional. Pendientes el rastreo de citas y la comprobación de antecedentes. Sin búsquedas ni cambios en el piloto.
