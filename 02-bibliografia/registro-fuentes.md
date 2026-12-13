@@ -103,3 +103,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [Actualización de PR-10 · SID R20.0 y v22.0, SRC-0124–0127](sid.md#evidencia-de-clase) · [Límite de atribución a 25.5 y 26.0](sid.md#procedencia-de-los-informes).
 
 [SRC-0128 y SRC-0129 · OneRoster](oneroster.md#dos-niveles-de-participación).
+
+[SRC-0043 y SRC-0130–0131 · Tarjetas de contacto](tarjetas.md#alcance-de-la-declaración).

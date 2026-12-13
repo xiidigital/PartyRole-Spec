@@ -254,3 +254,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 e intercambio educativo
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [OneRoster](../02-bibliografia/oneroster.md#dos-episodios). S-0220 y S-0221. Dos historias organizativas con las mismas matrículas. Controles locales de fechas, referencias e identificadores.
+
+## 2026-12-13 · PR-10 y tarjetas de grupo
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [vCard y JSContact](../02-bibliografia/tarjetas.md#un-contacto-y-dos-historias). S-0222–0224. Proyecciones locales y referencia de organización sin inferir vigencia.
