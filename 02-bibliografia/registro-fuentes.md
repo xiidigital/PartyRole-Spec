@@ -47,3 +47,7 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-03 · Rastreo inicial y límites del cotejo](rastreo-semillas.md#alcance).
 
 [Contraste dirigido de SRC-0011 a SRC-0014](complementos.md).
+
+## Estándares y modelos empresariales
+
+[PR-10 · SRC-0015 a SRC-0043](estandares.md) y reutilización de SRC-0008 a SRC-0010. Las fichas de catálogo se distinguen de las lecturas parciales.
