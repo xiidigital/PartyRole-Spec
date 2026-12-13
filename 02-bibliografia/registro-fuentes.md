@@ -4,9 +4,9 @@ Este registro inicial no es un corpus exhaustivo ni el resultado de cribado form
 
 | ID | Referencia abreviada | Tipo | Estado / evidencia inicial | Relevancia |
 |---|---|---|---|---|
-| SRC-0001 | Steimann (2000), “On the Representation of Roles in Object-Oriented and Conceptual Modelling” | Artículo revisado por pares | Metadatos confirmados por editorial y página institucional; texto completo localizado en PDF institucional, pendiente lectura crítica | Examina propiedades del rol y su función como intermediario entre relaciones y participantes. |
-| SRC-0002 | Masolo et al. (2004), “Social Roles and their Descriptions” | Artículo de conferencia KR 2004 | Registro institucional y PDF primario localizados; lectura pendiente | Trata roles sociales reificados y descripciones/convenciones que los definen. |
-| SRC-0003 | Toyoshima (2021), “Roles and their Three Facets: A Foundational Perspective” | Artículo revisado por pares | Metadatos y resumen editorial verificados; copia privada verificada en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | Distingue facetas de posición, especificación y potencial del rol. |
+| [SRC-0001](semillas.md#src-0001) | Steimann (2000), “On the Representation of Roles in Object-Oriented and Conceptual Modelling” | Artículo revisado por pares | Metadatos confirmados por editorial y página institucional; texto completo localizado en PDF institucional | Examina propiedades del rol y su función como intermediario entre relaciones y participantes. |
+| [SRC-0002](semillas.md#src-0002) | Masolo et al. (2004), “Social Roles and their Descriptions” | Artículo de conferencia KR 2004 | Registro institucional y PDF primario localizados | Trata roles sociales reificados y descripciones/convenciones que los definen. |
+| [SRC-0003](semillas.md#src-0003) | Toyoshima (2021), “Roles and their Three Facets: A Foundational Perspective” | Artículo revisado por pares | Metadatos y resumen editorial verificados; copia privada verificada en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | Distingue facetas de posición, especificación y potencial del rol. |
 | SRC-0004 | Petersen, Feldt, Mujtaba y Mattsson (2008), “Systematic Mapping Studies in Software Engineering” | Método | Texto completo leído el 2026-12-12 en la versión abierta BCS/autor (DOI 10.14236/ewic/EASE2008.8; pp. 68–77 en actas, 1–10 en la versión consultada); cotejada contra el protocolo | Fuente metodológica para SMS; localizadores por afirmación pendientes para la propuesta E06. |
 | SRC-0005 | Petersen, Vakkalanka y Kuzniarz (2015), “Guidelines for Conducting Systematic Mapping Studies in Software Engineering: An Update” | Artículo metodológico | Resumen completo y metadatos verificados (DOI 10.1016/j.infsof.2015.03.007); texto completo no accesible por vía legítima el 2026-12-12, pendiente de Biblioteca UNAM | Actualización de guía; distingue mapeo (estructura/clasificación) de síntesis de evidencia propia de SLR. Cotejo limitado al resumen y los metadatos. La referencia secundaria mencionada carece de localizador. |
 
@@ -30,7 +30,7 @@ Las afirmaciones de esta tabla son descripciones de alcance observadas en regist
 
 [PR-03 · #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Estado](../STATUS.md#pr-03) · [Índice](../incidencias/indice.md#pr-03) · [Metadatos](fuentes.csv)
 
-El 2026-12-13, tras los intentos S-0018–S-0023, el investigador aportó siete PDF. Los enlaces siguientes identifican fuentes de consulta. La procedencia exacta de descarga de cada copia queda sin confirmar. Se cotejaron las portadas, se renderizaron las 143 páginas y se extrajo texto de todas ellas. El cotejo conceptual sigue pendiente. Las cuatro altas dirigidas se contabilizan aparte del piloto.
+El 2026-12-13, tras los intentos S-0018–S-0023, el investigador aportó siete PDF. Los enlaces siguientes identifican fuentes de consulta. La procedencia exacta de descarga de cada copia queda sin confirmar. Se cotejaron las portadas, se renderizaron las 143 páginas y se extrajo texto de todas ellas. El [cotejo dirigido](semillas.md) abarca las tres semillas. Las cuatro altas dirigidas se contabilizan aparte del piloto.
 
 | ID | Obra y origen | Versión o alcance comprobable | Redistribución |
 |---|---|---|---|
