@@ -118,3 +118,7 @@ La [cronología de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-ma
 ## 2026-12-12 — Resúmenes, relectura y cotejo de guías (PR-02)
 
 [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de Biblioteca UNAM. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
+
+## 2026-12-13 — PR-01 · Alcance del diseño de julio
+
+Se precisó el [renglón pendiente de julio](../00-proyecto/discusiones-previas.md#detalle-julio) mediante el cotejo de §§ 3.4–3.7 y 6.3. El mecanismo de procedencia y el cronograma completo requieren evidencia adicional. [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).

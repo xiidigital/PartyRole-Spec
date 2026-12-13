@@ -32,7 +32,13 @@ El cotejo de la especificación de implementación del **12 de julio de 2026** p
 | Diseño Django y separación entre la parte, sus roles, usuarios y tenants | Corroborado. La propuesta distinguía Party de PartyRole, User y Tenant. Su alcance era una implementación en Django. |
 | Asignaciones de rol y simultaneidad | La síntesis de julio ya mencionaba las asignaciones. El cotejo precisa que eran contextuales, tenían vigencia temporal y admitían varios roles simultáneos. El [cotejo de abril y mayo](#cotejo-marzo-mayo) también respalda la simultaneidad en esas fechas. |
 | Referentes mencionados en la reconstrucción previa | Para este diseño, TM Forum SID tenía prioridad. ARTS ODM servía de apoyo estructural, UN/CEFACT CCTS de apoyo semántico y Open-edi orientaba los escenarios de actor, rol y transacción. REA se reservaba para módulos futuros. Esta jerarquía corresponde a julio. |
-| Relaciones, identificaciones, contactos, direcciones, procedencia y ejecución por fases | La nota retrospectiva atribuye estos detalles al diseño. Quedan pendientes de cotejo específico. |
+| Relaciones, identificaciones, contactos, direcciones, procedencia y ejecución por fases | El [cotejo de las secciones 3.4–3.7 y 6.3](#detalle-julio) precisa el alcance de estas atribuciones. |
+
+<a id="detalle-julio"></a>
+
+**Detalle del diseño del 12 de julio (§§ 3.4–3.7 y 6.3).** Roles, relaciones, contactos, direcciones e identificaciones admitían periodos de vigencia. El inicio estaba incluido; el fin, cuando se especificaba, quedaba excluido. También se admitía dejar abierto el fin. El diseño proponía agrupar los datos repetibles en colecciones normalizadas. Distinguía el UUID interno estable de los identificadores externos, para los que preveía esquema y autoridad. Representaba la pertenencia jerárquica mediante relaciones y permitía registrar una organización sin un padre obligatorio.
+
+La procedencia figuraba como objetivo. Estos apartados dejan sin determinar el mecanismo concreto para registrarla. La exclusión de varios módulos de la primera implementación delimita su alcance inicial; queda pendiente acreditar un cronograma completo. [Seguimiento de los pendientes en #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
 
 El documento acredita qué se propuso en ese momento. La evaluación independiente de los estándares y la justificación de cualquier modelo corresponden al plan de investigación vigente. [Procedencia y seguimiento](#seguimiento-pr-01).
 
