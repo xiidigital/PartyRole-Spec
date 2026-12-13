@@ -6,7 +6,7 @@ Este registro inicial no es un corpus exhaustivo ni el resultado de cribado form
 |---|---|---|---|---|
 | SRC-0001 | Steimann (2000), “On the Representation of Roles in Object-Oriented and Conceptual Modelling” | Artículo revisado por pares | Metadatos confirmados por editorial y página institucional; texto completo localizado en PDF institucional, pendiente lectura crítica | Examina propiedades del rol y su función como intermediario entre relaciones y participantes. |
 | SRC-0002 | Masolo et al. (2004), “Social Roles and their Descriptions” | Artículo de conferencia KR 2004 | Registro institucional y PDF primario localizados; lectura pendiente | Trata roles sociales reificados y descripciones/convenciones que los definen. |
-| SRC-0003 | Toyoshima (2021), “Roles and their Three Facets: A Foundational Perspective” | Artículo revisado por pares | Metadatos y resumen editorial verificados; PDF editorial localizado; lectura completa pendiente | Distingue facetas de posición, especificación y potencial del rol. |
+| SRC-0003 | Toyoshima (2021), “Roles and their Three Facets: A Foundational Perspective” | Artículo revisado por pares | Metadatos y resumen editorial verificados; texto completo pendiente de recuperación en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | Distingue facetas de posición, especificación y potencial del rol. |
 | SRC-0004 | Petersen, Feldt, Mujtaba y Mattsson (2008), “Systematic Mapping Studies in Software Engineering” | Método | Texto completo leído el 2026-12-12 en la versión abierta BCS/autor (DOI 10.14236/ewic/EASE2008.8; pp. 68–77 en actas, 1–10 en la versión consultada); cotejada contra el protocolo | Fuente metodológica para SMS; localizadores por afirmación pendientes para la propuesta E06. |
 | SRC-0005 | Petersen, Vakkalanka y Kuzniarz (2015), “Guidelines for Conducting Systematic Mapping Studies in Software Engineering: An Update” | Artículo metodológico | Resumen completo y metadatos verificados (DOI 10.1016/j.infsof.2015.03.007); texto completo no accesible por vía legítima el 2026-12-12, pendiente de Biblioteca UNAM | Actualización de guía; distingue mapeo (estructura/clasificación) de síntesis de evidencia propia de SLR. Cotejo limitado al resumen y los metadatos. La referencia secundaria mencionada carece de localizador. |
 
@@ -25,3 +25,21 @@ Las afirmaciones de esta tabla son descripciones de alcance observadas en regist
 [SRC-0009 · Popolo](SRC-0009.md). S-0010 recuperó dos documentos de una especificación sectorial. La selección dirigida se funda en el tratamiento separado del cargo y de la relación de ocupación.
 
 [SRC-0010 · Apache OFBiz](SRC-0010.md). S-0011 recuperó un modelo con claves explícitas de rol y relación. Se incluye para contrastar la identidad de registros con la continuidad de vínculos.
+
+## Recuperación de textos sobre roles
+
+[PR-03 · #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Estado](../STATUS.md#pr-03) · [Índice](../incidencias/indice.md#pr-03) · [Metadatos](fuentes.csv)
+
+Consulta del 2026-12-13. El lector web permitió identificar cinco PDF por título y autoría. La extensión corresponde a las páginas que informó el lector. El proxy de descarga devolvió HTTP 403 durante la conexión a los seis candidatos. Quedan pendientes la recuperación de los archivos originales y la validación local de integridad y legibilidad. Las cuatro altas dirigidas quedan fuera de los recuentos del piloto.
+
+| ID | Obra y origen | Versión o alcance comprobable | Redistribución |
+|---|---|---|---|
+| SRC-0001 | [On the Representation of Roles in Object-Oriented and Conceptual Modelling](https://www.fernuni-hagen.de/ps/pubs/DKE-35-1.pdf) (2000) | Data & Knowledge Engineering 35(1), 83–106. 24 páginas | Permiso sin verificar |
+| SRC-0011 | [The role data model revisited](https://www.fernuni-hagen.de/ps/pubs/AO-2.pdf) (2007) | Applied Ontology 2, 89–103. 15 páginas | Permiso sin verificar |
+| SRC-0012 | [A Foundational View on Roles in Conceptual Modeling](https://ceur-ws.org/Vol-2518/paper-SOLEE6.pdf) (2019) | [CEUR 2518](https://ceur-ws.org/Vol-2518/), 10 páginas | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) en portada |
+| SRC-0013 | [Applying and extending a semantic foundation for role-related concepts in enterprise modelling](https://www.inf.ufes.br/~gguizzardi/JEIS2009.pdf) (2009) | [Ficha editorial](https://doi.org/10.1080/17517570903046292). Versión UFES sin comprobar. [Alternativa del autor](https://www.researchgate.net/publication/220478906_Applying_and_extending_a_semantic_foundation_for_role-related_concepts_in_enterprise_modelling) sin validación local | Permiso sin verificar |
+| SRC-0002 | [Social Roles and their Descriptions](https://www.loa.istc.cnr.it/old/Papers/KR04MasoloC.pdf) (2004) | KR 2004. [Registro institucional](https://www.istc.cnr.it/en/content/social-roles-and-their-descriptions). 11 páginas | Permiso sin verificar |
+| SRC-0014 | [Three Facets of Roles in Foundational Ontologies](https://ceur-ws.org/Vol-2205/paper25_ontocom4.pdf) (2018) | [CEUR 2205](https://ceur-ws.org/Vol-2205/), 12 páginas | Permiso sin verificar |
+| SRC-0003 | [Roles and Their Three Facets: A Foundational Perspective](https://doi.org/10.3233/AO-210244) (2021) | Applied Ontology 16(2), 161–192. Pendiente de recuperación | Permiso sin verificar |
+
+Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. Para SRC-0002, SRC-0012 y SRC-0014 queda sin confirmar un DOI. Las copias con permiso incierto se reservarán para `ref/priv/`. Solo se incorporarán a `ref/pub/` archivos validados con permiso de redistribución documentado.
