@@ -40,3 +40,5 @@ Prueba de contraste manual. Mantener fijos P, O, R, actividades y notas. Sustitu
 [OFBiz 24.09.09, SRC-0010, E10.1–3 y prueba de claves](SRC-0010.md#contraste-de-episodios). Al mantener fijos los extremos y roles, enero y marzo dan dos claves de PartyRelationship por el inicio. La clave de PartyRole se repite. Una sola relación continua tendría una única clave. Sin cotejar el fin de la primera, dos inicios también admiten solapamiento.
 
 La prueba identifica qué información se pierde al cambiar de representación. No establece equivalencias normativas ni compara instalaciones. Falta cotejar los esquemas y reglas ejecutables y documentar la autoridad que concilia identificadores entre sistemas.
+
+[PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).

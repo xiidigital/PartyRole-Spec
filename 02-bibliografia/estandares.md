@@ -76,3 +76,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 - Para cada familia registrar emisor, versión, estatus, unidad de análisis, evidencia localizada y contraejemplo. Marcar exclusiones razonadas, restricciones de acceso y solapamientos. Mantener abierto el mapa mientras queden familias sin decisión. La selección de un referente preferente queda fuera de este bloque.
 
 [PR-10 · Dos episodios en ORG, PROV-O, UBL y Peppol](episodios.md#caso-y-criterio).
+
+[PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).
