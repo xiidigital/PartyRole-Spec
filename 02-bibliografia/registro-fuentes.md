@@ -109,3 +109,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · BSP v22A y CII D16B, SRC-0132 y SRC-0096](bsp.md#ocho-identificadores). La correspondencia con UN/CCL sigue pendiente.
 
 [SRC-0029 y SRC-0133 · Delegación en PROV](delegacion.md#qué-se-registra).
+
+[SRC-0020 y SRC-0134 · Oracle Fusion F77850-20, clave e índices](fusion.md#edición-y-restricciones).
