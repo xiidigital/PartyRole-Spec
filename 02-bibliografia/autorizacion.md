@@ -38,3 +38,5 @@ En el [caso de compras](procesos.md#prueba-reproducible), C es la empresa compra
 - **Dependencias documentales.** Persisten las cláusulas ISO de Open-edi, la edición SID, los esquemas de UBL y el informe definitivo del mensaje de pagos. Los resultados de escritura en productos exigen instalaciones autorizadas.
 
 [PR-10 · Trámite, permiso y representación en SEMIC y ODRL](tramite.md#prueba-manual).
+
+[Matriz PR-10 · permiso y mandato](matriz-contrastes.md#permiso-y-mandato).

@@ -95,3 +95,5 @@ Los fragmentos son deliberadamente incompletos. El control CII produjo BR-01 a B
 [PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
 
 [PR-10 · Diferencia UBL-SR-59 entre el XSLT de Git y el ZIP europeo](instancias.md#control-de-procedencia-ubl).
+
+[Matriz PR-10 · límites de validación](matriz-contrastes.md#dependencias-de-prueba).

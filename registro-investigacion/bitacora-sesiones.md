@@ -218,3 +218,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y procedencia de UBL 2.1
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Control](../02-bibliografia/instancias.md#control-de-procedencia-ubl). S-0160–0163. El ZIP europeo no incluye el XSD. Su XSLT incorpora UBL-SR-59 frente al de Git. Sin validación integral de UBL.
+
+## 2026-12-13 · PR-10 y comparación transversal
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Matriz de extracción](../02-bibliografia/matriz-contrastes.md). Relectura local de los casos hasta #48. Se separaron claves, intervalos, referencias documentales y permisos. El [registro de dependencias](../02-bibliografia/matriz-contrastes.md#dependencias-de-prueba) recoge los dos 403 previos de ISO 20022. Sin consultas nuevas ni repetición de ensayos.

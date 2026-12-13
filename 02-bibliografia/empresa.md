@@ -28,3 +28,5 @@ Mantener a E como cliente de enero a marzo. Como proveedora, E cesa al terminar 
 **Contraejemplo.** Mantener idénticas operaciones, fichas y enlace con E habilitada como proveedora todo el trimestre, sin compras en febrero. La proyección observada coincide. La ausencia de facturas de compra en febrero resulta compatible con ambas historias.
 
 **Límite.** Para distinguirlas se necesita evidencia adicional, por ejemplo dos periodos explícitos asociados a la función y contraparte. Sería una extensión de estos datos. En [OFBiz, E10.1–3](SRC-0010.md#evidencia-declarativa) el inicio participa en la clave de PartyRelationship, que sí permite distinguir comienzos para la misma relación entre partes. No se equipara esa relación con un contador ni con Party Link. No se instaló ningún producto ni se verificaron permisos, concurrencia, tablas desplegadas, historial de auditoría u otros módulos.
+
+[Matriz PR-10 · continuidad y episodios](matriz-contrastes.md#dos-episodios).

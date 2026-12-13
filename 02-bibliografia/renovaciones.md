@@ -28,3 +28,5 @@ El cotejo de Commons se planteó para examinar PartiesAndSituations de OMG Commo
 [PR-10 · OMG Commons 1.3 y la identidad de una situación](commons.md).
 
 [PR-10 · Asignaciones ARTS y ensayo de TMF632/TMF669](asignaciones.md#ensayo-sin-conexión).
+
+[Matriz PR-10 · identidad tras la corrección](matriz-contrastes.md#corrección-del-inicio).

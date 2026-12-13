@@ -34,3 +34,5 @@ Caso sintético del 2026-12-13. Mantener los [dos episodios de compra](procesos.
 **Reproducción.** Para cada fila contar los niveles con deudor final informado. Descartar dos niveles por C36. Si hay uno, comparar el valor con Dbtr y después, por separado, con InitgPty. Los dos casos positivos comparten cuenta, agente y deudor final y cambian de iniciador. La inspección no valida XML, otras restricciones del mensaje, perfiles bancarios ni la ejecución de transferencias.
 
 **Contraejemplo de representación.** Retirar del expediente la facultad de C para iniciar en marzo. Los campos y los resultados de las tres comprobaciones permanecen iguales. Su aceptación no acredita el mandato, la vigencia entre episodios ni una relación permanente entre las partes. El significado operativo de una omisión requiere consultar las reglas de la práctica aplicable.
+
+[Matriz PR-10 · límites de validación](matriz-contrastes.md#dependencias-de-prueba).

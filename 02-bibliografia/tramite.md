@@ -36,3 +36,5 @@ Caso sintético. La empresa C solicita un trámite. La persona P presenta la sol
 ## Cobertura pendiente
 
 Con fuentes abiertas se puede contrastar la pertenencia de personas y organizaciones en FOAF y Schema.org y delimitar la función de SKOS al clasificar roles. El cotejo normativo de INCITS 359 y las cláusulas ISO de Open-edi exige obtener los textos correspondientes. Siguen sin resolverse la edición SID, la validación de esquemas de intercambio y el informe aprobado de pagos.
+
+[Matriz PR-10 · permiso y mandato](matriz-contrastes.md#permiso-y-mandato).
