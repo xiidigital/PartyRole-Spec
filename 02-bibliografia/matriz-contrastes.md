@@ -42,6 +42,7 @@
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
+| [GS1 EPCIS y CBV](epcis.md#contraste-sintético) | Modelo y control local. Puede variar la parte poseedora sin variar la propietaria y viceversa. Varios eventos pueden describir una transferencia. | Los extremos previstos no garantizan entrega ni continuidad. La fecha de registro tampoco delimita vigencia. Sin validación de esquema. |
 | [OCDS 1.1.5 y Location v1.1.5](proveedor.md#seis-controles) | JSON Schema draft-04. Dos partidas con destinos distintos conservan un proveedor. Solo el esquema ampliado rechaza una lista en deliveryAddress. | Ambos aceptan referencias con cero o dos coincidencias. Contar destinos no identifica sociedades. |
 | [CII D16B y UBL 2.1 en EN 16931 v1.3.17](facturas.md#prueba-manual) | Esquema CII y lectura de reglas. El mismo valor 77 bajo A y B produce dos pares esquema–valor. | Una correspondencia externa puede vincular ambos a P o el segundo a Q. La cuenta y el contacto comunes no deciden entre esas posibilidades. |
 | [CII D16B, ejemplos 01 y 02, SRC-0106–0107](instancias.md#resultados) | Ejecución XSD y reglas europeas v1.3.17. Ambos ejemplos pasaron. El primero contiene dos instrucciones con un solo valor de IBAN. El segundo omite PayeeTradeParty. | Contar instrucciones no cuenta cuentas distintas. La aceptación técnica no acredita titularidad ni existencia de una cesión. |
