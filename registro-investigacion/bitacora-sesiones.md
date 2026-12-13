@@ -234,3 +234,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y FHIR R5
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Periodos por ubicación](../02-bibliografia/fhir.md#dos-ubicaciones). S-0175–0188. Ocho entradas cotejadas estáticamente, dos con fechas invertidas. Pendiente el paquete terminológico del validador.
+
+## 2026-12-13 · PR-10 y relevo
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Relevo ORG y Popolo](../02-bibliografia/relevo.md#resultados). S-0189–0194. Se ejecutaron cuatro grafos y los esquemas de cargo y membresía. Se aisló la hipótesis local de cobertura.
