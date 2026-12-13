@@ -99,3 +99,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Proveedor y destinos, SRC-0008 y SRC-0120](proveedor.md#seis-controles).
 
 [SRC-0121–0123 · EPCIS y CBV](epcis.md#pasajes-y-alcance).
+
+[Actualización de PR-10 · SID R20.0 y v22.0, SRC-0124–0127](sid.md#evidencia-de-clase) · [Límite de atribución a 25.5 y 26.0](sid.md#procedencia-de-los-informes).

@@ -246,3 +246,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y trazabilidad de transferencias
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [EPCIS y CBV](../02-bibliografia/epcis.md#contraste-sintético). S-0206–0213. Dos transferencias y dos controles locales. Pendiente validación estructural.
+
+## 2026-12-13 · PR-10 y versiones de SID
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [PartyRole por edición](../02-bibliografia/sid.md#evidencia-de-clase). S-0214–0219. Separación entre atributos de clase e informes de distribución. Sin repetir los ensayos de API.

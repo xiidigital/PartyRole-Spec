@@ -30,3 +30,5 @@ El cotejo de Commons se planteó para examinar PartiesAndSituations de OMG Commo
 [PR-10 · Asignaciones ARTS y ensayo de TMF632/TMF669](asignaciones.md#ensayo-sin-conexión).
 
 [Matriz PR-10 · identidad tras la corrección](matriz-contrastes.md#corrección-del-inicio).
+
+[Actualización de PR-10 · SID R20.0 y v22.0, SRC-0124–0127](sid.md#evidencia-de-clase) · [Límite de atribución a 25.5 y 26.0](sid.md#procedencia-de-los-informes).
