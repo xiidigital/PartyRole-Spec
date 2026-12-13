@@ -194,3 +194,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y responsabilidades
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/conceptos.md#prueba-manual). S-0127–0138. Dos entregas admiten uno o dos encargos. Se cotejaron SBVR y FIBO. UML, ArchiMate y REA conservan límites documentales.
+
+## 2026-12-13 · PR-10 y facturación
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/facturas.md#prueba-manual). S-0139–0147. Lectura del subconjunto XSD CII, del diccionario UBL 2.4 CS01 y de reglas europeas para CII y UBL 2.1. No se comprobó equivalencia con CCL.
