@@ -6,6 +6,8 @@
 
 [Importar las revisiones](revisiones.ics) · [Hitos de GitHub](https://github.com/xiidigital/PartyRole-Spec/milestones) · [Seguimiento](incidencias/indice.md)
 
+En [Track](README.md#track) (requiere acceso), consultar la [iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1), la [siguiente](https://github.com/orgs/xiidigital/projects/1/views/2) y la [hoja de ruta de incidencias planificadas](https://github.com/orgs/xiidigital/projects/1/views/4). La [incidencia de seguimiento](https://github.com/xiidigital/PartyRole-Spec/issues/5) documenta la conciliación.
+
 Las fechas son objetivos de revisión en Ciudad de México. El trabajo puede adelantarse según la disponibilidad de evidencia. Responsable de las dos iteraciones, César Benjamín.
 
 | Iteración | Periodo | Trabajo | Decisión al cierre |
@@ -21,7 +23,7 @@ La [vista Cronología real](https://github.com/orgs/xiidigital/projects/1/views/
 
 ```mermaid
 flowchart LR
-  Plan[Calendario e hitos] --> Revision[Revisión prevista]
+  Plan[Calendario e hitos] --> Ruta[Hoja de ruta de Track] --> Revision[Revisión prevista]
   Apertura[Apertura en GitHub] --> Inicio[Inicio real]
   Evento[Cierre o fusión] --> Fin[Fin real]
 ```

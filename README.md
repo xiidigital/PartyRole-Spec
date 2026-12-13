@@ -28,6 +28,14 @@ El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fun
 
 Las copias de fuentes públicas se guardan en `ref/pub/`. Los textos completos de acceso restringido que facilite el usuario se guardan en `ref/priv/`, directorio excluido de Git. Si una fuente restringida es necesaria para continuar, se solicitará por su ID y referencia bibliográfica para que el usuario la obtenga mediante Biblioteca UNAM.
 
+## Track
+
+Las vistas de Track requieren acceso al proyecto. El [calendario](CALENDARIO.md#seguimiento-ops-01) y el [índice](incidencias/indice.md) permiten consultar la planificación y las incidencias desde el repositorio.
+
+- Planificar · [Iteración actual](https://github.com/orgs/xiidigital/projects/1/views/1) · [Siguiente iteración](https://github.com/orgs/xiidigital/projects/1/views/2) · [Pendientes por prioridad y tamaño](https://github.com/orgs/xiidigital/projects/1/views/3)
+- Coordinar · [Hoja de ruta](https://github.com/orgs/xiidigital/projects/1/views/4) · [PR abiertos y revisores registrados](https://github.com/orgs/xiidigital/projects/1/views/5) · [Asignaciones abiertas](https://github.com/orgs/xiidigital/projects/1/views/6)
+- Contrastar fechas · [Cronología real](https://github.com/orgs/xiidigital/projects/1/views/7) · [OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5)
+
 ## Trazabilidad del trabajo
 
 Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El [índice de incidencias](incidencias/indice.md) conecta cada tema con su referencia remota o borrador, y `STATUS.md` muestra la situación actual y siguiente acción por línea. El registro general de cambios resume hitos consolidados y no reemplaza las discusiones particulares.
