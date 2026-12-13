@@ -230,3 +230,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y administración de tierras
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [LADM](../02-bibliografia/ladm.md#dos-episodios). S-0170–0174. Dos modelos XMI cotejados. Se distinguieron pertenencia, ejercicio recurrente y versión sin validar instancias.
+
+## 2026-12-13 · PR-10 y FHIR R5
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Periodos por ubicación](../02-bibliografia/fhir.md#dos-ubicaciones). S-0175–0188. Ocho entradas cotejadas estáticamente, dos con fechas invertidas. Pendiente el paquete terminológico del validador.
