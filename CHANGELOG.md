@@ -28,7 +28,9 @@ flowchart LR
 
 ## Cambios en curso
 
-- Piloto literal de índices ejecutado en [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) (S-0016 y S-0017) con enmienda de recuperación E05; resúmenes de los pases contrastados, relectura asentada, SRC-0004 cotejada en texto completo y enmienda E06 formulada; pendiente el texto completo de SRC-0005.
+- Piloto literal de índices ejecutado en [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) (S-0016 y S-0017) con enmienda de recuperación E05; resúmenes contrastados, relectura asentada, SRC-0004 cotejada y enmienda E06 formulada. El 2026-12-13 se leyeron e incluyeron 4 pases y SRC-0001–SRC-0003 con pasajes; pendientes SRC-0005, Fales, Trubina, Natanson y Witt.
+
+- Cotejados Donnelly (2005) y Bird (2016) para [PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3); Turner (2011) en acceso pendiente y F-0001 reforzado sin cerrarse.
 
 - Establecida la estructura inicial de investigación, el protocolo borrador y los registros de evidencia.
 - Definida la organización de referencias públicas (`ref/pub/`) y restringidas (`ref/priv/`, ignorada por Git).
