@@ -1,0 +1,67 @@
+# Qué se puede defender con los contrastes de PR-10
+
+[Incidencia #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Mapa](estandares.md#pruebas-comparativas) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Hoja de ruta](../ROADMAP.md)
+
+**Corte del 13 de diciembre de 2026.** Matriz de extracción de fase 0 sobre los contrastes publicados entre los PR #31 y #48, hasta la revisión 0a4904d5e1f4cb823156b0e5a3485df4cdf14018. La selección es dirigida. Se incluyen casos que permiten variar una dimensión y mantener otras fijas. No estima prevalencias ni establece consenso. Las filas comparan preguntas concretas y no presuponen equivalencia entre asignación, vínculo bilateral, actividad y mensaje.
+
+**Cómo leer la evidencia.** Modelo indica una declaración en el artefacto. Guía recoge comportamiento documentado. Esquema designa restricciones estructurales. Regla expresa una condición de validación o política. Ejecución identifica exactamente qué herramienta produjo un resultado. Una prueba manual indica una deducción del proyecto. Ningún ensayo aquí observa la persistencia de un servicio empresarial. Una cuestión sin comprobar queda abierta.
+
+## Corrección del inicio
+
+**RQ03 y RQ06.** Mantener partes y función. Cambiar el inicio del segundo episodio del 1 al 2 de marzo. ¿Qué identificador se conserva?
+
+| Unidad y evidencia | Nivel y resultado | Límite de la afirmación |
+|---|---|---|
+| [ARTS ODM, repositorio 7.3, SRC-0111–0112](asignaciones.md#clave-declarada-en-arts) | Modelo. En PartyRoleAssignment la clave primaria es PartyRoleAssignmentID. Modificar solo EffectiveDate deja intacta la clave. | Se distingue el tipo de la asignación. Una clave estable no revela si se guarda la fecha anterior. |
+| [OFBiz 24.09.09, E10.1–3](SRC-0010.md#evidencia-declarativa) | Modelo. En PartyRelationship el inicio integra la clave junto con los extremos y sus roles. La rectificación cambia esa tupla. | PartyRole solo identifica el par parte y tipo. El cambio de clave de la relación no demuestra una nueva relación económica. |
+| [TMF632 y TMF669 5.0.0, SRC-0044–0045](asignaciones.md#ensayo-sin-conexión) | Esquema y ejecución parcial. La organización P y el recurso B se distinguen. La lista rectificada conservó B por construcción. El cuerpo de modificación pasó con @type. | También pasaron dos entradas con el mismo id. Un destino PATCH estable no demuestra unicidad, aceptación del cambio ni historial. |
+| [Oracle TCA 12.1 e IBM MDM 14.0.0, SRC-0019 y 0047](renovaciones.md#evidencia-y-límites) | Guías. TCA documenta edición de fechas y sustitución al cambiar la expresión. IBM exige PartyMacroRoleId y LastUpdateDate para actualizar. | Editar una fecha y aportar un identificador de entrada son observaciones distintas. Ninguna demuestra qué clave devuelve una lectura posterior. |
+
+**Resultado comparativo.** Solo las dos primeras filas permiten decidir por inspección si cambia la clave declarada. Para demostrar continuidad histórica habría que cotejar el registro anterior y posterior y la traza de rectificación en la misma instalación.
+
+## Dos episodios
+
+**RQ05 y RQ06.** Conservar la actividad de enero y marzo. ¿Qué dato distingue una interrupción en febrero de una relación continua?
+
+| Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
+|---|---|---|
+| [W3C ORG 2014, §5.3.4](episodios.md#membresía) y [PROV-O 2013, §§3.1 y 4](episodios.md#participación) | Modelos y prueba manual. Dos Membership con intervalos distinguen periodos declarados. Dos asociaciones de actividad con el mismo agente y rol distinguen participaciones. | La participación en enero y marzo se mantiene aunque el contrato siga vigente en febrero. Para excluir una tercera membresía se necesita cobertura completa. |
+| [Oracle TCA 12.1 y SAP S/4HANA Cloud 2608](renovaciones.md#evidencia-y-límites) | Guía y extracto de vista, respectivamente. TCA admite relaciones separadas sin solapamiento para las mismas partes y expresión. La vista SAP describe consulta de periodos. | El propósito de la vista no confirma que se puedan crear dos filas para la misma pareja. No se equipara su evidencia a la guía de TCA. |
+| [OWL-Time y SHACL, recomendaciones W3C de 2017](tiempo.md#ensayo-ejecutado) | Ejecución de formas locales. Intervalos separados y contiguos pasan ambas formas. Sin fin declarado, A falla y B pasa. | La comparación de fechas es independiente del resultado de validación. Un dato ausente deja indeterminada la separación aunque B sea conforme. |
+| [Odoo 18.0 y ERPNext 15.129.0](empresa.md#prueba-manual) | Código y modelo leídos estáticamente. Los incrementos previstos y el enlace contable se mantienen al variar la vigencia de la función proveedora. | Con las mismas compras, febrero sin operaciones es compatible con ambas historias. El contraste se limita a los campos examinados. |
+
+**Resultado comparativo.** Registrar fechas permite distinguir intervalos cuando corresponden a la relación investigada. Fechar únicamente las actividades deja abierta la duración de la relación. Incluso con dos intervalos explícitos hay que separar la cobertura de los datos de las restricciones elegidas para validarlos.
+
+## Documento y relación
+
+**RQ03 y RQ05.** Mantener el contenido observado. ¿Qué se puede contar sin resolver previamente la identidad de las partes o de la operación?
+
+| Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
+|---|---|---|
+| [CII D16B y UBL 2.1 en EN 16931 v1.3.17](facturas.md#prueba-manual) | Esquema CII y lectura de reglas. El mismo valor 77 bajo A y B produce dos pares esquema–valor. | Una correspondencia externa puede vincular ambos a P o el segundo a Q. La cuenta y el contacto comunes no deciden entre esas posibilidades. |
+| [CII D16B, ejemplos 01 y 02, SRC-0106–0107](instancias.md#resultados) | Ejecución XSD y reglas europeas v1.3.17. Ambos ejemplos pasaron. El primero contiene dos instrucciones con un solo valor de IBAN. El segundo omite PayeeTradeParty. | Contar instrucciones no cuenta cuentas distintas. La aceptación técnica no acredita titularidad ni existencia de una cesión. |
+| [CPPA 3.0 CS01 y ebMS 3.0, §5.2.2.10](ebxml.md#prueba-manual) | Modelo y prueba manual. Tres mensajes con el valor 7 se agrupan en dos conversaciones al resolver los acuerdos A y B. | El mismo tercer mensaje puede corresponder a un pedido nuevo o al reenvío comercial del primero. Hace falta correlación de negocio. |
+
+**Resultado comparativo.** El ámbito del identificador forma parte del criterio de recuento. Omitirlo puede fusionar conversaciones diferentes. Contar cada instrucción por separado puede multiplicar una misma cuenta. Ninguna operación determina por sí sola cuántas relaciones subsisten.
+
+## Permiso y mandato
+
+**RQ04 y RQ05.** Mantener la solicitud y cambiar solo la regla o solo la constancia. ¿Qué conclusión cambia?
+
+| Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
+|---|---|---|
+| [SCIM RFC 7643 y NIST SP 800-162, actualización de 2019](autorizacion.md#prueba-manual) | Políticas sintéticas, prueba manual. Con la misma constancia y grupo, cambiar la condición de ámbito cambia Permit por Deny. Conservar la política y limitar la constancia a cotizaciones conserva Permit. | El primer resultado no demuestra revocación del mandato. En el segundo falta respaldo para consultar el expediente. No se ejecutó un motor. |
+| [ODRL 2.2, SRC-0042 y 0069](tramite.md#prueba-manual) | Modelo de política y prueba manual. Al retirar la constancia sigue documentada la lectura de X para P. Al conceder grantUse a C no aparece automáticamente una regla de lectura para P. | Presentar por C, leer X y conceder uso a terceros son acciones distintas. La falta de constancia deja la representación indeterminada. |
+| [AS4 1.0, §2.1.3.1 y ebMS 3.0, PartyInfo](ebxml.md#evidencia-directa) | Perfil técnico. Se exige soporte de parámetros de parte y rol. La cabecera expresa una función en el intercambio. | Con iguales cabeceras pueden cambiar los encargos de quien actúa. Falta la evidencia independiente de sus facultades. |
+
+**Resultado comparativo.** Los dos cambios independientes en las políticas sintéticas permiten separar decisión de acceso y respaldo documental. La matriz no determina validez jurídica.
+
+## Dependencias de prueba
+
+| Pregunta abierta | Evidencia concreta que falta |
+|---|---|
+| [Identidad después de escribir](asignaciones.md#ensayo-sin-conexión) | Resolver la recursión de discriminadores OpenAPI con un validador independiente. Para persistencia, cotejar altas, rectificación, lecturas y auditoría autorizadas. El [anexo SID](renovaciones.md#evidencia-y-límites) que aclare Release 25.5 frente a v26.0 es otra dependencia. |
+| [Factura UBL 2.1](instancias.md#control-de-procedencia-ubl) | S-0160–0163. El túnel devolvió 403 para OASIS. Falta UBL-Invoice-2.1.xsd con sus dependencias. El ZIP europeo carece de XSD. Su XSLT añade UBL-SR-59 al de Git, de modo que los [diagnósticos de fragmentos](cobro.md#ensayo-reproducible) deben conservar su huella original. |
+| [ISO 20022 pain.001.001.11](pagos.md#mensaje-y-grado-de-comprobación) | El intento anterior del 13 de diciembre obtuvo dos 403 de conexión, sin bytes, para [el mensaje 22096](https://www.iso20022.org/message/22096/download) y [el conjunto 1031](https://www.iso20022.org/message-set/1031/download). Faltan el XSD exacto, el informe aprobado y los controles de iniciador, deudor y deudor último. SRC-0058 es catálogo y SRC-0059 es borrador. No se incorporan resultados de validación. |
+
+Para reutilizar una fila se debe conservar su unidad, versión, nivel, condición y límite junto con el localizador. Las filas que reutilizan un ensayo constituyen una sola base de evidencia. Esta matriz no sustituye la [lectura de semillas](semillas.md#matriz-rq03rq06) ni modifica los criterios de avance.

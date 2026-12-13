@@ -34,3 +34,5 @@ El contraste con [NAD y GLN](identificacion.md#evidencia-por-nivel) se limita a 
 [PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).
 
 [PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
+
+[Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).

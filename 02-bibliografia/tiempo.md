@@ -35,3 +35,5 @@ python registro-investigacion/tiempo/ensayo.py
 ```
 
 La instalación requiere disponer de las dependencias. La prueba genera los grafos en memoria y no consulta servicios. Imprime ocho líneas y se detiene ante una diferencia. Los criterios son experimentales y no prescriben requisitos de producto.
+
+[Matriz PR-10 · continuidad y episodios](matriz-contrastes.md#dos-episodios).

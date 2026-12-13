@@ -48,3 +48,5 @@ La prueba identifica qué información se pierde al cambiar de representación. 
 [PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).
 
 [PR-10 · Intervalos y validación con OWL-Time y SHACL](tiempo.md#ensayo-ejecutado).
+
+[Matriz PR-10 · continuidad y episodios](matriz-contrastes.md#dos-episodios).

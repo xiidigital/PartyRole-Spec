@@ -51,3 +51,5 @@ SHA-256 de los contratos descargados desde las revisiones enlazadas.
 
 - TMF632 · `629e0236773c10ddade53598bd3d3c254f0e097e6e5c178aa51eeb8b297aecc2`
 - TMF669 · `bcd250ef6a3337ef063e572198da1d2c9e7aa1fdd2c0ab8eba87d9fb92dd8645`
+
+[Matriz PR-10 · identidad tras la corrección](matriz-contrastes.md#corrección-del-inicio).

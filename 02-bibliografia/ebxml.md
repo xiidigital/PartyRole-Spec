@@ -29,3 +29,5 @@ P compra a Q en enero y marzo. Se mantienen el dominio y valor de PartyId de P, 
 4. **Control de continuidad.** Una función compradora continua y dos encargos separados por febrero producen la misma tabla. Para decidir entre ellos se necesitan las vigencias de los encargos. Para atribuir facultades a una persona se necesita evidencia independiente del mandato. El CPA y el rol técnico por sí solos no resuelven ninguna de esas preguntas.
 
 El [contraste de procesos y transacciones](procesos.md#prueba-reproducible) sirve para comparar unidades de análisis. No se deduce filiación histórica entre Open-edi y ebXML. No se ejecutó mensajería ni se evaluó conformidad de implementaciones.
+
+[Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).

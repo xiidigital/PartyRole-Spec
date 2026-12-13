@@ -52,3 +52,5 @@ Para reproducir, cotejar el SHA-256 del ZIP con el publicado en la [entrega euro
 La única diferencia observada es la inserción de las líneas 14998–15012 del XSLT distribuido. En la plantilla cac:PaymentMeans, modo M12, UBL-SR-59 marca un fallo fatal si hay cac:PayeeFinancialAccount y el recuento de sus cbc:ID en ese medio de pago difiere de uno. Se cotejó la expresión estáticamente. Los [recuentos de los fragmentos](cobro.md#ensayo-reproducible) corresponden al archivo de Git. No se trasladan al ZIP.
 
 **Condición para reanudar.** Obtener el XSD raíz de Invoice 2.1 con todas sus dependencias y procedencia comprobable. Aplicarlo a dos facturas propias y por separado ejecutar la transformación del ZIP fijada arriba, con un control sin identificador de cuenta. Este bloque no validó instancias UBL completas ni aplicó reglas de Peppol o de países concretos.
+
+[Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).
