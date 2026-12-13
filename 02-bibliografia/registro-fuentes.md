@@ -57,3 +57,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).
 
 [PR-10 · OMG Commons 1.3 y la identidad de una situación](commons.md).
+
+[PR-10 · BPMN, Open-edi y representación en dos compras](procesos.md#fuentes-y-alcance).
