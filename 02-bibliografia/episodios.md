@@ -44,3 +44,5 @@ La prueba identifica qué información se pierde al cambiar de representación. 
 [PR-10 · Renovación y corrección del inicio en modelos empresariales](renovaciones.md#evidencia-y-límites).
 
 [PR-10 · BPMN, Open-edi y representación en dos compras](procesos.md#fuentes-y-alcance).
+
+[PR-10 · Comprador y consignatario en NAD, GLN y LEI](identificacion.md#prueba-manual).

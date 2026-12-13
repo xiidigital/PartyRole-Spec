@@ -162,3 +162,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y la representación en compras
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · S-0077 a S-0082. [Ensayo manual](../02-bibliografia/procesos.md#prueba-reproducible) con tres envíos y dos pedidos. BPMN 2.0.2 cotejado por sección. ISO/IEC 14662 y 15944-4 limitadas a fichas y resúmenes.
+
+## 2026-12-13 · PR-10 e identificación de partes
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/identificacion.md#prueba-manual). S-0083 a S-0089. Se contrastó la mudanza con identificadores separados y combinados. Los campos de UNECE proceden de extractos oficiales indexados. Sin consulta de entidades reales.
