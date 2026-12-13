@@ -309,3 +309,13 @@ flowchart LR
   A[Diez casos] --> B[Siete pasan estructura]
   B --> C[Cinco pasan también la regla local]
 ```
+
+## 2026-12-13 · PR-10 y validación de EPCIS
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [SRC-0137 y S-0240](../02-bibliografia/epcis.md#validación-json). Huella del JSON normalizado. SHACL pendiente.
+
+```mermaid
+flowchart LR
+  A[Cuatro documentos] --> B[Tres aceptados]
+  A --> C[Uno sin destination rechazado]
+```
