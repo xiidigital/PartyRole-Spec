@@ -190,3 +190,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y doble función comercial
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/empresa.md#prueba-manual). S-0114–0126. Se contrastaron dos historias con operaciones idénticas mediante lectura estática de Odoo y ERPNext.
+
+## 2026-12-13 · PR-10 y responsabilidades
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/conceptos.md#prueba-manual). S-0127–0138. Dos entregas admiten uno o dos encargos. Se cotejaron SBVR y FIBO. UML, ArchiMate y REA conservan límites documentales.
