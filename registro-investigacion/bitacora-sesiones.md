@@ -270,3 +270,13 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y relaciones en Fusion
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cinco controles locales](../02-bibliografia/fusion.md#cinco-controles). S-0234–0236. Se separaron identidad de fila, relación y validaciones de negocio no observadas.
+
+## 2026-12-13 · Conciliación de OPS-01
+
+La verificación del tablero y el cotejo independiente de la API del repositorio coinciden en las [asignaciones y eventos hasta el #62](../CALENDARIO.md#cronología-real). La segunda comprobación cubrió hitos y eventos de GitHub sin lectura directa de la vista. [Pauta visual](../README.md#diagramas-de-investigación).
+
+```mermaid
+flowchart LR
+  Total[12 incidencias] --> Plan[11 con hito]
+  Total --> Libre[PR-10 sin hito]
+```

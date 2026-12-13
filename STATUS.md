@@ -15,7 +15,7 @@ La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md
 | <a id="pr-01"></a>Consolidación de antecedentes | Cronología cotejada parcialmente | PR-01 · [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | 2026-12-13 | [Detalle de julio y pendientes de procedencia y cronograma](00-proyecto/discusiones-previas.md#detalle-julio). [Cotejo del 11 y 14 de noviembre](00-proyecto/discusiones-previas.md#cotejo-noviembre). [Cotejo de marzo–mayo y pendientes](00-proyecto/discusiones-previas.md#cotejo-marzo-mayo). [Índice](incidencias/indice.md#pr-01). |
 | <a id="pr-02"></a>Protocolo y metodología | Piloto contrastado; E05 vigente; E06 propuesta | PR-02 · [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | 2026-12-12 | Obtener el texto completo de SRC-0005 (Biblioteca UNAM) y el resumen o texto de Fales (1977); leer los 7 pases. [Índice](incidencias/indice.md#pr-02). [Balance](registro-investigacion/balance-piloto.md#resúmenes-de-los-pases-y-relectura-2026-12-12). [Enmienda E06](01-protocolo-investigacion/enmiendas.md#e06--cotejo-con-las-guías-sms-y-ajustes-previos-a-la-ampliación-del-cribado). |
 | <a id="pr-03"></a>Teoría de roles | Lectura dirigida de siete obras | PR-03 · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | 2026-12-13 | [Inventario de recuperación](02-bibliografia/registro-fuentes.md#recuperación-de-textos-sobre-roles). [Fichas y matriz](02-bibliografia/semillas.md#matriz-rq03rq06). [Cuatro complementos](02-bibliografia/complementos.md#toyoshima). [14 referencias](02-bibliografia/rastreo-semillas.md#referencias). Faltan originales para el cotejo. [Índice](incidencias/indice.md#pr-03). |
-| <a id="ops-01"></a>Planificación de iteraciones | Acceso pendiente | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](CALENDARIO.md). [Índice](incidencias/indice.md#ops-01). |
+| <a id="ops-01"></a>Planificación de iteraciones | Conciliación verificada | OPS-01 · [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | 2026-12-13 | 11 asignaciones verificadas. Cotejar altas y cierres en la [cronología](CALENDARIO.md#cronología-real). [Índice](incidencias/indice.md#ops-01). |
 | <a id="ops-02"></a>Atribución de commits | Control de publicación | OPS-02 · [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | 2026-12-12 | Verificar la asociación al perfil en cada publicación. [Índice](incidencias/indice.md#ops-02). |
 | <a id="pr-04"></a>Ontologías fundacionales | Lectura focalizada | [PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | 2026-12-12 | [Contraste BFO y gUFO](02-bibliografia/SRC-0007.md) documentado. Cotejar con PR-03 al recuperar textos. [Índice](incidencias/indice.md#pr-04). |
 | <a id="pr-05"></a>Modelos empresariales y estándares | Caso OCDS analizado | [PR-05 · #9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | 2026-12-12 | [SRC-0008](02-bibliografia/SRC-0008.md). Contraste documentado en PR-07. [Índice](incidencias/indice.md#pr-05). |
@@ -42,3 +42,13 @@ El proyecto cuenta con preguntas de investigación, un protocolo metodológico 1
 César Benjamín coordina las [iteraciones](CALENDARIO.md). El piloto local comprende tres semillas con lectura dirigida y rastreo inicial de citas. La consulta externa, que había fallado en ambas plataformas, se ejecutó como piloto literal (S-0016 y S-0017) y fundamentó la enmienda de recuperación E05. El [balance del piloto](registro-investigacion/balance-piloto.md) registra exportaciones, precisión observada y recuentos conciliados. La autoría de Git y la cuenta de GitHub se verificaron el 2026-12-12.
 
 La [hoja de ruta](ROADMAP.md) mantiene la fase 0 en curso. El responsable de cada línea figura en su fila del índice. Los casos sectoriales aportan evidencia dirigida dentro de sus supuestos. La recuperación reproducible y el análisis primario siguen pendientes para la fase 1.
+
+### Seguimiento de OPS-01
+
+[Plan y fechas efectivas](CALENDARIO.md#cronología-real)
+
+```mermaid
+flowchart LR
+  I01[I01] --> A[4 incidencias]
+  I02[I02] --> B[7 incidencias]
+```

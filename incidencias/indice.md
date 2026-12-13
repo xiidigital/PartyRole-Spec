@@ -19,7 +19,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 | <a id="pr-01"></a>[PR-01](../STATUS.md#pr-01) | Consolidación de antecedentes | Cronología cotejada parcialmente | [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | César Benjamín | 2026-12-13 | [Detalle de julio y pendientes de procedencia y cronograma](../00-proyecto/discusiones-previas.md#detalle-julio). [Cotejo del 11 y 14 de noviembre](../00-proyecto/discusiones-previas.md#cotejo-noviembre). [Cotejo de marzo–mayo y pendientes](../00-proyecto/discusiones-previas.md#cotejo-marzo-mayo). [Evidencia](../00-proyecto/discusiones-previas.md#seguimiento-pr-01). |
 | <a id="pr-02"></a>[PR-02](../STATUS.md#pr-02) | Protocolo metodológico | Piloto contrastado; E05 vigente; E06 propuesta | [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) | César Benjamín | 2026-12-12 | Texto completo de SRC-0005 (Biblioteca UNAM); resumen o texto de Fales (1977); lectura de los 7 pases. [Balance](../registro-investigacion/balance-piloto.md). [Evidencia](../registro-investigacion/balance-piloto.md#seguimiento-pr-02). [Enmienda E06](../01-protocolo-investigacion/enmiendas.md#e06--cotejo-con-las-guías-sms-y-ajustes-previos-a-la-ampliación-del-cribado). |
 | <a id="pr-03"></a>[PR-03](../STATUS.md#pr-03) | Fundamentos y teoría de roles | Lectura dirigida de siete obras | [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) | César Benjamín | 2026-12-13 | [Inventario de recuperación](../02-bibliografia/registro-fuentes.md#recuperación-de-textos-sobre-roles). [Fichas y matriz](../02-bibliografia/semillas.md#matriz-rq03rq06). [Cuatro complementos](../02-bibliografia/complementos.md#toyoshima). [14 referencias](../02-bibliografia/rastreo-semillas.md#referencias). Faltan originales para el cotejo. [Evidencia](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03). |
-| <a id="ops-01"></a>[OPS-01](../STATUS.md#ops-01) | Planificación de iteraciones | Acceso pendiente | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-12 | Habilitar GitHub Projects y sincronizar el [calendario](../CALENDARIO.md). [Evidencia](../CALENDARIO.md#seguimiento-ops-01). |
+| <a id="ops-01"></a>[OPS-01](../STATUS.md#ops-01) | Planificación de iteraciones | Conciliación verificada | [#5](https://github.com/xiidigital/PartyRole-Spec/issues/5) | César Benjamín | 2026-12-13 | 11 asignaciones verificadas. Cotejar altas y cierres en la [cronología](../CALENDARIO.md#cronología-real). [Evidencia](../CALENDARIO.md#seguimiento-ops-01). |
 | <a id="ops-02"></a>[OPS-02](../STATUS.md#ops-02) | Atribución de commits | Control de publicación | [#7](https://github.com/xiidigital/PartyRole-Spec/issues/7) | César Benjamín | 2026-12-12 | Comprobar autor y confirmador en GitHub tras cada publicación. [Evidencia](../AGENTS.md#seguimiento-ops-02). |
 | <a id="pr-04"></a>[PR-04](../STATUS.md#pr-04) | Ontologías fundacionales | Lectura focalizada | [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) | César Benjamín | 2026-12-12 | [Contraste dirigido](../02-bibliografia/SRC-0007.md) completo. Revisar F-0001 con PR-03. [Evidencia](../02-bibliografia/SRC-0007.md#seguimiento-pr-04). |
 | <a id="pr-05"></a>[PR-05](../STATUS.md#pr-05) | Modelos empresariales y estándares | Caso verificado | [#9](https://github.com/xiidigital/PartyRole-Spec/issues/9) | César Benjamín | 2026-12-12 | [Caso OCDS verificado](../02-bibliografia/SRC-0008.md). Véase PR-07. [Evidencia](../02-bibliografia/SRC-0008.md#seguimiento-pr-05). |
@@ -40,3 +40,13 @@ El registro maestro enlaza las discusiones vigentes.
 ## Enlaces entre documentos e incidencias
 
 Cada fila tiene un ancla estable formada por su identificador local en minúsculas. El índice y el estado se enlazan por esa ancla. La sección de evidencia devuelve al issue y a ambas filas. En GitHub se usan enlaces absolutos al archivo y al ancla; entre documentos, rutas relativas. Una discusión que abarque varios bloques enlaza el PR de GitHub por número y las incidencias por separado.
+
+### Seguimiento de OPS-01
+
+[Plan y fechas efectivas](../CALENDARIO.md#cronología-real)
+
+```mermaid
+flowchart LR
+  I01[I01] --> A[4 incidencias]
+  I02[I02] --> B[7 incidencias]
+```

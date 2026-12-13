@@ -35,3 +35,12 @@
 ## Estado del análisis
 - Siguiente acción:
 - Persona revisora/fecha:
+
+## Diagrama Mermaid
+
+Sustituye el ejemplo por el caso concreto y enlaza la evidencia según la [pauta visual](https://github.com/xiidigital/PartyRole-Spec/blob/main/README.md#diagramas-de-investigación).
+
+```mermaid
+flowchart LR
+  A[Observación con localizador] -.-> B[Hipótesis por contrastar]
+```

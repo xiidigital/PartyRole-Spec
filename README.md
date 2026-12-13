@@ -35,3 +35,17 @@ Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios 
 ## Idioma y convenciones de escritura
 
 El proyecto y la investigación se redactan en español, incluidos los nombres de carpetas y archivos, títulos, encabezados, tablas y explicaciones. Se conservan las denominaciones oficiales de estándares, tecnologías, publicaciones e identificadores bibliográficos cuando traducirlos afectaría su reconocimiento o trazabilidad. `AGENTS.md` conserva su nombre por ser el archivo convencional de directrices del repositorio. Las fechas siguen ISO 8601. Las citas completas se mantienen en `02-bibliografia/referencias.bib` y las fuentes consultadas en `02-bibliografia/fuentes.csv`.
+
+## Diagramas de investigación
+
+Cada entregable de investigación incluye Mermaid, también en Markdown, incidencias, PR, revisiones y comentarios sustantivos. En entradas breves basta una relación que explique el resultado o la pregunta. Enlazar la evidencia y distinguir en el gráfico las observaciones de las hipótesis. Usar datos públicos o ficticios.
+
+Conservar el fuente textual versionado. En superficies sin renderizado, enlazar el bloque Mermaid versionado desde el registro o su documentación asociada. UML con PlantUML, Graphviz DOT y otros formatos textuales renderizables pueden complementar Mermaid cuando aclaren otra dimensión. Versionar también esos fuentes.
+
+Ejemplo del [calendario](CALENDARIO.md#cronología-real) y del [hito I01](https://github.com/xiidigital/PartyRole-Spec/milestone/1).
+
+```mermaid
+flowchart LR
+  I01[Plan I01] --> R[Revisión prevista el 18 de diciembre de 2026]
+  C[Cierre observado en GitHub] --> F[Fecha efectiva independiente]
+```

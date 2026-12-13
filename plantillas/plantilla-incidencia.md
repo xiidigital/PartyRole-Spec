@@ -21,3 +21,12 @@ Describe qué análisis, síntesis o decisión permitirá considerar concluido e
 
 ## Registro de comentarios
 Los comentarios conservan la evolución de la discusión: fuentes examinadas, argumentos, decisiones, diferencias de interpretación y cambios de alcance. El cuerpo del issue presenta el problema y su delimitación; las conclusiones se incorporan a los documentos de investigación correspondientes.
+
+## Diagrama Mermaid
+
+Sustituye el ejemplo por el caso concreto y enlaza la evidencia según la [pauta visual](https://github.com/xiidigital/PartyRole-Spec/blob/main/README.md#diagramas-de-investigación).
+
+```mermaid
+flowchart LR
+  A[Problema observado] --> B[Prueba de cierre]
+```
