@@ -134,3 +134,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · Lectura dirigida de PR-03
 
 [Incidencia #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Fichas y matriz](../02-bibliografia/semillas.md#matriz-rq03rq06). Cotejo visual de SRC-0001 (pp. 98–99), SRC-0002 (PDF 6–7) y SRC-0003 (pp. 166–167). F-0001 conserva carácter provisional. Pendientes el rastreo de citas y la comprobación de antecedentes. Sin búsquedas ni cambios en el piloto.
+
+## 2026-12-13 · Rastreo retrospectivo de PR-03
+
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [14 obras identificadas](../02-bibliografia/rastreo-semillas.md#referencias) en los pasajes delimitados. Ninguna disponible para cotejo bilateral. Sin consulta externa ni altas en el piloto.

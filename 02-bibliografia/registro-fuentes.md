@@ -43,3 +43,5 @@ El 2026-12-13, tras los intentos S-0018–S-0023, el investigador aportó siete 
 | SRC-0003 | [Roles and Their Three Facets: A Foundational Perspective](https://doi.org/10.3233/AO-210244) (2021) | Applied Ontology 16(2), 161–192. Copia privada de 32 páginas | Permiso sin verificar |
 
 Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. Para SRC-0002, SRC-0012 y SRC-0014 queda sin confirmar un DOI. Se conserva el [PDF de Toyoshima de 2019](../ref/pub/pdf/SRC-0012_toyoshima-2019.pdf) y su [transcripción automática](../ref/pub/md/SRC-0012_toyoshima-2019.md) bajo la licencia indicada en portada, con cambios de formato y separación por páginas. Las demás copias y extracciones quedan en el archivo privado. Para citas, símbolos y elementos gráficos se debe cotejar el PDF original.
+
+[PR-03 · Rastreo inicial y límites del cotejo](rastreo-semillas.md#alcance).
