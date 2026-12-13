@@ -72,7 +72,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 - Confirmar la edición del modelo SID y verificar claves y renovaciones en los productos. Extender el contraste a Odoo y ERPNext.
 - Examinar las familias OMG SBVR y UML, FIBO, ArchiMate, REA, OASIS UBL y ebXML completos, UN/CEFACT CCL y Cross Industry Invoice, ISO 20022 por mensaje y UN/EDIFACT por directorio. Distinguir versiones históricas de ediciones vigentes.
-- Ampliar la comparación semántica con W3C OWL, SKOS, OWL-Time y SHACL como instrumentos de expresión, FOAF y Schema.org como vocabularios separados, y SEMIC Core Person y Core Business. Examinar Arches como plataforma. Contrastar mecanismos de clasificación de funciones.
+- Ampliar la comparación semántica con W3C OWL más allá de los casos dirigidos ya examinados. Examinar Arches como plataforma.
 - Para cada familia registrar emisor, versión, estatus, unidad de análisis, evidencia localizada y contraejemplo. Marcar exclusiones razonadas, restricciones de acceso y solapamientos. Mantener abierto el mapa mientras queden familias sin decisión. La selección de un referente preferente queda fuera de este bloque.
 
 [PR-10 · Dos episodios en ORG, PROV-O, UBL y Peppol](episodios.md#caso-y-criterio).
@@ -90,3 +90,5 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 [PR-10 · Identidad, credenciales y mandato](autorizacion.md#prueba-manual).
 
 [PR-10 · Trámite, permiso y representación en SEMIC y ODRL](tramite.md#prueba-manual).
+
+[PR-10 · FOAF, Schema.org y SKOS · SRC-0070–0074](perfiles.md#prueba-manual).

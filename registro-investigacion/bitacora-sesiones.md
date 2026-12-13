@@ -182,3 +182,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 ## 2026-12-13 · PR-10 y trámites
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro variantes manuales](../02-bibliografia/tramite.md#prueba-manual). S-0104 a S-0108. Se distinguieron pertenencia de la unidad, destinatario de lectura, uso por terceros y alcance del mandato.
+
+## 2026-12-13 · PR-10 y perfiles
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/perfiles.md#prueba-manual). S-0109–S-0113. Dos páginas admiten tanto una asignación continua como dos separadas. Se comprobó la diferencia entre las cadenas exactMatch y closeMatch.
