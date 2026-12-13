@@ -91,3 +91,5 @@ Los fragmentos son deliberadamente incompletos. El control CII produjo BR-01 a B
   </cac:PaymentMeans>
 </Invoice>
 ```
+
+[PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).

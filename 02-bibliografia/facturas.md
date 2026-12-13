@@ -32,3 +32,5 @@ SRC-0103. [ConnectingEurope v1.3.17, carpetas de sintaxis](https://github.com/Co
 El contraste con [NAD y GLN](identificacion.md#evidencia-por-nivel) se limita a separar función, esquema y objeto identificado. Una dirección postal no determina qué identifica un GLN. No se verificó correspondencia de componentes con una edición de CCL.
 
 [PR-10 · Beneficiario y cuenta · 18 pruebas con SRC-0104 y SRC-0105](cobro.md#ensayo-reproducible).
+
+[PR-10 · Dos instancias completas CII D16B · SRC-0106 y SRC-0107](instancias.md#resultados).
