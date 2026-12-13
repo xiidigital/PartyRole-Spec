@@ -87,3 +87,5 @@ Las publicaciones de Toyoshima de 2018, 2019 y 2021 se conservan por separado. P
 [PR-10 · Asignaciones ARTS y ensayo de TMF632/TMF669](asignaciones.md#ensayo-sin-conexión).
 
 [PR-10 · Diferencia UBL-SR-59 entre el XSLT de Git y el ZIP europeo](instancias.md#control-de-procedencia-ubl).
+
+[SRC-0114 · IFC 4.3 ADD2 y alcance temporal](ifc.md#edición-y-evidencia).
