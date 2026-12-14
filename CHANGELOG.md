@@ -38,6 +38,7 @@ flowchart LR
 
 - Cotejados Donnelly (2005) y Bird (2016) para [PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3); Turner (2011) en acceso pendiente y F-0001 reforzado sin cerrarse.
 
+- Cotejadas las salientes prioritarias de [PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3): Vieu et al. (2008) y Barton et al. (2018) en texto completo; Mizoguchi et al. (2015) en acceso pendiente; F-0001 precisado sin cerrarse.
 
 - Establecida la estructura inicial de investigación, el protocolo borrador y los registros de evidencia.
 - Definida la organización de referencias públicas (`ref/pub/`) y restringidas (`ref/priv/`, ignorada por Git).
