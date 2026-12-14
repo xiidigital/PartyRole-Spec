@@ -2,7 +2,7 @@
 
 [PR-03 · #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Rastreo](rastreo-semillas.md) · [Semillas](semillas.md) · [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03) · [Estado](../STATUS.md#pr-03) · [Índice](../incidencias/indice.md#pr-03)
 
-El 2026-12-13, hora de México (America/Mexico_City), se cotejaron los tres originales prioritarios del rastreo inicial. Donnelly y Bird se leyeron en copias de autor accesibles; Turner quedó en acceso pendiente con corroboración secundaria de los pasajes citados.
+El 2026-12-13, hora de México (America/Mexico_City), se revisó la evidencia disponible sobre los tres trabajos prioritarios del rastreo inicial. Donnelly y Bird se leyeron en copias de autor accesibles; Turner quedó en acceso pendiente con corroboración secundaria de los pasajes citados.
 
 ## Donnelly (2005): qué procede del lugar relativo
 
@@ -22,7 +22,7 @@ Raymond Turner (2011), “Specification”, *Minds and Machines* 21(2), 135–15
 
 ## Bird (2016): nivel de compromiso del potencial
 
-Alexander Bird (2016), “Overpowering: How the powers ontology has overreached itself”, *Mind* 125(498), 341–383, [DOI 10.1093/mind/fzv207](https://doi.org/10.1093/mind/fzv207). Manuscrito aceptado de autor vía repositorio institucional, sin licencia CC constatada y sin paginación impresa; se cita por sección. Acceso 2026-12-13, hora de México; lectura dirigida.
+Alexander Bird (2016), “Overpowering: How the powers ontology has overreached itself”, *Mind* 125(498), 341–383, [DOI 10.1093/mind/fzv207](https://doi.org/10.1093/mind/fzv207). [Manuscrito aceptado de autor en el repositorio de King’s College London](https://kclpure.kcl.ac.uk/portal/en/publications/overpowering-how-the-powers-ontology-has-over-reached-itself/), sin licencia CC constatada y sin paginación impresa; se cita por sección. Acceso 2026-12-13, hora de México; lectura dirigida.
 
 **Evidencia.** Distingue uso predicativo de una propiedad —sin compromiso ontológico— de propiedad óntica, y dentro de esta, poder como propiedad con esencia disposicional e identidad fijada por su papel causal o nómico (§2.1–2.2). No toda disposición es un poder: una disposición predicativa no implica entidad óntica modalmente fija (§5).
 
@@ -41,3 +41,10 @@ Rastreo dirigido del 2026-12-13, hora de México, sobre registros Crossref, Open
 ## F-0001 tras el cotejo
 
 F-0001 se refuerza y se matiza, pero sigue provisional. Ocupar una posición, satisfacer una especificación, tener un potencial, estar clasificado bajo un concepto fundado y participar en una asociación imponen condiciones distintas de identidad, dependencia, incumplimiento y persistencia; las analogías de Toyoshima importan estructuras de dominios distintos con transformaciones que deben registrarse. Cerrarlo exige el original de Turner, las salientes prioritarias restantes, un rastreo reproducible con conteos y criterios registrados, y pruebas explícitas de equivalencia entre propuestas. Véase [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03).
+
+```mermaid
+flowchart TD
+  D[Donnelly · lectura directa] --> P[Posición y ocupante]
+  B[Bird · lectura directa] --> O[Compromiso ontológico del potencial]
+  T[Turner · corroboración secundaria] --> C[Alcance de la especificación pendiente de cotejo directo]
+```
