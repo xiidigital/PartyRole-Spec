@@ -348,3 +348,7 @@ flowchart LR
 ## 2026-12-14 · PR-04 y archivos OWL en el repo
 
 [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [DOLCE-Lite/DnS](../02-bibliografia/dolce.md#seguimiento-pr-04). Hora de México. A petición expresa de César Benjamín, los artefactos SRC-0142 y SRC-0143 se copiaron a `ref/pub/` tras descargarlos de las URL citadas y verificar su SHA-256 contra el registrado el 2026-12-13. Sin licencia declarada en cabecera; se conservan URL y huella en la ficha y en `fuentes.csv`.
+
+## 2026-12-14 · Cotejo cruzado F-0001
+
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [PR #73](https://github.com/xiidigital/PartyRole-Spec/pull/73) · [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03). Hora de México. Se verificaron las copias locales de SRC-0142 y SRC-0143 por SHA-256 y se integró a F-0001 que DnS representa el rol como concepto definido por una descripción. La representación puede conservar una posición sin desempeñante ni situación satisfaciente, pero `played-by` no aporta índice temporal propio. BFO, gUFO y DnS quedan como unidades no equivalentes; F-0001 conserva carácter provisional. Textos pendientes: Turner (2011), Mizoguchi et al. (2015) y rastreo reproducible con conteos.
