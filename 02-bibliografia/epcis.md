@@ -103,4 +103,47 @@ for caso in ['base','sin propietario','discontinuidad','sin destino']:
     assert len(errores) == int(caso == 'sin destino')
 ```
 
-**Alcance.** CBV 2.0.0 §7.4.3 aporta el significado de las funciones. El esquema admite estos documentos incluso con una discontinuidad en la posesión declarada. La comparación de extremos es una regla local del escenario. Ningún resultado acredita entrega física, título jurídico o vigencia entre eventos. Quedan fuera la expansión JSON-LD, las formas SHACL y la validación XML por XSD.
+**Alcance.** CBV 2.0.0 §7.4.3 aporta el significado de las funciones. El esquema admite estos documentos incluso con una discontinuidad en la posesión declarada. La comparación de extremos es una regla local del escenario. Ningún resultado acredita entrega física, título jurídico o vigencia entre eventos. Quedan fuera la expansión JSON-LD y la ejecución de un motor SHACL sobre RDF expandido; la validación XML por XSD y el cotejo estático de las formas SHACL se documentan a continuación.
+
+## Validación XML (XSD) y cotejo SHACL (2026-12-14)
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Reclamo #103](https://github.com/xiidigital/PartyRole-Spec/issues/103) · [S-0253–0254](../registro-investigacion/bitacora-busquedas.csv) · [SRC-0148 y SRC-0149](fuentes.csv) · [Matriz](matriz-contrastes.md#documento-y-relación)
+
+El 14 de diciembre de 2026 se descargaron directamente los artefactos normativos oficiales [SRC-0148 · epcglobal-epcis-2_0.xsd](https://ref.gs1.org/standards/epcis/2.0.1/epcglobal-epcis-2_0.xsd) (junto con `epcglobal.xsd`, `StandardBusinessDocumentHeader.xsd` y sus cuatro `xs:include` más `BasicTypes.xsd`, Copyright © 2006–2022 GS1 AISBL) y [SRC-0149 · epcis-shacl.ttl](https://ref.gs1.org/standards/epcis/2.0.1/epcis-shacl.ttl), conservando localmente únicamente citas y huellas SHA-256.
+
+| Artefacto | SHA-256 |
+|---|---|
+| epcglobal-epcis-2_0.xsd | `5c91229c5a5af02d54fcad61dc34656ec578076011f0a7808b6be5f3b615ed2b` |
+| epcis-shacl.ttl | `7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42` |
+| epcglobal.xsd | `b55c1c893a2ffcd13cafe76b1fb8651fd1922fe051688e8f9c7b6b0f675816cb` |
+| StandardBusinessDocumentHeader.xsd | `5d55604c28f1a15eff47a8201e0125d7f81555af18c6afed8ecfe9871588f19a` |
+
+### Ensayo XSD sobre los casos de custodia y titularidad
+
+En `epcglobal-epcis-2_0.xsd` (`SourceDestType`, líneas 334–338), `@type` es obligatorio (`use="required"`, tipo `SourceDestTypeIDType`, líneas 330–333) y el contenido del elemento extiende `SourceDestIDType` (`xsd:restriction base="xsd:anyURI"`, líneas 325–329, sin faceta `minLength`). Se tradujeron los casos sintéticos de dos `ObjectEvent` a XML (`urn:epcglobal:epcis:xsd:2`, `schemaVersion="2.0"`, tipos CBV `urn:epcglobal:cbv:sdt:*`) y se validaron con `lxml` 5.3.0 (`libxml2` 2.13.8):
+
+| Caso XML | Resultado XSD observado | Contraste frente a JSON Schema (SRC-0137) y SHACL (SRC-0149) |
+|---|---|---|
+| Base (dos transferencias) | 0 errores | Coincide con JSON Schema. |
+| Sin entrada `owning_party` en destino 1 | 0 errores | `sourceList` y `destinationList` son opcionales (líneas 567–568); no detecta omisión del propietario. |
+| Discontinuidad (`B` → `D` en posesión) | 0 errores | Ninguna regla del XSD enlaza extremos entre eventos consecutivos. |
+| Elemento `<destination type="..."/>` sin valor URI | 0 errores | `xsd:anyURI` admite cadena vacía en XSD; difiere de JSON Schema (rechaza falta de `destination`) y de SHACL (`DestinationShape`, líneas 661–670: exige `sh:nodeKind sh:IRI` y patrón `^(.+?):(.+)$`). |
+| Elemento `<destination>` sin atributo `type` | 1 error XSD | Rechazado por `use="required"` en `SourceDestType` (`The attribute 'type' is required but missing.`). |
+
+### Cotejo estático de las formas SHACL
+
+En `epcis-shacl.ttl` (`ObjectEventShape`, líneas 103–135), `SourceListShape` y `DestinationListShape` (líneas 634–648) aplican respectivamente `SourceShape` (líneas 650–659) o `DestinationShape` (líneas 661–670) junto con `SourceOrDestinationTypeShape` (líneas 672–681). Cada nodo exige exactamente un valor IRI con patrón `^(.+?):(.+)$` tanto para `epcis:sourceOrDestination` como para `epcis:sourceOrDestinationType`. Sin embargo, al igual que JSON Schema y XSD, las formas SHACL inspeccionadas validan cada entrada de forma local dentro del evento y no imponen continuidad de `owning_party` ni de `possessing_party` entre eventos sucesivos.
+
+```mermaid
+flowchart LR
+  EV["Dos ObjectEvent EPCIS"] --> XSD["XSD 2.0.1: acepta vacío URI; rechaza falta de @type"]
+  EV --> JS["JSON Schema 2.0.1: rechaza falta de destination"]
+  EV --> SH["SHACL (cotejo): exige IRI + patrón por entrada"]
+  XSD -.-> GAP["Ninguna capa valida continuidad entre eventos"]
+  JS -.-> GAP
+  SH -.-> GAP
+```
+
+**Reproducción y límites.** El ensayo XSD se ejecutó con Python 3 y `lxml` 5.3.0 mediante un `Resolver` local hacia los esquemas oficiales descargados sin alterar sus bytes. Quedan fuera la expansión JSON-LD y la ejecución de un validador SHACL sobre grafo RDF (`pyshacl` no estuvo disponible en este entorno), por lo que las restricciones de `epcis-shacl.ttl` se informan como cotejo estático por línea exacta.
+
+[Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).
