@@ -116,4 +116,15 @@ El cotejo disponible cubre cuatro pasajes de marzo–mayo, la especificación de
 | Roles acreditados y declarados, y demás atribuciones de noviembre fuera del 11 y el 14 | Respaldo retrospectivo; el cotejo se limita a las afirmaciones de esas dos fechas | Transcripciones de noviembre |
 | Demás atribuciones de marzo–mayo, incluidos los estándares enumerados y Odoo/ERPNext como referentes considerados | Respaldo retrospectivo; su evaluación técnica corresponde a PR-10 con fuentes propias y no acredita la mención histórica | Transcripciones de marzo–mayo |
 
-**Criterio de cierre propuesto.** PR-01 puede cerrarse por dos vías, y conviene no confundirlas: (a) cotejo con los originales, cuando aparezcan exportaciones o documentos que resuelvan las filas anteriores; o (b) decisión explícita de consolidar la cronología con el alcance ya cotejado, declarando el resto como atribución retrospectiva no recuperable con el material disponible. La vía (b) no convierte lo retrospectivo en cotejado: solo deja de perseguirlo. Mientras no haya originales ni esa decisión, la incidencia sigue abierta y este inventario es su siguiente paso. La discusión y la decisión corresponden a [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
+### Resolución para consolidación
+
+La salida de consolidación será mixta y no implicará cerrar PR-01 ni afirmar cotejos con originales que no están en el repositorio.
+
+- **Cronología firme.** Sólo se consolidarán los cuatro pasajes de marzo–mayo, la especificación del 12 de julio y las discusiones del 11 y del 14 de noviembre. El alcance y los límites ya están registrados en sus tablas respectivas.
+- **Fila 2 — Open-edi.** La atribución histórica de la genealogía o equivalencia con ebXML y la fecha de la arquitectura completa no bloqueará la consolidación. Permanecerá como atribución retrospectiva no acreditada; el contraste técnico podrá resolverse por separado con fuentes primarias.
+- **Filas 4 y 5 — procedencia y cronograma de julio.** Las secciones restantes de la especificación del 2026-07-12 no forman parte del material cotejado disponible. Si aparecen en el repositorio o se entregan para cotejo, deberán verificarse antes de alterar la cronología. En caso contrario, la procedencia seguirá registrada como objetivo sin mecanismo acreditado y el cronograma como pendiente.
+- **Filas 1, 3, 6, 7 y 8 — resto de atribuciones.** La conversación del 15 de abril, la decisión sobre IAM o Keycloak, las demás conversaciones de julio, los roles acreditados y declarados y las demás atribuciones de marzo–mayo se marcarán como retrospectivas no acreditadas donde se mencionen. No pasarán a la cronología firme ni sostendrán decisiones actuales.
+
+**Inventario conservado.** La tabla anterior se mantiene como anexo de lo no recuperado. No sustituye al cotejo ni se interpreta como evidencia de cada atribución.
+
+**Regla de reapertura.** Si aparece cualquier original —transcripción, exportación o sección adicional de la especificación— se cotejará la fila correspondiente. La discrepancia o corrección que resulte se registrará en este documento y podrá reabrir PR-01 o dar lugar a una incidencia enlazada. El cierre por consolidación no impediría esa revisión.

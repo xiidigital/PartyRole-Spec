@@ -32,6 +32,12 @@ No se establece una fecha inicial de publicación: los antecedentes históricos 
 
 El registro interno disponible describe una transición desde el diseño preliminar de un Party Model hacia una investigación conceptual independiente de la implementación. Sin transcripciones completas, la secuencia es una reconstrucción documental provisional: no permite atribuir con precisión cada formulación ni recuperar el contexto íntegro de las recomendaciones. Por ello, solo las orientaciones metodológicas reiteradas y asentadas en los documentos vigentes rigen el trabajo actual; las especificaciones anteriores permanecen como propuestas históricas. La procedencia y los vacíos se detallan en [antecedentes de discusión](discusiones-previas.md).
 
+## Cronología consolidada con alcance cotejado
+
+La cronología consolidada se limita a los pasajes disponibles: cuatro pasajes de marzo–mayo, la especificación del 12 de julio y las discusiones del 11 y del 14 de noviembre. Las afirmaciones fechadas fuera de esos cotejos no pasan a integrar esta cronología firme. Cuando la síntesis retrospectiva las menciona, conservan su carácter de atribución no acreditada y no sostienen decisiones vigentes.
+
+Las atribuciones pendientes, el material que podría resolverlas y la regla para reaperturas quedan registradas en el [inventario de atribuciones pendientes](discusiones-previas.md#inventario-pendientes). Si aparece una exportación o transcripción original, debe cotejarse antes de incorporar una atribución a la cronología.
+
 ## Cotejo parcial de julio
 
 La especificación de implementación del 2026-07-12 permite precisar las distinciones entre parte y rol, la vigencia de las asignaciones y la prioridad histórica de los referentes. El [cotejo por afirmación](discusiones-previas.md#cotejo-julio) delimita los detalles pendientes de julio. Las conversaciones restantes de marzo–noviembre siguen pendientes en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
