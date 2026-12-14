@@ -34,3 +34,7 @@
 Ninguno de los 14 títulos coincide con las siete obras aportadas. La autocita de 2020b no corresponde a SRC-0012 ni a SRC-0014. Tampoco basta que Almeida figure entre los autores de Miranda et al. para sustituir ese trabajo por SRC-0013. No se pudo comprobar ninguna conexión en ambos extremos.
 
 Para [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03) interesa comprobar primero qué parte del análisis de posición procede de Donnelly (RQ03–RQ04), qué alcance normativo admite Turner (2011) en las páginas señaladas (RQ05) y si la distinción de Bird permite comparar el potencial con otros tratamientos de dependencia (RQ06). Son preguntas abiertas. El rastreo no establece genealogía ni modifica la selección del piloto.
+
+## Cotejo del 2026-12-13
+
+Donnelly (2005) y Bird (2016) se cotejaron en copias de autor; Turner (2011) quedó en acceso pendiente con pasajes corroborados por fuentes secundarias. Decisiones de rastreo y revisión de F-0001 en [originales-rastreo.md](originales-rastreo.md).

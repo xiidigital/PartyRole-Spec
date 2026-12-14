@@ -13,7 +13,7 @@ Los hallazgos están numerados y versionados. Ninguno se considera resultado def
 - **Estado:** provisional; indicio de literatura, no síntesis cerrada.
 - **Base observada:** Steimann (2000) aborda propiedades del concepto y mediación entre relación y participantes; Masolo et al. (2004) consideran roles sociales reificados y descripciones; Toyoshima (2021) distingue posición, especificación y potencial.
 - **Interpretación preliminar:** la palabra “rol” cubre compromisos conceptuales no necesariamente equivalentes. Comparar modelos exige explicitar qué faceta o entidad designa cada uno.
-- **Pendiente:** completar la lectura y comprobar los originales del [rastreo inicial](../02-bibliografia/rastreo-semillas.md#referencias). El [cotejo del 2026-12-13](../02-bibliografia/semillas.md#matriz-rq03rq06) distingue el tipo relacional de Lodwick, el concepto social fundado y las tres facetas. No prueba incompatibilidad entre propuestas.
+- **Pendiente:** original completo de Turner (2011), salientes prioritarias restantes y rastreo reproducible con conteos. El [cotejo del 2026-12-13](../02-bibliografia/semillas.md#matriz-rq03rq06) distingue el tipo relacional de Lodwick, el concepto social fundado y las tres facetas. El [cotejo de originales prioritarios](../02-bibliografia/originales-rastreo.md) refuerza y matiza el hallazgo sin cerrarlo: posición, especificación y potencial imponen condiciones distintas de identidad, dependencia e incumplimiento.
 - **Relacionado:** RQ03, RQ04, RQ06.
 
 ## F-0002 — Mapeo y revisión sistemática tienen objetivos distintos
