@@ -76,6 +76,12 @@ flowchart LR
 
 **Resultado comparativo.** Los dos cambios independientes en las políticas sintéticas permiten separar decisión de acceso y respaldo documental. La matriz no determina validez jurídica.
 
+## Posición, norma y ejercicio
+
+**Síntesis conceptual de #105.** [La matriz dedicada](posicion-obligacion-ejercicio.md#matriz-de-afirmaciones) separa ocupación de una posición, sujeción normativa, obligación, mandato legal, permiso técnico, expectativa de evento, participación y ejercicio documentado. La ocupación permite localizar una condición; las normas permiten delimitar una expectativa; ninguna de las dos sustituye el registro de participación. Atribuir ejercicio exige además un enlace explícito entre posición, actuación pertinente y vigencia.
+
+**Contraste con unificación.** De acuerdo con [#84](https://github.com/xiidigital/PartyRole-Spec/issues/84), la traducción no puede completar una obligación o un vínculo ausente. De acuerdo con [#85](https://github.com/xiidigital/PartyRole-Spec/issues/85), compartir un identificador no enlaza por sí solo afirmaciones de documentos, eventos y asignaciones. Estas reglas se aplican sin repetir los casos de esos reclamos.
+
 ## Dependencias de prueba
 
 | Pregunta abierta | Evidencia concreta que falta |
