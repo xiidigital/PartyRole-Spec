@@ -4,6 +4,8 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 ## 2026-12-14
 
+En curso: [PR-01](https://github.com/xiidigital/PartyRole-Spec/issues/4) inventaría las ocho atribuciones de marzo–noviembre que siguen con respaldo retrospectivo y propone el criterio de cierre por cotejo con originales o por decisión explícita de consolidación.
+
 En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora a `ref/pub/` los archivos OWL de DOLCE-Lite y ExtendedDnS (SRC-0142/SRC-0143), descargados de las URL citadas y verificados por SHA-256, a petición expresa del 2026-12-14; sin licencia declarada en cabecera.
 
 ## 2026-12-13
