@@ -70,6 +70,8 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 
 [DDEX ERN 4.3.2 · referencia de parte y alcance del instrumento](ddex.md#edición-y-evidencia).
 
+[UBL 2.1 · validación XSD y controles de beneficiario y cuenta](instancias.md#validación-xsd-ubl-21-2026-12-14).
+
 [TMF669 y OpenAPI 3.0.1 · obligación heredada de @type](asignaciones.md#control-de-herencia) y [tipo de referencia frente a tipo referido](asignaciones.md#tipo-de-referencia-y-tipo-referido).
 
 [FIX 4.4 EP311 · SRC-0135](fix.md#control-local) · Funciones de partes en mensajes financieros.
@@ -124,6 +126,6 @@ flowchart LR
 
 [PR-10 · Asignaciones ARTS y ensayo de TMF632/TMF669](asignaciones.md#ensayo-sin-conexión).
 
-[PR-10 · Diferencia UBL-SR-59 entre el XSLT de Git y el ZIP europeo](instancias.md#control-de-procedencia-ubl).
+[PR-10 · Diferencia UBL-SR-59 entre el XSLT de Git y el ZIP europeo](instancias.md#control-de-procedencia-ubl) y [validación XSD UBL 2.1 con SRC-0147](instancias.md#validación-xsd-ubl-21-2026-12-14).
 
 [PR-10 · BSP v22A y CII D16B, SRC-0132 y SRC-0096](bsp.md#ocho-identificadores). La correspondencia con UN/CCL sigue pendiente.
