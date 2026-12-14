@@ -38,7 +38,7 @@ Guido Boella y Leendert van der Torre (2007), “The ontological properties of s
 
 ## Calafiore et al. (2017) · W2760571717 — incluido
 
-Alessia Calafiore, Guido Boella, Stefano Borgo y Nicola Guarino (2017), “Urban Artefacts and Their Social Roles: Towards an Ontology of Social Practices”, *COSIT 2017*, LIPIcs 86, pp. 6:1–6:13, [DOI 10.4230/LIPIcs.COSIT.2017.6](https://doi.org/10.4230/LIPIcs.COSIT.2017.6). Copia institucional con maquetación de actas y licencia CC-BY en p. 6:1. Acceso 2026-12-13, hora de México; lectura completa.
+Alessia Calafiore, Guido Boella, Stefano Borgo y Nicola Guarino (2017), “Urban Artefacts and Their Social Roles: Towards an Ontology of Social Practices”, *COSIT 2017*, LIPIcs 86, pp. 6:1–6:13, [DOI 10.4230/LIPIcs.COSIT.2017.6](https://doi.org/10.4230/LIPIcs.COSIT.2017.6). La [edición de las actas](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.COSIT.2017.6) identifica la licencia CC BY 3.0. Acceso 2026-12-13, hora de México; lectura completa.
 
 **Evidencia.** Los tipos urbanos son rígidos; los roles, antirrígidos y fundados, definidos por prácticas sociales específicamente dependientes de un colectivo que las reconoce en un tiempo dado (§3, pp. 6:5–6:7). Una escuela usada como punto de reunión no cambia de identidad al desempeñar ese rol (p. 6:6). Un artefacto puede desempeñar varios roles a la vez, empezar y dejar de desempeñarlos, y el rol puede emerger contra las restricciones normativas de diseño (§4.1, p. 6:9). Los autores declaran el marco como representación estática, con la recurrencia sin formalizar (§5, p. 6:12; nota 11).
 
@@ -46,9 +46,9 @@ Alessia Calafiore, Guido Boella, Stefano Borgo y Nicola Guarino (2017), “Urban
 
 ## Witt (2023) · W4381888725 — acceso pendiente
 
-Charlotte Witt (2023), *Social Goodness: The Ontology of Social Norms*, Oxford University Press, ISBN 9780197574799, [DOI 10.1093/oso/9780197574799.001.0001](https://doi.org/10.1093/oso/9780197574799.001.0001). El libro es de acceso cerrado sin copia legítima pública. Se consultaron la ficha e índice editoriales, el *précis* de la autora en acceso abierto CC-BY 4.0 ([DOI 10.25365/jso-2025-9415](https://doi.org/10.25365/jso-2025-9415)) y dos reseñas académicas. Nivel alcanzado: metadatos, índice y síntesis de segunda mano; el libro no se da por leído.
+Charlotte Witt (2023), *Social Goodness: The Ontology of Social Norms*, Oxford University Press, ISBN 9780197574799, [DOI 10.1093/oso/9780197574799.001.0001](https://doi.org/10.1093/oso/9780197574799.001.0001). El libro es de acceso cerrado sin copia legítima pública. Se consultaron la ficha e índice editoriales, el *précis* de la autora en acceso abierto CC-BY 4.0 ([DOI 10.25365/jso-2025-9415](https://doi.org/10.25365/jso-2025-9415)) y dos reseñas académicas. Nivel alcanzado: metadatos, índice, síntesis de la autora y reseñas de terceros; el libro no se da por leído.
 
-**Evidencia de segunda mano.** Tesis externalista: la normatividad del rol procede de posiciones, instituciones y función/técnica, no de actitudes del portador; ontología relacional y holista de roles; localidad de los estándares; persistencia por habituación y cambio por crítica y autocreación (*précis*, pp. 1–5).
+**Evidencia del *précis* de Witt.** Tesis externalista: la normatividad del rol procede de posiciones, instituciones y función/técnica, no de actitudes del portador; ontología relacional y holista de roles; localidad de los estándares; persistencia por habituación y cambio por crítica y autocreación (*précis*, pp. 1–5).
 
 **Interpretación.** Relevancia presumida alta para RQ04–RQ05 y tensión productiva con Calafiore et al., donde el rol depende del reconocimiento colectivo. Sin lectura del texto no puede incluirse ni excluirse con motivo localizable en la obra. Queda en A; se requiere el libro completo, p. ej. por Biblioteca UNAM con el ISBN citado.
 
@@ -67,3 +67,13 @@ Las tres semillas ya tienen lectura dirigida con pasajes localizados en [semilla
 ## Estado resultante
 
 El lote de diez queda en 4 incluidos, 4 pendientes de acceso y 0 exclusiones de segunda etapa, además del duplicado y la exclusión E1 de primera etapa. PR-02 sigue abierta: faltan el texto completo de SRC-0005 para ratificar el cotejo de guías, el resumen o texto de Fales (1977) y los textos de Trubina, Natanson y Witt. La fase 0 no se declara cerrada.
+
+```mermaid
+flowchart TD
+  L[10 entradas] --> D[1 duplicado]
+  L --> U[9 únicas]
+  U --> E[1 exclusión de primera etapa]
+  U --> P[8 pases]
+  P --> A[4 pendientes de acceso]
+  P --> I[4 incluidos]
+```
