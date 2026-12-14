@@ -117,7 +117,7 @@ La [cronología de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-ma
 
 ## 2026-12-12 — Resúmenes, relectura y cotejo de guías (PR-02)
 
-[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de Biblioteca UNAM. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de que Niji entregue el documento. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
 
 ## 2026-12-13 — PR-01 · Alcance del diseño de julio
 
@@ -331,7 +331,7 @@ flowchart LR
 
 ## 2026-12-13 · PR-02 y lectura de segunda etapa
 
-[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de Biblioteca UNAM.
+[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de que Niji entregue los documentos.
 
 ## 2026-12-13 · PR-03 y originales del rastreo
 
