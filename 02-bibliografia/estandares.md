@@ -53,7 +53,7 @@ La columna de evidencia recoge la lectura parcial de páginas oficiales o extrac
 | [SRC-0030 · W3C · Verifiable Credentials Data Model v2.0](https://www.w3.org/TR/vc-data-model-2.0/) | Ecosystem overview · holder | Quien posee la credencial puede diferir del sujeto. | Separar posesión y representación autorizada. |
 | [SRC-0041 · W3C · Decentralized Identifiers (DIDs) v1.0](https://www.w3.org/TR/did-core/) | DID controller | El modelo distingue sujeto y controlador. | No inferir representación jurídica del control. |
 | [SRC-0038 · IETF · System for Cross-domain Identity Management: Core Schema](https://www.rfc-editor.org/info/rfc7643/) | RFC 7643 · User, groups y roles | El esquema distingue grupos y roles del usuario. | Contrastar cuenta con actor de negocio. |
-| [SRC-0121–0123 · GS1 EPCIS y CBV](epcis.md#pasajes-y-alcance) | EPCIS 2.0.1 y CBV 2.0.0 | Extremos de transferencia por tipo. | [Titularidad y posesión física](epcis.md#contraste-sintético) · [SRC-0137 y cuatro controles](epcis.md#validación-json). |
+| [SRC-0121–0123 · GS1 EPCIS y CBV](epcis.md#pasajes-y-alcance) | EPCIS 2.0.1 y CBV 2.0.0 | Extremos de transferencia por tipo. | [Titularidad y posesión física](epcis.md#contraste-sintético) · [SRC-0137 y cuatro controles](epcis.md#validación-json) · [XSD SRC-0148 y SHACL SRC-0149](epcis.md#validación-xml-xsd-y-cotejo-shacl-2026-12-14). |
 | [SRC-0031 · GS1 · gs1:partyGLN](https://ref.gs1.org/voc/partyGLN) | GS1 Web Vocabulary · partyGLN | El GLN puede identificar entidad legal o función. | Verificar el tipo antes de conciliar identificadores. |
 
 ## Procesos y servicios profesionales
