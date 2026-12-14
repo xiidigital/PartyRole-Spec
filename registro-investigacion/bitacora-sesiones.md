@@ -341,6 +341,10 @@ flowchart LR
 
 [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [SRC-0142, SRC-0143 y S-0245–0246](../02-bibliografia/dolce.md#seguimiento-pr-04). Relevo de Muse; los PR #71 y #72 se fusionaron durante el ciclo y este trabajo se reconcilió sobre el `main` resultante. El rol de DnS es un concepto definido por una descripción; tercera unidad de comparación para F-0001. Pendientes: vigencia del desempeño sin índice temporal en el artefacto y cotejo de F-0001 con PR-03.
 
+## 2026-12-13 · PR-03 y salientes prioritarias
+
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; relevo de Muse con Codex parado hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
+
 ## 2026-12-14 · PR-04 y archivos OWL en el repo
 
 [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [DOLCE-Lite/DnS](../02-bibliografia/dolce.md#seguimiento-pr-04). Hora de México. A petición expresa de César Benjamín, los artefactos SRC-0142 y SRC-0143 se copiaron a `ref/pub/` tras descargarlos de las URL citadas y verificar su SHA-256 contra el registrado el 2026-12-13. Sin licencia declarada en cabecera; se conservan URL y huella en la ficha y en `fuentes.csv`.
