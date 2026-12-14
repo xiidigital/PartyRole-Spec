@@ -1,0 +1,32 @@
+{
+  "nota": "REPLICA reconstruida de fixtures sintéticos descritos en borrador local #85; no existía script original ni datos reales.",
+  "casos": [
+    {
+      "id": "A",
+      "party_match_qualified": true,
+      "invoice_event_bridge": true,
+      "assignment_subject_matches": true,
+      "scope_matches": true,
+      "period_compatible": true,
+      "expected": "SUSTENTADO_EN_FIXTURE"
+    },
+    {
+      "id": "B",
+      "party_match_qualified": false,
+      "invoice_event_bridge": false,
+      "assignment_subject_matches": null,
+      "scope_matches": null,
+      "period_compatible": true,
+      "expected": "AMBIGUO_ABSTENERSE"
+    },
+    {
+      "id": "C",
+      "party_match_qualified": true,
+      "invoice_event_bridge": true,
+      "assignment_subject_matches": false,
+      "scope_matches": true,
+      "period_compatible": true,
+      "expected": "RECHAZAR_ENLACE_FALSO"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+QA local del lote #100 — 2026-12-14 UTC
+
+- Se reprodujeron desde los comandos archivados los scripts #85 (reconstrucción), #90, #95, #96, #97 y #99: todos exit status 0; stderr vacío; stdout coincidente byte por byte con las capturas de la carpeta.
+- `verify_bundle.py` validó cada entrada del manifest y los seis stdout/stderr/códigos de salida.
+- Se copió la carpeta completa a un directorio temporal limpio con `mktemp -d` y `cp -a`, y desde allí volvió a pasar `python3 verify_bundle.py`.
+- Se comprobó parseo de JSON/CSV, enlaces Markdown relativos del paquete (44, 0 rutas rotas), UTF-8, NUL y trailing whitespace del nuevo directorio.
+- Se compararon los bloques fuente de #90/#95/#96/#97 con los fragmentos empaquetados; #99/control.py y las corridas históricas mantienen sus bytes. #85 se identifica como reconstrucción, no como script original.
+- El paquete no incluye #89 ni lo evalúa; no contiene documentos fuente normativos ni copias de terceros. El cotejo OWL #8 se inventaría como estático; el chequeo SHA se mantiene en el registro separado `08-huellas-owl` y no se duplicó.
+- Las capturas históricas #99 siguen separadas de la nueva réplica. Las corridas de #75/#84 no se fabrican: quedaron etiquetadas manuales/no ejecutadas.
+- Estado del proyecto de origen: `work` HEAD `bd806c2d613c9d2fbe4c9cf3537d58d534f62fb4`, sin cambios de rama ni sincronización. La rama remota `pr-10-replicacion-100` tiene como punta observada `6dc231a3e048ea3cc1e2f66a84575d9bdfc00fae`, descendiente de `main` `accc0b13b9e67fc83ff65479b8682e25c87fa429`; contiene el índice raíz y un registro separado de huellas OWL. El lote #100 aún no se ha añadido.
