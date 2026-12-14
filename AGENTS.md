@@ -22,7 +22,7 @@ La documentación del proyecto mantendrá una voz académica, directa y coherent
 2. No asumir que Party, Role, PartyRole o PartyRelationship son conceptos fundamentales.
 3. No priorizar TM Forum SID ni otras propuestas por popularidad o familiaridad.
 4. Verificar fuentes originales, registrar DOI/URL, versión, fecha de acceso y nivel de lectura.
-5. Guardar copias locales de fuentes públicas en `ref/pub/`, con nombre de archivo que incluya el ID de fuente (por ejemplo, `SRC-0001_steimann-2000.pdf`). Las fuentes de acceso restringido que facilite el usuario se colocan en `ref/priv/`; Si hace falta el texto completo de una fuente restringida, informar al usuario con el ID y la cita/DOI para que pueda obtenerla por sus propios medios.
+5. Guardar copias locales de fuentes públicas en `ref/pub/`, con nombre de archivo que incluya el ID de fuente (por ejemplo, `SRC-0001_steimann-2000.pdf`). Las fuentes de acceso restringido que facilite el usuario se colocan en `ref/priv/`; Si hace falta el texto completo de una fuente restringida, informar a Niji con el ID y la cita/DOI para que entregue el documento.
 6. La bibliografía, las citas, los resultados y las conclusiones deberán corresponder a fuentes verificables.
 7. Marcar cada afirmación como evidencia de fuente, interpretación, inferencia, hipótesis o cuestión abierta cuando aplique.
 8. Registrar cadenas y criterios de búsqueda, decisiones de selección y cambios del protocolo.

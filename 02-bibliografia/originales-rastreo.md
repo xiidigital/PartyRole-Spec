@@ -18,7 +18,7 @@ Raymond Turner (2011), “Specification”, *Minds and Machines* 21(2), 135–15
 
 **Evidencia corroborada.** La especificación impone exigencias empíricas al dispositivo físico (p. 144, según Duncan) y algo es especificación cuando se le otorga jurisdicción de corrección sobre un artefacto (p. 147, según Duncan y SEP). Toyoshima cita de la p. 147 que la postura intencional determina qué se toma por especificación; su transcripción dice “normal force” donde otra fuente secundaria da “normative force”: discrepancia pendiente del original, no resoluble por conjetura.
 
-**Interpretación.** El alcance normativo admitido es de corrección intencional sobre artefactos físicos o computacionales: un artefacto puede ser defectuoso respecto de una especificación sin que ello decida membresía social. Turner no fundamenta por sí solo obligación deóntica general, autoridad institucional ni sanción; el traslado a estudiante y universidad es analogía de Toyoshima (RQ05). Queda en acceso pendiente por vía institucional o Biblioteca UNAM.
+**Interpretación.** El alcance normativo admitido es de corrección intencional sobre artefactos físicos o computacionales: un artefacto puede ser defectuoso respecto de una especificación sin que ello decida membresía social. Turner no fundamenta por sí solo obligación deóntica general, autoridad institucional ni sanción; el traslado a estudiante y universidad es analogía de Toyoshima (RQ05). Queda pendiente de que Niji entregue el documento.
 
 ## Bird (2016): nivel de compromiso del potencial
 

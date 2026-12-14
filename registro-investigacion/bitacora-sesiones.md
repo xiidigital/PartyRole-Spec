@@ -339,11 +339,11 @@ flowchart LR
 
 ## 2026-12-13 · PR-04 y DOLCE-Lite/DnS
 
-[#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [SRC-0142, SRC-0143 y S-0245–0246](../02-bibliografia/dolce.md#seguimiento-pr-04). Relevo de Muse; los PR #71 y #72 se fusionaron durante el ciclo y este trabajo se reconcilió sobre el `main` resultante. El rol de DnS es un concepto definido por una descripción; tercera unidad de comparación para F-0001. Pendientes: vigencia del desempeño sin índice temporal en el artefacto y cotejo de F-0001 con PR-03.
+[#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [SRC-0142, SRC-0143 y S-0245–0246](../02-bibliografia/dolce.md#seguimiento-pr-04). Los PR #71 y #72 se fusionaron durante el ciclo y este trabajo se reconcilió sobre el `main` resultante. El rol de DnS es un concepto definido por una descripción; tercera unidad de comparación para F-0001. Pendientes: vigencia del desempeño sin índice temporal en el artefacto y cotejo de F-0001 con PR-03.
 
 ## 2026-12-13 · PR-03 y salientes prioritarias
 
-[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; relevo de Muse con Codex parado hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; con Codex parado hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
 
 ## 2026-12-14 · PR-04 y archivos OWL en el repo
 
@@ -352,3 +352,7 @@ flowchart LR
 ## 2026-12-14 · Cotejo cruzado F-0001
 
 [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [PR #73](https://github.com/xiidigital/PartyRole-Spec/pull/73) · [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03). Hora de México. Se verificaron las copias locales de SRC-0142 y SRC-0143 por SHA-256 y se integró en F-0001 la nota de que DnS representa el rol como concepto definido por una descripción. La representación puede conservar una posición sin desempeñante ni situación satisfaciente, pero `played-by` no aporta índice temporal propio. BFO, gUFO y DnS quedan como unidades no equivalentes; F-0001 conserva carácter provisional. Textos pendientes: Turner (2011), Mizoguchi et al. (2015) y rastreo reproducible con conteos.
+
+## 2026-12-14 · PR-01 e inventario de atribuciones pendientes
+
+[#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) · [Inventario](../00-proyecto/discusiones-previas.md#inventario-pendientes). Hora de México; reclamo registrado en el issue de coordinación OPS-03 y en #4, sin tomar la línea PR-10 reclamada en #75. Ocho atribuciones de marzo–noviembre quedan inventariadas con el original que resolvería cada una; ninguna es discrepancia localizada, sino respaldo retrospectivo sin original disponible. Se corrigieron dos filas de procedencia que habían quedado desactualizadas: SRC-0001 a SRC-0003 ya están leídas e incluidas con pasajes, y la evaluación de estándares tempranos avanza en PR-10 sin acreditar su mención histórica. Cierre propuesto por dos vías: cotejo con originales o decisión explícita de consolidar con el alcance cotejado. Rama apilada sobre `pr-04-dolce` (que ya incorpora las salientes de PR-03 tras fusionarse el #74 en esa rama el 2026-12-14); orden de fusión #73 → este PR.
