@@ -6,6 +6,8 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora a `ref/pub/` los archivos OWL de DOLCE-Lite y ExtendedDnS (SRC-0142/SRC-0143), descargados de las URL citadas y verificados por SHA-256, a petición expresa del 2026-12-14; sin licencia declarada en cabecera.
 
+- Se cotejó DnS con [F-0001](08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03) entre [PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8). DnS añade el rol como concepto definido por una descripción y la posición vacante sin índice temporal propio; el hallazgo sigue provisional.
+
 ## 2026-12-13
 
 En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora [DOLCE-Lite/DnS](02-bibliografia/dolce.md) como tercer contraste fundacional; el rol como concepto definido por una descripción se suma al rol particular de BFO y al tipo antirrígido de gUFO.

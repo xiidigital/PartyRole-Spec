@@ -30,4 +30,4 @@ Tercer contraste fundacional de PR-04, junto a [BFO 2020](SRC-0006.md) y [gUFO](
 
 ## Consecuencia para F-0001
 
-**Interpretación preliminar.** El contraste refuerza F-0001 con una tercera faceta documentada: rol como concepto definido por una descripción (DnS), junto al rol particular dependiente (BFO) y al tipo antirrígido (gUFO). Sigue sin probar incompatibilidad entre marcos: cada artefacto responde a una unidad de comparación distinta y la correspondencia entre unidades es trabajo de síntesis, no de esta lectura. La revisión de F-0001 de PR-03 permanece en el PR #72; este ciclo no la modifica.
+**Interpretación preliminar.** El contraste refuerza F-0001 con una tercera faceta documentada: rol como concepto definido por una descripción (DnS), junto al rol particular dependiente (BFO) y al tipo antirrígido (gUFO). Sigue sin probar incompatibilidad entre marcos: cada artefacto responde a una unidad de comparación distinta y la correspondencia entre unidades es trabajo de síntesis. El cotejo cruzado queda registrado en [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03); conserva el carácter provisional del hallazgo.
