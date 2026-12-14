@@ -53,4 +53,73 @@ La única diferencia observada es la inserción de las líneas 14998–15012 del
 
 **Condición para reanudar.** Obtener el XSD raíz de Invoice 2.1 con todas sus dependencias y procedencia comprobable. Aplicarlo a dos facturas propias y por separado ejecutar la transformación del ZIP fijada arriba, con un control sin identificador de cuenta. Este bloque no validó instancias UBL completas ni aplicó reglas de Peppol o de países concretos.
 
+## Validación XSD UBL 2.1 (2026-12-14)
+
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Reclamo #89](https://github.com/xiidigital/PartyRole-Spec/issues/89) · [S-0251–0252](../registro-investigacion/bitacora-busquedas.csv) · [SRC-0147 y SRC-0113](fuentes.csv) · [Matriz](matriz-contrastes.md#documento-y-relación)
+
+El 14 de diciembre de 2026 se descargó directamente el paquete normativo oficial [SRC-0147 · UBL-2.1.zip](https://docs.oasis-open.org/ubl/os-UBL-2.1/UBL-2.1.zip) (OASIS Standard, 2013-11-04; Copyright © OASIS Open 2001–2013) junto con [SRC-0113 · en16931-ubl-1.3.17.zip](https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/download/validation-1.3.17/en16931-ubl-1.3.17.zip) (EUPL 1.2). Se verificaron localmente las huellas SHA-256 sin redistribuir los paquetes en el repositorio.
+
+| Artefacto | SHA-256 |
+|---|---|
+| UBL-2.1.zip (OASIS Standard 2013-11-04) | `60b80d76394a8a2add90723ecb8e0e2e9d826775de9749df37a72d60703f86ed` |
+| xsd/maindoc/UBL-Invoice-2.1.xsd | `40fae8cb436f3a9506d7acce65ba162caef3b0bed4d5cbc0992b2153ded4edf4` |
+| en16931-ubl-1.3.17.zip | `bf02a0e3f6cbe692a4a28e70be7bdcaded5612b4169b543e13d6cb4f33c29e92` |
+| examples/guide-example1.xml | `8cf298f82ccc0b1e0a3fd57d07dd39f4c174ee6739e147020f22c8aebb364ca5` |
+| examples/guide-example2.xml | `7c073be56039d35d1caad07ecc407ff85910925b206a59a92fa5e3048bb891b5` |
+
+### Cardinalidades observadas en el esquema
+
+La inspección directa de `UBL-Invoice-2.1.xsd` y `UBL-CommonAggregateComponents-2.1.xsd` muestra que la estructura base no impone las restricciones de negocio ni de beneficiario que añaden las reglas europeas:
+
+- En `InvoiceType`, `cac:AccountingSupplierParty` es `1..1`, `cac:PayeeParty` es `0..1` y `cac:PaymentMeans` es `0..unbounded`.
+- En `PartyType`, `cac:PartyIdentification`, `cac:PartyName` y `cac:PartyLegalEntity` son opcionales (`0..unbounded`).
+- En `PaymentMeansType`, `cbc:PaymentMeansCode` es `1..1` y `cac:PayeeFinancialAccount` es `0..1`.
+- En `FinancialAccountType`, `cbc:ID` es `0..1`.
+
+### Instancias y variaciones ejecutadas
+
+Se compiló `UBL-Invoice-2.1.xsd` con `lxml` 5.3.0 (`libxml2` 2.13.8) y se contrastó con `xmllint`. Las 16 facturas de `examples/` en `en16931-ubl-1.3.17.zip` y los dos ejemplos oficiales de factura de OASIS (`UBL-Invoice-2.1-Example.xml` y `UBL-Invoice-2.1-Example-Trivial.xml`) pasaron con 0 errores XSD. En particular, `guide-example1.xml` declara 0 `PayeeParty` y 2 `PaymentMeans` con dos IBAN distintos (`NL57 RABO 0107307510` y `NL03 INGB 0004489902`); `guide-example2.xml` declara 1 `PayeeParty`, 1 `PaymentMeans` (código 30) y 1 cuenta (`NO9386011117947`); `ubl-tc434-example5.xml` declara 1 `PayeeParty` y 1 `PaymentMeans` sin `PayeeFinancialAccount/cbc:ID`.
+
+Sobre `guide-example2.xml` se ejecutaron ocho mutaciones aisladas de una sola condición:
+
+| Caso sobre `guide-example2.xml` | Resultado XSD observado | Lectura y contraste con EN 16931 |
+|---|---|---|
+| Base sin cambios | 0 errores | Válida con proveedor, beneficiario, medio 30 y cuenta. |
+| A · Retirar `cac:PayeeParty` | 0 errores | La ausencia del beneficiario es conforme en XSD (`minOccurs="0"`). |
+| B · Retirar `cac:PartyName` dentro de `PayeeParty` | 0 errores | Aceptada en XSD; `BR-17` exige `PartyName/Name` cuando hay beneficiario distinto. |
+| C · Retirar `cbc:ID` dentro de `PayeeFinancialAccount` | 0 errores | Aceptada en XSD (`minOccurs="0"`); `UBL-SR-59` (líneas 14998–15012 del XSLT del ZIP) la rechaza como `fatal`, y `BR-50`/`BR-61` aplican para código 30. |
+| D · Duplicar `cbc:ID` dentro de `PayeeFinancialAccount` | 1 error XSD | Rechazada por `FinancialAccountType` (`maxOccurs="1"`). |
+| E · Dos `cac:PaymentMeans` con cuentas distintas y un `PayeeParty` | 0 errores | El XSD permite múltiples medios de pago sin ligarlos por cuenta a distintos beneficiarios. |
+| F · Igualar `PayeeParty` (`ID`, `Name`, `CompanyID`) al proveedor | 0 errores | El XSD no compara identidades entre roles; `BR-17` contrasta `PartyName/Name` y `PartyIdentification/ID`. |
+| G · Duplicar `cac:PayeeParty` (control negativo) | 1 error XSD | Rechazada por `InvoiceType` (`maxOccurs="1"`). |
+| H · Vaciar el contenido de `cac:PayeeParty` | 0 errores | `PartyType` deja opcionales todos sus subelementos. |
+
+```mermaid
+flowchart LR
+  X["UBL-Invoice-2.1.xsd (OASIS)"] -->|"Acepta B, C, E, F, H"| OK["Válida estructuralmente"]
+  X -->|"Rechaza D y G"| ERR["Error de cardinalidad (maxOccurs=1)"]
+  OK -.->|"Requiere capa EN 16931"| R["BR-17 / BR-50 / BR-61 / UBL-SR-59"]
+```
+
+### Reproducción y límites
+
+Ejecutar con Python 3 y `lxml` 5.3.0 tras descomprimir `UBL-2.1.zip` (`SRC-0147`) y `en16931-ubl-1.3.17.zip` (`SRC-0113`) bajo un directorio temporal local:
+
+```python
+import copy, hashlib, lxml.etree as ET
+
+xsd = ET.XMLSchema(ET.parse("oasis/xsd/maindoc/UBL-Invoice-2.1.xsd"))
+ns = {
+    "cac": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
+    "cbc": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+}
+raw = open("en16931/examples/guide-example2.xml", "rb").read()
+assert hashlib.sha256(raw).hexdigest() == "7c073be56039d35d1caad07ecc407ff85910925b206a59a92fa5e3048bb891b5"
+base = ET.fromstring(raw)
+assert xsd.validate(ET.parse("en16931/examples/guide-example1.xml"))
+assert xsd.validate(base)
+```
+
+**Límites.** Se ejecutó la validación estructural completa contra `UBL-Invoice-2.1.xsd`, pero no se ejecutó `EN16931-UBL-validation.xslt` sobre estas instancias completas porque esa hoja declara XSLT 2.0 (`version="2.0"`) y este entorno careció de procesador Saxon (`saxonche` o JAR equivalente); por ello, la relación con `UBL-SR-59` en el ZIP oficial se respalda aquí mediante cotejo estático de las líneas 14998–15012 y los ensayos previos sobre fragmentos de [cobro.md](cobro.md#ensayo-reproducible). Ninguna validación sintáctica acredita titularidad bancaria, cesión de cobro ni facultades de representación.
+
 [Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).
