@@ -10,6 +10,11 @@ Este registro inicial no es un corpus exhaustivo ni el resultado de cribado form
 | SRC-0004 | Petersen, Feldt, Mujtaba y Mattsson (2008), “Systematic Mapping Studies in Software Engineering” | Método | Texto completo leído el 2026-12-12 en la versión abierta BCS/autor (DOI 10.14236/ewic/EASE2008.8; pp. 68–77 en actas, 1–10 en la versión consultada); cotejada contra el protocolo | Fuente metodológica para SMS; localizadores por afirmación pendientes para la propuesta E06. |
 | SRC-0005 | Petersen, Vakkalanka y Kuzniarz (2015), “Guidelines for Conducting Systematic Mapping Studies in Software Engineering: An Update” | Artículo metodológico | Resumen completo y metadatos verificados (DOI 10.1016/j.infsof.2015.03.007); texto completo no accesible por vía legítima el 2026-12-12, pendiente de Biblioteca UNAM | Actualización de guía; distingue mapeo (estructura/clasificación) de síntesis de evidencia propia de SLR. Cotejo limitado al resumen y los metadatos. La referencia secundaria mencionada carece de localizador. |
 
+## Pases del piloto PR-02
+
+Los siete pases por resumen del lote de diez se leyeron o quedaron en acceso pendiente el 2026-12-13, hora de México: Loebe (2007), Boella y van der Torre (2007), Calafiore et al. (2017) y Asuquo y Usip (2018) incluidos; Trubina (2023), Natanson (1966) y Witt (2023) en acceso pendiente. Fichas, versiones y pasajes en [pases-piloto.md](pases-piloto.md); decisiones en [piloto.csv](../registro-investigacion/piloto.csv). No reciben identificador SRC mientras no se incorporen al corpus catalogado.
+
+
 ## Límites de evidencia
 
 Las afirmaciones de esta tabla son descripciones de alcance observadas en registros editoriales/institucionales y resultados accesibles, no fichas de lectura completa. Antes de incorporarlas a una síntesis, confirmar en los textos primarios y anotar páginas/secciones.
