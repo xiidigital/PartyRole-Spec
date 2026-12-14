@@ -4,6 +4,8 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 ## 2026-12-13
 
+En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora [DOLCE-Lite/DnS](02-bibliografia/dolce.md) como tercer contraste fundacional; el rol como concepto definido por una descripción se suma al rol particular de BFO y al tipo antirrígido de gUFO.
+
 [OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5) distingue [planificación y cronología](CALENDARIO.md#cronología-real). Las plantillas incorporan la [pauta visual](README.md#diagramas-de-investigación).
 
 ```mermaid

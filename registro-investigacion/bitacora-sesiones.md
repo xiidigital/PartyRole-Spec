@@ -336,3 +336,7 @@ flowchart LR
 ## 2026-12-13 · PR-03 y originales del rastreo
 
 [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Originales](../02-bibliografia/originales-rastreo.md). Hora de México. Donnelly y Bird cotejados; Turner en acceso pendiente. F-0001 reforzado y matizado, sigue provisional.
+
+## 2026-12-13 · PR-04 y DOLCE-Lite/DnS
+
+[#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [SRC-0142, SRC-0143 y S-0245–0246](../02-bibliografia/dolce.md#seguimiento-pr-04). Relevo de Muse; los PR #71 y #72 se fusionaron durante el ciclo y este trabajo se reconcilió sobre el `main` resultante. El rol de DnS es un concepto definido por una descripción; tercera unidad de comparación para F-0001. Pendientes: vigencia del desempeño sin índice temporal en el artefacto y cotejo de F-0001 con PR-03.
