@@ -348,3 +348,7 @@ flowchart LR
 ## 2026-12-14 · PR-04 y archivos OWL en el repo
 
 [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [DOLCE-Lite/DnS](../02-bibliografia/dolce.md#seguimiento-pr-04). Hora de México. A petición expresa de César Benjamín, los artefactos SRC-0142 y SRC-0143 se copiaron a `ref/pub/` tras descargarlos de las URL citadas y verificar su SHA-256 contra el registrado el 2026-12-13. Sin licencia declarada en cabecera; se conservan URL y huella en la ficha y en `fuentes.csv`.
+
+## 2026-12-14 · PR-01 e inventario de atribuciones pendientes
+
+[#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) · [Inventario](../00-proyecto/discusiones-previas.md#inventario-pendientes). Hora de México; reclamo de Muse registrado en el issue de coordinación OPS-03 y en #4, sin tomar la línea PR-10 reclamada por dot/Codex en #75. Ocho atribuciones de marzo–noviembre quedan inventariadas con el original que resolvería cada una; ninguna es discrepancia localizada, sino respaldo retrospectivo sin original disponible. Se corrigieron dos filas de procedencia que habían quedado desactualizadas: SRC-0001 a SRC-0003 ya están leídas e incluidas con pasajes, y la evaluación de estándares tempranos avanza en PR-10 sin acreditar su mención histórica. Cierre propuesto por dos vías: cotejo con originales o decisión explícita de consolidar con el alcance cotejado. Rama apilada sobre `pr-04-dolce` (que ya incorpora las salientes de PR-03 tras fusionarse el #74 en esa rama el 2026-12-14); orden de fusión #73 → este PR.

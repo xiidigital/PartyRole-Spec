@@ -2,7 +2,7 @@
 
 [PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Balance](../registro-investigacion/balance-piloto.md) · [Decisiones](../registro-investigacion/piloto.csv) · [Estado](../STATUS.md#pr-02) · [Índice](../incidencias/indice.md#pr-02)
 
-El 2026-12-13, hora de México (America/Mexico_City), se buscó el texto completo de los siete pases que superaron el contraste de resumen del lote de diez. Cuatro se leyeron completos y quedan incluidos en segunda etapa; tres quedan en acceso pendiente (A) por impedimentos documentados, sin dar por leído lo no leído. Fales (1977) continúa en acceso pendiente por Biblioteca UNAM. Recuento del lote: 10 = 1 duplicado de SRC-0002 + 9 únicos; 9 = 1 E1 + 0 E2 + 8 pases; 8 pases = 0 exclusiones de segunda etapa + 4 pendientes de acceso (Trubina, Natanson, Witt y Fales) + 4 incluidos (Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip como caso límite).
+El 2026-12-13, hora de México (America/Mexico_City), se buscó el texto completo de los siete pases que superaron el contraste de resumen del lote de diez. Cuatro se leyeron completos y quedan incluidos en segunda etapa; tres quedan en acceso pendiente (A) por impedimentos documentados, sin dar por leído lo no leído. Fales (1977) continúa pendiente de que Niji entregue el documento. Recuento del lote: 10 = 1 duplicado de SRC-0002 + 9 únicos; 9 = 1 E1 + 0 E2 + 8 pases; 8 pases = 0 exclusiones de segunda etapa + 4 pendientes de acceso (Trubina, Natanson, Witt y Fales) + 4 incluidos (Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip como caso límite).
 
 ## Trubina (2023) · W4405285128 — acceso pendiente
 
@@ -14,7 +14,7 @@ Natalya A. Trubina (2023), “Homo urbanus in the modal discourse of being: the 
 
 ## Natanson (1966) · W2198544034 — acceso pendiente
 
-Maurice Natanson (1966), “Anonymity and Recognition: Toward an Ontology of Social Roles”, en *Conditio Humana* (Springer), pp. 255–271, [DOI 10.1007/978-3-642-85978-6_18](https://doi.org/10.1007/978-3-642-85978-6_18). Se consultó la vista previa editorial legítima de las pp. 255–256; el resto requiere acceso institucional o Biblioteca UNAM. Nivel alcanzado: parcial.
+Maurice Natanson (1966), “Anonymity and Recognition: Toward an Ontology of Social Roles”, en *Conditio Humana* (Springer), pp. 255–271, [DOI 10.1007/978-3-642-85978-6_18](https://doi.org/10.1007/978-3-642-85978-6_18). Se consultó la vista previa editorial legítima de las pp. 255–256; el resto queda pendiente de que Niji entregue el documento. Nivel alcanzado: parcial.
 
 **Evidencia (pp. 255–256).** Parte de la distinción entre rol como unidad de cultura, posición como unidad de sociedad y *self* como unidad de personalidad, y propone los roles como expresiones formadas de algún aspecto del *self*, abordables por analogía con la percepción del rostro. El reconocimiento ajeno constituye los *social selves*; el honor del rol prohíbe conductas lícitas para otros.
 
@@ -50,7 +50,7 @@ Charlotte Witt (2023), *Social Goodness: The Ontology of Social Norms*, Oxford U
 
 **Evidencia del *précis* de Witt.** Tesis externalista: la normatividad del rol procede de posiciones, instituciones y función/técnica, no de actitudes del portador; ontología relacional y holista de roles; localidad de los estándares; persistencia por habituación y cambio por crítica y autocreación (*précis*, pp. 1–5).
 
-**Interpretación.** Relevancia presumida alta para RQ04–RQ05 y tensión productiva con Calafiore et al., donde el rol depende del reconocimiento colectivo. Sin lectura del texto no puede incluirse ni excluirse con motivo localizable en la obra. Queda en A; se requiere el libro completo, p. ej. por Biblioteca UNAM con el ISBN citado.
+**Interpretación.** Relevancia presumida alta para RQ04–RQ05 y tensión productiva con Calafiore et al., donde el rol depende del reconocimiento colectivo. Sin lectura del texto no puede incluirse ni excluirse con motivo localizable en la obra. Queda en A; se requiere que Niji entregue el libro completo (ISBN citado).
 
 ## Asuquo y Usip (2018) · W2804814898 — incluido como caso límite
 
