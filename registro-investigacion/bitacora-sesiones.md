@@ -117,7 +117,7 @@ La [cronología de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-ma
 
 ## 2026-12-12 — Resúmenes, relectura y cotejo de guías (PR-02)
 
-[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de Biblioteca UNAM. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de que Niji entregue el documento. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
 
 ## 2026-12-13 — PR-01 · Alcance del diseño de julio
 
@@ -331,8 +331,20 @@ flowchart LR
 
 ## 2026-12-13 · PR-02 y lectura de segunda etapa
 
-[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de Biblioteca UNAM.
+[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de que Niji entregue los documentos.
 
 ## 2026-12-13 · PR-03 y originales del rastreo
 
 [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Originales](../02-bibliografia/originales-rastreo.md). Hora de México. Donnelly y Bird cotejados; Turner en acceso pendiente. F-0001 reforzado y matizado, sigue provisional.
+
+## 2026-12-13 · PR-04 y DOLCE-Lite/DnS
+
+[#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [SRC-0142, SRC-0143 y S-0245–0246](../02-bibliografia/dolce.md#seguimiento-pr-04). Relevo de Muse; los PR #71 y #72 se fusionaron durante el ciclo y este trabajo se reconcilió sobre el `main` resultante. El rol de DnS es un concepto definido por una descripción; tercera unidad de comparación para F-0001. Pendientes: vigencia del desempeño sin índice temporal en el artefacto y cotejo de F-0001 con PR-03.
+
+## 2026-12-13 · PR-03 y salientes prioritarias
+
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; relevo de Muse con Codex parado hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
+
+## 2026-12-14 · PR-04 y archivos OWL en el repo
+
+[#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · [DOLCE-Lite/DnS](../02-bibliografia/dolce.md#seguimiento-pr-04). Hora de México. A petición expresa de César Benjamín, los artefactos SRC-0142 y SRC-0143 se copiaron a `ref/pub/` tras descargarlos de las URL citadas y verificar su SHA-256 contra el registrado el 2026-12-13. Sin licencia declarada en cabecera; se conservan URL y huella en la ficha y en `fuentes.csv`.
