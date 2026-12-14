@@ -2,6 +2,10 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-14
+
+En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora a `ref/pub/` los archivos OWL de DOLCE-Lite y ExtendedDnS (SRC-0142/SRC-0143), descargados de las URL citadas y verificados por SHA-256, a petición expresa del 2026-12-14; sin licencia declarada en cabecera.
+
 ## 2026-12-13
 
 En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora [DOLCE-Lite/DnS](02-bibliografia/dolce.md) como tercer contraste fundacional; el rol como concepto definido por una descripción se suma al rol particular de BFO y al tipo antirrígido de gUFO.
@@ -33,6 +37,7 @@ flowchart LR
 - Piloto literal de índices ejecutado en [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) (S-0016 y S-0017) con enmienda de recuperación E05; resúmenes contrastados, relectura asentada, SRC-0004 cotejada y enmienda E06 formulada. El 2026-12-13 se leyeron e incluyeron 4 pases y SRC-0001–SRC-0003 con pasajes; pendientes SRC-0005, Fales, Trubina, Natanson y Witt.
 
 - Cotejados Donnelly (2005) y Bird (2016) para [PR-03](https://github.com/xiidigital/PartyRole-Spec/issues/3); Turner (2011) en acceso pendiente y F-0001 reforzado sin cerrarse.
+
 
 - Establecida la estructura inicial de investigación, el protocolo borrador y los registros de evidencia.
 - Definida la organización de referencias públicas (`ref/pub/`) y restringidas (`ref/priv/`, ignorada por Git).
