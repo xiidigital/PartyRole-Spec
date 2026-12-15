@@ -1,6 +1,6 @@
 # Posición, obligación y ejercicio de un rol
 
-[Reclamo #105](https://github.com/xiidigital/PartyRole-Spec/issues/105) · [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Matriz de PR-10](matriz-contrastes.md#posicion-norma-y-ejercicio)
+[Reclamo #105](https://github.com/xiidigital/PartyRole-Spec/issues/105) · [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Matriz de PR-10](matriz-contrastes.md#posición-norma-y-ejercicio)
 
 **Síntesis conceptual de fase 0.** Este documento delimita afirmaciones documentales; no propone un modelo ni ejecuta pruebas. Parte del [cotejo dirigido de #77–#83](https://github.com/xiidigital/PartyRole-Spec/blob/c57013b5a59497988254daf20d12af887d17b9f5/02-bibliografia/cotejo-documental-77-83.md), en especial de Witt (2023, pp. 12–16, 40–44 y 119–122) y Mizoguchi et al. (2015, §§2–3, pp. 6 y 8–12 del manuscrito). Se enlaza con los criterios de conservación y no completitud de [#84](https://github.com/xiidigital/PartyRole-Spec/issues/84) y de enlace explícito entre afirmaciones de [#85](https://github.com/xiidigital/PartyRole-Spec/issues/85), sin reutilizar sus casos. Trubina (2023, pp. 112–114) queda como caso límite de posibilidad: no acredita asignación.
 
@@ -36,7 +36,7 @@ flowchart LR
   V[Vigencia acreditada] --> A
   A --> O[Ocupación documentada en V]
   D[Declaración positiva de vacancia con alcance y periodo] --> Q[Vacancia acreditada en esos límites]
-  ND[Sin ocupante documentado] -. no implica .-> U[Vacancia: desconocida]
+  ND[Sin ocupante documentado] --> U[Vacancia desconocida si falta evidencia positiva]
   E[Registro de acto ocurrido] --> G{¿Actor, posición y contexto enlazados, y acto dentro de V?}
   A --> G
   V --> G
