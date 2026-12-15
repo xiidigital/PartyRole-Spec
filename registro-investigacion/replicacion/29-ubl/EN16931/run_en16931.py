@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import tempfile
 import zipfile
@@ -32,6 +33,53 @@ NS = {"cac": CAC, "cbc": CBC, "ubl": UBL}
 
 def sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def diagnostic_error_code(diagnostic: str, exception_text: str = "") -> str | None:
+    """Return a Saxon-style code only when it is present in observed diagnostics."""
+    observed = diagnostic + "\n" + exception_text
+    match = re.search(r"\b(?:XT|XP|XQ|FO|FOD|SXXP|SERE)\w*\d{4}\b", observed)
+    return match.group(0) if match else None
+
+
+def classify_transform_failure(diagnostic: str, exception_text: str = "") -> tuple[str, str | None]:
+    code = diagnostic_error_code(diagnostic, exception_text)
+    return ("TRANSFORM_ERROR_WITH_CODE", code) if code else ("TRANSFORM_ERROR_UNCLASSIFIED", None)
+
+
+def sanitize_diagnostic(text: str, paths: tuple[Path, ...] = ()) -> str:
+    safe = text
+    for path in paths:
+        safe = safe.replace(str(path), "[RUTA-TEMPORAL]")
+        safe = safe.replace(path.as_uri(), "[URI-TEMPORAL]")
+    safe = re.sub(r"file:/[^\s<]+", "[URI-TEMPORAL]", safe)
+    # Saxon may echo the fixture values in a type-error sequence. Preserve the
+    # expression and error code, but not those example values.
+    safe = re.sub(r"\{\s*\((.*?)\)\s*\}", "{ [valores del fixture omitidos] }", safe, flags=re.S)
+    return safe
+
+
+def transform_with_stderr_capture(xslt, source_file: Path) -> tuple[str | None, str, Exception | None]:
+    """Capture native Saxon stderr for this transform without persisting raw data."""
+    saved_stderr = os.dup(2)
+    failure = None
+    result = None
+    diagnostic = ""
+    try:
+        with tempfile.TemporaryFile(mode="w+b") as captured:
+            os.dup2(captured.fileno(), 2)
+            try:
+                result = xslt.transform_to_string(source_file=str(source_file))
+            except Exception as exc:
+                failure = exc
+            finally:
+                os.dup2(saved_stderr, 2)
+            captured.seek(0)
+            diagnostic = captured.read().decode("utf-8", errors="replace")
+    finally:
+        os.dup2(saved_stderr, 2)
+        os.close(saved_stderr)
+    return result, diagnostic, failure
 
 
 def secure_parser() -> ET.XMLParser:
@@ -153,6 +201,7 @@ def main() -> int:
         cases = examples + [(case_id, "synthetic mutation of " + GUIDE_MEMBER, tree)
                             for case_id, _, tree in mutation_cases(guide)]
         sanitized_stderr = []
+        classification_controls = []
         for case_id, origin, tree in cases:
             fixture = temp / (case_id + ".xml")
             fixture.write_bytes(ET.tostring(tree, encoding="UTF-8", xml_declaration=True, pretty_print=True))
@@ -160,14 +209,24 @@ def main() -> int:
             record = {"case_id": case_id, "input_origin": origin,
                       "input_sha256": sha256_bytes(fixture.read_bytes()),
                       "input_bytes": fixture.stat().st_size}
-            try:
-                text = xslt.transform_to_string(source_file=str(fixture))
-            except Exception as exc:  # documented processor error, not an XSD result
-                safe_text = str(exc).replace(str(temp), "[TEMP]").replace(str(out), "[OUTPUT]")
-                safe_text = re.sub(r"file:/[^\s<]+", "[TEMP-URI]", safe_text)
-                sanitized_stderr.append(f"[{case_id}] {type(exc).__name__}: {safe_text}\n")
-                record["en16931"] = {"status": "PROCESSOR_ERROR", "return_code": 1,
-                                      "error_code": "XPTY0004", "svrl": None}
+            text, native_diagnostic, exc = transform_with_stderr_capture(xslt, fixture)
+            if exc is not None:
+                status, error_code = classify_transform_failure(native_diagnostic, str(exc))
+                safe_text = sanitize_diagnostic(str(exc), (temp, out))
+                safe_native = sanitize_diagnostic(native_diagnostic, (temp, out))
+                diagnostic = safe_native.strip() or safe_text
+                sanitized_stderr.append(f"[{case_id}] {type(exc).__name__}: {diagnostic}\n")
+                record["en16931"] = {"status": status, "return_code": 1,
+                                      "error_code": error_code, "svrl": None,
+                                      "error_source": "Saxon native stderr" if error_code else "no Saxon error code observed"}
+                if case_id == "D_duplicate_account_id":
+                    classification_controls.append({
+                        "control_id": "D_actual_saxon_diagnostic",
+                        "kind": "real transformation diagnostic",
+                        "expected": "TRANSFORM_ERROR_WITH_CODE / XPTY0004 / no SVRL",
+                        "observed": {"status": status, "error_code": error_code,
+                                     "svrl": None, "diagnostic_sanitized": True},
+                        "passed": status == "TRANSFORM_ERROR_WITH_CODE" and error_code == "XPTY0004"})
                 results.append(record); continue
             svrl_tree = parse_xml(text.encode("utf-8"), case_id + " SVRL")
             for active in svrl_tree.xpath("//*[local-name()='active-pattern']"):
@@ -184,7 +243,17 @@ def main() -> int:
             results.append(record)
         (out / "processor-stderr.txt").write_text("".join(sanitized_stderr), encoding="utf-8")
     failed = sum(1 for row in results if row.get("en16931", {}).get("failed_assert_count", 0))
-    errors = sum(1 for row in results if row.get("en16931", {}).get("status") == "PROCESSOR_ERROR")
+    errors = sum(1 for row in results if row.get("en16931", {}).get("status", "").startswith("TRANSFORM_ERROR"))
+    # A synthetic classifier control verifies that a failure without an
+    # observed Saxon code is never promoted to XPTY0004. It is not a 28th input.
+    no_code_status, no_code = classify_transform_failure(
+        "simulated processor failure without a Saxon code", "simulated exception")
+    classification_controls.append({
+        "control_id": "synthetic_failure_without_code",
+        "kind": "classifier-only synthetic control; not an EN input case",
+        "expected": "TRANSFORM_ERROR_UNCLASSIFIED / null error_code / no SVRL",
+        "observed": {"status": no_code_status, "error_code": no_code, "svrl": None},
+        "passed": no_code_status == "TRANSFORM_ERROR_UNCLASSIFIED" and no_code is None})
     mutations = results[-8:]
     summary = {"package_url": PACKAGE_URL, "package_sha256": PACKAGE_SHA256,
                "xslt_member": XSLT_MEMBER, "xslt_sha256": XSLT_SHA256,
@@ -196,6 +265,7 @@ def main() -> int:
                "all_cases": len(results), "mutations_with_failed_asserts": sum(1 for r in mutations if r.get("en16931", {}).get("failed_assert_count", 0)),
                "mutations_without_failed_asserts": sum(1 for r in mutations if r.get("en16931", {}).get("failed_assert_count") == 0),
                "mutations_processor_errors_without_svrl": errors,
+               "error_classification_controls": classification_controls,
                "package_examples_with_failed_asserts": sum(1 for r in results[:-8] if r.get("en16931", {}).get("failed_assert_count", 0)),
                "xsd_validations": 0, "results": results}
     (out / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

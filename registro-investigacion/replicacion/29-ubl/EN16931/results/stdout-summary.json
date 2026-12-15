@@ -24,6 +24,31 @@
   "mutations_with_failed_asserts": 5,
   "mutations_without_failed_asserts": 2,
   "mutations_processor_errors_without_svrl": 1,
+  "error_classification_controls": [
+    {
+      "control_id": "D_actual_saxon_diagnostic",
+      "kind": "real transformation diagnostic",
+      "expected": "TRANSFORM_ERROR_WITH_CODE / XPTY0004 / no SVRL",
+      "observed": {
+        "status": "TRANSFORM_ERROR_WITH_CODE",
+        "error_code": "XPTY0004",
+        "svrl": null,
+        "diagnostic_sanitized": true
+      },
+      "passed": true
+    },
+    {
+      "control_id": "synthetic_failure_without_code",
+      "kind": "classifier-only synthetic control; not an EN input case",
+      "expected": "TRANSFORM_ERROR_UNCLASSIFIED / null error_code / no SVRL",
+      "observed": {
+        "status": "TRANSFORM_ERROR_UNCLASSIFIED",
+        "error_code": null,
+        "svrl": null
+      },
+      "passed": true
+    }
+  ],
   "package_examples_with_failed_asserts": 0,
   "xsd_validations": 0
 }
