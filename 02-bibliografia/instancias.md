@@ -123,3 +123,11 @@ assert xsd.validate(base)
 **Límites.** Se ejecutó la validación estructural completa contra `UBL-Invoice-2.1.xsd`, pero no se ejecutó `EN16931-UBL-validation.xslt` sobre estas instancias completas porque esa hoja declara XSLT 2.0 (`version="2.0"`) y este entorno careció de procesador Saxon (`saxonche` o JAR equivalente); por ello, la relación con `UBL-SR-59` en el ZIP oficial se respalda aquí mediante cotejo estático de las líneas 14998–15012 y los ensayos previos sobre fragmentos de [cobro.md](cobro.md#ensayo-reproducible). Ninguna validación sintáctica acredita titularidad bancaria, cesión de cobro ni facultades de representación.
 
 [Matriz PR-10 · documentos y relaciones](matriz-contrastes.md#documento-y-relación).
+
+<a id="replica-local-reglas-en-16931"></a>
+
+### Réplica local de las reglas EN 16931 (2026-12-14)
+
+La [réplica reproducible de reglas EN 16931](../registro-investigacion/replicacion/29-ubl/EN16931/README.md) volvió a verificar el SHA-256 de `en16931-ubl-1.3.17.zip` y ejecutó por separado el XSLT oficial con SaxonC-HE 13.1. Se procesaron los 19 XML de `examples/` (18 raíces `Invoice` y una `CreditNote`) y ocho mutaciones reconstruidas de `guide-example2.xml`; los resultados completos, huellas por entrada y SVRL se conservan en esa subcarpeta. Los 19 ejemplos produjeron cero aserciones fallidas. Las mutaciones B, C, F, G y H registraron entre una y cuatro aserciones fallidas; A y E, cero; D provocó error dinámico XPTY0004 y no generó SVRL.
+
+Esta ejecución no reprodujo validación XSD. El GET a la URL OASIS ya citada devolvió HTTP 403; el paquete EN no contiene el esquema. El resultado XSD de #102 permanece como antecedente publicado, pero en esta réplica no se verificó. La selección histórica de 16 XML EN no está enumerada en el registro, y las ocho operaciones exactas tampoco tenían código fuente preservado; esta corrida usa la totalidad de XML del directorio y documenta sus mutaciones como reconstrucciones nuevas. No se afirma identidad con la selección ni con la ejecución histórica.

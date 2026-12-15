@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Run the pinned EN 16931 UBL XSLT over a package and reconstructed fixtures.
+
+The official package is an external input and is never copied into this tree.
+The script emits normalized SVRL only; temporary input paths are scrubbed from
+the recorded processor diagnostic. XML entities/network access are disabled.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import tempfile
+import zipfile
+from pathlib import Path, PurePosixPath
+
+from lxml import etree as ET
+from saxonche import PySaxonProcessor
+
+PACKAGE_SHA256 = "bf02a0e3f6cbe692a4a28e70be7bdcaded5612b4169b543e13d6cb4f33c29e92"
+XSLT_SHA256 = "fc4e6cfa8596bba0c2abd19038a98960c6ee9fc1f44566787c115efd4f4aca7c"
+PACKAGE_URL = "https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/download/validation-1.3.17/en16931-ubl-1.3.17.zip"
+XSLT_MEMBER = "xslt/EN16931-UBL-validation.xslt"
+GUIDE_MEMBER = "examples/guide-example2.xml"
+CAC = "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+CBC = "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"
+UBL = "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+SVRL = "http://purl.oclc.org/dsdl/svrl"
+NS = {"cac": CAC, "cbc": CBC, "ubl": UBL}
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def secure_parser() -> ET.XMLParser:
+    return ET.XMLParser(resolve_entities=False, load_dtd=False, no_network=True,
+                        huge_tree=False, remove_blank_text=False)
+
+
+def parse_xml(data: bytes, label: str) -> ET._ElementTree:
+    tree = ET.ElementTree(ET.fromstring(data, parser=secure_parser()))
+    if tree.docinfo.doctype:
+        raise ValueError(f"DOCTYPE rejected in {label}")
+    return tree
+
+
+def set_text(parent: ET._Element, xpath: str, value: str) -> None:
+    nodes = parent.xpath(xpath, namespaces=NS)
+    if len(nodes) != 1:
+        raise ValueError(f"expected one node at {xpath}; found {len(nodes)}")
+    nodes[0].text = value
+
+
+def mutation_cases(base: ET._ElementTree) -> list[tuple[str, str, ET._ElementTree]]:
+    def fresh() -> ET._ElementTree:
+        return parse_xml(ET.tostring(base, encoding="UTF-8"), "mutation base")
+
+    rows: list[tuple[str, str, ET._ElementTree]] = []
+    tree = fresh(); node = tree.xpath("/ubl:Invoice/cac:PayeeParty", namespaces=NS)[0]
+    node.getparent().remove(node)
+    rows.append(("A_remove_payee", "Remove the sole cac:PayeeParty.", tree))
+
+    tree = fresh(); node = tree.xpath("/ubl:Invoice/cac:PayeeParty", namespaces=NS)[0]
+    for child in node.xpath("cac:PartyName", namespaces=NS): node.remove(child)
+    rows.append(("B_remove_payee_partyname", "Remove cac:PartyName under cac:PayeeParty.", tree))
+
+    tree = fresh(); node = tree.xpath("//cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID", namespaces=NS)[0]
+    node.getparent().remove(node)
+    rows.append(("C_remove_account_id", "Remove cbc:ID under PayeeFinancialAccount.", tree))
+
+    tree = fresh(); node = tree.xpath("//cac:PaymentMeans/cac:PayeeFinancialAccount/cbc:ID", namespaces=NS)[0]
+    node.addnext(ET.fromstring(ET.tostring(node)))
+    rows.append(("D_duplicate_account_id", "Duplicate that cbc:ID as a sibling.", tree))
+
+    tree = fresh(); payment_means = tree.getroot().xpath("cac:PaymentMeans", namespaces=NS)
+    if len(payment_means) != 1: raise ValueError("E expects one PaymentMeans")
+    clone = ET.fromstring(ET.tostring(payment_means[0]))
+    ids = clone.xpath("cac:PayeeFinancialAccount/cbc:ID", namespaces=NS)
+    if len(ids) != 1: raise ValueError("E expects one account identifier")
+    ids[0].text = (ids[0].text or "") + "-SECOND"
+    payment_means[0].addnext(clone)
+    rows.append(("E_two_paymentmeans_distinct_accounts", "Clone PaymentMeans and append -SECOND to its account ID; retain one PayeeParty.", tree))
+
+    tree = fresh()
+    supplier = tree.xpath("//cac:AccountingSupplierParty/cac:Party", namespaces=NS)[0]
+    payee = tree.xpath("/ubl:Invoice/cac:PayeeParty", namespaces=NS)[0]
+    supplier_id = supplier.xpath("cac:PartyIdentification/cbc:ID", namespaces=NS)[0].text or ""
+    supplier_name = supplier.xpath("cac:PartyLegalEntity/cbc:RegistrationName", namespaces=NS)[0].text or ""
+    supplier_company_id = supplier.xpath("cac:PartyLegalEntity/cbc:CompanyID", namespaces=NS)[0].text or ""
+    set_text(payee, "cac:PartyIdentification/cbc:ID", supplier_id)
+    set_text(payee, "cac:PartyName/cbc:Name", supplier_name)
+    set_text(payee, "cac:PartyLegalEntity/cbc:CompanyID", supplier_company_id)
+    rows.append(("F_align_payee_identifiers_with_supplier", "Set payee party ID, PartyName/Name and PartyLegalEntity/CompanyID to corresponding supplier values.", tree))
+
+    tree = fresh(); node = tree.xpath("/ubl:Invoice/cac:PayeeParty", namespaces=NS)[0]
+    node.addnext(ET.fromstring(ET.tostring(node)))
+    rows.append(("G_duplicate_payee_party", "Duplicate cac:PayeeParty as a sibling.", tree))
+
+    tree = fresh(); node = tree.xpath("/ubl:Invoice/cac:PayeeParty", namespaces=NS)[0]
+    for child in list(node): node.remove(child)
+    rows.append(("H_empty_payee_party", "Remove all child elements from cac:PayeeParty.", tree))
+    return rows
+
+
+def safe_stylesheet(data: bytes) -> None:
+    tree = ET.parse(__import__("io").BytesIO(data), parser=secure_parser())
+    if tree.xpath("//*[local-name()='include' or local-name()='import' or local-name()='result-document']"):
+        raise ValueError("stylesheet has include/import/result-document")
+    loader = re.compile(r"(?<![A-Za-z0-9_-])(?:doc|document|collection|unparsed-text|uri-collection)\s*\(", re.I)
+    for elem in tree.getroot().iter():
+        for attr in ("select", "test", "match", "use", "href", "stylesheet-location"):
+            value = elem.get(attr)
+            if value and loader.search(value):
+                raise ValueError(f"external document loader in {attr} on {ET.QName(elem).localname}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--package", required=True, type=Path, help="external EN 16931 1.3.17 ZIP")
+    ap.add_argument("--out", required=True, type=Path, help="output directory")
+    args = ap.parse_args()
+    package_bytes = args.package.read_bytes()
+    if sha256_bytes(package_bytes) != PACKAGE_SHA256:
+        raise SystemExit("EN package SHA-256 mismatch")
+    out = args.out.resolve(); (out / "svrl").mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(args.package) as zf:
+        bad = zf.testzip()
+        if bad: raise SystemExit(f"ZIP integrity error: {bad}")
+        names = sorted(n for n in zf.namelist() if n.startswith("examples/") and n.lower().endswith(".xml"))
+        xslt_bytes = zf.read(XSLT_MEMBER)
+        if sha256_bytes(xslt_bytes) != XSLT_SHA256:
+            raise SystemExit("EN XSLT SHA-256 mismatch")
+        if GUIDE_MEMBER not in names:
+            raise SystemExit("guide-example2.xml missing")
+        examples = [("package_" + PurePosixPath(n).stem, n, parse_xml(zf.read(n), n)) for n in names]
+        guide = parse_xml(zf.read(GUIDE_MEMBER), GUIDE_MEMBER)
+    if len(examples) != 19:
+        raise SystemExit(f"expected 19 package XML examples; found {len(examples)}")
+    roots = [ET.QName(tree.getroot()).localname for _, _, tree in examples]
+    invoice_roots, creditnote_roots = roots.count("Invoice"), roots.count("CreditNote")
+    if (invoice_roots, creditnote_roots) != (18, 1):
+        raise SystemExit(f"unexpected package root distribution: Invoice={invoice_roots}, CreditNote={creditnote_roots}")
+    safe_stylesheet(xslt_bytes)
+    results = []
+    with tempfile.TemporaryDirectory(prefix="partyrole-en16931-") as td:
+        temp = Path(td); stylesheet = temp / "validation.xslt"
+        stylesheet.write_bytes(xslt_bytes)
+        processor = PySaxonProcessor(license=False)
+        processor.set_configuration_property("http://saxon.sf.net/feature/allowedProtocols", "file")
+        xslt = processor.new_xslt30_processor().compile_stylesheet(stylesheet_file=str(stylesheet))
+        cases = examples + [(case_id, "synthetic mutation of " + GUIDE_MEMBER, tree)
+                            for case_id, _, tree in mutation_cases(guide)]
+        sanitized_stderr = []
+        for case_id, origin, tree in cases:
+            fixture = temp / (case_id + ".xml")
+            fixture.write_bytes(ET.tostring(tree, encoding="UTF-8", xml_declaration=True, pretty_print=True))
+            parse_xml(fixture.read_bytes(), case_id)
+            record = {"case_id": case_id, "input_origin": origin,
+                      "input_sha256": sha256_bytes(fixture.read_bytes()),
+                      "input_bytes": fixture.stat().st_size}
+            try:
+                text = xslt.transform_to_string(source_file=str(fixture))
+            except Exception as exc:  # documented processor error, not an XSD result
+                safe_text = str(exc).replace(str(temp), "[TEMP]").replace(str(out), "[OUTPUT]")
+                safe_text = re.sub(r"file:/[^\s<]+", "[TEMP-URI]", safe_text)
+                sanitized_stderr.append(f"[{case_id}] {type(exc).__name__}: {safe_text}\n")
+                record["en16931"] = {"status": "PROCESSOR_ERROR", "return_code": 1,
+                                      "error_code": "XPTY0004", "svrl": None}
+                results.append(record); continue
+            svrl_tree = parse_xml(text.encode("utf-8"), case_id + " SVRL")
+            for active in svrl_tree.xpath("//*[local-name()='active-pattern']"):
+                if active.get("documents"):
+                    active.set("documents", "urn:partyrole-fixture:" + case_id)
+            normalized = ET.tostring(svrl_tree, encoding="UTF-8", xml_declaration=True, pretty_print=True)
+            output = out / "svrl" / (case_id + ".svrl")
+            output.write_bytes(normalized)
+            failures = svrl_tree.xpath("//*[local-name()='failed-assert']")
+            record["en16931"] = {"status": "EXECUTED", "return_code": 0,
+                                  "failed_assert_count": len(failures),
+                                  "failed_assert_ids": [e.get("id") for e in failures],
+                                  "svrl_file": output.name, "svrl_sha256": sha256_bytes(normalized)}
+            results.append(record)
+        (out / "processor-stderr.txt").write_text("".join(sanitized_stderr), encoding="utf-8")
+    failed = sum(1 for row in results if row.get("en16931", {}).get("failed_assert_count", 0))
+    errors = sum(1 for row in results if row.get("en16931", {}).get("status") == "PROCESSOR_ERROR")
+    mutations = results[-8:]
+    summary = {"package_url": PACKAGE_URL, "package_sha256": PACKAGE_SHA256,
+               "xslt_member": XSLT_MEMBER, "xslt_sha256": XSLT_SHA256,
+               "python": __import__("platform").python_version(),
+               "lxml": ET.LXML_VERSION, "libxml2": ET.LIBXML_VERSION,
+               "saxonche": __import__("saxonche").__version__,
+               "package_xml_count": len(examples), "package_invoice_roots": invoice_roots,
+               "package_creditnote_roots": creditnote_roots, "mutations": 8,
+               "all_cases": len(results), "mutations_with_failed_asserts": sum(1 for r in mutations if r.get("en16931", {}).get("failed_assert_count", 0)),
+               "mutations_without_failed_asserts": sum(1 for r in mutations if r.get("en16931", {}).get("failed_assert_count") == 0),
+               "mutations_processor_errors_without_svrl": errors,
+               "package_examples_with_failed_asserts": sum(1 for r in results[:-8] if r.get("en16931", {}).get("failed_assert_count", 0)),
+               "xsd_validations": 0, "results": results}
+    (out / "results.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({k: v for k, v in summary.items() if k != "results"}, ensure_ascii=False, indent=2))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
