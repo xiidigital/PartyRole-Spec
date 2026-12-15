@@ -1,0 +1,43 @@
+{
+  "tipo": "QA del inventario anidado: resolución XSD y recuento de rutas QName en ejemplos; no validación de documentos",
+  "base_commit": "64a1d5d2ff76758bdf1dec737850c2ee5d3aca2c",
+  "entorno": {
+    "python": "3.12.14",
+    "lxml": "6.1.1"
+  },
+  "comando": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/genera_rutas_anidadas.py",
+  "corridas": [
+    {
+      "id": "corrida-1",
+      "exit_status": 0,
+      "stdout": "{\"rutas\": 13, \"csv\": \"registro-investigacion/replicacion/29-ubl/UBL21-XSD/rutas-anidadas.csv\", \"json\": \"registro-investigacion/replicacion/29-ubl/UBL21-XSD/rutas-anidadas.json\", \"sha256_invoice\": \"40fae8cb436f3a9506d7acce65ba162caef3b0bed4d5cbc0992b2153ded4edf4\", \"sha256_cac\": \"939172ad8dd057cd403e7f763f6532184dd5ed4b9de24c42ebb35db4792ba613\"}\n",
+      "stderr": ""
+    },
+    {
+      "id": "corrida-2",
+      "exit_status": 0,
+      "stdout": "{\"rutas\": 13, \"csv\": \"registro-investigacion/replicacion/29-ubl/UBL21-XSD/rutas-anidadas.csv\", \"json\": \"registro-investigacion/replicacion/29-ubl/UBL21-XSD/rutas-anidadas.json\", \"sha256_invoice\": \"40fae8cb436f3a9506d7acce65ba162caef3b0bed4d5cbc0992b2153ded4edf4\", \"sha256_cac\": \"939172ad8dd057cd403e7f763f6532184dd5ed4b9de24c42ebb35db4792ba613\"}\n",
+      "stderr": ""
+    }
+  ],
+  "criterios": {
+    "13_rutas_fijas_resuelven_sin_ambiguedad": true,
+    "conteos_esperados_de_ejemplos_coinciden": true,
+    "rutas_unicas": 13,
+    "revalida_bateria_xsd": false
+  },
+  "resultados": {
+    "rutas": 13,
+    "coincidencia_esperado_observado": 13,
+    "rutas_con_presencia_en_invoice_example": 4,
+    "rutas_en_invoice_example_trivial": 0,
+    "csv_sha256": "4a98b1b8aaa4784ec7691d93fb01db4683b725b9b6384d4332bb06a8dd3f5303",
+    "json_sha256": "ac83c63ca3eea163ee1bd8b222093f3443f98d9e20a5b67f6ac13f1735b35c5f",
+    "invoice_xsd_sha256": "40fae8cb436f3a9506d7acce65ba162caef3b0bed4d5cbc0992b2153ded4edf4",
+    "cac_xsd_sha256": "939172ad8dd057cd403e7f763f6532184dd5ed4b9de24c42ebb35db4792ba613",
+    "invoice_example_sha256": "2a3c9303ec7f3a8d944eea29d023db87a5116975f6abb14bb75c022b5d0c8c8f",
+    "invoice_example_trivial_sha256": "f89c8b8c5a3632dd92ce958883441e7c00f04a5bdbde120eefd60e87d77a37a0"
+  },
+  "comparacion_corridas": "stdout idéntico; CSV y JSON deterministas (sin timestamps); salida 0 en ambas corridas.",
+  "limite": "Los ejemplos se cuentan por la ruta exacta y se registran sin valores. Cero ocurrencias no prueba que una función no sea admisible en otros mensajes ni que no ocurriera en la realidad."
+}

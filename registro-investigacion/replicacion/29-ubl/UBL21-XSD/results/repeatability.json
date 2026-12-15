@@ -1,0 +1,43 @@
+{
+  "estado": "REPLICA_LOCAL_NUEVA",
+  "base_commit": "64a1d5d2ff76758bdf1dec737850c2ee5d3aca2c",
+  "entorno": {
+    "python": "3.12.14",
+    "lxml": "6.1.1.0",
+    "libxml2": "2.14.6",
+    "libxml2_compiled": "2.14.6"
+  },
+  "comandos": [
+    {
+      "run": "run-1",
+      "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/run_ubl21_xsd.py --out registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1 > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1/stdout.jsonl 2> registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1/stderr.txt",
+      "exit_status": 0,
+      "stdout": "results/run-1/stdout.jsonl",
+      "stderr": "results/run-1/stderr.txt",
+      "generated_utc": "2026-12-15T06:08:15+00:00"
+    },
+    {
+      "run": "run-2",
+      "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/run_ubl21_xsd.py --out registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2 > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2/stdout.jsonl 2> registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2/stderr.txt",
+      "exit_status": 0,
+      "stdout": "results/run-2/stdout.jsonl",
+      "stderr": "results/run-2/stderr.txt",
+      "generated_utc": "2026-12-15T06:08:27+00:00"
+    }
+  ],
+  "comparacion": {
+    "metodo": "comparar results.json tras retirar únicamente generated_utc",
+    "coinciden": true,
+    "casos_por_ejecucion": 39,
+    "expectativas_coincidentes_por_ejecucion": 39,
+    "positivos_esperados": 36,
+    "negativos_esperados": 3,
+    "esquemas_raiz_compilados": 65,
+    "dependencias_y_huellas": "idénticas según results.json",
+    "stderr_bytes_por_ejecucion": [
+      0,
+      0
+    ]
+  },
+  "limite": "La repetición confirma estabilidad del control ejecutado sobre este checkout y entorno; no verifica el ZIP OASIS completo ni sustituye validación EN 16931."
+}
