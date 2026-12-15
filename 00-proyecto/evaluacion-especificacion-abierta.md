@@ -8,6 +8,8 @@
 
 Evaluar, solo si la evidencia lo justifica, si hace falta una especificación abierta, agnóstica de dominio, proveedor, lenguaje y plataforma, para expresar participantes, roles, relaciones, responsabilidades y contexto en sistemas distribuidos o federados. La pregunta institucional —incluida una eventual opción CNCF Sandbox— es posterior y condicional: no presupone que la fundación sea el destino adecuado ni que se presente una candidatura.
 
+Django podrá considerarse, si la evidencia y las etapas posteriores lo justifican, como posible implementación de referencia; no es una dependencia conceptual ni normativa de la especificación evaluada.
+
 La línea usa las preguntas RQ01–RQ09 vigentes como antecedentes, sin cambiarlas ni sustituir sus criterios. Sus subpreguntas operativas no pasan a ser nuevas RQ ni se agregan al piloto académico.
 
 ## Hipótesis falsable y resultado negativo
@@ -39,6 +41,7 @@ flowchart TD
 - Esta línea se mantiene separada del piloto académico, de E05/E06 y de los conteos de selección; tampoco modifica el corpus o los criterios de PR-10 (#29). Si se abre un registro de fuentes, cada elemento tendrá emisor, edición, fecha de consulta, autoridad y nivel de lectura propios, y recibirá identificador solo al verificar la fuente.
 - Se registrarán escenarios, requisitos comparados, mapeos, pérdidas, dependencias entre fuentes y evidencia que refutaría cada conclusión. Una API, esquema o prueba sintética no demuestra por sí sola semántica normativa, comportamiento de todas las implementaciones, mandato jurídico ni interoperabilidad real.
 - Las afirmaciones sobre requisitos actuales de CNCF u otros organismos quedan pendientes de cotejo en sus fuentes oficiales y fecha de consulta. Este documento no los resume ni los da por satisfechos.
+- Citar o resumir/parafrasear una fuente con atribución se distingue metodológicamente de reproducir o redistribuir textos o artefactos restringidos. Se registrarán las condiciones de uso declaradas cuando puedan verificarse y no se incorporará material restringido como si fuera propio. Esta pauta de manejo documental no constituye una conclusión jurídica.
 - El trabajo permanece en fase 0. No incluye diseño de la especificación, implementación, candidatura, contacto institucional ni cambio del ritmo de publicación.
 
 ## Seguimiento
