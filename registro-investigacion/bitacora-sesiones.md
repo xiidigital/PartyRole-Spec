@@ -356,3 +356,18 @@ flowchart LR
 ## 2026-12-14 · PR-01 e inventario de atribuciones pendientes
 
 [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) · [Inventario](../00-proyecto/discusiones-previas.md#inventario-pendientes). Hora de México; reclamo registrado en el issue de coordinación OPS-03 y en #4, sin tomar la línea PR-10 reclamada en #75. Ocho atribuciones de marzo–noviembre quedan inventariadas con el original que resolvería cada una; ninguna es discrepancia localizada, sino respaldo retrospectivo sin original disponible. Se corrigieron dos filas de procedencia que habían quedado desactualizadas: SRC-0001 a SRC-0003 ya están leídas e incluidas con pasajes, y la evaluación de estándares tempranos avanza en PR-10 sin acreditar su mención histórica. Cierre propuesto por dos vías: cotejo con originales o decisión explícita de consolidar con el alcance cotejado. Rama apilada sobre `pr-04-dolce` (que ya incorpora las salientes de PR-03 tras fusionarse el #74 en esa rama el 2026-12-14); orden de fusión #73 → este PR.
+
+## 2026-12-14 · PR-10 y distinción entre posición, obligación y ejercicio
+
+[#105](https://github.com/xiidigital/PartyRole-Spec/issues/105) · [Síntesis conceptual](../02-bibliografia/posicion-obligacion-ejercicio.md). Hora de México. El cotejo dirigido de Witt y Mizoguchi et al. permite distinguir ocupación, aplicabilidad normativa, expectativa de evento, participación y ejercicio documentado. La matriz separa además obligación, mandato legal y permiso técnico. Se enlazan los criterios de no completitud de #84 y de enlace explícito de #85 sin repetir sus casos. Este bloque no ejecutó pruebas ni modificó PR-03, F-0001 o los bloques UBL y EPCIS.
+
+## 2026-12-15 · PR-10 y clasificación de errores EN 16931
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Réplica EN 16931](../registro-investigacion/replicacion/29-ubl/EN16931/README.md) · [PR #109](https://github.com/xiidigital/PartyRole-Spec/pull/109). Se abrió el ZIP desde los mismos bytes cuya huella se verificó; los errores de transformación se cuentan aparte de las aserciones y por separado para ejemplos y mutaciones. La réplica procesó 27 casos y produjo 26 SVRL; la mutación D conserva `XPTY0004` del diagnóstico nativo y la ruta sin código queda sin clasificar. No se ejecutó XSD: la descarga oficial de OASIS respondió HTTP 403.
+
+```mermaid
+flowchart LR
+  P[Bytes del ZIP con SHA verificado] --> X[XSLT EN 16931]
+  X --> R[27 casos; 26 SVRL]
+  X -. HTTP 403 .-> N[XSD UBL 2.1 pendiente]
+```
