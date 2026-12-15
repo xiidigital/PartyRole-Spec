@@ -1,0 +1,56 @@
+{
+  "package_url": "https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/download/validation-1.3.17/en16931-ubl-1.3.17.zip",
+  "package_sha256": "bf02a0e3f6cbe692a4a28e70be7bdcaded5612b4169b543e13d6cb4f33c29e92",
+  "xslt_member": "xslt/EN16931-UBL-validation.xslt",
+  "xslt_sha256": "fc4e6cfa8596bba0c2abd19038a98960c6ee9fc1f44566787c115efd4f4aca7c",
+  "python": "3.12.14",
+  "lxml": [
+    6,
+    1,
+    1,
+    0
+  ],
+  "libxml2": [
+    2,
+    14,
+    6
+  ],
+  "saxonche": "13.1.1",
+  "package_xml_count": 19,
+  "package_invoice_roots": 18,
+  "package_creditnote_roots": 1,
+  "mutations": 8,
+  "all_cases": 27,
+  "mutations_with_failed_asserts": 5,
+  "mutations_without_failed_asserts": 2,
+  "mutations_processor_errors_without_svrl": 1,
+  "package_examples_processor_errors_without_svrl": 0,
+  "all_cases_processor_errors_without_svrl": 1,
+  "error_classification_controls": [
+    {
+      "control_id": "D_actual_saxon_diagnostic",
+      "kind": "real transformation diagnostic",
+      "expected": "TRANSFORM_ERROR_WITH_CODE / XPTY0004 / no SVRL",
+      "observed": {
+        "status": "TRANSFORM_ERROR_WITH_CODE",
+        "error_code": "XPTY0004",
+        "svrl": null,
+        "diagnostic_sanitized": true
+      },
+      "passed": true
+    },
+    {
+      "control_id": "synthetic_failure_without_code",
+      "kind": "classifier-only synthetic control; not an EN input case",
+      "expected": "TRANSFORM_ERROR_UNCLASSIFIED / null error_code / no SVRL",
+      "observed": {
+        "status": "TRANSFORM_ERROR_UNCLASSIFIED",
+        "error_code": null,
+        "svrl": null
+      },
+      "passed": true
+    }
+  ],
+  "package_examples_with_failed_asserts": 0,
+  "xsd_validations": 0
+}
