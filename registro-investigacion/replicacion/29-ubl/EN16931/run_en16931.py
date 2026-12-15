@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Run the pinned EN 16931 UBL XSLT over a package and reconstructed fixtures.
+"""Ejecuta el XSLT fijado de EN 16931 sobre el paquete y fixtures reconstruidos.
 
-The official package is an external input and is never copied into this tree.
-The script emits normalized SVRL only; temporary input paths are scrubbed from
-the recorded processor diagnostic. XML entities/network access are disabled.
+El paquete oficial es una entrada externa y no se copia al repositorio. El
+script emite SVRL normalizado y sanitiza las rutas y valores temporales del
+diagnóstico guardado. La resolución de entidades y el acceso XML a red están
+deshabilitados.
 """
 from __future__ import annotations
 
 import argparse
 import hashlib
+import io
 import json
 import os
 import re
@@ -36,13 +38,14 @@ def sha256_bytes(data: bytes) -> str:
 
 
 def diagnostic_error_code(diagnostic: str, exception_text: str = "") -> str | None:
-    """Return a Saxon-style code only when it is present in observed diagnostics."""
+    """Devuelve un código Saxon solo si aparece en el diagnóstico observado."""
     observed = diagnostic + "\n" + exception_text
     match = re.search(r"\b(?:XT|XP|XQ|FO|FOD|SXXP|SERE)\w*\d{4}\b", observed)
     return match.group(0) if match else None
 
 
 def classify_transform_failure(diagnostic: str, exception_text: str = "") -> tuple[str, str | None]:
+    """Clasifica un error de transformación sin inventar un código ausente."""
     code = diagnostic_error_code(diagnostic, exception_text)
     return ("TRANSFORM_ERROR_WITH_CODE", code) if code else ("TRANSFORM_ERROR_UNCLASSIFIED", None)
 
@@ -53,14 +56,14 @@ def sanitize_diagnostic(text: str, paths: tuple[Path, ...] = ()) -> str:
         safe = safe.replace(str(path), "[RUTA-TEMPORAL]")
         safe = safe.replace(path.as_uri(), "[URI-TEMPORAL]")
     safe = re.sub(r"file:/[^\s<]+", "[URI-TEMPORAL]", safe)
-    # Saxon may echo the fixture values in a type-error sequence. Preserve the
-    # expression and error code, but not those example values.
+    # Saxon puede incluir valores del fixture en un error de tipos. Se conservan
+    # la expresión y el código de error, pero no esos valores de ejemplo.
     safe = re.sub(r"\{\s*\((.*?)\)\s*\}", "{ [valores del fixture omitidos] }", safe, flags=re.S)
     return safe
 
 
 def transform_with_stderr_capture(xslt, source_file: Path) -> tuple[str | None, str, Exception | None]:
-    """Capture native Saxon stderr for this transform without persisting raw data."""
+    """Captura el stderr nativo de Saxon sin guardar datos sin sanitizar."""
     saved_stderr = os.dup(2)
     failure = None
     result = None
@@ -173,7 +176,9 @@ def main() -> int:
     if sha256_bytes(package_bytes) != PACKAGE_SHA256:
         raise SystemExit("EN package SHA-256 mismatch")
     out = args.out.resolve(); (out / "svrl").mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(args.package) as zf:
+    # Abrir el mismo búfer cuyos bytes se acaban de verificar evita una segunda
+    # lectura de la ruta y elimina una posible ventana de sustitución TOCTOU.
+    with zipfile.ZipFile(io.BytesIO(package_bytes)) as zf:
         bad = zf.testzip()
         if bad: raise SystemExit(f"ZIP integrity error: {bad}")
         names = sorted(n for n in zf.namelist() if n.startswith("examples/") and n.lower().endswith(".xml"))
@@ -242,10 +247,13 @@ def main() -> int:
                                   "svrl_file": output.name, "svrl_sha256": sha256_bytes(normalized)}
             results.append(record)
         (out / "processor-stderr.txt").write_text("".join(sanitized_stderr), encoding="utf-8")
-    failed = sum(1 for row in results if row.get("en16931", {}).get("failed_assert_count", 0))
-    errors = sum(1 for row in results if row.get("en16931", {}).get("status", "").startswith("TRANSFORM_ERROR"))
-    # A synthetic classifier control verifies that a failure without an
-    # observed Saxon code is never promoted to XPTY0004. It is not a 28th input.
+    mutations = results[-8:]
+    package_examples = results[:-8]
+    mutation_errors = sum(1 for row in mutations if row.get("en16931", {}).get("status", "").startswith("TRANSFORM_ERROR"))
+    package_example_errors = sum(1 for row in package_examples if row.get("en16931", {}).get("status", "").startswith("TRANSFORM_ERROR"))
+    total_transform_errors = mutation_errors + package_example_errors
+    # Este control sintético verifica que un fallo sin código Saxon observado no
+    # se etiquete como XPTY0004. No añade una entrada 28 a la suite.
     no_code_status, no_code = classify_transform_failure(
         "simulated processor failure without a Saxon code", "simulated exception")
     classification_controls.append({
@@ -254,7 +262,6 @@ def main() -> int:
         "expected": "TRANSFORM_ERROR_UNCLASSIFIED / null error_code / no SVRL",
         "observed": {"status": no_code_status, "error_code": no_code, "svrl": None},
         "passed": no_code_status == "TRANSFORM_ERROR_UNCLASSIFIED" and no_code is None})
-    mutations = results[-8:]
     summary = {"package_url": PACKAGE_URL, "package_sha256": PACKAGE_SHA256,
                "xslt_member": XSLT_MEMBER, "xslt_sha256": XSLT_SHA256,
                "python": __import__("platform").python_version(),
@@ -264,7 +271,9 @@ def main() -> int:
                "package_creditnote_roots": creditnote_roots, "mutations": 8,
                "all_cases": len(results), "mutations_with_failed_asserts": sum(1 for r in mutations if r.get("en16931", {}).get("failed_assert_count", 0)),
                "mutations_without_failed_asserts": sum(1 for r in mutations if r.get("en16931", {}).get("failed_assert_count") == 0),
-               "mutations_processor_errors_without_svrl": errors,
+               "mutations_processor_errors_without_svrl": mutation_errors,
+               "package_examples_processor_errors_without_svrl": package_example_errors,
+               "all_cases_processor_errors_without_svrl": total_transform_errors,
                "error_classification_controls": classification_controls,
                "package_examples_with_failed_asserts": sum(1 for r in results[:-8] if r.get("en16931", {}).get("failed_assert_count", 0)),
                "xsd_validations": 0, "results": results}

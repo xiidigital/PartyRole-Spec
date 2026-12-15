@@ -44,7 +44,7 @@ curl --fail --location 'https://github.com/ConnectingEurope/eInvoicing-EN16931/r
   --out "$worktmp/results"
 ```
 
-El programa verifica las huellas del ZIP y del XSLT, la integridad del ZIP y la distribución de raíces. XML se parsea con DTD, entidades externas y red deshabilitadas; la hoja se revisa para imports, includes, `result-document` y funciones de carga externa. Saxon permite solo acceso local a archivos para transformar las entradas temporales. Los SVRL sustituyen el atributo de documento por un URI sintético estable. La aplicación es una validación de reglas EN 16931 sobre esos bytes; no es validación XSD, prueba de un perfil Peppol/nacional, ni prueba de identidad, titularidad bancaria, cesión, mandato o comportamiento de un servicio.
+El programa verifica las huellas del ZIP y del XSLT, la integridad del ZIP y la distribución de raíces. El ZIP se abre desde los mismos bytes en memoria que pasaron la comprobación SHA-256; no vuelve a abrir la ruta del archivo. XML se parsea con DTD, entidades externas y red deshabilitadas; la hoja se revisa para imports, includes, `result-document` y funciones de carga externa. Saxon permite solo acceso local a archivos para transformar las entradas temporales. Los SVRL sustituyen el atributo de documento por un URI sintético estable. La aplicación es una validación de reglas EN 16931 sobre esos bytes; no es validación XSD, prueba de un perfil Peppol/nacional, ni prueba de identidad, titularidad bancaria, cesión, mandato o comportamiento de un servicio.
 
 ## Mutaciones
 
@@ -63,7 +63,7 @@ Las mutaciones son una reconstrucción documentada; no se atribuyen al código h
 
 ## Clasificación de errores y repetibilidad
 
-El script captura el `stderr` nativo durante cada transformación. Solo asigna un código si aparece en el diagnóstico observado; en D la nueva corrida registró `XPTY0004`. Si una excepción no expone un código ni el diagnóstico contiene uno reconocido, se registra `TRANSFORM_ERROR_UNCLASSIFIED`, `error_code: null` y `svrl: null`. Esto se diferencia de `EXECUTED` con `failed_assert_count > 0`: ese último caso sí produjo SVRL y representa aserciones de regla fallidas. La suite contiene 27 entradas; D es el único error de transformación y no genera SVRL, así que hay 26 SVRL.
+El script captura el `stderr` nativo durante cada transformación. Solo asigna un código si aparece en el diagnóstico observado; en D la nueva corrida registró `XPTY0004`. Si una excepción no expone un código ni el diagnóstico contiene uno reconocido, se registra `TRANSFORM_ERROR_UNCLASSIFIED`, `error_code: null` y `svrl: null`. Esto se diferencia de `EXECUTED` con `failed_assert_count > 0`: ese último caso sí produjo SVRL y representa aserciones de regla fallidas. La suite contiene 27 entradas; D es el único error de transformación y no genera SVRL, así que hay 26 SVRL. El contador de errores de mutaciones se calcula solo sobre las ocho mutaciones; el de ejemplos del paquete se informa por separado.
 
 En `results.json`, `return_code: 1` es el resultado de la transformación individual que lanzó excepción; el proceso completo termina con código 0 cuando registra todas las entradas y escribe los resultados.
 

@@ -360,3 +360,14 @@ flowchart LR
 ## 2026-12-14 · PR-10 y distinción entre posición, obligación y ejercicio
 
 [#105](https://github.com/xiidigital/PartyRole-Spec/issues/105) · [Síntesis conceptual](../02-bibliografia/posicion-obligacion-ejercicio.md). Hora de México. El cotejo dirigido de Witt y Mizoguchi et al. permite distinguir ocupación, aplicabilidad normativa, expectativa de evento, participación y ejercicio documentado. La matriz separa además obligación, mandato legal y permiso técnico. Se enlazan los criterios de no completitud de #84 y de enlace explícito de #85 sin repetir sus casos. Este bloque no ejecutó pruebas ni modificó PR-03, F-0001 o los bloques UBL y EPCIS.
+
+## 2026-12-15 · PR-10 y clasificación de errores EN 16931
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Réplica EN 16931](../registro-investigacion/replicacion/29-ubl/EN16931/README.md) · [PR #109](https://github.com/xiidigital/PartyRole-Spec/pull/109). Se abrió el ZIP desde los mismos bytes cuya huella se verificó; los errores de transformación se cuentan aparte de las aserciones y por separado para ejemplos y mutaciones. La réplica procesó 27 casos y produjo 26 SVRL; la mutación D conserva `XPTY0004` del diagnóstico nativo y la ruta sin código queda sin clasificar. No se ejecutó XSD: la descarga oficial de OASIS respondió HTTP 403.
+
+```mermaid
+flowchart LR
+  P[Bytes del ZIP con SHA verificado] --> X[XSLT EN 16931]
+  X --> R[27 casos; 26 SVRL]
+  X -. HTTP 403 .-> N[XSD UBL 2.1 pendiente]
+```

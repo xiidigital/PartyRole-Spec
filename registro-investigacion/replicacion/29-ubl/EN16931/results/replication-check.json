@@ -1,6 +1,6 @@
 {
   "runs_compared": 2,
-  "replica_label": "Nueva réplica de la corrección de clasificación; no reproduce el registro histórico de #102",
+  "replica_label": "Nueva réplica tras las correcciones de clasificación, contadores y lectura del ZIP verificado; no reproduce el registro histórico de #102",
   "command": "/tmp/ubl-repro-venv/bin/python registro-investigacion/replicacion/29-ubl/EN16931/run_en16931.py --package /tmp/en16931-ubl-1.3.17.zip --out <directorio de salida>",
   "case_count_each_run": [
     27,
@@ -12,6 +12,10 @@
   ],
   "case_results_match": true,
   "svrl_hashes_match": true,
+  "mutation_assertion_failure_cases": 5,
+  "package_example_assertion_failure_cases": 0,
+  "mutation_transform_errors_without_svrl": 1,
+  "package_example_transform_errors_without_svrl": 0,
   "D_classification": {
     "status": "TRANSFORM_ERROR_WITH_CODE",
     "error_code": "XPTY0004",
@@ -29,6 +33,7 @@
     },
     "passed": true
   },
+  "zip_opened_from_verified_bytes": true,
   "files": [
     {
       "file": "A_remove_payee.svrl",
