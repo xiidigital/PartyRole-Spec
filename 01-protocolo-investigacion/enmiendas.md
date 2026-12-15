@@ -11,6 +11,23 @@
 | E05 | 2026-12-12 | [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) enmienda la recuperación para la fase 1 tras ejecutar el piloto literal (S-0016 y S-0017): búsqueda restringida a título/resumen, regla de parada por precisión, campos de exportación y hora de México como convención de registro. | Evidencia: primera página de OpenAlex con precisión por título de 36 % (70 %, 55 % y 14 % por tramo) sobre 31 552 declarados; Crossref con `query.bibliographic` sin ningún título pertinente en 100 y sin solape de DOI con OpenAlex. Impacto: la recuperación de la fase 1 deja de seguir cursores hasta agotar decenas de miles de registros y Crossref deja de formularse como contraste bibliográfico libre; el piloto ya ejecutado no se reclasifica. |
 
 | E06 | 2026-12-12 | [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) coteja el protocolo con las guías SMS SRC-0004 (texto completo) y SRC-0005 (resumen y metadatos) y propone ajustar subpreguntas del mapa, esquema de clasificación, segunda revisión, validación de búsqueda y parada, *snowballing*, calidad y reporte antes de ampliar el cribado. | El piloto no se reclasifica. Sin estos ajustes, el mapa carecería de facetas, de estimación de acuerdo y de límites de cobertura defendibles. La ratificación espera que Niji entregue el texto completo de SRC-0005. |
+| E07 | 2026-12-15 | [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) incorpora una evaluación exploratoria, separada y condicionada, de la necesidad de una especificación abierta y, solo si la evidencia lo justifica, de posibles vías institucionales. | No modifica RQ01–RQ09, E05/E06, el piloto académico, sus recuentos, ni PR-10 · #29. La hipótesis es falsable y admite como resultado válido que la combinación de estándares existentes baste para los escenarios examinados. Las fuentes técnicas e institucionales se registrarán por separado; no se presume vacío, vigencia de requisitos, idoneidad de CNCF, candidatura ni contacto. [Alcance y puertas](../00-proyecto/evaluacion-especificacion-abierta.md). |
+
+<a id="e07-evaluacion-especificacion-abierta"></a>
+
+## E07 · Evaluación separada de una posible especificación abierta
+
+2026-12-15 · [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119). Se registra una línea de trabajo independiente para probar, sin presuponerlo, si queda una brecha transversal en la representación de participantes, roles, relaciones, responsabilidades y contexto en sistemas distribuidos o federados; y solo después valorar si una especificación abierta sería preferible a combinar soluciones existentes. Si esa necesidad permanece, podrá compararse la gobernanza de organizaciones de estandarización con documentos oficiales fechados, incluida CNCF como alternativa condicional.
+
+La hipótesis se rechaza para los escenarios estudiados si composiciones trazables de estándares existentes conservan las distinciones sin introducir afirmaciones no sustentadas. La falta de acceso, el fallo de una sola implementación o una limitación de esquema no bastan para afirmar un vacío. El resultado podrá ser negativo o quedar indeterminado por cobertura insuficiente. La comparación y sus fuentes se mantendrán aparte de la selección bibliográfica de E05/E06 y de PR-10 · #29. No se altera la lista RQ01–RQ09, ni se inicia diseño, implementación, candidatura o contacto institucional.
+
+```mermaid
+flowchart LR
+  C[Contraste técnico] --> D{¿Brecha transversal demostrada?}
+  D -->|No| N[Rechazar necesidad en el alcance estudiado]
+  D -->|Indeterminada| L[Conservar límite de evidencia]
+  D -->|Sí| I[Comparar vías institucionales oficiales]
+```
 
 ## Instrumento de selección
 

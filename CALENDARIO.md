@@ -15,6 +15,18 @@ Las fechas son objetivos de revisión en Ciudad de México. El trabajo puede ade
 | [I01](https://github.com/xiidigital/PartyRole-Spec/milestone/1) | 14–18 dic 2026 | PR-02, PR-09, OPS-01 y OPS-02 | Ampliar el cribado si el piloto es reproducible. Cotejar el seguimiento del tablero. |
 | [I02](https://github.com/xiidigital/PartyRole-Spec/milestone/2) | 21 dic 2026–8 ene 2027 | PR-03, PR-04, PR-05, PR-06, PR-07, PR-08 y PR-01 | Verificar fichas y pasajes. Separar pendientes de acceso de discrepancias conceptuales. |
 
+<a id="linea-sin-fecha-programada"></a>
+
+## Línea sin fecha programada
+
+[PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) ya figura en el [Track público, vista de pendientes](https://github.com/orgs/xiidigital/projects/1/views/3), en **Backlog**. Al 2026-12-15 no tiene milestone ni iteración. Se conserva sin fecha planificada: I01 e I02 tienen alcances y periodos definidos para otros trabajos, y todavía no hay una decisión de calendario para esta evaluación condicionada. Esto no altera las fechas de las iteraciones ni la situación independiente de [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29).
+
+```mermaid
+flowchart LR
+  I[I01 e I02: fechas y alcance existentes] --> S[Se mantienen sin cambios]
+  B[PR-11/#119: Backlog sin milestone] --> P[Asignar fechas solo con planificación explícita]
+```
+
 Cada bloque comienza con una incidencia identificada por PR-NN para investigación u OPS-NN para operación. Las dudas independientes tienen incidencia propia. Al terminar el bloque se documentan las pruebas y se presenta un PR de work a main. Si hay un PR abierto sobre esas ramas, GitHub incorpora los commits a la revisión existente. Al cierre se justifican pendientes y se elige el siguiente bloque según la hoja de ruta.
 
 ## Cronología real

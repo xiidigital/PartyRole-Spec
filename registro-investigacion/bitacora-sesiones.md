@@ -1,5 +1,16 @@
 # Bitácora de sesiones
 
+## 2026-12-15 — PR-11: alcance separado para la evaluación de especificación abierta
+
+[PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) y [reclamo de coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7752125322). Se delimitó una hipótesis falsable y una secuencia con puertas de evidencia: primero contrastar si estándares existentes preservan las distinciones en escenarios federados; solo si persiste una brecha transversal, comparar vías institucionales mediante fuentes oficiales fechadas. Se registró un resultado negativo válido y se dejó explícito que aún no se ha realizado ninguno de esos contrastes. La enmienda E07 mantiene esta línea separada de RQ01–RQ09, del piloto y de PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.
+
+```mermaid
+flowchart LR
+  T[Contraste técnico separado] --> G{¿Brecha sustentada?}
+  G -->|No| N[Sin especificación nueva en el alcance estudiado]
+  G -->|Sí| I[Evaluar vía institucional después]
+```
+
 ## 2026-12-12 — Recuperación documental de PR-01
 
 - Se avanzó desde el `main` más reciente (`1484aac`, «Restaurar nombres canónicos de documentos») tras actualizar la referencia remota y hacer avance rápido de `work`.

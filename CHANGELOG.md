@@ -2,6 +2,17 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-15
+
+Se delimitó [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) como evaluación separada y condicionada de la necesidad de una especificación abierta y de eventuales vías institucionales. La documentación fija una hipótesis falsable, un resultado negativo admisible y puertas de decisión; no afirma un vacío ni idoneidad de CNCF. No modifica RQ01–RQ09, el piloto, E05/E06 ni PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.
+
+```mermaid
+flowchart LR
+  H[Hipótesis sobre una brecha] --> D{¿Evidencia suficiente?}
+  D -->|No| N[Resultado negativo o indeterminado]
+  D -->|Sí| G[Evaluar gobernanza institucional]
+```
+
 ## 2026-12-14
 
 En curso: [PR-04](https://github.com/xiidigital/PartyRole-Spec/issues/8) incorpora a `ref/pub/` los archivos OWL de DOLCE-Lite y ExtendedDnS (SRC-0142/SRC-0143), descargados de las URL citadas y verificados por SHA-256, a petición expresa del 2026-12-14; sin licencia declarada en cabecera.
