@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>:</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> : </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA2478.htm">Resource Domain</a> / <a href="../EA2543.htm">Resource Specification ABE</a> / <a href="EA2606.htm">The Firewall Example</a> / <a href="../../../../../../index.htm">{ }</a> / <a href="EA2613.htm"></a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<a href="../../../../../../index.htm">{ }</a></ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Scenario 1&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;vRGW and vSTB are purchased from the same or different vendors as two independent &lt;b&gt;VNFs&lt;/b&gt;. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The vRGW comes with 4 functions: IPRouting, NAT, DHCP and Firewall.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The SP purchasing these two products will get two independent &#171; VNF packages &#187;. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;From a functional view point each of these two VNFs are made of functions. &lt;br/&gt;A VNF Package contains: &lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;VNFD&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Software Images (or pointers to images)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Scripts&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Other files.&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;The package is a signed and immutable artefact. It is provided by the vendor and cannot be changed by the SP. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In the VNFD, it is possible to have one or more deployment flavors. A deployment flavor describes a given internal topology of the VNF in terms of deployment. It can be related to support some features like HA, or some specific additional functions.&#160;&#160;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In our case, we assume that for the vRGW (same consideration would go for the vSTB), the vendor has defined 2 flavors illustrated in columns 4 and 5 in the table below:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Flavor 1: In column 4, the Firewall is associated with one specific VDU (VDU 2) and the 3 others (IP Routing, NAT, DHCP) are associated with a separate VDU (VDU 1).&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;(Recall that a VDU is a unit of deployment specifying how to deploy a VNF Component to a single VM. The mapping of the functions to the VNFC/VDU is not described in the VNFD;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;The VDU would have a bootable SW image. The storage desc, attached to the VDU, might also have attached an image (non- bootable).&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;SW Images are just something that is part of the package (or have references in the package). The SW Images are pushed to the VIM before instantiation of the VNF). &lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Flavor 2: In column 5, the 4 functions are associated with one single VDU (VDU 3) meaning that these 4 functions will be deployed to the same VM.&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;As a consequence, in scenario 1, there are 3 VDUs:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;(Flavor 1) VDU 1 is associated with a SW image implementing the 3 functions: IP Routing, NAT and DHCP&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;(Flavor 1) VDU 2 is associated with a SW image implementing the single function Firewall&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;(Flavor 2) VDU 3 is associated with a SW image implementing the 4 functions:&#160;&#160;IP Routing, NAT, DHCP and Firewall.&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt; &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;These 2 flavors are the only ones available to the SP for deploying the vRGW. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The one shown in the last column (where IP Routing and NAT will be deployed together on one VM and DHCP and Firewall together on another VM) is not possible as it is not part of the Descriptor of the vRGW in the delivered package. To add this 3&lt;sup&gt;rd&lt;/sup&gt; flavor, the SP would have to ask his vendor to change the Descriptor by adding this 3&lt;sup&gt;rd&lt;/sup&gt; flavor, and resubmit the vRGW package.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In terms of composition, there are only 2 levels: NS (the vCPE) and VNF/PNF.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The VNFC is what is deployed on a VM. It is more than the image, as it includes description of the Virtual Compute (CPU, Memory), of the connection points (interface/ port, LTP&#8230;).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The image is associated to the VDU and will be running on the VM, but the VNFC is the information that the VNFM maintains on this component for deployment purpose.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;1 VM = 1 VNFC, it is possible to have multiple VNFCs on the same host. This is specified by affinity rules: at the VNFD level for rules between VNFCs and at NSD level between VNFs of the same NS.&lt;/font&gt;&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:38:14 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="EA2582.htm">Table 1</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{442776DC-C90B-4b82-BF8B-0590A0B46074}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">5/10/2022 9:58:24 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

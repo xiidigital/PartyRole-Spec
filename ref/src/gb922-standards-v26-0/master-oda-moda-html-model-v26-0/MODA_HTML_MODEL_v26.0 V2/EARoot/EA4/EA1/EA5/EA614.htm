@@ -1,0 +1,192 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Patterns Domain Level 1</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Patterns Domain Level 1 </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA432.htm">Information Framework</a> / <a href="../EA448.htm">Aggregate Business Entities</a> / <a href="EA628.htm">Patterns Domain</a> / <a href="EA614.htm">Patterns Domain Level 1</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA610.htm">Common Domain Structure</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA614.htm">Patterns Domain Level 1</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA616.htm">Patterns Domain Level 1 & 2</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA629.htm">Account ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA630.htm">Agreement ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA631.htm">Anomaly ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA632.htm">Base Types ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA633.htm">Business Interaction ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA634.htm">Capacity ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA635.htm">Catalog ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA636.htm">Closed Loop ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA637.htm">Configuration and Profiling ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA638.htm">Event ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA639.htm">Goal ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA640.htm">Intent ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA641.htm">Maturity Model ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA642.htm">Metric ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA643.htm">Performance ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA644.htm">Policy ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA645.htm">Project ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA646.htm">Root Business Entities ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA647.htm">Segmentation ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA648.htm">Test ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA649.htm">Topology ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA650.htm">Trouble or Problem ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA651.htm">Trouble Ticket ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA652.htm">Usage ABE</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA653.htm">Workflow ABE</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA615.png" usemap="#EA615" border="0" />
+
+<MAP NAME="EA615">
+<area shape="rect" coords="10,433,100,503" href="EA638.htm" target="_self">
+<area shape="rect" coords="117,434,207,504" href="EA651.htm" target="_self">
+<area shape="rect" coords="224,434,314,504" href="EA650.htm" target="_self">
+<area shape="rect" coords="117,346,207,416" href="EA641.htm" target="_self">
+<area shape="rect" coords="331,262,421,332" href="EA649.htm" target="_self">
+<area shape="rect" coords="10,346,100,416" href="EA653.htm" target="_self">
+<area shape="rect" coords="438,90,528,160" href="EA639.htm" target="_self">
+<area shape="rect" coords="224,90,314,160" href="EA636.htm" target="_self">
+<area shape="rect" coords="117,262,207,332" href="EA647.htm" target="_self">
+<area shape="rect" coords="224,10,314,80" href="EA631.htm" target="_self">
+<area shape="rect" coords="10,176,100,246" href="EA640.htm" target="_self">
+<area shape="rect" coords="438,262,528,332" href="EA626.htm" target="_self">
+<area shape="rect" coords="224,262,314,332" href="EA648.htm" target="_self">
+<area shape="rect" coords="10,262,100,332" href="EA624.htm" target="_self">
+<area shape="rect" coords="438,178,528,248" href="EA645.htm" target="_self">
+<area shape="rect" coords="331,178,421,248" href="EA620.htm" target="_self">
+<area shape="rect" coords="224,178,314,248" href="EA618.htm" target="_self">
+<area shape="rect" coords="117,177,207,247" href="EA612.htm" target="_self">
+<area shape="rect" coords="331,90,421,160" href="EA637.htm" target="_self">
+<area shape="rect" coords="117,90,207,160" href="EA635.htm" target="_self">
+<area shape="rect" coords="10,90,100,160" href="EA634.htm" target="_self">
+<area shape="rect" coords="438,10,528,80" href="EA633.htm" target="_self">
+<area shape="rect" coords="331,10,421,80" href="EA632.htm" target="_self">
+<area shape="rect" coords="117,10,207,80" href="EA630.htm" target="_self">
+<area shape="rect" coords="10,10,100,80" href="EA629.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Patterns Domain Level 1 diagram</div>
+	<div class="ObjectDetailsNotes">ClosedLoopWorkflow represents all the information needed to capture a workflow that realizes a specific objective in support of a ClosedLoop goal. &lt;br/&gt;&lt;br/&gt;Two or more workflows constitute a ClosedLoop - the control or decision workflow(s), and the feedback workflow(s). Any these workflows that support the mandate of a ClosedLoop is identified as a ClosedLoopWorkflow. These ClosedLoop workflows are managed entities. Workflows in general may contain more than one activity necessary to realize an objective or an atomic goal.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/31/2022 2:27:19 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/6/2026 6:51:59 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{09BCEDA7-52E7-45e7-9A21-4F972D8A5249}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

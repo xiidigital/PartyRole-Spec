@@ -1,0 +1,266 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Sales Domain</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Sales Domain </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA19886.htm">Business Architecture</a> / <a href="../../EA19906.htm">Capability Framework</a> / <a href="../EA20060.htm">Commercial Domain</a> / <a href="EA20209.htm">Sales Domain</a> / <a href="EA20207.htm">Sales Domain</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA20207.htm">Sales Domain</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20210.htm">Sales Account Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20211.htm">Sales Account Record Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20212.htm">Sales Accounting Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20213.htm">Sales Agreement Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20214.htm">Sales Anomaly Event Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20215.htm">Sales Anomaly Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20216.htm">Sales Architecture Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20217.htm">Sales Assessment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20218.htm">Sales Assurance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20219.htm">Sales Campaign Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20220.htm">Sales Catalog Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20221.htm">Sales Change Request Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20222.htm">Sales Channel Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20223.htm">Sales Compliance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20224.htm">Sales Content Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20225.htm">Sales Data Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20226.htm">Sales Delivery Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20227.htm">Sales Directive Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20228.htm">Sales Domain Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20229.htm">Sales Engagement Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20230.htm">Sales Environment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20231.htm">Sales Event Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20232.htm">Sales Financial Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20233.htm">Sales Forecast Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20234.htm">Sales Fulfillment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20235.htm">Sales Goal Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20236.htm">Sales Incident Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20237.htm">Sales Information Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20238.htm">Sales Initiative Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20239.htm">Sales Insight Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20240.htm">Sales Instance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20241.htm">Sales Intelligence Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20242.htm">Sales Intention Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20243.htm">Sales Interaction Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20244.htm">Sales Inventory Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20245.htm">Sales Journey Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20246.htm">Sales Knowledge Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20247.htm">Sales Location Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20248.htm">Sales Loyalty Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20249.htm">Sales Medium Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20250.htm">Sales Metric Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20251.htm">Sales Offering Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20252.htm">Sales Offering Order Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20253.htm">Sales Operations Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20254.htm">Sales Outcome Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20255.htm">Sales Plan Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20256.htm">Sales Planning Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20257.htm">Sales Portfolio Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20258.htm">Sales Problem Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20259.htm">Sales Research Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20260.htm">Sales Risk Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20261.htm">Sales Role Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20262.htm">Sales Security Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20263.htm">Sales Solution Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20264.htm">Sales Specification Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20265.htm">Sales Stakeholder Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20266.htm">Sales Strategy Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20267.htm">Sales Support Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20268.htm">Sales Test Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20269.htm">Sales Ticket Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20270.htm">Sales Usage Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20271.htm">Sales Value Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20272.htm">Sales Work Order Management</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA20208.png" usemap="#EA20208" border="0" />
+
+<MAP NAME="EA20208">
+<area shape="rect" coords="1130,10,1280,81" href="../../../EA19889.htm" target="_self">
+<area shape="rect" coords="710,780,810,850" href="EA20271.htm" target="_self">
+<area shape="rect" coords="570,780,670,850" href="EA20270.htm" target="_self">
+<area shape="rect" coords="430,780,530,850" href="EA20269.htm" target="_self">
+<area shape="rect" coords="290,780,390,850" href="EA20268.htm" target="_self">
+<area shape="rect" coords="150,780,250,850" href="EA20267.htm" target="_self">
+<area shape="rect" coords="10,780,110,850" href="EA20266.htm" target="_self">
+<area shape="rect" coords="990,670,1090,740" href="EA20265.htm" target="_self">
+<area shape="rect" coords="850,670,950,740" href="EA20264.htm" target="_self">
+<area shape="rect" coords="710,670,810,740" href="EA20263.htm" target="_self">
+<area shape="rect" coords="570,670,670,740" href="EA20262.htm" target="_self">
+<area shape="rect" coords="430,670,530,740" href="EA20261.htm" target="_self">
+<area shape="rect" coords="290,670,390,740" href="EA20260.htm" target="_self">
+<area shape="rect" coords="150,670,250,740" href="EA20259.htm" target="_self">
+<area shape="rect" coords="10,670,110,740" href="EA20258.htm" target="_self">
+<area shape="rect" coords="990,560,1090,630" href="EA20257.htm" target="_self">
+<area shape="rect" coords="850,560,950,630" href="EA20256.htm" target="_self">
+<area shape="rect" coords="710,560,810,630" href="EA20255.htm" target="_self">
+<area shape="rect" coords="570,560,670,630" href="EA20254.htm" target="_self">
+<area shape="rect" coords="430,560,530,630" href="EA20253.htm" target="_self">
+<area shape="rect" coords="290,560,390,630" href="EA20252.htm" target="_self">
+<area shape="rect" coords="150,560,250,630" href="EA20251.htm" target="_self">
+<area shape="rect" coords="10,560,110,630" href="EA20250.htm" target="_self">
+<area shape="rect" coords="990,450,1090,520" href="EA20249.htm" target="_self">
+<area shape="rect" coords="850,450,950,520" href="EA20248.htm" target="_self">
+<area shape="rect" coords="710,450,810,520" href="EA20247.htm" target="_self">
+<area shape="rect" coords="570,450,670,520" href="EA20246.htm" target="_self">
+<area shape="rect" coords="430,450,530,520" href="EA20245.htm" target="_self">
+<area shape="rect" coords="290,450,390,520" href="EA20244.htm" target="_self">
+<area shape="rect" coords="150,450,250,520" href="EA20243.htm" target="_self">
+<area shape="rect" coords="10,450,110,520" href="EA20242.htm" target="_self">
+<area shape="rect" coords="990,340,1090,410" href="EA20241.htm" target="_self">
+<area shape="rect" coords="850,340,950,410" href="EA20240.htm" target="_self">
+<area shape="rect" coords="710,340,810,410" href="EA20239.htm" target="_self">
+<area shape="rect" coords="570,340,670,410" href="EA20238.htm" target="_self">
+<area shape="rect" coords="430,340,530,410" href="EA20237.htm" target="_self">
+<area shape="rect" coords="290,340,390,410" href="EA20236.htm" target="_self">
+<area shape="rect" coords="150,340,250,410" href="EA20235.htm" target="_self">
+<area shape="rect" coords="10,340,110,410" href="EA20234.htm" target="_self">
+<area shape="rect" coords="990,230,1090,300" href="EA20233.htm" target="_self">
+<area shape="rect" coords="850,230,950,300" href="EA20232.htm" target="_self">
+<area shape="rect" coords="710,230,810,300" href="EA20231.htm" target="_self">
+<area shape="rect" coords="570,230,670,300" href="EA20230.htm" target="_self">
+<area shape="rect" coords="430,230,530,300" href="EA20229.htm" target="_self">
+<area shape="rect" coords="290,230,390,300" href="EA20228.htm" target="_self">
+<area shape="rect" coords="150,230,250,300" href="EA20227.htm" target="_self">
+<area shape="rect" coords="10,230,110,300" href="EA20226.htm" target="_self">
+<area shape="rect" coords="990,120,1090,190" href="EA20225.htm" target="_self">
+<area shape="rect" coords="850,120,950,190" href="EA20224.htm" target="_self">
+<area shape="rect" coords="710,120,810,190" href="EA20223.htm" target="_self">
+<area shape="rect" coords="570,120,670,190" href="EA20222.htm" target="_self">
+<area shape="rect" coords="430,120,530,190" href="EA20221.htm" target="_self">
+<area shape="rect" coords="290,120,390,190" href="EA20220.htm" target="_self">
+<area shape="rect" coords="150,120,250,190" href="EA20219.htm" target="_self">
+<area shape="rect" coords="10,120,110,190" href="EA20218.htm" target="_self">
+<area shape="rect" coords="990,10,1090,80" href="EA20217.htm" target="_self">
+<area shape="rect" coords="850,10,950,80" href="EA20216.htm" target="_self">
+<area shape="rect" coords="710,10,810,80" href="EA20215.htm" target="_self">
+<area shape="rect" coords="570,10,670,80" href="EA20214.htm" target="_self">
+<area shape="rect" coords="430,10,530,80" href="EA20213.htm" target="_self">
+<area shape="rect" coords="290,10,390,80" href="EA20212.htm" target="_self">
+<area shape="rect" coords="150,10,250,80" href="EA20211.htm" target="_self">
+<area shape="rect" coords="10,10,110,80" href="EA20210.htm" target="_self">
+<area shape="rect" coords="850,780,950,850" href="EA20272.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Sales Domain diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">1/16/2026 9:03:50 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">2/6/2026 3:12:50 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Dave MacFadyen</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{B1F24EBC-65A4-4a76-BDDB-1735594F0668}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

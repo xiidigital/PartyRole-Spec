@@ -1,0 +1,184 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure C.03c - SalesQuote overview (copy of Figure SLO.03)</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure C.03c - SalesQuote overview (copy of Figure SLO.03) </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA1254.htm">Customer Domain</a> / <a href="EA1300.htm">Customer Product Order ABE</a> / <a href="EA1286.htm">Figure C.03c - SalesQuote overview (copy of Figure SLO.03)</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA1325.htm">Customer Product Order Example Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1276.htm">Figure C.03 - Customer Product Order Business Entities</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1278.htm">Figure C.03 - Illustration 01.01: &quot;Greenfield&quot; Premium Mobile Line Offer</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1280.htm">Figure C.03 - Illustration 01.02: &quot;Greenfield&quot; Postpaid Mobile Line Offer</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1282.htm">Figure C.03 - Illustration 02: CompositeProductOfferingSpecification Customer Order</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1284.htm">Figure C.03 - Illustration 03: AtomicProductOfferingInstance Cancel Customer Order</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1286.htm">Figure C.03c - SalesQuote overview (copy of Figure SLO.03)</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1288.htm">Figure C.03 - Illustration 04: Migration Customer Order</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1290.htm">Figure C.03a - Customer Product Order Item Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1292.htm">Figure C.03b - Shopping Cart and Shopping Cart Item Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1294.htm">Figure C.03d - Customer Product Offering Order Item Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1296.htm">Figure C.03e - SalesQuoteAgreement</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA1298.htm">SalesQuote Lifecycle</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1327.htm">CustomerProductOfferingOrderItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1328.htm">CustomerProductOrder</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1329.htm">CustomerProductOrderItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1332.htm">SalesQuote</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1333.htm">SalesQuoteAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1334.htm">SalesQuoteAgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1335.htm">SalesQuoteItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1336.htm">SalesQuoteSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1337.htm">SalesQuoteSpecificationType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1338.htm">ShoppingCart</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1339.htm">ShoppingCartItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1340.htm">ShoppingCartOfferingItem</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1326.htm">Customer Product Order Examples (003)-C03 - I01.1.jpg</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1330.htm">Document1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1331.htm">Premium Postpaid Mobile Line.jpg</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA1287.png" usemap="#EA1287" border="0" />
+
+<MAP NAME="EA1287">
+<area shape="rect" coords="199,261,249,288" href="EA1319.htm" target="_self">
+<area shape="rect" coords="14,322,147,356" href="../../EA10/EA5/EA4851.htm" target="_self">
+<area shape="rect" coords="951,128,1179,198" href="EA1327.htm" target="_self">
+<area shape="rect" coords="768,230,889,300" href="EA1335.htm" target="_self">
+<area shape="rect" coords="768,10,911,80" href="../../EA3/EA1/EA1/EA1192.htm" target="_self">
+<area shape="rect" coords="329,17,455,131" href="../../EA3/EA1/EA1/EA1191.htm" target="_self">
+<area shape="rect" coords="79,61,188,131" href="../../EA11/EA1/EA6648.htm" target="_self">
+<area shape="rect" coords="10,151,120,221" href="../../EA10/EA5/EA4841.htm" target="_self">
+<area shape="rect" coords="14,517,185,549" href="../../EA10/EA2/EA4557.htm" target="_self">
+<area shape="rect" coords="253,513,386,545" href="../../EA10/EA2/EA4556.htm" target="_self">
+<area shape="rect" coords="705,376,834,408" href="../../EA5/EA5/EA1993.htm" target="_self">
+<area shape="rect" coords="352,376,485,408" href="../../EA11/EA10/EA7333.htm" target="_self">
+<area shape="rect" coords="573,146,733,178" href="EA1328.htm" target="_self">
+<area shape="rect" coords="36,267,183,299" href="EA1333.htm" target="_self">
+<area shape="rect" coords="14,438,193,470" href="EA1337.htm" target="_self">
+<area shape="rect" coords="239,438,399,470" href="EA1336.htm" target="_self">
+<area shape="rect" coords="276,215,480,314" href="EA1332.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure C.03c - SalesQuote overview (copy of Figure SLO.03) diagram</div>
+	<div class="ObjectDetailsNotes">A SalesOpportunity may lead to &lt;font color=&quot;#ff0000&quot;&gt; &lt;/font&gt;many SalesQuotes.&lt;br/&gt;A SalesQuote may contain several SalesQuoteItems, each of them corresponding to a ProductOfferingSpecification.&lt;br/&gt;A SalesQuote is presented as a document that allows a Prospect to view the cost involved in purchasing specific Products. It is generally used by suppliers or resellers to begin a business transaction and specifies validity period for acceptance of the quote and possibly an authorization process depending on the value of the quote.&lt;br/&gt;For specifying Products and ProductOfferingInstances proposed, their configuration and the related cost, the SalesQuote proposes one or many CustomerProductOrders. Each SalesQuoteItem may propose 0 or 1 ProductOfferingOrderITem.&lt;br/&gt;A SalesQuote might be described by a SalesQuoteSpecification. &lt;br/&gt;SalesQuoteSpecification is used to define the common characteristics (attributes, constraints and relationships) of a SalesQuote i.e. CSP would have a pre-defined template (specification) to generate the quote for different customer segments &amp;/or products.&lt;br/&gt;&#160;&#160;- e.g. SalesQuote specification might be different depending on type of products. The quote specs for broadband products will differ from those for mobile.&lt;br/&gt;&#160;&#160;- e.g. the SaleQuote specification might be different depending on the size of enterprise lead. The quote generated for SOHO (Small Office Home Office) may be in a different format to that for an SME (Small and Medium sized Enterprises).&lt;br/&gt;&#160;&#160;- e.g. MPLS multi-protocol label switching. Though it is one overarching complex product it has multiple subtypes of products that should be included in the SalesQuote.&lt;br/&gt;Each SalesQuoteSpecification might be categorized by one or many SalesQuoteSpecificationType. &lt;br/&gt;To be able to propose a SalesQuote to the Prospect, it might need to be validated internaly by the CSP. This is tracked through a SalesQuoteAgreement and its related AgreementApproval.&lt;br/&gt;Depending on the context, a SalesQuote may be agreed through a SalesQuoteAgreement (B2C, SoHo, Very Small Business...) or through an Implementation agreement (through a SalesOpportunity for SMB, large companies&lt;font color=&quot;#00ff7f&quot;&gt; a&lt;/font&gt;nd B2B2X).&lt;br/&gt;A SalesQuote might be represented by one or many Attachement such as a document that might be sent to the Prospect through an email. Several Attachements might be associated to the same SalesQuote for example if the validPeriod of the SalesQuote is updated, a new Attachement is generated.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/13/2026 9:10:33 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/14/2026 9:40:03 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{37961FFD-C86B-4d64-B97C-FB60F34FF9BC}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

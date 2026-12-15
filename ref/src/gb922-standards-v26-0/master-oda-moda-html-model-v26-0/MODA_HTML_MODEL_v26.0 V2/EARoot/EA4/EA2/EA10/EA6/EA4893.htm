@@ -1,0 +1,165 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure CM.02 - Basic Capacity Entities</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure CM.02 - Basic Capacity Entities </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA4913.htm">Capacity ABE</a> / <a href="EA4893.htm">Figure CM.02 - Basic Capacity Entities</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4891.htm">Figure CM.01 - Types of Capacity Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4893.htm">Figure CM.02 - Basic Capacity Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4895.htm">Figure CM.03 - Types of Demand Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4897.htm">Figure CM.04 - Basic Resource Capacity Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4899.htm">Figure CM.05 - Basic Product Capacity Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4901.htm">Figure CM.06 - Basic Service Capacity Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4903.htm">Figure CM.07 - Basic Resource Demand Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4905.htm">Figure CM.08 - Basic Product Demand Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4907.htm">Figure CM.09 - Basic Service Demand Entities</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4909.htm">Figure CM.10 – Capacity Dependencies Example</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4911.htm">Figure CM.11– Dynamic Load Balancing and Capacity Example</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4916.htm">ApplicableTimePeriod</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4917.htm">AppliedCapacityDemand</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4918.htm">Capacity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4919.htm">CapacityAmount</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4920.htm">CapacityDemand</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4921.htm">CapacityDemandRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4922.htm">CapacityRelationship</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4894.png" usemap="#EA4894" border="0" />
+
+<MAP NAME="EA4894">
+<area shape="rect" coords="180,280,314,342" href="EA4922.htm" target="_self">
+<area shape="rect" coords="779,106,962,168" href="EA4921.htm" target="_self">
+<area shape="rect" coords="265,10,410,98" href="EA4916.htm" target="_self">
+<area shape="rect" coords="527,40,751,154" href="EA4920.htm" target="_self">
+<area shape="rect" coords="481,239,674,294" href="EA4917.htm" target="_self">
+<area shape="rect" coords="532,373,685,461" href="EA4919.htm" target="_self">
+<area shape="rect" coords="253,137,409,192" href="EA4918.htm" target="_self">
+<area shape="rect" coords="10,167,130,195" href="../../EA11/EA9/EA1/EA7179.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure CM.02 - Basic Capacity Entities diagram</div>
+	<div class="ObjectDetailsNotes">A generalized capacity and capacity demand model is shown in the following Figure.&lt;br/&gt;The need to satisfy the capacity requirement during the first week in June is expressed using the fromToDateTime attribute, which is a composite of from and to dates/times, and the rangeInterval attribute of ApplicableTimePeriod.&#160;&#160;&#160;&#160;Refinements to the schedule can include days of the week as shown by the daysOfWeek attribute in the ApplicableTimePeriod entity.&#160;&#160;The rangeInterval attribute is used to handle some combination of #gt;, #lt;, #gt;=, #lt;=.&#160;&#160;It is assumed this is a planned Capacity, which would be indicated using the plannedOrActutalCapacity attribute.&#160;&#160;The CapacityRelationship entity enables a planned Capacity to be associated with an actual Capacity or for Capacities to be aggregated.&lt;br/&gt;The requirement for this capacity to be available in the Northeast geographic area is expressed using the relationship to GeographicPlace.&#160;&#160;Other entities that further define/refine capacity requirements could be added as needed by extending the SID.&lt;br/&gt;The ability to deliver 10000 units of Product described in the previous example is expressed via the CapacityAmount, whose datatype is Quantity.&#160;&#160;Quantity is a composite of an amount attribute and a units (unit of measure) attribute. For this instance of Capacity, the capacityAmount attribute contains the amount &#8220;10000&#8221;, and the unit of measure &#8220;units&#8221;.&#160;&#160;Other examples of units of measure could be transaction volumes, storage requirements, traffic volumes, port availabilities, and so forth.&#160;&#160;The capacityAmountFrom, capacityAmountTo, and rangeInterval enable ranges of capacity to be specified.&lt;br/&gt;Demands are placed on the capacity as defined by the CapacityDemand entity.&#160;&#160;The related ApplicableTimePeriod is used to here to express the timeframe over which the demand exists.&#160;&#160;It may or may not be the same instance of the ApplicableTimePeriod associated with the Capacity.&#160;&#160;Therefore, it may be a demand placed on more than one CapacityAmount.&#160;&#160;Similarly, the CapacityAmount may have many demands placed against it.&lt;br/&gt;The attributes are similar to those in CapacityAmount with the addition of a priority attribute that defines the relative importance of this demand.&lt;br/&gt;The AppliedCapacityDemand entity represents the amount of the CapacityDemand that has been applied against a CapacityAmount.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/25/2023 1:06:38 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{B4C4FF6B-42E1-418f-9FC0-DB4BC51DA5FC}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,167 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure PPSO.01 - Party Role Product Specification</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure PPSO.01 - Party Role Product Specification </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA3496.htm">Business Partner Domain</a> / <a href="EA3577.htm">Party Product Specification and Offering ABE</a> / <a href="EA3539.htm">Figure PPSO.01 - Party Role Product Specification</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA3593.htm">Party Role Product Specification and Offering examples</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA3598.htm">Party Role Product Offering Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA3609.htm">Party Role Product Specification ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3537.htm">Figure PPSO.00 - Key Product Domain Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3539.htm">Figure PPSO.01 - Party Role Product Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3541.htm">Figure PPSO.02 - Party Role Product Offering Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3543.htm">Figure PPSO.03 - Party Role Product Offering Specification and Product Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3545.htm">Instance Examples of New Entities</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3547.htm">Figure PrPo.01 – Illustration.01: Heated Cat Bed ProductOfferingSpecifications</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3549.htm">Figure PrPo.01 – Illustration.02: Amazon’s Heated Cat Bed</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3551.htm">Figure PrPo.01 – Illustration.03: K&H’s Heated Cat Bed</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3553.htm">Figure PrPo.01 – Illustration.04: Quidsi’s Heated Cat Bed</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3555.htm">Figure PrPo.01 – Illustration.05: GlobalPet’s Heated Cat Bed</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3557.htm">Figure PPSO.04 - Party Role Prod Spec Subclasses</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3559.htm">Figure PPSO.04 – Illustration.06: GlobalPet’s ProductSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3561.htm">Figure PrPs.02 – Illustration.07: Amazon’s and K&H’s ProductSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3563.htm">Figure PPSO.05 - Sales Product Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3565.htm">Figure PPSO.06 - Fulfilled Sales Product Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3567.htm">Figure PPSO.06 – Illustration.08: Amazon’s and K&H’s RealizedAs relationship</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3569.htm">Figure PPSO.06  – Illustration.09: Amazon’s and Product RealizedAs relationship</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3571.htm">Figure PPSO.07 - Purchase Product Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3573.htm">Figure PPSO.08 - Party Role Product Spec Relationships Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3575.htm">Figure PPSO.09 - Party Role Product Offering Specification sub-classes</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3540.png" usemap="#EA3540" border="0" />
+
+<MAP NAME="EA3540">
+<area shape="rect" coords="514,304,699,378" href="./EA2/EA3611.htm" target="_self">
+<area shape="rect" coords="139,311,311,371" href="../../EA6/EA9/EA1/EA2434.htm" target="_self">
+<area shape="rect" coords="44,17,150,70" href="../../EA5/EA2/EA1642.htm" target="_self">
+<area shape="rect" coords="630,10,745,94" href="../../EA11/EA1/EA6648.htm" target="_self">
+<area shape="rect" coords="244,123,436,207" href="./EA2/EA3612.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure PPSO.01 - Party Role Product Specification diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Examples to Illustrate the New ABEs&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Shown here are examples that illustrate the various ways a PartyRole is involved with ProductSpecifications and ProductOfferingSpecifications. These will be used to explain the need for new ABEs.&#160;&#160;They will be used later in this document to show instances of the entities in the new ABEs.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Note 1: The examples presented below are based on two different kinds of marketplace illustrating various types of roles between the various business partners. The reader should interpret these examples in the context of a Telecom Service Provider who has created its own marketplace with different business partners exposing various digital product offering such as telecom devices, alarm, IoT systems, music or movies distribution services, etc...&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Note 2: All the illustrations express the views of the Service Provider.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Amazon Example&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;There are various ways in which an offering can be made to the market.&#160;&#160;Amazon was chosen as an example because of the variety of ways it does so. These and other ways offerings are made available in today&#8217;s digital world should be supported by the Information Framework.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The Amazon example shows the various ways Amazon offers a Thermo-Kitty Heated cat bed, one of which is offered by Amazon, and offered on behalf of other vendors.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Three offers are proposed by Amazon.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The first offer is Amazon&#8217;s offer for which Amazon is in charge of all the processes (order handling, purchasing, fulfillment,..). The price for this offer is $38.95.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The second offer is Quidsi&#8217;s offer for which Quidsi is the provider and has delegated several processes to Amazon (order handling, fulfillment, collecting payment..). The price for this offer is $44.79.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The third offer is GlobalPets&#8217; offer for which GlobalPets is the provider and has delegated only the order handling to Amazon. The price for this offer is $48.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Etsy Example&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;There is another marketplace that makes offers, such as jewelry, furniture, and mobile accessories, available to the market. Etsy is a marketplace where people around the world connect, both online and offline, to make, sell and buy unique goods. The heart and soul of Etsy is our global community: the creative entrepreneurs who use Etsy to sell what they make or curate, the shoppers looking for things they can&#8217;t find anywhere else, the manufacturers who partner with Etsy sellers to help them grow, and the Etsy employees who maintain and nurture our marketplace.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;One thing different about this marketplace is that purchases from multiple vendors on a single order are sometimes paid for directly to each vendor when the order is placed with Etsy.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;&lt;br/&gt;&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Party Role Product Specification and Offering ABEs&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Described here are two new level 2 ABEs that have been added to support the variety of roles played by parties associated with ProductSpecifications and ProductOfferingSpecifications.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The Party Role Product Specification ABE has been added as a level 2 ABE within the level 1 Product Specification ABE.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;There may be a question as to why this ABE was added in addition to Party Role Product Offering ABE. The answer is:&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The different PartyRoles&#8217; involvement with a ProductSpecification may require different levels of service as defined by ServiceLevelSpecifications. ServiceLevelSpecifications are used by ServiceLevelAgreements and are comprised of parameters that are measured, thresholds, and consequences if a threshold is crossed.&lt;/font&gt;&lt;br/&gt;The following Figure shows the PartyRoleProductSpecification entity and its related entities.&lt;br/&gt;The PartyRoleProdSpecRelationship entity defines relationships between/among PartyRoleProductSpecification entities.&lt;br/&gt;For example, for a ProductSpecification sold / rented by the Service Provider and bought to a Supplier, it could be useful to have two instances of ProductSpecification in order to be able to either extend its description or restrict the possible configurations of the purchased ProductSpecification. In this case, the PartyRoleProdSpecRelationship would be used to qualify the relation between these two instances.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/29/2025 2:26:56 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{376A9B70-8F01-4006-A37D-C5E32A883B4B}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

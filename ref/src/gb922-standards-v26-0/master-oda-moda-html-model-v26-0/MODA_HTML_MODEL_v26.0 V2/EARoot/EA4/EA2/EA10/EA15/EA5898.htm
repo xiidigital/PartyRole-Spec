@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Sgt.01 - Criterion overview</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Sgt.01 - Criterion overview </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5916.htm">Segmentation ABE</a> / <a href="EA5898.htm">Figure Sgt.01 - Criterion overview</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5898.htm">Figure Sgt.01 - Criterion overview</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5900.htm">[Sgt-01-I01] Examples of Criteria</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5902.htm">[Sgt-01-I02] Examples of Entities classified</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5904.htm">Figure Sgt.02 - Segmentation and Segment Specifications</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5906.htm">[Sgt-02-I01] Pan European Segmentation</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5908.htm">[Sgt-02-I02] Pragmatics Segment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5910.htm">Figure Sgt.03 - Calculated Segment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5912.htm">Figure Sgt.04 - Sub-Segments</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5914.htm">Figure Sgt.05 - Party Segments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5921.htm">AtomicCriterionCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5922.htm">AtomicSegment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5923.htm">AtomicSegmentSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5924.htm">CompositeCriterionCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5925.htm">CompositeSegment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5926.htm">CompositeSegmentSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5927.htm">Criterion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5928.htm">CriterionCalculationRule</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5929.htm">CriterionCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5930.htm">Segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5931.htm">SegmentationSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5932.htm">SegmentSpecification</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5917.htm">[Sgt-01-I01]</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5918.htm">[Sgt-01-I02]</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5919.htm">[Sgt-02-I01]</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5920.htm">[Sgt-02-I02]</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5899.png" usemap="#EA5899" border="0" />
+
+<MAP NAME="EA5899">
+<area shape="rect" coords="99,346,249,415" href="EA5927.htm" target="_self">
+<area shape="rect" coords="444,10,668,108" href="../EA2/EA1/EA4614.htm" target="_self">
+<area shape="rect" coords="445,328,611,475" href="../EA2/EA2/EA4628.htm" target="_self">
+<area shape="rect" coords="444,172,610,259" href="../EA2/EA4598.htm" target="_self">
+<area shape="rect" coords="39,135,143,163" href="../EA11/EA2/EA5488.htm" target="_self">
+<area shape="rect" coords="10,209,173,245" href="EA5928.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Sgt.01 - Criterion overview diagram</div>
+	<div class="ObjectDetailsNotes">The Criterion is the definition of information classifying an Entity from the model (represented by an instance of RootEntityType).&lt;br/&gt;A Criterion classifies only one RootEntityType, i.e. it helps grouping instances of only one Entity of the SID model.&lt;br/&gt;Examples:&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;the Criterion &#8220;Age&#8221; classifies Party (instance &#8220;Party&#8221; of RootEntityType)&lt;/li&gt;&lt;li&gt;the Criterion &#8220;Installation city&#8221; classifies Resource&lt;/li&gt;&lt;/ul&gt;<br />A Criterion might be&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;either an existing information related to an Entity&lt;/li&gt;&lt;/ul&gt;<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	in this case we need to specify where the information can be found &lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	the Attribute carrying the Criterion information (RootEntityTypeCharSpec)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	the Entity carrying the Criterion&#8217;s Attribute&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	and the Relationship between the Entity classified by the Criterion and the Entity where the Criterion can be found (AssociationSpecification)&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;or an information that has to be calculated&lt;/li&gt;&lt;/ul&gt;<br />&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	in this case we need a rule that specifies when it has to be calculated and how to calculate the information (cf. CriterionCalculationRule)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	the calculated information might be recorded or not. &lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	If not, it is only used to evaluate the condition for the Criterion. &lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	If yes, we need to specify where it has to be recorded &lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	the Attribute carrying the Criterion information (RootEntityTypeCharUse)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	the Entity carrying the Criterion Attribute (RootEntityType)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	and the Relationship between the Entity concerned by the Criterion and the Entity where the Criterion is recorded (AssociationSpecification)&lt;br/&gt;&lt;i&gt;Note:&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;i&gt;Only attributes carried by an Entity directly related to the Entity concerned by the Criterion can be specified to record the Criterion&#8217;s value.&lt;/i&gt;&lt;/li&gt;&lt;li&gt;&lt;i&gt;As many relationships might exist between the Entity classified and the Entity carrying the Criterion attribute, we may need to specify which type of relationship is concerned (AssociationSpecification)&lt;/i&gt;&lt;/li&gt;&lt;/ul&gt;<br />For more information about RootEntity / RootEntityType pattern, refer to the Common guide book.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">4/8/2022 12:00:00 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/22/2022 10:43:39 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{4EF5A366-BE74-4352-A4D3-41E72F8FEDBB}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

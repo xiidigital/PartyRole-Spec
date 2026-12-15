@@ -1,0 +1,154 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Additional MTOSI TMD Profile Mechanism Examples</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Additional MTOSI TMD Profile Mechanism Examples </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA4267.htm">Patterns Domain</a> / <a href="../EA4972.htm">Configuration and Profiling ABE</a> / <a href="EA5011.htm">Configuration Model Instances</a> / <a href="EA4997.htm">Additional MTOSI TMD Profile Mechanism Examples</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4983.htm">Figure CI.01a - MTOSI TMD Profile Mechanism using Characteristics</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4985.htm">Figure CI.02 - MTOSI TMD Profile Mechanism - Configuration With No Specification Using Characteristic</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4987.htm">Figure CI.03 - MTOSI TMD Profile Mechanism - Configuration with No Specification Using Resource</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4989.htm">Figure CI.04 - MTOSI TMD Profile Mechanism - Specification Using Characteristics</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4991.htm">Figure CI.05 - MTOSI TMD Profile Mechanism - ConfigurationSpecificationification Using Resource Entity</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4993.htm">Figure CI.06 - MTOSI TMD Profile Mechanism - ConfigurationSpecificationification Applied Using Characteristic</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4995.htm">Figure CI.07 - MTOSI TMD Profile Mechanism - ConfigurationSpecification Applied Using Resource Entity</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4997.htm">Additional MTOSI TMD Profile Mechanism Examples</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4999.htm">Figure CI.08 - MTOSI TMD Profile Mechanism - Removing Association to ConfigurationSpecification</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA5001.htm">MTOSI ASA Profile Mechanisms</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA5003.htm">Traffic Map Table</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA5005.htm">MTOSI TC Profile Mechanism – Model Support</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA5007.htm">Traffic Map Table Detail</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA5009.htm">Figure CI.09 - MTOSI TC Profile Mechanism Constraint</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4998.png" usemap="#EA4998" border="0" />
+
+<MAP NAME="EA4998">
+<area shape="rect" coords="5,5,860,461" href="EA5018.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Additional MTOSI TMD Profile Mechanism Examples diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#29313b&quot;&gt;The Configuration is for ResourceInstance4.&#160;&#160;ResourceInstance3 plays the role of ResourceConfigSpec. A and C are explicit attributes of the Resource not shown in the figure.&#160;&#160;&#160;D and E are not explicit attributes of the Resource instance and therefore are represented as instances of characteristics associated to the instance of ResourceConfiguration.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Note that the simpler alternative from an instance perspective would be to use the ConfigSpecCharUse entity shown in Figure CP.03 - Configuration Spec and Configuration Characteristics.&#160;&#160;This figure shows how characteristics can be used to set values for them, but also for explicitly modeled attributes.&#160;&#160;However, it does require an application to perform matching of the characteristic&#8217;s name value with an explicit attribute of an entity as mentioned in the description of the figure.&#160;&#160;So, the choice of which model capabilities to use is up to the discretion of the SID implementer.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/3/2022 9:32:46 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/3/2022 9:35:30 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{0DA9814A-AB43-4c24-80B9-751C28D636B4}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

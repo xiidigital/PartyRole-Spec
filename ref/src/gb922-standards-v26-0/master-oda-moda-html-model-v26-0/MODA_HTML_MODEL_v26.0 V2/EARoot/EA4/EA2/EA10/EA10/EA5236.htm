@@ -1,0 +1,180 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure PF.01 - Basic Performance Entities</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure PF.01 - Basic Performance Entities </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5272.htm">Performance ABE</a> / <a href="EA5236.htm">Figure PF.01 - Basic Performance Entities</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5292.htm">Performance Category ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5304.htm">Performance Monitoring ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5325.htm">Performance Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA5337.htm">Performance Threshold ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5236.htm">Figure PF.01 - Basic Performance Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5238.htm">Figure PF.02 - Service, Resource, and Performance</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5240.htm">Figure PF.03 - Performance Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5242.htm">Figure PF.04 - Performance Specification Interval</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5244.htm">Figure PF.05 - Performance Interval</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5246.htm">Figure PF.06 - Performance Indicator - Threshold, Consequence, Notification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5248.htm">Figure PF.07 - Performance - Applicability</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5250.htm">Figure PF.08 - Performance Category Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5252.htm">Figure PF.09 - Performance Category</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5254.htm">Figure PF.10 - Resource, Performance Category, and Network Address</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5256.htm">Figure PF.11 - Performance Network Address (Mobile, IP Address and Point Code)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5258.htm">Figure PF.12 - Performance Characteristic</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5260.htm">Figure PF.13 - Performance Indicator Derivation Parameter</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5262.htm">Figure PF.14 - Performance Indicator Group</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5264.htm">Figure PF.15 - Measurement Job</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5266.htm">Figure PF.16 - Performance Production & Collection</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5268.htm">Figure PF.17 - Performance Adhoc Collection</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5270.htm">Figure PF.18 - Threshold Job, Threshold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5274.htm">ConsequencePerformanceNotification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5276.htm">Performance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5281.htm">PerformanceCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5282.htm">PerformanceIndicator</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5283.htm">PerformanceIndicatorGroup</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5284.htm">PerformanceIndicatorRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5285.htm">PerformanceIPAddress</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5286.htm">PerformanceMobileAddress</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5287.htm">PerformanceNetworkAddress</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5288.htm">PerformanceNotification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5289.htm">PerformancePointCode</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA5273.htm">CollectionType</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA5275.htm">IndicatorType</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5237.png" usemap="#EA5237" border="0" />
+
+<MAP NAME="EA5237">
+<area shape="rect" coords="581,10,702,76" href="EA5276.htm" target="_self">
+<area shape="rect" coords="112,10,292,76" href="./EA3/EA5332.htm" target="_self">
+<area shape="rect" coords="658,186,817,238" href="../../EA7/EA8/EA3349.htm" target="_self">
+<area shape="rect" coords="456,186,615,238" href="../../EA6/EA9/EA2423.htm" target="_self">
+<area shape="rect" coords="232,186,391,238" href="../../EA7/EA8/EA3350.htm" target="_self">
+<area shape="rect" coords="10,186,169,238" href="../../EA6/EA9/EA2/EA2440.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure PF.01 - Basic Performance Entities diagram</div>
+	<div class="ObjectDetailsNotes">&lt;b&gt;Performance ABE Introduction&lt;/b&gt;&lt;br/&gt;This paragraph describes the SID Service and Resource Performance ABEs. This performance model could be extended to also support the SID Product Performance ABE.&#160;&#160;These ABEs were developed to support the SID principle of inherent extensibility by employing SID modeling patterns.&lt;br/&gt;The ABEs concerned by this paragraph are:&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;in Product Domain: Product Performance&lt;/li&gt;&lt;li&gt;in Service Domain: Service Performance&lt;/li&gt;&lt;li&gt;in Resource Domain: Resource Performance&lt;/li&gt;&lt;li&gt;in Common Business Entities Domain: Performance&lt;/li&gt;&lt;/ul&gt;<br />The Service Performance ABE collects, correlates, consolidates, and validates various performance statistics and other operational characteristics of customer and resource facing service entities. It provides a set of entities that can monitor and report on performance. Each of these entities also conducts network performance assessment against planned goals, performs various aspects of trend analysis, including error rate and cause analysis and Service degradation.&#160;&#160;Entities in this ABE also manage the traffic generated by a Service, as well as traffic trend analysis. This is important for newer technologies that separate data, control and management functions for a given Service.&lt;br/&gt;The Resource Performance ABE collects, correlates, consolidates, and validates various performance statistics and other operational characteristics of Resource entities. It provides a set of entities that can monitor and report on performance. The entities in this ABE provide physical, logical, and performance information. Each of these entities also conducts network performance assessment against planned goals, performs various aspects of trend analysis, including error rate and cause analysis and Resource degradation. Entities in this ABE also manage traffic in a Resource. This includes statistics defining Resource loading, and traffic trend analysis.&lt;br/&gt;&lt;br/&gt;The &lt;b&gt;Performance ABE&lt;/b&gt; represents a generalization of attributes and relationships that are common to both the SID Service Performance and Resource Performance ABEs&#8217; entities, such as performance indicators, thresholds, and consequences.&#160;&#160;Resource performance entities is collected hop by hop (between two network elements), while service performance is an aggregation of multiple resource performance instances that constitute the path a service takes through a network.&lt;br/&gt;Two key entities that comprise the Performance ABE are PerformanceSpecification and Performance.&#160;&#160;They represent an application of the SID EntitySpecification/Entity pattern.&#160;&#160;A PerformanceSpecification and its related specification entities provide the definition of the performance attributes, such as KPIs, dimensions, and performance thresholds.&#160;&#160;The Performance entity and its related entities provide the values associated with the manner in which a service or resource is performing or has performed, such as the loss of 5K packets between two network elements.&lt;br/&gt;Following Figure depicts the PerformanceSpecification and Performance entities along with the two types, or subclasses, of performance-related entities relevant to the model, ServicePerformanceSpec and ResourcePeformanceSpec, along with their related instance entities, ServicePerformance and ResourcePerformance.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">11/14/2024 4:35:52 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{AEF7AA83-A2CA-4e47-9608-23CDF01A510B}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

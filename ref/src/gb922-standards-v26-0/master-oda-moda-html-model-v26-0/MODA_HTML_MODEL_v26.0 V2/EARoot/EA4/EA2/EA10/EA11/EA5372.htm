@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5424.htm">Policy ABE</a> / <a href="EA5372.htm">Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5449.htm">Policy Application ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5481.htm">Policy Framework ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5493.htm">Policy Framework Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA5505.htm">Policy Management ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA5508.htm">Policy Structure ABE</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5352.htm">Figure 1P-1.  Frameworx Viewpoints</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5354.htm">Figure 1P-2.  Level One of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5356.htm">Figure 1P-3.  Level Two of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5358.htm">Figure 1P-4. The Concept of Model Mapping </a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5360.htm">Figure 1P-08 - Conceptual PolicyRule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5362.htm">Figure 1P-09 - PolicyRule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5364.htm">Figure 1P-09a - Event Condition Action</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5366.htm">Figure 1P-10 - PolicyGroup</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5368.htm">Figure 1P-11 - Simple PolicySet</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5370.htm">Figure 1P-12 - Detailed PolicySet</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5372.htm">Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5374.htm">Figure 1P-14- Simple PolicyEvent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5376.htm">Figure 1P-15 - Simple PolicyStatement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5378.htm">Figure 1P-16 - Simple PolicyVariable</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5380.htm">Figure 1P-17 - Simple PolicyValue</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5382.htm">Figure 1P-18 - Simple PolicyCondition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5384.htm">Figure 1P-19 - Simple PolicyAction</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5386.htm">Figure 1P-20 - PolicyApp Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5388.htm">Figure 1P-21 - PolicyApplication Subclasses</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5390.htm">Figure 1P-22 - Anatomy of a PolicyServer</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5392.htm">Figure 1P-23 - PolicyBroker</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5394.htm">Figure 1P-24 - Principal Relationships of a PolicyDecisionPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5396.htm">Figure 1P-25 - Principal Relationships of a PolicyExecutionPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5398.htm">Figure 1P-26 - Principal Relationships of a PolicyEnforcementPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5400.htm">Figure 1P-27- Policy Application Detailed Diagram</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5402.htm">Figure 1P-28 - PolicyApp Roles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5404.htm">Figure 1P-29 - PolicyAppRole Subclasses</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5406.htm">Figure 1P-30 - Policy Management Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5408.htm">Figure 1P-31- PolicyEventSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5410.htm">Figure 1P-32 - PolicyEventType</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5412.htm">Figure 1P-33 - PolicySetSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5414.htm">Figure 1P-34 - PolicyRuleSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5416.htm">Figure 1P-35 - PolicyConditionSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5418.htm">Figure 1P-36 - PolicyActionSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5420.htm">Figure 1P-37 - PolicyStatementSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5422.htm">Figure 1P-38 - Policy ABE - PolicyApp ABE Interaction</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5373.png" usemap="#EA5373" border="0" />
+
+<MAP NAME="EA5373">
+<area shape="rect" coords="10,10,512,433" href="EA5431.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules diagram</div>
+	<div class="ObjectDetailsNotes">Prioritization among policy rules provides a basic mechanism for resolving policy conflicts.&lt;br/&gt;Common behavior for PolicyGroups and PolicyRules (in this view, this is shown as common attributes; in the system view, it includes other common artifacts) is defined using a PolicySet. One of the most important common behaviors that is defined for a PolicySet is its ability to treat PolicyRules and PolicyGroups in a common way when evaluating a decision tree.&lt;br/&gt;For example, Figure below shows an example where nodes are made up of both PolicyGroups as well as PolicyRules&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The figure shows three hierarchies of PolicySets. The first hierarchy consists of PolicyRuleA, PolicyGroup1, PolicyGroup2, and PolicyRuleB. The second hierarchy consists of PolicyRule1-1, PolicyRule1-2, PolicyGroup1A, and PolicyRule2-1. The third hierarchy consists of PolicyRule1A-1.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;PolicySets are evaluated in hierarchies, with the highest priority (e.g., the PolicySet that is most important to the business, or the PolicySet that should be executed in the event of a conflict) being executed first. In other words, the absolute priority of a given Policyset isn&#8217;t important initially &#8211; we instead look at the priorities of the PolicySets at the same level in the hierarchy. Therefore, in our first hierarchy, the execution order is PolicyRuleA, PolicyGroup1, PolicyRuleB, and PolicyGroup2, because they are all at the same hierarchy, and their priorities are 10, 7, 5, and 3, respectively.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;PolicyRuleA will execute first. Next in priority is PolicyGroup1. Since it is a PolicyGroup, we must stop and look into its contents to figure out what should be executed in what order, since a PolicyGroup can&#8217;t be executed by itself. Note that the contents of PolicyGroup1 will all execute before the contents of PolicyGroup2 or PolicyRuleB, even though PolicyGroup2 and PolicyRuleB are both on the first level of the policy hierarchy.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Looking at the contents of PolicyGroup1, we see that the execution order is PolicyRule1-2, PolicyGroup1A, and PolicyRule1-1. Note that PolicyRule2-1 wasn&#8217;t considered. This is because although it is at the second level of the hierarchy, it is contained within a PolicyGroup whose priority was lower than that of the PolicyGroup that we are currently evaluating. Since PolicyGroup1A is a group, its contents will be executed before PolicyRule1-2 is executed. This effectively moves the execution of PolicyRule1A-1 between PolicyRule1-2 and PolicyRule1-1.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Finally, PolicyRuleB will execute, followed by PolicyGroup2, which means that PolicyRule2-1 will be the last to execute.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;This example shows the following key points:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Grouping compares the priority of PolicySets at the same level&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Whenever a new hierarchy is entered through a PolicyGroup, its PolicySets are compared with each other at that level of the hierarchy, before further evaluation of the previous hierarchy is continued&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;The absolute priority of a PolicySet has nothing to do with its final execution order &#8211; it only serves to determine when it will be executed with respect to other PolicySets of its same hierarchy level. PolicySets do not have associated specifications, since they are abstract containers, and serve only to facilitate the grouping of PolicyRules and PolicyGroups.&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;It is important to note that the semantics of a PolicyRule in a PolicyGroup are different than those of a PolicyRule in a PolicyRule. However, this is beyond the scope of a business view. The business reader should realize, however, that this model is very generic, and can support any type of execution strategy desired.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/6/2022 4:24:55 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/2/2022 10:09:31 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{2B6CF9C7-9FDB-4f53-BEE7-06B602E323A9}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

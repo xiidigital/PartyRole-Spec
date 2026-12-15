@@ -1,0 +1,280 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure R.01c - RootEntityGroup Relationship with Expression</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure R.01c - RootEntityGroup Relationship with Expression </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA4502.htm">Root Business Entities ABE</a> / <a href="EA4372.htm">Figure R.01c - RootEntityGroup Relationship with Expression</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA4610.htm">Association ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA4617.htm">Characteristic ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA4639.htm">Entity Identification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA4650.htm">Entity Specification Action ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA4655.htm">External System Capability ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA6/EA4664.htm">Root Entity Group ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4336.htm">Figure R.01 - View of the RootEntity Class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4338.htm">Figure R.01a - RootEntityRelationship</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4340.htm">Figure R.01a.I01: RootEntityRelationship requirement description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4342.htm">Figure R.01a.I02: RootEntityRelationship requirement illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4344.htm">Figure R.01a.I03: Complex RootEntityRelationship requirements</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4346.htm">Figure R.01b - RootEntityGroupRelationship</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4348.htm">Figure R.01b.I01: RootEntityGroupRelationship incompatibility Description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4350.htm">Figure R.01b.I02: RootEntityGroupRelationship incompatibility illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4352.htm">Figure R.01b.I03: RootEntityGroupRelationship incompatibility description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4354.htm">Figure R.01b.I04: RootEntityGroupRelationship incompatibility illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4356.htm">Figure R.01b.I05: RootEntityGroupRelationship mutually exclusive description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4358.htm">Figure R.01b.I06: RootEntityGroupRelationship mutually exclusive illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4360.htm">Figure R.01b.I07: RootEntityGroupRelationship incompatibility description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4362.htm">Figure R.01b.I08: RootEntityGroupRelationship incompatibility illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4364.htm">Figure R.01b.I09: RootEntityGroupRelationship incompatibility description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4366.htm">Figure R.01b.I10: RootEntityGroupRelationship incompatibility illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4368.htm">Figure R.01b.I11: RootEntityGroupRelationship complex incompatibility description</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4370.htm">Figure R.01b.I12: RootEntityGroupRelationship complex incompatibility illustration</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4372.htm">Figure R.01c - RootEntityGroup Relationship with Expression</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4374.htm">Figure R.01c.I01: RootEntityGroupRelationship incompatibility</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4376.htm">Figure R.02 – View of the Entity Class Hierarchy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4378.htm">Figure R.03 - View of ManagedEntities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4380.htm">Figure R.04 - ManagementInformation and Methods for Obtaining Management Data</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4382.htm">Figure R.05 - View of the EntitySpecification Class Hierarchy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4384.htm">Figure R.06 - The EntitySpecification – Entity Pattern</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4386.htm">Figure R.07 - EntitySpecificationType Inheritance</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4388.htm">Figure R.08 - Interaction Between EntitySpecification and Entity Classes</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4390.htm">Figure R.09 - The Basics of Roles – An Example</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4392.htm">Figure R.10 - Associating EntityRoles with an Entity</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4394.htm">Figure R.11 - ManagementDomain</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4396.htm">Figure R.12 - ManagementInfo Class Hierarchy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4398.htm">Figure R.13 - ManagementMethodEntity Class Hierarchy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4400.htm">Figure R.14 - PartyIdentification Excerpt (taken from Party Diagrams)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4402.htm">Figure R.15 - Beginning of the Entity Identification ABE Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4404.htm">Figure R.16 - The Composite Pattern Applied to EntityIdentificationSpecification</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4406.htm">Figure EI.04 – EntityIdentificationSpecification Examples</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4408.htm">Figure R.17 - The EntityIdentificationSpecificationFormat Association Class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4410.htm">Figure R.18 - Identifying Entities Using an Associated EntitySpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4412.htm">Figure R.19 - Identifying Entities Using the RootEntityType Entity</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4414.htm">Figure R.20 - Use of an Entity Identification Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4416.htm">Figure R.21 - EntitySpecification Association With EntityIdentificationSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4418.htm">Figure R.22 - Entity and Entity Identification Example</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4420.htm">1. Customer Site Format</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4422.htm">2. Equipment Entity Identification Format</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4424.htm">Figure EI.11 – EntityIdentificationSpec Example</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4426.htm">Figure EI.12 – Additional EntityIdentification Examples</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4428.htm">Root Business Entities/Characteristic ABE Illustration</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4430.htm">Figure R.23 - CharacteristicSpecification and Values</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4432.htm">Figure R.24 - CharacteristicSpecification for RootEntity RootEntityType</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4434.htm">Figure R.25 - CharacteristicSpecification for Entity EntitySpecification</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4436.htm">Figure A 1 - Instances of valid color values</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4438.htm">Figure A 2 - EntitySpecCharUse and EntitySpecCharValueUse</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4440.htm">Figure A 3 – Instances of car body and car roof colors</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4442.htm">Figure A 4 - EntitySpecCharValueUseRelationship</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4444.htm">Figure A 5 – Creating “compatible” relationship instances</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4446.htm">Figure R.26 - Characteristic Value</a></li>
+<li><img src="../../../../../images/184.png" alt="Diagram"/> <a href="EA4448.htm">Figure R.27 - Characteristic Spec Instance  - Example 1</a></li>
+<li><img src="../../../../../images/184.png" alt="Diagram"/> <a href="EA4450.htm">Figure R.28 - Characteristic Spec Instance -  Example 2</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4452.htm">Figure R.29 - Content Characteristic Specs</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4454.htm">Figure R.30 - Updated Characteristic Use Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4456.htm">Figure R.31 - Characteristic Specs and Pricing</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4458.htm">Figure R.32 - Content Charging Offer Price</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4460.htm">Figure R.33 – Complex Content Charging Offer Price</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4462.htm">Figure R.34 – Content Charging Product Offer Example</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4464.htm">Figure R.35 – Characteristic Value and Pricing</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4466.htm">Figure R.36 – Content Charging Product Price</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4468.htm">Figure R.37 – Content Charging Usage Specification Example</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4470.htm">Figure R.38 - Entity Meta-Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4472.htm">Figure As.01a – Root Entity Instances and Associations</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4474.htm">Figure As.02a – Properties of an Association</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4476.htm">Figure R.39 - Association Specification Meta-Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4478.htm">Figure As.02b – Explicitly Modeled Association Example</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4480.htm">Figure As.02c – Association Specification Instances</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4482.htm">Figure R.40 - Association Instance Meta-Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4484.htm">Figure R.40 – Illustration 01 – Association Role Instances</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4486.htm">Figure R.41 - Association Class Specification Meta-Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4488.htm">Figure As.04a – UML Association Implementation Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4490.htm">Figure As.04b – Association Meta-Model Logical Data Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4492.htm">Figure As.04c Full Meta-Model Including Characteristics</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4494.htm">Figure As.04d – Association Meta-Model Physical Database</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4496.htm">Figure R.42 - View of Entity Specification Attachment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4498.htm">Figure R.43 - View of Entity Specification Action</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4500.htm">Figure R.44 - External System Capability</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4550.htm">Collection</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4551.htm">CommonObjectInfo</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4552.htm">Entity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4555.htm">EntityRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4556.htm">EntitySpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4557.htm">EntitySpecificationType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4558.htm">EntitySpecificationTypeRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4589.htm">ManagedEntity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4590.htm">ManagementDomain</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4591.htm">ManagementInfo</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4593.htm">Role</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4594.htm">RoleSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4596.htm">RootEntity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4597.htm">RootEntityRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4598.htm">RootEntityType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4599.htm">RootEntityTypeAction</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA4564.htm">Figure R.01a-I01.1</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA4565.htm">Figure R.01a-I01.1</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA4566.htm">Figure R.01a-I01.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4560.htm">Figure EI.04</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4561.htm">Figure EI.12</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4562.htm">Figure R.01a.I01.1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4563.htm">Figure R.01a.I01.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4567.htm">Figure R.01b.I01.1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4568.htm">Figure R.01b.I01.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4569.htm">Figure R.01b.I02.1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4570.htm">Figure R.01b.I02.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4571.htm">Figure R.01b.I03.1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4572.htm">Figure R.01b.I03.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4573.htm">Figure R.01b.I04</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4574.htm">Figure R.01b.I04.1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4575.htm">Figure R.01b.I05.1</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4576.htm">Figure R.01b.I05.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4577.htm">Figure R.01b.I06.2</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4579.htm">Figure R.28</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4582.htm">Figure R.29</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4583.htm">Figure R.32</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4584.htm">Figure R.33</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4585.htm">Figure R.34</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4586.htm">Figure R.36</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4587.htm">Figure R.37</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4588.htm">ImageAsset</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA4592.htm">R.01b.I06.1</a></li>
+<li><img src="../../../../../images/60.png" alt="Collaboration"/> <a href="EA4578.htm">Figure R.27 - Characteristic Spec Instance  - Example 1_Collaboration</a></li>
+<li><img src="../../../../../images/60.png" alt="Collaboration"/> <a href="EA4581.htm">Figure R.28 - Characteristic Spec Instance -  Example 2_Collaboration</a></li>
+<li><img src="../../../../../images/60.png" alt="Collaboration"/> <a href="EA4580.htm">Figure R.28 - Characteristic Spec Instance -  Example 2_Collaboration</a></li>
+<li><img src="../../../../../images/202.png" alt="Constraint"/> <a href="EA4600.htm">XOR</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4373.png" usemap="#EA4373" border="0" />
+
+<MAP NAME="EA4373">
+<area shape="rect" coords="394,145,638,253" href="./EA6/EA4668.htm" target="_self">
+<area shape="rect" coords="147,302,300,373" href="EA4596.htm" target="_self">
+<area shape="rect" coords="137,168,310,217" href="./EA6/EA4667.htm" target="_self">
+<area shape="rect" coords="139,10,307,72" href="./EA6/EA4665.htm" target="_self">
+<area shape="rect" coords="396,10,564,85" href="./EA6/EA4666.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure R.01c - RootEntityGroup Relationship with Expression diagram</div>
+	<div class="ObjectDetailsNotes">Another way of describing complex relationships between groups of RootEntitiy&#8217;s instances is to use expressions.&lt;br/&gt;In this case we use the sub-class of RootEntityGroupChoice to carry attributes usually carried by RootEntityGroupRelationship (min, max and default) and theRootEntityGroupMemeberExpression sub-class for defining the expression.&lt;br/&gt;Like this you can specify mathematical expressions composed of variables (represented by the members), operators and delimiters.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">8/29/2023 5:53:10 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{272BAA2D-1058-478c-8A65-DE5C786D51DF}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

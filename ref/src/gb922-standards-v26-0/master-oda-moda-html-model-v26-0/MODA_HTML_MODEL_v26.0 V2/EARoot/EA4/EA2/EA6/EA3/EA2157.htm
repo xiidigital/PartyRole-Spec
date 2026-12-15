@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure SO.23 - ServiceCharacteristicValue and ServiceSpecCharacteristicValue</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure SO.23 - ServiceCharacteristicValue and ServiceSpecCharacteristicValue </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2110.htm">Service Domain</a> / <a href="EA2179.htm">Service Specification ABE</a> / <a href="EA2157.htm">Figure SO.23 - ServiceCharacteristicValue and ServiceSpecCharacteristicValue</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2197.htm">Customer Facing Service Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2245.htm">Resource Facing Service Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2274.htm">Service Catalog ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2135.htm">Figure SO.03 - Subclassing ServiceSpecification (OLD SO.10)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2137.htm">Figure SO.04 - Simplified SID Product Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2139.htm">Figure SO.08 - Service Specifications and other Domains</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2141.htm">Figure SO.09 - VPNService – VPNServiceSpecification Example </a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2143.htm">Figure SO.11 - Modeling Stand-Alone and Aggregate ServiceSpecifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2145.htm">Figure SO.13 - Modeling the Versioning of a ServiceSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2147.htm">Figure SO.14 - The Concept of a ServiceSpecificationType</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2149.htm">Figure SO.17 - The Concept of ServiceSpecificationRoles (OLD SO.21)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2151.htm">Figure SO.18 - Interaction Between ServiceSpecRoles and ResourceSpecRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2153.htm">Figure SO.22 -The Concept of ServiceSpecCharacteristic</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2155.htm">Figure SO.22a - Service and Resource Characteristic Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2157.htm">Figure SO.23 - ServiceCharacteristicValue and ServiceSpecCharacteristicValue</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2159.htm">Figure SO.24 - Multiple Command Syntaxes and Programming Models</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2161.htm">Figure SO.25 - The Concept of a ServicePackage</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2163.htm">Figure SO.26 - Grouping Together CustomerFacingServiceSpecifications into a ServicePackage</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2165.htm">Figure SO.27 - ServicePackageSpecs and ServicePackages</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2167.htm">Figure SO.28 - Relationship Between ServiceBundleSpec and ServicePackageSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2169.htm">Figure SO.29 - ServiceBundles and ServiceBundleSpecifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2171.htm">Figure SO.30 - Summary Relationships Between ServicePackage and ServiceBundle</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2173.htm">Figure SO.31 - Resource Facing Service Specification Pattern</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2175.htm">Figure SO.32 - Usage Volume Service Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2177.htm">Figure SO.33 NetworkProductSpec / NetworkServiceSpec relationships</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2183.htm">ServiceSpecCharacteristic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2184.htm">ServiceSpecCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2185.htm">ServiceSpecCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2186.htm">ServiceSpecCharValueUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2187.htm">ServiceSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2188.htm">ServiceSpecificationRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2189.htm">ServiceSpecificationType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2190.htm">ServiceSpecRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2191.htm">ServiceSpecVersion</a></li>
+<li><img src="../../../../../images/202.png" alt="Constraint"/> <a href="EA2182.htm"></a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2158.png" usemap="#EA2158" border="0" />
+
+<MAP NAME="EA2158">
+<area shape="rect" coords="293,36,437,70" href="EA2185.htm" target="_self">
+<area shape="rect" coords="365,176,563,210" href="EA2184.htm" target="_self">
+<area shape="rect" coords="379,307,563,341" href="../EA4/EA2299.htm" target="_self">
+<area shape="rect" coords="588,39,755,73" href="EA2183.htm" target="_self">
+<area shape="rect" coords="384,427,563,461" href="../../EA5/EA4/EA1/EA1902.htm" target="_self">
+<area shape="rect" coords="10,173,145,268" href="../EA4/EA2298.htm" target="_self">
+<area shape="rect" coords="22,37,168,71" href="EA2187.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure SO.23 - ServiceCharacteristicValue and ServiceSpecCharacteristicValue diagram</div>
+	<div class="ObjectDetailsNotes">The purpose of the ServiceCharacteristicValue and ServiceSpecCharacteristicValue objects is to define how instances of these objects can be populated. Again, it was influenced from the earlier work done on similar Product objects. The ServiceCharacteristicValue and the ServiceSpecCharacteristicValue classes, shown in the following Figure define this concept.&lt;br/&gt;A ServiceSpecCharacteristicValue object is used to define a set of attribute values, each of which can be assigned to a corresponding attribute in a ServiceSpecCharacteristic object. This is represented by the ServiceSpecCharEnumeratedBy association. The values of the attributes in the ServiceSpecCharacteristicValue object describe the values of the attributes that a corresponding ServiceCharacteristicValue object can take on.&lt;br/&gt;Note that we have elected to use classes instead of OCL to model these constraints. Therefore classes can be used to create reusable &#8220;constraints&#8221;, which are in effect what the ServiceSpecCharacteristicValue are.&lt;br/&gt;The following Figure also shows how a ProductCharacteristicValue has been translated to a ServiceCharacteristicValue.&lt;br/&gt;For example, consider the definition of a VPNService, as previously shown in Figure SO.09. A set of ServiceSpecCharacteristicValue could, for example, be used to define the types of VPN that are being offered. A corresponding ServiceCharacteristicValue would then represent the salient features of a particular instance of a Service VPN.&#160;&#160;For example, a Service Provider may be constrained to offer either an MPLS or an Ipsec VPN (as opposed to other types) of VPNs. These would be examples of ServiceSpecCharacteristicValues. Similarly, perhaps the MPLS VPN could only support a defined upper limit of CE devices. This upper limit would be an example of a ServiceCharacteristicValue.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/24/2023 4:59:13 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{E520298B-E3BA-439f-933C-4DD813DB1A7F}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

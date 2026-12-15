@@ -1,0 +1,168 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure U.04 - Resource and Service Usage</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure U.04 - Resource and Service Usage </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5838.htm">Usage ABE</a> / <a href="EA5818.htm">Figure U.04 - Resource and Service Usage</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5852.htm">Usage Entity ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5860.htm">Usage Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA5848.htm">Usage Example Instances</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5872.htm">IP Detail Record ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5812.htm">Figure U.01 - Sub-class of Usage class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5814.htm">Figure U.02 - Usage Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5816.htm">Figure U.03 - Instance of Usage Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5818.htm">Figure U.04 - Resource and Service Usage</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5820.htm">Figure U.05 - Product Usage, Part 1</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5822.htm">Figure U.06 - Product Usage, Part 2</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5824.htm">Figure U.07 - Resource/Service/Product Usage - as classes that inherited from Usage class.</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5826.htm">Figure U.08 - Resource Service Product Usage - as different states of the same Usage class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5828.htm">Figure U.09 - IPDR Base Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5830.htm">Figure U.10 - Mapping IPDR base model to SID</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5832.htm">Figure U.11 - Mapping between the IPDR - SP model and the SID</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5834.htm">Figure U.12 - IPDR as a Subclass of Resource Usage</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5836.htm">Table. 1 - Modeling Approaches Advantages and Disadvantages</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5844.htm">Checklist1</a></li>
+<li><img src="../../../../../images/99.png" alt="UMLDiagram"/> <a href="EA5845.htm">Figure U.07 - Resource/Service/Product Usage - as classes that inherited from Usage class.</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5819.png" usemap="#EA5819" border="0" />
+
+<MAP NAME="EA5819">
+<area shape="rect" coords="471,10,645,38" href="../../EA6/EA7/EA1/EA2392.htm" target="_self">
+<area shape="rect" coords="754,107,899,135" href="../../EA6/EA3/EA2187.htm" target="_self">
+<area shape="rect" coords="766,298,887,326" href="../../EA6/EA4/EA2298.htm" target="_self">
+<area shape="rect" coords="478,296,603,324" href="../../EA6/EA7/EA2/EA2396.htm" target="_self">
+<area shape="rect" coords="256,10,436,38" href="../../EA7/EA6/EA2/EA3340.htm" target="_self">
+<area shape="rect" coords="10,99,154,127" href="../../EA7/EA2/EA2559.htm" target="_self">
+<area shape="rect" coords="29,296,135,324" href="../../EA7/EA3/EA2850.htm" target="_self">
+<area shape="rect" coords="300,296,430,324" href="../../EA7/EA6/EA1/EA3336.htm" target="_self">
+<area shape="rect" coords="402,191,516,219" href="./EA1/EA5854.htm" target="_self">
+<area shape="rect" coords="384,105,534,133" href="./EA2/EA5866.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure U.04 - Resource and Service Usage diagram</div>
+	<div class="ObjectDetailsNotes">A resource usage represents any usage of resources in its broadest meaning, for example a purchase or lease of a product realized by a resource. A service usage represents any usage of service in its broadest meaning, for example a purchase of a product realized/implemented by a service or a usage of a service that realizes a product. Classes that are used to model resource and service usages are subclasses of abstract usage classes as shown in the following Figure, the ResourceUsageSpec is a subclass of the UsageSpecification and represents a type of resource usage, while the ServiceUsageSpec represents a type of service usage. A typical source of resource or service usage is a mediation application. Other sources may be application servers and other applications (for example, an online shopping application) that are aware of the usage format and can generate usage directly without mediation.&lt;br/&gt;An example of the ServiceUsage class is a voice call that is characterized by:&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;An origination and a destination address (Who), typically complete information is available only for ProductUsage&lt;/li&gt;&lt;li&gt;A time of a day the call was connected and a duration of the call (When),&lt;/li&gt;&lt;li&gt;A call type and its details (What),&lt;/li&gt;&lt;li&gt;Connection locations of the call (Where) and&lt;/li&gt;&lt;li&gt;A cause of event recording (Why).&lt;/li&gt;&lt;/ul&gt;&lt;p/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/25/2024 6:48:11 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{35BF2260-2F59-4b81-A509-C3EA51A05507}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

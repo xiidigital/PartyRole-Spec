@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure C.16 - Customer Billing Statistic, Part 2</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure C.16 - Customer Billing Statistic, Part 2 </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA1254.htm">Customer Domain</a> / <a href="EA1510.htm">Customer Statistic ABE</a> / <a href="EA1508.htm">Figure C.16 - Customer Billing Statistic, Part 2</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1506.htm">Figure C.15 - Customer Billing Statistic, Part 1</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1508.htm">Figure C.16 - Customer Billing Statistic, Part 2</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1512.htm">ChurnRetentionStatistic</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA1509.png" usemap="#EA1509" border="0" />
+
+<MAP NAME="EA1509">
+<area shape="rect" coords="80,261,217,313" href="../../EA10/EA14/EA1/EA5855.htm" target="_self">
+<area shape="rect" coords="541,170,746,222" href="../EA5/EA1/EA1426.htm" target="_self">
+<area shape="rect" coords="556,307,705,353" href="../EA4/EA1410.htm" target="_self">
+<area shape="rect" coords="351,307,474,353" href="../../EA5/EA4/EA1/EA1901.htm" target="_self">
+<area shape="rect" coords="324,164,529,216" href="../EA5/EA1/EA1429.htm" target="_self">
+<area shape="rect" coords="63,164,316,216" href="../EA5/EA1/EA1425.htm" target="_self">
+<area shape="rect" coords="298,10,552,88" href="../EA5/EA1/EA1432.htm" target="_self">
+<area shape="rect" coords="146,342,323,420" href="../EA5/EA1/EA1433.htm" target="_self">
+<area shape="rect" coords="570,501,814,588" href="../EA5/EA1/EA1427.htm" target="_self">
+<area shape="rect" coords="312,499,549,588" href="../EA5/EA1/EA1430.htm" target="_self">
+<area shape="rect" coords="16,499,300,586" href="../EA5/EA1/EA1435.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure C.16 - Customer Billing Statistic, Part 2 diagram</div>
+	<div class="ObjectDetailsNotes">The CustomerBillingStatisticSpec is used to describe the statistic that needs to be collected. The UsageCharacteristicSumSpec describes the collection of usage characteristic statistic (for example, the total sum of the duration of voice calls in a month). Policy rules can be used to define, which statistic data are of the billing process interest, when they should be created and expired, how they should be calculated, and what actions should be triggered when statistic data meet certain conditions.&lt;br/&gt;CustomerBillingStatistic entity instances are typically created and updated during rating and billing process. Since a quantity represented by CustomerBillingStatistic changes over time corresponding Balance entities are used to track its history as shown in the figure below.&lt;br/&gt;For example, for a certain product a billing system may track total number of kilobytes transferred over GPRS connection per quarter. The total sum is recorded by a billing system and stored in an instance of UsageCharacteristicSum entity. When a certain volume is exceeded a DiscountProductPriceAlteration instance may be generated entitling customer to a certain discount.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/12/2024 7:48:27 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{7E8CCDC0-E79B-469d-A839-25A12684ACBA}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

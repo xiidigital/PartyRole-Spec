@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Work Order Management</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Work Order Management </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA11938.htm">Functional Framework</a> / <a href="../../EA12831.htm">Function</a> / <a href="../EA13892.htm">Resource Domain</a> / <a href="EA14145.htm">Work Order Management</a> / <a href="EA14143.htm">Work Order Management</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA14149.htm">Work Order Assignment and Plan</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA14155.htm">Work Order Establishment</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA14158.htm">Work Order Tracking and Business Value Development<br /></a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA14143.htm">Work Order Management</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA14144.png" usemap="#EA14144" border="0" />
+
+<MAP NAME="EA14144">
+<area shape="rect" coords="443,248,603,308" href="./EA3/EA14163.htm" target="_self">
+<area shape="rect" coords="606,185,766,245" href="./EA3/EA14162.htm" target="_self">
+<area shape="rect" coords="443,185,603,245" href="./EA3/EA14161.htm" target="_self">
+<area shape="rect" coords="606,122,766,182" href="./EA3/EA14160.htm" target="_self">
+<area shape="rect" coords="443,122,603,182" href="./EA3/EA14159.htm" target="_self">
+<area shape="rect" coords="233,386,393,446" href="./EA2/EA14157.htm" target="_self">
+<area shape="rect" coords="70,386,230,446" href="./EA2/EA14156.htm" target="_self">
+<area shape="rect" coords="70,247,230,307" href="./EA1/EA14154.htm" target="_self">
+<area shape="rect" coords="233,184,393,244" href="./EA1/EA14153.htm" target="_self">
+<area shape="rect" coords="70,184,230,244" href="./EA1/EA14150.htm" target="_self">
+<area shape="rect" coords="233,121,393,181" href="./EA1/EA14152.htm" target="_self">
+<area shape="rect" coords="70,121,230,181" href="./EA1/EA14151.htm" target="_self">
+<area shape="rect" coords="413,72,776,328" href="../../../EA1/EA6/EA12362.htm" target="_self">
+<area shape="rect" coords="40,336,403,466" href="../../../EA1/EA6/EA12361.htm" target="_self">
+<area shape="rect" coords="40,71,403,327" href="../../../EA1/EA6/EA12360.htm" target="_self">
+<area shape="rect" coords="10,10,796,481" href="EA14143.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Work Order Management diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/12/2023 3:06:42 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/15/2023 1:51:28 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{851E6F85-FC24-44a7-8CDE-84A0310B235C}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

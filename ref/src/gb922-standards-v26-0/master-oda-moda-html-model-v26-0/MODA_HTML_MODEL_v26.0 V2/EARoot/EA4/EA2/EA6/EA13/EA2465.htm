@@ -1,0 +1,150 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure SO.34 - Example of Ethernet Service CFS/RFS</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure SO.34 - Example of Ethernet Service CFS/RFS </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2110.htm">Service Domain</a> / <a href="EA2467.htm">TIP Service Management ABE</a> / <a href="EA2465.htm">Figure SO.34 - Example of Ethernet Service CFS/RFS</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2457.htm">Figure SO.31 TIP Service Management - Service Definition and Service Template</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2459.htm">Figure SO.32 TIP Service Management - Service Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2461.htm">Figure SO.33 TIP Service Management - Service Activation</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2463.htm">Figure SO.33a - TIP Service Management - CommonServiceInfo</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2465.htm">Figure SO.34 - Example of Ethernet Service CFS/RFS</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2469.htm">CommonServiceInfo</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2470.htm">SapSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2471.htm">ServiceAccessPoint</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2472.htm">ServiceDefinition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2473.htm">ServiceTemplate</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2466.png" usemap="#EA2466" border="0" />
+
+<MAP NAME="EA2466">
+<area shape="rect" coords="10,10,807,472" href="EA2468.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure SO.34 - Example of Ethernet Service CFS/RFS diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Ethernet Services Example&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The following example is based upon multiple service providers involved in the delivery of wholesale and retail services. The Network Service Provider (NSP) offers triple-play IP services to his residential customers, represented by an IP CFS. This CFS is instantiated over the Service Activation Interface (SAI). The NSP Service Management OSS decomposes the CFS into different resource facing service components that require management, one of them being the Ethernet Connectivity RFS (which may also be split into Ethernet access, and Ethernet Aggregation and Backhaul).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The NSP purchases both Ethernet Access and Aggregation &amp; Backhaul Products from the Broadband Ethernet Access (BEA) and Broadband Aggregation &amp; Backhaul (BAB) providers respectively; these are represented in the BEA/BAB domains as &#8220;products&#8221;. They are instantiated as Ethernet Access Line CFS and Ethernet Backhaul CFS over the BEA/BAB Service Activation Interfaces in their respective OSS/BSS domains. The BEA and BAB Service Management OSS decompose these CFS&#8217;s into resource facing services that get instantiated over Service Component Activation interfaces. As a result, the underlying resources to support the component RFS are provisioned. The BEA and the BAB notify the NSP that their respective services are available and operational.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/9/2022 2:53:28 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/17/2022 2:27:27 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{08823369-060E-410d-8077-E7552F1A635F}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

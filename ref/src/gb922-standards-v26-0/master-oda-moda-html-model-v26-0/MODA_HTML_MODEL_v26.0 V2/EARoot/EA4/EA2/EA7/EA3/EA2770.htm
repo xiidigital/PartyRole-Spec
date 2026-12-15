@@ -1,0 +1,217 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA2836.htm">Resource ABE</a> / <a href="EA2770.htm">Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2861.htm">Compound Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2884.htm">Computing and Software Addendum Figures</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2928.htm">Logical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA3159.htm">Physical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA3262.htm">TIP Resource ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2740.htm">Figure LR.04 - Resource specialization and inheritance</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2742.htm">Figure LR.05 - Relationship between Resource and Product</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2744.htm">Figure LR.06 - Concept of CustomerFacingServices vs. ResourceFacingServices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2746.htm">Figure LR.07 - Relationship between Product, Service and Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2748.htm">Figure LR.08 - Principal Subclasses of LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2750.htm">Figure LR.14 - A Simple (but Bad) Approach to Modeling Types of Devices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2752.htm">Figure LR.15 - Using Roles to Represent Device Functionality</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2754.htm">Figure LR.16 - ResourceRole – A Starting Point</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2756.htm">Figure LR.16-I01 - Illustration – A Simple 2547bis MPLS VPN</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2758.htm">Figure LR.16a - Different Types of ResourceRoles (OLD LR50)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2760.htm">Figure LR.17 - Managing ResourceRoles Using PartyRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2762.htm">Figure LR.29 - Overview of the Top-Level Protocol Classes</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2764.htm">Figure LR.30 - Protocol Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2766.htm">Figure LR.31 - CompoundResource, ResourceCollection, and ResourceElement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2768.htm">Figure LR.32 - Example Instance Implementation of a CompoundResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2770.htm">Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2772.htm">Figure LR.64 - Interaction between PartyRole and LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2774.htm">Figure LR.66 - Interaction between Resource and Place</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2776.htm">Figure PR.02 - (PR.04, PR.05) - Different Aspects of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2778.htm">Figure PR.03 - Relating the Physical and Logical Aspects of a Device to Each Other</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2780.htm">Figure PR.04 - The Makeup of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2782.htm">Figure PR.05 - The Concept of “Holding” Hardware - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2784.htm">Figure PR.06 - Our Simple Example Router - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2786.htm">Figure PR.09 -The Concept of a DeviceRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2788.htm">Figure PR.10 - Attributes of a PhysicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2790.htm">Figure PR.11 - The Relationship Between PhysicalResource and PhysicalResourceSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2792.htm">Figure PR.12 - Specifying the PhysicalDevice and Hardware Classes in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2794.htm">Figure PR.13 - Hardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2796.htm">Figure PR.14 - PhysicalConnector</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2798.htm">Figure PR.15 - ManagedHardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2800.htm">Figure PR.16 - PhysicalPort in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2802.htm">Figure PR.17 - PhysicalContainer in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2804.htm">Figure PR.18 - PhysicalDeviceRole and HardwareRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2806.htm">Figure PR.19 - Examples of PhysicalDeviceRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2808.htm">Figure PR.20 - Specifying Different Types of EquipmentHolders</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2810.htm">Figure PR.21 - HolderAtomic in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2812.htm">Figure PR.22 - HolderComposite in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2814.htm">Figure PR.23 - AdapterRoles and HolderRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2816.htm">Figure PR.24 - Equipment in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2818.htm">Figure PR.25 - Relating PhysicalPorts to Cards and Chassis</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2820.htm">Figure PR.26 - Types of Cards</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2822.htm">Figure PR.27 - Exemplary Subclasses of AuxiliaryComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2824.htm">Figure PR.28 - Example Subclasses of PhysicalComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2826.htm">Figure PR.29 - Overview of Party and PartyRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2828.htm">Figure PR.30 - Representing Administering and Owning a Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2830.htm">Figure PR.31 - Representing the Physical Location of Physical Objects</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2832.htm">Figure RF.01 -ResourceFunction and related Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2834.htm">Figure RF.02 - ResourceFunction inheritance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2848.htm">AdministerResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2849.htm">OwnsResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2850.htm">Resource</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2851.htm">ResourceCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2852.htm">ResourceRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2853.htm">ResourceRole</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2771.png" usemap="#EA2771" border="0" />
+
+<MAP NAME="EA2771">
+<area shape="rect" coords="344,245,523,275" href="./EA3/EA5/EA2/EA3040.htm" target="_self">
+<area shape="rect" coords="950,163,1064,234" href="EA2847.htm" target="_self">
+<area shape="rect" coords="655,239,810,269" href="./EA3/EA5/EA2/EA3035.htm" target="_self">
+<area shape="rect" coords="483,133,671,163" href="../../EA10/EA2/EA4589.htm" target="_self">
+<area shape="rect" coords="143,133,328,163" href="./EA3/EA5/EA2/EA3036.htm" target="_self">
+<area shape="rect" coords="823,133,939,163" href="../../EA10/EA2/EA4591.htm" target="_self">
+<area shape="rect" coords="800,443,934,473" href="./EA3/EA5/EA8/EA3068.htm" target="_self">
+<area shape="rect" coords="563,362,721,392" href="./EA3/EA5/EA7/EA3064.htm" target="_self">
+<area shape="rect" coords="186,454,326,484" href="./EA3/EA5/EA2/EA3037.htm" target="_self">
+<area shape="rect" coords="136,381,233,411" href="./EA3/EA5/EA2/EA3041.htm" target="_self">
+<area shape="rect" coords="52,440,175,470" href="./EA3/EA5/EA2/EA3039.htm" target="_self">
+<area shape="rect" coords="56,538,172,568" href="./EA3/EA5/EA2/EA3038.htm" target="_self">
+<area shape="rect" coords="10,388,96,418" href="./EA3/EA5/EA2/EA3034.htm" target="_self">
+<area shape="rect" coords="897,362,994,392" href="./EA3/EA5/EA6/EA3060.htm" target="_self">
+<area shape="rect" coords="960,443,1073,473" href="./EA3/EA5/EA3/EA3045.htm" target="_self">
+<area shape="rect" coords="730,362,850,392" href="./EA3/EA5/EA1/EA3030.htm" target="_self">
+<area shape="rect" coords="491,440,646,470" href="./EA3/EA5/EA5/EA3053.htm" target="_self">
+<area shape="rect" coords="403,362,519,392" href="./EA3/EA5/EA4/EA3049.htm" target="_self">
+<area shape="rect" coords="538,10,635,62" href="../../EA10/EA2/EA4552.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity diagram</div>
+	<div class="ObjectDetailsNotes">If we are to manage and control ManagedEntities, then we need two additional things: (1) a means to manage ManagedEntities, and (2) a means to represent management information. These concepts are shown in the Figure below.&lt;br/&gt;A ManagedEntity is an abstract base class that is used to represent entities in a managed environment that have the following semantics in common: (1) a PartyRole owns or is otherwise responsible for them, (2) management of the entity is critical for providing a service and/or maintaining the environment, and (3) the entity is &#8220;important&#8221; from a management point-of-view. Thus, ManagedEntity is the base class for representing manageable parts of a Product (such as PhysicalResources and CustomerFacingServices).&lt;br/&gt;ManagementInfo is an abstract base class that is used to represent management information obtained from one or more managed entities in a managed environment. Specifically, in the process of managing an entity, information of various forms is created. A ManagementInfo entity represents different types of management information that describes the state of a particular Resource or Service. A Finite State Machine management model is used to represent the lifecycle of a managed entity. This class represents one state of that Finite State Machine. Note that the Finite State Machine is derived from the UML Metamodel State Machine metaclass.&lt;br/&gt;ManagementMethodEntity is an abstract base class for representing the different types of management methods that can be used to gather a particular type of management information. For example, this enables configuration setting classes to be defined as using CLI, while configuration monitoring classes could be defined as using a different method, such as SNMP. The subclasses of ManagementMethodEntity are system concepts and are shown for illustrative purposes only.&lt;br/&gt;Thus, ManagementMethodEntities can be defined to produce specific types of ManagementInfo for a particular ManagedEntity. This is done through the use of three relationships that tie these concepts together. The SupportedMgmtMethods aggregation defines the set of different management methods that can be used to manage and control a particular ManagedEntity. The DescribedByManagementInfo aggregation is used to define the different types of management information that a particular ManagedEntity can produce. Finally, the MgmtInfoObtainedBy association defines which set of ManagementMethodEntities were used to obtain a particular type of management data.&lt;br/&gt;There are four primary subclasses of ManagementMethodEntity &#8211; CLIMethod, SNMPMethod, TL1Method, and ProprietaryMethod. (These are not inclusive, but rather representative, of the most popular methods of managing Resources and Services that are currently available.) CLIMethod is an abstract base class for using a device-specific CLI to obtain management information. Similarly, the SNMPMethod, TL1Method, and ProprietaryMethod entities are abstract base classes for using device-specific SNMP, TL1, and proprietary methods to obtain management method. RMONMethod uses SNMP, and thus is a subclass of SNMPMethod.&lt;br/&gt;It should be noted that these are all abstract base classes. While there are standard objects defined for SNMP, RMON, and TL1, the majority of information obtained using these approaches (with the possible exception of TL1) comes in the form of proprietary objects. In addition, CLI is essentially proprietary, so no standard exists to define information obtainable from CLI.&lt;br/&gt;The nine subclasses of ManagementInfo are also exemplary in nature and are not meant to be all-inclusive.&lt;br/&gt;ResourceStateInfo is an abstract base class for representing different types of management information that describes the state of a particular Resource. A Finite State Machine management model is used to represent the lifecycle of a managed entity. This class represents one state of that Finite State Machine. (Note that the Finite State Machine is derived from the UML Metamodel State Machine metaclass.) Subclasses of this class include classes to represent Faults, Outages, Alarms, the usage of this Resource, and its current operational state.&lt;br/&gt;ResourceStatisticalInfo is an abstract base class for representing different types of statistical information that describes the state of a particular Resource or set of Resources (or a particular Service or set of Services). Subclasses of this class represent domain-specific information, including:&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	specific LogicalResource statistics, such as those for a DeviceInterface (e.g., number of packets dropped)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	specific PhysicalResource statistics, such as a fiber cut&lt;br/&gt;ServiceStateInfo is an abstract base class for representing different types of management information that describes the state of a particular Service. This can be a CustomerFacingService or a ResourceFacingService. As with a ResourceStateInfo, this represents the lifecycle of a Service as one state of the Finite State Machine.&lt;br/&gt;ServiceStatisticalInfo is an abstract base class for representing different types of statistical information that describes the state of a particular Resource or set of Resources (or a particular Service or set of Services). Subclasses of this class represent domain-specific information, including:&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	generic Service statistics (e.g., uptime and current status)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	specific Service statistics (e.g., number of SLA violations, current QoS data, etc.)&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	generic Customer statistics (e.g., number of Customers using a particular network, number of Subscribers and their subscription levels)&lt;br/&gt;The remaining five entities are generic in nature and apply to Resources and Services.&lt;br/&gt;AccountingInfo is the base class for defining how accounting is performed for a particular ManagedEntity. AccountingInfo keeps track of how a Resource or Service is being used (both quantity as well as by which PartyRole). Accounting is associated with a particular Resource or Service using the DescribedByMgmtInfo aggregation. Subclasses of the Accounting class define the detailed characteristics and behavior of how accounting is performed. Accounting is implemented by associating the parent of this class, ManagementInfo, with the appropriate ManagementMethodEntity class through a combination of the DescribedByMgmtInfo and the MgmtInfoObtainedBy aggregation.&lt;br/&gt;PerformanceInfo is the base class for all performance monitoring classes. Resource Performance is the act of collecting, correlating, consolidating, and validating various performance statistics and other operational characteristics of PhysicalResource, LogicalResource, CompoundResource, and Network entities. Service Performance is similar, except that it applies to CustomerFacingServices and ResourceFacingServices. Both of these entities also include specific subclasses for conducting network performance assessment against planned goals, performs various aspects of trend analysis, including error rate and cause analysis and Resource degradation. Different types of performance indicators are associated with a particular Resource or Service using the DescribedByMgmtInfo aggregation. Performance information Subclasses of this class defines the detailed characteristics and behavior of this class. Performance monitors are reported by associating the parent of this class, ManagementInfo, with the ManagementMethodEntity class through a combination of the DescribedByMgmtInfo and the MgmtInfoObtainedBy aggregation.&lt;br/&gt;SecurityInfo is the base class for all security classes. Different types of security settings and semantics are associated with a particular Resource or Service using the DescribedByMgmtInfo aggregation. Subclasses of this class define the detailed characteristics and behavior of this class. Examples of security subclasses include AuthenticationEntity, AuthorizationEntity, and AuditingEntity. Security settings are implemented and reported on by associating the parent of this class, ManagementInfo, with the ManagementMethodEntity class through a combination of the DescribedByMgmtInfo and the MgmtInfoObtainedBy aggregation.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/3/2023 6:20:42 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{D8C6BE23-1C62-41dd-A5AD-76964672F4F8}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

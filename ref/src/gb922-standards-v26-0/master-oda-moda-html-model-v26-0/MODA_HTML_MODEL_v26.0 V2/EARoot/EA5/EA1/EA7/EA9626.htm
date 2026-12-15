@@ -1,0 +1,163 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Business Partner Interaction Management</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Business Partner Interaction Management </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA7369.htm">Business Process Framework</a> / <a href="../EA7378.htm">Process</a> / <a href="EA9708.htm">Business Partner Domain</a> / <a href="EA9716.htm">Business Partner Interaction Management</a> / <a href="EA9626.htm">Business Partner Interaction Management</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA9626.htm">Business Partner Interaction Management</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10007.htm">Log Business Partner Interaction</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10008.htm">Notify Business Partner</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10009.htm">Track and Manage Business Partner Interaction</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10010.htm">Handle Business Partner Interaction (Including Self Service)</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10011.htm">Analyze & Report Business Partner Interactions</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10012.htm">Mediate & Orchestrate Business Partner Interactions</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10013.htm">Login Business Partner</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA9627.png" usemap="#EA9627" border="0" />
+
+<MAP NAME="EA9627">
+<area shape="rect" coords="220,211,347,266" href="EA10121.htm" target="_self">
+<area shape="rect" coords="185,364,335,435" href="EA9950.htm" target="_self">
+<area shape="rect" coords="344,359,494,430" href="EA9949.htm" target="_self">
+<area shape="rect" coords="28,364,178,435" href="EA9948.htm" target="_self">
+<area shape="rect" coords="180,60,330,120" href="EA10093.htm" target="_self">
+<area shape="rect" coords="20,60,170,120" href="EA10092.htm" target="_self">
+<area shape="rect" coords="54,211,204,271" href="EA10120.htm" target="_self">
+<area shape="rect" coords="372,208,522,268" href="EA10122.htm" target="_self">
+<area shape="rect" coords="738,211,888,271" href="EA9915.htm" target="_self">
+<area shape="rect" coords="578,211,728,271" href="EA9914.htm" target="_self">
+<area shape="rect" coords="574,10,1119,140" href="EA10009.htm" target="_self">
+<area shape="rect" coords="568,317,1113,447" href="EA10008.htm" target="_self">
+<area shape="rect" coords="10,310,555,440" href="EA10012.htm" target="_self">
+<area shape="rect" coords="261,471,806,601" href="EA10013.htm" target="_self">
+<area shape="rect" coords="10,10,555,140" href="EA10007.htm" target="_self">
+<area shape="rect" coords="10,160,555,290" href="EA10010.htm" target="_self">
+<area shape="rect" coords="568,161,1113,291" href="EA10011.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Business Partner Interaction Management diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">7/4/2022 2:02:34 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">11/27/2022 3:01:06 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Avi Talmor</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">24.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{30BDFBCF-42F7-4e89-87FB-59D1E888F1F6}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

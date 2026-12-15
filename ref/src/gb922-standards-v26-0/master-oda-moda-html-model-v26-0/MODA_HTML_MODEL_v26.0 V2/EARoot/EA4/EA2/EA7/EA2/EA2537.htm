@@ -1,0 +1,189 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Res.12 - Use of Resource Function in Information Framework Models (OLD RS.02)</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Res.12 - Use of Resource Function in Information Framework Models (OLD RS.02) </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA2543.htm">Resource Specification ABE</a> / <a href="EA2537.htm">Figure Res.12 - Use of Resource Function in Information Framework Models (OLD RS.02)</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2606.htm">The Firewall Example</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2628.htm">CompoundResource Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2633.htm">Logical Resource Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA2721.htm">PhysicalResource Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA2735.htm">Resource Catalog ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2499.htm">Figure Res.01 - Resource Specification hierarchy (OLD LR.52)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2501.htm">Figure Res.01a - Resources and ResourceSpecifications (OLD LR.10 simplfied)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2503.htm">Figure Res.01b - Resource Catalog Entities and Associations (COPY of Cat.06 from Common)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2505.htm">Figure Res.02 - Interaction between ProductSpecification and ResourceSpecification (OLD LR.65)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2507.htm">Figure Res.03 - Resources and ResourceSpecifications (OLD RS.01)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2509.htm">Figure Res.04 - Concept of ResourceSpecVersions (OLD LR.12)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2511.htm">Figure Res.05 - Concept of ResourceSpecificationTypes (OLD LR.13)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2513.htm">Figure Res.06 - Extending Roles to Include CompoundResourceRoles (OLD LR.53 & RL.50)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2515.htm">Figure Res.07 - ResourceCharacteristics and ResourceSpecCharacteristics (OLD LR.18)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2517.htm">Figure Res.08 - ResourceCharacteristicValues and ResourceSpecCharacteristicValues (OLD LR.19)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2519.htm">Figure Res.09 - Resource Number - Number Specification (OLD RN.01)</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2521.htm">Figure Res.10t -  Introduction - Traditional Style</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2523.htm">Figure Res.10c -  Introduction - Cloud Style</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2525.htm">Figure Res.10 - Resource Specification Inheritance Context</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2527.htm">Figure Res.10 – Illustration I01. External View of vCDN as an Atomic ResourceFunction</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2529.htm">Figure Res.10 – Illustration I02 vCDN Internal Composed Resource Function View</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2531.htm">Figure Res.10 – Illustration I03 Composed Resource Function Notation for Detailed Examples</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2533.htm">Figure Res.10 – Illustration I04 TR255B Firewall example use of ResourceFunction</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2535.htm">Figure Res.11 - ResourceFunctionSpec ProvidedBy relationships (OLD RS.04)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2537.htm">Figure Res.12 - Use of Resource Function in Information Framework Models (OLD RS.02)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2539.htm">Figure Res.13 - Resource Function Spec inheritance (OLD RS.03)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2541.htm">Figure Res.14 - Additional Capacity considerations (OLD RS.05)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2554.htm">ResourceRoleSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2555.htm">ResourceSpecCharacteristic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2556.htm">ResourceSpecCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2557.htm">ResourceSpecCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2558.htm">ResourceSpecCharValueUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2559.htm">ResourceSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2560.htm">ResourceSpecificationPerfRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2561.htm">ResourceSpecificationRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2562.htm">ResourceSpecificationType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2563.htm">ResourceSpecVersion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2564.htm">ResourceSpecVersionDetails</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA2553.htm">ImageAsset</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2538.png" usemap="#EA2538" border="0" />
+
+<MAP NAME="EA2538">
+<area shape="rect" coords="469,282,624,334" href="./EA3/EA4/EA2/EA2714.htm" target="_self">
+<area shape="rect" coords="197,425,384,477" href="./EA4/EA2722.htm" target="_self">
+<area shape="rect" coords="678,213,856,281" href="./EA3/EA4/EA2/EA2718.htm" target="_self">
+<area shape="rect" coords="23,523,197,575" href="./EA4/EA2724.htm" target="_self">
+<area shape="rect" coords="806,5,1030,145" href="../EA3/EA3/EA3/EA1/EA2999.htm" target="_self">
+<area shape="rect" coords="859,161,1075,213" href="../EA3/EA4/EA3172.htm" target="_self">
+<area shape="rect" coords="847,334,1086,386" href="./EA3/EA4/EA2/EA2715.htm" target="_self">
+<area shape="rect" coords="405,41,606,93" href="./EA2/EA2630.htm" target="_self">
+<area shape="rect" coords="480,377,660,429" href="./EA3/EA4/EA2/EA2717.htm" target="_self">
+<area shape="rect" coords="191,297,358,349" href="./EA3/EA2635.htm" target="_self">
+<area shape="rect" coords="12,150,412,202" href="./EA3/EA2640.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Res.12 - Use of Resource Function in Information Framework Models (OLD RS.02) diagram</div>
+	<div class="ObjectDetailsNotes">A ResourceFunctionSpec specifies a function as a behavior to transform inputs of any nature into outputs of any nature independently from the way it is provided. It is typically created by a function designer who may not have specific knowledge on deployment architecture (for example using English text explanations with diagrams, like RFC standards, or preferably a machine interpretable language).&lt;br/&gt;The realization/deployment of a ResourceFunctionSpec may be achieved by different ways; either SoftwareSpecification, PhysicalBlackBoxSpec or SoftBlackBoxSpecification.&lt;br/&gt;Examples: manually or automated by software or hardware implementing algorithms etc.&#8230; without any impact on the definition of the functions itself.&lt;br/&gt;A SoftwareSpecification specifies properties or associated information that characterizes a software, such as:&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	the release number, the status of the release, license conditions&#8230;&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	hosting platform requirements such as OS, disk and memory space&#8230;&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	input and output configuration and requirements&lt;br/&gt;and includes all files required for deployment and installation such as installation manager.&lt;br/&gt;&lt;br/&gt;SoftBlackBoxSpec is a box with embedded software in it and PhysicalBlackBoxSpec is a box with any other internal mechanism realizing the function.&lt;br/&gt;A SoftConnectionPointSpec, resp. an ElectronicConnectionPointSpec are realization of Connection Points either as software Programming Interfaces (API) or as Electronic interface (signal processing).&lt;br/&gt;HostingPlatformRequirementSpec is used to represent the requirements that must be fulfilled by the platform that will run the software described in the SoftwareSpecification. These dependencies might include software libraries and packages as well as computing and network resources like CPU and memory.&lt;br/&gt;The derived association /SoftwareSpecificatonRequires is used to document the set of requirements of a platform which can host the concerned software.&lt;br/&gt;A SofwareSupportPackage represents the package acquired by a consumer from a software vendor. It can be materialized as one or several files (data) downloaded online or copied on a physical support. It contains all files required for deployment and installation such as installation manager and at minimum, one of the files constitutes the set of machine readable instructions that will be executed automatically after it is installed.&lt;br/&gt;An InstalledSoftware (renaming the Software concept from previous releases) consists of encoded information or computer instructions deployed on a machine such that it can be executed. An InstalledSoftware is a SoftwareSpecification deployed using the SoftwareSupportPackage and HostingPlatformRequirements.&lt;br/&gt;Each InstalledSoftware specifies their input and output respectively with SoftConnectionPoints.&#160;&#160;&lt;br/&gt;The attributes shown for InstalledSoftware should be contained in a SoftwareSpecification entity, because their values don&#8217;t change from one instance of the same &#8220;type&#8221; of Software to another.&#160;&#160;Also, the association to Language should be moved to a SoftwareSpecification entity.&#160;&#160;The Language(s) supported by instances of the same &#8220;type&#8221; of Software don&#8217;t change from one instance to another.&#160;&#160;Additionally, the 1.* association should be changed to a * since an instance of Language does not have to be associated with an instance of Software or a SoftwareSpecification.&lt;br/&gt;&lt;i&gt;Note: the Software entity has been renamed InstalledSoftware in SID 17.0.&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;A ConfigurationFeatureSpec is a type of EntitySpecification.&lt;br/&gt;It is used to expose one or several ResourceFunctionSpecs to a consumer in such a way that it is easier to configure these RFSpecs from a consumer view point, at the deployment stage (intend based deployment as opposed to detailed based deployment).&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	Some ConfigurationFeatureSpec may be mandatory while others can be selected or not by the consumer (for a given instantiation).&lt;br/&gt;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#8226;	ConfigurationFeatureSpec may have characteristics which are settable by the consumer (at instantiation time and/or during the lifetime of the ResourceFunction).&lt;br/&gt;The following diagram represents the main Business Entities related to ResourceFunctionSpec and their relationships:&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">1/21/2023 6:23:11 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{CF4E06ED-A09D-4c64-B562-DD7FFD3E647B}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

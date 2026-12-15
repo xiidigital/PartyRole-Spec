@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Tpgy.04 - Topology example - Query for paths between core routers</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Tpgy.04 - Topology example - Query for paths between core routers </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA6415.htm">Topology ABE</a> / <a href="EA6401.htm">Figure Tpgy.04 - Topology example - Query for paths between core routers</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA6440.htm">Topology Example Elements</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6395.htm">Figure Tpgy.01 - Topology Graph Hierachy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6397.htm">Figure Tpgy.02 - Mathematical Graph Representation of Topology</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6399.htm">Figure Tpgy.03 - Topology Example- Data Center and Routers</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6401.htm">Figure Tpgy.04 - Topology example - Query for paths between core routers</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6403.htm">Figure Tpgy.05  - Topology Example  Connectivity Patterns</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6405.htm">Figure Tpgy.06 -Topology ABE -  Support for virtualization /virtual resources</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6407.htm">Figure Tpgy.07 - Topoogy ABE - Support for decision intelligence in Hyperloops Catalys</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6409.htm">Figure Tpgy.08 Topology Specification Entity Relationships</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6411.htm">Figure Tpgy.09 Topology ABE Specfications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6413.htm">Figure Tpgy.10 Topology ABE Specifications  Follows Entity - Entity Specfication pattern </a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6424.htm">AdjacencyGraph</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6425.htm">ConnectivityGraph</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6426.htm">DirectedEdge</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6427.htm">DirectedEdgeSpecfication </a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6428.htm">Graph</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6429.htm">GraphSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6431.htm">KnowledgeGraph</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6448.htm">Vertex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6449.htm">VertexSpecification</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6430.htm">ImageAsset</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6432.htm">Open Cypher Neo4j example.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6441.htm">TPGY.06_Image1QueryPathsBetweenDataCenters.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6442.htm">TPGY.06_Image1QueryPathsBetweenDataCenters.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6443.htm">Tpgy07Img1.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6444.htm">Tpgy07Img2.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6445.htm">Tpgy07Img3.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6446.htm">Tpgy08Img1.png</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA6447.htm">Tpgy09Img1.png</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA6402.png" usemap="#EA6402" border="0" />
+
+<MAP NAME="EA6402">
+<area shape="rect" coords="10,8,541,295" href="EA6442.htm" target="_self">
+<area shape="rect" coords="62,328,516,377" href="EA6439.htm" target="_self">
+<area shape="rect" coords="625,327,740,382" href="EA6423.htm" target="_self">
+<area shape="rect" coords="620,514,735,569" href="EA6422.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Tpgy.04 - Topology example - Query for paths between core routers diagram</div>
+	<div class="ObjectDetailsNotes">Based on example in Tpgy.05&lt;br/&gt;This case shows graph queries can filter the overall graph into graph views for specific operational purposes, in this case to establish resilience of links between core routers.&lt;br/&gt;More modern language would describe this as a query on a Digital Twin of the network assets.&lt;br/&gt;&lt;b&gt;Open Cypher &lt;/b&gt;&lt;br/&gt;Uses Open Cypher Create code in TPGY.06&lt;br/&gt;Query Code:&lt;br/&gt;&lt;font color=&quot;#6a9955&quot;&gt;//Core and interfaces&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#c586c0&quot;&gt;MATCH&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt; &lt;/font&gt;&lt;font color=&quot;#9cdcfe&quot;&gt;p&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt;= (&lt;/font&gt;&lt;font color=&quot;#9cdcfe&quot;&gt;n&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt;:&lt;/font&gt;&lt;font color=&quot;#4ec9b0&quot;&gt;CoreRouter&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt;) - [:&lt;/font&gt;&lt;font color=&quot;#4ec9b0&quot;&gt;CONTAINS_INTERFACE&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt;*..&lt;/font&gt;&lt;font color=&quot;#b5cea8&quot;&gt;5&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt; ] - (&lt;/font&gt;&lt;font color=&quot;#9cdcfe&quot;&gt;m&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt;)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#c586c0&quot;&gt;RETURN&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt; &lt;/font&gt;&lt;font color=&quot;#9cdcfe&quot;&gt;n&lt;/font&gt;&lt;font color=&quot;#d4d4d4&quot;&gt;, &lt;/font&gt;&lt;font color=&quot;#9cdcfe&quot;&gt;p&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">10/31/2023 10:49:52 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">2/13/2024 8:14:25 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{32CB44EB-7409-4abf-9E58-99991E1A14FE}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

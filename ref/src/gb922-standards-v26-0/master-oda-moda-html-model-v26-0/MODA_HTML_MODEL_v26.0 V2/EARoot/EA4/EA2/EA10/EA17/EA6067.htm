@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure I.04 - IntentHandler State Machine</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure I.04 - IntentHandler State Machine </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA6069.htm">Intent ABE</a> / <a href="EA6067.htm">Figure I.04 - IntentHandler State Machine</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6061.htm">Figure I.01 - Intent ABE</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6063.htm">Figure I.02 - Intent Example One</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6065.htm">Figure I.03 - Intent Example Two</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA6067.htm">Figure I.04 - IntentHandler State Machine</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6076.htm">Intent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6077.htm">IntentReport</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6072.htm">Intent Example 1: Intent</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6073.htm">Intent Report 1: IntentReport</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6074.htm">reportSOE: IntentReport</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6075.htm">SliceOptimizationExample: Intent</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA6068.png" usemap="#EA6068" border="0" />
+
+<MAP NAME="EA6068">
+<area shape="rect" coords="357,192,477,252" href="EA6080.htm" target="_self">
+<area shape="rect" coords="569,64,689,124" href="EA6082.htm" target="_self">
+<area shape="rect" coords="350,64,470,124" href="EA6079.htm" target="_self">
+<area shape="rect" coords="116,68,236,128" href="EA6083.htm" target="_self">
+<area shape="rect" coords="669,249,689,269" href="EA6081.htm" target="_self">
+<area shape="rect" coords="10,172,30,192" href="EA6084.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure I.04 - IntentHandler State Machine diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#1a2746&quot;&gt;We introduce the state machine as a consistent communication about handling state and progress with the intent owner. The intent handler maintains state information individual for each intent. The following states within the intent handler are defined:&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Received&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#1a2746&quot;&gt;&lt;br/&gt;This is the initial handling state of an intent when it is received by an intent handler. This state is valid only before the intent handler can send a first report to the owner. The first report would either accept or reject the intent. If it is rejected, the state machine transitions to the state &quot;Finalizing&quot; and ends after all needed cleanup is done. The intent is not handled and no further actions about it are taken by the handler.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Compliant&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#1a2746&quot;&gt;&lt;br/&gt;All expectations of the intent are met according to the current state of the system determined by measurements and analytics.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Degraded&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#1a2746&quot;&gt;&lt;br/&gt;The intent handling is in this state if any of the expectations from the intent is not met.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#ff0000&quot;&gt;&lt;b&gt;Finalizing&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#1a2746&quot;&gt;&lt;br/&gt;The removal of the intent was ordered and the intent handler has stopped considering the intent in operation. The intent handler is doing final clean-up actions before ending the state machine.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#1a2746&quot;&gt;The operation decisions and actions of the intent handler try to transition the intent handling state into &quot;compliant&quot; and keep it there until the intent is removed. External factors, such as resource shortage, user actions or errors of any kind can lead to the intent to become degraded. If this is happening the intent handler would immediately start to plan corrective actions trying to actively transition the system back into a compliant state.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/2/2022 9:21:36 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/3/2022 7:09:28 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{46F9EF79-D24B-4a05-95F8-74CD00DAC186}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

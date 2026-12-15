@@ -1,0 +1,175 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure An.06 - AnomalyGrouping Characteristics & Entity Associations</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure An.06 - AnomalyGrouping Characteristics & Entity Associations </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5963.htm">Anomaly ABE</a> / <a href="EA5943.htm">Figure An.06 - AnomalyGrouping Characteristics & Entity Associations</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5971.htm">Anomaly Entity ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA6010.htm">Anomaly Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA6039.htm">Anomaly Management Plan ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA5967.htm">Anomaly Example Instances</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA5968.htm">Anomaly Mindmap Elements</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5933.htm">Figure An.01 - Anomaly Management Basic Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5935.htm">Figure An.02 - Anomaly Management Entity Relationship With Other SID Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5937.htm">Figure An.03 - Anomaly Management Entity Details</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5939.htm">Figure An.04 - Anomaly Management Entity Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5941.htm">Figure An.05 - Anomaly Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5943.htm">Figure An.06 - AnomalyGrouping Characteristics & Entity Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5945.htm">Figure An.07 - Anomaly Category Characteristics & Entity Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5947.htm">Figure An.08 - Anomaly Indicator Entity Associations</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA5949.htm">Figure An.09 - Anomaly Management State Model</a></li>
+<li><img src="../../../../../images/189.png" alt="Diagram"/> <a href="EA5951.htm">Figure An.10 - Mind Map Representing 5G RAN Anomaly Management High Level Structure</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5953.htm">Figure An.11 - Anomaly Category Example For RAN Anomaly Management</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5955.htm">Figure An.12 - Anomaly Category Example For the RAN Anomaly Management Scenario</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5957.htm">Figure An.13 - AnomalyGrouping Example: RAN Anomaly Management Scenario</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5959.htm">Figure An.14 - Sample Anomaly Business Entities for a RAN Anomaly Management Scenario</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5961.htm">Figure An.15 - Sample Anomlay Characteristics</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5944.png" usemap="#EA5944" border="0" />
+
+<MAP NAME="EA5944">
+<area shape="rect" coords="304,405,452,443" href="../EA2/EA2/EA4626.htm" target="_self">
+<area shape="rect" coords="714,347,839,386" href="../EA2/EA2/EA4624.htm" target="_self">
+<area shape="rect" coords="683,537,822,586" href="../EA11/EA3/EA5500.htm" target="_self">
+<area shape="rect" coords="299,10,380,61" href="./EA1/EA5972.htm" target="_self">
+<area shape="rect" coords="10,14,174,69" href="./EA2/EA6027.htm" target="_self">
+<area shape="rect" coords="646,437,830,479" href="./EA2/EA6019.htm" target="_self">
+<area shape="rect" coords="589,258,800,304" href="./EA2/EA6017.htm" target="_self">
+<area shape="rect" coords="307,494,491,539" href="./EA2/EA6021.htm" target="_self">
+<area shape="rect" coords="61,435,265,481" href="./EA2/EA6020.htm" target="_self">
+<area shape="rect" coords="483,341,639,384" href="../EA2/EA2/EA4619.htm" target="_self">
+<area shape="rect" coords="119,350,269,384" href="../EA2/EA2/EA4621.htm" target="_self">
+<area shape="rect" coords="61,258,295,304" href="./EA2/EA6018.htm" target="_self">
+<area shape="rect" coords="145,91,274,129" href="../EA2/EA2/EA4622.htm" target="_self">
+<area shape="rect" coords="302,176,512,235" href="./EA1/EA5980.htm" target="_self">
+<area shape="rect" coords="683,21,818,76" href="../EA11/EA2/EA5488.htm" target="_self">
+<area shape="rect" coords="442,61,582,119" href="./EA1/EA5979.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure An.06 - AnomalyGrouping Characteristics & Entity Associations diagram</div>
+	<div class="ObjectDetailsNotes">This diagram shows relationship between AnomalyGrouping , AnomalyGroupingSpecification and associated Characteristics.&lt;br/&gt;AnomalyGroupingSpecCharacteristic (derived from CharacteristicSpecification in Characteristic ABE) is used for defining a particular characteristic and the potential values of this characteristic are defined using the entity AnomalyGroupingSpecCharacteristicValue (derived from CharacteristicSpecValue in Characteristic ABE) . The possible values defined using AnomalyGroupingSpecCharacteristicValue is associated with AnomalyGroupingSpecCharacteristic using relationship AnomalyGroupingSpecCharacteristicEnumeratedBy.&lt;br/&gt;The use of AnomalyGroupingSpecCharacteristic within the AnomalyGroupingSpec is attributed through AnomalyGroupingSpecCharUse.&lt;br/&gt;AnomalyGroupingSpecification and AnomalyGroupingSpec are associated using the relationship AnomalyGroupingSpecFurtherDefinedBy&lt;br/&gt;Similarly AnomalyGroupingSpecCharUse is associated with a particular AnomalyGroupingSpecCharacteristic using relationship AnomalyGroupingSpecCharacteristicFurtherDefinedBy&lt;br/&gt;AnomalyGroupingSpecCharValueUse is used to define the particular variation of the AnomalyGroupingCharUse with the specific value defined using the AnomalyGroupingSpecCharacteristicValue&lt;br/&gt;The relationship between the AnomalyGroupingSpecCharacteristicValue and AnomalyGroupingSpecCharValueUse is defined using the association AnomalyGrupingSpecCharValueFurtherDefinedBy&lt;br/&gt;AnomalyGroupingSpecCharValueUse is associated with AnomalyGroupingSpecCharUse using relationship AnomalyGroupingSpecUseEnumeratedBy relationship&lt;br/&gt;AnomalyGroupingSpecification uses the PolicyRuleSpecification to evaluate constraints that is applicable while defining the grouping logic&lt;br/&gt;AnomalyGrouping associated with Anomaly is described by AnomalyGroupingCharacteristicValue (derived from CharacteristicValue) using the AnomalyGroupingDescribedBy relationship, and this entity is further related to AnomalyGroupingSpecCharacterisitc and AnomalyGroupingSpecCharacteristicValue through associations AnomalyGroupingSpecCharacteristicDescribes and AnomalyGroupingSpecCharacteristicValueInstantiatedAs&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">4/26/2023 9:59:18 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">4/17/2024 5:35:18 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">2.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{C8B3201A-C675-4aba-8F05-FCF475418FDA}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

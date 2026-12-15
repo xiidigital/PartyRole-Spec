@@ -1,0 +1,195 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Pr.01 - Primary Product Domain Business Entities</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Pr.01 - Primary Product Domain Business Entities </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA1536.htm">Product Domain</a> / <a href="EA1605.htm">Product Specification ABE</a> / <a href="EA1555.htm">Figure Pr.01 - Primary Product Domain Business Entities</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA1655.htm">Example Product Specification Entities ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA1662.htm">Goods and Shipping Product Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA1668.htm">Network Product Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA1672.htm">Usage Volume Product Spec ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1555.htm">Figure Pr.01 - Primary Product Domain Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1557.htm">Figure Pr.02 - Product, Service, Resource Specification Relationships</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1559.htm">Illustration Figure Pr.02 – I01 Catalog Lifecycle Management</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1561.htm">Illustration Figure Pr.02 – I02: Voice Over IP</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1563.htm">Figure Pr.02a - Product, Service, Resource Domain Relationships</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1565.htm">Figure Pr.02b - StockItem and other domains overview (copy from SI.01 in Resource Domain)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1567.htm">Figure PR.02c - Global catalog view</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1569.htm">Figure Pr.03 - Product Specification - Basic Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1571.htm">Figure Pr.03a - Product Specification - Examples</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1573.htm">Illustration Figure Pr.03a-I01 - Mobile Line and related ProductSpecifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1575.htm">Figure Pr.04 - Goods Product Spec and Shipping Product Spec</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1577.htm">Illustration Figure Pr.04-I01 - Goods Product Spec and Shipping Product Spec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1579.htm">Figure Pr.40 - Usage Volume Product Specification</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1581.htm">Figure Pr.40-I01 – Illustration National Voice Usage Volume Product Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1583.htm">Figure Pr.41 - UsageVolume and Network Product</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1585.htm">Figure Pr.41-I01 – Illustration UsageVolume and Network Product</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1587.htm">Figure Pr.42 - UsageVolume in detail</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1589.htm">Illustration Figure Pr.42 – I01 - National Voice UsageVolume Balance</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1591.htm">Illustration Figure Pr.42 – I02 - National Voice UsageVolume Debits</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1593.htm">Figure Pr.44 - Product Specification - Characteristics and Versions</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1595.htm">Illustration Figure Pr.44-I01 - ProductSpec characteristics related to Mobile Line and other ProductSpecifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1597.htm">Figure Pr.44a - Product and Service Characteristic Associations</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1599.htm">Illustration Figure Pr.44a – I01 - ProductSpec characteristics translated to ServiceSpec characteristics</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1601.htm">Illustration Figure Pr.44a – I02 - ProductSpec characteristics values uses a sub-set of CFSSpec characteristics values</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1603.htm">Figure Pr.44b - Product and Resource Characteristic Associations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1626.htm">AtomicProductSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1627.htm">CompositeProductSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1636.htm">ProdSpecBPProdSpecChoice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1637.htm">ProdSpecCharValueUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1638.htm">ProductCategory</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1639.htm">ProductLine</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1640.htm">ProductSpecCharacteristic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1641.htm">ProductSpecCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1642.htm">ProductSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1643.htm">ProductSpecificationRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1644.htm">ProductSpecificationType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1645.htm">ProductSpecificationVersion</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1628.htm">Figure Pr.02  I01</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1632.htm">Illustration Pr.42  I01</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1633.htm">Illustration Pr.42  I02</a></li>
+<li><img src="../../../../../images/202.png" alt="Constraint"/> <a href="EA1614.htm"></a></li>
+<li><img src="../../../../../images/99.png" alt="UMLDiagram"/> <a href="EA1629.htm">Figure SI.01 - StockItem and other domains overview</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA1556.png" usemap="#EA1556" border="0" />
+
+<MAP NAME="EA1556">
+<area shape="rect" coords="465,553,682,612" href="../EA4/EA2/EA1948.htm" target="_self">
+<area shape="rect" coords="489,414,658,476" href="../EA4/EA2/EA1947.htm" target="_self">
+<area shape="rect" coords="375,10,501,81" href="../../EA10/EA2/EA4596.htm" target="_self">
+<area shape="rect" coords="370,136,506,195" href="../../EA10/EA2/EA4556.htm" target="_self">
+<area shape="rect" coords="144,550,314,609" href="../EA4/EA1/EA1904.htm" target="_self">
+<area shape="rect" coords="529,81,719,140" href="../EA3/EA1776.htm" target="_self">
+<area shape="rect" coords="133,84,340,143" href="EA1643.htm" target="_self">
+<area shape="rect" coords="133,268,303,320" href="EA1642.htm" target="_self">
+<area shape="rect" coords="152,415,322,474" href="../EA4/EA1/EA1901.htm" target="_self">
+<area shape="rect" coords="488,260,658,331" href="../EA3/EA1777.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Pr.01 - Primary Product Domain Business Entities diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#29313b&quot;&gt;An overview of how the main Product domain business entities are related is shown in the figure below. This model is developed as we work through this document.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The Product domain is essential to the overall SID model.&#160;&#160;Customers need to be able to express their &lt;/font&gt;functional &lt;font color=&quot;#29313b&quot;&gt;needs in plain English in order to determine which ProductSpecifications can support their requirements and which ProductOfferingSpecifications can propose these ProductSpecifications.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The ProductSpecification represents a product specification as perceived by the Product user and specifies what the marketing operator wants to sell at a functional level (i.e. what are the capacities, which usages are available&#8230;).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A ProductOfferingSpecification represents what is externally presented to the market for the market&#8217;s use. It includes commercial constraints and price. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The ProductOfferingSpecification Business Entity is abstract. Using the atomic/composite pattern, it further specializes into two concrete Business Entities: AtomicProductOfferingSpecification and CompositeProductOfferingSpecification.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The ProductSpecification Business Entity is also abstract. Using also the atomic/composite pattern, it further specializes into two concrete Business Entities: AtomicProductSpecification and CompositeProductSpecification.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;An AtomicProductOfferingSpecification is always associated with exactly one ProductSpecification, which itself can be atomic or composite.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A CompositeProductOfferingSpecification is not directly associated with any ProductSpecification. Instead, it contains ProductOfferingSpecifications, each of which may in turn be an AtomicProductOfferingSpecification that is associated with a ProductSpecification, or with a CompositeProductOfferingSpecification.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;An example of a CompositeProductOfferingSpecification is a home-based internet service representing the aggregation of three AtomicProductOfferingSpecifications: internet connection, email service, and web hosting. The home-based internet ProductOfferingSpecification is not related to any ProductSpecification, since it merely represents a grouping of other ProductOfferingSpecifications.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Vice versa, a ProductSpecification may be made available as one or more AtomicProductOfferingSpecifications (which in turn may be components of a CompositeProductOfferingSpecification).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;For example, an email ProductSpecification may be used in a number of different ProductOfferingSpecifications: one such offering may be bundled as part of a Broadband Internet offering, while another offering may represent stand-alone email.&lt;/font&gt;&lt;br/&gt;&lt;i&gt;Note that ProductSpecification and ProductOfferingSpecification inherit the lifecycleStatus and validFor attributes from EntitySpecification, and ID, name and description from RootEntity.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A Product represents the instantiation of a ProductSpecification. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;If the product can be used (based on a contract) over a period of time (and not for example a one-time purchase of a device), this is colloquially known as a Subscription. For example, Helen has subscribed to company ABC&#8217;s internet ProductOfferingSpecification. Typically, when a Customer acquires a ProductOfferingSpecification, a ProductOfferingInstance will be instantiated for the parent ProductOfferingSpecification, for each contained ProductOfferingSpecification, and for each ProductSpecification referred to by the contained AtomicProductOfferingSpecifications in the offering tree.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/16/2024 7:58:02 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{23BEC417-57B7-4af3-BA55-2F2E3B61708E}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

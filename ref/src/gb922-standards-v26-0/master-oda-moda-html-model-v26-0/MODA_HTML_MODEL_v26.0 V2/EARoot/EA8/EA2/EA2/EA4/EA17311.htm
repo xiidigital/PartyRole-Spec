@@ -1,0 +1,1221 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>CEM</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> CEM </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA16068.htm">Business Metrics</a> / <a href="../../EA16954.htm">Metrics</a> / <a href="../EA16998.htm">Metrics</a> / <a href="EA17313.htm">CEM</a> / <a href="EA17311.htm">CEM</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/188.png" alt="Diagram"/> <a href="EA17311.htm">CEM</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17314.htm"># Account Activations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17315.htm"># Account Activations Requested</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17316.htm"># Account Activations Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17317.htm"># Account Intrusions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17318.htm"># Bill Notification Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17319.htm"># Bill Payment Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17320.htm"># Bill Payment Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17321.htm"># Bill Payments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17322.htm"># Bills Dispatched</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17323.htm"># Bills Dispatched on Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17324.htm"># Bills Incorrect</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17325.htm"># Bills Issued</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17326.htm"># Bills Issued on Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17327.htm"># Bills Queried Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17328.htm"># Brochures</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17329.htm"># Calls Answered</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17330.htm"># Calls Dropped</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17331.htm"># Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17332.htm"># Channels Customer Service Present</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17333.htm"># Competitor Bill Notification Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17334.htm"># Competitor Bill Payment Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17335.htm"># Competitor Leaving Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17336.htm"># Competitor Place Order Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17337.htm"># Competitor Renew Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17338.htm"># Competitor Top-Up Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17339.htm"># Complaints Resolved Outside Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17340.htm"># Complaints Resolved Within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17341.htm"># Compliments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17342.htm"># Contact Attempts - CSR</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17343.htm"># Contact Attempts - IVR</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17344.htm"># Contact Transfers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17345.htm"># Contacts Abandoned IVR Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17346.htm"># Contacts Abandoned Queuing Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17347.htm"># Contacts Abandoned Service Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17348.htm"># Contacts Resolved IVR Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17349.htm"># Contacts Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17350.htm"># Contacts Successful - Backfire</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17351.htm"># Credit Check Operations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17352.htm"># Credit Checks Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17353.htm"># Credit Checks Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17354.htm"># Customer Leave Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17355.htm"># Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17356.htm"># Customers - 3rd Party Marketing Opt-Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17357.htm"># Customers - Marketing Opt-Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17358.htm"># Customers Acquired</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17359.htm"># Customers All Service Providers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17360.htm"># Customers Dormant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17361.htm"># Customers Leaving</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17362.htm"># Customers Leaving By Request</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17363.htm"># Customers Low Balance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17364.htm"># Customers Non-Low Balance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17365.htm"># Customers Renewing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17366.htm"># Customers Renewing Down</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17367.htm"># Customers Renewing Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17368.htm"># Customers Retained</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17369.htm"># Customers Storing CC Data</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17370.htm"># Customers Terminated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17371.htm"># Customers Zero Balance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17372.htm"># Days Account Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17373.htm"># Days Account Active (Mean)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17374.htm"># Days Advance Renewal</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17375.htm"># Days Loyalty Account Active (Mean)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17376.htm"># Days Loyalty Program Gain</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17377.htm"># Deliveries Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17378.htm"># Deliveries Dead on Arrival</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17379.htm"># Deliveries Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17380.htm"># Deliveries On Committed Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17381.htm"># Deliveries On Requested Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17382.htm"># Deliveries Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17383.htm"># Demonstrations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17384.htm"># Devices Lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17385.htm"># Devices Stolen</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17386.htm"># DSP Application Downloads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17387.htm"># DSP Application New Activations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17388.htm"># DSP Application Users - Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17389.htm"># DSP Application Users -Total</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17390.htm"># DSP Smartphone Application Users - Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17391.htm"># DSP Smartphone Application Users - Total</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17392.htm"># DSP Smartphone Applications - Activated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17393.htm"># DSP Smartphone Applications - Downloaded</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17394.htm"># Dunning Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17395.htm"># Dunning Requests - Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17396.htm"># Enquiries</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17397.htm"># Enterprise Performance Reviews Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17398.htm"># Enterprise Performance Reviews Required</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17399.htm"># Final Bills Issued</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17400.htm"># Final Bills Issued on Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17401.htm"># First Contact Resolutions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17402.htm"># First Contact Resolutions - No Transfer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17403.htm"># Government Authority Registered Complaints</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17404.htm"># Government Authority Registered Deceptive Conduct Records</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17405.htm"># Hours Delivery Delay - Actual</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17406.htm"># Hours Installation Delay - Committed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17407.htm"># Hours per Complaint Resolution</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17408.htm"># Hours per Complaint Response</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17409.htm"># Hours per new Service Plan, from Request to Introduction</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17410.htm"># Hours to Accept Delivery, from Delivery to Acceptance (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17411.htm"># Hours to Accept Installation, from Installation to Acceptance (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17412.htm"># Hours to Deliver, from Request to Delivery</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17413.htm"># Hours to Provide Quotation, from Request to Quotation Provided</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17414.htm"># Hours to Start Installation, from Request to Start Installation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17415.htm"># Incoming Porting Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17416.htm"># Incoming Porting Requests Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17417.htm"># Incoming Porting Requests Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17418.htm"># Incoming Porting Requests Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17419.htm"># Installations Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17420.htm"># Installations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17421.htm"># Installations On Committed Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17422.htm"># Installations On Requested Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17423.htm"># Installations Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17424.htm"># Issues</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17425.htm"># Issues Closed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17426.htm"># Issues Closed - No Fault Found</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17427.htm"># Issues Closed - Unresolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17428.htm"># Issues Due Closure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17429.htm"># Issues Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17430.htm"># Issues Resolved outside cycle time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17431.htm"># Issues Resolved within 24 hours</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17432.htm"># Issues Resolved Within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17433.htm"># Kb/s Email Download Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17434.htm"># Kb/s Email Send Throughput</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17435.htm"># Kb/s Email Send Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17436.htm"># Kb/s File Access Transfer Throughput</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17437.htm"># Kb/s MMS Download Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17438.htm"># Kb/s MMS Send Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17439.htm"># Kb/s Streaming Download Throughput</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17440.htm"># Kb/s Streaming Download Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17441.htm"># Kb/s WAP Page Download Throughput</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17442.htm"># Kb/s WAP Page Download Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17443.htm"># Kb/s Web Page Download Throughput</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17444.htm"># Kb/s Web Page Download Throughput Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17445.htm"># Leaving Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17446.htm"># Loyalty Program Members</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17447.htm"># Maintenance Notifications</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17448.htm"># Maintenance Notifications Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17449.htm"># Maintenance Notifications Violated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17450.htm"># Manage Profile Service Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17451.htm"># Manage Profile Service Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17452.htm"># Marketing Channels Used By Competitors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17453.htm"># Marketing Channels Used By Service Provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17454.htm"># Mins to Replace SIM Card, From Request to Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17455.htm"># Minutes No Service Due To Incoming Porting Request</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17456.htm"># Minutes No Service Due To Outgoing Porting Request</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17457.htm"># Minutes per Issue Resolution</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17458.htm"># Minutes per PAC Request, from Request to Issue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17459.htm"># Minutes per Service Activation (Renewal), from Request to Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17460.htm"># Minutes per Service Activation (Renewal), from Request to Activation per Enterprise Customer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17461.htm"># Minutes per Service Configuration, from Request to Configuration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17462.htm"># Minutes per SIM Deactivation, from Request to Deactivation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17463.htm"># Minutes to Install, from Start Installation to Installation Complete</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17464.htm"># Minutes to Port In, from Request to Completion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17465.htm"># Minutes to Port Out, from Request to Completion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17466.htm"># Mobile Originated Call Alerting</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17467.htm"># New Contacts Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17468.htm"># New Customers - 3rd Party Marketing Opt-Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17469.htm"># New Customers - Marketing Opt-Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17470.htm"># New Customers Storing CC Data</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17471.htm"># Online Portal New Registrations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17472.htm"># Online Portal Registration Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17473.htm"># Online Portal Users - Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17474.htm"># Online Portal Users -Total</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17475.htm"># Orders Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17476.htm"># Orders Cancelled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17477.htm"># Orders Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17478.htm"># Outgoing Porting Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17479.htm"># Outgoing Porting Requests Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17480.htm"># Outgoing Porting Requests Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17481.htm"># Outgoing Porting Requests Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17482.htm"># Outgoing Porting Requests Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17483.htm"># PAC Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17484.htm"># PACs Issued</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17485.htm"># PACs Issued Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17486.htm"># Password Reminders</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17487.htm"># Payment Queries</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17488.htm"># Payment Queries Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17489.htm"># Place Order Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17490.htm"># Price Quotes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17491.htm"># Price Quotes Unsuccessful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17492.htm"># Product Lines Out of Stock per Retail Outlet</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17493.htm"># Product Lines per Retail Outlet</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17494.htm"># Query Customer Data Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17495.htm"># Query Customer Data Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17496.htm"># Real Time Offers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17497.htm"># Real Time Offers Accepted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17498.htm"># Referrals</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17499.htm"># Referrals Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17500.htm"># Referrals Successful - Non-Qualifying</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17501.htm"># Renew Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17502.htm"># Renew Orders</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17503.htm"># Renew Orders Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17504.htm"># Repeat Contacts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17505.htm"># Requests to Cancel Stop Usage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17506.htm"># Responses to Advertised Promotion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17507.htm"># Retail Outlet Visitors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17508.htm"># Retail Outlets - Direct</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17509.htm"># Retail Outlets - Indirect</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17510.htm"># Retail Outlets Selling Top-Up Vouchers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17511.htm"># Returning Roamer Registrations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17512.htm"># RMA Replacements</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17513.htm"># RMA Replacements within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17514.htm"># Roaming Charge Notifications</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17515.htm"># Seconds Activation Notification Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17516.htm"># Seconds Bill Payment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17517.htm"># Seconds Email Download Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17518.htm"># Seconds Email Login Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17519.htm"># Seconds Email Send Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17520.htm"># Seconds End Service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17521.htm"># Seconds File Access Response Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17522.htm"># Seconds File Access Transfer Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17523.htm"># Seconds Home Page Browsing Delay Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17524.htm"># Seconds Interaction Time - Retail Outlet</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17525.htm"># Seconds Manage Profile Service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17526.htm"># Seconds MMS Download Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17527.htm"># Seconds MMS Send Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17528.htm"># Seconds per Account Activation, from Request to Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17529.htm"># Seconds per Call Origination Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17530.htm"># Seconds per Call Origination, from CM Service Request to Alerting</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17531.htm"># Seconds per Credit Check</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17532.htm"># Seconds per MMS Send</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17533.htm"># Seconds per Page Response Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17534.htm"># Seconds per Service Activation, from Request to Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17535.htm"># Seconds per WAP Page Response</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17536.htm"># Seconds per Web Page Response</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17537.htm"># Seconds Query Customer Data</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17538.htm"># Seconds Queue Time - Retail Outlet</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17539.htm"># Seconds Returning Roamer Registration Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17540.htm"># Seconds SMS Origination</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17541.htm"># Seconds SMS Origination Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17542.htm"># Seconds SMS Termination</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17543.htm"># Seconds SMS Termination Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17544.htm"># Seconds Streaming Response</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17545.htm"># Seconds Streaming Response Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17546.htm"># Seconds talk-time per Contact</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17547.htm"># Seconds to Activate Account, from Request to Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17548.htm"># Seconds to Activate Service, from Request to Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17549.htm"># Seconds Top-Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17550.htm"># Seconds Waiting Time per Contact</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17551.htm"># Seconds WAP Page Browsing Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17552.htm"># Seconds WAP Page Browsing Delay Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17553.htm"># Seconds WAP Page Response Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17554.htm"># Seconds Web Page Browsing Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17555.htm"># Seconds Web Page Browsing Delay Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17556.htm"># Service Activation (Renewal) Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17557.htm"># Service Activations (Renewal) Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17558.htm"># Service Activations (Renewal) Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17559.htm"># Service Activations (Renewal) Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17560.htm"># Service Activations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17561.htm"># Service Activations Requested</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17562.htm"># Service Activations Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17563.htm"># Service Cessation Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17564.htm"># Service Cessation Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17565.htm"># Service Cessation Failures</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17566.htm"># Service Cessation Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17567.htm"># Service Configuration Requests</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17568.htm"># Service Configurations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17569.htm"># Service Configurations Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17570.htm"># Service Interruptions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17571.htm"># Service Plans Introduced</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17572.htm"># Service Plans Rejected</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17573.htm"># SIM Cards Replaced</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17574.htm"># SIM Cards Replaced within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17575.htm"># SMS Origination Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17576.htm"># SMS Origination Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17577.htm"># SMS Termination Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17578.htm"># SMS Termination Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17579.htm"># Social Media Comments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17580.htm"># Social Media Comments Negative</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17581.htm"># Social Media Comments Neutral</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17582.htm"># Social Media Comments Positive</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17583.htm"># Social Media Networks Used By Competitors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17584.htm"># Social Media Networks Used By Service Provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17585.htm"># Social Media Users</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17586.htm"># Stop Usage Events</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17587.htm"># Streaming Stalls per Streaming Session</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17588.htm"># Top-Up Attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17589.htm"># Top-Up Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17590.htm"># Top-Ups</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17591.htm"># Transportation Hubs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17592.htm"># Transportation Hubs With Stores</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17593.htm"># Unique Social Network Visits</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17594.htm"># Unique Web Site Visits</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17595.htm"># Unresolved Complaints - Smelly Fish</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17596.htm"># Unresolved Complaints - Working backlog</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17597.htm"># Unresolved Issues - Smelly Fish</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17598.htm"># Unresolved issues - Working backlog</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17599.htm"># Web Site Page Votes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17600.htm"># Web Site Page Votes Helpful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17601.htm"># Web Site Page Votes Unhelpful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17602.htm"># Wi-Fi Registrations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17603.htm">$ Compensation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17604.htm">$ Loss - Account Intrusion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17605.htm">$ Loss - Device Theft</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17606.htm">% Account Activations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17607.htm">% Account Activations Failed (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17608.htm">% Availability - Actual</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17609.htm">% Availability - Planned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17610.htm">% Bill Hold Dunning - Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17611.htm">% Bill Notification Channels of Competitor Bill Notification Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17612.htm">% Bill Payment Channels of Competitors Bill Payment Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17613.htm">% Bill Payment Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17614.htm">% Bills Final Issued on Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17615.htm">% Bills Final Issued on Time (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17616.htm">% Bills Incorrect</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17617.htm">% Bills Issued on Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17618.htm">% Bills Queried</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17619.htm">% Bills Queried Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17620.htm">% Call Good Voice Quality</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17621.htm">% Call Setup Success Perceived</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17622.htm">% Calls Dropped Perceived</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17623.htm">% Channel Customer Service Present</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17624.htm">% Complaints Resolved Outside Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17625.htm">% Complaints Resolved Within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17626.htm">% Contact Transfers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17627.htm">% Contacts Abandoned IVR Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17628.htm">% Contacts Abandoned Queuing Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17629.htm">% Contacts Abandoned Service Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17630.htm">% Contacts Resolved IVR Phase</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17631.htm">% Contacts Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17632.htm">% Credit Check Operations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17633.htm">% Customer Bills Dispatched On Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17634.htm">% Customer Detractors (Relational)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17635.htm">% Customer Detractors (Transactional)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17636.htm">% Customer Orders Cancelled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17637.htm">% Customer Promoters (Relational)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17638.htm">% Customer Promoters (Transactional)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17639.htm">% Customers - 3rd Party Marketing Opt-Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17640.htm">% Customers - Marketing Opt-Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17641.htm">% Customers Acquired </a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17642.htm">% Customers Dormant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17643.htm">% Customers Leaving</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17644.htm">% Customers Referred</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17645.htm">% Customers Renewing Down</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17646.htm">% Customers Renewing Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17647.htm">% Customers Requiring Incentive</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17648.htm">% Customers Retained</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17649.htm">% Customers Storing CC Data</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17650.htm">% Deliveries Dead on Arrival</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17651.htm">% Deliveries Dead on Arrival (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17652.htm">% Deliveries Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17653.htm">% Deliveries Failed (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17654.htm">% Deliveries on Committed time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17655.htm">% Deliveries on Committed time (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17656.htm">% Deliveries on Requested Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17657.htm">% Deliveries on Requested Time (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17658.htm">% DSP Smartphone Application Users - Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17659.htm">% DSP Smartphone Applications - Activated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17660.htm">% Email Send Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17661.htm">% Enterprise Performance Reviews Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17662.htm">% File Access Response Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17663.htm">% File Access Transfer Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17664.htm">% First Contact Resolutions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17665.htm">% First Contact Resolutions - No Transfer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17666.htm">% Get Response Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17667.htm">% Gross Rating Points</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17668.htm">% Growth in Customers Renewing per Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17669.htm">% Hotline Blocking Rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17670.htm">% Incoming Porting Requests Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17671.htm">% Incoming Porting Requests Compliant (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17672.htm">% Incoming Porting Requests Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17673.htm">% Incoming Porting Requests Failed (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17674.htm">% Inquiries Leading to Customer Orders</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17675.htm">% Installations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17676.htm">% Installations Failed (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17677.htm">% Installations On Committed Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17678.htm">% Installations on Committed Time (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17679.htm">% Installations On Requested Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17680.htm">% Installations on Requested Time (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17681.htm">% Issues Closed - No Fault Found</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17682.htm">% Issues Closed without Resolution</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17683.htm">% Issues Resolved outside cycle time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17684.htm">% Issues Resolved within 24 hours</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17685.htm">% Issues Resolved Within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17686.htm">% Issues Resolved Within SLA Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17687.htm">% Leaving Channels of Competitors Leaving Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17688.htm">% Loyalty Program Churn Reduction</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17689.htm">% Loyalty Program Members</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17690.htm">% Maintenance Notifications Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17691.htm">% Manage Profile Service Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17692.htm">% Market Share</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17693.htm">% Marketing Channels Used By Service Provider, Vs Used By Competitors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17694.htm">% Online Portal Registration Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17695.htm">% Online Portal Users - Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17696.htm">% Orders Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17697.htm">% Outgoing Porting Requests Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17698.htm">% Outgoing Porting Requests Compliant (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17699.htm">% Outgoing Porting Requests Failed (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17700.htm">% PACs Issued Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17701.htm">% PACs Issued Compliant (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17702.htm">% Page Browsing Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17703.htm">% Payment Queries Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17704.htm">% Place Order Channels of Competitor Place Order Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17705.htm">% Porting Requests Failed Outgoing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17706.htm">% Price Quotes Unsuccessful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17707.htm">% Product Lines Out of Stock</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17708.htm">% Query Customer Data Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17709.htm">% Real Time Offers Accepted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17710.htm">% Referrals Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17711.htm">% Referrals Successful - Non-Qualifying</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17712.htm">% Renew Channels of Competitors Renew Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17713.htm">% Renew Rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17714.htm">% Repeat Contacts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17715.htm">% RMA Replacements within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17716.htm">% Service Activations (Renewal) Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17717.htm">% Service Activations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17718.htm">% Service Activations Failed (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17719.htm">% Service Cessation Compliant</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17720.htm">% Service Cessation Compliant (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17721.htm">% Service Cessation Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17722.htm">% Service Cessation Successful (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17723.htm">% Service Configurations Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17724.htm">% Service Renewal Compliance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17725.htm">% SIM Cards Replaced within Cycle Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17726.htm">% SIM Cards Replaced within Cycle Time (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17727.htm">% SMS Origination Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17728.htm">% SMS Termination Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17729.htm">% Social Media Comments Negative</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17730.htm">% Social Media Comments Neutral</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17731.htm">% Social Media Comments Positive</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17732.htm">% Social Media Networks Used By Service Provider, Vs Used By Competitors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17733.htm">% Stop Usage Events False Trigger</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17734.htm">% Streaming Response Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17735.htm">% TCP Connect Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17736.htm">% Top-Up Channels of Competitor Top-Up Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17737.htm">% Top-Up Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17738.htm">% Transportation Hubs With Stores</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17739.htm">% Unresolved Complaints - Smelly Fish</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17740.htm">% Unresolved Complaints - Working backlog</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17741.htm">% Unresolved Issues - Smelly Fish</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17742.htm">% Unresolved issues - Working backlog</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17743.htm">% WAP Page Browsing Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17744.htm">% WAP Page Response Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17745.htm">% Web Page Response Success</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17746.htm">% Web Pages Helpful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17747.htm">% Web Pages Unhelpful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17748.htm">Advertisement Effectiveness Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17749.htm">Authorized Dealer Subjective Score - Place Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17750.htm">Authorized Dealer Subjective Score - Provide Details</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17751.htm">Bill Clarity Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17752.htm">Bill Satisfaction Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17753.htm">Bill Satisfaction Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17754.htm">Billing Clarity Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17755.htm">Billing Satisfaction Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17756.htm">Brand Value Comparative Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17757.htm">Brand Value Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17758.htm">Catalogue Value Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17759.htm">Contract Renewal Satisfaction Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17760.htm">Contract Renewal Timeliness Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17761.htm">CSR Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17762.htm">CSR Subjective Score - Place Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17763.htm">CSR Subjective Score - Provide Details</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17764.htm">Cumulative Call Origination Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17765.htm">Cumulative Service Plan Introduction Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17766.htm">Customer Service Center Subjective Score - Manage Service/Profile</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17767.htm">Customer Service Center Subjective Score - Receive Help</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17768.htm">Customer Service Manager Subjective Score - Acute Support</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17769.htm">Customer Service Manager Subjective Score - Awareness</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17770.htm">Customer Service Manager Subjective Score - General Support</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17771.htm">Customer Service Manager Subjective Score - Knowledge</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17772.htm">Customer Service Manager Subjective Score - Place Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17773.htm">Customer Service Manager Subjective Score - Place Urgent Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17774.htm">Customer Service Manager Subjective Score - Proactive Support</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17775.htm">Customer Service Manager Subjective Score - Provide Details</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17776.htm">Customer Service Manager Subjective Score - Take Delivery</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17777.htm">Data Service Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17778.htm">Delivery Satisfaction Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17779.htm">DSP Application Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17780.htm">DSP Smartphone Application Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17781.htm">Field Service Representative Subjective Score - Installation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17782.htm">Field Service Representative Subjective Score - Maintenance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17783.htm">Leaving Satisfaction Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17784.htm">Leaving Satisfaction Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17785.htm">Loyalty Program Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17786.htm">Loyalty Program Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17787.htm">Network Indoor Coverage Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17788.htm">Network Indoor Coverage Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17789.htm">Network Indoor Coverage Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17790.htm">Network NPS</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17791.htm">Network Outdoor Coverage Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17792.htm">Network Outdoor Coverage Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17793.htm">Network Outdoor Coverage Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17794.htm">Network Security Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17795.htm">Network Service Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17796.htm">Network Service Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17797.htm">Network Service Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17798.htm">NPS - Relational</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17799.htm">NPS - Relational (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17800.htm">NPS - Transactional</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17801.htm">NPS - Transactional (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17802.htm">Online Channel Comparative Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17803.htm">Online Channel Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17804.htm">Online Channel Subjective Score - Manage Service/Profile</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17805.htm">Online Channel Subjective Score - Place Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17806.htm">Online Channel Subjective Score - Provide Details</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17807.htm">Online Channel Subjective Score - Receive Help</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17808.htm">Online Portal Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17809.htm">Product Choice Comparative Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17810.htm">Product Choice Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17811.htm">Product Choice Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17812.htm">Product Choice Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17813.htm">Product Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17814.htm">Product Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17815.htm">Product Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17816.htm">Propensity to Call (PTC)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17817.htm">Referral Program Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17818.htm">Retail Outlet Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17819.htm">Retail Outlet Subjective Score - Place Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17820.htm">Retail Outlet Subjective Score - Provide Details</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17821.htm">Roaming Performance Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17822.htm">Roaming Performance Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17823.htm">Roaming Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17824.htm">Sales Hotline Subjective Score - Place Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17825.htm">Sales Hotline Subjective Score - Provide Details</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17826.htm">Security Software Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17827.htm">Service Plan Choice Comparative Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17828.htm">Service Plan Choice Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17829.htm">Service Plan Choice Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17830.htm">Service Plan Choice Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17831.htm">Service Renewal Satisfaction Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17832.htm">Service Renewal Timeliness Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17833.htm">Streaming Stall Frequency</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17834.htm">Streaming Stall Frequency Standard Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17835.htm">SUM (# Seconds to Activate Account, from Request to Activation)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17836.htm">SUM (# Seconds to Activate Service, from Request to Activation)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17837.htm">Support Hotline Subjective Score - Manage Service/Profile</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17838.htm">Support Hotline Subjective Score - Receive Help</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17839.htm">Top-Up Satisfaction Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17840.htm">Value for Money Comparative Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17841.htm">Value for Money Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17842.htm">Value for Money Subjective Score (Enterprise)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17843.htm">Voice Service Subjective Score</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17844.htm">Web Site Content Subjective Score</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA17312.png" usemap="#EA17312" border="0" />
+
+<MAP NAME="EA17312">
+<area shape="rect" coords="970,4090,1120,4140" href="EA17844.htm" target="_self">
+<area shape="rect" coords="810,4090,960,4140" href="EA17843.htm" target="_self">
+<area shape="rect" coords="650,4090,800,4140" href="EA17842.htm" target="_self">
+<area shape="rect" coords="490,4090,640,4140" href="EA17841.htm" target="_self">
+<area shape="rect" coords="330,4090,480,4140" href="EA17840.htm" target="_self">
+<area shape="rect" coords="170,4090,320,4140" href="EA17839.htm" target="_self">
+<area shape="rect" coords="10,4090,160,4140" href="EA17838.htm" target="_self">
+<area shape="rect" coords="1130,4030,1280,4080" href="EA17837.htm" target="_self">
+<area shape="rect" coords="970,4030,1120,4080" href="EA17836.htm" target="_self">
+<area shape="rect" coords="810,4030,960,4080" href="EA17835.htm" target="_self">
+<area shape="rect" coords="650,4030,800,4080" href="EA17834.htm" target="_self">
+<area shape="rect" coords="490,4030,640,4080" href="EA17833.htm" target="_self">
+<area shape="rect" coords="330,4030,480,4080" href="EA17832.htm" target="_self">
+<area shape="rect" coords="170,4030,320,4080" href="EA17831.htm" target="_self">
+<area shape="rect" coords="10,4030,160,4080" href="EA17830.htm" target="_self">
+<area shape="rect" coords="1130,3970,1280,4020" href="EA17829.htm" target="_self">
+<area shape="rect" coords="970,3970,1120,4020" href="EA17828.htm" target="_self">
+<area shape="rect" coords="810,3970,960,4020" href="EA17827.htm" target="_self">
+<area shape="rect" coords="650,3970,800,4020" href="EA17826.htm" target="_self">
+<area shape="rect" coords="490,3970,640,4020" href="EA17825.htm" target="_self">
+<area shape="rect" coords="330,3970,480,4020" href="EA17824.htm" target="_self">
+<area shape="rect" coords="170,3970,320,4020" href="EA17823.htm" target="_self">
+<area shape="rect" coords="10,3970,160,4020" href="EA17822.htm" target="_self">
+<area shape="rect" coords="1130,3910,1280,3960" href="EA17821.htm" target="_self">
+<area shape="rect" coords="970,3910,1120,3960" href="EA17820.htm" target="_self">
+<area shape="rect" coords="810,3910,960,3960" href="EA17819.htm" target="_self">
+<area shape="rect" coords="650,3910,800,3960" href="EA17818.htm" target="_self">
+<area shape="rect" coords="490,3910,640,3960" href="EA17817.htm" target="_self">
+<area shape="rect" coords="330,3910,480,3960" href="EA17816.htm" target="_self">
+<area shape="rect" coords="170,3910,320,3960" href="EA17815.htm" target="_self">
+<area shape="rect" coords="10,3910,160,3960" href="EA17814.htm" target="_self">
+<area shape="rect" coords="1130,3850,1280,3900" href="EA17813.htm" target="_self">
+<area shape="rect" coords="970,3850,1120,3900" href="EA17812.htm" target="_self">
+<area shape="rect" coords="810,3850,960,3900" href="EA17811.htm" target="_self">
+<area shape="rect" coords="650,3850,800,3900" href="EA17810.htm" target="_self">
+<area shape="rect" coords="490,3850,640,3900" href="EA17809.htm" target="_self">
+<area shape="rect" coords="330,3850,480,3900" href="EA17808.htm" target="_self">
+<area shape="rect" coords="170,3850,320,3900" href="EA17807.htm" target="_self">
+<area shape="rect" coords="10,3850,160,3900" href="EA17806.htm" target="_self">
+<area shape="rect" coords="1130,3790,1280,3840" href="EA17805.htm" target="_self">
+<area shape="rect" coords="970,3790,1120,3840" href="EA17804.htm" target="_self">
+<area shape="rect" coords="810,3790,960,3840" href="EA17803.htm" target="_self">
+<area shape="rect" coords="650,3790,800,3840" href="EA17802.htm" target="_self">
+<area shape="rect" coords="490,3790,640,3840" href="EA17801.htm" target="_self">
+<area shape="rect" coords="330,3790,480,3840" href="EA17800.htm" target="_self">
+<area shape="rect" coords="170,3790,320,3840" href="EA17799.htm" target="_self">
+<area shape="rect" coords="10,3790,160,3840" href="EA17798.htm" target="_self">
+<area shape="rect" coords="1130,3730,1280,3780" href="EA17797.htm" target="_self">
+<area shape="rect" coords="970,3730,1120,3780" href="EA17796.htm" target="_self">
+<area shape="rect" coords="810,3730,960,3780" href="EA17795.htm" target="_self">
+<area shape="rect" coords="650,3730,800,3780" href="EA17794.htm" target="_self">
+<area shape="rect" coords="490,3730,640,3780" href="EA17793.htm" target="_self">
+<area shape="rect" coords="330,3730,480,3780" href="EA17792.htm" target="_self">
+<area shape="rect" coords="170,3730,320,3780" href="EA17791.htm" target="_self">
+<area shape="rect" coords="10,3730,160,3780" href="EA17790.htm" target="_self">
+<area shape="rect" coords="1130,3670,1280,3720" href="EA17789.htm" target="_self">
+<area shape="rect" coords="970,3670,1120,3720" href="EA17788.htm" target="_self">
+<area shape="rect" coords="810,3670,960,3720" href="EA17787.htm" target="_self">
+<area shape="rect" coords="650,3670,800,3720" href="EA17786.htm" target="_self">
+<area shape="rect" coords="490,3670,640,3720" href="EA17785.htm" target="_self">
+<area shape="rect" coords="330,3670,480,3720" href="EA17784.htm" target="_self">
+<area shape="rect" coords="170,3670,320,3720" href="EA17783.htm" target="_self">
+<area shape="rect" coords="10,3670,160,3720" href="EA17782.htm" target="_self">
+<area shape="rect" coords="1130,3610,1280,3660" href="EA17781.htm" target="_self">
+<area shape="rect" coords="970,3610,1120,3660" href="EA17780.htm" target="_self">
+<area shape="rect" coords="810,3610,960,3660" href="EA17779.htm" target="_self">
+<area shape="rect" coords="650,3610,800,3660" href="EA17778.htm" target="_self">
+<area shape="rect" coords="490,3610,640,3660" href="EA17777.htm" target="_self">
+<area shape="rect" coords="330,3610,480,3660" href="EA17776.htm" target="_self">
+<area shape="rect" coords="170,3610,320,3660" href="EA17775.htm" target="_self">
+<area shape="rect" coords="10,3610,160,3660" href="EA17774.htm" target="_self">
+<area shape="rect" coords="1130,3550,1280,3600" href="EA17773.htm" target="_self">
+<area shape="rect" coords="970,3550,1120,3600" href="EA17772.htm" target="_self">
+<area shape="rect" coords="810,3550,960,3600" href="EA17771.htm" target="_self">
+<area shape="rect" coords="650,3550,800,3600" href="EA17770.htm" target="_self">
+<area shape="rect" coords="490,3550,640,3600" href="EA17769.htm" target="_self">
+<area shape="rect" coords="330,3550,480,3600" href="EA17768.htm" target="_self">
+<area shape="rect" coords="170,3550,320,3600" href="EA17767.htm" target="_self">
+<area shape="rect" coords="10,3550,160,3600" href="EA17766.htm" target="_self">
+<area shape="rect" coords="1130,3490,1280,3540" href="EA17765.htm" target="_self">
+<area shape="rect" coords="970,3490,1120,3540" href="EA17764.htm" target="_self">
+<area shape="rect" coords="810,3490,960,3540" href="EA17763.htm" target="_self">
+<area shape="rect" coords="650,3490,800,3540" href="EA17762.htm" target="_self">
+<area shape="rect" coords="490,3490,640,3540" href="EA17761.htm" target="_self">
+<area shape="rect" coords="330,3490,480,3540" href="EA17760.htm" target="_self">
+<area shape="rect" coords="170,3490,320,3540" href="EA17759.htm" target="_self">
+<area shape="rect" coords="10,3490,160,3540" href="EA17758.htm" target="_self">
+<area shape="rect" coords="1130,3430,1280,3480" href="EA17757.htm" target="_self">
+<area shape="rect" coords="970,3430,1120,3480" href="EA17756.htm" target="_self">
+<area shape="rect" coords="810,3430,960,3480" href="EA17755.htm" target="_self">
+<area shape="rect" coords="650,3430,800,3480" href="EA17754.htm" target="_self">
+<area shape="rect" coords="490,3430,640,3480" href="EA17753.htm" target="_self">
+<area shape="rect" coords="330,3430,480,3480" href="EA17752.htm" target="_self">
+<area shape="rect" coords="170,3430,320,3480" href="EA17751.htm" target="_self">
+<area shape="rect" coords="10,3430,160,3480" href="EA17750.htm" target="_self">
+<area shape="rect" coords="1130,3370,1280,3420" href="EA17749.htm" target="_self">
+<area shape="rect" coords="970,3370,1120,3420" href="EA17748.htm" target="_self">
+<area shape="rect" coords="810,3370,960,3420" href="EA17747.htm" target="_self">
+<area shape="rect" coords="650,3370,800,3420" href="EA17746.htm" target="_self">
+<area shape="rect" coords="490,3370,640,3420" href="EA17745.htm" target="_self">
+<area shape="rect" coords="330,3370,480,3420" href="EA17744.htm" target="_self">
+<area shape="rect" coords="170,3370,320,3420" href="EA17743.htm" target="_self">
+<area shape="rect" coords="10,3370,160,3420" href="EA17742.htm" target="_self">
+<area shape="rect" coords="1130,3310,1280,3360" href="EA17741.htm" target="_self">
+<area shape="rect" coords="970,3310,1120,3360" href="EA17740.htm" target="_self">
+<area shape="rect" coords="810,3310,960,3360" href="EA17739.htm" target="_self">
+<area shape="rect" coords="650,3310,800,3360" href="EA17738.htm" target="_self">
+<area shape="rect" coords="490,3310,640,3360" href="EA17737.htm" target="_self">
+<area shape="rect" coords="330,3310,480,3360" href="EA17736.htm" target="_self">
+<area shape="rect" coords="170,3310,320,3360" href="../../../EA16194.htm" target="_self">
+<area shape="rect" coords="10,3310,160,3360" href="EA17735.htm" target="_self">
+<area shape="rect" coords="1130,3250,1280,3300" href="../../../EA16191.htm" target="_self">
+<area shape="rect" coords="970,3250,1120,3300" href="EA17734.htm" target="_self">
+<area shape="rect" coords="810,3250,960,3300" href="EA17733.htm" target="_self">
+<area shape="rect" coords="650,3250,800,3300" href="EA17732.htm" target="_self">
+<area shape="rect" coords="490,3250,640,3300" href="EA17731.htm" target="_self">
+<area shape="rect" coords="330,3250,480,3300" href="EA17730.htm" target="_self">
+<area shape="rect" coords="170,3250,320,3300" href="EA17729.htm" target="_self">
+<area shape="rect" coords="10,3250,160,3300" href="EA17728.htm" target="_self">
+<area shape="rect" coords="1130,3190,1280,3240" href="EA17727.htm" target="_self">
+<area shape="rect" coords="970,3190,1120,3240" href="EA17726.htm" target="_self">
+<area shape="rect" coords="810,3190,960,3240" href="EA17725.htm" target="_self">
+<area shape="rect" coords="650,3190,800,3240" href="EA17724.htm" target="_self">
+<area shape="rect" coords="490,3190,640,3240" href="EA17723.htm" target="_self">
+<area shape="rect" coords="330,3190,480,3240" href="EA17722.htm" target="_self">
+<area shape="rect" coords="170,3190,320,3240" href="EA17721.htm" target="_self">
+<area shape="rect" coords="10,3190,160,3240" href="EA17720.htm" target="_self">
+<area shape="rect" coords="1130,3130,1280,3180" href="EA17719.htm" target="_self">
+<area shape="rect" coords="970,3130,1120,3180" href="EA17718.htm" target="_self">
+<area shape="rect" coords="810,3130,960,3180" href="EA17717.htm" target="_self">
+<area shape="rect" coords="650,3130,800,3180" href="EA17716.htm" target="_self">
+<area shape="rect" coords="490,3130,640,3180" href="EA17715.htm" target="_self">
+<area shape="rect" coords="330,3130,480,3180" href="../../../EA16183.htm" target="_self">
+<area shape="rect" coords="170,3130,320,3180" href="EA17714.htm" target="_self">
+<area shape="rect" coords="10,3130,160,3180" href="EA17713.htm" target="_self">
+<area shape="rect" coords="1130,3070,1280,3120" href="EA17712.htm" target="_self">
+<area shape="rect" coords="970,3070,1120,3120" href="EA17711.htm" target="_self">
+<area shape="rect" coords="810,3070,960,3120" href="EA17710.htm" target="_self">
+<area shape="rect" coords="650,3070,800,3120" href="EA17709.htm" target="_self">
+<area shape="rect" coords="490,3070,640,3120" href="EA17708.htm" target="_self">
+<area shape="rect" coords="330,3070,480,3120" href="EA17707.htm" target="_self">
+<area shape="rect" coords="170,3070,320,3120" href="EA17706.htm" target="_self">
+<area shape="rect" coords="10,3070,160,3120" href="EA17705.htm" target="_self">
+<area shape="rect" coords="1130,3010,1280,3060" href="EA17704.htm" target="_self">
+<area shape="rect" coords="970,3010,1120,3060" href="EA17703.htm" target="_self">
+<area shape="rect" coords="810,3010,960,3060" href="EA17702.htm" target="_self">
+<area shape="rect" coords="650,3010,800,3060" href="EA17701.htm" target="_self">
+<area shape="rect" coords="490,3010,640,3060" href="EA17700.htm" target="_self">
+<area shape="rect" coords="330,3010,480,3060" href="EA17699.htm" target="_self">
+<area shape="rect" coords="170,3010,320,3060" href="EA17698.htm" target="_self">
+<area shape="rect" coords="10,3010,160,3060" href="EA17697.htm" target="_self">
+<area shape="rect" coords="1130,2950,1280,3000" href="EA17696.htm" target="_self">
+<area shape="rect" coords="970,2950,1120,3000" href="EA17695.htm" target="_self">
+<area shape="rect" coords="810,2950,960,3000" href="EA17694.htm" target="_self">
+<area shape="rect" coords="650,2950,800,3000" href="../../../EA16176.htm" target="_self">
+<area shape="rect" coords="490,2950,640,3000" href="../../../EA16175.htm" target="_self">
+<area shape="rect" coords="330,2950,480,3000" href="EA17693.htm" target="_self">
+<area shape="rect" coords="170,2950,320,3000" href="EA17692.htm" target="_self">
+<area shape="rect" coords="10,2950,160,3000" href="EA17691.htm" target="_self">
+<area shape="rect" coords="1130,2890,1280,2940" href="EA17690.htm" target="_self">
+<area shape="rect" coords="970,2890,1120,2940" href="EA17661.htm" target="_self">
+<area shape="rect" coords="810,2890,960,2940" href="EA17689.htm" target="_self">
+<area shape="rect" coords="650,2890,800,2940" href="EA17688.htm" target="_self">
+<area shape="rect" coords="490,2890,640,2940" href="EA17687.htm" target="_self">
+<area shape="rect" coords="330,2890,480,2940" href="EA17686.htm" target="_self">
+<area shape="rect" coords="170,2890,320,2940" href="EA17685.htm" target="_self">
+<area shape="rect" coords="10,2890,160,2940" href="EA17684.htm" target="_self">
+<area shape="rect" coords="1130,2830,1280,2880" href="EA17683.htm" target="_self">
+<area shape="rect" coords="970,2830,1120,2880" href="EA17682.htm" target="_self">
+<area shape="rect" coords="810,2830,960,2880" href="EA17681.htm" target="_self">
+<area shape="rect" coords="650,2830,800,2880" href="EA17680.htm" target="_self">
+<area shape="rect" coords="490,2830,640,2880" href="EA17679.htm" target="_self">
+<area shape="rect" coords="330,2830,480,2880" href="EA17678.htm" target="_self">
+<area shape="rect" coords="170,2830,320,2880" href="EA17677.htm" target="_self">
+<area shape="rect" coords="10,2830,160,2880" href="EA17676.htm" target="_self">
+<area shape="rect" coords="1130,2770,1280,2820" href="EA17675.htm" target="_self">
+<area shape="rect" coords="970,2770,1120,2820" href="EA17674.htm" target="_self">
+<area shape="rect" coords="810,2770,960,2820" href="../../../EA16174.htm" target="_self">
+<area shape="rect" coords="650,2770,800,2820" href="EA17673.htm" target="_self">
+<area shape="rect" coords="490,2770,640,2820" href="EA17672.htm" target="_self">
+<area shape="rect" coords="330,2770,480,2820" href="EA17671.htm" target="_self">
+<area shape="rect" coords="170,2770,320,2820" href="EA17670.htm" target="_self">
+<area shape="rect" coords="10,2770,160,2820" href="EA17669.htm" target="_self">
+<area shape="rect" coords="1130,2710,1280,2760" href="EA17668.htm" target="_self">
+<area shape="rect" coords="970,2710,1120,2760" href="EA17667.htm" target="_self">
+<area shape="rect" coords="810,2710,960,2760" href="EA17666.htm" target="_self">
+<area shape="rect" coords="650,2710,800,2760" href="EA17665.htm" target="_self">
+<area shape="rect" coords="490,2710,640,2760" href="EA17664.htm" target="_self">
+<area shape="rect" coords="330,2710,480,2760" href="EA17615.htm" target="_self">
+<area shape="rect" coords="170,2710,320,2760" href="EA17663.htm" target="_self">
+<area shape="rect" coords="10,2710,160,2760" href="EA17662.htm" target="_self">
+<area shape="rect" coords="1130,2650,1280,2700" href="EA17660.htm" target="_self">
+<area shape="rect" coords="970,2650,1120,2700" href="../../../EA16167.htm" target="_self">
+<area shape="rect" coords="810,2650,960,2700" href="../../../EA16166.htm" target="_self">
+<area shape="rect" coords="650,2650,800,2700" href="EA17659.htm" target="_self">
+<area shape="rect" coords="490,2650,640,2700" href="EA17658.htm" target="_self">
+<area shape="rect" coords="330,2650,480,2700" href="EA17657.htm" target="_self">
+<area shape="rect" coords="170,2650,320,2700" href="EA17656.htm" target="_self">
+<area shape="rect" coords="10,2650,160,2700" href="EA17655.htm" target="_self">
+<area shape="rect" coords="1130,2590,1280,2640" href="EA17654.htm" target="_self">
+<area shape="rect" coords="970,2590,1120,2640" href="EA17653.htm" target="_self">
+<area shape="rect" coords="810,2590,960,2640" href="EA17652.htm" target="_self">
+<area shape="rect" coords="650,2590,800,2640" href="EA17651.htm" target="_self">
+<area shape="rect" coords="490,2590,640,2640" href="EA17650.htm" target="_self">
+<area shape="rect" coords="330,2590,480,2640" href="EA17649.htm" target="_self">
+<area shape="rect" coords="170,2590,320,2640" href="EA17648.htm" target="_self">
+<area shape="rect" coords="10,2590,160,2640" href="EA17647.htm" target="_self">
+<area shape="rect" coords="1130,2530,1280,2580" href="EA17646.htm" target="_self">
+<area shape="rect" coords="970,2530,1120,2580" href="EA17645.htm" target="_self">
+<area shape="rect" coords="810,2530,960,2580" href="EA17644.htm" target="_self">
+<area shape="rect" coords="650,2530,800,2580" href="EA17643.htm" target="_self">
+<area shape="rect" coords="490,2530,640,2580" href="EA17642.htm" target="_self">
+<area shape="rect" coords="330,2530,480,2580" href="EA17641.htm" target="_self">
+<area shape="rect" coords="170,2530,320,2580" href="EA17640.htm" target="_self">
+<area shape="rect" coords="10,2530,160,2580" href="EA17639.htm" target="_self">
+<area shape="rect" coords="1130,2470,1280,2520" href="EA17638.htm" target="_self">
+<area shape="rect" coords="970,2470,1120,2520" href="EA17637.htm" target="_self">
+<area shape="rect" coords="810,2470,960,2520" href="EA17636.htm" target="_self">
+<area shape="rect" coords="650,2470,800,2520" href="EA17635.htm" target="_self">
+<area shape="rect" coords="490,2470,640,2520" href="EA17634.htm" target="_self">
+<area shape="rect" coords="330,2470,480,2520" href="EA17633.htm" target="_self">
+<area shape="rect" coords="170,2470,320,2520" href="EA17632.htm" target="_self">
+<area shape="rect" coords="10,2470,160,2520" href="EA17631.htm" target="_self">
+<area shape="rect" coords="1130,2410,1280,2460" href="EA17630.htm" target="_self">
+<area shape="rect" coords="970,2410,1120,2460" href="EA17629.htm" target="_self">
+<area shape="rect" coords="810,2410,960,2460" href="EA17628.htm" target="_self">
+<area shape="rect" coords="650,2410,800,2460" href="EA17627.htm" target="_self">
+<area shape="rect" coords="490,2410,640,2460" href="EA17626.htm" target="_self">
+<area shape="rect" coords="330,2410,480,2460" href="EA17625.htm" target="_self">
+<area shape="rect" coords="170,2410,320,2460" href="EA17624.htm" target="_self">
+<area shape="rect" coords="10,2410,160,2460" href="EA17623.htm" target="_self">
+<area shape="rect" coords="1130,2350,1280,2400" href="EA17622.htm" target="_self">
+<area shape="rect" coords="970,2350,1120,2400" href="EA17621.htm" target="_self">
+<area shape="rect" coords="810,2350,960,2400" href="EA17620.htm" target="_self">
+<area shape="rect" coords="650,2350,800,2400" href="EA17619.htm" target="_self">
+<area shape="rect" coords="490,2350,640,2400" href="EA17618.htm" target="_self">
+<area shape="rect" coords="330,2350,480,2400" href="EA17617.htm" target="_self">
+<area shape="rect" coords="170,2350,320,2400" href="EA17614.htm" target="_self">
+<area shape="rect" coords="10,2350,160,2400" href="EA17616.htm" target="_self">
+<area shape="rect" coords="1130,2290,1280,2340" href="EA17613.htm" target="_self">
+<area shape="rect" coords="970,2290,1120,2340" href="EA17612.htm" target="_self">
+<area shape="rect" coords="810,2290,960,2340" href="EA17611.htm" target="_self">
+<area shape="rect" coords="650,2290,800,2340" href="EA17610.htm" target="_self">
+<area shape="rect" coords="490,2290,640,2340" href="EA17609.htm" target="_self">
+<area shape="rect" coords="330,2290,480,2340" href="EA17608.htm" target="_self">
+<area shape="rect" coords="170,2290,320,2340" href="EA17607.htm" target="_self">
+<area shape="rect" coords="10,2290,160,2340" href="EA17606.htm" target="_self">
+<area shape="rect" coords="1130,2230,1280,2280" href="EA17605.htm" target="_self">
+<area shape="rect" coords="970,2230,1120,2280" href="EA17604.htm" target="_self">
+<area shape="rect" coords="810,2230,960,2280" href="EA17603.htm" target="_self">
+<area shape="rect" coords="650,2230,800,2280" href="EA17602.htm" target="_self">
+<area shape="rect" coords="490,2230,640,2280" href="EA17601.htm" target="_self">
+<area shape="rect" coords="330,2230,480,2280" href="EA17600.htm" target="_self">
+<area shape="rect" coords="170,2230,320,2280" href="EA17599.htm" target="_self">
+<area shape="rect" coords="10,2230,160,2280" href="EA17598.htm" target="_self">
+<area shape="rect" coords="1130,2170,1280,2220" href="EA17597.htm" target="_self">
+<area shape="rect" coords="970,2170,1120,2220" href="EA17596.htm" target="_self">
+<area shape="rect" coords="810,2170,960,2220" href="EA17595.htm" target="_self">
+<area shape="rect" coords="650,2170,800,2220" href="EA17594.htm" target="_self">
+<area shape="rect" coords="490,2170,640,2220" href="EA17593.htm" target="_self">
+<area shape="rect" coords="330,2170,480,2220" href="EA17592.htm" target="_self">
+<area shape="rect" coords="170,2170,320,2220" href="EA17591.htm" target="_self">
+<area shape="rect" coords="10,2170,160,2220" href="EA17590.htm" target="_self">
+<area shape="rect" coords="1130,2110,1280,2160" href="EA17589.htm" target="_self">
+<area shape="rect" coords="970,2110,1120,2160" href="EA17588.htm" target="_self">
+<area shape="rect" coords="810,2110,960,2160" href="EA17587.htm" target="_self">
+<area shape="rect" coords="650,2110,800,2160" href="EA17586.htm" target="_self">
+<area shape="rect" coords="490,2110,640,2160" href="EA17585.htm" target="_self">
+<area shape="rect" coords="330,2110,480,2160" href="EA17584.htm" target="_self">
+<area shape="rect" coords="170,2110,320,2160" href="EA17583.htm" target="_self">
+<area shape="rect" coords="10,2110,160,2160" href="EA17582.htm" target="_self">
+<area shape="rect" coords="1130,2050,1280,2100" href="EA17581.htm" target="_self">
+<area shape="rect" coords="970,2050,1120,2100" href="EA17580.htm" target="_self">
+<area shape="rect" coords="810,2050,960,2100" href="EA17579.htm" target="_self">
+<area shape="rect" coords="650,2050,800,2100" href="EA17578.htm" target="_self">
+<area shape="rect" coords="490,2050,640,2100" href="EA17577.htm" target="_self">
+<area shape="rect" coords="330,2050,480,2100" href="EA17576.htm" target="_self">
+<area shape="rect" coords="170,2050,320,2100" href="EA17575.htm" target="_self">
+<area shape="rect" coords="10,2050,160,2100" href="EA17574.htm" target="_self">
+<area shape="rect" coords="1130,1990,1280,2040" href="EA17573.htm" target="_self">
+<area shape="rect" coords="970,1990,1120,2040" href="EA17572.htm" target="_self">
+<area shape="rect" coords="810,1990,960,2040" href="EA17571.htm" target="_self">
+<area shape="rect" coords="650,1990,800,2040" href="EA17570.htm" target="_self">
+<area shape="rect" coords="490,1990,640,2040" href="EA17569.htm" target="_self">
+<area shape="rect" coords="330,1990,480,2040" href="EA17568.htm" target="_self">
+<area shape="rect" coords="170,1990,320,2040" href="EA17567.htm" target="_self">
+<area shape="rect" coords="10,1990,160,2040" href="EA17566.htm" target="_self">
+<area shape="rect" coords="1130,1930,1280,1980" href="EA17565.htm" target="_self">
+<area shape="rect" coords="970,1930,1120,1980" href="EA17564.htm" target="_self">
+<area shape="rect" coords="810,1930,960,1980" href="EA17563.htm" target="_self">
+<area shape="rect" coords="650,1930,800,1980" href="EA17562.htm" target="_self">
+<area shape="rect" coords="490,1930,640,1980" href="EA17561.htm" target="_self">
+<area shape="rect" coords="330,1930,480,1980" href="EA17560.htm" target="_self">
+<area shape="rect" coords="170,1930,320,1980" href="EA17559.htm" target="_self">
+<area shape="rect" coords="10,1930,160,1980" href="EA17558.htm" target="_self">
+<area shape="rect" coords="1130,1870,1280,1920" href="EA17557.htm" target="_self">
+<area shape="rect" coords="970,1870,1120,1920" href="EA17556.htm" target="_self">
+<area shape="rect" coords="810,1870,960,1920" href="EA17555.htm" target="_self">
+<area shape="rect" coords="650,1870,800,1920" href="EA17554.htm" target="_self">
+<area shape="rect" coords="490,1870,640,1920" href="EA17553.htm" target="_self">
+<area shape="rect" coords="330,1870,480,1920" href="EA17552.htm" target="_self">
+<area shape="rect" coords="170,1870,320,1920" href="EA17551.htm" target="_self">
+<area shape="rect" coords="10,1870,160,1920" href="EA17550.htm" target="_self">
+<area shape="rect" coords="1130,1810,1280,1860" href="EA17549.htm" target="_self">
+<area shape="rect" coords="970,1810,1120,1860" href="EA17548.htm" target="_self">
+<area shape="rect" coords="810,1810,960,1860" href="EA17547.htm" target="_self">
+<area shape="rect" coords="650,1810,800,1860" href="EA17546.htm" target="_self">
+<area shape="rect" coords="490,1810,640,1860" href="EA17545.htm" target="_self">
+<area shape="rect" coords="330,1810,480,1860" href="EA17544.htm" target="_self">
+<area shape="rect" coords="170,1810,320,1860" href="EA17543.htm" target="_self">
+<area shape="rect" coords="10,1810,160,1860" href="EA17542.htm" target="_self">
+<area shape="rect" coords="1130,1750,1280,1800" href="EA17541.htm" target="_self">
+<area shape="rect" coords="970,1750,1120,1800" href="EA17540.htm" target="_self">
+<area shape="rect" coords="810,1750,960,1800" href="EA17539.htm" target="_self">
+<area shape="rect" coords="650,1750,800,1800" href="../../../EA16129.htm" target="_self">
+<area shape="rect" coords="490,1750,640,1800" href="EA17538.htm" target="_self">
+<area shape="rect" coords="330,1750,480,1800" href="EA17537.htm" target="_self">
+<area shape="rect" coords="170,1750,320,1800" href="EA17536.htm" target="_self">
+<area shape="rect" coords="10,1750,160,1800" href="EA17535.htm" target="_self">
+<area shape="rect" coords="1130,1690,1280,1740" href="../../../EA16128.htm" target="_self">
+<area shape="rect" coords="970,1690,1120,1740" href="EA17534.htm" target="_self">
+<area shape="rect" coords="810,1690,960,1740" href="EA17533.htm" target="_self">
+<area shape="rect" coords="650,1690,800,1740" href="EA17532.htm" target="_self">
+<area shape="rect" coords="490,1690,640,1740" href="../../../EA16127.htm" target="_self">
+<area shape="rect" coords="330,1690,480,1740" href="EA17531.htm" target="_self">
+<area shape="rect" coords="170,1690,320,1740" href="EA17530.htm" target="_self">
+<area shape="rect" coords="10,1690,160,1740" href="EA17529.htm" target="_self">
+<area shape="rect" coords="1130,1630,1280,1680" href="EA17528.htm" target="_self">
+<area shape="rect" coords="970,1630,1120,1680" href="EA17527.htm" target="_self">
+<area shape="rect" coords="810,1630,960,1680" href="EA17526.htm" target="_self">
+<area shape="rect" coords="650,1630,800,1680" href="EA17525.htm" target="_self">
+<area shape="rect" coords="490,1630,640,1680" href="EA17524.htm" target="_self">
+<area shape="rect" coords="330,1630,480,1680" href="EA17523.htm" target="_self">
+<area shape="rect" coords="170,1630,320,1680" href="../../../EA16126.htm" target="_self">
+<area shape="rect" coords="10,1630,160,1680" href="EA17522.htm" target="_self">
+<area shape="rect" coords="1130,1570,1280,1620" href="EA17521.htm" target="_self">
+<area shape="rect" coords="970,1570,1120,1620" href="EA17520.htm" target="_self">
+<area shape="rect" coords="810,1570,960,1620" href="EA17519.htm" target="_self">
+<area shape="rect" coords="650,1570,800,1620" href="EA17518.htm" target="_self">
+<area shape="rect" coords="490,1570,640,1620" href="../../../EA16125.htm" target="_self">
+<area shape="rect" coords="330,1570,480,1620" href="EA17517.htm" target="_self">
+<area shape="rect" coords="170,1570,320,1620" href="EA17516.htm" target="_self">
+<area shape="rect" coords="10,1570,160,1620" href="EA17515.htm" target="_self">
+<area shape="rect" coords="1130,1510,1280,1560" href="EA17514.htm" target="_self">
+<area shape="rect" coords="970,1510,1120,1560" href="EA17513.htm" target="_self">
+<area shape="rect" coords="810,1510,960,1560" href="EA17512.htm" target="_self">
+<area shape="rect" coords="650,1510,800,1560" href="EA17511.htm" target="_self">
+<area shape="rect" coords="490,1510,640,1560" href="EA17510.htm" target="_self">
+<area shape="rect" coords="330,1510,480,1560" href="EA17509.htm" target="_self">
+<area shape="rect" coords="170,1510,320,1560" href="EA17508.htm" target="_self">
+<area shape="rect" coords="10,1510,160,1560" href="EA17507.htm" target="_self">
+<area shape="rect" coords="1130,1450,1280,1500" href="EA17506.htm" target="_self">
+<area shape="rect" coords="970,1450,1120,1500" href="EA17505.htm" target="_self">
+<area shape="rect" coords="810,1450,960,1500" href="EA17504.htm" target="_self">
+<area shape="rect" coords="650,1450,800,1500" href="EA17503.htm" target="_self">
+<area shape="rect" coords="490,1450,640,1500" href="EA17502.htm" target="_self">
+<area shape="rect" coords="330,1450,480,1500" href="EA17501.htm" target="_self">
+<area shape="rect" coords="170,1450,320,1500" href="EA17500.htm" target="_self">
+<area shape="rect" coords="10,1450,160,1500" href="EA17499.htm" target="_self">
+<area shape="rect" coords="1130,1390,1280,1440" href="EA17498.htm" target="_self">
+<area shape="rect" coords="970,1390,1120,1440" href="EA17497.htm" target="_self">
+<area shape="rect" coords="810,1390,960,1440" href="EA17496.htm" target="_self">
+<area shape="rect" coords="650,1390,800,1440" href="EA17495.htm" target="_self">
+<area shape="rect" coords="490,1390,640,1440" href="EA17494.htm" target="_self">
+<area shape="rect" coords="330,1390,480,1440" href="EA17493.htm" target="_self">
+<area shape="rect" coords="170,1390,320,1440" href="EA17492.htm" target="_self">
+<area shape="rect" coords="10,1390,160,1440" href="EA17491.htm" target="_self">
+<area shape="rect" coords="1130,1330,1280,1380" href="EA17490.htm" target="_self">
+<area shape="rect" coords="970,1330,1120,1380" href="EA17489.htm" target="_self">
+<area shape="rect" coords="810,1330,960,1380" href="EA17488.htm" target="_self">
+<area shape="rect" coords="650,1330,800,1380" href="EA17487.htm" target="_self">
+<area shape="rect" coords="490,1330,640,1380" href="EA17486.htm" target="_self">
+<area shape="rect" coords="330,1330,480,1380" href="EA17485.htm" target="_self">
+<area shape="rect" coords="170,1330,320,1380" href="EA17484.htm" target="_self">
+<area shape="rect" coords="10,1330,160,1380" href="EA17483.htm" target="_self">
+<area shape="rect" coords="1130,1270,1280,1320" href="EA17482.htm" target="_self">
+<area shape="rect" coords="970,1270,1120,1320" href="EA17481.htm" target="_self">
+<area shape="rect" coords="810,1270,960,1320" href="EA17480.htm" target="_self">
+<area shape="rect" coords="650,1270,800,1320" href="EA17479.htm" target="_self">
+<area shape="rect" coords="490,1270,640,1320" href="EA17478.htm" target="_self">
+<area shape="rect" coords="330,1270,480,1320" href="../../../EA16120.htm" target="_self">
+<area shape="rect" coords="170,1270,320,1320" href="EA17477.htm" target="_self">
+<area shape="rect" coords="10,1270,160,1320" href="EA17476.htm" target="_self">
+<area shape="rect" coords="1130,1210,1280,1260" href="EA17475.htm" target="_self">
+<area shape="rect" coords="970,1210,1120,1260" href="EA17474.htm" target="_self">
+<area shape="rect" coords="810,1210,960,1260" href="EA17473.htm" target="_self">
+<area shape="rect" coords="650,1210,800,1260" href="EA17472.htm" target="_self">
+<area shape="rect" coords="490,1210,640,1260" href="EA17471.htm" target="_self">
+<area shape="rect" coords="330,1210,480,1260" href="EA17470.htm" target="_self">
+<area shape="rect" coords="170,1210,320,1260" href="EA17469.htm" target="_self">
+<area shape="rect" coords="10,1210,160,1260" href="EA17468.htm" target="_self">
+<area shape="rect" coords="1130,1150,1280,1200" href="EA17467.htm" target="_self">
+<area shape="rect" coords="970,1150,1120,1200" href="../../../EA16115.htm" target="_self">
+<area shape="rect" coords="810,1150,960,1200" href="EA17466.htm" target="_self">
+<area shape="rect" coords="650,1150,800,1200" href="EA17465.htm" target="_self">
+<area shape="rect" coords="490,1150,640,1200" href="EA17464.htm" target="_self">
+<area shape="rect" coords="330,1150,480,1200" href="EA17463.htm" target="_self">
+<area shape="rect" coords="170,1150,320,1200" href="EA17462.htm" target="_self">
+<area shape="rect" coords="10,1150,160,1200" href="EA17461.htm" target="_self">
+<area shape="rect" coords="1130,1090,1280,1140" href="EA17460.htm" target="_self">
+<area shape="rect" coords="970,1090,1120,1140" href="EA17459.htm" target="_self">
+<area shape="rect" coords="810,1090,960,1140" href="EA17458.htm" target="_self">
+<area shape="rect" coords="650,1090,800,1140" href="EA17457.htm" target="_self">
+<area shape="rect" coords="490,1090,640,1140" href="EA17456.htm" target="_self">
+<area shape="rect" coords="330,1090,480,1140" href="EA17455.htm" target="_self">
+<area shape="rect" coords="170,1090,320,1140" href="EA17454.htm" target="_self">
+<area shape="rect" coords="10,1090,160,1140" href="EA17453.htm" target="_self">
+<area shape="rect" coords="1130,1030,1280,1080" href="EA17452.htm" target="_self">
+<area shape="rect" coords="970,1030,1120,1080" href="EA17451.htm" target="_self">
+<area shape="rect" coords="810,1030,960,1080" href="EA17450.htm" target="_self">
+<area shape="rect" coords="650,1030,800,1080" href="EA17449.htm" target="_self">
+<area shape="rect" coords="490,1030,640,1080" href="EA17448.htm" target="_self">
+<area shape="rect" coords="330,1030,480,1080" href="EA17447.htm" target="_self">
+<area shape="rect" coords="170,1030,320,1080" href="EA17446.htm" target="_self">
+<area shape="rect" coords="10,1030,160,1080" href="EA17445.htm" target="_self">
+<area shape="rect" coords="1130,970,1280,1020" href="EA17444.htm" target="_self">
+<area shape="rect" coords="970,970,1120,1020" href="EA17443.htm" target="_self">
+<area shape="rect" coords="810,970,960,1020" href="EA17442.htm" target="_self">
+<area shape="rect" coords="650,970,800,1020" href="EA17441.htm" target="_self">
+<area shape="rect" coords="490,970,640,1020" href="EA17440.htm" target="_self">
+<area shape="rect" coords="330,970,480,1020" href="EA17439.htm" target="_self">
+<area shape="rect" coords="170,970,320,1020" href="EA17438.htm" target="_self">
+<area shape="rect" coords="10,970,160,1020" href="../../../EA16112.htm" target="_self">
+<area shape="rect" coords="1130,910,1280,960" href="EA17437.htm" target="_self">
+<area shape="rect" coords="970,910,1120,960" href="../../../EA16111.htm" target="_self">
+<area shape="rect" coords="810,910,960,960" href="EA17436.htm" target="_self">
+<area shape="rect" coords="650,910,800,960" href="EA17435.htm" target="_self">
+<area shape="rect" coords="490,910,640,960" href="EA17434.htm" target="_self">
+<area shape="rect" coords="330,910,480,960" href="EA17433.htm" target="_self">
+<area shape="rect" coords="170,910,320,960" href="../../../EA16110.htm" target="_self">
+<area shape="rect" coords="10,910,160,960" href="EA17432.htm" target="_self">
+<area shape="rect" coords="1130,850,1280,900" href="EA17431.htm" target="_self">
+<area shape="rect" coords="970,850,1120,900" href="EA17430.htm" target="_self">
+<area shape="rect" coords="810,850,960,900" href="EA17429.htm" target="_self">
+<area shape="rect" coords="650,850,800,900" href="EA17428.htm" target="_self">
+<area shape="rect" coords="490,850,640,900" href="EA17427.htm" target="_self">
+<area shape="rect" coords="330,850,480,900" href="EA17426.htm" target="_self">
+<area shape="rect" coords="170,850,320,900" href="EA17425.htm" target="_self">
+<area shape="rect" coords="10,850,160,900" href="EA17424.htm" target="_self">
+<area shape="rect" coords="1130,790,1280,840" href="EA17423.htm" target="_self">
+<area shape="rect" coords="970,790,1120,840" href="EA17422.htm" target="_self">
+<area shape="rect" coords="810,790,960,840" href="EA17421.htm" target="_self">
+<area shape="rect" coords="650,790,800,840" href="EA17420.htm" target="_self">
+<area shape="rect" coords="490,790,640,840" href="EA17419.htm" target="_self">
+<area shape="rect" coords="330,790,480,840" href="EA17418.htm" target="_self">
+<area shape="rect" coords="170,790,320,840" href="EA17417.htm" target="_self">
+<area shape="rect" coords="10,790,160,840" href="EA17416.htm" target="_self">
+<area shape="rect" coords="1130,730,1280,780" href="EA17415.htm" target="_self">
+<area shape="rect" coords="970,730,1120,780" href="EA17414.htm" target="_self">
+<area shape="rect" coords="810,730,960,780" href="EA17413.htm" target="_self">
+<area shape="rect" coords="650,730,800,780" href="EA17412.htm" target="_self">
+<area shape="rect" coords="490,730,640,780" href="EA17411.htm" target="_self">
+<area shape="rect" coords="330,730,480,780" href="EA17410.htm" target="_self">
+<area shape="rect" coords="170,730,320,780" href="EA17409.htm" target="_self">
+<area shape="rect" coords="10,730,160,780" href="EA17408.htm" target="_self">
+<area shape="rect" coords="1130,670,1280,720" href="EA17407.htm" target="_self">
+<area shape="rect" coords="970,670,1120,720" href="EA17406.htm" target="_self">
+<area shape="rect" coords="810,670,960,720" href="../../../EA16104.htm" target="_self">
+<area shape="rect" coords="650,670,800,720" href="../../../EA16103.htm" target="_self">
+<area shape="rect" coords="490,670,640,720" href="EA17405.htm" target="_self">
+<area shape="rect" coords="330,670,480,720" href="EA17404.htm" target="_self">
+<area shape="rect" coords="170,670,320,720" href="EA17403.htm" target="_self">
+<area shape="rect" coords="10,670,160,720" href="EA17402.htm" target="_self">
+<area shape="rect" coords="1130,610,1280,660" href="EA17401.htm" target="_self">
+<area shape="rect" coords="970,610,1120,660" href="EA17400.htm" target="_self">
+<area shape="rect" coords="810,610,960,660" href="EA17399.htm" target="_self">
+<area shape="rect" coords="650,610,800,660" href="EA17398.htm" target="_self">
+<area shape="rect" coords="490,610,640,660" href="EA17397.htm" target="_self">
+<area shape="rect" coords="330,610,480,660" href="EA17396.htm" target="_self">
+<area shape="rect" coords="170,610,320,660" href="EA17395.htm" target="_self">
+<area shape="rect" coords="10,610,160,660" href="EA17394.htm" target="_self">
+<area shape="rect" coords="1130,550,1280,600" href="EA17393.htm" target="_self">
+<area shape="rect" coords="970,550,1120,600" href="EA17392.htm" target="_self">
+<area shape="rect" coords="810,550,960,600" href="EA17391.htm" target="_self">
+<area shape="rect" coords="650,550,800,600" href="EA17390.htm" target="_self">
+<area shape="rect" coords="490,550,640,600" href="EA17389.htm" target="_self">
+<area shape="rect" coords="330,550,480,600" href="EA17388.htm" target="_self">
+<area shape="rect" coords="170,550,320,600" href="EA17387.htm" target="_self">
+<area shape="rect" coords="10,550,160,600" href="EA17386.htm" target="_self">
+<area shape="rect" coords="1130,490,1280,540" href="EA17385.htm" target="_self">
+<area shape="rect" coords="970,490,1120,540" href="EA17384.htm" target="_self">
+<area shape="rect" coords="810,490,960,540" href="EA17383.htm" target="_self">
+<area shape="rect" coords="650,490,800,540" href="EA17382.htm" target="_self">
+<area shape="rect" coords="490,490,640,540" href="EA17381.htm" target="_self">
+<area shape="rect" coords="330,490,480,540" href="EA17380.htm" target="_self">
+<area shape="rect" coords="170,490,320,540" href="EA17379.htm" target="_self">
+<area shape="rect" coords="10,490,160,540" href="EA17378.htm" target="_self">
+<area shape="rect" coords="1130,430,1280,480" href="EA17377.htm" target="_self">
+<area shape="rect" coords="970,430,1120,480" href="EA17376.htm" target="_self">
+<area shape="rect" coords="810,430,960,480" href="EA17375.htm" target="_self">
+<area shape="rect" coords="650,430,800,480" href="EA17374.htm" target="_self">
+<area shape="rect" coords="490,430,640,480" href="EA17373.htm" target="_self">
+<area shape="rect" coords="330,430,480,480" href="EA17372.htm" target="_self">
+<area shape="rect" coords="170,430,320,480" href="EA17371.htm" target="_self">
+<area shape="rect" coords="10,430,160,480" href="EA17370.htm" target="_self">
+<area shape="rect" coords="1130,370,1280,420" href="EA17369.htm" target="_self">
+<area shape="rect" coords="970,370,1120,420" href="EA17368.htm" target="_self">
+<area shape="rect" coords="810,370,960,420" href="EA17367.htm" target="_self">
+<area shape="rect" coords="650,370,800,420" href="EA17366.htm" target="_self">
+<area shape="rect" coords="490,370,640,420" href="EA17365.htm" target="_self">
+<area shape="rect" coords="330,370,480,420" href="EA17364.htm" target="_self">
+<area shape="rect" coords="170,370,320,420" href="EA17363.htm" target="_self">
+<area shape="rect" coords="10,370,160,420" href="EA17362.htm" target="_self">
+<area shape="rect" coords="1130,310,1280,360" href="EA17361.htm" target="_self">
+<area shape="rect" coords="970,310,1120,360" href="EA17360.htm" target="_self">
+<area shape="rect" coords="810,310,960,360" href="EA17359.htm" target="_self">
+<area shape="rect" coords="650,310,800,360" href="EA17358.htm" target="_self">
+<area shape="rect" coords="490,310,640,360" href="EA17357.htm" target="_self">
+<area shape="rect" coords="330,310,480,360" href="EA17356.htm" target="_self">
+<area shape="rect" coords="170,310,320,360" href="EA17355.htm" target="_self">
+<area shape="rect" coords="10,310,160,360" href="EA17354.htm" target="_self">
+<area shape="rect" coords="1130,250,1280,300" href="EA17353.htm" target="_self">
+<area shape="rect" coords="970,250,1120,300" href="EA17352.htm" target="_self">
+<area shape="rect" coords="810,250,960,300" href="EA17351.htm" target="_self">
+<area shape="rect" coords="650,250,800,300" href="EA17350.htm" target="_self">
+<area shape="rect" coords="490,250,640,300" href="EA17349.htm" target="_self">
+<area shape="rect" coords="330,250,480,300" href="EA17348.htm" target="_self">
+<area shape="rect" coords="170,250,320,300" href="EA17347.htm" target="_self">
+<area shape="rect" coords="10,250,160,300" href="EA17346.htm" target="_self">
+<area shape="rect" coords="1130,190,1280,240" href="EA17345.htm" target="_self">
+<area shape="rect" coords="970,190,1120,240" href="EA17344.htm" target="_self">
+<area shape="rect" coords="810,190,960,240" href="EA17343.htm" target="_self">
+<area shape="rect" coords="650,190,800,240" href="EA17342.htm" target="_self">
+<area shape="rect" coords="490,190,640,240" href="EA17341.htm" target="_self">
+<area shape="rect" coords="330,190,480,240" href="EA17340.htm" target="_self">
+<area shape="rect" coords="170,190,320,240" href="EA17339.htm" target="_self">
+<area shape="rect" coords="10,190,160,240" href="EA17338.htm" target="_self">
+<area shape="rect" coords="1130,130,1280,180" href="EA17337.htm" target="_self">
+<area shape="rect" coords="970,130,1120,180" href="EA17336.htm" target="_self">
+<area shape="rect" coords="810,130,960,180" href="EA17335.htm" target="_self">
+<area shape="rect" coords="650,130,800,180" href="EA17334.htm" target="_self">
+<area shape="rect" coords="490,130,640,180" href="EA17333.htm" target="_self">
+<area shape="rect" coords="330,130,480,180" href="EA17332.htm" target="_self">
+<area shape="rect" coords="170,130,320,180" href="EA17331.htm" target="_self">
+<area shape="rect" coords="10,130,160,180" href="EA17330.htm" target="_self">
+<area shape="rect" coords="1130,70,1280,120" href="EA17329.htm" target="_self">
+<area shape="rect" coords="970,70,1120,120" href="EA17328.htm" target="_self">
+<area shape="rect" coords="810,70,960,120" href="EA17327.htm" target="_self">
+<area shape="rect" coords="650,70,800,120" href="EA17326.htm" target="_self">
+<area shape="rect" coords="490,70,640,120" href="EA17325.htm" target="_self">
+<area shape="rect" coords="330,70,480,120" href="EA17324.htm" target="_self">
+<area shape="rect" coords="170,70,320,120" href="EA17323.htm" target="_self">
+<area shape="rect" coords="10,70,160,120" href="EA17322.htm" target="_self">
+<area shape="rect" coords="1130,10,1280,60" href="EA17321.htm" target="_self">
+<area shape="rect" coords="970,10,1120,60" href="EA17320.htm" target="_self">
+<area shape="rect" coords="810,10,960,60" href="EA17319.htm" target="_self">
+<area shape="rect" coords="650,10,800,60" href="EA17318.htm" target="_self">
+<area shape="rect" coords="490,10,640,60" href="EA17317.htm" target="_self">
+<area shape="rect" coords="330,10,480,60" href="EA17316.htm" target="_self">
+<area shape="rect" coords="170,10,320,60" href="EA17315.htm" target="_self">
+<area shape="rect" coords="10,10,160,60" href="EA17314.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">CEM diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">6/14/2022 11:33:01 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">3/31/2025 11:59:47 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{D75EA8FE-51C9-4e99-A012-2E1778BBF836}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

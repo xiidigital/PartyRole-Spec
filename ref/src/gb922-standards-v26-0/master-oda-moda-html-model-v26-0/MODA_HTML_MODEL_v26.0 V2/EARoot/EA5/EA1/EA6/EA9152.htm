@@ -1,0 +1,211 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Resource Order Management</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Resource Order Management </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA7369.htm">Business Process Framework</a> / <a href="../EA7378.htm">Process</a> / <a href="EA9174.htm">Resource Domain</a> / <a href="EA9179.htm">Resource Order Management</a> / <a href="EA9152.htm">Resource Order Management</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA9152.htm">Resource Order Management</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9503.htm">Manage Resource Order Capture</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9504.htm">Manage Resource Work Order</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9505.htm">Manage Resource Order Fulfillment</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9506.htm">Manage Resource Order Picking/Packing</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9507.htm">Manage Resource Order Shipment</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9508.htm">Manage Resource Order Returns</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9509.htm">Manage Resource Order Tracking</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA9510.htm">Manage Resource Order Closure</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA9153.png" usemap="#EA9153" border="0" />
+
+<MAP NAME="EA9153">
+<area shape="rect" coords="674,977,824,1057" href="EA9536.htm" target="_self">
+<area shape="rect" coords="1154,887,1304,967" href="EA9534.htm" target="_self">
+<area shape="rect" coords="994,887,1144,967" href="EA9532.htm" target="_self">
+<area shape="rect" coords="834,887,984,967" href="EA9533.htm" target="_self">
+<area shape="rect" coords="674,887,824,967" href="EA9535.htm" target="_self">
+<area shape="rect" coords="1123,698,1243,753" href="EA9582.htm" target="_self">
+<area shape="rect" coords="1513,633,1633,688" href="EA9580.htm" target="_self">
+<area shape="rect" coords="1383,633,1503,688" href="EA9578.htm" target="_self">
+<area shape="rect" coords="1253,633,1373,688" href="EA9579.htm" target="_self">
+<area shape="rect" coords="1123,633,1243,688" href="EA9581.htm" target="_self">
+<area shape="rect" coords="583,698,703,753" href="EA9577.htm" target="_self">
+<area shape="rect" coords="973,633,1093,688" href="EA9575.htm" target="_self">
+<area shape="rect" coords="843,633,963,688" href="EA9573.htm" target="_self">
+<area shape="rect" coords="713,633,833,688" href="EA9574.htm" target="_self">
+<area shape="rect" coords="583,633,703,688" href="EA9576.htm" target="_self">
+<area shape="rect" coords="43,698,163,753" href="EA9572.htm" target="_self">
+<area shape="rect" coords="433,633,553,688" href="EA9570.htm" target="_self">
+<area shape="rect" coords="303,633,423,688" href="EA9568.htm" target="_self">
+<area shape="rect" coords="173,633,293,688" href="EA9569.htm" target="_self">
+<area shape="rect" coords="43,633,163,688" href="EA9571.htm" target="_self">
+<area shape="rect" coords="1113,583,1643,763" href="EA9116.htm" target="_self">
+<area shape="rect" coords="573,583,1103,763" href="EA9118.htm" target="_self">
+<area shape="rect" coords="33,583,563,763" href="EA9120.htm" target="_self">
+<area shape="rect" coords="614,411,734,466" href="EA9541.htm" target="_self">
+<area shape="rect" coords="484,411,604,466" href="EA9540.htm" target="_self">
+<area shape="rect" coords="324,411,444,466" href="EA9539.htm" target="_self">
+<area shape="rect" coords="174,411,294,466" href="EA9538.htm" target="_self">
+<area shape="rect" coords="44,411,164,466" href="EA9537.htm" target="_self">
+<area shape="rect" coords="474,361,744,476" href="EA9166.htm" target="_self">
+<area shape="rect" coords="314,361,464,476" href="EA9106.htm" target="_self">
+<area shape="rect" coords="34,361,304,476" href="EA9102.htm" target="_self">
+<area shape="rect" coords="353,887,503,967" href="EA9525.htm" target="_self">
+<area shape="rect" coords="193,887,343,967" href="EA9523.htm" target="_self">
+<area shape="rect" coords="33,887,183,967" href="EA9524.htm" target="_self">
+<area shape="rect" coords="193,1267,343,1347" href="EA9521.htm" target="_self">
+<area shape="rect" coords="33,1267,183,1347" href="EA9519.htm" target="_self">
+<area shape="rect" coords="513,1177,663,1257" href="EA9517.htm" target="_self">
+<area shape="rect" coords="353,1177,503,1257" href="EA9520.htm" target="_self">
+<area shape="rect" coords="193,1177,343,1257" href="EA9522.htm" target="_self">
+<area shape="rect" coords="33,1177,183,1257" href="EA9518.htm" target="_self">
+<area shape="rect" coords="1262,110,1382,165" href="EA9551.htm" target="_self">
+<area shape="rect" coords="1132,110,1252,165" href="EA9549.htm" target="_self">
+<area shape="rect" coords="1002,110,1122,165" href="EA9550.htm" target="_self">
+<area shape="rect" coords="852,110,972,165" href="EA9547.htm" target="_self">
+<area shape="rect" coords="722,110,842,165" href="EA9548.htm" target="_self">
+<area shape="rect" coords="572,110,692,165" href="EA9546.htm" target="_self">
+<area shape="rect" coords="442,110,562,165" href="EA9544.htm" target="_self">
+<area shape="rect" coords="312,110,432,165" href="EA9545.htm" target="_self">
+<area shape="rect" coords="162,110,282,165" href="EA9543.htm" target="_self">
+<area shape="rect" coords="32,110,152,165" href="EA9542.htm" target="_self">
+<area shape="rect" coords="182,185,332,265" href="EA9516.htm" target="_self">
+<area shape="rect" coords="22,185,172,265" href="EA9515.htm" target="_self">
+<area shape="rect" coords="992,60,1392,175" href="EA9128.htm" target="_self">
+<area shape="rect" coords="712,60,982,175" href="EA9108.htm" target="_self">
+<area shape="rect" coords="302,60,702,175" href="EA9168.htm" target="_self">
+<area shape="rect" coords="22,60,292,175" href="EA9104.htm" target="_self">
+<area shape="rect" coords="703,1135,1020,1361" href="EA9509.htm" target="_self">
+<area shape="rect" coords="1070,1141,1412,1356" href="EA9510.htm" target="_self">
+<area shape="rect" coords="654,837,1412,1077" href="EA9507.htm" target="_self">
+<area shape="rect" coords="23,533,1663,783" href="EA9505.htm" target="_self">
+<area shape="rect" coords="14,311,1412,496" href="EA9503.htm" target="_self">
+<area shape="rect" coords="12,837,624,1077" href="EA9506.htm" target="_self">
+<area shape="rect" coords="23,1127,683,1367" href="EA9508.htm" target="_self">
+<area shape="rect" coords="12,10,1412,285" href="EA9504.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Resource Order Management diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">6/13/2023 5:35:36 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">1/1/2025 4:36:22 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Avi Talmor</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">24.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{F4BB9D1C-F58D-4309-955B-F093F74F2205}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

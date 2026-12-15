@@ -1,0 +1,1109 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>CF</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> CF </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA16068.htm">Business Metrics</a> / <a href="../../EA16954.htm">Metrics</a> / <a href="../EA16998.htm">Metrics</a> / <a href="EA17847.htm">CF</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/188.png" alt="Diagram"/> <a href="EA17845.htm">CF</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17848.htm"># Accessories Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17849.htm"># Accounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17850.htm"># Agent Customer Record Updates</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17851.htm"># All downloads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17852.htm"># Amount of data of Health care Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17853.htm"># Amount of data of IPTV</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17854.htm"># Amount of data of location based services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17855.htm"># Amount of data of Machine to Machine</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17856.htm"># Amount of data of mobile financial services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17857.htm"># Amount of data of Security monitoring services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17858.htm"># Amount of data of VOD</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17859.htm"># Amount of data traffic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17860.htm"># Assets</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17861.htm"># Assets In Registry With Inconsistencies</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17862.htm"># Assets Purchased But Not In Registry</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17863.htm"># Audio or streaming music channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17864.htm"># Average data in geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17865.htm"># Average data in network busy hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17866.htm"># Average data in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17867.htm"># Average health care messages in/out per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17868.htm"># Average Machine to Machine messages in/out per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17870.htm"># Average messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17869.htm"># Average messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17873.htm"># Average messages per geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17872.htm"># Average messages per geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17871.htm"># Average Messages per geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17874.htm"># Average number of calls per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17875.htm"># Average of messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17876.htm"># Average service accesses per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17877.htm"># Average Streams during the peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17878.htm"># Average Streams in geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17879.htm"># Average successful downloads per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17880.htm"># Average successful financial services transactions either in or out of subscriber accounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17881.htm"># Billable CDRs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17882.htm"># Billable CDRs Suspended Or In Error</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17883.htm"># Billing Disputes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17884.htm"># Billing Disputes Validated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17885.htm"># Bills</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17886.htm"># Bills Adjusted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17887.htm"># Bills Appealed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17888.htm"># Bills Flagged For Reconciliation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17889.htm"># Bills Found To Have Errors By Revenue Assurance Process</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17890.htm"># Bills In Dispute</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17891.htm"># Bills Paperless</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17892.htm"># Bills With Errors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17893.htm"># Brand Evangelists</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17894.htm"># Bytes Average Data downloaded per subscriber from each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17895.htm"># Bytes Average Data Downloaded, Per Subscriber, For Broadband Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17896.htm"># Bytes Average Data Uploaded, Per Subscriber, For Broadband Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17897.htm"># Bytes Average download size</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17898.htm"># Bytes Average Message Size, For M2M Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17899.htm"># Bytes Average usage session size</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17900.htm"># Bytes Data downloaded by subscriber from each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17901.htm"># Bytes Traffic, For IPTV Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17902.htm"># Calls</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17903.htm"># Calls Abandoned After 30 Seconds</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17904.htm"># Calls Answered In Less Than 30 Seconds</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17905.htm"># Calls broken down per access device type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17906.htm"># Calls broken down per call type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17907.htm"># Calls broken down per geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17908.htm"># Calls in network busy hour Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17909.htm"># Calls In Peak Time Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17910.htm"># Calls Inbound Per Day</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17911.htm"># Calls Inbound Per Day, Per Agent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17912.htm"># Calls Postpaid Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17913.htm"># Calls Prepaid Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17914.htm"># Calls That DO Not Result In Sale, By Reason</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17915.htm"># Calls To Call Center</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17916.htm"># Calls To Call Center Resolved In One Call</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17917.htm"># Calls to Mobile Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17918.htm"># Calls to VAS numbers Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17919.htm"># Calls Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17920.htm"># Calls With Customer Reporting Expectations Met Or Exceeded</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17921.htm"># Calls With Repeat Customer Issue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17922.htm"># Campaign Transactions Generated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17923.htm"># Cloud Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17924.htm"># Competitor Social Media Conversations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17925.htm"># Competitor Social Media Mentions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17926.htm"># Competitor Social Media Negative Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17927.htm"># Competitor Social Media Positive Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17928.htm"># Competitor Social Media Responses</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17929.htm"># Content Providers used</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17930.htm"># CSRs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17931.htm"># CSRs, Per Subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17932.htm"># CSRs, Per Supervisor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17933.htm"># Customer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17934.htm"># Customer Feedbacks Actioned, By Category</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17935.htm"># Customer Feedbacks, By Category</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17936.htm"># Customer Orders Captured, Per Call</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17937.htm"># Customer Service Issues</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17938.htm"># Customer Service Issues Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17939.htm"># Customer Service Staff, Per Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17940.htm"># Customer Who Update Customer Information Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17941.htm"># Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17942.htm"># Customers Indicating Expectations Met Or Exceeded</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17943.htm"># Customers Who Can Identify Brand Unaided</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17944.htm"># Customers Who Have Called The Call Center In The Past 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17945.htm"># Customers Who Made Their First Brand Purchase In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17946.htm"># Customers Who Pay Their Bill Online, With Credit Cards Or Auto-Payment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17947.htm"># Customers Who Update Their Customer Records Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17948.htm"># Customers With Multiple Services From Same Provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17949.htm"># Data to/from each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17950.htm"># Days Average Contract Negotiation Time, By Vendor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17951.htm"># Days Bill Preparation And Dispatch Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17952.htm"># Days Billing Dispute Resolution Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17953.htm"># Days Contract Dispute Resolution Time, By Vendor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17954.htm"># Days New Pricing Plan Delivery Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17955.htm"># Days New Product Promotion Delivery Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17956.htm"># Days Process Improvement Initiative Implementation Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17957.htm"># Days Since Last Asset Audit</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17958.htm"># Days Top-Up Time Duration Since Previous Top-Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17959.htm"># Days Vendor Switching Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17960.htm"># Discussions About Customer Experience</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17961.htm"># downloads and streaming sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17962.htm"># Downloads Average in geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17963.htm"># Downloads Average in network busy hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17964.htm"># Downloads Average in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17965.htm"># Downloads of Video on demand in network busy hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17966.htm"># Downloads of Video on demand in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17967.htm"># Dropped Data Streaming Sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17968.htm"># Electronic-Billing Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17969.htm"># Electronic-Billing Subscribers Still Getting Paper Bill</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17970.htm"># Emails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17971.htm"># Emails Suppressed As Spam</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17972.htm"># Enterprises using the BYOD service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17973.htm"># Expiring Contracts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17974.htm"># Expiring Contracts Successfully Renewed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17975.htm"># Failed accesses to/from each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17976.htm"># Failed call attempts Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17978.htm"># Failed downloads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17977.htm"># Failed downloads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17979.htm"># Failed downloads and streaming sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17980.htm"># Failed streaming connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17981.htm"># Feedback Postings On Product Support Issues Resolved On Social Media</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17982.htm"># financial services transactions oin/out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17983.htm"># Fixed-Line Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17984.htm"># Fixed-Line Subscribers Active For At Least 3 Years</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17985.htm"># FTE</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17986.htm"># FTE Call Center</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17987.htm"># FTE In Billing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17988.htm"># FTE In Marketing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17989.htm"># FTE In Sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17990.htm"># FTE On Specific Project</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17991.htm"># Health care messages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17992.htm"># Health care services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17993.htm"># Health care Services Connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17994.htm"># Hours Agent Time At Work</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17995.htm"># Hours Agent Time On Call</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17996.htm"># Hours Outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17997.htm"># Hours Unscheduled Outage Duration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17998.htm"># Inbound Calls</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17999.htm"># Inbound Calls Abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18000.htm"># Inbound Calls Turned Turned Into Cross-Sell or Up-Sell Opportunity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18001.htm"># Inbound Calls Turned Turned Into Revenue Opportunity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18002.htm"># Inbound Calls, By Call Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18003.htm"># Incoming Minutes Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18004.htm"># Incomplete download sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18005.htm"># Incomplete download sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18006.htm"># International Calls Monthly Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18007.htm"># International Incoming Roaming Minutes Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18008.htm"># International Outgoing Roaming Minutes Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18009.htm"># International Roaming Minutes Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18010.htm"># IPTV connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18011.htm"># IT Incidents Due To Lack Of Training</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18012.htm"># IT Staff</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18013.htm"># IT Staff With ITIL Training</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18014.htm"># Leads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18015.htm"># Likes or Dislikes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18016.htm"># Location based services connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18017.htm"># Long Distance Calls Monthly Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18018.htm"># Machine to Machine connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18019.htm"># Machine to Machine services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18020.htm"># Maximum data in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18021.htm"># Maximum data in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18022.htm"># Maximum Downloads during the peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18023.htm"># Maximum Downloads in network busy hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18026.htm"># Maximum messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18024.htm"># Maximum messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18025.htm"># Maximum messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18027.htm"># Maximum Streams during the peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18028.htm"># Maximum Streams in network busy hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18029.htm"># Messages of Machine to Machine services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18030.htm"># Messages Received From Off Network, For SMS Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18031.htm"># Messages Received, For SMS Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18032.htm"># Messages Sent Off Network, For SMS Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18033.htm"># Messages Sent, For SMS Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18034.htm"># Messages Successful, For M2M Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18035.htm"># Messages, Per Subscriber, For Security Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18036.htm"># Minutes Agent Customer Record Update Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18037.htm"># Minutes Analysis Time, Per Security Event</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18038.htm"># Minutes Average download</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18039.htm"># Minutes Average duration per data streaming session</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18040.htm"># Minutes Average Outage Time, For Audio/Music Streaming Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18041.htm"># Minutes Average Outage Time, For Cloud Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18042.htm"># Minutes average per Cloud Service Outage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18043.htm"># Minutes Average service outage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18044.htm"># Minutes Average service outage time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18045.htm"># Minutes Average usage time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18046.htm"># Minutes Average Voice Call Duration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18047.htm"># Minutes Billing Record Update Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18048.htm"># Minutes Call Handling Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18049.htm"># Minutes in network busy hour for VOD services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18050.htm"># Minutes in network busy hour for wire line</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18051.htm"># Minutes Inbound Call Duration, By Call Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18052.htm"># Minutes International Calls Monthly</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18053.htm"># Minutes Monthly Local Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18054.htm"># Minutes Monthly Long Distance Calls Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18055.htm"># Minutes of Average service outage time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18056.htm"># Minutes of Cloud Service Outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18057.htm"># Minutes of peak time period for VOD services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18058.htm"># Minutes of peak time period for Wire Line services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18059.htm"># Minutes of Total time of outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18060.htm"># Minutes of Total time without outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18061.htm"># Minutes Order Status Query Response Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18062.htm"># Minutes Peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18063.htm"># Minutes Peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18064.htm"># Minutes Postpaid Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18065.htm"># Minutes Prepaid Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18066.htm"># Minutes Security Event Analysis Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18067.htm"># Minutes to Mobile Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18068.htm"># Minutes to VAS numbers Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18069.htm"># Minutes Total of service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18070.htm"># Minutes Total of service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18071.htm"># Minutes total usage time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18072.htm"># Minutes Wait Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18073.htm"># Minutes without Outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18074.htm"># Minutes without service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18075.htm"># Minutes without service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18076.htm"># Miutes of peak time period of Machine to Machine services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18077.htm"># MMS messages not received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18078.htm"># MMS messages received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18079.htm"># MMS messages received from off network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18080.htm"># MMS messages received from own network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18082.htm"># MMS messages sent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18081.htm"># MMS messages sent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18083.htm"># MMS messages sent off network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18084.htm"># MMS messages sent within network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18085.htm"># MMS Messages sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18086.htm"># MMS Messages sent/received and failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18087.htm"># MMS Messages sent/received and successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18088.htm"># MMS sent messages failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18089.htm"># Mobile financial connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18090.htm"># Months Average ROI Time For Projects Completed In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18091.htm"># Months New Product Time To Achieve Profitability</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18092.htm"># Months System Time To Become Part Of Regular Maintenance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18093.htm"># Months Systems Integration Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18094.htm"># Negative Social Media Comments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18095.htm"># Neutral Social Media Comments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18096.htm"># New Subscribers Acquired in Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18097.htm"># Opinions Solicited From Social Media</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18098.htm"># Opinions Solicited From Social Media, By Sentiment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18099.htm"># Opinions Solicited From Social Media, By Sentiment, Per Posting</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18100.htm"># Order Fulfilled On Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18101.htm"># Order Requiring Manual Intervention</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18102.htm"># Order Status Queries</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18103.htm"># Orders</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18104.htm"># Orders Abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18105.htm"># Orders Captured</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18106.htm"># Orders Completed Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18107.htm"># Orders In Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18108.htm"># Orders In Store, Completed In Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18109.htm"># Orders Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18110.htm"># Orders Online Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18111.htm"># Orders Online Attempted Actually Completed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18112.htm"># Orders Online From New Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18113.htm"># Orders Online Requiring Agent Assistance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18114.htm"># Outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18115.htm"># Outages, For Cloud Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18116.htm"># Outbound Calls</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18117.htm"># Outbound Calls That Result In Sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18118.htm"># Outbound Calls, By Call Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18119.htm"># Outbound Calls, Per Agent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18120.htm"># Outgoing_Minutes, Per Month</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18121.htm"># Password Resets In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18122.htm"># Password Resets In Last 12 Months, Per Account</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18123.htm"># Plan Upgrades Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18124.htm"># Positive Social Media Comments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18125.htm"># Postings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18126.htm"># Postings By Social Media InfluencerS</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18127.htm"># Potential New Hires Identified From Social Media</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18128.htm"># Pre-Paid Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18129.htm"># Pre-Paid Subscribers Who Never Top-Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18130.htm"># Pre-Paid Subscribers Who Topped-Up In Period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18131.htm"># Process Improvement Initiative</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18132.htm"># Product Offerings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18133.htm"># Product Offerings That Met All Business Case Objectives</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18134.htm"># Product Posting Comments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18135.htm"># Product Posting Comments, Per Product Posting</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18136.htm"># Product Postings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18137.htm"># Product Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18138.htm"># Product Reviews</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18139.htm"># Product Support Issues Resolved On Social Media</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18140.htm"># Product Support Issues Responded To On Social Media</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18141.htm"># Products Offerings Launched On Time In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18142.htm"># Projects</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18143.htm"># Projects Completed In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18144.htm"># Projects Launched On Time In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18145.htm"># Projects That Met All Business Case Objectives</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18146.htm"># Qualified Leads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18147.htm"># Qualified Leads Where Sale Was Closed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18148.htm"># Registered Assets</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18149.htm"># Repeat Billing Errors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18150.htm"># Repeat Billing Errors, Per Subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18151.htm"># Ringtones Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18152.htm"># Roaming Minutes Monthly Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18153.htm"># Sales Leads Mined From Social Media</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18154.htm"># Sales Orders</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18155.htm"># Sales Orders Not Fulfilled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18156.htm"># Sales Orders Utilizing Discounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18157.htm"># Sales Staff, Per Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18158.htm"># Seconds Average response time of each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18159.htm"># Seconds Average round trip delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18160.htm"># Seconds Top-Up Activation Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18161.htm"># Security Events</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18162.htm"># Security monitoring connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18163.htm"># Security Monitoring messages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18164.htm"># Separate data streaming sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18165.htm"># Service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18166.htm"># Service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18167.htm"># SMS messages not received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18168.htm"># SMS messages received from own network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18169.htm"># SMS messages sent within network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18170.htm"># SMS Messages sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18171.htm"># SMS Messages sent/received and failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18172.htm"># SMS Messages sent/received and successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18173.htm"># SMS sent messages failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18174.htm"># Social Media Channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18175.htm"># Social Media Conversations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18176.htm"># Social Media Mentions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18177.htm"># Social Media Negative Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18178.htm"># Social Media Positive Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18179.htm"># Social Media Postings Forwarded To Friends</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18180.htm"># Social Media Responses</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18181.htm"># Social Media Responses To Customer Questions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18182.htm"># Social Media Reviews</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18183.htm"># Stores</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18184.htm"># Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18185.htm"># Subscribers Acquired In The Last Month</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18186.htm"># Subscribers by service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18187.htm"># Subscribers Lost, By Billing Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18188.htm"># Subscribers Pay TV</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18189.htm"># Subscribers using location based services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18190.htm"># Subscribers using mobile financial services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18191.htm"># Subscribers using the MMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18192.htm"># Subscribers using this service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18193.htm"># Subscribers Who Cancel Or Don’t Renew At The End Of Their Initial Contract</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18194.htm"># Subscribers who used pay per view</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18195.htm"># Subscribers who used purchased content</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18196.htm"># Subscribers with basic Pay TV service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18197.htm"># Subscribers with MMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18198.htm"># Subscribers with premium or upgraded Pay TV service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18199.htm"># Subscribers with SMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18200.htm"># Subscribers, By Billing Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18201.htm"># Subscribers, For Audio/Music Streaming Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18202.htm"># Subscribers, For Broadband Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18203.htm"># Subscribers, For Cloud Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18204.htm"># Subscribers, For eHealth Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18205.htm"># Subscribers, For IPTV Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18206.htm"># Subscribers, For M2M Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18207.htm"># Subscribers, For Security Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18208.htm"># Subscribers, For SMS Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18209.htm"># Subscribers, For VoD Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18210.htm"># Successful accesses to/from each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18211.htm"># Successful downloads</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18212.htm"># Successful downloads per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18213.htm"># Successful financial services transactions oin/out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18214.htm"># Successful health care messages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18215.htm"># Successful messages of Machine to Machine services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18216.htm"># Successful Security Monitoring messages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18217.htm"># Successful streaming connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18218.htm"># Supervisors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18219.htm"># Systems</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18220.htm"># Systems Covered By Antivirus Software</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18221.htm"># Top-Up Activations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18222.htm"># Top-Up Vouchers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18223.htm"># Top-Ups</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18224.htm"># Top-Ups Attempted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18225.htm"># Top-Ups Attempted But Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18226.htm"># Top-Ups Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18227.htm"># Total accesses of Wire Line services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18228.htm"># Total Bytes of usage session</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18229.htm"># Total Bytes sent/received within MMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18230.htm"># Total Bytes sent/received within SMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18231.htm"># Total messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18232.htm"># Total messages in peak time segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18233.htm"># Total Minutes of calls duration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18234.htm"># Total of Local Calls Monthly Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18235.htm"># Total outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18236.htm"># Transaction Completed Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18237.htm"># Transactions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18238.htm"># Unscheduled Outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18239.htm"># Unscheduled Outages Resulting From Release Introduction</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18240.htm"># Users Subscribed, At BYOD Enterprise Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18241.htm"># Users, At BYOD Enterprise Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18242.htm"># Vendor Outstanding Issues</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18243.htm"># Vendor Spend</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18244.htm"># Vendor Transactions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18245.htm"># Vendors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18246.htm"># VOD Connections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18247.htm"># Voice Service Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18248.htm"># Wireless Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18249.htm"># Wireless Subscribers Active For At Least 2 Years</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18250.htm"># Years IT Planning Horizon</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18251.htm">$ Accessories</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18252.htm">$ Advertising Expenditure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18253.htm">$ ARPU For New Subscribers Acquired In Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18254.htm">$ ARPU, For Audio/Music Streaming Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18255.htm">$ ARPU, For Broadband Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18256.htm">$ ARPU, For Cloud Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18257.htm">$ ARPU, For eHealth Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18258.htm">$ ARPU, For IPTV Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18259.htm">$ ARPU, For M2M Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18260.htm">$ ARPU, For Security Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18261.htm">$ ARPU, For SMS Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18262.htm">$ ARPU, For VoD Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18263.htm">$ ARPU, For Voice Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18264.htm">$ Asset Purchased But Not In Registry Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18265.htm">$ Asset Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18266.htm">$ Average Contract Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18267.htm">$ Average cost per subscriber generated by each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18268.htm">$ Average revenue per cloud service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18269.htm">$ Average revenue per enterprise customer from BYOD Service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18270.htm">$ Average revenue per machine to machine message</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18271.htm">$ Average revenue per machine to machine service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18272.htm">$ Average revenue per message</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18273.htm">$ Average revenue per SMS message</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18274.htm">$ Average revenue per subscriber by service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18275.htm">$ Average revenue per subscriber for location services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18276.htm">$ Average revenue per subscriber for mobile financial services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18277.htm">$ Average revenue per subscriber for Pay TV</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18278.htm">$ Average revenue per subscriber generated by each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18279.htm">$ Average revenue per subscriber of the MMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18280.htm">$ Average revenue per user each service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18281.htm">$ Average Revenue, Per Retailer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18282.htm">$ Average Top-Up Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18283.htm">$ Average Top-Up Voucher Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18284.htm">$ Billing Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18285.htm">$ Billing Labor Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18286.htm">$ Billing Non-Labor Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18287.htm">$ Brand Management Budget</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18288.htm">$ BSS Integration Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18289.htm">$ Call Center Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18290.htm">$ Campaign Benefit</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18291.htm">$ Campaign Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18292.htm">$ Capex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18293.htm">$ Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18294.htm">$ Cost Incurred By Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18295.htm">$ Cost of Enrichment of services of content providers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18296.htm">$ Cost of Goods Sold (COGS)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18297.htm">$ Cost of Revenue Assurance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18298.htm">$ Cost Reduced, As A Result Of Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18299.htm">$ Cost, Incurred From Using Vendor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18300.htm">$ Costs paid to Content providers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18301.htm">$ CRM Budget</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18302.htm">$ Customer Care Budget</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18303.htm">$ IT Capital Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18304.htm">$ IT Capital Cost For Current Year</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18305.htm">$ IT Costs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18306.htm">$ Lead Management Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18307.htm">$ Lead Management Cost, Per Lead</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18308.htm">$ Market Research Budget</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18309.htm">$ Marketing Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18310.htm">$ Opex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18311.htm">$ Opex Saved From Projects Completed In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18312.htm">$ Order Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18313.htm">$ Price, Per Download</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18314.htm">$ Product Management Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18315.htm">$ Product Management Cost For New Products</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18316.htm">$ Product Management Cost For Updates Or Maintenance Of Exsiting Products</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18317.htm">$ Product Management Cost On Capped Systems Or Technology</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18318.htm">$ Product Management Opex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18319.htm">$ Project Cost Savings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18320.htm">$ Project Cost Savings Deviation, Of Actual From Estimate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18321.htm">$ Project Cost Savings Estimate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18322.htm">$ Project Cost Savings Estimate, By Project</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18323.htm">$ Project Cost Savings, From Innovative Ideas</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18324.htm">$ Project Costs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18325.htm">$ Project Costs For New Projects</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18326.htm">$ Project Costs For Updates Or Maintenance Of Exsiting Products</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18327.htm">$ Project Revenue Generation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18328.htm">$ Project Revenue Generation Deviation, Of Actual From Estimate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18329.htm">$ Project Revenue Generation Estimate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18330.htm">$ Project Revenue Generation Estimate, By Project</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18331.htm">$ Project Revenue Generation, From Innovative Ideas</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18332.htm">$ Recoverable Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18333.htm">$ Registered Asset Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18334.htm">$ Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18335.htm">$ Revenue for each service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18336.htm">$ Revenue For New Subscribers Acquired in Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18337.htm">$ Revenue From Accessories And Additional Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18338.htm">$ Revenue From Accessories Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18339.htm">$ Revenue From CRM</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18340.htm">$ Revenue From Dealers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18341.htm">$ Revenue From Direct Sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18342.htm">$ Revenue From New Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18343.htm">$ Revenue From Partners</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18344.htm">$ Revenue From Plan Upgrades</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18345.htm">$ Revenue From Retailers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18346.htm">$ Revenue From Ringtones Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18347.htm">$ Revenue from subscribers who used content</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18348.htm">$ Revenue From Upgrades</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18349.htm">$ Revenue from Wire Line services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18350.htm">$ Revenue generated by Audio/Music streaming</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18351.htm">$ Revenue generated by IPTV subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18352.htm">$ Revenue generated by this service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18353.htm">$ Revenue Generated, As A Result Of Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18354.htm">$ Revenue Lost Due To Churn</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18355.htm">$ Revenue Per Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18356.htm">$ Revenue Recovered By Revenue Assurance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18357.htm">$ Revenue to/from each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18358.htm">$ Revenue, By eHealth Service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18359.htm">$ Revenue, For M2M Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18360.htm">$ Revenue, For Online Channel</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18361.htm">$ Revenue, Generated By Call Center</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18362.htm">$ Revenue, Generated From Using Vendor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18363.htm">$ Sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18364.htm">$ Sales Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18365.htm">$ Sales From Product Launched In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18366.htm">$ Security Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18369.htm">$ Top-Up Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18370.htm">$ Top-Up Voucher Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18367.htm">$ Top grossing geographical areas</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18368.htm">$ Top grossing geographical areas</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18371.htm">$ Total Contact Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18372.htm">$ Total revenue for Pay TV</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18373.htm">$ Total revenue from broadband services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18374.htm">$ Total revenue generated from BYOD Service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18375.htm">$ Total revenue Health care services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18376.htm">$ Total revenue of location based services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18377.htm">$ Total revenue of MMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18378.htm">$ Total revenue of mobile financial services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18379.htm">$ Total revenue of security monitoring services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18380.htm">$ Total revenue of SMS service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18381.htm">$ Total Revenue of VOD services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18382.htm">$ Total revenue of Voice or VoIP services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18383.htm">$ Total revenue realised from usage of all cloud services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18384.htm">$ Uncollectible Bills And Balances Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18385.htm">$ Vendor Business Case Benefits</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18386.htm">$ Vendor Business Case Benefits Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18387.htm">$ Vendor Spend Change</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18388.htm">$ Vendor Switching Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18389.htm">% Advertising Expenditure, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18390.htm">% Asset Purchased But Not In Registry Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18391.htm">% Assets In Registry With Inconsistencies</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18392.htm">% Billable CDRs Suspended Or In Error</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18393.htm">% Billing Cost, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18394.htm">% Billing Disputes Validated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18395.htm">% Billing Labor Cost, Of Billing Non-Labor Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18396.htm">% Bills Flagged For Reconciliation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18397.htm">% Bills Found To Have Errors By Revenue Assurance Process</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18398.htm">% Bills In Dispute</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18399.htm">% Bills With Errors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18400.htm">% Brand Management Budget, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18401.htm">% BSS Integration Cost, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18402.htm">% Calls Abandoned After 30 Seconds</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18403.htm">% Calls broken by access device type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18404.htm">% Calls broken by local, long distance, international direct dial and operator assisted calls</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18405.htm">% Calls Network Busy Hour Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18406.htm">% Calls Peak Time Segment Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18407.htm">% Calls To/From Each geographic area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18408.htm">% Calls With Customer Reporting Expectations Met Or Exceeded</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18409.htm">% Campaign Benefit, Of Campaign Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18410.htm">% Change In Customers Who Can Identify Brand Unaided</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18411.htm">% Cost Incurred By Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18412.htm">% Cost of Goods Sold (COGS), Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18413.htm">% Cost Reduced, As A Result Of Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18414.htm">% CRM Budget, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18415.htm">% Customer Bills Adjusted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18416.htm">% Customer Care Budget, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18417.htm">% Customer Feedbacks Actioned, By Category</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18418.htm">% Customer Order Value, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18419.htm">% Customer Orders Abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18420.htm">% Customer Orders Fulfilled On Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18421.htm">% Customer Orders In Store, Completed In Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18422.htm">% Customer Orders Not Fulfilled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18423.htm">% Customer Orders Requiring Manual Intervention</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18424.htm">% Customer Orders Utilizing Discounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18425.htm">% Customer Service Issues Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18426.htm">% Customer Service Staff, Of Sales Staff, Per Store</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18427.htm">% Customer Who Update Customer Information Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18428.htm">% Customers Indicating Expectations Met Or Exceeded</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18429.htm">% Customers Paying Bill Online, With Credit Cards Or Auto-Payment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18430.htm">% Customers Who Can Identify Brand Unaided, End of Period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18431.htm">% Customers Who Can Identify Brand Unaided, Start of Period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18432.htm">% Customers Who Have Called The Call Center In The Past 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18433.htm">% Customers Who Made Their First Brand Purchase In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18434.htm">% Customers Who Update Their Customer Records Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18435.htm">% Downloads Successful, For VoD Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18436.htm">% Electronic-Billing Subscribers Still Getting Paper Customer Bill</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18437.htm">% Employees at a BYOD enterprise who are subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18438.htm">% Expiring Contracts Successfully Renewed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18439.htm">% Failed Call Attempts Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18440.htm">% Failed downloads and streaming sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18441.htm">% Failed MMS messages attempted to be sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18442.htm">% Failed SMS messages attempted to be sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18443.htm">% FTE Call Center</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18444.htm">% FTE In Billing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18445.htm">% FTE In Marketing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18446.htm">% FTE In Sales Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18447.htm">% FTE On Specific Project</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18448.htm">% Inbound Calls Abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18449.htm">% IT Capital Cost For Current Year</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18450.htm">% IT Costs, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18451.htm">% IT Staff With ITIL Training</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18452.htm">% Market Research Budget, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18453.htm">% Market Share for Pay TV</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18454.htm">% Marketing Cost, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18455.htm">% Minutes during the longest outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18456.htm">% Minutes Interntional Calls Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18457.htm">% Minutes Local Calls Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18458.htm">% Minutes Long Distance Calls Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18459.htm">% Minutes to Mobile Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18460.htm">% Minutes to VAS numbers Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18461.htm">% of MMS Traffic in Total Traffic volume</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18462.htm">% of Revenue generate by Top 10</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18463.htm">% of SMS Traffic in Total Traffic volume</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18464.htm">% of Total traffic by mobile financial services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18465.htm">% of Total traffic by VOD</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18466.htm">% of Total traffic bylocation based services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18467.htm">% Orders Completed Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18468.htm">% Orders Online Attempted Actually Completed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18469.htm">% Orders Online From New Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18470.htm">% Orders Online Requiring Agent Assistance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18471.htm">% Outbound Calls Not Resulting In Sales, By Reason</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18472.htm">% Outbound Calls Resulting In Sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18473.htm">% Postpaid Minutes Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18474.htm">% Prepaid Minutes Voice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18475.htm">% Prepaid Subscribers Who Never Top-Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18476.htm">% Prepaid Subscribers Who Topped-Up In Period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18477.htm">% Product Management Cost On Capped Systems Or Technology</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18478.htm">% Product Management Opex, Of Capex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18479.htm">% Product Offerings Launched On Time In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18480.htm">% Project Cost Savings Deviation, Of Actual From Estimate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18481.htm">% Project Cost Savings, From Innovative Ideas</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18482.htm">% Project Costs For New Projects</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18483.htm">% Project CostS For Updates Or Maintenance Of Exsiting Products</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18484.htm">% Project Costs, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18485.htm">% Project Revenue Generation Deviation, Of Actual From Estimate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18486.htm">% Project Revenue Generation, From Innovative Ideas</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18487.htm">% Projects Completed In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18488.htm">% Projects Launched On Time In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18489.htm">% Projects That Met All Business Case Objectives</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18490.htm">% Qualified Leads Where Sale Was Closed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18491.htm">% Recoverable Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18492.htm">% Redials/Dropped Calls Voice/VoI</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18493.htm">% Revenue From Accessories And Additional Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18494.htm">% Revenue From Accessories Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18495.htm">% Revenue From CRM</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18496.htm">% Revenue From Dealers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18497.htm">% Revenue From Direct Sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18498.htm">% Revenue From New Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18499.htm">% Revenue From Partners</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18500.htm">% Revenue From Plan Upgrades Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18501.htm">% Revenue From Retailers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18502.htm">% Revenue From Ringtones Sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18503.htm">% Revenue from subscribers who used pay per view</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18504.htm">% Revenue from Top 10 Pieces</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18505.htm">% Revenue from top content purchases</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18506.htm">% Revenue from top pay per view purchases</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18507.htm">% Revenue generated by Top 10 Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18508.htm">% Revenue generated by Top10 channels</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18509.htm">% Revenue Generated, As A Result Of Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18510.htm">% Revenue Lost Due To Churn</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18511.htm">% Revenue, For Online Channel</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18512.htm">% Revenue, Generated By Call Center</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18513.htm">% Revenue, Generated From Using Vendor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18514.htm">% Sales Cost, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18515.htm">% Sales From Products Launched In Last 12 Months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18516.htm">% Social Media Conversations, Of Competitor Social Media Conversations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18517.htm">% Social Media Mentions, Of Competitor Social Media Mentions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18518.htm">% Social Media Negative Ratings, Of Competitor Social Media Negative Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18519.htm">% Social Media Positive Ratings, Of Competitor Social Media Positive Ratings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18520.htm">% Social Media Responses, Of Competitor Social Media Responses</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18521.htm">% Subscribers Acquired In The Last Month</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18522.htm">% Subscribers with premium and upgraded Pay TV service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18523.htm">% Successful calls Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18524.htm">% Successful health care messages sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18525.htm">% Successful MMS messages sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18526.htm">% Successful security monitoring messages sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18527.htm">% Successful SMS messages sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18528.htm">% Systems Covered By Antivirus Software</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18529.htm">% Times content was provided from a cache for each content provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18530.htm">% Top-Ups Attempted But Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18531.htm">% Top-Ups Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18532.htm">% Total traffic by Machine to Machine</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18533.htm">% Traffic, For eHealth Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18534.htm">% Traffic, For IPTV Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18535.htm">% Traffic, For Security Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18536.htm">% Transaction Completed Online</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18537.htm">% Uncollectible Bills And Balances Value, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18538.htm">% Unscheduled Outages Resulting From Release Introduction</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18539.htm">% Vendor Business Case Benefits Deviation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18540.htm">% Vendor Spend Change</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18541.htm">% Voice Calls Successful</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18542.htm">Absence rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18544.htm">Access device type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18543.htm">Access Device Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18545.htm">Access device type(s)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18546.htm">Accounts receivable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18547.htm">Accuracy of the LNI data</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18548.htm">Adoption or Take-Up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18549.htm">Amount billed and amount collected</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18550.htm">Annual Net Percentage change in Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18551.htm">Annual revenue increase as a result of this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18552.htm">Attrition rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18553.htm">Average age of assets is the asset register</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18554.htm">Average Agent Customer Record Update Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18555.htm">Average amount of data downloaded/uploaded per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18556.htm">Average and Percentage change in Market Capitalization</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18557.htm">Average and Percentage change in share price</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18558.htm">Average annual churn towards</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18559.htm">Average balance in mobile financial services accounts per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18560.htm">Average churn away</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18561.htm">Average Contract Negotiation Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18562.htm">Average cost of recruitment per employee</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18563.htm">Average cost of redeploy per employee</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18564.htm">Average cost of reward/retention per employee</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18565.htm">Average cost of training per employee</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18566.htm">Average cost per user/subscriber (ACPU)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18567.htm">Average Customer Order Status Query Response Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18568.htm">Average data to/from this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18569.htm">Average Dispute Resolution Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18570.htm">Average download (downlink) speed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18571.htm">Average download speed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18572.htm">Average frequency of top up</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18573.htm">Average frequency of top ups (prepaid wireless operators)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18574.htm">Average Handling Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18575.htm">Average HTTP traffic volume</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18576.htm">Average Inbound Call Duration, By Call Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18577.htm">Average length of time handset is owned and used</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18578.htm">Average minutes of use per subscriber (MOU)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18579.htm">Average number of calls to/from this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18580.htm">Average number of open ports</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18581.htm">Average number of people with privileged access</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18582.htm">Average Number of security scan violations detected</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18583.htm">Average number of tickets closed per day, week, month, quarter and year</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18584.htm">Average number of tickets in progress</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18585.htm">Average patch latency</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18586.htm">Average percentage of calls to the service desk that are abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18587.htm">Average Percentage of dispatch jobs (or truck rolls) completed by technician per day</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18588.htm">Average PNI update time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18589.htm">Average Process Improvement Initiative Implementation Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18590.htm">Average revenue per handset sale</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18591.htm">Average revenue per user (ARPU) </a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18592.htm">Average Revenue Recovered By Revenue Assurance, By Period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18593.htm">Average security event rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18594.htm">Average size of a data sent/received per subscriber</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18595.htm">Average size of a health care message sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18596.htm">Average size of a message sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18597.htm">Average size of a security monitoring message sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18598.htm">Average size of an SMS message sent/received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18599.htm">Average size of financial services transactions either in or out of subscriber accounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18600.htm">Average Successfull call duration Voice/VoIP</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18601.htm">Average tenure of permanent FTE’s</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18602.htm">Average time from retail order to service activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18603.htm">Average time of recruitment per employee</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18604.htm">Average time of training per employee</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18605.htm">Average time to close a trouble ticket</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18606.htm">Average time to generate an enriched actionable trouble ticket</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18607.htm">Average Time To Negotiate A Contract For Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18608.htm">Average Time To Recover Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18609.htm">Average Time To Resolve A Contract Dispute Associated With Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18610.htm">Average top up amount (prepaid wireless operators)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18611.htm">Average Unscheduled Outage Duration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18612.htm">Average upload (uplink) speed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18613.htm">Average Vendor Enhancement Request Completion Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18614.htm">Average Vendor Issue Resolution Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18615.htm">Average video download speed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18616.htm">Back Haul Network Capacity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18617.htm">Balance sheet total assets</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18618.htm">Calls within 7 days of a new install or repair</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18619.htm">Capital expenditure as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18620.htm">Capital expenditure per wireless base station (wireless operators only)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18621.htm">Capital Intensity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18622.htm">Cash and cash equivalents</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18623.htm">Content providers name</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18624.htm">Cost incurred as a result of using this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18625.htm">Cost of asset management software and process</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18626.htm">Cost of Disaster Recovery Solutions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18627.htm">Cost of the GA&R as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18628.htm">Costs of Subsidies</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18629.htm">Coverage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18630.htm">Customer feedback on the outcomes/deliverables/service/success of the handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18631.htm">Customer feedback on the Service Assurance process</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18632.htm">Customer suggestions to improve the Service Assurance process</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18633.htm">Cycle time to perform annual close at the business entity level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18634.htm">Cycle time to produce quarterly consolidated financial statements</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18635.htm">Cycle time to update the event management system</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18636.htm">Data traffic volumes and average download speeds by geographic area or wireless coverage area</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18637.htm">Date of last disaster recovery test</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18638.htm">Days sales outstanding (DSO) </a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18639.htm">Debt to Equity ratio</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18640.htm">Detection of Interface Outage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18641.htm">Detection of Link Outage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18642.htm">Detection of Network Element/Device Outage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18643.htm">Development and training</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18644.htm">Dividends</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18645.htm">Earnings before Interest, Taxes, Depreciation and Amortization (EBITDA)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18646.htm">Earnings per share (EPS)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18647.htm">Estimated recovery time from a major failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18648.htm">Ethernet Operations, Administrations and Maintenance (OAM)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18649.htm">Finance FTEs as a percentage of total FTEs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18650.htm">Fraud Expense</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18651.htm">Frequency of Compliance Reviews</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18652.htm">Fulfilling (or exceeding) customers (or retailers) expectations perfectly as perceived by the customer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18653.htm">Fulfillment process cost as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18654.htm">Geographic Coverage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18655.htm">HR, Legal and other GA&R FTEs as a percentage of total FTEs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18656.htm">Interconnect revenue as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18657.htm">Is local content added for each provider(y/n)?</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18658.htm">Labor cost versus all other costs in Service Assurance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18659.htm">List of causes pf outages per service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18660.htm">List of major services used over the network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18661.htm">List of the Top 10 most popular channels (listened to or subscribed to)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18662.htm">List of the Top 100 Web Sites visited by subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18663.htm">List of top 10 most common financial services transactions either in or out of subscriber accounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18664.htm">List of top 10 most used location services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18665.htm">List of top content purchases with revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18666.htm">List of top pay per view purchases with revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18667.htm">Maximum HTTP traffic volume</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18668.htm">Maximum Wait Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18671.htm">Mean time between service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18669.htm">Mean time between service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18670.htm">Mean time between service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18672.htm">Mean time between service outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18673.htm">Mean time between service outages for music, audio streaming or music download service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18674.htm">Music, Audio streaming or music downloading traffic volume</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18675.htm">Net cash flow from activities</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18676.htm">Net Income</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18677.htm">Net income from continuing operations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18678.htm">Number of asset registries</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18679.htm">Number of Compliance Enquiries or Investigations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18680.htm">Number of Compliance Visits</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18681.htm">Number of customers out of service for more than 24 hours</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18682.htm">Number of Fulfillment FTE’s as a percentage of total FTE’s</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18683.htm">Number of full time equivalents (FTE’s) employed by the service provider</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18684.htm">Number of handsets returned or changed out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18685.htm">Number of handsets sold</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18686.htm">Number of incidents that are reported by more than one customer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18687.htm">Number of major outages</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18688.htm">Number of monitored port scans</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18689.htm">Number of new accounts provisioned in this reporting period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18690.htm">Number of new patents filed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18691.htm">Number of outages caused by maintenance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18692.htm">Number of PNI FTE’s as a percentage of total FTE’s</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18693.htm">Number of researchers as percentage personnel (research FTE’s)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18694.htm">Number of Service Assurance FTE’s as a percentage of total FTE’s</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18695.htm">Number of shares outstanding</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18696.htm">Number of Staff terminated in the monitoring period with privileged access</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18697.htm">Number of staff with privileged access to equipment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18698.htm">Number of system or privileged accounts with no owner</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18699.htm">Number of tickets by severity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18700.htm">Number of tickets per service desk FTE</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18701.htm">Number of trouble tickets for this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18702.htm">Operating expenditure as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18703.htm">Operating expenditure per wireless base station (wireless operators only)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18704.htm">Operating Margin</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18705.htm">Other GA&R costs as a percentage of revenue including: software, equipment rental, processes etc</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18706.htm">Outages reported (and usually graphed) against the time of day</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18707.htm">Overall satisfaction rating for this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18708.htm">Packet Loss</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18709.htm">Payment rejections</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18710.htm">Percent of subscribers who used pay per view during the monitoring period</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18711.htm">Percentage (or number) of active customers involved in initiatives to develop new products</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18712.htm">Percentage of advanced degrees</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18713.htm">Percentage of customers who gave the highest possible or a perfect score in the customer satisfaction survey</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18714.htm">Percentage of customers who gave the lowest possible score in the customer satisfaction survey</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18715.htm">Percentage of customers who have called the call center or service desk in the last 12 months</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18716.htm">Percentage of customers who have never called the call center or service desk</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18717.htm">Percentage of customers who say they would recommend the brand/company/solutions/services to their friends and family</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18718.htm">Percentage of data that can be recovered</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18719.htm">Percentage of dispatch jobs (or truck rolls) that complete on schedule</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18720.htm">Percentage of dispatch jobs work orders without errors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18721.htm">Percentage of dropped calls and call attempts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18722.htm">Percentage of high performing employees</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18723.htm">Percentage of low performing employees</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18724.htm">Percentage of open positions filled by internal candidates</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18725.htm">Percentage of outages caused by a configuration change</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18726.htm">Percentage of outages due to non compliance to corporate standards</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18727.htm">Percentage of Overtime</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18728.htm">Percentage of PNI data which has to be re-entered as a result of wrong entry</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18729.htm">Percentage of re-opened tickets after closure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18730.htm">Percentage of service orders fulfilled on time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18731.htm">Percentage of tickets closed with no issues found</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18732.htm">Percentage of tickets that become dispatch jobs (or truck rolls)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18733.htm">Permissions and Access to Data</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18734.htm">PNI Process Costs (update and audit) as percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18735.htm">Pre-paid and post-paid subscriptions forecast year to year per region</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18736.htm">Pre-paid and post-paid subscriptions growth previous year to current year per region</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18737.htm">Pre-paid and post-paid subscriptions penetration per region</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18738.htm">Pre-paid and post-paid subscriptions total per region</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18739.htm">Profit margin</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18740.htm">Project Satisfaction Rating, By Project</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18741.htm">Regulatory reportables</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18742.htm">Research budget as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18743.htm">Return on Assets</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18744.htm">Return on Equity</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18745.htm">Return on Investment (ROI)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18746.htm">Revenue generated as a result of supporting this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18747.htm">Revenue generated from patent licensing and other intellectual property</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18748.htm">Revenue growth rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18749.htm">Risk of Revenue Loss caused by failed sessions and unsuccessful downloafs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18750.htm">Roll Out</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18751.htm">Route Updates</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18752.htm">Sales, General and Administrative expenses (SG&A) as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18753.htm">Satisfaction With Current Contracts Used By Campaign</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18754.htm">Service assurance cost as a percentage of revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18755.htm">Size of content provided from cache</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18756.htm">Speed of detection of security event spikes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18757.htm">Speed of detection of spikes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18758.htm">Streams, Per Network Busy Hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18759.htm">Subscription forecast by access technology type (1 year, 5 year)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18760.htm">Subscription growth from the previous year to the current year</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18761.htm">Subscriptions by access technology type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18762.htm">Summary list of the handsets that are successful (profitable)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18763.htm">Summary of the handsets that are causing issues/concern (summary of concern/issue)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18764.htm">Time to manually update and audit PNI</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18765.htm">Time to provision a new user</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18766.htm">Time to update the asset registry</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18767.htm">Top 10 cloud services by usage (day, week, month, quarter, and year)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18769.htm">Top 10 pieces of content by (day, week, month, quarter, year)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18768.htm">Top 10 pieces of content by (day, week, month, quarter, year)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18770.htm">Top 5 Largest traffic generating applications on this handset</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18771.htm">Top 5 Most popular applications used on the device (if the handset is a smart phone)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18772.htm">Top reasons cited for churning away</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18773.htm">Top reasons cited for churning towards</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18774.htm">Total amount of data downloaded by broadband subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18775.htm">Total amount of data downloaded/uploaded by all subscribers to cloud services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18776.htm">Total Amount of data sent/received by Wire Line services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18777.htm">Total amount of data uploaded by broadband subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18778.htm">Total amount of health care service traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18779.htm">Total amount of machine to machine traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18780.htm">Total amount of MMS traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18781.htm">Total amount of mobile financial services traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18782.htm">Total amount of mobile location services traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18783.htm">Total amount of security monitoring traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18784.htm">Total amount of SMS traffic sent or received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18785.htm">Total amount of VOD traffic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18786.htm">Total and Average cost of handsets</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18787.htm">Total and percentage of post-paid subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18788.htm">Total and percentage of pre-paid subscribers (customers)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18789.htm">Total capital expenditure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18790.htm">Total costs of payroll, wages and labor as a percentage of total expenditure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18791.htm">Total delinquency count</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18792.htm">Total delinquent amount</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18793.htm">Total expenses</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18794.htm">Total Hypertext Transfer Protocol (HTTP) traffic volume</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18795.htm">Total liabilities</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18796.htm">Total number of accounts</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18797.htm">Total number of subscribers (customers)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18798.htm">Total operating expenditure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18799.htm">Total Retailers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18801.htm">Total revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18800.htm">Total Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18802.htm">Total revenue from handset sales</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18803.htm">Total Subscribers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18804.htm">Usage Metrics</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18805.htm">Use of virtualization</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18806.htm">Vendor Satisfaction Rating</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA18807.htm">Working Capital</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("CF", " : "))</script> Craig Farrell Book Metrics   </span>
+	
+		<div class="ObjectDetailsNotes">1000+ metrics extracted from an e-book written by Craig Farrell (IBM) in collaboration with TMForum, that covered an amazingly wide gamut of metrics, including many best pratice ranges. Categories include Corproate Management, OSS, BSS, Product, Sales, Marketing, Network, IT and Service Analytics. See: https://www.tmforum.org/resources/whitepapers/business-analytics-for-telecommunications-providers/&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:31:40 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">22.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{7A5204E8-8E4C-4506-AFA4-BC8D63AE227C}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">5/23/2022 9:17:31 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

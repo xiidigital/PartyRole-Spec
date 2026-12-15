@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure L.11a – Local Coordinate System</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure L.11a – Local Coordinate System </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA6528.htm">Shared Domain</a> / <a href="EA7118.htm">Location ABE</a> / <a href="EA7068.htm">Figure L.11a – Local Coordinate System</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA7168.htm">Geographic Place ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA7225.htm">Local Place ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA7252.htm">OpenGisSFS ABE</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7038.htm">Figure L.00 – Showing how Location Fits in</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7040.htm">Figure L.01 – Possible Service Provider Spatial Data</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7042.htm">Figure L.02a – Binary Topological Relationship Examples (1)</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7044.htm">Figure L.02b – Binary Topological Relationship Examples (2)</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7046.htm">Figure L.02c – Interlinking Geographic & Local Place</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7048.htm">Figure L.03 - Types of Places (Overview Hierarchy Diagram)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7050.htm">Figure L.04 - Location</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7052.htm">Figure L.05 - Address</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7054.htm">Figure L.05 – I01 – Illustration of Physical & Logical Address</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7056.htm">Figure L.06 - Logical Addresses</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7058.htm">Figure L.07 - Site & Site Role</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7060.htm">Figure L.08 - Place, Geographic Location, Address & Site</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7062.htm">Figure L.09 - Geographic Geometry [OGIS]</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7064.htm">Figure L.10a - Examples of Possible Geographic Locations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7066.htm">Figure L.10b - Geographic Location Symbology</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7068.htm">Figure L.11a – Local Coordinate System</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7070.htm">Figure L.11b – Example Bounding Volume</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7072.htm">Figure L.11c – Example of Rack Placement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7074.htm">Figure L.11d - Local Places are Defined using Local Coordinate Systems</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7076.htm">Figure L.12 - Types of Address</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7078.htm">Figure L.13 – Example of a Rack</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7080.htm">Figure L.14 – Example of a Network Inventory Naming Graph</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA7082.htm">Figure L.15 - Links to Other Parts of the SID Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7084.htm">Figure L.16 - Implement using Pluggable Components</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7086.htm">Figure E.1.1 – A Simple Place</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7088.htm">Figure E.1.2 – Class Diagram 1</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7090.htm">Figure E.1.3 – Object Diagram 1</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7092.htm">Figure E.1.4 – A Simple Site</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7094.htm">Figure E.1.5 – A Simple Local Place</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7096.htm">Figure E.1.6 – Class Diagram 2</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7098.htm">Figure E.1.7 – Object Diagram 2</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7100.htm">Figure E.2.1 – Network Diagram</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7102.htm">Figure E.2.2 - Cable Route Class Diagram</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7104.htm">Figure E.2.3 - Cable Route Object Diagram</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7106.htm">Figure E.3.1 - Multistory Building</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7108.htm">Figure E.4.2 - Multistory Building Class Diagram</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7110.htm">Figure E.4.3 - Multistory Building Object Diagram</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7112.htm">Figure E.5.1 - Nearest “Pizza Barn”</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7114.htm">Figure E.5.2 - Location Based Service Class Diagram</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA7116.htm">Figure E.5.3 - Location Based Service Object Diagram</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA7159.htm">AddressContactMediumRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA7160.htm">Place</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA7161.htm">PlacePhysicalResourceAssoc</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA7069.png" usemap="#EA7069" border="0" />
+
+<MAP NAME="EA7069">
+<area shape="rect" coords="5,5,485,365" href="EA7119.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure L.11a – Local Coordinate System diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Contrasting Geographic &amp; Local Places&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;We will now look at the contrasts between Geographic &amp; Local Places.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In map representations, many of the features that we display are unique. For example&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;country boundaries&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;municipal boundaries&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;railway lines&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;property boundaries&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;are influenced by natural features (coastlines, hills, rivers etc.).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In the Local (artificial) world, many of the features that we wish to represent are made to specification. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;On a map we are usually interested in where something is (e.g. where is the hospital?) and want to limit the detail so that the result is not too cluttered.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;For Local places we are usually interested in both the position (placement) and orientation of features (where is the modem cabinet and which way does the front face?) as shown in fig. 11c.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;On a map we use a two dimensional planar representation as we wish to view large numbers of features at a low level of detail.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;For Local places, three dimensional modeling is required to accurately represent:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;multistory buildings&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;rack layouts&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;card positions&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;things mounted on walls&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;obstructions like low ceilings, windows, air conditioning vents&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;So we can see that we have different needs between Geographic and Local Places and that our model representation needs to reflect this.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Local Places&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;[Oracle Spatial Concepts] defines Local Coordinate Systems (Non Earth) as:&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&#8220;Local coordinates are Cartesian coordinates in a non-Earth (non-georeferenced) coordinate system. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&#8230;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Local coordinate systems are often used in CAD systems, and they can also be used in local surveys where the relationship between the surveyed site and the rest of the world is not important.&#8221;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Local Places are provided by a type of Physical Resource that we shall call an EquipmentHolder. An EquipmentHolder could be an Enclosure, that encloses the places inside it or a Structure that provides support for things to be attached. EquipmentHolders can be inside other EquipmentHolders, forming a hierarchy. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Structures can be attached to other structures, also forming a hierarchy (where the structure providing the support is the parent).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Structures can be contained in EquipmentHolders and EquipmentHolders can be attached to Structures, forming a mixed hierarchy (e.g. a single channel radio transceiver subrack is installed in a weatherproof box which is attached to a tower).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Local Places are defined relative to their EquipmentHolder.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A rack/ card position can have a status of empty or filled and this can change over time.&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;e.g. an EquipmentHolder is installed with a card position empty. A card is later installed, and the card position is filled. The card fails and is removed and sent off for repairs and a replacement card is installed in the same position.&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;The SID Physical Resource model keeps track of the card; the SID Location model keeps track of the position.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;We will define a Housing as an Enclosure that is not contained in anything (i.e. the outermost level of containment).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;We will define a primary structure as a free standing structure (i.e. the outermost level of attachment).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Housings and Primary Structures may be related to a geographic location (i.e. be located on a map).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Some common Housing types are building, equipment cabinet, street cabinet, pit (underground utility box), housing, rack, sub-rack.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Some common Structure types are tower, pole, power pole, radio mast. A radio tower may have a number of rails with positions that can be used to attach antennas and dishes. Each of these rails could also be modeled as a structure.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Local Places are dependent on the SID Physical Resource model definitions. The Physical Resource model will only model to the &#8220;field replaceable unit (FRU)&#8221; level (i.e. it will not model individual resistors and ICs).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Local Places can be categorized in various ways. Some things to consider are:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Above ground (mast), on ground (building, street cabinet) or underground (pit)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Containment (inside) versus attachment (on)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;EquipmentHolders, which are contained in something (rack), versus those that aren&#8217;t (street cabinet). A street cabinet could be thought of as a weatherproof rack that also secures the equipment (from theft).&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Logical versus physical Holders (e.g. suite versus rack)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Ownership. A housing may or may not be owned by the Service Provider (e.g. Leased building, shared site with leased space)&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;An EquipmentHolder may provide:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&#8220;General space/ free form space&#8221; (e.g. floor space in a building &#8211; can be used for almost anything)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&#8220;Managed / restricted / pre-defined space&#8221; (e.g. card position &#8211; restrictions on what can be plugged in)&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;A managed space EquipmentHolder entity, on instantiation, should create its Local places e.g. CMUX universal card (SPEC 227L - width &amp; height, pin-out)&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;We will use a Cartesian local coordinate system for Local Locations. The Local coordinate system need not be north-south or earth surface aligned. This means that the local coordinate system definition will need to document a position &amp; orientation of up to six degrees of freedom. In most cases the Holder or Structure will be aligned to the earth&#8217;s surface (i.e. not tilting like the tower of Pisa) and we will only require a position &amp; orientation 4 degrees of freedom as shown in fig 11a.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/3/2022 2:07:39 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/3/2022 11:54:30 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{04DA5FB9-8A08-4877-8300-43F971098AD9}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

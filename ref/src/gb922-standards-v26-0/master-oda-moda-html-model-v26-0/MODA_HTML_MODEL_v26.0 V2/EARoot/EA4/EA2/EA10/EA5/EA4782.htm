@@ -1,0 +1,212 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure A.14b FrameworkAgreement & SalesOpportunity</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure A.14b FrameworkAgreement & SalesOpportunity </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA4808.htm">Agreement ABE</a> / <a href="EA4782.htm">Figure A.14b FrameworkAgreement & SalesOpportunity</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA4885.htm">Commitment ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA4846.htm">FrameworkAgreement Example Entities</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA4852.htm">ImplementationAgreement Example Entities</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA4858.htm">NonContractualAgreement Example Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4748.htm">Figure A.01 - Agreement Business Entity and main associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4750.htm">Figure A.02 - Agreement Role</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4752.htm">Figure A.03 - Agreement Approval Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4754.htm">Figure A.05 - Agreement Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4756.htm">Figure A.06 - Agreement Specialization overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4758.htm">Figure A.06a - NonContractualAgreement specialization overview</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4760.htm">Figure A.06a - Illustration 01: Internal Agreement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4762.htm">Figure A.06b - ContractualAgreement Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4764.htm">Figure A.06c - ContractualAgreement specialization</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4766.htm">Figure A.09 - Commitment Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4768.htm">Figure A.10 - Commitment Deliverables</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4770.htm">Figure A.11 - Commitment Approval</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4772.htm">Figure A.12 - InternalAgreement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4774.htm">Figure A.13 - WorkContract specializations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4776.htm">Figure A.13a - WorkContract roles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4778.htm">Figure A.14 - Framework Agreement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4780.htm">Figure A.14a - Framework Agreement subscription</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4782.htm">Figure A.14b FrameworkAgreement & SalesOpportunity</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4784.htm">Figure A.14 - Illustration 01.01: CSP Catalog</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4786.htm">Figure A.14 - Illustration 01.02: CSP Catalog - Supplier Offer</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4788.htm">Figure A.14 - Illustration 02: FrameworkAgreement between CSP and Supplier</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4790.htm">Figure A.14 - Illustration 03: FrameworkAgreement between CSP and Customer</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4792.htm">Figure A.15 - ImplementationAgreement overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4794.htm">Figure A.15a - Implementation Agreement details</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4796.htm">Figure A.15b - ImplementationAgreement & SalesOpportunity / SalesQuote</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4798.htm">Figure A.15 - Illustration 01: ImplementationAgreement between CSP and Customer</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4800.htm">Figure A.15 - Illustration 02: ImplementationAgreement between CSP and Supplier</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4802.htm">Figure A.16 - Service Level Agreement&#39;s Inherited Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4804.htm">Figure A.16a - Service Level Agreement Item&#39;s Association to Service Level Specification</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA4806.htm">Figure A.17 - Agreement Lifecycle Diagram</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4827.htm">Agreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4828.htm">AgreementApproval</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4829.htm">AgreementAuthorization</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4830.htm">AgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4831.htm">AgreementItemSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4832.htm">AgreementLocationRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4833.htm">AgreementRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4834.htm">AgreementSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4835.htm">AgreementTermOrCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4836.htm">AgreementTermOrConditionSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4837.htm">AmendmentAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4838.htm">AmendmentAgreementSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4840.htm">CommitmentItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4841.htm">ContractualAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4842.htm">ContractualAgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4843.htm">ContractualAgreementSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4844.htm">FixedTimeWorkContract</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4845.htm">FrameworkAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4847.htm">FrameworkAgreementBenificiaryRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4848.htm">FrameworkAgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4849.htm">FrameworkAgreementSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4850.htm">FrameworkAgreementSubscription</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4851.htm">ImplementationAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4853.htm">ImplementationAgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4854.htm">ImplementationAgreementSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4855.htm">InternalAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4856.htm">InternalAgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4857.htm">NonContractualAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4859.htm">NonContractualAgreementSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4860.htm">PermanentWorkContract</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4861.htm">ServiceLevelAgreement</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4862.htm">ServiceLevelAgreementItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4863.htm">WorkContract</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4864.htm">WorkContractSpecification</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4783.png" usemap="#EA4783" border="0" />
+
+<MAP NAME="EA4783">
+<area shape="rect" coords="219,463,366,533" href="../../EA5/EA3/EA1777.htm" target="_self">
+<area shape="rect" coords="403,279,493,358" href="../../EA3/EA1/EA1/EA1192.htm" target="_self">
+<area shape="rect" coords="17,279,130,349" href="EA4848.htm" target="_self">
+<area shape="rect" coords="393,10,502,154" href="../../EA3/EA1/EA1/EA1191.htm" target="_self">
+<area shape="rect" coords="22,57,124,127" href="EA4845.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure A.14b FrameworkAgreement & SalesOpportunity diagram</div>
+	<div class="ObjectDetailsNotes">In most of the B2B and B2B2X cases, before accepting any CustomerOrder from a prospect, a FrameworkAgreement has to be established.&lt;br/&gt;A FrameworkAgreement defines the general rules under which the Organization and third parties (that are not part of the same registered company than the Organization) will work together.&lt;br/&gt;As FrameworkAgreement production requires workload and negotiation on ProductOfferingSpecification prices and / or Terms or Conditions and also general rules under which the Organization and third parties will work together, it may not be established for a prospective customer before the creation of a first SalesOpportunity&#160;&#160;So, the first SalesOpportunity for a prospective customer may trigger the production of a FrameworkAgreement.&lt;br/&gt;In the case of a FrameworkAgreement not concerning prospective customer or customer, a first SalesOpportunity is not needed to create a FrameworkAgreement.&lt;br/&gt;Once a FrameworkAgreement is validated and agreed by the CSP and its prospective customer or customer, SalesOpportunity may be created based on the elements negotiated in this FrameworkAgreement. At least the initial SalesOpportunity that triggered the production of the FrameworkAgreement is associated with it.&lt;br/&gt;SalesOpportunityItem concerns 1 ProductOfferingSpecification. As for FrameworkAgreement, the first SalesOpportunityItem will trigger the creation of a corresponding FrameworkAgreementItem.&lt;br/&gt;Once FrameworkAgreement is approved, its FrameworkAgreementItem will be used to produce SalesOpportunityItem.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">11/18/2025 9:53:27 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/12/2025 8:21:44 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Jean-Marie Magueur</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{4EEC8943-0A52-4481-9409-2AE481BFA13F}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure C.14 - FinancialCharge accumulates AtomicAppliedCustomerBillingRate</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure C.14 - FinancialCharge accumulates AtomicAppliedCustomerBillingRate </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA1254.htm">Customer Domain</a> / <a href="EA1419.htm">Customer Bill ABE</a> / <a href="EA1417.htm">Figure C.14 - FinancialCharge accumulates AtomicAppliedCustomerBillingRate</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA1424.htm">Customer Billing Statistic ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1413.htm">Figure C.11 - Billing Entities Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1415.htm">Figure C.13 - Customer Bill</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1417.htm">Figure C.14 - FinancialCharge accumulates AtomicAppliedCustomerBillingRate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1421.htm">CustomerBill</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA1418.png" usemap="#EA1418" border="0" />
+
+<MAP NAME="EA1418">
+<area shape="rect" coords="193,10,314,78" href="../EA4/EA1410.htm" target="_self">
+<area shape="rect" coords="300,162,460,214" href="EA1421.htm" target="_self">
+<area shape="rect" coords="36,226,157,278" href="../EA3/EA1389.htm" target="_self">
+<area shape="rect" coords="173,364,333,423" href="../../EA10/EA2/EA2/EA4622.htm" target="_self">
+<area shape="rect" coords="659,61,774,145" href="../../EA10/EA2/EA4556.htm" target="_self">
+<area shape="rect" coords="609,200,824,263" href="../EA3/EA1/EA1395.htm" target="_self">
+<area shape="rect" coords="609,530,876,582" href="../EA3/EA1388.htm" target="_self">
+<area shape="rect" coords="263,530,465,582" href="../EA3/EA1387.htm" target="_self">
+<area shape="rect" coords="443,355,645,454" href="../EA3/EA1382.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure C.14 - FinancialCharge accumulates AtomicAppliedCustomerBillingRate diagram</div>
+	<div class="ObjectDetailsNotes">Let&#8217;s imagine the AtomicAppliedCustomerBillingRate and CompositeAppliedCustomerBillingRate, the latter containing the former. While both applied rates may be included into the bill, only one of both may be summarized into the bill amount. The typical reason to include CompositeAppliedCustomerBillingRate into the bill is to present a partial sum, either for customer information or because some other applied rates refer to it. FinancialCharge, on the other hand, is the entity that accumulates AtomicAppliedCustomerBillingRate into the bill amount, and therefore the entity which influences the customer account&#8217;s balance. The accumulation is based on characteristic values of AppliedCustomerBillingRate as described in the figure below.&lt;br/&gt;&lt;br/&gt;In this figure, we see that the CustomerBill presents both AppliedCustomerBillingRates and FinancialCharges &#8211; this depends on the business requirements, configuration and regulations &#8211; one or both options are possible pending the CSP business.&lt;br/&gt;The important thing (and change from Information Framework versions prior to version 12) is that the CustomerBillingAccount now is based upon the FinancialCharges and not upon the AppliedCustomerBillingRate, for reasons which are explained above. FinancialCharge can accumulate AppliedCustomerBillingRates based on its characteristic values, so that it can accumulate based on ACBR type, line of business, service type or any other ACBR characteristic. &lt;br/&gt;The presented model by no means represents the complete set of bill elements that can be incurred. The model provides a framework into which other types of bill elements can easily fit.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/21/2023 6:33:22 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{D0B8B9A0-C25A-4547-BEF7-1C1A873CF130}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

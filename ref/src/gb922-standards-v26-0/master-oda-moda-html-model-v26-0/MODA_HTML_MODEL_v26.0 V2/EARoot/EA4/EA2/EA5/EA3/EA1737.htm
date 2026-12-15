@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Pr.31 - Modeling matrix values</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Pr.31 - Modeling matrix values </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA1536.htm">Product Domain</a> / <a href="EA1751.htm">Product Offering Specification ABE</a> / <a href="EA1737.htm">Figure Pr.31 - Modeling matrix values</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA1786.htm">Pricing Logic Algorithm ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA1806.htm">Product Catalog ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA1812.htm">Product Offering Price ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA1831.htm">Product Offering Price Rule ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA1838.htm">Product Offering Price Tax ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1675.htm">Figure Pr.05 - Product Offering - Basic Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1677.htm">Figure Pr.05b - Product Spec - Product Offer Relationship</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1679.htm">Figure Pr.05c - CompositeProductOfferingSpecification Details</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1681.htm">Illustration Pr.05c - I01 - CompositeProductOfferingSpecification  Details</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1683.htm">Figure Pr.06 - Product Offering Term or Condition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1685.htm">Figure Pr.08 - Product Offering Price</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1687.htm">Figure Pr.09 - Product Offering Price&#39;s Associations with Other Business Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1689.htm">Figure Pr.10 - Product Offering Price Components</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1691.htm">Figure Pr.11 - Types of Product Offering Price Charges</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1693.htm">Figure Pr.12 - Types of Product Offering Price Alteration</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1695.htm">Figure Pr.13 - Complete Product Offer Price Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1697.htm">Figure Pr.14 - Product Offering Price Governed by Policy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1699.htm">Figure Pr.15 - Policy Rule Components</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1701.htm">Figure Pr.16 - Product Offer Price Condition and Policy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1703.htm">Figure Pr.17 - Product Offer Price Condition and Policy Statement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1705.htm">Figure Pr.18 - Product Offer Price Action and Policy Statement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1707.htm">Figure Pr.19 - Product Offer Price Action and Product Offering Price</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1709.htm">Figure Pr.20 - Product Price Value and Product Offering Price</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1711.htm">Figure Pr.21 - Complete Product Price Rule Model</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1713.htm">Figure Pr.21-I01 – Subscribe for a Year with Free Accessories</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1715.htm">Figure Pr.21-I02 – WLAN Subscription with Discounts</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1717.htm">Figure Pr.21-I03 - Product Price Rule Model – DSL Service and Router Rebate</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1719.htm">Figure Pr.21-I04 - Product Price Rule Model – Price Rules for Like Products</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1721.htm">Figure Pr.25 - PolicySet Association with Business Interaction</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1723.htm">Illustration Pr.25 – I01 - Pricing Logic Algorithm</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1725.htm">Illustration Pr.25 – I02 - Time and Customer Information Sensitive Algorithm</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1727.htm">Figure Pr.26 - Pricing Logic Algorithm Base Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1729.htm">Figure Pr.27 - Types of PLA Spec and associations to different Spec Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1731.htm">Figure Pr.28 - Types of Pricing Logic Algorithms and associations to different characteristic values</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1733.htm">Figure Pr.29 - Pricing Logic Algorithm full picture</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1735.htm">Figure Pr.30 - Modeling a matrix with dimensions based on PLASpec and ProductSpec Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1737.htm">Figure Pr.31 - Modeling matrix values</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1739.htm">Figure Pr.44c - Product Spec Char Values and Product Offer</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1741.htm">Figure Tax.01 - Tax Definition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1743.htm">Figure Tax.02 - Tax ProductOfferingPriceAlteration and ProductPriceAlteration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1745.htm">Figure Tax.01 & Tax.02 – I01 – Tax Example</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1747.htm">Figure Tax.03 - Tax Exemption</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1749.htm">Figure Tax.03 – I01 – Tax Exemption Example</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1769.htm">AtomicProductOfferingSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1770.htm">CompositeProductOfferingSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1771.htm">CompositeProductOfferingSpecificationOption</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1772.htm">DistChannelProdOffer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1773.htm">DistributionChannel</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1776.htm">ProductOfferingRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1777.htm">ProductOfferingSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA1778.htm">ProductOfferingTermOrCondition</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1774.htm">ImageAsset</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA1775.htm">Pr.05c-I01</a></li>
+<li><img src="../../../../../images/202.png" alt="Constraint"/> <a href="EA1761.htm"></a></li>
+<li><img src="../../../../../images/202.png" alt="Constraint"/> <a href="EA1760.htm"></a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA1738.png" usemap="#EA1738" border="0" />
+
+<MAP NAME="EA1738">
+<area shape="rect" coords="371,395,571,448" href="../EA2/EA1652.htm" target="_self">
+<area shape="rect" coords="96,322,251,369" href="./EA1/EA1789.htm" target="_self">
+<area shape="rect" coords="312,190,450,218" href="./EA1/EA1787.htm" target="_self">
+<area shape="rect" coords="96,177,238,205" href="./EA1/EA1788.htm" target="_self">
+<area shape="rect" coords="214,38,357,97" href="../../EA10/EA2/EA2/EA4622.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Pr.31 - Modeling matrix values diagram</div>
+	<div class="ObjectDetailsNotes">We can look at each value (cell) of n dimensional matrix as n+1-tupple of Characteristic Values, one describes the cell value and the other n are the indices of the dimensions (not numeric indices, but the values are themselves indices). Since each index can be either CharacteristicValue or ProductCharacteristicValue we cannot use the self-association for the CharacteristcValue class. Instead we define the class MatrixCharValueIndex which associate either CharacteristcValue or ProductCharacteristicValue. In addition we define a class which is derived from CharacteristicValue which represent a matrix value and includes associations to the matrix dimensions (defined by either CharacteristicValue or ProductCharacteristicValue) and aggregates the matrix cell values which are derived from CharValue (to include the value) and associated with the MatrixCharValueIndex for the indices of this cell value.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/25/2023 7:04:21 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{918BB217-435C-4005-8176-7ECFAE10E2FF}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

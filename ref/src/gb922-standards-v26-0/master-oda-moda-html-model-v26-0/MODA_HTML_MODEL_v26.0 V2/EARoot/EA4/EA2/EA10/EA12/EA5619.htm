@@ -1,0 +1,190 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>fig 4 – Intrinsic & Contextual ProjectResource Characteristics</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> fig 4 – Intrinsic & Contextual ProjectResource Characteristics </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5631.htm">Project ABE</a> / <a href="EA5619.htm">fig 4 – Intrinsic & Contextual ProjectResource Characteristics</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5688.htm">Activity ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5717.htm">Project Calendar ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5726.htm">Project Element ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA5735.htm">Project Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA5752.htm">Project Role ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA6/EA5762.htm">Project Scope ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA7/EA5768.htm">SCRUM Blade ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA8/EA5779.htm">Work Breakdown Structure ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA9/EA5788.htm">Work Order ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5583.htm">Figure Proj.00 - project vision</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5585.htm">Figure Proj.00b - project deliverables</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5587.htm">Figure Proj.01 - basic structure</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5589.htm">Figure Proj.01 Illustration - basic structure: WBS Example</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5591.htm">Figure Proj.02 - detailed structure</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5593.htm">Figure Proj.02 Illustration - ProjectElement Relationships Table 1 – Relationship Types</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5595.htm">Figure Proj.02 Illustration - ProjectElement Relationships Table 2 - DependencyTypes (from [PSL])</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5597.htm">Figure Proj.02 Illustration - ProjectElement Relationships Fig 3 – ProjectElement DependencyTypes</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5599.htm">Figure Proj.02 Illustration - ProjectElement Relationships Table 3 - Constraint Types</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5601.htm">Figure Proj.04 - element relationships</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5603.htm">Figure Proj.04 Illustration- element relationships Table 1 - Allowable Project Relationships</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5605.htm">Figure Proj.05 - specification</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA5607.htm">Figure Proj.05a Activity lifecycle</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5609.htm">Table 5 – ProjectResource & Activity Status Example 1</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5611.htm">Table 6 – ProjectResource & Activity Status Example 2</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5613.htm">Figure Proj.07 - project roles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5615.htm">Figure Proj.08 - Project Calendar</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5617.htm">Figure Proj.09 - Project Triggers</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5619.htm">fig 4 – Intrinsic & Contextual ProjectResource Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5621.htm">Figure Proj.11 - Work Orders</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5623.htm">fig 5 – ABC Costing Concepts</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5625.htm">Table 7 – Costing Model Example</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5627.htm">Figure Proj.13 - costing overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5629.htm">Figure Proj.14 - SCRUM blade</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5648.htm">AtomicProjectDeliverable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5649.htm">AtomicVision</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5650.htm">CompositeProjectDeliverable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5651.htm">CompositeVision</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5652.htm">CompoundProject</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5653.htm">Milestone</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5654.htm">PartyResource</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5655.htm">Project</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5661.htm">ProjectDeliverable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5662.htm">ProjectDeliverableVersion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5663.htm">ProjectEvent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5664.htm">ProjectScope</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5665.htm">ProjectSpec</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5667.htm">SimpleProject</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5668.htm">Vision</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5671.htm">WorksProgram</a></li>
+<li><img src="../../../../../images/20.png" alt="State"/> <a href="EA5647.htm">Activity lifecycle</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5620.png" usemap="#EA5620" border="0" />
+
+<MAP NAME="EA5620">
+<area shape="rect" coords="10,10,490,370" href="EA5638.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">fig 4 – Intrinsic & Contextual ProjectResource Characteristics diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Resourcing&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In this section we will look at how ProjectResources are allocated to ProjectElements.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;As explained by Martin Fowler [Fowler-AP], there are two types of ProjectResource usage; consumption, and reservation for a period of time. This may also be dependent on the type of ProjectResource, for instance some types of ProjectResource can only be used once.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Also, there are two types of ProjectResource allocation; generic (based on ProjectResourceSpecifications) or specific (based on ProjectResource instances). The allocation may change over time, early on a ProjectResource may be generically allocated and then later on this may be changed to a particular instance.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;ProjectResources may be able to be individually identified (e.g. via a serial number) or may be identified in bulk (e.g. by lot or batch). This will affect the way that we model ProjectResources. Expensive items like an expensive machine or tool will be tracked through its lifetime, while tins of paint and piles of gravel will be tracked at a more aggregate level.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;We will define Intrinsic and Contextual characteristics of an Asset as:&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Intrinsic characteristics are those that are independent of how an asset is used (e.g. weight, color, size)&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;Contextual characteristics relate to how an Asset is used by an Activity&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;consumption of the asset by the Activity&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;reservation of the asset by the Activity for a period of time&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;production of the asset by the Activity&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;An Activity consumes a ProjectResource if, after use by an Activity, the ProjectResource is destroyed or unable to be recovered and used by another Activity. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;An Activity produces a Project Resource if, when the Activity is complete, a ProjectResource is available for sale to a customer or as an input to another Activity.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;An Activity permanently reserves a ProjectResource if, when the Activity is complete, the ProjectResource is not free for reuse. Another Activity may be required to recover the ProjectResource.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;An Activity temporally reserves a ProjectResource if, on completion of the Activity, the ProjectResource is available to be used (by another Activity).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;For temporal usage resources, we will define ProjectResource pools. This will allow us to show available ProjectResources at a Location.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;For example: for car sales, a new car dealer may sell a car to a Customer and either allocate a model type (color &amp; accessories ordered from the factory) or a particular car (based on engine nr if chosen by the Customer from the car lot).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A car rental company will have pools of cars at various Locations. These are allocated to Customers. It would be likely that Customers book generic car types e.g. a particular model. Actual cars could then be allocated as Customers arrive. In this way late Customers can be matched to cars available at the time.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/11/2022 9:55:56 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/7/2022 2:36:02 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{EFBBDC43-FB9D-4b63-82ED-0A5F5A80A5AB}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

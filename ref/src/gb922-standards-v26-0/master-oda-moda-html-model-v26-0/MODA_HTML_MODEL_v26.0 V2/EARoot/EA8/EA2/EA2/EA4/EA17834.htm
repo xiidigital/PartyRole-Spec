@@ -1,0 +1,338 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Streaming Stall Frequency Standard Deviation</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Streaming Stall Frequency Standard Deviation </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA16068.htm">Business Metrics</a> / <a href="../../EA16954.htm">Metrics</a> / <a href="../EA16998.htm">Metrics</a> / <a href="EA17313.htm">CEM</a> / <a href="EA17834.htm">Streaming Stall Frequency Standard Deviation</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<a href="EA17313.htm">CEM</a></ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Streaming Stall Frequency Standard Deviation", " : "))</script>   &lt;&lt;TMF_Metric&gt;&gt; </span>
+	
+		<div class="ObjectDetailsNotes">Standard deviation of 43020; &lt;br/&gt;ADDITIONAL COMMENTS: Media Type may not be known&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:31:40 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="EA17311.htm">CEM</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">22.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{6912E776-1DC1-4862-A6E7-7012DB5A1612}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">5/19/2022 5:24:45 PM</td>
+		</tr>
+	</table>	<div class="TableGroup" id="TableGroup">
+		<ul class="ItemTitle">
+			<li onClick="parent != null ? parent.toggleItem('AssociationsTo') : toggleItem('AssociationsTo');" id="AssociationsToTitle">Associations To</li>
+			<li onClick="parent != null ? parent.toggleItem('TaggedVal') : toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
+			<li onClick="parent != null ? parent.toggleItem('CustomProperties') : toggleItem('CustomProperties');" id="CustomPropertiesTitle">Advanced</li>
+		</ul>
+		<div class="ItemBody" id="AssociationsToTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="40%" class="TableHeading">Element</td>
+					<td width="30%" class="TableHeading">Source Role</td>
+					<td width="30%" class="TableHeading">Target Role</td>
+				</tr>
+				<tr>
+					<td width="40%" class="TableRow" valign="top">
+						<a href="../../../EA1/EA16581.htm">«TMF_MetricGroup» Consume (Use, Review Use, Evaluate Value)</a><br />
+						Metric Group «TMF_MetricGroupMetric» 
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;
+					</td>
+					<td width="30%" class="TableRow" valign="top">
+						<strong>Name:</strong> &nbsp;<br />
+						&nbsp;	
+					</td>
+				</tr>
+				<tr>
+					<td class="TableRowBottomDashed"  colspan="3">
+						<div class="DetailsDivParent"><button onclick="switchProjectProperties()"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageLink102183" /></button>Details:
+							<div id="detailsDIVLink102183" class="DetailsDiv" >
+							&nbsp;
+							</div>
+						</div>
+					</td>
+				</tr>
+
+			</table>
+		</div>
+<div class="ObjectDetails" id="TaggedValTable">
+	<table align="center" border="0" cellspacing="0" cellpadding="0" class="ObjectDetails">
+		<tr>
+			<td width="50%" class="TableHeading">Property</td>
+			<td width="50%" class="TableHeading">Value</td>
+		</tr>
+		<tr>
+				<td width="50%" class="TableRow" valign="top">busvalue</td>
+				<td width="50%" class="TableRow" valign="top">Used to measure the consistency of media streaming performance</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102184" onclick="parent.toggleDiv('detailsDIVScenario102184','DetailsImageScenario102184')" />Specification:
+						<div id="detailsDIVScenario102184" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">category1</td>
+				<td width="50%" class="TableRow" valign="top">Consume (Use, Review Use, Evaluate Value)</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102185" onclick="parent.toggleDiv('detailsDIVScenario102185','DetailsImageScenario102185')" />Specification:
+						<div id="detailsDIVScenario102185" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: team-specific category 1 (for BMS, this is the &quot;BMS Domain&quot;)</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">egid</td>
+				<td width="50%" class="TableRow" valign="top">CO-F-16</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102186" onclick="parent.toggleDiv('detailsDIVScenario102186','DetailsImageScenario102186')" />Specification:
+						<div id="detailsDIVScenario102186" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: Enhanced Group ID; team-specific alphanumeric code; longer form ID, more human friendly than a number. If not provided, it can be created using formula GROUP-SEQUENTIAL#. For example, a team with code ABC would have the first un-numbered metrics being ABC-001.</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">entrydate</td>
+				<td width="50%" class="TableRow" valign="top">12/4/2014 12:00:00 AM</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102187" onclick="parent.toggleDiv('detailsDIVScenario102187','DetailsImageScenario102187')" />Specification:
+						<div id="detailsDIVScenario102187" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: date when metric was defined or added</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">gid</td>
+				<td width="50%" class="TableRow" valign="top">43615</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102188" onclick="parent.toggleDiv('detailsDIVScenario102188','DetailsImageScenario102188')" />Specification:
+						<div id="detailsDIVScenario102188" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: Group ID, assigned by domain team responsible for metric (BMS, CEM, SLA, etc.); start with 1 and increment, but can be whatever team decides. Note this is different from tid, ntid, and dtid (TMForum IDs), since these can only be assigned by metrics team at maturity level 4</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">group</td>
+				<td width="50%" class="TableRow" valign="top">CEM</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102189" onclick="parent.toggleDiv('detailsDIVScenario102189','DetailsImageScenario102189')" />Specification:
+						<div id="detailsDIVScenario102189" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: TMForum group/team that is responsible for the metric definition</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">maturity</td>
+				<td width="50%" class="TableRow" valign="top">3-Validated</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102190" onclick="parent.toggleDiv('detailsDIVScenario102190','DetailsImageScenario102190')" />Specification:
+						<div id="detailsDIVScenario102190" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Values: 1-Proposed,2-Defined,3-Validated,4-Normalized,5-Benchmarked<br />Description: Maturity Level is an enumeration of maturity stages ranging from &quot;One&quot; to &quot;Five&quot;, as per TM Forum Frameworx conventions.<br />Maturity Level is typically associated to a Version Descriptor and Frameworx Business Metric selects the latest from the maturity history</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">metrictype</td>
+				<td width="50%" class="TableRow" valign="top">Non-Calculated</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102191" onclick="parent.toggleDiv('detailsDIVScenario102191','DetailsImageScenario102191')" />Specification:
+						<div id="detailsDIVScenario102191" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Values: Ratio,Non-Ratio,Non-Calculated<br />Description: specifies whether metric is a Ratio (a specific kind of formula), Non-Ratio (other kind of formula), or Non-Calculated (ie, given, with no calculation needed or provided)</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">tid</td>
+				<td width="50%" class="TableRow" valign="top">681</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102192" onclick="parent.toggleDiv('detailsDIVScenario102192','DetailsImageScenario102192')" />Specification:
+						<div id="detailsDIVScenario102192" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: TMForum ID, assigned by central metrics team</div>
+
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">units</td>
+				<td width="50%" class="TableRow" valign="top">Stalls/Hour</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario102193" onclick="parent.toggleDiv('detailsDIVScenario102193','DetailsImageScenario102193')" />Specification:
+						<div id="detailsDIVScenario102193" class="DetailsDiv" >
+						<div class="ObjectDetailsNotes">Description: units of measure, like Number, Day, etc.</div>
+
+						</div>
+					</div>
+				</td>
+			</tr>
+	</table>
+</div>		<div class="ItemBody" id="CustomPropertiesTable">
+			<table class="Table ea_table">
+				<tr>
+					<td width="30%" class="TableHeading">Property</td>
+					<td width="70%" class="TableHeading">Value</td>
+				</tr>
+			<tr>
+				<td width="30%" class="TableRow">isFinalSpecialization:</td>
+				<td width="70%" class="TableRow">0</td>
+			</tr>
+
+
+			</table>
+		</div>	</div>
+</div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

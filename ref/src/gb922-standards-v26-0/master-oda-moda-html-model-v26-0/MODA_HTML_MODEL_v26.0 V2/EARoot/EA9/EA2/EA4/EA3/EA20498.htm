@@ -1,0 +1,264 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Service Domain</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Service Domain </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA19886.htm">Business Architecture</a> / <a href="../../EA19906.htm">Capability Framework</a> / <a href="../EA20348.htm">Production Domain</a> / <a href="EA20500.htm">Service Domain</a> / <a href="EA20498.htm">Service Domain</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA20498.htm">Service Domain</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20501.htm">Service Account Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20502.htm">Service Account Record Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20503.htm">Service Accounting Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20504.htm">Service Agreement Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20505.htm">Service Anomaly Event Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20506.htm">Service Anomaly Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20507.htm">Service Architecture Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20508.htm">Service Assessment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20509.htm">Service Assurance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20510.htm">Service Campaign Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20511.htm">Service Catalog Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20512.htm">Service Change Request Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20513.htm">Service Channel Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20514.htm">Service Compliance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20515.htm">Service Content Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20516.htm">Service Data Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20517.htm">Service Delivery Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20518.htm">Service Directive Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20519.htm">Service Domain Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20520.htm">Service Engagement Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20521.htm">Service Environment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20522.htm">Service Event Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20523.htm">Service Financial Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20524.htm">Service Forecast Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20525.htm">Service Fulfillment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20526.htm">Service Goal Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20527.htm">Service Incident Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20528.htm">Service Information Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20529.htm">Service Initiative Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20530.htm">Service Insight Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20531.htm">Service Instance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20532.htm">Service Intelligence Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20533.htm">Service Intention Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20534.htm">Service Interaction Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20535.htm">Service Inventory Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20536.htm">Service Journey Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20537.htm">Service Knowledge Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20538.htm">Service Location Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20539.htm">Service Loyalty Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20540.htm">Service Medium Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20541.htm">Service Metric Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20542.htm">Service Operations Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20543.htm">Service Order Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20544.htm">Service Outcome Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20545.htm">Service Plan Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20546.htm">Service Planning Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20547.htm">Service Portfolio Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20548.htm">Service Problem Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20549.htm">Service Research Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20550.htm">Service Risk Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20551.htm">Service Role Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20552.htm">Service Security Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20553.htm">Service Solution Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20554.htm">Service Specification Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20555.htm">Service Stakeholder Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20556.htm">Service Strategy Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20557.htm">Service Support Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20558.htm">Service Test Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20559.htm">Service Ticket Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20560.htm">Service Usage Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20561.htm">Service Value Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20562.htm">Service Work Order Management</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA20499.png" usemap="#EA20499" border="0" />
+
+<MAP NAME="EA20499">
+<area shape="rect" coords="1110,10,1240,81" href="../../../EA19889.htm" target="_self">
+<area shape="rect" coords="570,780,670,850" href="EA20561.htm" target="_self">
+<area shape="rect" coords="430,780,530,850" href="EA20560.htm" target="_self">
+<area shape="rect" coords="290,780,390,850" href="EA20559.htm" target="_self">
+<area shape="rect" coords="150,780,250,850" href="EA20558.htm" target="_self">
+<area shape="rect" coords="10,780,110,850" href="EA20557.htm" target="_self">
+<area shape="rect" coords="990,670,1090,740" href="EA20556.htm" target="_self">
+<area shape="rect" coords="850,670,950,740" href="EA20555.htm" target="_self">
+<area shape="rect" coords="710,670,810,740" href="EA20554.htm" target="_self">
+<area shape="rect" coords="570,670,670,740" href="EA20553.htm" target="_self">
+<area shape="rect" coords="430,670,530,740" href="EA20552.htm" target="_self">
+<area shape="rect" coords="290,670,390,740" href="EA20551.htm" target="_self">
+<area shape="rect" coords="150,670,250,740" href="EA20550.htm" target="_self">
+<area shape="rect" coords="10,670,110,740" href="EA20549.htm" target="_self">
+<area shape="rect" coords="990,560,1090,630" href="EA20548.htm" target="_self">
+<area shape="rect" coords="850,560,950,630" href="EA20547.htm" target="_self">
+<area shape="rect" coords="710,560,810,630" href="EA20546.htm" target="_self">
+<area shape="rect" coords="570,560,670,630" href="EA20545.htm" target="_self">
+<area shape="rect" coords="430,560,530,630" href="EA20544.htm" target="_self">
+<area shape="rect" coords="290,560,390,630" href="EA20543.htm" target="_self">
+<area shape="rect" coords="150,560,250,630" href="EA20542.htm" target="_self">
+<area shape="rect" coords="10,560,110,630" href="EA20541.htm" target="_self">
+<area shape="rect" coords="990,450,1090,520" href="EA20540.htm" target="_self">
+<area shape="rect" coords="850,450,950,520" href="EA20539.htm" target="_self">
+<area shape="rect" coords="710,450,810,520" href="EA20538.htm" target="_self">
+<area shape="rect" coords="570,450,670,520" href="EA20537.htm" target="_self">
+<area shape="rect" coords="430,450,530,520" href="EA20536.htm" target="_self">
+<area shape="rect" coords="290,450,390,520" href="EA20535.htm" target="_self">
+<area shape="rect" coords="150,450,250,520" href="EA20534.htm" target="_self">
+<area shape="rect" coords="10,450,110,520" href="EA20533.htm" target="_self">
+<area shape="rect" coords="990,340,1090,410" href="EA20532.htm" target="_self">
+<area shape="rect" coords="850,340,950,410" href="EA20531.htm" target="_self">
+<area shape="rect" coords="710,340,810,410" href="EA20530.htm" target="_self">
+<area shape="rect" coords="570,340,670,410" href="EA20529.htm" target="_self">
+<area shape="rect" coords="430,340,530,410" href="EA20528.htm" target="_self">
+<area shape="rect" coords="290,340,390,410" href="EA20527.htm" target="_self">
+<area shape="rect" coords="150,340,250,410" href="EA20526.htm" target="_self">
+<area shape="rect" coords="10,340,110,410" href="EA20525.htm" target="_self">
+<area shape="rect" coords="990,230,1090,300" href="EA20524.htm" target="_self">
+<area shape="rect" coords="850,230,950,300" href="EA20523.htm" target="_self">
+<area shape="rect" coords="710,230,810,300" href="EA20522.htm" target="_self">
+<area shape="rect" coords="570,230,670,300" href="EA20521.htm" target="_self">
+<area shape="rect" coords="430,230,530,300" href="EA20520.htm" target="_self">
+<area shape="rect" coords="290,230,390,300" href="EA20519.htm" target="_self">
+<area shape="rect" coords="150,230,250,300" href="EA20518.htm" target="_self">
+<area shape="rect" coords="10,230,110,300" href="EA20517.htm" target="_self">
+<area shape="rect" coords="990,120,1090,190" href="EA20516.htm" target="_self">
+<area shape="rect" coords="850,120,950,190" href="EA20515.htm" target="_self">
+<area shape="rect" coords="710,120,810,190" href="EA20514.htm" target="_self">
+<area shape="rect" coords="570,120,670,190" href="EA20513.htm" target="_self">
+<area shape="rect" coords="430,120,530,190" href="EA20512.htm" target="_self">
+<area shape="rect" coords="290,120,390,190" href="EA20511.htm" target="_self">
+<area shape="rect" coords="150,120,250,190" href="EA20510.htm" target="_self">
+<area shape="rect" coords="10,120,110,190" href="EA20509.htm" target="_self">
+<area shape="rect" coords="990,10,1090,80" href="EA20508.htm" target="_self">
+<area shape="rect" coords="850,10,950,80" href="EA20507.htm" target="_self">
+<area shape="rect" coords="710,10,810,80" href="EA20506.htm" target="_self">
+<area shape="rect" coords="570,10,670,80" href="EA20505.htm" target="_self">
+<area shape="rect" coords="430,10,530,80" href="EA20504.htm" target="_self">
+<area shape="rect" coords="290,10,390,80" href="EA20503.htm" target="_self">
+<area shape="rect" coords="150,10,250,80" href="EA20502.htm" target="_self">
+<area shape="rect" coords="10,10,110,80" href="EA20501.htm" target="_self">
+<area shape="rect" coords="710,780,810,850" href="EA20562.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Service Domain diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">1/16/2026 10:36:12 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">2/6/2026 3:43:03 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Dave MacFadyen</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{B7484AD1-50D0-47c5-B25F-97E44A4C168A}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

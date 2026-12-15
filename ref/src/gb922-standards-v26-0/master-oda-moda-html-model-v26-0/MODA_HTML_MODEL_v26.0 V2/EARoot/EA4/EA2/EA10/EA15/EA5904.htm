@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Sgt.02 - Segmentation and Segment Specifications</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Sgt.02 - Segmentation and Segment Specifications </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5916.htm">Segmentation ABE</a> / <a href="EA5904.htm">Figure Sgt.02 - Segmentation and Segment Specifications</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5898.htm">Figure Sgt.01 - Criterion overview</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5900.htm">[Sgt-01-I01] Examples of Criteria</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5902.htm">[Sgt-01-I02] Examples of Entities classified</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5904.htm">Figure Sgt.02 - Segmentation and Segment Specifications</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5906.htm">[Sgt-02-I01] Pan European Segmentation</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5908.htm">[Sgt-02-I02] Pragmatics Segment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5910.htm">Figure Sgt.03 - Calculated Segment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5912.htm">Figure Sgt.04 - Sub-Segments</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5914.htm">Figure Sgt.05 - Party Segments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5921.htm">AtomicCriterionCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5922.htm">AtomicSegment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5923.htm">AtomicSegmentSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5924.htm">CompositeCriterionCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5925.htm">CompositeSegment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5926.htm">CompositeSegmentSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5927.htm">Criterion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5928.htm">CriterionCalculationRule</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5929.htm">CriterionCondition</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5930.htm">Segment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5931.htm">SegmentationSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA5932.htm">SegmentSpecification</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5917.htm">[Sgt-01-I01]</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5918.htm">[Sgt-01-I02]</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5919.htm">[Sgt-02-I01]</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5920.htm">[Sgt-02-I02]</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5905.png" usemap="#EA5905" border="0" />
+
+<MAP NAME="EA5905">
+<area shape="rect" coords="407,389,557,417" href="../EA2/EA2/EA4628.htm" target="_self">
+<area shape="rect" coords="29,316,168,344" href="../EA2/EA4598.htm" target="_self">
+<area shape="rect" coords="230,389,351,417" href="EA5927.htm" target="_self">
+<area shape="rect" coords="486,263,664,315" href="EA5924.htm" target="_self">
+<area shape="rect" coords="266,263,442,291" href="EA5921.htm" target="_self">
+<area shape="rect" coords="387,142,526,170" href="EA5929.htm" target="_self">
+<area shape="rect" coords="21,142,175,235" href="EA5932.htm" target="_self">
+<area shape="rect" coords="8,10,189,80" href="EA5931.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Sgt.02 - Segmentation and Segment Specifications diagram</div>
+	<div class="ObjectDetailsNotes">A SegmentationSpecification specifies rules (CriterionCondition) to divide a large set of Entity&#8217;s instances into subsets according to criteria. These subsets are called segments.&lt;br/&gt;Segmentation might be defined so that segments might be disjoined or not, continuous or discontinuous.&lt;br/&gt;For example, Market segmentation divides a broad target market into subsets of consumers, businesses, or countries that have, or are perceived to have, common needs, interests, and priorities, and then designing and implementing strategies to target them.&lt;br/&gt;We mainly consider Parties&#8217; segmentation, but we could also segment other concepts such as Resources, Projects&#8230;&lt;br/&gt;For example, we could define rules to identify Resources that have a high level of risk of failure.&lt;br/&gt;The SegmentationSpecification is evaluated to produce the corresponding Segmentation according to a triggering event. It might be &#8220;one shot&#8221;, a periodicity or at any update of criteria.&lt;br/&gt;The SegmentSpecification attributes lowerSize and upperSize specify the targeted limits for the size of the calculated Segment.&lt;br/&gt;A Segmentation might be decomposed as Segments each of them being a combination of Conditions (combined with AND or OR). These Segments are specified thanks to the SegmentSpecification.&lt;br/&gt;A SegmentSpecification is described by Criteria that all concern the same RootEntityType.&lt;br/&gt;For example, a market segmentation may contain several segmentations Pan European, Sub-Saharan Africa&#8230;, each of&#160;&#160;them being decomposed as combined conditions (Ex: Pan European Segmentation decomposed as Mobile reluctant, Basic Communicators, Pragmatics&#8230;segments)&lt;br/&gt;A CriterionCondition specifies a condition expressed using Criteria and might be Atomic or Composite.&lt;br/&gt;Each AtomicCriterionCondition specifies a condition on a Criterion such as &#8220;If Age #gt; 36&#8221;.&lt;br/&gt;Each CompositeCriterionCondition combines two or more AtomicCriterionConditions specifying if all the AtomicCriterionConditions must be True (AND) or if at least one of them must be True (OR).&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">4/8/2022 12:00:00 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/17/2023 1:10:28 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{DE25DCBF-3A65-4080-8455-F42105539A18}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Enterprise Asset Management</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Enterprise Asset Management </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA7369.htm">Business Process Framework</a> / <a href="../EA7378.htm">Process</a> / <a href="EA10283.htm">Enterprise Domain</a> / <a href="EA10292.htm">Enterprise Asset Management</a> / <a href="EA10181.htm">Enterprise Asset Management</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA10181.htm">Enterprise Asset Management</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10612.htm">Plan Asset</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10613.htm">Control Asset</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10614.htm">Operate Asset</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="EA10615.htm">Value Asset</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA10182.png" usemap="#EA10182" border="0" />
+
+<MAP NAME="EA10182">
+<area shape="rect" coords="669,55,819,115" href="EA10337.htm" target="_self">
+<area shape="rect" coords="510,346,660,406" href="EA10357.htm" target="_self">
+<area shape="rect" coords="350,346,500,406" href="EA10358.htm" target="_self">
+<area shape="rect" coords="190,346,340,406" href="EA10356.htm" target="_self">
+<area shape="rect" coords="602,200,752,260" href="EA10652.htm" target="_self">
+<area shape="rect" coords="442,200,592,260" href="EA10651.htm" target="_self">
+<area shape="rect" coords="282,200,432,260" href="EA10650.htm" target="_self">
+<area shape="rect" coords="122,200,272,260" href="EA10653.htm" target="_self">
+<area shape="rect" coords="510,488,660,548" href="EA10522.htm" target="_self">
+<area shape="rect" coords="350,488,500,548" href="EA10521.htm" target="_self">
+<area shape="rect" coords="190,488,340,548" href="EA10520.htm" target="_self">
+<area shape="rect" coords="510,60,660,120" href="EA10340.htm" target="_self">
+<area shape="rect" coords="350,60,500,120" href="EA10338.htm" target="_self">
+<area shape="rect" coords="190,60,340,120" href="EA10341.htm" target="_self">
+<area shape="rect" coords="30,60,180,120" href="EA10339.htm" target="_self">
+<area shape="rect" coords="16,296,845,426" href="EA10615.htm" target="_self">
+<area shape="rect" coords="10,152,839,282" href="EA10612.htm" target="_self">
+<area shape="rect" coords="16,438,845,568" href="EA10614.htm" target="_self">
+<area shape="rect" coords="10,10,839,140" href="EA10613.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Enterprise Asset Management diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">7/11/2022 4:36:26 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">11/27/2022 3:59:54 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">24.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{46953609-CF0F-436b-8D85-E6AF20C3FFCA}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

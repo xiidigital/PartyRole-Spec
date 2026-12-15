@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>AI Model Specification ABE</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> AI Model Specification ABE </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA2478.htm">Resource Domain</a> / <a href="../EA2543.htm">Resource Specification ABE</a> / <a href="EA2633.htm">Logical Resource Specification ABE</a> / <a href="./EA1/EA2650.htm">AI Model Specification ABE</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2666.htm">AI Model Contract ABE</a></li>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2667.htm">AI Model Example Instances</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="./EA1/EA2642.htm">Figure AiMS.01 - Basic AI Model</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="./EA1/EA2644.htm">Figure AiMS.02 - Detailed AI Model</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="./EA1/EA2646.htm">Figure AIMS.03 - AI Model Characteristics</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="./EA1/EA2648.htm">Figure AiMS.04 - AI Model Example</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2668.htm">AiModelCategory</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2669.htm">AiModelDataSheet</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2670.htm">AIModelSpecCharacteristic</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2671.htm">AiModelSpecCharacteristicValue</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2672.htm">AIModelSpecCharUse</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2673.htm">AiModelSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2674.htm">AiModelSpecificationHistory</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2675.htm">AiModelSpecificationRelationship</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2676.htm">AiModelSpecificationType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2677.htm">AiModelSpecVersion</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2678.htm">AiModelTrainingData</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2679.htm">AiModelUseType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2680.htm">AiSpecCharValueUse</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2681.htm">AllowedAiModelUse</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2682.htm">AtomicAIModelSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="./EA1/EA2683.htm">CompositeAiModelSpecification</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("AI Model Specification ABE", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">AIModelSpecification specifies an AI Model with invariant characteristics, requirements, and constraints to specify an AI Model, including its architecture, parameters, and performance metrics. It captures the blueprint for the created AI Model, including training, and deployment of AI Models.&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:38:14 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Proposed</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{D431EA94-3F71-4fbc-B8BB-3A0EAC30162C}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">10/4/2024 6:03:21 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

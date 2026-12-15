@@ -1,0 +1,148 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>:</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> : </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA4267.htm">Patterns Domain</a> / <a href="../EA5100.htm">Metric ABE</a> / <a href="EA5149.htm">Metric Best Practices</a> / <a href="../../../../../../index.htm">{ }</a> / <a href="EA5156.htm"></a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<a href="../../../../../../index.htm">{ }</a></ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">&lt;ol&gt;<br />&lt;li&gt;&lt;ol&gt;<br />&lt;li&gt;&lt;ol&gt;<br />&lt;li&gt;&lt;ol&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Overview of the NIST Cloud Computing Metrics &lt;/b&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ol&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ol&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ol&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ol&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;NIST RATAX-CloudServiceMetricsDescription-DRAFT-V2.3d9 &lt;/font&gt;&lt;a href=&quot;file://http://collaborate.nist.gov/twiki-cloud-computing/pub/CloudComputing/RATax_CloudMetrics_WAs_Docs/RATAX-CloudServiceMetricsDescription-DRAFT-v2-3d9.pdf&quot;&gt;&lt;font color=&quot;#0000ff&quot;&gt;&lt;u&gt;http://collaborate.nist.gov/twiki-cloud-computing/pub/CloudComputing/RATax_CloudMetrics_WAs_Docs/RATAX-CloudServiceMetricsDescription-DRAFT-v2-3d9.pdf&lt;/u&gt;&lt;/font&gt;&lt;/a&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The NIST Metrics model defines terms and concepts which can be represented by Templates which can be used to formally define metrics for cloud computing.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The Model does not assume the availability of an underlying Structured model for the system being measured.&#160;&#160;As such the binding of the Metrics to real world entities and entity types is informal.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The following terms are defined for the NIST Cloud Computing Metrics model.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Measure (noun)&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Value that expresses a qualitative or quantitative assessment of a property of an entity. Is produced as result of a Measurement and is conforming to a Measure Definition.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Note: The definition above is based on the definition of Measure in ISO/IEC 15939:2007.&#160;&#160;As a result of concerns regarding alignment with other Metric models, which use the term Measure for the abstract definition of the process of measuring, the NIST Metrics WG is considering changing this term to &quot;Measurement Result&quot;.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Measure Definition&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A definition of the Measure(s) produced in assessing a property of an entity&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Measurement&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Set of operations having the object of determining a Measure&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Note: Based on the definition of Measurement in ISO/IEC 15939:2007.&#160;&#160;As a result of concerns regarding alignment with other Metric models, the NIST Metrics WG is considering removing this class from the Model, since the semantics are captured by the combination of the Metric and the Measurement Definition concepts.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Metric&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A standard of Measurement for a particular Measure Definition, which defines the conditions and the rules for performing the Measurement.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A metric can be understood as a standard set of procedures and rules for generating values for its associated measure definition. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Stakeholders define the scenario of use for a metric. The scenario represents the expectations of an underlying business or operational process (e.g. SLA or Operation) and how the metric will be used to assist such process, what range of values represent acceptable performances of the measured cloud service properties. The scenario also defines the way the metric will be applied &#8211; what Cloud resource or service is being measured, under which conditions is the metric evaluation triggered, frequency of the evaluation, etc. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The metrics define the cloud service properties to be measured, their related measure definitions, parameters, formulas and constraints (measurement rules, context conditions).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Typically, a metric is based on a primary measure definition, but may involve other secondary &#8211; or underlying &#8211; measure definitions, that are subordinate to the primary &#8211; i.e. are used by the definition of the primary measure. The measures define the measurement results of the properties observed.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The UML class diagram for the NIST metrics model is shown in Figure A-6&lt;/font&gt;.&lt;br/&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;In the definitions below the term &#8220;element&#8221; refers to a UML Class of the model and the term &#8220;attribute&#8221; refers to a UML Attribute of a UML Class.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;ContextCondition&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;A &lt;b&gt;&lt;i&gt;ContextCondition&lt;/i&gt;&lt;/b&gt; element is expressing the conditions under which this metric is applicable, in a real environment or context.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;description&lt;/i&gt;&lt;/b&gt; attribute is a summary of a particular condition of applicability.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;targetCharacterization&lt;/i&gt;&lt;/b&gt; attribute characterizes the type of Cloud resource(s) to which this metric applies, i.e. the type of resource of which some property can be measured. For example, an availability metric might be exclusively defined for &#8220;storage services&#8221;, and therefore would not be appropriate to measure the availability of a compute server or of a network.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;applicabilityRestriction&lt;/i&gt;&lt;/b&gt; attribute is expressing particular constraints to be observed when using the metric. For example, measurement rules in the metric definition may depend on some regulatory environment (e.g. a particular definition of &#8220;business time&#8221;), which in turn might reduce the scope of applicability to certain countries.&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Measure&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;A &lt;b&gt;&lt;i&gt;Measure&lt;/i&gt;&lt;/b&gt; element holds the necessary information to understand a value resulting from a measurement of the attribute being observed.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;value&lt;/i&gt;&lt;/b&gt; attribute represents the result of the observation.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;unit&lt;/i&gt;&lt;/b&gt; attribute represents the unit of the value at the time of measurement.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;uncertainty&lt;/i&gt;&lt;/b&gt; attribute represents the uncertainty at the time of measurement.&lt;br/&gt;A &lt;b&gt;&lt;i&gt;Measure&lt;/i&gt;&lt;/b&gt; element is associated to one &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; element. It determines the nature of the &lt;b&gt;&lt;i&gt;Measure&lt;/i&gt;&lt;/b&gt; element.&lt;br/&gt;Both uncertainty and unit attributes carry run-time values that should be related respectively to the uncertainty budget derived from the measurement rules and the measure definition unit metadata.&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;MeasureDefinition&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;A &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; element holds the basic information necessary to understand the property to be observed. &lt;br/&gt;The &lt;b&gt;&lt;i&gt;name&lt;/i&gt;&lt;/b&gt; attribute represents the measure definition. &lt;br/&gt;The&lt;b&gt;&lt;i&gt; referenceId&lt;/i&gt;&lt;/b&gt; attribute identifies uniquely the measure definition. &lt;br/&gt;The &lt;b&gt;&lt;i&gt;scale&lt;/i&gt;&lt;/b&gt; attribute gives information on how the measurement value can be interpreted and what sort of operations can be performed on it.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;type&lt;/i&gt;&lt;/b&gt; attribute represents the kind of the measure. &lt;br/&gt;The &lt;b&gt;&lt;i&gt;unit&lt;/i&gt;&lt;/b&gt; attribute represents the base unit that will be associated to &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; element.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;expression&lt;/i&gt;&lt;/b&gt; attribute represents the function used to assemble the &lt;b&gt;&lt;i&gt;underlyingMeasureDefinitions&lt;/i&gt;&lt;/b&gt; that compose the MeasureDefinition. &lt;br/&gt;The &lt;b&gt;&lt;i&gt;underlyingMeasureDefinitions&lt;/i&gt;&lt;/b&gt; association represents the possibility that a &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; element can be composed of other &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; elements. This means the &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; element expression is using the outcome of other &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; elements.&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;MeasurementRule&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;A &lt;b&gt;&lt;i&gt;MeasurementRule&lt;/i&gt;&lt;/b&gt; element is used to further constrain some parts of a Measure element and indicate possible method(s) for measurement. For instance, an &#8220;AvailabilityDuringBusinessHour&#8221; Metric element could be defined with a scope that constrains some piece of a generic &#8220;Availability&#8221; Measure element to limit the observation period to defined business hours. Measurement rules are necessary for the measurement&lt;br/&gt;The &lt;b&gt;&lt;i&gt;description&lt;/i&gt;&lt;/b&gt; attribute is a summary of a particular measurement rule.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;method&lt;/i&gt;&lt;/b&gt; attribute represents the method of measurement of the &lt;b&gt;&lt;i&gt;targetMeasure&lt;/i&gt;&lt;/b&gt;.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;uncertainty&lt;/i&gt;&lt;/b&gt; attribute represents the estimate associated with the &lt;b&gt;&lt;i&gt;targetMeasure&lt;/i&gt;&lt;/b&gt;. It can be used to help determine the &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; accuracy or precision.&lt;br/&gt;A &lt;b&gt;&lt;i&gt;measurementRule&lt;/i&gt;&lt;/b&gt; element can influence more than one &lt;b&gt;&lt;i&gt;targetMeasure&lt;/i&gt;&lt;/b&gt; element (&lt;b&gt;&lt;i&gt;targetMeasureDefinitions&lt;/i&gt;&lt;/b&gt; association). For instance, a measurement rule could define that all targeted time measures be of unit second.&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Metric&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;A &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; element helps define a cloud service property to be measured, its related measures, parameters, formulas and measurement rules so it can be used in a given context.&lt;br/&gt;The &lt;b&gt;&lt;i&gt;name&lt;/i&gt;&lt;/b&gt; attribute represents the metric. &lt;br/&gt;The &lt;b&gt;&lt;i&gt;referenceId&lt;/i&gt;&lt;/b&gt; attribute represents a unique way to identify the metric in a repository. &lt;br/&gt;The &lt;b&gt;&lt;i&gt;category&lt;/i&gt;&lt;/b&gt; attribute represents the type of the metric (i.e. business, technical, security). &lt;br/&gt;The &lt;b&gt;&lt;i&gt;parameterList&lt;/i&gt;&lt;/b&gt; attribute lists a set of variable names that can appear at various places under the &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; element &#8211; e.g. in some measurement rule or measure definition. The &lt;b&gt;&lt;i&gt;parameterList&lt;/i&gt;&lt;/b&gt; attribute can be what is needed by an implementer of the &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; element &#8211; to use the variables or attribute names inside the list either as parts of a run-time Metric interface, or in a Metric configuration file.&lt;br/&gt;A &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; element is associated to one or more &lt;b&gt;&lt;i&gt;ContextCondition&lt;/i&gt;&lt;/b&gt; elements (&lt;b&gt;&lt;i&gt;contextConditions&lt;/i&gt;&lt;/b&gt; association).&lt;br/&gt;A &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; element is associated to one or more &lt;b&gt;&lt;i&gt;MeasurementRule&lt;/i&gt;&lt;/b&gt; elements (&lt;b&gt;&lt;i&gt;measurementRules&lt;/i&gt;&lt;/b&gt; association).&lt;br/&gt;A &lt;b&gt;&lt;i&gt;Metric&lt;/i&gt;&lt;/b&gt; element is associated to one primary &lt;b&gt;&lt;i&gt;MeasureDefinition&lt;/i&gt;&lt;/b&gt; element (&lt;b&gt;&lt;i&gt;primaryMeasureDefinition&lt;/i&gt;&lt;/b&gt; association).&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:38:45 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="EA5141.htm">Figure A-6 NIST Metrics Model</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{616AF182-C3B0-4303-837A-791B46F16699}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">5/10/2022 1:04:42 PM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

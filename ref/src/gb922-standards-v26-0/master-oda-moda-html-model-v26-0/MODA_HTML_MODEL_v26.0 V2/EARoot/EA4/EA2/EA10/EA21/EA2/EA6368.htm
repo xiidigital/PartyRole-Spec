@@ -1,0 +1,173 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Maturity Model Entity ABE</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Maturity Model Entity ABE </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA4267.htm">Patterns Domain</a> / <a href="../EA6326.htm">Maturity Model ABE</a> / <a href="EA6368.htm">Maturity Model Entity ABE</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="EA6378.htm">Figure 3 States</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6360.htm">Figure MMdlE.01 - Detailed Maturity Model</a></li>
+<li><img src="../../../../../../images/183.png" alt="Diagram"/> <a href="EA6362.htm">Figure MMdlE.02 - Maturity Model State Machine</a></li>
+<li><img src="../../../../../../images/183.png" alt="Diagram"/> <a href="EA6364.htm">Delete Figure MMdlE.03 - Maturity Model Entity Lifecycle overview</a></li>
+<li><img src="../../../../../../images/183.png" alt="Diagram"/> <a href="EA6366.htm">Delete Figure MMdlE.04 - Maturity Model Lifecycle</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6376.htm">ComplianceMapping</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6379.htm">GapAnalysisAction</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6382.htm">MaturityModel</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6383.htm">MaturityModelAssessee</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6384.htm">MaturityModelAssessor</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6385.htm">MaturityModelCriterion</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6386.htm">MaturityModelDimension</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6387.htm">MaturityModelEvalScore</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6388.htm">MaturityModelLevel</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6389.htm">MaturityModelStructure</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6390.htm">MaturityModelType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6391.htm">PastAssessment</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6393.htm">RegulatoryBody</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6394.htm">ScoringRubric</a></li>
+<li><img src="../../../../../../images/20.png" alt="State"/> <a href="EA6375.htm">Advancing</a></li>
+<li><img src="../../../../../../images/20.png" alt="State"/> <a href="EA6377.htm">Emerging</a></li>
+<li><img src="../../../../../../images/20.png" alt="State"/> <a href="EA6380.htm">Initiating</a></li>
+<li><img src="../../../../../../images/20.png" alt="State"/> <a href="EA6381.htm">Leading</a></li>
+<li><img src="../../../../../../images/20.png" alt="State"/> <a href="EA6392.htm">Performing</a></li>
+<li><img src="../../../../../../images/68.png" alt="StateNode"/> <a href="EA6369.htm"></a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Maturity Model Entity ABE", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">The Maturity Model Entity represents the structure framework used to assess the maturity of an entity.&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:38:55 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Proposed</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="../../EA4263.htm">[PatternD-02] Pattern ABEs Level 1 & 2</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{BC561BBA-E445-4b91-B71C-0658D3F2C78A}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">4/3/2025 6:14:27 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

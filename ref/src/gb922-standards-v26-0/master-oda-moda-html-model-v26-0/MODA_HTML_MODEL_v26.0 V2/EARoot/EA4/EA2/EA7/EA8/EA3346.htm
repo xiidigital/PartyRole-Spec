@@ -1,0 +1,157 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure PF.02 - Service, Resource, and Performance</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure PF.02 - Service, Resource, and Performance </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA3348.htm">Resource Performance ABE</a> / <a href="EA3346.htm">Figure PF.02 - Service, Resource, and Performance</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3346.htm">Figure PF.02 - Service, Resource, and Performance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3349.htm">ResourcePerformance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3350.htm">ResourcePerformanceSpec</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3347.png" usemap="#EA3347" border="0" />
+
+<MAP NAME="EA3347">
+<area shape="rect" coords="454,446,569,530" href="../../EA11/EA1/EA6648.htm" target="_self">
+<area shape="rect" coords="765,168,933,234" href="../../EA6/EA4/EA2/EA2341.htm" target="_self">
+<area shape="rect" coords="930,294,1036,353" href="../EA3/EA2850.htm" target="_self">
+<area shape="rect" coords="747,353,868,419" href="../../EA10/EA10/EA5276.htm" target="_self">
+<area shape="rect" coords="375,288,525,340" href="../EA2/EA2559.htm" target="_self">
+<area shape="rect" coords="175,349,326,454" href="../../EA10/EA10/EA3/EA5332.htm" target="_self">
+<area shape="rect" coords="363,129,528,181" href="../../EA6/EA3/EA2/EA2247.htm" target="_self">
+<area shape="rect" coords="586,168,753,234" href="../../EA6/EA4/EA1/EA2310.htm" target="_self">
+<area shape="rect" coords="135,129,286,181" href="../../EA6/EA3/EA1/EA2201.htm" target="_self">
+<area shape="rect" coords="824,487,962,539" href="EA3349.htm" target="_self">
+<area shape="rect" coords="617,487,752,539" href="../../EA6/EA9/EA2423.htm" target="_self">
+<area shape="rect" coords="699,12,830,76" href="../../EA6/EA4/EA2298.htm" target="_self">
+<area shape="rect" coords="248,10,386,62" href="../../EA6/EA3/EA2187.htm" target="_self">
+<area shape="rect" coords="88,527,240,579" href="../../EA6/EA9/EA2/EA2440.htm" target="_self">
+<area shape="rect" coords="265,532,424,584" href="EA3350.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure PF.02 - Service, Resource, and Performance diagram</div>
+	<div class="ObjectDetailsNotes">The following Figure shows the associations that performance entities have with existing service and resource entities, as well as the association that the Performance entity has with the Customer entity.&#160;&#160;&lt;br/&gt;&lt;i&gt;Note that the dark-shaded entities, CustomerFacingServiceSpecification and CustomerFacingService are not within the scope of the model as they related the Service domain with the Product domain, which is out of scope at this point in time.&#160;&#160;Also note that the ResouceSpecification is related directly to the PerformanceSpecification entity and Resource is related to the Performance entity, since both Service and Resource performance deal with Resources.&lt;/i&gt;&lt;br/&gt;&lt;br/&gt;The Service Performance ABE collects, correlates, consolidates, and validates various performance statistics and other operational characteristics of customer and resource facing service entities. It provides a set of entities that can monitor and report on performance. Each of these entities also conducts network performance assessment against planned goals, performs various aspects of trend analysis, including error rate and cause analysis and Service degradation.&#160;&#160;Entities in this ABE also manage the traffic generated by a Service, as well as traffic trend analysis. This is important for newer technologies that separate data, control and management functions for a given Service.&lt;br/&gt;&lt;br/&gt;The Resource Performance ABE collects, correlates, consolidates, and validates various performance statistics and other operational characteristics of Resource entities. It provides a set of entities that can monitor and report on performance. The entities in this ABE provide physical, logical, and performance information. Each of these entities also conducts network performance assessment against planned goals, performs various aspects of trend analysis, including error rate and cause analysis and Resource degradation. Entities in this ABE also manage traffic in a Resource. This includes statistics defining Resource loading, and traffic trend analysis.&lt;br/&gt;&lt;br/&gt;The associations with the specification entities provide part of the definition of the performance specification entities.&#160;&#160;For example, the specification of a GGSN and SGSN define the types of network elements whose performance is measured.&#160;&#160;&lt;br/&gt;The cardinality of the association between ResourceSpecification and PerformanceSpecification is 0,2 because at most two types of resources&#8217; performance is defined by a PerformanceSpecification.&#160;&#160;Similarly, the association between Resource and Performance also has a cardinality of 0,2.&#160;&#160;These Resource domain entities are directly related to the respective Performance ABE entities and not to ResourcePerformanceSpec and ResourcePerformance.&#160;&#160;The reason is that Resources are used to measure both Service-related and Resource-related performance.&lt;br/&gt;For the ServiceSpecification entity the cardinality is 1 because a given instance of a ServicePerformanceSpec entity measures the performance of a single ServiceSpecification entity, such as a mobile voice call.&#160;&#160;Similarly, the cardinality of the association between a Service and a Service performance is 1.&lt;br/&gt;The cardinality between a Customer and Performance is 0,1 because an instance of Performance may or may not be a measure of performance for an instance of Customer.&lt;br/&gt;&lt;i&gt;Refer to Common Domain guide book section Performance ABE for more details&lt;/i&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/7/2023 7:04:21 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{FB45B721-1F8C-4a8c-9D54-F1E7B1FBBDB8}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

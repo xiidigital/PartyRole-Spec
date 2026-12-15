@@ -1,0 +1,292 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>SLAM</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> SLAM </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA16068.htm">Business Metrics</a> / <a href="../../EA16954.htm">Metrics</a> / <a href="../EA16998.htm">Metrics</a> / <a href="EA19494.htm">SLAM</a> / <a href="EA19492.htm">SLAM</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/188.png" alt="Diagram"/> <a href="EA19492.htm">SLAM</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19495.htm"># of Video over IP Sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19496.htm"># of Video over IP sessions with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19497.htm"># of Video over IP sessions with either audio or video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19498.htm"># of Video over IP sessions with video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19499.htm"># Packets delayed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19500.htm"># Packets Duplicated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19501.htm"># Packets lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19502.htm"># Packets Out of Sequence</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19503.htm"># Packets sent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19504.htm"># Packets with Jitter</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19505.htm"># seconds of Video over IP Sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19506.htm"># seconds of Video over IP Sessions with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19507.htm"># seconds of Video over IP Sessions with Video or audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19508.htm"># seconds of Video over IP Sessions with Video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19509.htm"># sessions experiencing a DSQ event of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19510.htm"># sessions non-synced audio/video of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19511.htm"># SLA Breaches</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19512.htm"># SLAs Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19513.htm"># SLAs Declined</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19514.htm"># SLAs In Development</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19515.htm"># SLAs in Special Category</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19516.htm"># SLAs Terminated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19517.htm"># video over IP sessions with multiple DSQ events &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19518.htm"># video over IP sessions with one or more DSQ event &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19519.htm">$ Cost of SLA Breach</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19520.htm">$ Costs Generated by Active SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19521.htm">$ Revenue Generated by SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19522.htm">$ Spent Developing SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19523.htm">% Packets delayed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19524.htm">% Packets Duplicated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19525.htm">% Packets lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19526.htm">% Packets Out of Sequence</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19527.htm">% Packets with Jitter</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19528.htm">% sessions non-synced audio/video of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19529.htm">% SLA Met</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19530.htm">Answer Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19531.htm">Burst Density</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19532.htm">Burst Length</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19533.htm">Call Premature Release Probability</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19534.htm">Distortion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19535.htm">Echo</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19536.htm">End System Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19537.htm">External R Factor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19538.htm">Gap Density</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19539.htm">Gap Length</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19540.htm">Jitter Buffer Configuration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19541.htm">Jitter Buffer Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19542.htm">Mean Opinion Score Conversational Quality</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19543.htm">Mean Opinion Score Listening Quality</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19544.htm">MOS-CQO or MOS-CQE</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19545.htm">MOS-LQO or MOS-LQE</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19546.htm">Noise Level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19547.htm">Noise Level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19548.htm">Packet Discard Rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19549.htm">Packet Loss Rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19550.htm">Percentage of session time with combined audio/video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19551.htm">Percentage of session time with Video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19552.htm">Percentage of sessions experiencing multiple DSQ events &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19553.htm">Percentage of sessions experiencing one or more DSQ event &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19554.htm">Percentage of sessions with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19555.htm">Percentage of sessions with combined audio/video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19556.htm">Percentage of sessions with video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19557.htm">Percentage of Video over IP session time with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19558.htm">Percentage sessions experiencing a DSQ event of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19559.htm">PLC Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19560.htm">Probability of Completion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19561.htm">Probability of First Registration Failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19562.htm">Probability of Registration Failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19563.htm">Probability of Termination Failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19564.htm">R Factor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19565.htm">Residual Echo Return Loss</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19566.htm">Round Trip Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19567.htm">Short Call Ratio</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19569.htm">Signal Level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19568.htm">Signal Level</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA19493.png" usemap="#EA19493" border="0" />
+
+<MAP NAME="EA19493">
+<area shape="rect" coords="810,550,960,600" href="EA19569.htm" target="_self">
+<area shape="rect" coords="650,550,800,600" href="EA19568.htm" target="_self">
+<area shape="rect" coords="490,550,640,600" href="EA19567.htm" target="_self">
+<area shape="rect" coords="330,550,480,600" href="../../../EA16282.htm" target="_self">
+<area shape="rect" coords="170,550,320,600" href="EA19566.htm" target="_self">
+<area shape="rect" coords="10,550,160,600" href="EA19565.htm" target="_self">
+<area shape="rect" coords="1130,490,1280,540" href="../../../EA16270.htm" target="_self">
+<area shape="rect" coords="970,490,1120,540" href="../../../EA16269.htm" target="_self">
+<area shape="rect" coords="810,490,960,540" href="EA19564.htm" target="_self">
+<area shape="rect" coords="650,490,800,540" href="EA19563.htm" target="_self">
+<area shape="rect" coords="490,490,640,540" href="EA19562.htm" target="_self">
+<area shape="rect" coords="330,490,480,540" href="EA19561.htm" target="_self">
+<area shape="rect" coords="170,490,320,540" href="EA19560.htm" target="_self">
+<area shape="rect" coords="10,490,160,540" href="EA19559.htm" target="_self">
+<area shape="rect" coords="1130,430,1280,480" href="EA19558.htm" target="_self">
+<area shape="rect" coords="970,430,1120,480" href="EA19557.htm" target="_self">
+<area shape="rect" coords="810,430,960,480" href="EA19556.htm" target="_self">
+<area shape="rect" coords="650,430,800,480" href="EA19555.htm" target="_self">
+<area shape="rect" coords="490,430,640,480" href="EA19554.htm" target="_self">
+<area shape="rect" coords="330,430,480,480" href="EA19553.htm" target="_self">
+<area shape="rect" coords="170,430,320,480" href="EA19552.htm" target="_self">
+<area shape="rect" coords="10,430,160,480" href="EA19551.htm" target="_self">
+<area shape="rect" coords="1130,370,1280,420" href="EA19550.htm" target="_self">
+<area shape="rect" coords="970,370,1120,420" href="EA19549.htm" target="_self">
+<area shape="rect" coords="810,370,960,420" href="EA19548.htm" target="_self">
+<area shape="rect" coords="650,370,800,420" href="EA19547.htm" target="_self">
+<area shape="rect" coords="490,370,640,420" href="EA19546.htm" target="_self">
+<area shape="rect" coords="330,370,480,420" href="EA19545.htm" target="_self">
+<area shape="rect" coords="170,370,320,420" href="EA19544.htm" target="_self">
+<area shape="rect" coords="10,370,160,420" href="EA19543.htm" target="_self">
+<area shape="rect" coords="1130,310,1280,360" href="EA19542.htm" target="_self">
+<area shape="rect" coords="970,310,1120,360" href="EA19541.htm" target="_self">
+<area shape="rect" coords="810,310,960,360" href="EA19540.htm" target="_self">
+<area shape="rect" coords="650,310,800,360" href="EA19539.htm" target="_self">
+<area shape="rect" coords="490,310,640,360" href="EA19538.htm" target="_self">
+<area shape="rect" coords="330,310,480,360" href="EA19537.htm" target="_self">
+<area shape="rect" coords="170,310,320,360" href="EA19536.htm" target="_self">
+<area shape="rect" coords="10,310,160,360" href="EA19535.htm" target="_self">
+<area shape="rect" coords="1130,250,1280,300" href="EA19534.htm" target="_self">
+<area shape="rect" coords="970,250,1120,300" href="EA19533.htm" target="_self">
+<area shape="rect" coords="810,250,960,300" href="EA19532.htm" target="_self">
+<area shape="rect" coords="650,250,800,300" href="EA19531.htm" target="_self">
+<area shape="rect" coords="490,250,640,300" href="EA19530.htm" target="_self">
+<area shape="rect" coords="330,250,480,300" href="EA19529.htm" target="_self">
+<area shape="rect" coords="170,250,320,300" href="EA19528.htm" target="_self">
+<area shape="rect" coords="10,250,160,300" href="EA19527.htm" target="_self">
+<area shape="rect" coords="1130,190,1280,240" href="EA19526.htm" target="_self">
+<area shape="rect" coords="970,190,1120,240" href="EA19525.htm" target="_self">
+<area shape="rect" coords="810,190,960,240" href="EA19524.htm" target="_self">
+<area shape="rect" coords="650,190,800,240" href="EA19523.htm" target="_self">
+<area shape="rect" coords="490,190,640,240" href="EA19522.htm" target="_self">
+<area shape="rect" coords="330,190,480,240" href="EA19521.htm" target="_self">
+<area shape="rect" coords="170,190,320,240" href="EA19520.htm" target="_self">
+<area shape="rect" coords="10,190,160,240" href="EA19519.htm" target="_self">
+<area shape="rect" coords="1130,130,1280,180" href="EA19518.htm" target="_self">
+<area shape="rect" coords="970,130,1120,180" href="EA19517.htm" target="_self">
+<area shape="rect" coords="810,130,960,180" href="EA19516.htm" target="_self">
+<area shape="rect" coords="650,130,800,180" href="EA19515.htm" target="_self">
+<area shape="rect" coords="490,130,640,180" href="EA19514.htm" target="_self">
+<area shape="rect" coords="330,130,480,180" href="EA19513.htm" target="_self">
+<area shape="rect" coords="170,130,320,180" href="EA19512.htm" target="_self">
+<area shape="rect" coords="10,130,160,180" href="EA19511.htm" target="_self">
+<area shape="rect" coords="1130,70,1280,120" href="EA19510.htm" target="_self">
+<area shape="rect" coords="970,70,1120,120" href="EA19509.htm" target="_self">
+<area shape="rect" coords="810,70,960,120" href="EA19508.htm" target="_self">
+<area shape="rect" coords="650,70,800,120" href="EA19507.htm" target="_self">
+<area shape="rect" coords="490,70,640,120" href="EA19506.htm" target="_self">
+<area shape="rect" coords="330,70,480,120" href="EA19505.htm" target="_self">
+<area shape="rect" coords="170,70,320,120" href="EA19504.htm" target="_self">
+<area shape="rect" coords="10,70,160,120" href="EA19503.htm" target="_self">
+<area shape="rect" coords="1130,10,1280,60" href="EA19502.htm" target="_self">
+<area shape="rect" coords="970,10,1120,60" href="EA19501.htm" target="_self">
+<area shape="rect" coords="810,10,960,60" href="EA19500.htm" target="_self">
+<area shape="rect" coords="650,10,800,60" href="EA19499.htm" target="_self">
+<area shape="rect" coords="490,10,640,60" href="EA19498.htm" target="_self">
+<area shape="rect" coords="330,10,480,60" href="EA19497.htm" target="_self">
+<area shape="rect" coords="170,10,320,60" href="EA19496.htm" target="_self">
+<area shape="rect" coords="10,10,160,60" href="EA19495.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">SLAM diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">6/14/2022 3:52:48 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/14/2022 3:52:48 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{7FD39D89-6F38-4d73-A73B-E0AA67EFC3E2}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

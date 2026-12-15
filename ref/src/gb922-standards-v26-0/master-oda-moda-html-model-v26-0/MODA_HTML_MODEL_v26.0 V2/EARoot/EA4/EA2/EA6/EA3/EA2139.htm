@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure SO.08 - Service Specifications and other Domains</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure SO.08 - Service Specifications and other Domains </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2110.htm">Service Domain</a> / <a href="EA2179.htm">Service Specification ABE</a> / <a href="EA2139.htm">Figure SO.08 - Service Specifications and other Domains</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2197.htm">Customer Facing Service Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2245.htm">Resource Facing Service Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2274.htm">Service Catalog ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2135.htm">Figure SO.03 - Subclassing ServiceSpecification (OLD SO.10)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2137.htm">Figure SO.04 - Simplified SID Product Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2139.htm">Figure SO.08 - Service Specifications and other Domains</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2141.htm">Figure SO.09 - VPNService – VPNServiceSpecification Example </a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2143.htm">Figure SO.11 - Modeling Stand-Alone and Aggregate ServiceSpecifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2145.htm">Figure SO.13 - Modeling the Versioning of a ServiceSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2147.htm">Figure SO.14 - The Concept of a ServiceSpecificationType</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2149.htm">Figure SO.17 - The Concept of ServiceSpecificationRoles (OLD SO.21)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2151.htm">Figure SO.18 - Interaction Between ServiceSpecRoles and ResourceSpecRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2153.htm">Figure SO.22 -The Concept of ServiceSpecCharacteristic</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2155.htm">Figure SO.22a - Service and Resource Characteristic Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2157.htm">Figure SO.23 - ServiceCharacteristicValue and ServiceSpecCharacteristicValue</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2159.htm">Figure SO.24 - Multiple Command Syntaxes and Programming Models</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2161.htm">Figure SO.25 - The Concept of a ServicePackage</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2163.htm">Figure SO.26 - Grouping Together CustomerFacingServiceSpecifications into a ServicePackage</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2165.htm">Figure SO.27 - ServicePackageSpecs and ServicePackages</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2167.htm">Figure SO.28 - Relationship Between ServiceBundleSpec and ServicePackageSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2169.htm">Figure SO.29 - ServiceBundles and ServiceBundleSpecifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2171.htm">Figure SO.30 - Summary Relationships Between ServicePackage and ServiceBundle</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2173.htm">Figure SO.31 - Resource Facing Service Specification Pattern</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2175.htm">Figure SO.32 - Usage Volume Service Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2177.htm">Figure SO.33 NetworkProductSpec / NetworkServiceSpec relationships</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2183.htm">ServiceSpecCharacteristic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2184.htm">ServiceSpecCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2185.htm">ServiceSpecCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2186.htm">ServiceSpecCharValueUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2187.htm">ServiceSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2188.htm">ServiceSpecificationRole</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2189.htm">ServiceSpecificationType</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2190.htm">ServiceSpecRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2191.htm">ServiceSpecVersion</a></li>
+<li><img src="../../../../../images/202.png" alt="Constraint"/> <a href="EA2182.htm"></a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2140.png" usemap="#EA2140" border="0" />
+
+<MAP NAME="EA2140">
+<area shape="rect" coords="141,10,318,38" href="EA2190.htm" target="_self">
+<area shape="rect" coords="909,559,1033,587" href="../../EA7/EA3/EA2850.htm" target="_self">
+<area shape="rect" coords="494,236,665,264" href="../EA4/EA2/EA2341.htm" target="_self">
+<area shape="rect" coords="553,559,719,587" href="../../EA7/EA2/EA2559.htm" target="_self">
+<area shape="rect" coords="253,236,459,264" href="./EA2/EA2247.htm" target="_self">
+<area shape="rect" coords="710,236,915,264" href="../EA4/EA1/EA2310.htm" target="_self">
+<area shape="rect" coords="10,236,210,264" href="./EA1/EA2201.htm" target="_self">
+<area shape="rect" coords="716,403,825,431" href="../../EA5/EA4/EA1/EA1901.htm" target="_self">
+<area shape="rect" coords="55,559,198,587" href="../../EA5/EA2/EA1642.htm" target="_self">
+<area shape="rect" coords="280,403,458,431" href="../../EA5/EA3/EA1777.htm" target="_self">
+<area shape="rect" coords="575,122,704,150" href="../EA4/EA2298.htm" target="_self">
+<area shape="rect" coords="153,122,305,150" href="EA2187.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure SO.08 - Service Specifications and other Domains diagram</div>
+	<div class="ObjectDetailsNotes">The Product guide book refers to the concept of a ProductSpecification. &lt;br/&gt;As a reminder, ProductOfferings provide tangible or intangible Products that organizations, such as Service Providers and Enterprises, market, sell or lease to Customers. &lt;br/&gt;A ProductSpecification is a detailed description of a tangible or intangible object made available externally in the form of a ProductOffering to Customers or other Parties playing a particular PartyRole. The information described by a ProductSpecification is a set of invariant data that is common to all realizations of that ProductSpecification. A ProductSpecification may exist as a single ProductSpecification, or consist of a set of ProductSpecifications supplied together as a collection.&lt;br/&gt;&lt;br/&gt;&lt;i&gt;Note that a direct association between Product and Service does not exist. Instead, the ProductSpecRealizedAsCFSSpec association is defined between ProductSpecification and CustomerFacingServiceSpec.&lt;/i&gt;&lt;br/&gt;Remember that the purpose of a Specification is to serve as a template. This enables specific instances of a desired entity to be more easily and consistently created. &lt;br/&gt;The ProductSpecRealizedAsCFSSpec association enables a given ProductSpecification to specify CustomerFacingServiceSpecs restricted by the ProductSpecification. This relationship is only used when the ProductSpecification corresponds to intangible goods.&lt;br/&gt;Note in particular that there is no association defined between a ProductSpecification and a ServiceSpecification. This is because such an association would include ResourceFacingServiceSpecs, and that violates the effort to separate CustomerFacingServices from ResourceFacingServices. Thus, the ProductSpecRealizedAsCFSSpec is defined to enforce this separation.&lt;br/&gt;The ProductSpecRealizedAs association enables a ProductSpecification to define zero or more ResourceSpecifications. This is analogous to the ProductSpecRealizedAsCFSSpec association for ProductSpecification corresponding to tangible goods.&lt;br/&gt;The ProductSpecRealizedAsCFSSpec and ProductSpecRealizedAs relationships are mutualy exclusives.&lt;br/&gt;&lt;br/&gt;A Service may depend on one or more specific PhysicalResources. For example, the Customer connects to the VPN through a PhysicalPort on a Card of a PhysicalDevice. This is represented using the RFServiceConfiguredUsing association, whose purpose is to bind Resources to Services without identifying what type of Service or Resource is being bound. &lt;br/&gt;For example, this enables services to be &#8220;reserved&#8221; on a PhysicalResource for resource planning and consumption purposes, without specifically identifying the low-level system resources required.&lt;br/&gt;The above discussion has been conducted in terms of &#8220;instances&#8221; of these objects. For the most part we will talk about these concepts more generically using the concept of a &#8220;specification&#8221;.&lt;br/&gt;&lt;br/&gt;A ResourceSpecification can classify a set of Resources using the SpecifiesResource association, so its subclasses, PhysicalResourceSpec, LogicalResourceSpec and CompoundResourceSpec, inherit this association. &lt;br/&gt;A Product is realized by zero or more CustomerFacingServices through the ProductRealizedAsCFService association. This enables a Product to in effect customize a CustomerFacingService already defined by a CustomerFacingServiceSpec. In other words, the ProductSpecRealizedAsCFSSpec association is used to define the set of CustomerFacingServiceSpecs for a given ProductSpecification, which means that all Products based off of that ProductSpecification will use that set of CustomerFacingServiceSpecs. Different Products have the ability to add their own features to these CustomerFacingServices, and do so through the ProductRealizedAsCFService association.&lt;br/&gt;Similarly, a Product realizes zero or more Resources through the ProductRealizedAsResource association. Note that the cardinality on the Product side of both of these associations is optional, which means that a Product doesn&#8217;t have to implement these two associations. This is because not all Products are realized through CustomerFacingServices and Resources.&lt;br/&gt;CustomerFacingServices cannot be implemented without ResourceFacingServices to support them. This is reflected by the CFServiceRequiresRFServices association. This relationship is templatized by the RequiresResourceFacingServiceSpec association, which defines the set of ResourceFacingServiceSpecifications that are required by a particular CustomerFacingServiceSpecification. Again, note that the cardinality on the ResourceFacingServiceSpec side is 1,*, meaning that a CustomerFacingServiceSpec cannot be instantiated unless it is bound to at least one ResourceFacingServiceSpec.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/23/2025 1:53:48 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{69C93690-F792-4a52-9C65-862CD71CE383}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

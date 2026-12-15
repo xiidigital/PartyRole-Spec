@@ -1,0 +1,283 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Service Domain</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Service Domain </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA19886.htm">Business Architecture</a> / <a href="../../EA19906.htm">Capability Framework</a> / <a href="../EA20348.htm">Production Domain</a> / <a href="EA20500.htm">Service Domain</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA20498.htm">Service Domain</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20501.htm">Service Account Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20502.htm">Service Account Record Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20503.htm">Service Accounting Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20504.htm">Service Agreement Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20505.htm">Service Anomaly Event Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20506.htm">Service Anomaly Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20507.htm">Service Architecture Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20508.htm">Service Assessment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20509.htm">Service Assurance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20510.htm">Service Campaign Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20511.htm">Service Catalog Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20512.htm">Service Change Request Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20513.htm">Service Channel Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20514.htm">Service Compliance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20515.htm">Service Content Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20516.htm">Service Data Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20517.htm">Service Delivery Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20518.htm">Service Directive Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20519.htm">Service Domain Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20520.htm">Service Engagement Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20521.htm">Service Environment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20522.htm">Service Event Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20523.htm">Service Financial Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20524.htm">Service Forecast Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20525.htm">Service Fulfillment Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20526.htm">Service Goal Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20527.htm">Service Incident Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20528.htm">Service Information Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20529.htm">Service Initiative Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20530.htm">Service Insight Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20531.htm">Service Instance Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20532.htm">Service Intelligence Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20533.htm">Service Intention Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20534.htm">Service Interaction Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20535.htm">Service Inventory Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20536.htm">Service Journey Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20537.htm">Service Knowledge Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20538.htm">Service Location Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20539.htm">Service Loyalty Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20540.htm">Service Medium Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20541.htm">Service Metric Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20542.htm">Service Operations Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20543.htm">Service Order Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20544.htm">Service Outcome Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20545.htm">Service Plan Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20546.htm">Service Planning Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20547.htm">Service Portfolio Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20548.htm">Service Problem Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20549.htm">Service Research Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20550.htm">Service Risk Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20551.htm">Service Role Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20552.htm">Service Security Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20553.htm">Service Solution Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20554.htm">Service Specification Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20555.htm">Service Stakeholder Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20556.htm">Service Strategy Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20557.htm">Service Support Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20558.htm">Service Test Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20559.htm">Service Ticket Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20560.htm">Service Usage Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20561.htm">Service Value Management</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA20562.htm">Service Work Order Management</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Service Domain", " : "))</script>    </span>
+	
+		
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:48:22 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{BDAF7D50-FBDC-43bb-936E-3D609D8BAB7E}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">12/31/2025 1:18:29 PM</td>
+		</tr>
+	</table>	<div class="TableGroup" id="TableGroup">
+		<ul class="ItemTitle">
+			<li onClick="parent != null ? parent.toggleItem('TaggedVal') : toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
+		</ul>
+<div class="ObjectDetails" id="TaggedValTable">
+	<table align="center" border="0" cellspacing="0" cellpadding="0" class="ObjectDetails">
+		<tr>
+			<td width="50%" class="TableHeading">Property</td>
+			<td width="50%" class="TableHeading">Value</td>
+		</tr>
+		<tr>
+				<td width="50%" class="TableRow" valign="top">TMF::BusinessCapabilityIdentifier</td>
+				<td width="50%" class="TableRow" valign="top">Service Domain</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario130345" onclick="parent.toggleDiv('detailsDIVScenario130345','DetailsImageScenario130345')" />Specification:
+						<div id="detailsDIVScenario130345" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">TMF::Characteristics</td>
+				<td width="50%" class="TableRow" valign="top">&nbsp;</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario130346" onclick="parent.toggleDiv('detailsDIVScenario130346','DetailsImageScenario130346')" />Specification:
+						<div id="detailsDIVScenario130346" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">TMF::DecompositionExamples</td>
+				<td width="50%" class="TableRow" valign="top">&nbsp;</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario130347" onclick="parent.toggleDiv('detailsDIVScenario130347','DetailsImageScenario130347')" />Specification:
+						<div id="detailsDIVScenario130347" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">TMF::References</td>
+				<td width="50%" class="TableRow" valign="top">&nbsp;</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario130348" onclick="parent.toggleDiv('detailsDIVScenario130348','DetailsImageScenario130348')" />Specification:
+						<div id="detailsDIVScenario130348" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">TMF::TangibleExamples</td>
+				<td width="50%" class="TableRow" valign="top">&nbsp;</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario130349" onclick="parent.toggleDiv('detailsDIVScenario130349','DetailsImageScenario130349')" />Specification:
+						<div id="detailsDIVScenario130349" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr>
+	</table>
+</div>	</div>
+</div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

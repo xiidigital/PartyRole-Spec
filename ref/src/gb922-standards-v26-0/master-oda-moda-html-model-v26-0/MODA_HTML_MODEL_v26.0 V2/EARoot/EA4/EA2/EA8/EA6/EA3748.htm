@@ -1,0 +1,152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure BPB.03 - PartyFinancialCharge accumulates AtomicAppliedPartyBillingRate</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure BPB.03 - PartyFinancialCharge accumulates AtomicAppliedPartyBillingRate </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA3496.htm">Business Partner Domain</a> / <a href="EA3750.htm">Business Partner Bill ABE</a> / <a href="EA3748.htm">Figure BPB.03 - PartyFinancialCharge accumulates AtomicAppliedPartyBillingRate</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3744.htm">Figure BPB.01 - Business Partner Bill Entities Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3746.htm">Figure BPB.02 - Business Partner Bill</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3748.htm">Figure BPB.03 - PartyFinancialCharge accumulates AtomicAppliedPartyBillingRate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3751.htm">BusinessPartnerBill</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3749.png" usemap="#EA3749" border="0" />
+
+<MAP NAME="EA3749">
+<area shape="rect" coords="428,469,604,539" href="../EA11/EA3809.htm" target="_self">
+<area shape="rect" coords="627,469,816,539" href="../EA11/EA3810.htm" target="_self">
+<area shape="rect" coords="654,146,821,216" href="../EA11/EA3805.htm" target="_self">
+<area shape="rect" coords="512,297,664,367" href="../EA11/EA3804.htm" target="_self">
+<area shape="rect" coords="374,146,517,215" href="EA3751.htm" target="_self">
+<area shape="rect" coords="35,146,165,216" href="../EA11/EA3811.htm" target="_self">
+<area shape="rect" coords="184,17,290,87" href="../EA4/EA3623.htm" target="_self">
+<area shape="rect" coords="176,303,336,362" href="../../EA10/EA2/EA2/EA4622.htm" target="_self">
+<area shape="rect" coords="681,10,796,94" href="../../EA10/EA2/EA4556.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure BPB.03 - PartyFinancialCharge accumulates AtomicAppliedPartyBillingRate diagram</div>
+	<div class="ObjectDetailsNotes">Let&#8217;s imagine the AtomicAppliedPartyBillingRate and CompositeAppliedPartyBillingRate, the latter containing the former. While both applied rates may be included into the business partner bill, only one of both may be summarized into the bill amount. The typical reason to include CompositeAppliedPartyBillingRate into the bill is to present a partial sum, either for information or because some other applied rates refer to it.&lt;br/&gt;FinancialCharge, on the other hand, is the entity that accumulates AtomicAppliedPartyBillingRate into the bill amount, and therefore the entity which influences the business partner account&#8217;s balance. The accumulation is based on characteristic values of AppliedPartyBillingRate as described in the figure below.&lt;br/&gt;In this figure, we see that the BusinessPartnerBill presents both AppliedPartyBillingRates and FinancialCharges &#8211; this depends on the business requirements, configuration and regulations &#8211; one or both options are possible pending the CSP business.&lt;br/&gt;The important thing (and change from Information Framework versions prior to version 12) is that the BusinessPartnerBillingAccount now is based upon the FinancialCharges and not upon the AppliedPartyBillingRate, for reasons which are explained above. FinancialCharge can accumulate AppliedPartyBillingRates based on its characteristic values, so that it can accumulate based on APBR type, line of business, service type or any other APBR characteristic. &lt;br/&gt;The presented model by no means represents the complete set of bill elements that can be incurred. The model provides a framework into which other types of bill elements can easily fit.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">2/19/2026 10:49:32 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/16/2026 8:33:09 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{2CC0013C-A102-4d41-856F-8F1480478862}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

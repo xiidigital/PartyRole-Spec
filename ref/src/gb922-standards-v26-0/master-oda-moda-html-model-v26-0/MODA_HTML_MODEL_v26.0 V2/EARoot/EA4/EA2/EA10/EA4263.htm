@@ -1,0 +1,233 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>[PatternD-02] Pattern ABEs Level 1 & 2</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> [PatternD-02] Pattern ABEs Level 1 & 2 </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA432.htm">Information Framework</a> / <a href="../EA963.htm">Business Entity</a> / <a href="EA4267.htm">Patterns Domain</a> / <a href="EA4263.htm">[PatternD-02] Pattern ABEs Level 1 & 2</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="EA4268.htm">Rule</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA1/EA4303.htm">Base Types ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA2/EA4502.htm">Root Business Entities ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA4672.htm">Account ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA4/EA4711.htm">Business Interaction ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA5/EA4808.htm">Agreement ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA6/EA4913.htm">Capacity ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA7/EA4935.htm">Catalog ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA8/EA4972.htm">Configuration and Profiling ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA9/EA5100.htm">Metric ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA10/EA5272.htm">Performance ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA5424.htm">Policy ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA12/EA5631.htm">Project ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA13/EA5804.htm">Test ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA14/EA5838.htm">Usage ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA15/EA5916.htm">Segmentation ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA16/EA5963.htm">Anomaly ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA17/EA6069.htm">Intent ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA18/EA6095.htm">Closed Loop ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA19/EA6258.htm">Goal ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA20/EA6296.htm">Workflow ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA21/EA6326.htm">Maturity Model ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA22/EA6415.htm">Topology ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA23/EA6466.htm">Cost ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="EA4292.htm">Trouble or Problem ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA24/EA6521.htm">Trouble Ticket ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="EA4294.htm">Event ABE</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA4261.htm">[PatternD-01] Pattern ABEs Level 1</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA4263.htm">[PatternD-02] Pattern ABEs Level 1 & 2</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA4265.htm">Common Kanban</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4264.png" usemap="#EA4264" border="0" />
+
+<MAP NAME="EA4264">
+<area shape="rect" coords="17,729,183,778" href="./EA23/EA6450.htm" target="_self">
+<area shape="rect" coords="428,762,595,804" href="./EA21/EA2/EA6360.htm" target="_self">
+<area shape="rect" coords="224,762,405,804" href="./EA21/EA1/EA6343.htm" target="_self">
+<area shape="rect" coords="204,729,603,809" href="./EA21/EA6324.htm" target="_self">
+<area shape="rect" coords="540,542,686,578" href="./EA16/EA3/EA6031.htm" target="_self">
+<area shape="rect" coords="697,496,843,532" href="./EA16/EA1/EA5969.htm" target="_self">
+<area shape="rect" coords="540,496,686,532" href="./EA16/EA2/EA6008.htm" target="_self">
+<area shape="rect" coords="527,470,847,584" href="./EA16/EA5933.htm" target="_self">
+<area shape="rect" coords="204,542,350,578" href="./EA14/EA3/EA5868.htm" target="_self">
+<area shape="rect" coords="363,493,509,529" href="./EA14/EA2/EA5858.htm" target="_self">
+<area shape="rect" coords="204,493,350,529" href="./EA14/EA1/EA5850.htm" target="_self">
+<area shape="rect" coords="204,319,350,355" href="./EA12/EA9/EA5786.htm" target="_self">
+<area shape="rect" coords="204,368,350,404" href="./EA12/EA8/EA5777.htm" target="_self">
+<area shape="rect" coords="362,414,508,450" href="./EA12/EA7/EA5766.htm" target="_self">
+<area shape="rect" coords="362,319,508,355" href="./EA12/EA6/EA5760.htm" target="_self">
+<area shape="rect" coords="362,368,508,404" href="./EA12/EA5/EA5750.htm" target="_self">
+<area shape="rect" coords="204,270,350,306" href="./EA12/EA4/EA5733.htm" target="_self">
+<area shape="rect" coords="362,270,508,306" href="./EA12/EA3/EA5724.htm" target="_self">
+<area shape="rect" coords="362,221,508,257" href="./EA12/EA1/EA5682.htm" target="_self">
+<area shape="rect" coords="204,221,350,257" href="./EA12/EA2/EA5715.htm" target="_self">
+<area shape="rect" coords="540,357,686,393" href="./EA11/EA5/EA5508.htm" target="_self">
+<area shape="rect" coords="697,357,843,393" href="./EA11/EA4/EA5503.htm" target="_self">
+<area shape="rect" coords="697,402,843,438" href="./EA11/EA3/EA5491.htm" target="_self">
+<area shape="rect" coords="697,312,843,348" href="./EA11/EA2/EA5479.htm" target="_self">
+<area shape="rect" coords="540,312,686,348" href="./EA11/EA1/EA5447.htm" target="_self">
+<area shape="rect" coords="697,227,843,263" href="./EA10/EA4/EA5335.htm" target="_self">
+<area shape="rect" coords="541,227,687,263" href="./EA10/EA3/EA5323.htm" target="_self">
+<area shape="rect" coords="697,181,843,217" href="./EA10/EA1/EA5290.htm" target="_self">
+<area shape="rect" coords="541,181,687,217" href="./EA10/EA2/EA5302.htm" target="_self">
+<area shape="rect" coords="541,107,687,143" href="./EA9/EA6/EA5216.htm" target="_self">
+<area shape="rect" coords="697,107,843,143" href="./EA9/EA5/EA5208.htm" target="_self">
+<area shape="rect" coords="696,64,842,100" href="./EA9/EA4/EA5180.htm" target="_self">
+<area shape="rect" coords="541,64,687,100" href="./EA9/EA3/EA5160.htm" target="_self">
+<area shape="rect" coords="26,71,172,107" href="./EA7/EA1/EA4940.htm" target="_self">
+<area shape="rect" coords="27,149,173,185" href="./EA5/EA1/EA4883.htm" target="_self">
+<area shape="rect" coords="204,107,350,143" href="./EA2/EA6/EA4662.htm" target="_self">
+<area shape="rect" coords="362,148,508,184" href="./EA2/EA5/EA4653.htm" target="_self">
+<area shape="rect" coords="362,107,508,143" href="./EA2/EA4/EA4648.htm" target="_self">
+<area shape="rect" coords="362,66,508,102" href="./EA2/EA3/EA4637.htm" target="_self">
+<area shape="rect" coords="204,148,350,184" href="./EA2/EA2/EA4615.htm" target="_self">
+<area shape="rect" coords="205,66,351,102" href="./EA2/EA1/EA4608.htm" target="_self">
+<area shape="rect" coords="17,436,183,485" href="./EA15/EA5898.htm" target="_self">
+<area shape="rect" coords="17,610,183,659" href="./EA18/EA6085.htm" target="_self">
+<area shape="rect" coords="437,610,603,659" href="./EA20/EA6288.htm" target="_self">
+<area shape="rect" coords="204,610,370,659" href="./EA19/EA6252.htm" target="_self">
+<area shape="rect" coords="17,552,183,601" href="./EA17/EA6061.htm" target="_self">
+<area shape="rect" coords="17,262,183,311" href="./EA3/EA4670.htm" target="_self">
+<area shape="rect" coords="670,668,836,717" href="./EA24/EA6519.htm" target="_self">
+<area shape="rect" coords="437,668,603,717" href="EA4294.htm" target="_self">
+<area shape="rect" coords="17,320,183,369" href="./EA13/EA5796.htm" target="_self">
+<area shape="rect" coords="17,668,183,717" href="./EA4/EA4679.htm" target="_self">
+<area shape="rect" coords="529,42,850,148" href="./EA9/EA5026.htm" target="_self">
+<area shape="rect" coords="529,285,849,450" href="./EA11/EA5352.htm" target="_self">
+<area shape="rect" coords="194,198,516,458" href="./EA12/EA5583.htm" target="_self">
+<area shape="rect" coords="194,470,516,584" href="./EA14/EA5812.htm" target="_self">
+<area shape="rect" coords="17,494,183,543" href="./EA6/EA4891.htm" target="_self">
+<area shape="rect" coords="17,204,183,253" href="./EA1/EA4295.htm" target="_self">
+<area shape="rect" coords="17,378,183,427" href="./EA8/EA4956.htm" target="_self">
+<area shape="rect" coords="670,610,836,659" href="EA4292.htm" target="_self">
+<area shape="rect" coords="529,160,850,266" href="./EA10/EA5236.htm" target="_self">
+<area shape="rect" coords="16,45,182,116" href="./EA7/EA4923.htm" target="_self">
+<area shape="rect" coords="195,42,517,190" href="./EA2/EA4336.htm" target="_self">
+<area shape="rect" coords="17,124,183,195" href="./EA5/EA4748.htm" target="_self">
+<area shape="rect" coords="10,10,857,824" href="EA4261.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">[PatternD-02] Pattern ABEs Level 1 & 2 diagram</div>
+	<div class="ObjectDetailsNotes">The diagram below lists the Pattern Domain&#39;s ABEs Level 1 and 2.&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Entity Catalog ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Entity Catalog ABE represents specifications and entities and their attributes, and associations for EntityCatalogSpecification, FederatedCatalogSpecification, EntityCatalog, and FederatedCatalog.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Commitment ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Commitment ABE, derived from the Business Interaction ABE, reflects the mutual agreement between parties about services, products, resources or some other kind of deliverable that has to be provided by the party playing the role of a Commitment fulfiller to the party, playing the role of a Commitment procurer.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Association ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Association ABE contains a pattern that enables associations to be dynamically created between explicitly modeled SID entities (classes and subclasses) as well as implicit subclasses created using the EntitySpecification/Entity pattern.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Entity Identification ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Entity Identification ABE contains a collection of entities that can be used to dynamically specify various identification formats for any type of entity and to represent identification instances associated with entities.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Root Entity Group ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Root Entity Group ABE enables groups of Root Entities to be related as an alternate to using the RootEntityRelationship entity in order to reduce the number of instances of RootEntityRelationship. It also enables choices of Root Entities to be made from the group. For example, choose 3 out of 7 channel packs. And, to define expressions that constrain Root Entity members of a group. For example, either channel pack 3 or channel pack 4 can be chosen, but not both.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Characteristic ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Characteristic ABE contains a pattern that enables attributes unique to a type of entity to be created via its association to EntitySpecification and enables attributes unique to a certain entity to be created via its association to RootEntityType.&#160;&#160;A RootEntityType is an entity in the SID.&#160;&#160;For example, characteristics could be defined for entities (instances of RootEntityType) such as Product, Customer, and ProductSpecification that apply to all instances of those entities.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Entity Specification Action ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Entity Specification Action ABE contains a collection of entities that can be used to define related entity specification actions and workflows.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;External System Capability ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;External System Capability ABE contains a collection of entities that can be used to define external system capabilities like fulfillment, charging, assurance, policy and billing.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;All Project ABE sub-ABEs have no description&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Usage Specification ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Usage Specification ABE specifies usage in a generic way and its related characteristics.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Usage Entity ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Usage Entity ABE collects consumption information, and generates Usage according to UsageSpecification for use by other business entities.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;IP Detail Record ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;no description&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Metric Definition ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Metric Definition ABE contains the main entities describing a MetricDefinition such as MetricDefinition itself, MetricDefinitionCategory and MetricDefinitionDimension.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Metric Definition Measure ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The MetricDefMeasure specifies a measure of a specific aspect of an entity and is the main part of a MetricDefinition.&lt;/li&gt;&lt;li&gt;The Metric Definition Measure ABE contains all entities describing the MetricDefMeasure such as the related threshold, notification and consequence.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Metric Monitoring ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Metric Monitoring ABE contains all entities enabling the monitoring of MetricMeasures such as MetricMeasurementJob.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Metric Measure ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Metric Measure ABE contains entities describing measures according to a MetricDefMeasure such as MetricMeasure.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;All Performance ABE sub-ABEs have no description&lt;/b&gt;&lt;br/&gt;&lt;b&gt;Policy Structure ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Policy Structure ABE contains entities that are used to represent the various components of a Policy. These components center around the concept of a PolicyRule, which is a triplet defined as	{event, condition, action}&lt;/li&gt;&lt;li&gt;This has the semantics of: &quot;ON receipt of an event, IF the condition clause is TRUE, THEN execute a set of actions.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Policy Management ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Policy Management ABE contains entities that are used to manage other entities in other Domains. This includes entities from other Common Business Entities sub-domains (e.g., Location and Party) as well as other sibling Domains (e.g., Product, Service and Resource).&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Policy Framework Spec ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Policy Framework Spec ABE contains entities that define the invariant characteristics and behavior of policy entities. This enables multiple instances to be derived from a single specification entity. In this derivation, each instance will use the invariant characteristics and behavior defined in its associated template.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Policy Application ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Th&lt;b&gt;e&lt;/b&gt; Policy Application ABE defines concepts and application components that can use policy entities to manage the behavior and configuration of other entities. This consists of entities to provide policy decision-making capabilities, as well as entities to enforce and execute policies. It also includes entities required to build an NGOSS policy system. These include entities to coordinate management and usage aspects of policy as well as entities to enable policy components to scale to large distributed systems.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Anomaly Specification ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Anomaly Specification ABE contains entities that are used to define the shared characteristics and behavior of Anomaly entities associated with Product, Service and Resource. It also includes related entities that specify the characteristic of grouping, categorization, indicators, and applicability of the Anomaly.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Anomaly Entity ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Anomaly Entity ABE contains entities that are used to represent the various aspects of an Anomaly. This includes Product, Service, and Resource Anomalies as well as entities for concepts such as anomaly categorization, grouping, indicators, thresholds, consequences, reporting and notification.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Maturity Model Specification&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Maturity Model Specification ABE contains all what represent a Maturity Model specification as perceived by the capability assessment relevant to specify what the function or organization wants to evaluate as representation of being performant.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Maturity Model Entity&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Maturity Model Entity represents the structure framework used to assess the maturity of an entity.&lt;/li&gt;&lt;/ul&gt;&lt;p/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">4/30/2025 7:42:20 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/16/2025 1:15:39 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{028348AB-E1B8-43d3-8A13-AE7BBDC482C8}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

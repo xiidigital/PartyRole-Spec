@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure PR.10 - Attributes of a PhysicalResource</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure PR.10 - Attributes of a PhysicalResource </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA2836.htm">Resource ABE</a> / <a href="EA2788.htm">Figure PR.10 - Attributes of a PhysicalResource</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2861.htm">Compound Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2884.htm">Computing and Software Addendum Figures</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2928.htm">Logical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA3159.htm">Physical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA3262.htm">TIP Resource ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2740.htm">Figure LR.04 - Resource specialization and inheritance</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2742.htm">Figure LR.05 - Relationship between Resource and Product</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2744.htm">Figure LR.06 - Concept of CustomerFacingServices vs. ResourceFacingServices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2746.htm">Figure LR.07 - Relationship between Product, Service and Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2748.htm">Figure LR.08 - Principal Subclasses of LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2750.htm">Figure LR.14 - A Simple (but Bad) Approach to Modeling Types of Devices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2752.htm">Figure LR.15 - Using Roles to Represent Device Functionality</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2754.htm">Figure LR.16 - ResourceRole – A Starting Point</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2756.htm">Figure LR.16-I01 - Illustration – A Simple 2547bis MPLS VPN</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2758.htm">Figure LR.16a - Different Types of ResourceRoles (OLD LR50)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2760.htm">Figure LR.17 - Managing ResourceRoles Using PartyRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2762.htm">Figure LR.29 - Overview of the Top-Level Protocol Classes</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2764.htm">Figure LR.30 - Protocol Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2766.htm">Figure LR.31 - CompoundResource, ResourceCollection, and ResourceElement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2768.htm">Figure LR.32 - Example Instance Implementation of a CompoundResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2770.htm">Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2772.htm">Figure LR.64 - Interaction between PartyRole and LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2774.htm">Figure LR.66 - Interaction between Resource and Place</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2776.htm">Figure PR.02 - (PR.04, PR.05) - Different Aspects of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2778.htm">Figure PR.03 - Relating the Physical and Logical Aspects of a Device to Each Other</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2780.htm">Figure PR.04 - The Makeup of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2782.htm">Figure PR.05 - The Concept of “Holding” Hardware - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2784.htm">Figure PR.06 - Our Simple Example Router - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2786.htm">Figure PR.09 -The Concept of a DeviceRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2788.htm">Figure PR.10 - Attributes of a PhysicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2790.htm">Figure PR.11 - The Relationship Between PhysicalResource and PhysicalResourceSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2792.htm">Figure PR.12 - Specifying the PhysicalDevice and Hardware Classes in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2794.htm">Figure PR.13 - Hardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2796.htm">Figure PR.14 - PhysicalConnector</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2798.htm">Figure PR.15 - ManagedHardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2800.htm">Figure PR.16 - PhysicalPort in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2802.htm">Figure PR.17 - PhysicalContainer in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2804.htm">Figure PR.18 - PhysicalDeviceRole and HardwareRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2806.htm">Figure PR.19 - Examples of PhysicalDeviceRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2808.htm">Figure PR.20 - Specifying Different Types of EquipmentHolders</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2810.htm">Figure PR.21 - HolderAtomic in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2812.htm">Figure PR.22 - HolderComposite in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2814.htm">Figure PR.23 - AdapterRoles and HolderRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2816.htm">Figure PR.24 - Equipment in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2818.htm">Figure PR.25 - Relating PhysicalPorts to Cards and Chassis</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2820.htm">Figure PR.26 - Types of Cards</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2822.htm">Figure PR.27 - Exemplary Subclasses of AuxiliaryComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2824.htm">Figure PR.28 - Example Subclasses of PhysicalComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2826.htm">Figure PR.29 - Overview of Party and PartyRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2828.htm">Figure PR.30 - Representing Administering and Owning a Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2830.htm">Figure PR.31 - Representing the Physical Location of Physical Objects</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2832.htm">Figure RF.01 -ResourceFunction and related Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2834.htm">Figure RF.02 - ResourceFunction inheritance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2848.htm">AdministerResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2849.htm">OwnsResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2850.htm">Resource</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2851.htm">ResourceCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2852.htm">ResourceRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2853.htm">ResourceRole</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2789.png" usemap="#EA2789" border="0" />
+
+<MAP NAME="EA2789">
+<area shape="rect" coords="10,10,151,138" href="./EA4/EA3171.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure PR.10 - Attributes of a PhysicalResource diagram</div>
+	<div class="ObjectDetailsNotes">&lt;b&gt;Filling in the Details&lt;/b&gt;&lt;br/&gt;We&#8217;re now at the stage where we can add some detail. Given that we are building a Business Model, we will simply strive to identify certain essential attributes and relationships for PhysicalDevice as well as Hardware. We will not define methods, low-level attributes, association classes, and in general all of the detail that fully describe these entities. This detail will be provided in an accompanying System model. This model has already been built and is currently being refined. It will be formalized as part of a future phase of the SID work.&lt;br/&gt;The following rules were used to define the set of attributes and relationships for this model:&lt;br/&gt;Keep to high-level, business-oriented concepts (e.g., while some applications might need to know specific details about a physical object, the purpose of this model is to simply identify the key concepts necessary for the purposes specified in our use cases)&lt;br/&gt;This is intended as a &#8220;minimalist&#8221; model. Subtypes and attributes should be added as required to suit the needs of a particular application. The attributes shown should be considered as suggested, not required, unless they are specified as mandatory.&lt;br/&gt;&lt;b&gt;PhysicalResource attributes&lt;/b&gt;&lt;br/&gt;We&#8217;re now at the stage where we can add some detail. Given that we are building a Business Model, we will simply strive to identify certain essential attributes and relationships for PhysicalDevice as well as Hardware. We will not define methods, low-level attributes, association classes, and in general all of the detail that fully describe these entities. This detail will be provided in an accompanying System model. This model has already been built and is currently being refined. It will be formalized as part of a future phase of the SID work.&lt;br/&gt;The following rules were used to define the set of attributes and relationships for this model:&lt;br/&gt;Keep to high-level, business-oriented concepts (e.g., while some applications might need to know specific details about a physical object, the purpose of this model is to simply identify the key concepts necessary for the purposes specified in our use cases)&lt;br/&gt;Note that these entities represent business concepts in a Service Provider that conforms to the eTOM process model [eTOM] (specifically, the Resource Development and Operations processes).&lt;br/&gt;This is intended as a &#8220;minimalist&#8221; model. Subtypes and attributes should be added as required to suit the needs of a particular application. The attributes shown should be considered as suggested, not required, unless they are specified as mandatory.&lt;br/&gt;Parent attributes are not repeated in their subclasses&lt;br/&gt;Only significant entities are shown in the &#8220;related business entities&#8221; cells&lt;br/&gt;We already introduced the notion of this entity as a superclass of our two main categories of physical objects: Device and Hardware. Hardware defined three types of objects &#8211; Equipment, EquipmentHolder, and AuxiliaryComponent. We abstracted this set of entities into a single entity, called PhysicalResource. This is defined as an abstract base class for describing different types of hardware that constitute a Product. It has two main purposes: (1) to collect common attributes and relationships for all hardware, and (2) to provide a convenient, single point where relationships with other managed objects can be defined.&lt;br/&gt;Now, it&#8217;s time to see if we can discover common attributes that these three types of entities have in common. We&#8217;ll tie this into the concept of a PhysicalResourceSpecification in a minute.&lt;br/&gt;The most obvious types of attributes that physical objects have in common are the set of attributes that define specific characteristics about a given physical object. These include who manufactured it and when, and what the model number of the object is. To this, inventory encourages us to add part number, SKU number, and serial number. &lt;br/&gt;These six attributes are inherited by all subclasses of PhysicalResource.&lt;br/&gt;The key in making the above model extensible and reusable is to use the concept of a Specification. A Specification is a way of defining the invariant characteristics and behavior (attributes and relationships in the Business View, along with methods and constraints in the System View) of a managed entity.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/16/2022 2:20:14 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{A3C51A81-CD50-4e40-BE73-BE030580723D}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,158 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure BPB.02 - Business Partner Bill</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure BPB.02 - Business Partner Bill </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA3496.htm">Business Partner Domain</a> / <a href="EA3750.htm">Business Partner Bill ABE</a> / <a href="EA3746.htm">Figure BPB.02 - Business Partner Bill</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3744.htm">Figure BPB.01 - Business Partner Bill Entities Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3746.htm">Figure BPB.02 - Business Partner Bill</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3748.htm">Figure BPB.03 - PartyFinancialCharge accumulates AtomicAppliedPartyBillingRate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3751.htm">BusinessPartnerBill</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3747.png" usemap="#EA3747" border="0" />
+
+<MAP NAME="EA3747">
+<area shape="rect" coords="735,596,908,624" href="../EA11/EA3809.htm" target="_self">
+<area shape="rect" coords="492,596,681,624" href="../EA11/EA3810.htm" target="_self">
+<area shape="rect" coords="614,438,766,508" href="../EA11/EA3804.htm" target="_self">
+<area shape="rect" coords="805,407,937,464" href="../EA11/EA3811.htm" target="_self">
+<area shape="rect" coords="651,268,757,338" href="../EA4/EA3623.htm" target="_self">
+<area shape="rect" coords="397,376,523,423" href="EA3751.htm" target="_self">
+<area shape="rect" coords="798,153,959,212" href="../../EA11/EA4/EA6832.htm" target="_self">
+<area shape="rect" coords="464,169,621,228" href="../../EA11/EA4/EA6829.htm" target="_self">
+<area shape="rect" coords="276,242,391,313" href="../../EA11/EA4/EA6833.htm" target="_self">
+<area shape="rect" coords="732,5,956,88" href="../../EA11/EA4/EA6824.htm" target="_self">
+<area shape="rect" coords="355,28,579,155" href="../../EA11/EA4/EA6831.htm" target="_self">
+<area shape="rect" coords="39,69,208,184" href="../../EA11/EA4/EA6830.htm" target="_self">
+<area shape="rect" coords="189,509,362,632" href="../../EA11/EA4/EA6825.htm" target="_self">
+<area shape="rect" coords="10,499,158,551" href="../../EA11/EA4/EA6826.htm" target="_self">
+<area shape="rect" coords="111,381,208,440" href="../../EA11/EA4/EA6828.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure BPB.02 - Business Partner Bill diagram</div>
+	<div class="ObjectDetailsNotes">The PartyBillllingSpecification describes the detailed structure of the business partner&#8217;s bill. It describes which AppliedPartyBillingRates should be included into the bill, when to initiate the bill creation and bill presentation formats. The presentation format of the bill and its aggregated AppliedPartyBillingRates are described by the PartyBillFormat. The bill may be presented via various presentation media (for example, email, web page).&lt;br/&gt;The PartyBillingCycleSpecification, as shown in the figure above, identifies when to initiate a billing cycle and various sub steps of a billing cycle. It defines a date to be shown on the bill, the date through which charges and credits previously received by the billing system will appear on the bill, the generation date and the payment due date.&lt;br/&gt;The PartyBillingCycle entity represents a particular occurrence of a billing cycle. Besides significant dates, it records who (or what) triggered the cycle. The PartyBillingCycle aggregates all PartyBillSpecs and in this way defines which bills are to be created during the represented billing cycle. &lt;br/&gt;BusinessPartnerBills can be created as a result of a cycle run or as a result of other events such as internal request or account close. The bills which are created as a result of a cycle run are described by the entity OnCyclePartyBill (which is a subclass of PartyBill) which includes a mandatory association to the PartyBillingCycle that triggered the cycle run. Bills which are generated as a result of a different event are represented by the entity OffCyclePartyBill.&lt;br/&gt;The BusinessPartnerBill entity is used to model a bill (an invoice). It represents a total amount due by the company for all products during the billing period and all significant dates (i.e. billDate, chargeDate, creditDate, mailingDate and paymentDueDate). The structure of the bill and its presentation formats are described by the PartyBillSpec. OnCyclePartyBill is generated during the PartyBillingCycle and is associated with a customer account. The BusinessPartnerBill aggregates FinancialCharges and displays AppliedPartyBillingRates.&lt;br/&gt;Depending on the existing FrameworkAgreement or ImplementationAgreement established between the CSP and the Business Partner, BusinessPartnerBill can correspond to either:&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;an estimation of the bill that will be received from the BusinessPartner,&lt;/li&gt;&lt;li&gt;a real bill generated by the CSP on behalf of the Business Partner (if the Business Partner agreed that its bills would be generated by the CSP), or&lt;/li&gt;&lt;li&gt;a bill received from the Business Partner.&lt;/li&gt;&lt;/ul&gt;&lt;p/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">2/19/2026 10:21:08 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/16/2026 6:58:22 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{08AC0416-712E-4dd2-96F4-60E56BA14F53}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure SE.07 - Security Event Types</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure SE.07 - Security Event Types </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA3821.htm">Enterprise Domain</a> / <a href="../EA3945.htm">Enterprise Risk ABE</a> / <a href="EA4090.htm">Enterprise Security ABE</a> / <a href="EA4046.htm">Figure SE.07 - Security Event Types</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA4104.htm">Security Entity ABE</a></li>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA4112.htm">Security Event ABE</a></li>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA4129.htm">Security Incident ABE</a></li>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA4142.htm">Security Threat ABE</a></li>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA4176.htm">Security Vulnerability ABE</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4028.htm">Figure A – Security Management Processes and States (Level 0)</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4030.htm">Figure B – Illustration from NSA “Network Defense Data Model, An Overview and Implementation Guide” </a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4032.htm">Figure SE.00 - Security Overview</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4034.htm">Figure SE.01 - Security Entity</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4036.htm">Figure SE.02 - Security Entity CPE Relationships</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4038.htm">Figure SE.03 - Security Event - Basic Entities</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4040.htm">Figure SE.04 - Security Event Specification</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4042.htm">Figure SE.05 - Security Event Specification Characteristics</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4044.htm">Figure SE.06 - Security Event Characteristic Value</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4046.htm">Figure SE.07 - Security Event Types</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4048.htm">Figure SE.08 - Security Threat Basic Entities</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4050.htm">Figure SE.09 - Security Threat Technique</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4052.htm">Figure SE.10- Security Threat Technique Specification</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4054.htm">Figure SE.11 - Security Threat Tool</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4056.htm">Figure SE.12 - Security Threat Tool Specification</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4058.htm">Figure SE.13 - Security Threat Actor</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4060.htm">Figure SE.14 - Security Threat Indicator</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4062.htm">Figure SE.15 - Security Threat Indicator Specification</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4064.htm">Figure SE.16 - Security Vulnerability</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4066.htm">Figure SE.17 - Security Vulnerability Association With Other Business Entities</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4068.htm">Figure SE.17a - Security Vulnerability Category Types</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4070.htm">Figure SE.17a-I01 - Security Vulnerability Category Types Example Data</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4072.htm">Figure SE.17b - Security Vulnerability Scoring Definition</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4074.htm">Figure SE.17b-I01 - Security Vulnerability Scoring Definition Example Data</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4076.htm">Figure SE.17c - Security Vulnerability Metrics</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4078.htm">Figure SE.17c-I01 - Security Vulnerability Metrics Example Data</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4080.htm">Figure SE.17d - Security Vulnerability Score</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4082.htm">Figure SE.17e - Security Vulnerability Score Algorithm</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA4084.htm">Figure SE.17e-I01 - Security Vulnerability Score Algorithm Example Data</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4086.htm">Figure SE.18 - Security Incident</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA4088.htm">Figure SE.19 - Security Incident Assessment</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4047.png" usemap="#EA4047" border="0" />
+
+<MAP NAME="EA4047">
+<area shape="rect" coords="765,461,897,496" href="./EA2/EA4125.htm" target="_self">
+<area shape="rect" coords="694,278,859,359" href="./EA2/EA4126.htm" target="_self">
+<area shape="rect" coords="461,278,593,306" href="./EA2/EA4118.htm" target="_self">
+<area shape="rect" coords="512,489,669,550" href="./EA2/EA4122.htm" target="_self">
+<area shape="rect" coords="586,169,748,254" href="./EA2/EA4119.htm" target="_self">
+<area shape="rect" coords="334,393,511,445" href="./EA2/EA4117.htm" target="_self">
+<area shape="rect" coords="356,183,488,249" href="./EA2/EA4116.htm" target="_self">
+<area shape="rect" coords="212,485,309,516" href="../../../EA7/EA3/EA3/EA1/EA2948.htm" target="_self">
+<area shape="rect" coords="199,278,357,337" href="./EA2/EA4115.htm" target="_self">
+<area shape="rect" coords="80,195,248,258" href="./EA2/EA4114.htm" target="_self">
+<area shape="rect" coords="10,278,174,323" href="./EA2/EA4113.htm" target="_self">
+<area shape="rect" coords="329,6,516,87" href="./EA2/EA4120.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure SE.07 - Security Event Types diagram</div>
+	<div class="ObjectDetailsNotes">Several event types are defined, primarily as placeholders, pending development of better standards and guidance on how the data elements they may contain are defined.&#160;&#160;&lt;br/&gt;&lt;b&gt;Anomaly Event &lt;/b&gt;&lt;br/&gt;The Anomaly Event type is one of these types.&#160;&#160;The elements that are used to extend the base event type for anomalies consist of a text field to describe the anomaly and a text field to contain log data.&lt;br/&gt;&lt;b&gt;Network Access Control (NAC)&lt;/b&gt;&lt;br/&gt;Network Access Control (NAC) events are generated whenever new devices and/or users attempt to gain access to a network.&#160;&#160;The NAC event record will record the name of the network where access was attempted, the access decision (permit/deny), IP and MAC address of the device/user, and the name provided on the credential that was used to gain access &#8211; X.509 subject name, MAC address, or another name.&#160;&#160;Network access may be granted on the basis of either device or user credentials depending on the local security policy.&lt;br/&gt;&lt;b&gt;Network Address Translation (NAT) &lt;/b&gt;&lt;br/&gt;Network Address Translation (NAT) events are recorded so that network defenders can discover the true originating IP address and port number of a device, which has sent information through a firewall proxy or another type of proxying device, which changes the internal source IP address.&#160;&#160;The NAT event will record the internal source IP address and port number, the IP address and port number it was translated to, as well as the external destination IP address and port number.&lt;br/&gt;&lt;b&gt;Signature &lt;/b&gt;&lt;br/&gt;Signature events are the most mature of the event model.&#160;&#160;The signature event model is composed to meet the reporting requirement of signature-based applications, to include IDSs, IPSs, antivirus applications, anti-spyware applications, and any other sensing technology that is signature based.&#160;&#160;Core signature event information includes data the sensor collected, including the total amount of packets collected and the total bytes of data collected.&lt;br/&gt;&lt;b&gt;Network Flow&lt;/b&gt;&lt;br/&gt;The Network Flow event type directly mirrors a network flow as transmitted by the Internet Protocol Flow Information eXport (IPFIX) standard.&#160;&#160;A net flow is a summary set of metadata about a one-way portion of a network session.&#160;&#160;A net flow will not provide any layer 7 information about the data that was transmitted but will instead summarize information about where the transaction originated, where it terminated, how long it lasted, how many bytes were passed, and what ports and protocols were used.&#160;&#160;These flows, while not exclusively security events, do aid attack analysis by highlighting traffic trends that is abnormal to normal business and could indicate a variety of security incidents.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/31/2024 7:04:10 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{B934705C-90A2-4158-A2DC-1DED73F42243}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,195 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>[PatternD-01] Pattern ABEs Level 1</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> [PatternD-01] Pattern ABEs Level 1 </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA432.htm">Information Framework</a> / <a href="../EA963.htm">Business Entity</a> / <a href="EA4267.htm">Patterns Domain</a> / <a href="EA4261.htm">[PatternD-01] Pattern ABEs Level 1</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="EA4268.htm">Rule</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA1/EA4303.htm">Base Types ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA2/EA4502.htm">Root Business Entities ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA4672.htm">Account ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA4/EA4711.htm">Business Interaction ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA5/EA4808.htm">Agreement ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA6/EA4913.htm">Capacity ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA7/EA4935.htm">Catalog ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA8/EA4972.htm">Configuration and Profiling ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA9/EA5100.htm">Metric ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA10/EA5272.htm">Performance ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA5424.htm">Policy ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA12/EA5631.htm">Project ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA13/EA5804.htm">Test ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA14/EA5838.htm">Usage ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA15/EA5916.htm">Segmentation ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA16/EA5963.htm">Anomaly ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA17/EA6069.htm">Intent ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA18/EA6095.htm">Closed Loop ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA19/EA6258.htm">Goal ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA20/EA6296.htm">Workflow ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA21/EA6326.htm">Maturity Model ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA22/EA6415.htm">Topology ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA23/EA6466.htm">Cost ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="EA4292.htm">Trouble or Problem ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA24/EA6521.htm">Trouble Ticket ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="EA4294.htm">Event ABE</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA4261.htm">[PatternD-01] Pattern ABEs Level 1</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA4263.htm">[PatternD-02] Pattern ABEs Level 1 & 2</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="EA4265.htm">Common Kanban</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4262.png" usemap="#EA4262" border="0" />
+
+<MAP NAME="EA4262">
+<area shape="rect" coords="462,422,592,502" href="./EA23/EA6450.htm" target="_self">
+<area shape="rect" coords="316,422,446,502" href="./EA21/EA6324.htm" target="_self">
+<area shape="rect" coords="608,327,738,407" href="./EA16/EA5933.htm" target="_self">
+<area shape="rect" coords="608,232,738,312" href="./EA15/EA5898.htm" target="_self">
+<area shape="rect" coords="170,327,300,407" href="./EA18/EA6085.htm" target="_self">
+<area shape="rect" coords="462,327,592,407" href="./EA20/EA6288.htm" target="_self">
+<area shape="rect" coords="316,327,446,407" href="./EA19/EA6252.htm" target="_self">
+<area shape="rect" coords="24,327,154,407" href="./EA17/EA6061.htm" target="_self">
+<area shape="rect" coords="316,42,446,122" href="./EA3/EA4670.htm" target="_self">
+<area shape="rect" coords="314,517,444,597" href="./EA24/EA6519.htm" target="_self">
+<area shape="rect" coords="168,517,298,597" href="EA4294.htm" target="_self">
+<area shape="rect" coords="316,232,446,312" href="./EA13/EA5796.htm" target="_self">
+<area shape="rect" coords="462,42,592,122" href="./EA4/EA4679.htm" target="_self">
+<area shape="rect" coords="462,137,592,217" href="./EA9/EA5026.htm" target="_self">
+<area shape="rect" coords="24,232,154,312" href="./EA11/EA5352.htm" target="_self">
+<area shape="rect" coords="170,232,300,312" href="./EA12/EA5583.htm" target="_self">
+<area shape="rect" coords="462,232,592,312" href="./EA14/EA5812.htm" target="_self">
+<area shape="rect" coords="24,137,154,217" href="./EA6/EA4891.htm" target="_self">
+<area shape="rect" coords="24,42,154,122" href="./EA1/EA4295.htm" target="_self">
+<area shape="rect" coords="316,137,446,217" href="./EA8/EA4956.htm" target="_self">
+<area shape="rect" coords="462,517,592,597" href="EA4292.htm" target="_self">
+<area shape="rect" coords="608,137,738,217" href="./EA10/EA5236.htm" target="_self">
+<area shape="rect" coords="170,137,300,217" href="./EA7/EA4923.htm" target="_self">
+<area shape="rect" coords="170,42,300,122" href="./EA2/EA4336.htm" target="_self">
+<area shape="rect" coords="608,42,738,122" href="./EA5/EA4748.htm" target="_self">
+<area shape="rect" coords="10,10,748,613" href="EA4261.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">[PatternD-01] Pattern ABEs Level 1 diagram</div>
+	<div class="ObjectDetailsNotes">The diagram below lists the Pattern Domain&#39;s ABEs.&#160;&#160;&lt;br/&gt;&lt;b&gt;Base Types ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Base Types ABE contains entities used for defining complex types of attributes like money or a date range.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Root Business Entities ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Root Business Entities ABE contains a set of common business entities that collectively serve as the foundation of the Information Framework. This set of abstract superclasses and associations provide a basis for entities in other domains of the SID Framework as well as entity interrelationships, providing greater overall coherence to the Information Framework.&lt;/li&gt;&lt;li&gt;In addition, this ABE contains some Basic Patterns such as Entity / Entity Specification, Entity / Entity Role and Characteristic Specification / Characteristic Value.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Account ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Account ABE contains all entities needed for specifying basic attributes and relationships that describe an account.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Business Interaction ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Business Interaction ABE represents an arrangement, contract, or communication between an enterprise and one or more other entities such as individuals and organizations (or parts of organizations). Business Interactions take on the form of requests, responses, and notifications.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Agreement ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;An Agreement represents a contract or arrangement, either written or verbal and sometimes enforceable by law, such as a service level agreement or a customer price agreement. An agreement involves a number of other business entities, such as products, services, and resources and/or their specifications.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Capacity ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Capacity ABE describes a pattern for specifying capacity and capacity demand from an Entity. This pattern is used for Products, Services, and Resources.&lt;/li&gt;&lt;li&gt;Capacity is the ability to provide some capability.&#160;&#160;For example, one measure of network capacity is the ability of a network to provide a certain amount of bandwidth during the month of May.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Catalog ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Catalog ABE is a pattern that represents common Catalog Specification and Catalog entities, attributes, and associations shared (inherited) by components of the Entity, Federated, Product, Service, and Resource Catalog ABEs.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Configuration and Profiling ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Configuration and Profiling ABE is a pattern that represents the specification of the different possible configurations of an Entity as well as the Entity Configurations instantiated for an Entity.&lt;/li&gt;&lt;li&gt;This pattern provides a flexible dynamic basis for the configuration of products, services, and resources, as well as the interrelationships between these entities.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Cost ABE&lt;/b&gt; &lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Cost ABE represents a set of information that captures the expense needed to be spent by the service provider to acquire, execute, produce, activate, operate or qualify any entity (project, service, product, resource etc). It encompasses the amount of money needed in various aspects of a telco&#39;s business processes&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Metric ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Metric ABE specifies measurements definitions including units and values and how the values are determined.&lt;/li&gt;&lt;li&gt;It also includes thresholds used to evaluate the metric and the consequences of violating the thresholds. It also contains the results of measurements.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Performance ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Performance ABE is a pattern that represents a measure of the manner in which a Product and/or Service and/or Resource is functioning.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Policy ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Policy ABE represents specification of Policy (i.e. set of Policy Rules) as well as Policy Entities. It also carries information needed for managing Policies and tracking Policy application.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Project ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Project ABE represents the tools used by project managers to ensure that enterprise objectives of quality, cost and time are achieved by planning and scheduling work. It uses common industry definitions of Project, Work Breakdown Structure and Activity to provide support to project managers.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Test ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Test ABE carries all information specifying Test and the Test results. The Test ABE corresponds to a pattern that can be applied in several Domains such as Service Test ABE in the Service Domain.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Usage ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Usage ABE contains all the Entities to define Usages types specifying a type of employment of an Entity and track their records.&#160;&#160;The Usage ABE pattern&#160;&#160;can be applied in several Domains such as Product Usage ABE in the Product Domain. For example, Product Usage Specification enables describing different types of usages enabled by a type of Product such as SMS, MMS, Voice call... enabled by a Mobile Line Product Specification.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Segmentation ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Segmentation ABE contains all entities used for specifying rules to divide a large set of Entities instances into subsets according to criteria. These subsets are called segments.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Intent ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Intent ABE contains the entities needed for specifying basic attributes and relationships that describe an Intent.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Closed Loop ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;The Closed Loop ABE describes a &quot;management framework&quot; in which current outcomes are used to improve future outcomes in order to achieve specified goals. The management framework includes the feedforward workflow and a feedback workflow, where the feedforward is a control loop meant to continually optimize and improve&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Goal ABE (Preliminary)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Goal ABE represents a set of information that captures the definition of a goal or target for a process (task/activity/workflow/etc.) to reach or achieve.&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Workflow ABE &lt;/b&gt;&lt;/font&gt;&lt;b&gt;(Preliminary)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;A Workflow represents a set of business activities orchestrated together based on a set of goals/objectives and specific partyRoles that collectively through them a piece of work passes from initiation to completion. A workflow ties business activities together in sequence to enable realize specified objectives.&lt;/li&gt;&lt;li&gt;The Workflow ABE contains all information enabling the definition of Workflow Specifications and Workflows.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Anomaly ABE&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Anomaly ABE represents any unusual or unexpected event, observation, pattern, or item that is significantly different from the norm that an enterprise wishes to detect, analyze, assess and mitigate within an autonomous environment.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Topology ABE (Preliminary)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Topology ABE enables specifying Graphs and their instantiation.&lt;/li&gt;&lt;li&gt;Graphs are mathematical structures used to model pairwise relations between objects. A graph in this context is made up of Vertices (also called nodes or points) which are connected by Edges (also called arcs, links or lines) [ ref graph theory - Wikipedia ].&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Maturity Model (Preliminary)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Maturity Model ABE is the focus of all maturity models, maturity model levels, model assessment structure, and the embodiment of the maturity models capabilities for the topic of capability maturity.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Event ABE (not fully developed)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Event ABE contains entities that are used to represent events, their occurrence and their recording within systems.&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Trouble Ticket ABE (not fully developed)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Trouble Ticket ABE represents a record used for reporting and managing the resolution of Trouble or Problem..&lt;/li&gt;&lt;/ul&gt;<br />&lt;b&gt;Trouble or Problem ABE (not fully developed)&lt;/b&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;Trouble or Problem ABE collects all information describing a problem that can be shared between several PartyRoles such as the service provider and the customer. Trouble or Problem is an indication that an entity (such as Resource, Service or Product) is no longer functioning according to the expected SLA.&lt;/li&gt;&lt;/ul&gt;&lt;p/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">1/30/2023 4:46:45 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/16/2025 1:13:45 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{44F078BC-0313-4514-BF0A-A5936FA5503C}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

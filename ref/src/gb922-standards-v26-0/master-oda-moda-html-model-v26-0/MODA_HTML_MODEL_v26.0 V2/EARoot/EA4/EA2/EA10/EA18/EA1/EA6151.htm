@@ -1,0 +1,210 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Business Rule Reconciliation with Policy </title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Business Rule Reconciliation with Policy  </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA4267.htm">Patterns Domain</a> / <a href="../EA6095.htm">Closed Loop ABE</a> / <a href="EA6173.htm">Business Rule ABE</a> / <a href="EA6151.htm">Business Rule Reconciliation with Policy </a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/4.png" alt="Package"/> <a href="EA6203.htm">BusinessRule Example Elements</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6151.htm">Business Rule Reconciliation with Policy </a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6153.htm">Figure BR.01 - Basic Business Rule</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6155.htm">Figure BR.02 - Business Rule High Level Entity Model</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6157.htm">Figure BR.03 - Business Rule Action </a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6159.htm">Figure BR.04 - Business Rule Condition</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6161.htm">Figure BR.05 - Business Rule Condition Constraint</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6163.htm">Figure BR.06 - Business Rule Trigger Event</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6165.htm">Figure BR.07 - Detailed Business Rule</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA6167.htm">Figure BR.08 - Types of Business Rules</a></li>
+<li><img src="../../../../../../images/183.png" alt="Diagram"/> <a href="EA6169.htm">Figure BR.09 - Business Rule Management Lifecycle</a></li>
+<li><img src="../../../../../../images/177.png" alt="Diagram"/> <a href="EA6171.htm">Figure BR.10 - Business Rule Example</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6201.htm">ActivityBusinessRule</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6202.htm">BusinessRule</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6204.htm">BusinessRuleAction</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6205.htm">BusinessRuleActionSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6206.htm">BusinessRuleActionsUnitType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6207.htm">BusinessRuleArea</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6208.htm">BusinessRuleCondition</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6209.htm">BusinessRuleConditionConstraint</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6210.htm">BusinessRuleConditionConstraintSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6211.htm">BusinessRuleConditionConstraintType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6212.htm">BusinessRuleConditionGroup</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6213.htm">BusinessRuleConditionSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6214.htm">BusinessRuleConditionSpecificationRelationship</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6215.htm">BusinessRuleGroup</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6216.htm">BusinessRuleManagement</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6217.htm">BusinessRuleManagementSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6218.htm">BusinessRuleManagementSpecificationGroup</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6219.htm">BusinessRuleManagementSpecificationRelationship</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6220.htm">BusinessRulePartyRole</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6221.htm">BusinessRuleSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6222.htm">BusinessRuleSpecificationRelationship</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6223.htm">BusinessRuleSpecificationRelationshipCharacteristics</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6224.htm">BusinessRuleTriggerEvent</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6225.htm">BusinessRuleTriggerEventSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6226.htm">BusinessRuleTriggerEventSpecificationType </a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6227.htm">BusinessRuleTriggerEventSpecificationUnit</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6228.htm">BusinessRuleTriggerEventSpecificationWindow</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6229.htm">BusinessRuleType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6230.htm">ClosedLoopBusinessRule</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6231.htm">PolicyBusinessRule</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6232.htm">ProcessType</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA6233.htm">WorkflowBusinessRule</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA6152.png" usemap="#EA6152" border="0" />
+
+<MAP NAME="EA6152">
+<area shape="rect" coords="231,419,321,489" href="../../EA11/EA3/EA5500.htm" target="_self">
+<area shape="rect" coords="538,69,628,139" href="../../EA11/EA2/EA5490.htm" target="_self">
+<area shape="rect" coords="901,411,980,443" href="../../EA11/EA5/EA4/EA5545.htm" target="_self">
+<area shape="rect" coords="920,463,1010,507" href="../../EA11/EA5/EA5/EA5555.htm" target="_self">
+<area shape="rect" coords="901,328,1032,362" href="../../EA11/EA5/EA6/EA5577.htm" target="_self">
+<area shape="rect" coords="27,600,191,670" href="EA6225.htm" target="_self">
+<area shape="rect" coords="10,730,207,800" href="EA6228.htm" target="_self">
+<area shape="rect" coords="911,742,1001,812" href="EA6208.htm" target="_self">
+<area shape="rect" coords="1101,831,1228,891" href="EA6206.htm" target="_self">
+<area shape="rect" coords="267,870,389,927" href="EA6215.htm" target="_self">
+<area shape="rect" coords="555,871,677,925" href="EA6220.htm" target="_self">
+<area shape="rect" coords="1019,591,1128,650" href="EA6204.htm" target="_self">
+<area shape="rect" coords="852,902,991,954" href="EA6209.htm" target="_self">
+<area shape="rect" coords="94,489,216,541" href="EA6224.htm" target="_self">
+<area shape="rect" coords="186,328,301,383" href="EA6178.htm" target="_self">
+<area shape="rect" coords="1009,259,1138,316" href="../../EA11/EA5/EA1/EA5519.htm" target="_self">
+<area shape="rect" coords="740,69,849,161" href="../../EA11/EA2/EA5483.htm" target="_self">
+<area shape="rect" coords="290,62,405,137" href="../../EA11/EA2/EA5489.htm" target="_self">
+<area shape="rect" coords="44,59,196,117" href="../../EA11/EA5/EA3/EA5539.htm" target="_self">
+<area shape="rect" coords="275,261,421,309" href="../../EA11/EA2/EA5488.htm" target="_self">
+<area shape="rect" coords="798,266,953,302" href="../../EA11/EA5/EA1/EA5520.htm" target="_self">
+<area shape="rect" coords="665,424,815,475" href="../../EA11/EA5/EA4/EA5546.htm" target="_self">
+<area shape="rect" coords="386,424,554,503" href="../../EA11/EA5/EA2/EA5529.htm" target="_self">
+<area shape="rect" coords="44,411,172,452" href="../../EA11/EA5/EA3/EA5538.htm" target="_self">
+<area shape="rect" coords="482,261,615,314" href="../../EA11/EA5/EA2/EA5528.htm" target="_self">
+<area shape="rect" coords="31,257,186,323" href="../../EA11/EA5/EA3/EA5537.htm" target="_self">
+<area shape="rect" coords="267,742,426,787" href="EA6221.htm" target="_self">
+<area shape="rect" coords="581,690,740,791" href="EA6202.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Business Rule Reconciliation with Policy  diagram</div>
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">11/16/2023 6:36:44 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/23/2025 3:12:10 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">2.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{E1BEFC45-C474-46a2-958D-CEBE46D976BF}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

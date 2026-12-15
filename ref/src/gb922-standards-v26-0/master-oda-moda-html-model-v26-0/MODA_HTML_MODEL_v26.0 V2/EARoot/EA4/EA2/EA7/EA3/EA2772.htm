@@ -1,0 +1,209 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure LR.64 - Interaction between PartyRole and LogicalResource</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure LR.64 - Interaction between PartyRole and LogicalResource </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA2836.htm">Resource ABE</a> / <a href="EA2772.htm">Figure LR.64 - Interaction between PartyRole and LogicalResource</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2861.htm">Compound Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2884.htm">Computing and Software Addendum Figures</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2928.htm">Logical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA3159.htm">Physical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA3262.htm">TIP Resource ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2740.htm">Figure LR.04 - Resource specialization and inheritance</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2742.htm">Figure LR.05 - Relationship between Resource and Product</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2744.htm">Figure LR.06 - Concept of CustomerFacingServices vs. ResourceFacingServices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2746.htm">Figure LR.07 - Relationship between Product, Service and Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2748.htm">Figure LR.08 - Principal Subclasses of LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2750.htm">Figure LR.14 - A Simple (but Bad) Approach to Modeling Types of Devices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2752.htm">Figure LR.15 - Using Roles to Represent Device Functionality</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2754.htm">Figure LR.16 - ResourceRole – A Starting Point</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2756.htm">Figure LR.16-I01 - Illustration – A Simple 2547bis MPLS VPN</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2758.htm">Figure LR.16a - Different Types of ResourceRoles (OLD LR50)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2760.htm">Figure LR.17 - Managing ResourceRoles Using PartyRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2762.htm">Figure LR.29 - Overview of the Top-Level Protocol Classes</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2764.htm">Figure LR.30 - Protocol Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2766.htm">Figure LR.31 - CompoundResource, ResourceCollection, and ResourceElement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2768.htm">Figure LR.32 - Example Instance Implementation of a CompoundResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2770.htm">Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2772.htm">Figure LR.64 - Interaction between PartyRole and LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2774.htm">Figure LR.66 - Interaction between Resource and Place</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2776.htm">Figure PR.02 - (PR.04, PR.05) - Different Aspects of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2778.htm">Figure PR.03 - Relating the Physical and Logical Aspects of a Device to Each Other</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2780.htm">Figure PR.04 - The Makeup of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2782.htm">Figure PR.05 - The Concept of “Holding” Hardware - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2784.htm">Figure PR.06 - Our Simple Example Router - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2786.htm">Figure PR.09 -The Concept of a DeviceRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2788.htm">Figure PR.10 - Attributes of a PhysicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2790.htm">Figure PR.11 - The Relationship Between PhysicalResource and PhysicalResourceSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2792.htm">Figure PR.12 - Specifying the PhysicalDevice and Hardware Classes in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2794.htm">Figure PR.13 - Hardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2796.htm">Figure PR.14 - PhysicalConnector</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2798.htm">Figure PR.15 - ManagedHardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2800.htm">Figure PR.16 - PhysicalPort in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2802.htm">Figure PR.17 - PhysicalContainer in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2804.htm">Figure PR.18 - PhysicalDeviceRole and HardwareRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2806.htm">Figure PR.19 - Examples of PhysicalDeviceRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2808.htm">Figure PR.20 - Specifying Different Types of EquipmentHolders</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2810.htm">Figure PR.21 - HolderAtomic in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2812.htm">Figure PR.22 - HolderComposite in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2814.htm">Figure PR.23 - AdapterRoles and HolderRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2816.htm">Figure PR.24 - Equipment in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2818.htm">Figure PR.25 - Relating PhysicalPorts to Cards and Chassis</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2820.htm">Figure PR.26 - Types of Cards</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2822.htm">Figure PR.27 - Exemplary Subclasses of AuxiliaryComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2824.htm">Figure PR.28 - Example Subclasses of PhysicalComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2826.htm">Figure PR.29 - Overview of Party and PartyRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2828.htm">Figure PR.30 - Representing Administering and Owning a Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2830.htm">Figure PR.31 - Representing the Physical Location of Physical Objects</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2832.htm">Figure RF.01 -ResourceFunction and related Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2834.htm">Figure RF.02 - ResourceFunction inheritance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2848.htm">AdministerResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2849.htm">OwnsResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2850.htm">Resource</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2851.htm">ResourceCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2852.htm">ResourceRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2853.htm">ResourceRole</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2773.png" usemap="#EA2773" border="0" />
+
+<MAP NAME="EA2773">
+<area shape="rect" coords="11,21,155,71" href="../../EA6/EA4/EA2296.htm" target="_self">
+<area shape="rect" coords="15,293,170,334" href="../../EA6/EA4/EA2297.htm" target="_self">
+<area shape="rect" coords="591,65,746,115" href="EA2849.htm" target="_self">
+<area shape="rect" coords="575,306,730,356" href="EA2848.htm" target="_self">
+<area shape="rect" coords="170,215,279,258" href="../../EA11/EA1/EA6648.htm" target="_self">
+<area shape="rect" coords="58,145,147,186" href="../../EA6/EA4/EA2298.htm" target="_self">
+<area shape="rect" coords="451,215,557,258" href="EA2850.htm" target="_self">
+<area shape="rect" coords="570,424,737,483" href="../../EA10/EA11/EA4/EA5506.htm" target="_self">
+<area shape="rect" coords="348,10,509,86" href="../../EA10/EA11/EA4/EA5507.htm" target="_self">
+<area shape="rect" coords="326,371,414,409" href="../EA1/EA2497.htm" target="_self">
+<area shape="rect" coords="150,371,306,409" href="../../EA11/EA1/EA8/EA6727.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure LR.64 - Interaction between PartyRole and LogicalResource diagram</div>
+	<div class="ObjectDetailsNotes">A PartyRole defines the function that a Party takes on. PartyRoles can represent the ability to manage, configure, use, and perform other types of interactions with LogicalResources. A simple starting model is shown in Figure below. One can see that the Service and Resource management methods are symmetrical.&lt;br/&gt;The OwnsResource association defines the set of Resources (PhysicalResources and/or LogicalResources) that a particular PartyRole owns. Note that this is a very different relationship than the AdministersResource association. The OwnsResource association defines the PartyRole that is the owner of the Resource. Here, &#8220;owner&#8221; is the person or group that is responsible (e.g., organizational, financial, and so forth) for the Resource. Note that the cardinality of the OwnsResource association on the PartyRole side is 1 &#8211; this means that a Resource MUST have at least one PartyRole to manage it. Furthermore, the cardinality of this association on the Resource side is 0..n, which ensures that a PartyRole doesn&#8217;t have to own a Resource.&lt;br/&gt;The AdministersResource association defines the set of Resources (PhysicalResources and/or LogicalResources) that a particular Party, playing the role of ValueNetworkRole, administers. From a business perspective, the Owner has to either appoint or give permission to the Administrator to administer the Resource that is owned. This is done using the GrantsServiceAdminRights association. Note that a ValueNetworkRole, not just a PartyRole, is required to administer the Service. This is because a ValueNetworkRole possesses additional skills that a PartyRole doesn&#8217;t necessarily have. &lt;br/&gt;The GrantsResourceAdminRights association defines which ValueNetworkRoles are allowed to administer a particular owned Resource. Different ValueNetworkRoles will in general have different administration rights for the same Resource. For example, different types of Administrators will in general each have the ability to make more changes than different types of Technicians.&lt;br/&gt;Policies can be defined for controlling the specific rights of administering a Resource. This is the function of the ResourceManagementPolicy class. Since this is the business view of this relationship, only a simple single attribute is shown. &lt;br/&gt;The ResourceManagementPolicy class defines the particular policies that are used to define how different aspects of the Resource are managed and maintained. For example, assume that a Resource is made up of several different Equipment entities. One of these Equipment entities might require multiple PartyRoles to approve changes to its configuration, whereas another Equipment entity might not require any approvals to change its configuration. Since Policy also uses the composite pattern, if a set of Policies are needed, these can be aggregated into a single Policy).&lt;br/&gt;Note the power of this pattern &#8211; the ManagementPolicyForResource association, along with its ResourceManagementPolicy class, provide a generic template for defining which set of PartyRoles can perform which type of management function for which type of Resource. Figure 5LR-40 shows that Services and Resources can be managed using the same pattern, even though the contents of the classes will be different.&lt;br/&gt;There is a lot more to this model; it will be further discussed in the System View.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/3/2023 6:21:25 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{BD6F4591-7872-4d99-ABFC-D675474714ED}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

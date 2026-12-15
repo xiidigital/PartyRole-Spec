@@ -1,0 +1,240 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Product Offering Specification ABE</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Product Offering Specification ABE </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA432.htm">Information Framework</a> / <a href="../EA963.htm">Business Entity</a> / <a href="EA1536.htm">Product Domain</a> / <a href="./EA3/EA1751.htm">Product Offering Specification ABE</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA1/EA1786.htm">Pricing Logic Algorithm ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2/EA1806.htm">Product Catalog ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA3/EA1812.htm">Product Offering Price ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA4/EA1831.htm">Product Offering Price Rule ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5/EA1838.htm">Product Offering Price Tax ABE</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1675.htm">Figure Pr.05 - Product Offering - Basic Entities</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1677.htm">Figure Pr.05b - Product Spec - Product Offer Relationship</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1679.htm">Figure Pr.05c - CompositeProductOfferingSpecification Details</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1681.htm">Illustration Pr.05c - I01 - CompositeProductOfferingSpecification  Details</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1683.htm">Figure Pr.06 - Product Offering Term or Condition</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1685.htm">Figure Pr.08 - Product Offering Price</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1687.htm">Figure Pr.09 - Product Offering Price&#39;s Associations with Other Business Entities</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1689.htm">Figure Pr.10 - Product Offering Price Components</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1691.htm">Figure Pr.11 - Types of Product Offering Price Charges</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1693.htm">Figure Pr.12 - Types of Product Offering Price Alteration</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1695.htm">Figure Pr.13 - Complete Product Offer Price Model</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1697.htm">Figure Pr.14 - Product Offering Price Governed by Policy</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1699.htm">Figure Pr.15 - Policy Rule Components</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1701.htm">Figure Pr.16 - Product Offer Price Condition and Policy</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1703.htm">Figure Pr.17 - Product Offer Price Condition and Policy Statement</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1705.htm">Figure Pr.18 - Product Offer Price Action and Policy Statement</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1707.htm">Figure Pr.19 - Product Offer Price Action and Product Offering Price</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1709.htm">Figure Pr.20 - Product Price Value and Product Offering Price</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1711.htm">Figure Pr.21 - Complete Product Price Rule Model</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1713.htm">Figure Pr.21-I01 – Subscribe for a Year with Free Accessories</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1715.htm">Figure Pr.21-I02 – WLAN Subscription with Discounts</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1717.htm">Figure Pr.21-I03 - Product Price Rule Model – DSL Service and Router Rebate</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1719.htm">Figure Pr.21-I04 - Product Price Rule Model – Price Rules for Like Products</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1721.htm">Figure Pr.25 - PolicySet Association with Business Interaction</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1723.htm">Illustration Pr.25 – I01 - Pricing Logic Algorithm</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1725.htm">Illustration Pr.25 – I02 - Time and Customer Information Sensitive Algorithm</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1727.htm">Figure Pr.26 - Pricing Logic Algorithm Base Entities</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1729.htm">Figure Pr.27 - Types of PLA Spec and associations to different Spec Characteristics</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1731.htm">Figure Pr.28 - Types of Pricing Logic Algorithms and associations to different characteristic values</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1733.htm">Figure Pr.29 - Pricing Logic Algorithm full picture</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1735.htm">Figure Pr.30 - Modeling a matrix with dimensions based on PLASpec and ProductSpec Characteristics</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1737.htm">Figure Pr.31 - Modeling matrix values</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1739.htm">Figure Pr.44c - Product Spec Char Values and Product Offer</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1741.htm">Figure Tax.01 - Tax Definition</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1743.htm">Figure Tax.02 - Tax ProductOfferingPriceAlteration and ProductPriceAlteration</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1745.htm">Figure Tax.01 & Tax.02 – I01 – Tax Example</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA3/EA1747.htm">Figure Tax.03 - Tax Exemption</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA3/EA1749.htm">Figure Tax.03 – I01 – Tax Exemption Example</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1769.htm">AtomicProductOfferingSpecification</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1770.htm">CompositeProductOfferingSpecification</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1771.htm">CompositeProductOfferingSpecificationOption</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1772.htm">DistChannelProdOffer</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1773.htm">DistributionChannel</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1776.htm">ProductOfferingRelationship</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1777.htm">ProductOfferingSpecification</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA3/EA1778.htm">ProductOfferingTermOrCondition</a></li>
+<li><img src="../../../../images/82.png" alt="Artifact"/> <a href="./EA3/EA1774.htm">ImageAsset</a></li>
+<li><img src="../../../../images/82.png" alt="Artifact"/> <a href="./EA3/EA1775.htm">Pr.05c-I01</a></li>
+<li><img src="../../../../images/202.png" alt="Constraint"/> <a href="./EA3/EA1761.htm"></a></li>
+<li><img src="../../../../images/202.png" alt="Constraint"/> <a href="./EA3/EA1760.htm"></a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Product Offering Specification ABE", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">The&lt;b&gt; Product Offering Specification ABE&lt;/b&gt; describes tangible and intangible goods made available for a certain price to the market in the form of product catalogs. This ABE is also responsible for targeting market segments based on the appropriate market strategy.&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:38:26 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="../EA955.htm">SID  Map</a>, <a href="EA1532.htm">Figure [PrD-01] Product ABEs Level 1</a>, <a href="EA1534.htm">Figure [PrD-02] Product ABEs Level 1 & 2</a>, <a href="../EA957.htm">SID  Map II</a>, <a href="../EA959.htm"> SID Map III</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{F15CA013-54DF-4f6d-8CD9-0573BBCE2226}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">1/10/2022 12:01:35 PM</td>
+		</tr>
+	</table>	<div class="TableGroup" id="TableGroup">
+		<ul class="ItemTitle">
+			<li onClick="parent != null ? parent.toggleItem('TaggedVal') : toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
+		</ul>
+<div class="ObjectDetails" id="TaggedValTable">
+	<table align="center" border="0" cellspacing="0" cellpadding="0" class="ObjectDetails">
+		<tr>
+			<td width="50%" class="TableHeading">Property</td>
+			<td width="50%" class="TableHeading">Value</td>
+		</tr>
+		<tr>
+				<td width="50%" class="TableRow" valign="top">RefGUID</td>
+				<td width="50%" class="TableRow" valign="top">{7A337173-26A3-4972-8FE8-D1A0BE8694CA}</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario10957" onclick="parent.toggleDiv('detailsDIVScenario10957','DetailsImageScenario10957')" />Specification:
+						<div id="detailsDIVScenario10957" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">rsa_guid</td>
+				<td width="50%" class="TableRow" valign="top">_3E3F0EC000E93D6AAA620398</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario10958" onclick="parent.toggleDiv('detailsDIVScenario10958','DetailsImageScenario10958')" />Specification:
+						<div id="detailsDIVScenario10958" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr>
+	</table>
+</div>	</div>
+</div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,155 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure P.31 - Party Settlement Agreement</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure P.31 - Party Settlement Agreement </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA432.htm">Information Framework</a> / <a href="../../../EA963.htm">Business Entity</a> / <a href="../../EA3496.htm">Business Partner Domain</a> / <a href="../EA3626.htm">Party Revenue & Settlement ABE</a> / <a href="EA3639.htm">Party Settlement ABE</a> / <a href="EA3629.htm">Figure P.31 - Party Settlement Agreement</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA3629.htm">Figure P.31 - Party Settlement Agreement</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA3631.htm">Figure P.32 - Party Settlement Specification</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA3633.htm">Figure P.33 - Party Settlement Applied Billing Rate</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA3635.htm">Figure P.34 - Party Settlement Payment</a></li>
+<li><img src="../../../../../../images/175.png" alt="Diagram"/> <a href="EA3637.htm">Figure P.35 - Party Settlement Full Diagram</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3640.htm">PartySettlement</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3641.htm">PartySettlementPayment</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3642.htm">PartySettlementRelationship</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3643.htm">PartySettlementRole</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3644.htm">PartySettlementSpecification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3645.htm">PartySettlementSpecRelationship</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA3646.htm">PartySettlementSpecVersion</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3630.png" usemap="#EA3630" border="0" />
+
+<MAP NAME="EA3630">
+<area shape="rect" coords="380,214,495,298" href="../../../EA11/EA1/EA6648.htm" target="_self">
+<area shape="rect" coords="10,214,175,277" href="EA3643.htm" target="_self">
+<area shape="rect" coords="375,13,514,145" href="../../../EA10/EA5/EA4827.htm" target="_self">
+<area shape="rect" coords="10,13,148,100" href="EA3640.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure P.31 - Party Settlement Agreement diagram</div>
+	<div class="ObjectDetailsNotes">Party Settlement ABE deals with an enterprise&#8217;s settlements with other parties. A PartySettlement is a monetary value that will be paid to a party by the enterprise or a party will pay to the enterprise as a result of the usage/recurring fee of a product/service/resource provided. PartySettlement is managed by agreements and can be created between an enterprise and other MVNOs, dealers, retailers, content providers, etc. A service provider&#8217;s dealer earns commissions for handling customer business interactions such as new sale or upsell. A mobile service provider pays the settlement amount to its roaming partner when one of its customers connects the roaming partner&#8217;s line. A party can play a role of customer and a partner at the same time or it can be only a partner.&lt;br/&gt;As another example, Amazon offers a Thermo-Kitty Heated cat bed on behalf of other vendors.&lt;br/&gt;Two offers are proposed in this way by Amazon.&lt;br/&gt;The first offer is Quidsi&#8217;s offer for which Quidsi is the provider and has delegated several processes to Amazon (order handling, fulfillment, collecting payment..). The price for this offer is $44.79.&lt;br/&gt;The second offer is GlobalPets&#8217; offer for which GlobalPets is the provider and has delegated only the order handling to Amazon. The price for this offer is $48.&lt;br/&gt;Amazon has different agreements with Quidsi and GlobalPets and will earn predefined settlement amount for selling each offer. &lt;br/&gt;Quidsi and GlobalPets can also be a customer of Amazon.&lt;br/&gt;For Party Settlements between Quidsi and Amazon or between GlobalPets and Amazon, the entity PartySettlement is calculated according to the rules, limits, amounts, and policies defined in the agreement drawn up between the enterprise and other parties.&lt;br/&gt;PartySettlementRole captures all the roles that are included like settlement payment responsible and for example, the role of parties responsible for a) calculating or b) forwarding settlements, etc.&lt;br/&gt;The following figure shows the PartySettlement Agreement model.&lt;br/&gt;&lt;i&gt;Party Settlement ABE is still preliminary&lt;/i&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">7/10/2025 11:22:03 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{CAC65C2E-CB4A-4918-A230-A924BCB40C7C}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Sales Opportunity Life Cycle</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Sales Opportunity Life Cycle </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA1158.htm">Sales Domain</a> / <a href="EA1178.htm">Sales Lead and Opportunity ABE</a> / <a href="EA1172.htm">Sales Opportunity Life Cycle</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA1190.htm">Sales Opportunity ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA1213.htm">Sales Lead ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA1183.htm">Example Elements</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1168.htm">Figure SLO.01 - SalesLead Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1170.htm">Figure SLO.02 - SalesOpportunity Overview</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA1172.htm">Sales Opportunity Life Cycle</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA1174.htm">Figure SLO.03 - SalesQuote Overview </a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA1176.htm">Figure SLO.04 - Sales Lead and Opportunity Example</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA1173.png" usemap="#EA1173" border="0" />
+
+<MAP NAME="EA1173">
+<area shape="rect" coords="10,123,447,527" href="./EA1/EA1188.htm" target="_self">
+<area shape="rect" coords="53,41,73,61" href="./EA1/EA1198.htm" target="_self">
+<area shape="rect" coords="844,10,864,30" href="./EA1/EA1197.htm" target="_self">
+<area shape="rect" coords="581,106,1165,512" href="./EA1/EA1184.htm" target="_self">
+<area shape="rect" coords="293,25,390,77" href="./EA1/EA1199.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Sales Opportunity Life Cycle diagram</div>
+	<div class="ObjectDetailsNotes">&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;b&gt;New&lt;/b&gt; : When a SalesLead is closed and converted, it becomes the default status of a SalesOpportunity.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Active &lt;/b&gt;: When the opportunity has been progressed and work has been carried out on the Sales Opportunity. This can be further placed in the sub -status placed in the example below but not limited to the same&lt;/li&gt;&lt;li&gt;&lt;b&gt;Qualified &lt;/b&gt;: When the opportunity has been qualified either internal to CSP based on the customer onboarding criteria or qualified by the prospect in the scenario of the bid process&lt;ul&gt;<br />&lt;li&gt;&lt;b&gt;Negotiated&lt;/b&gt;: Defines the opportunity negotiation status where the interaction takes place between prospect and CSP&lt;/li&gt;&lt;li&gt;&lt;b&gt;Proposed&lt;/b&gt;: Defines the stage where the proposal to the offerings and Products takes place&lt;/li&gt;&lt;/ul&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ul&gt;<br />&lt;ul&gt;<br />&lt;li&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ul&gt;<br />&lt;ul&gt;<br />&lt;li&gt;&lt;b&gt;Closed &lt;/b&gt;: When the opportunity has been closed based on the final outcome of the interaction between CSP and Prospect&lt;ul&gt;<br />&lt;li&gt;&lt;b&gt;Closed &lt;/b&gt;- Won : The Sales Opportunity has been won and can be moved onto the Order process.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Closed&lt;/b&gt; - Lost : The Sales Opportunity has been lost based on the negotiation process or not meeting expected outcome&lt;/li&gt;&lt;li&gt;&lt;b&gt;Closed&lt;/b&gt; - No Deal : The Sales Opportunity has been lost with no deal at the initial stage without any interaction.&lt;/li&gt;&lt;/ul&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ul&gt;<br />&lt;ul&gt;<br />&lt;li&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;/li&gt;&lt;br/&gt;&lt;/ul&gt;&lt;p/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">6/2/2022 9:03:15 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">1/13/2026 12:17:42 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{75E8952D-DD2E-4787-A040-F6E88B6AE7F9}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

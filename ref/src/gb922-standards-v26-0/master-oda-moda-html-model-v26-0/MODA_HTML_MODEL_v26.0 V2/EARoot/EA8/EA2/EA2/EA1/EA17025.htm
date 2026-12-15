@@ -1,0 +1,336 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>BMS</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> BMS </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA16068.htm">Business Metrics</a> / <a href="../../EA16954.htm">Metrics</a> / <a href="../EA16998.htm">Metrics</a> / <a href="EA17025.htm">BMS</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/188.png" alt="Diagram"/> <a href="EA17023.htm">BMS</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17026.htm"># Activations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17027.htm"># Activations Completed By Committed Date</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17028.htm"># Activations Completed, For Data Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17029.htm"># Bill Processing Faults</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17030.htm"># Billing Suspense File Recyclings</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17031.htm"># Customer Bills</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17032.htm"># Customer Bills Issued</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17033.htm"># Customer Bills Issued, By Delivery Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17034.htm"># Customer Bills Paid Electronically</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17035.htm"># Customer Bills Produced</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17036.htm"># Customer Bills Requiring Adjustments Initiated By Customer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17037.htm"># Customer Bills Requiring Adjustments Initiated Internally</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17038.htm"># Customer Bills Requiring Manual Intervention</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17039.htm"># Customer Bills Sent Electronically</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17040.htm"># Customer Bills With Error</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17041.htm"># Customer Calls Abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17042.htm"># Customer Calls Inbound</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17043.htm"># Customer Contacts About Billing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17044.htm"># Customer Contacts About Billing, Per Customer Bill Issued</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17045.htm"># Customer Contacts About ReReported Customer Incidents</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17046.htm"># Customer Contacts About ReReported Customer Incidents, Per Customer Incident Closed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17047.htm"># Customer Contacts About Usability Of Installed Service</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17048.htm"># Customer Contacts About Usability Of Installed Service, Per Activation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17049.htm"># Customer Contacts, By Contact Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17050.htm"># Customer Contacts, By Request Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17051.htm"># Customer Incidents Closed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17052.htm"># Customer Incidents Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17053.htm"># Customer Orders</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17054.htm"># Customer Orders Failed Within 28 Days</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17055.htm"># Customer Orders Requiring Rework</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17056.htm"># Customer Orders Requiring Rework, By Cause Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17057.htm"># Customer Orders With Errors</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17058.htm"># Customer Orders With Pending Error Fixes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17059.htm"># Customer Payments</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17060.htm"># Customer Payments, By Payment Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17061.htm"># Customer Problem Reports</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17062.htm"># Customer Problem Reports Actually Closed In Compliance With SLA</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17063.htm"># Customer Problem Reports Closed, By Cause Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17064.htm"># Customer Problem Reports Due To Be Closed In Compliance With SLA</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17065.htm"># Customer Problem Reports From Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17066.htm"># Customer Problem Reports Resolved By Committed Date</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17067.htm"># Customer Problem Reports Resolved To Customer Satisfaction</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17068.htm"># Customer Problem Reports Resolved To Customer Satisfaction, Per NOC FTE Assigned To Problem Resolution</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17069.htm"># Customer Requests (x1000)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17070.htm"># Customer Requests Handled To Completion On First Call</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17071.htm"># Customers Acquired</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17072.htm"># Customers At Start Of Month</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17073.htm"># Customers Included In Reconciliation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17074.htm"># Customers Lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17075.htm"># Customers Misaligned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17076.htm"># Customers With SLA</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17077.htm"># Data Records</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17078.htm"># Data Records Misaligned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17079.htm"># Data Records Validated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17080.htm"># Fulfillment Issues</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17081.htm"># Hours Bill Processing Time, From Bill Cycle Close, To Bill Dispatch, Per Customer Bill</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17082.htm"># Hours Billing Process Outage Time, Per Bill Processing Fault</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17083.htm"># Hours Customer Payment Handling Time, From Receipt, To Posted In Billing, Per Customer Payment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17084.htm"># Hours Fulfillment Issue Resolution Time, To Customer Acceptance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17085.htm"># Hours Fulfillment Issue Resolution Time, To Customer Acceptance, Per Fulfillment Issue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17086.htm"># Hours Installation Time Difference, Per Installation Committed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17087.htm"># Hours Order Fulfillment Time, From Activation, To Bill Dispatch</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17088.htm"># Hours Order Fulfillment Time, From Bill Dispatch, To Cash Received</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17089.htm"># Hours Order Fulfillment Time, From Bill Dispatch, To Cash Received, Per Customer Order</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17090.htm"># Hours Order Fulfillment Time, From Ordering, To Acceptance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17091.htm"># Hours Pricing Change Activity Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17092.htm"># Hours Pricing Change Activity Time, Per Pricing Change</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17093.htm"># Hours Repair And Maintenance Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17094.htm"># Hours Repair Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17095.htm"># Hours Service Problem Handling Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17096.htm"># Hours Service Problem Handling Time, Per Service Problem Report Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17097.htm"># Installations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17098.htm"># Installations Committed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17099.htm"># Minutes Customer Incident Handling Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17100.htm"># Minutes Customer Information Handling Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17101.htm"># Minutes Customer Information Handling Time, Per Customer Request</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17102.htm"># Minutes Customer Problem Handling Time, To Service Restoration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17103.htm"># Minutes Customer Problem Handling Time, To Service Restoration, Per Customer Problem Report Closed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17104.htm"># Minutes Customer Request Handling Time, From Receipt, To Completion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17105.htm"># Minutes Service Outage</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17106.htm"># Minutes Service Uptime Contracted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17107.htm"># Minutes Service Uptime Contracted Delivered</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17108.htm"># Months Revenue Recovery Process Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17109.htm"># NOC FTEs Assigned To Problem Resolution</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17110.htm"># Prepaid Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17111.htm"># Prepaid Customers Erroneously Identified As Postpaid</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17112.htm"># Pricing Changes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17113.htm"># Revenue Recovery Cases</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17114.htm"># Seconds Customer Call Waiting Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17115.htm"># Service Problem Reports Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17116.htm"># Settlement Reports</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17117.htm"># Settlement Reports Verified And Accepted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17118.htm"># SLA Violations</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17119.htm"># SLA Violations, Per SLA</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17120.htm"># SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17121.htm"># Users</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17122.htm"># XDRs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17123.htm"># XDRs Falling Into Suspense</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17124.htm"># XDRs For Billing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17125.htm"># XDRs From Network</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17126.htm"># XDRs Recovered, Processed And Billed After Recycling</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17127.htm">$ Account Receivable Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17128.htm">$ Assurance Cost, Per Service Problem Report Resolved</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17129.htm">$ Billing Charge Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17130.htm">$ Billing Charge Value From Previous Billing Cycle</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17131.htm">$ Billing Error Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17132.htm">$ Billing Management Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17133.htm">$ Billing Management Cost, Per Customer Bill Produced</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17134.htm">$ Capex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17135.htm">$ Channel Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17136.htm">$ Collectable Debt Written Off</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17137.htm">$ Cost Leakage Detected And Not Recovered</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17138.htm">$ Customer Bill Value</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17139.htm">$ Customer Bill Value Unpaid</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17140.htm">$ Fulfillment Cost, Per Installation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17141.htm">$ Operating Income</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17142.htm">$ Opex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17143.htm">$ Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17144.htm">$ Revenue Billed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17145.htm">$ Revenue Collected</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17146.htm">$ Revenue For Services Newly Fulfilled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17147.htm">$ Revenue Overbilled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17148.htm">$ Revenue Recovered And Recoverable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17149.htm">$ Revenue, By Bearer Service And Application Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17150.htm">$ Revenue, For Data Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17151.htm">$ Revenue, For Voice Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17152.htm">$ Sales Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17153.htm">$ Sales Per Day</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17154.htm">% Activations Completed But Failed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17155.htm">% Activations Completed By Committed Date</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17156.htm">% Billing Charge Value From Previous Billing Cycle, Of Billing Charge Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17157.htm">% Billing Error Cost, Of Revenue Billed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17158.htm">% Billing Management Cost, Of Revenue Billed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17159.htm">% Collectable Debt Written Off, Of Revenue Collected</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17160.htm">% Collections Cost, Of Revenue Billed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17161.htm">% Cost Leakage Detected And Not Recovered, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17162.htm">% Cost Leakage Detected And Recovered, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17163.htm">% Customer Bill Value Unpaid</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17164.htm">% Customer Bills Issued, By Delivery Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17165.htm">% Customer Bills Paid Electronically</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17166.htm">% Customer Bills Requiring Adjustments Initiated By Customer</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17167.htm">% Customer Bills Requiring Adjustments Initiated Internally</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17168.htm">% Customer Bills Requiring Manual Intervention</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17169.htm">% Customer Bills Sent Electronically</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17170.htm">% Customer Bills With Error</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17171.htm">% Customer Calls Abandoned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17172.htm">% Customer Contacts, By Request Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17173.htm">% Customer Management Cost, Of Opex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17174.htm">% Customer Management Cost, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17175.htm">% Customer Orders Failed Within 28 Days</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17176.htm">% Customer Orders Requiring Rework</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17177.htm">% Customer Orders With Pending Error Fixes</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17178.htm">% Customer Payments, By Payment Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17179.htm">% Customer Problem Reports Actually Closed In Compliance With SLA</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17180.htm">% Customer Problem Reports Closed, By Cause Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17181.htm">% Customer Problem Reports From Customers</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17182.htm">% Customers Acquired</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17183.htm">% Customers Included In Reconciliation</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17184.htm">% Customers Lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17185.htm">% Customers Misaligned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17186.htm">% Customers Who Are Promoters (Relational)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17187.htm">% Customers Who Are Promoters (Transactional)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17188.htm">% Customers With SLA</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17189.htm">% Data Records Misaligned</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17190.htm">% Fulfillment Cost, Of Opex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17191.htm">% Fulfillment Cost, Of Revenue For Services Newly Fulfilled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17192.htm">% Opex, Of Capex</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17193.htm">% Opex, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17194.htm">% Repair Time, Of Repair And Maintenance Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17195.htm">% Revenue Recoverable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17196.htm">% Revenue Recovered And Recoverable</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17197.htm">% Revenue, By Bearer Service And Application Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17198.htm">% Revenue, By Channel Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17199.htm">% Revenue, By Channel Type, Of Channel Cost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17200.htm">% Revenue, For Data Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17201.htm">% Revenue, For Voice Services</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17202.htm">% Sales Cost, Of Revenue For Services Newly Fulfilled</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17203.htm">% Settlement Reports Verified And Accepted</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17204.htm">% Stranded And Unused Asset Cost, Of Revenue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17205.htm">% XDRs Falling Into Suspense</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17206.htm">% XDRs For Billing</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17207.htm">Average Hold Time</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17208.htm">Average Revenue Per User (ARPU)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17209.htm">First Call Resolution (FCR)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17210.htm">Mean Time To Repair (MTTR)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17211.htm">Profitability</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA17212.htm">Revenue System Uptime</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("BMS", " : "))</script> Business Metrics Scorecard Team   </span>
+	
+		<div class="ObjectDetailsNotes">These 241 metrics are the foundation of GB988 -- metrics from the original metrics team from 2005-2012. These are the highest maturity metrics (4 and 5) in GB988, given that many were used in the benchmarking reports sold by TMForum at the time. This team&#160;&#160;presented their metrics in the &quot;Business Metrics Scaffold&quot; poster -- although this was later replaced by the metrics poster in domain format for consistency with the other standards. The Scaffold as well as GB935 (old versions) describes the domain language and 2-dimensional categorization scheme used to organize the metrics. For example, metrics could be categorized along an x-axis as Customer Experience, Finance (Revenue & Margin) or Process (Operational Efficiency), and then further along a y-axis based on for example which eTOM grouping they fall into if a Process metric. See: https://www.tmforum.org/resources/best-practice/gb935-concepts-and-principlesgb935_concepts__principles-v7-1-3/&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:31:40 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">TMF</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">22.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{DAB1B626-9DBE-4411-A684-DCE4B78118B5}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">5/23/2022 9:05:52 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

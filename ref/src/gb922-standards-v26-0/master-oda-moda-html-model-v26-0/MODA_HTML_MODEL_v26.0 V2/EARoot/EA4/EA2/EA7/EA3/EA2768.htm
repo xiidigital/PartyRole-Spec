@@ -1,0 +1,207 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure LR.32 - Example Instance Implementation of a CompoundResource</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure LR.32 - Example Instance Implementation of a CompoundResource </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA2836.htm">Resource ABE</a> / <a href="EA2768.htm">Figure LR.32 - Example Instance Implementation of a CompoundResource</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA2861.htm">Compound Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA2884.htm">Computing and Software Addendum Figures</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA2928.htm">Logical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA3159.htm">Physical Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA3262.htm">TIP Resource ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2740.htm">Figure LR.04 - Resource specialization and inheritance</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2742.htm">Figure LR.05 - Relationship between Resource and Product</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2744.htm">Figure LR.06 - Concept of CustomerFacingServices vs. ResourceFacingServices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2746.htm">Figure LR.07 - Relationship between Product, Service and Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2748.htm">Figure LR.08 - Principal Subclasses of LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2750.htm">Figure LR.14 - A Simple (but Bad) Approach to Modeling Types of Devices</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2752.htm">Figure LR.15 - Using Roles to Represent Device Functionality</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2754.htm">Figure LR.16 - ResourceRole – A Starting Point</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA2756.htm">Figure LR.16-I01 - Illustration – A Simple 2547bis MPLS VPN</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2758.htm">Figure LR.16a - Different Types of ResourceRoles (OLD LR50)</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2760.htm">Figure LR.17 - Managing ResourceRoles Using PartyRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2762.htm">Figure LR.29 - Overview of the Top-Level Protocol Classes</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2764.htm">Figure LR.30 - Protocol Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2766.htm">Figure LR.31 - CompoundResource, ResourceCollection, and ResourceElement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2768.htm">Figure LR.32 - Example Instance Implementation of a CompoundResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2770.htm">Figure LR.54 - Concepts of ManagementInfo and ManagementMethodEntity</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2772.htm">Figure LR.64 - Interaction between PartyRole and LogicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2774.htm">Figure LR.66 - Interaction between Resource and Place</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2776.htm">Figure PR.02 - (PR.04, PR.05) - Different Aspects of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2778.htm">Figure PR.03 - Relating the Physical and Logical Aspects of a Device to Each Other</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2780.htm">Figure PR.04 - The Makeup of a Device - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2782.htm">Figure PR.05 - The Concept of “Holding” Hardware - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2784.htm">Figure PR.06 - Our Simple Example Router - Illustrative</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2786.htm">Figure PR.09 -The Concept of a DeviceRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2788.htm">Figure PR.10 - Attributes of a PhysicalResource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2790.htm">Figure PR.11 - The Relationship Between PhysicalResource and PhysicalResourceSpecification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2792.htm">Figure PR.12 - Specifying the PhysicalDevice and Hardware Classes in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2794.htm">Figure PR.13 - Hardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2796.htm">Figure PR.14 - PhysicalConnector</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2798.htm">Figure PR.15 - ManagedHardware in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2800.htm">Figure PR.16 - PhysicalPort in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2802.htm">Figure PR.17 - PhysicalContainer in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2804.htm">Figure PR.18 - PhysicalDeviceRole and HardwareRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2806.htm">Figure PR.19 - Examples of PhysicalDeviceRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2808.htm">Figure PR.20 - Specifying Different Types of EquipmentHolders</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2810.htm">Figure PR.21 - HolderAtomic in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2812.htm">Figure PR.22 - HolderComposite in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2814.htm">Figure PR.23 - AdapterRoles and HolderRoles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2816.htm">Figure PR.24 - Equipment in More Detail</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2818.htm">Figure PR.25 - Relating PhysicalPorts to Cards and Chassis</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2820.htm">Figure PR.26 - Types of Cards</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2822.htm">Figure PR.27 - Exemplary Subclasses of AuxiliaryComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2824.htm">Figure PR.28 - Example Subclasses of PhysicalComponent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2826.htm">Figure PR.29 - Overview of Party and PartyRole</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2828.htm">Figure PR.30 - Representing Administering and Owning a Resource</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2830.htm">Figure PR.31 - Representing the Physical Location of Physical Objects</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2832.htm">Figure RF.01 -ResourceFunction and related Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA2834.htm">Figure RF.02 - ResourceFunction inheritance</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2848.htm">AdministerResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2849.htm">OwnsResourceDetails</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2850.htm">Resource</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2851.htm">ResourceCharacteristicValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2852.htm">ResourceRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA2853.htm">ResourceRole</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA2769.png" usemap="#EA2769" border="0" />
+
+<MAP NAME="EA2769">
+<area shape="rect" coords="102,147,250,186" href="./EA1/EA2862.htm" target="_self">
+<area shape="rect" coords="336,10,442,69" href="EA2850.htm" target="_self">
+<area shape="rect" coords="47,258,169,304" href="./EA1/EA2864.htm" target="_self">
+<area shape="rect" coords="315,357,464,409" href="./EA4/EA7/EA3241.htm" target="_self">
+<area shape="rect" coords="310,258,469,304" href="./EA4/EA7/EA3240.htm" target="_self">
+<area shape="rect" coords="194,355,291,407" href="./EA3/EA4/EA3012.htm" target="_self">
+<area shape="rect" coords="512,147,629,186" href="./EA3/EA2934.htm" target="_self">
+<area shape="rect" coords="319,147,460,186" href="./EA4/EA3171.htm" target="_self">
+<area shape="rect" coords="181,258,299,304" href="./EA1/EA2865.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure LR.32 - Example Instance Implementation of a CompoundResource diagram</div>
+	<div class="ObjectDetailsNotes">The following Figure shows a Router modeled as a type of ResourceElement.&#160;&#160;The PhysicalResource entities and LogicalResource entities are identified in different colors on the Figure to help show their different instances. &lt;br/&gt;A Router is a shorthand notation for a set of PhysicalResources, LogicalResources, and optionally CompoundResources that collectively represent the physical and logical aspects of the Router. The concept of a CompoundResource helps simplify representing complex devices and ensures that commands and policies that affect the physical and logical aspects of a device are sent to both the physical and logical components of the device.&lt;br/&gt;CompoundResource has two subclasses, called ResourceElement and ResourceCollection. Both of these subclasses represent managed entities that may have physical and logical aspects.&lt;br/&gt;It should be noted that this is, in reality, another use of the composite pattern.&lt;br/&gt;A ResourceElement is an entity that is individually manageable. For example, a Router can be modeled as a ResourceElement. Different PhysicalResource objects can model the physical aspects of the Router in detail, and different LogicalResource objects can model the logical aspects of the Router in detail. If the Router was a modular Router that was made up of different PhysicalDevices having different logical capabilities, then each of these &#8220;sub-devices&#8221; could be represented as a CompoundResource. ResourceElement aggregates an appropriate set of PhysicalResource, LogicalResource, and CompoundResource objects, enabling a high-level view of all of the aspects of the Resource to be provided.&lt;br/&gt;A ResourceCollection is an entity that is also individually manageable. If we &#8220;look inside&#8221; a ResourceCollection object, we find an aggregate entity consisting of at least one ResourceElement and zero or more ResourceCollection entities. This is represented by the HasCompoundResources aggregation. For example, a Network can be modeled as a subclass of ResourceCollection. A Network can be made up of other Networks and/or SubNetworks. Each Network or SubNetwork can, be made up of physical and logical components. Each node in the network can be represented by a ResourceElement. Thus, the ResourceCollection enables a single entity to represent a set of ResourceElements. This is very convenient for many different types of applications. One important example is topology applications that support the &#8216;drill-down&#39; of elements. That is, imagine a network appearing as a single icon in a topology map. This would be a ResourceCollection. Now, imagine the user double-clicks on that icon, bringing up the next level of detail. This would show the different components of the Network, such as SubNetworks and individual network devices. These would be examples of ResourceElements. The process can continue for as many levels as desired because the HasCompoundResources cardinality on the component side is 1..*.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">10/3/2023 6:17:30 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{1DA72F70-896B-4562-9B14-1766B4220BB4}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,160 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure U.08 - Resource Service Product Usage - as different states of the same Usage class</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure U.08 - Resource Service Product Usage - as different states of the same Usage class </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5838.htm">Usage ABE</a> / <a href="EA5826.htm">Figure U.08 - Resource Service Product Usage - as different states of the same Usage class</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5852.htm">Usage Entity ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5860.htm">Usage Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA5848.htm">Usage Example Instances</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5872.htm">IP Detail Record ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5812.htm">Figure U.01 - Sub-class of Usage class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5814.htm">Figure U.02 - Usage Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5816.htm">Figure U.03 - Instance of Usage Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5818.htm">Figure U.04 - Resource and Service Usage</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5820.htm">Figure U.05 - Product Usage, Part 1</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5822.htm">Figure U.06 - Product Usage, Part 2</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5824.htm">Figure U.07 - Resource/Service/Product Usage - as classes that inherited from Usage class.</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5826.htm">Figure U.08 - Resource Service Product Usage - as different states of the same Usage class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5828.htm">Figure U.09 - IPDR Base Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5830.htm">Figure U.10 - Mapping IPDR base model to SID</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5832.htm">Figure U.11 - Mapping between the IPDR - SP model and the SID</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5834.htm">Figure U.12 - IPDR as a Subclass of Resource Usage</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5836.htm">Table. 1 - Modeling Approaches Advantages and Disadvantages</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5844.htm">Checklist1</a></li>
+<li><img src="../../../../../images/99.png" alt="UMLDiagram"/> <a href="EA5845.htm">Figure U.07 - Resource/Service/Product Usage - as classes that inherited from Usage class.</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5827.png" usemap="#EA5827" border="0" />
+
+<MAP NAME="EA5827">
+<area shape="rect" coords="10,141,124,193" href="./EA1/EA5853.htm" target="_self">
+<area shape="rect" coords="10,10,124,72" href="./EA1/EA5854.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure U.08 - Resource Service Product Usage - as different states of the same Usage class diagram</div>
+	<div class="ObjectDetailsNotes">The following Figure describes the model that resource, service and product usage as state of the same ContextUsage class.&lt;br/&gt;The usageState attribute can take on one of the values &quot;resource usage&quot;, &quot;service usage&quot; or &quot;product usage&quot;.&lt;br/&gt;Usage could be still modeled in one of the two approaches described in the Modeling Alternatives subchapter that located inside the &quot;The Usage Information Model&quot; subchapter.&lt;br/&gt;&lt;b&gt;Implementation option&lt;/b&gt;&lt;br/&gt;In practice there is one usage entity that changes its state according to its progress in the rating process (resource usage guided to service usage that eventually guided to product usage). Actually, in most cases it starts its life as service usage (such as voice call CDR which already has the phone number in the record so there it is created in the state of service (phone line) usage) and moves to become in product usage state after guiding to customer and subscriber.&lt;br/&gt;The Resource, Service and Product usage can be implemented in many ways. It could be implemented as-is (each of the entities inherit directly from Usage class and with no real association to the other entity) but this means quite a bit of extra data. But it also can be implemented in many other ways.&lt;br/&gt;Most rating systems implement this usage state transition by simply adding new set of characteristics along the guiding process. For example, a VoIP service usage (usage record in &quot;service state&quot;) might contains the call initiator, the call target and the fact that the service is VoIP (as well as other service characteristics) The guiding process will change the usage record state to be &quot;product state&quot; and simply will add the user information characteristics to this usage record.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/17/2023 1:18:39 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{9B1490D5-40A8-4aaa-8D1E-07BEAD1FC0E4}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

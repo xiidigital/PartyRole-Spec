@@ -1,0 +1,199 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure SI.04 - StockItemShipment detailed view</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure SI.04 - StockItemShipment detailed view </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA2478.htm">Resource Domain</a> / <a href="EA3415.htm">Stock Item ABE</a> / <a href="EA3401.htm">Figure SI.04 - StockItemShipment detailed view</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3351.htm">Figure SI.01 - StockItem and other domains overview</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3353.htm">Figure SI.01-I01 - Same StockItem for different GoodsProductSpecs</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3355.htm">Figure SI.01-I02 - StockItem & ResSpec illustration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3357.htm">Figure SI.01-I03 - StockItem Reconditioned</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3359.htm">Figure SI.01a - StockItem detailed view</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3361.htm">Figure SI.01a-I01 - StockItem Characteristics simple</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3363.htm">Figure SI.01a-I02 - StockItem Characteristics complex</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3365.htm">Figure SI.01a-I03 - StockItem Characteristic default value</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3367.htm">Figure SI.01a-I04 - TV decoder additional space</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3369.htm">Figure SI.01b - StockItem and ProductConfigurationSpec</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3371.htm">Figure SI.01b-I01 - Simple ProductConfigurationSpec</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3373.htm">Figure SI.01b-I02 - Complex ProductConfigurationSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3375.htm">Figure SI.02 - Stock Level and Stock Location</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3377.htm">Figure SI.02-I01 - StockLocation</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3379.htm">Figure SI.02-I01a - StockLocation in a Van</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3381.htm">Figure SI.02-I02 - StockLocation & SalesChannel</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3383.htm">Figure SI.02-I03 - StockLocations</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3385.htm">Figure SI.02-I04 - StockLocation and StockItemRequest</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3387.htm">Figure SI.02-I05 - StockLocation and StockItemRequest for Booking</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3389.htm">Figure SI.02-I06a StockLocation and Resources</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3391.htm">Figure SI.02-I06b StockLocation and Resources</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3393.htm">Figure SI.02-I06c StockLocation and Resources</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3395.htm">Figure SI.02-I06d StockLocation and Resources</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3397.htm">Figure SI.02-I06e StockLocation and Resources</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3399.htm">Figure SI.03 - StockItemShipment overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3401.htm">Figure SI.04 - StockItemShipment detailed view</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3403.htm">Figure SI.04-I01 - StockItemShipment and CustomerProductOrder</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3405.htm">Figure SI.04-I02 - Stock Item Shipment: by-hand delivery in a Store</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3407.htm">Figure SI.04-I03 - Stock Item Shipment: StockItemRequestReplenishment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3409.htm">Figure SI.05 - Shipment Tracking</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3411.htm">Figure SI.05-I01 - Shipment Tracking</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3413.htm">Figure SI.05-I02 - Shipment Tracking with issue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3446.htm">ResourceFromStockItemChoice</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3447.htm">ShipmentCheckPoint</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3448.htm">ShipmentTracking</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3449.htm">StockItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3450.htm">StockItemCharacteristic</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3451.htm">StockItemCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3452.htm">StockItemCharValue</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3453.htm">StockItemCharValueUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3454.htm">StockItemRequest</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3455.htm">StockItemShipment</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3456.htm">StockItemShipmentItem</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3457.htm">StockItemStockLevel</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3458.htm">StockLocation</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3402.png" usemap="#EA3402" border="0" />
+
+<MAP NAME="EA3402">
+<area shape="rect" coords="263,23,440,75" href="../../EA4/EA2/EA1327.htm" target="_self">
+<area shape="rect" coords="343,210,393,246" href="EA3442.htm" target="_self">
+<area shape="rect" coords="560,459,675,506" href="../../EA11/EA1/EA1/EA6658.htm" target="_self">
+<area shape="rect" coords="283,468,398,514" href="../../EA11/EA1/EA6648.htm" target="_self">
+<area shape="rect" coords="885,334,992,381" href="EA3449.htm" target="_self">
+<area shape="rect" coords="686,518,825,557" href="EA3457.htm" target="_self">
+<area shape="rect" coords="25,158,131,202" href="../../EA11/EA9/EA7160.htm" target="_self">
+<area shape="rect" coords="18,331,152,397" href="EA3458.htm" target="_self">
+<area shape="rect" coords="640,328,826,387" href="EA3456.htm" target="_self">
+<area shape="rect" coords="643,13,810,65" href="../../EA5/EA2/EA2/EA1665.htm" target="_self">
+<area shape="rect" coords="649,114,820,167" href="../../EA5/EA2/EA2/EA1664.htm" target="_self">
+<area shape="rect" coords="36,23,152,75" href="../../EA4/EA2/EA1328.htm" target="_self">
+<area shape="rect" coords="356,150,493,202" href="../../EA4/EA2/EA1329.htm" target="_self">
+<area shape="rect" coords="165,188,297,232" href="EA3454.htm" target="_self">
+<area shape="rect" coords="332,331,489,413" href="EA3455.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure SI.04 - StockItemShipment detailed view diagram</div>
+	<div class="ObjectDetailsNotes">A StockItemShipment is composed of items (StockItemShipmentItem) in charge of shipping one type of StockItem.&lt;br/&gt;A StockItemShipment requests the delivery of one or many StockItems &lt;br/&gt;Shipment from a StockLocation to another,&lt;br/&gt;Shipment from a StockLocation to a place (customer&#8217;s home or a Pick Up &amp; Go place),&lt;br/&gt;By-hand delivery from a StockLocation in a Store.&lt;br/&gt;The actionRequested specifies the action requested such as Realize or Cancel.&lt;br/&gt;The shipmentType specifies the type of shipment such as Shipment or By-hand delivery.&lt;br/&gt;A StockItemShipment triggered by a CustomerProductOrder will move StockItems either to a StockLocation (Ex: if the Customer will pick up in a Store) or to a place (Ex: at customer&#8217;s home or a Pick Up &amp; Go place)&lt;br/&gt;A StockItemShipment triggered by a StrockItemRequest will move StockItems to a StockLocation as the aim of the request is a StockItemLevel replenishment.&lt;br/&gt;A StockItemShipment always move StockItems from a StockLocation.&lt;br/&gt;Information used to build the StockItemShipmentItem comes either from the CustomerProductOrderItem of GoodsProductSpec or from the StockItemRequest&lt;br/&gt;The StockItemShipmentItem Specifies the StockItemLevel from which the StockItem(s) will be picked-up and possibly the StockItemLevel that will collect them.&lt;br/&gt;The StockItemShipment might be reported to a PartyRole. Usually if the StockItemShipment is related to ProductOrderItems then it&#8217;s the customer that will be contacted for follow-up, but if it corresponds to a by-hand delivery to the Customer realized by the technician in charge of installation, it&#8217;s the technician that will receive the follow-up to be able to pick-up the goods products.&lt;br/&gt;When StockItemShipment corresponds to replenishment request the follow-up will be received by the Employee in charge of the StockLocation replenishment follow-up.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">12/11/2025 11:19:58 AM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{83C99177-3F54-4f54-97E1-941E6C8ABC67}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

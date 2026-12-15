@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure 1P-4. The Concept of Model Mapping </title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure 1P-4. The Concept of Model Mapping  </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5424.htm">Policy ABE</a> / <a href="EA5358.htm">Figure 1P-4. The Concept of Model Mapping </a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5449.htm">Policy Application ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5481.htm">Policy Framework ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5493.htm">Policy Framework Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA5505.htm">Policy Management ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA5508.htm">Policy Structure ABE</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5352.htm">Figure 1P-1.  Frameworx Viewpoints</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5354.htm">Figure 1P-2.  Level One of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5356.htm">Figure 1P-3.  Level Two of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5358.htm">Figure 1P-4. The Concept of Model Mapping </a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5360.htm">Figure 1P-08 - Conceptual PolicyRule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5362.htm">Figure 1P-09 - PolicyRule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5364.htm">Figure 1P-09a - Event Condition Action</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5366.htm">Figure 1P-10 - PolicyGroup</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5368.htm">Figure 1P-11 - Simple PolicySet</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5370.htm">Figure 1P-12 - Detailed PolicySet</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5372.htm">Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5374.htm">Figure 1P-14- Simple PolicyEvent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5376.htm">Figure 1P-15 - Simple PolicyStatement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5378.htm">Figure 1P-16 - Simple PolicyVariable</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5380.htm">Figure 1P-17 - Simple PolicyValue</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5382.htm">Figure 1P-18 - Simple PolicyCondition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5384.htm">Figure 1P-19 - Simple PolicyAction</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5386.htm">Figure 1P-20 - PolicyApp Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5388.htm">Figure 1P-21 - PolicyApplication Subclasses</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5390.htm">Figure 1P-22 - Anatomy of a PolicyServer</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5392.htm">Figure 1P-23 - PolicyBroker</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5394.htm">Figure 1P-24 - Principal Relationships of a PolicyDecisionPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5396.htm">Figure 1P-25 - Principal Relationships of a PolicyExecutionPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5398.htm">Figure 1P-26 - Principal Relationships of a PolicyEnforcementPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5400.htm">Figure 1P-27- Policy Application Detailed Diagram</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5402.htm">Figure 1P-28 - PolicyApp Roles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5404.htm">Figure 1P-29 - PolicyAppRole Subclasses</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5406.htm">Figure 1P-30 - Policy Management Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5408.htm">Figure 1P-31- PolicyEventSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5410.htm">Figure 1P-32 - PolicyEventType</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5412.htm">Figure 1P-33 - PolicySetSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5414.htm">Figure 1P-34 - PolicyRuleSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5416.htm">Figure 1P-35 - PolicyConditionSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5418.htm">Figure 1P-36 - PolicyActionSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5420.htm">Figure 1P-37 - PolicyStatementSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5422.htm">Figure 1P-38 - Policy ABE - PolicyApp ABE Interaction</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5359.png" usemap="#EA5359" border="0" />
+
+<MAP NAME="EA5359">
+<area shape="rect" coords="10,10,1021,354" href="EA5430.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure 1P-4. The Concept of Model Mapping  diagram</div>
+	<div class="ObjectDetailsNotes">&lt;b&gt;Fundamental Policy Terminology&lt;/b&gt;&lt;br/&gt;The purpose of this section is to define important policy terminology as used in the rest of this Addendum.&lt;br/&gt;&lt;b&gt;Basic Terminology&lt;/b&gt;&lt;br/&gt;The purpose of this section is to define basic terminology that this Addendum depends on and uses.&lt;br/&gt;&lt;b&gt;Information Model&lt;/b&gt;&lt;br/&gt;An information model is an abstraction and representation of the entities in a managed environment. This includes definition of their attributes, operations and&lt;br/&gt;relationships. It is independent of any specific type of repository, software usage, or access protocol. &lt;br/&gt;&lt;b&gt;Data Model&lt;/b&gt;&lt;br/&gt;&lt;i&gt;A data model is a concrete implementation of an information model in terms appropriate to a specific type of repository that uses a specific access protocol or protocols. It includes data structures, operations, and rules that define how the data is stored, accessed and manipulated.&lt;/i&gt;&lt;br/&gt;&lt;b&gt;Model Mapping&lt;/b&gt;&lt;br/&gt;&lt;i&gt;A model mapping is a translation from one type of model to another type of model. Model mapping changes the representation and/or level of abstraction used in one model to another representation and/or level of abstraction in another model.&lt;/i&gt;&lt;br/&gt;Model mapping is an important concept and is used to enable different types of models to be related to each other. The most common form of model mapping is from an information model to a data model; another important form is from a vendor-neutral data model to a vendor-specific data model. Figure 1P- 1 below illustrates the concept of model mapping.&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The Figure below shows one form of model mapping. In this Figure, a particular Data Model (for example, a Directory) is defined as a mapping from an information model (for example, the SID). This mapping produces a directory implementation that is conformant with the appropriate standards (e.g., LDAP or X.500 as well as the SID). The second tier of mapping accounts for the fact that different vendors provide varying degrees of compliance with the directory standards. Thus, from the TM Forum point-of-view, a mapping must be able to integrate the standard system aspects (in this case, LDAP and/or X.500) with the Frameworx entity representations (as defined by the SID).&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Terms Defining the Representation of Policy&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The purpose of this section is to define terms that are used in the Policy model to build a standard representation of policy.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;Policy is a set of rules that are used to manage and control the state and state transitions of one or more managed objects.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;PolicyRule&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A PolicyRule is an intelligent data container. It contains data that define how the PolicyRule is used in a managed environment as well as a specification of behavior that dictates how the managed entities that it applies to will interact. The contained data is of four types: (1) data and metadata that define the semantics and behavior of the policy rule and the behavior that it imposes on the rest of the system, (2) a group of events that can be used to trigger the evaluation of the condition clause of a policy rule, (3) a group of conditions aggregated by the PolicyRule, and (4) a group of actions aggregated by the PolicyRule.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The Policy model is deceptively simple. It is a triplet, defined as an event clause, a condition clause, and an action clause. Here, &#8220;clause&#8221; simply means that one or more expressions can be used to define events, conditions and actions. Simply put, events are used to trigger the evaluation of one or more conditions. If the set of conditions evaluates to TRUE, then one or more of the set of actions associated with this PolicyRule may be executed.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;PolicyEvent&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A PolicyEvent is an occurrence of an important event, and can be used to trigger the evaluation of a PolicyCondition or PolicyCondition clause in a PolicyRule. #lt;what is an event, who generates them &#8211; alarms, inserting a card, etc.#gt;&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;PolicySet&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;This class represents an aggregation of PolicyEvents, constrained according to the eventConstraint attribute of the EventDetails aggregation class. This set of PolicyEvents is then presented to one or more PolicyRules to trigger the evaluation of their condition clauses. This enables an external application, such as a Policy Server, to dynamically adjust the set of events that are being used to trigger the evaluation of a PolicyRule.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;PolicyCondition&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A PolicyCondition clause is an aggregation of individual PolicyConditions, and is treated as an atomic object that is aggregated by a PolicyRule. It is represented as a Boolean expression, and defines the necessary state and/or prerequisites that define whether the actions aggregated by that same PolicyRule should be performed.&#160;&#160;This is signified when the PolicyCondition clause associated with a PolicyRule evaluates to TRUE.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Action&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A PolicyAction clause is an aggregation of individual PolicyActions, and is treated as an atomic object that is aggregated by a PolicyRule. It represents the necessary actions that should be performed if the PolicyCondition clause evaluates to TRUE. These actions are applied to a set of managed objects, and have the effect of either maintaining an existing state, or transitioning to a new state, of those managed objects.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Terms Defining the Usage of Policy&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The purpose of this section is to define terms that are used in the Policy model to represent how policies are used in a policy based management system.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Domain&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A PolicyDomain is a collection of managed entities that are operated on using a set of policies. The policies are used to administer and control the set of characteristics and behavior of these managed entities.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The purpose of defining a Domain is to define a set of managed entities that are all operated on in the same way. While administration is important, it is only one of a set of operations that are targeted on entities in a domain.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Conflict&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy conflict occurs when the conditions of two or more PolicyRules that apply to the same set of managed objects are simultaneously satisfied, but the actions of two or more of these PolicyRules conflict with each other.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Decision&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A Policy Decision is the determination that one or more PolicyActions that are aggregated by a PolicyRule should be applied to a set of managed objects. These PolicyActions correspond to either maintaining the current state, or transitioning to a new state, of each of the managed objects that it is affecting.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Decision Point (PDP)&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A PDP is an entity that makes Policy Decisions for itself or for other entities that request such decisions.&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Note that a PDP is &lt;/i&gt;not&lt;i&gt; a role. Rather, it is an architectural concept.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Enforcement Point (PEP)&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;An entity that is used to verify that a prescribed set of PolicyActions have been successfully executed on a collection of PolicyTargets.&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Note that a PEP is &lt;/i&gt;not&lt;i&gt; a role. Rather, it is an architectural concept.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Evaluation&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A Policy Evaluation is the set of computations necessary to determine if the PolicyCondition clause is satisfied.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Execution Point (PXP)&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;An entity that is used to execute a prescribed set of PolicyActions on a set of PolicyTargets.&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Note that a PXP is &lt;/i&gt;not&lt;i&gt; a role. Rather, it is an architectural concept.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Repository&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy repository is an administratively-defined logical container that is used to hold policy information. For the purposes of this definition:&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;logical container means that it may be implemented as either a separate data store, or a special area of a data store &lt;/i&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;that is used expressly to contain policy information&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;policy information means policy rules and groups, their constituent elements, and related data that may be used in the&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;evaluation and/or execution of policy conditions and actions&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Server	&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A Policy Server is a collective set of entities that can be used to replicate core policy management functionality in a distributed implementation. It consists of at least one Policy Decision Point, one Policy Execution Point, control logic to detect and resolve policy conflicts, and optionally one or more proxies to communicate to the external world.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Subject&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy subject is a set of entities that is the focus of the policy. The subject can make policy decision and information requests, and it can direct policies to be enforced at a set of policy targets.&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Note that a Policy Subject is an architectural concept, as defined in the literature. However, SID model defines a &lt;/i&gt;role&lt;i&gt; to implement the concept of a PolicySubject.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy Target&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy target is a set of entities that a set of policies will be applied to. The objective of applying policy is to manage the state transitions of the policy target.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;A policy target could be a device (e.g., power it on), a device interface (e.g., check if it is up or down) or a device configuration (e.g., define traffic conditioning, protocols, and other operations). Note that this definition uses the notion of using a finite state machine to control the behavior of the policy target.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Note that a Policy Subject is an architectural concept, as defined in the literature. However, SID defines a role to implement the concept of a PolicySubject.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy-Aware Entity&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy-aware entity is one that can understand and use policies to make present and future decisions. These decisions are used to manage and control the changing and/or maintaining of the state of one or more managed objects that are the targets of the policy.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy-Unaware Entity&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy-unaware entity is one that can neither understand nor use policies to make present and future decisions. A policy-unaware entity cannot use policies to manage and control the changing and/or maintaining of the state of one or more managed objects.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Policy-Enabled System&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A policy-enabled system is one that can operate using policies to make present and future decisions. These decisions are used to manage and control the changing and/or maintaining of the state of one or more managed objects that are the targets of the policy.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;b&gt;Terms Defining the Use of Roles With Respect to Policy&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The purpose of this section is to define terms that are used in the Policy model to represent how roles are used in conjunction with policies in a policy-based management system.&lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Role Object&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A role object is an object that is not meant to stand on its own; rather, it is meant to supply a combination of common and unique functionality that can augment the basic definition of another object. The unique functionality may be supplied in the form of additional attributes, methods, constraints, and/or relationships. Roles are contextual and define behavior in a context, and are not absolute.&lt;/i&gt;&lt;br/&gt;&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Role-Combination&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A role-combination is a set of Roles that exist as an atomic entity.&lt;/i&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Note that when a role-combination is queried on, the entities selected are those which have ALL roles in the specified role-combination. This concept is included for compatibility with the DMTF CIM and IETF policy models. This represents the special case of using multiple role attributes to function as a role-selector.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#e0121d&quot;&gt;&lt;b&gt;Role-Selector&lt;/b&gt;&lt;/font&gt;&lt;br/&gt;&lt;i&gt;A role-selector is a means of grouping together a set of objects, so that a set of policies can be applied to them. Multiple role-selectors can be combined to select a set of objects, in which case only those objects that contain all attributes specified by the role-selector will be selected.&lt;/i&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/11/2022 11:04:43 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/7/2022 9:17:05 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{99B706E1-E841-40f7-8899-BC62E2A3CF41}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,183 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure Me.01-I02 – MetricDefinition and MetricDefinitionCategory</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure Me.01-I02 – MetricDefinition and MetricDefinitionCategory </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5100.htm">Metric ABE</a> / <a href="EA5030.htm">Figure Me.01-I02 – MetricDefinition and MetricDefinitionCategory</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5126.htm">Example Metric Entities ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5149.htm">Metric Best Practices</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5162.htm">Metric Definition ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA5182.htm">Metric Definition Measure ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA5210.htm">Metric Measure ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA6/EA5218.htm">Metric Monitoring ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5026.htm">Figure Me.01 - Basic Metric Definition Entities</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5028.htm">Figure Me.01-I01 – MetricDefinition and MetDefBusinessValue</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5030.htm">Figure Me.01-I02 – MetricDefinition and MetricDefinitionCategory</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5032.htm">Figure Me.01a - Metric Definition and Specifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5034.htm">Figure Me.02 - Metric Definition Measure</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5036.htm">Figure Me.02-I01 – MetricDefMeasure and MetricDefinitionDeterminationMethod</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5038.htm">Figure Me.03 - Metric Definition Description and Dimension</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5040.htm">Figure Me.04 - Metric Definition Hierarchy</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5042.htm">Figure Me.04 - I01 – MetricDefinitionHierarchy</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5044.htm">Figure Me.05 - Metric Definition Involvement</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5046.htm">Figure Me.05 -I01 – MetricDefinitionInvolvement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5048.htm">Figure Me.06 - Metric Definition Using Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5050.htm">Figure Me.07a - Metric Threshold Definition - Derived Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5052.htm">Figure Me.07b - Metric Definition Threshold Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5054.htm">Figure Me.07c - Metric Threshold Definition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5056.htm">Figure Me.08 - Metric Definition Measure Threshold Rule</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5058.htm">Figure Me.07-08-I01 – Simple consequence</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5060.htm">Figure Me.07-08-I02 – Constraints on consequences</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5062.htm">Figure Me.07-08-I03 – Several consequences and re-use</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5064.htm">Figure Me.07-08-I04 – MetricThresholdRuleDef tolerancePeriod, toleranceNumber</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5066.htm">Figure Me.07-08-I05 – Specific consequences for non-measurable</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5068.htm">Figure Me.07-08-I06 – Example 2 of rules for a MetricDefMeasure</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5070.htm">Figure Me.07-08-I07 – Example 2 of rules for a MetricDefMeasure- Alternative Solution</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5072.htm">Figure Me.09 - Metric Measure Notification definition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5074.htm">Figure Me.10 - Metric Measure Definition Groups</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5076.htm">Figure Me.11 - Metric Measurement Job</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5078.htm">Figure Me.12 - Monitored Metric Object Criterion</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5080.htm">Figure Me.13 - Metric Threshold Job and MetricDefMeasureThresholdSet</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5082.htm">Figure Me.14 - Metric Applicability</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5084.htm">Figure Me.15 - Metric Measure Definition Expression</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5086.htm">Figure Me.16 - Basic Metric Measure Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5088.htm">Figure Me.17 - Metric Threshold</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5090.htm">Figure Me.17-I01 – MetricMeasure and triggered consequence</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5092.htm">Figure Me.17-I02 –Consequence depends on previous rule</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5094.htm">Figure Me.17-I03 – Several consequences triggered for a MetricMeasure</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5096.htm">Figure Me.17-I04 – Consequence depends on previous rule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5098.htm">Figure Me.18 - Metric Observation</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5031.png" usemap="#EA5031" border="0" />
+
+<MAP NAME="EA5031">
+<area shape="rect" coords="5,10,893,362" href="EA5102.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure Me.01-I02 – MetricDefinition and MetricDefinitionCategory diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#29313b&quot;&gt;The following illustration shows examples of categories, as instances of MetricDefinitionCategory. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Two categories are represented: &lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;CFS-level performance, &lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;and Network-level performance, which covers both Resources and RFSes. &lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt; &#8220;Weekly % of Good Video Sessions for All Users&#8221; and &#8220;Estimated MOS of a video session&#8221; MetricDefinitions would fall within the former category, while &#8220;Layer 3 packet roundtrip delay&#8221; would fall within the latter. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;The optional linkageReference attribute would refer to some other categorization approaches such as Frameworx domains or Business Architecture domains. &lt;/font&gt;&lt;br/&gt;&lt;font color=&quot;#29313b&quot;&gt;Relationships (possibly hierarchical) between MetricDefinitionCategory instances are possible using the MetricDefinitionCategoryIncludes association: in this example, CFSPerf would &#8220;include&#8221; NetworkPerf in the sense that CFSPerf metrics rely on NetworkPerf metrics.&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/6/2022 2:14:03 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/6/2022 2:42:13 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Natha Paquette</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{A33EBA22-A54D-4039-8032-37C0A8FFB5AA}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,168 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Data Repository Management</title>
+<link href="../../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Data Repository Management </h1>
+			<!-- <img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../../index.htm">MODA</a> / <a href="../../../../EA11938.htm">Functional Framework</a> / <a href="../../../EA12831.htm">Function</a> / <a href="../../EA14876.htm">Shared  Domain</a> / <a href="../EA15137.htm">Master Data Management</a> / <a href="EA15140.htm">Data Repository Management</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15141.htm">Data Management Data Storage</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15142.htm">Management Data Retrieval</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15143.htm">Management Data Integration Access</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15144.htm">Repository Entity Relations Configuration</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15145.htm">Data Storage Management</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15146.htm">Repository Entity Grouping Configuration</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15147.htm">Data Entity Lifecycle Management</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15148.htm">Data Entity Access</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15149.htm">Repository Entity Data Model Configuration</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15150.htm">Data Entity Archiving</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15151.htm">Data Management Interface Access</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15152.htm">Data Distribution</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15153.htm">Data Distribution Configuration</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15154.htm">Repository Entity Hierarchy Management</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15155.htm">Compliance and Policy Management Access</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15156.htm">Data Transformation</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15157.htm">Repository Entity Revision Control</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15158.htm">Data Formatting</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15159.htm">Transformation and Formatting Configuration</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15160.htm">Entity Management Notification</a></li>
+<li><img src="../../../../../../images/5.png" alt="Class"/> <a href="EA15161.htm">Entity Management Reporting</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Data Repository Management", " : "))</script> 9.10.2.1   </span>
+	
+		
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:21:08 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Avi Talmor</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{83F54265-D3B9-4e18-A91E-3E1D28ACD501}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">12/15/2022 11:57:05 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

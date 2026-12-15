@@ -1,0 +1,166 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure U.11 - Mapping between the IPDR - SP model and the SID</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure U.11 - Mapping between the IPDR - SP model and the SID </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5838.htm">Usage ABE</a> / <a href="EA5832.htm">Figure U.11 - Mapping between the IPDR - SP model and the SID</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5852.htm">Usage Entity ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5860.htm">Usage Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="EA5848.htm">Usage Example Instances</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5872.htm">IP Detail Record ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5812.htm">Figure U.01 - Sub-class of Usage class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5814.htm">Figure U.02 - Usage Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5816.htm">Figure U.03 - Instance of Usage Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5818.htm">Figure U.04 - Resource and Service Usage</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5820.htm">Figure U.05 - Product Usage, Part 1</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5822.htm">Figure U.06 - Product Usage, Part 2</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5824.htm">Figure U.07 - Resource/Service/Product Usage - as classes that inherited from Usage class.</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5826.htm">Figure U.08 - Resource Service Product Usage - as different states of the same Usage class</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5828.htm">Figure U.09 - IPDR Base Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5830.htm">Figure U.10 - Mapping IPDR base model to SID</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5832.htm">Figure U.11 - Mapping between the IPDR - SP model and the SID</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5834.htm">Figure U.12 - IPDR as a Subclass of Resource Usage</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5836.htm">Table. 1 - Modeling Approaches Advantages and Disadvantages</a></li>
+<li><img src="../../../../../images/82.png" alt="Artifact"/> <a href="EA5844.htm">Checklist1</a></li>
+<li><img src="../../../../../images/99.png" alt="UMLDiagram"/> <a href="EA5845.htm">Figure U.07 - Resource/Service/Product Usage - as classes that inherited from Usage class.</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5833.png" usemap="#EA5833" border="0" />
+
+<MAP NAME="EA5833">
+<area shape="rect" coords="308,122,437,174" href="./EA2/EA5864.htm" target="_self">
+<area shape="rect" coords="295,508,467,536" href="./EA1/EA5855.htm" target="_self">
+<area shape="rect" coords="23,508,137,567" href="./EA1/EA5854.htm" target="_self">
+<area shape="rect" coords="20,353,141,467" href="./EA3/EA5884.htm" target="_self">
+<area shape="rect" coords="22,219,139,294" href="./EA3/EA5895.htm" target="_self">
+<area shape="rect" coords="10,134,151,162" href="./EA2/EA5866.htm" target="_self">
+<area shape="rect" coords="418,219,537,307" href="./EA3/EA5876.htm" target="_self">
+<area shape="rect" coords="361,10,537,38" href="./EA2/EA5862.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure U.11 - Mapping between the IPDR - SP model and the SID diagram</div>
+	<div class="ObjectDetailsNotes">The following Figure describes the mapping between the IPDR/SP model and the SID.&lt;br/&gt;The Template Block class in the IPDR/SP defines the usage Meta data, it has identification (templateId) and it associates with IPDR Service Specification (schemaName, typeName). The Meta data itself is defined by list of field descriptors (FieldDescriptor) that defines the name and the type of the field.&lt;br/&gt;An instance of Template Block is the usage meta-data and the SID UsageSpecification has exactly the same role.&#160;&#160;It also appears that the FieldDescriptor has exactly the same role as the UsageSpecCharacteristic.&#160;&#160;The Template Block in the IPDR/SP is mapped to the SID UsageSpecification and The FieldDescriptor in the IPDR/SP is mapped to the UsageSpecCharacteristic in the SID.&#160;&#160;The Data entity in the IPDR/SP model is mainly consists of identification (seqNum), association with its template (templateId - instance of TemplateBlock has an id) and the Data entity.&#160;&#160;The data itself is just an opaque array. It can be decoded using the instance of TemplateBlock it associates with (its meta-data).&#160;&#160;The objective of the Data class is to hold the usage data. The Usage entity has the same role and Data attributes n the IPDR/SP which is shown mapped to the SID Usage entity.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/17/2023 1:03:49 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{C23898E5-F903-45b8-B30F-9D5F4AE6E4F3}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

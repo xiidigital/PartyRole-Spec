@@ -1,0 +1,171 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure WFM.02 - Fulfillment Rate</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure WFM.02 - Fulfillment Rate </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA3821.htm">Enterprise Domain</a> / <a href="EA3876.htm">Workforce ABE</a> / <a href="EA3840.htm">Figure WFM.02 - Fulfillment Rate</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA3895.htm">Employee Pay ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA3911.htm">Work Specification ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA3921.htm">Workforce Resource ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA3939.htm">Workforce Schedule ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3836.htm">Figure WFM.00 - Basic Work Entities</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3838.htm">Figure WFM.01 - Work Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3840.htm">Figure WFM.02 - Fulfillment Rate</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3842.htm">Figure WFM.03 - Work / Work Specification</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3844.htm">Figure WFM.04 - Workforce Party Roles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3846.htm">Figure WFM.05 - Workforce Resource Role</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3848.htm">Figure WFM.06 - Skill Model</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3850.htm">Figure WFM.07 - Workforce Pool</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3852.htm">Figure WFM.08 - Workforce Assignment to Pool</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3854.htm">Figure WFM.09- Workforce Work Order</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3856.htm">Figure WFM.10 - Workforce Appointment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3858.htm">Figure WFM.11 - Workforce Employee Reservation&Assignment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3860.htm">Figure WFM.12 - Workforce Resource Reservation&Assignment</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3862.htm">Figure WFM.13 - Workforce Organization Role</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA3864.htm">Figure WFM.14 - Employee Pay</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3866.htm">Figure WFM.14-I01 - PayGroup and Pay Agency</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3868.htm">Figure WFM.14-I02 - PaySpecification and PayRange</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3870.htm">Figure WFM.14-I03 - PaySpecification and its components</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3872.htm">Figure WFM.14-I04 - Employee Pay and its components first step</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA3874.htm">Figure WFM.14-I05 - Employee Pay and its components second step</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3885.htm">AtomicWork</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3886.htm">AtomicWorkSpecification</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3887.htm">CompositeWork</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA3888.htm">CompositeWorkSpecification</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA3841.png" usemap="#EA3841" border="0" />
+
+<MAP NAME="EA3841">
+<area shape="rect" coords="10,295,140,354" href="../../EA11/EA9/EA7160.htm" target="_self">
+<area shape="rect" coords="556,295,740,354" href="./EA3/EA3926.htm" target="_self">
+<area shape="rect" coords="255,10,445,93" href="./EA2/EA3913.htm" target="_self">
+<area shape="rect" coords="244,173,457,244" href="./EA2/EA3912.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure WFM.02 - Fulfillment Rate diagram</div>
+	<div class="ObjectDetailsNotes">WorkFufillmentRate is used in planning and WorkSpecification configuration. It represents a particular effort (&#8220;consumptionCapacity&#8221; attribute) to do a given amount of particular work (&#8220;quantity&#8221; attribute) in a given location which can be done by a given organization. For example, a fiber installation team for the New York serving area (having a capacity, say, of 100 man days per week) can fulfill 200 fiber layouts.&lt;br/&gt;Note: the rate of work that can be performed may not be linear with the quantity of work. It is calculated based on many inputs. For example:&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The skill qualification of the Pools that the Organization has (senior engineers, interns, testers, etc.) &lt;/li&gt;&lt;li&gt; The specification of the Work (such as its standard duration) &lt;/li&gt;&lt;li&gt; The Specification of the Place or Serving Area (e.g. installation in Rural areas consumes 50% more effort than in Urban areas) and the standardDriving time&lt;/li&gt;&lt;li&gt;&#160;&#160;The same location grouping effect (e.g. it takes 2 hours to install the first 10 fibers, but for the next 20, it would take only one hour. Or, it costs the same effort to install two phone lines instead of one.)&lt;/li&gt;&lt;/ul&gt;<br />&lt;i&gt;Note: Via WorkSpecFulfillmentRate, the relationship between WorkSpecification, WorkforceOrganizationRole, and Place is M&#8211;M, given that there are many variants in fulfillment rates.&lt;/i&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/2/2022 2:32:54 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{3626544B-1749-4315-9A82-D6F43A34E3B0}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

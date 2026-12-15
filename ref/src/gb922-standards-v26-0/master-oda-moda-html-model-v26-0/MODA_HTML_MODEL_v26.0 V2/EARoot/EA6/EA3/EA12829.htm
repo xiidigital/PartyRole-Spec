@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Functional Framework Aggregated Functions Level 1</title>
+<link href="../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Functional Framework Aggregated Functions Level 1 </h1>
+			<!-- <img class="header_image" src="../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../index.htm">MODA</a> / <a href="../EA11938.htm">Functional Framework</a> / <a href="EA12831.htm">Function</a> / <a href="EA12829.htm">Functional Framework Aggregated Functions Level 1</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA1/EA12850.htm">Market Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA2/EA12931.htm">Sales Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA3/EA13029.htm">Customer Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA4/EA13420.htm">Product Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA5/EA13631.htm">Service Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA6/EA13892.htm">Resource Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA7/EA14330.htm">Business Partner Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA8/EA14501.htm">Enterprise Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA9/EA14876.htm">Shared  Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA10/EA15289.htm">Integration Domain</a></li>
+<li><img src="../../../images/4.png" alt="Package"/> <a href="./EA11/EA15365.htm">Aggregated Function TBD</a></li>
+<li><img src="../../../images/178.png" alt="Diagram"/> <a href="EA12829.htm">Functional Framework Aggregated Functions Level 1</a></li>
+<li><img src="../../../images/5.png" alt="Class"/> <a href="EA12832.htm">Aggregated Function1</a></li>
+<li><img src="../../../images/99.png" alt="UMLDiagram"/> <a href="EA12833.htm">Closed Loop Management</a></li>
+<li><img src="../../../images/99.png" alt="UMLDiagram"/> <a href="EA12834.htm">Closed Loop Management</a></li>
+<li><img src="../../../images/99.png" alt="UMLDiagram"/> <a href="EA12835.htm">Closed Loop Management</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA12830.png" usemap="#EA12830" border="0" />
+
+<MAP NAME="EA12830">
+<area shape="rect" coords="608,131,845,148" href="../EA1/EA2/EA11986.htm" target="_self">
+<area shape="rect" coords="608,98,845,115" href="../EA1/EA1/EA11969.htm" target="_self">
+<area shape="rect" coords="31,155,268,172" href="../EA1/EA2/EA11998.htm" target="_self">
+<area shape="rect" coords="31,134,268,151" href="../EA1/EA2/EA11997.htm" target="_self">
+<area shape="rect" coords="28,1302,1995,1319" href="../EA1/EA9/EA12577.htm" target="_self">
+<area shape="rect" coords="303,1168,1718,1185" href="./EA9/EA1/EA14895.htm" target="_self">
+<area shape="rect" coords="303,1190,1718,1207" href="../EA1/EA9/EA12587.htm" target="_self">
+<area shape="rect" coords="28,1346,1995,1363" href="../EA1/EA9/EA12617.htm" target="_self">
+<area shape="rect" coords="896,1139,1133,1156" href="./EA9/EA7/EA15049.htm" target="_self">
+<area shape="rect" coords="897,1091,1134,1108" href="../EA1/EA9/EA12593.htm" target="_self">
+<area shape="rect" coords="906,1466,1143,1483" href="../EA1/EA10/EA12712.htm" target="_self">
+<area shape="rect" coords="28,1544,1995,1562" href="../EA1/EA10/EA12692.htm" target="_self">
+<area shape="rect" coords="1170,1449,1407,1466" href="./EA10/EA4/EA15319.htm" target="_self">
+<area shape="rect" coords="906,1493,1143,1523" href="../EA1/EA10/EA12713.htm" target="_self">
+<area shape="rect" coords="1481,1439,1718,1456" href="../EA1/EA10/EA12694.htm" target="_self">
+<area shape="rect" coords="614,1449,851,1466" href="../EA1/EA10/EA12706.htm" target="_self">
+<area shape="rect" coords="21,1419,2012,1568" href="../../EA2/EA404.htm" target="_self">
+<area shape="rect" coords="28,1390,1995,1407" href="../EA1/EA9/EA12569.htm" target="_self">
+<area shape="rect" coords="28,1368,1995,1385" href="../EA1/EA9/EA12575.htm" target="_self">
+<area shape="rect" coords="896,1115,1133,1132" href="../EA1/EA9/EA12613.htm" target="_self">
+<area shape="rect" coords="28,1324,1995,1341" href="../EA1/EA9/EA12597.htm" target="_self">
+<area shape="rect" coords="1481,1050,1718,1067" href="../EA1/EA9/EA12561.htm" target="_self">
+<area shape="rect" coords="1183,560,1420,577" href="../EA1/EA6/EA12313.htm" target="_self">
+<area shape="rect" coords="1481,558,1718,575" href="../EA1/EA6/EA12316.htm" target="_self">
+<area shape="rect" coords="609,573,846,590" href="../EA1/EA6/EA12306.htm" target="_self">
+<area shape="rect" coords="321,553,558,570" href="../EA1/EA6/EA12304.htm" target="_self">
+<area shape="rect" coords="904,158,1141,175" href="../EA1/EA2/EA12001.htm" target="_self">
+<area shape="rect" coords="608,75,845,92" href="../EA1/EA1/EA11973.htm" target="_self">
+<area shape="rect" coords="1185,334,1422,351" href="./EA4/EA7/EA13552.htm" target="_self">
+<area shape="rect" coords="1185,635,1422,652" href="../EA1/EA7/EA12398.htm" target="_self">
+<area shape="rect" coords="1481,536,1718,553" href="../EA1/EA6/EA12290.htm" target="_self">
+<area shape="rect" coords="1759,431,1996,448" href="../EA1/EA5/EA12218.htm" target="_self">
+<area shape="rect" coords="31,457,268,474" href="../EA1/EA5/EA12170.htm" target="_self">
+<area shape="rect" coords="897,390,1134,407" href="./EA4/EA5/EA13529.htm" target="_self">
+<area shape="rect" coords="897,370,1134,387" href="../EA1/EA4/EA12115.htm" target="_self">
+<area shape="rect" coords="897,249,1134,266" href="./EA3/EA5/EA13109.htm" target="_self">
+<area shape="rect" coords="608,249,845,266" href="../EA1/EA3/EA12021.htm" target="_self">
+<area shape="rect" coords="1480,134,1717,151" href="./EA2/EA7/EA13013.htm" target="_self">
+<area shape="rect" coords="28,1258,1995,1275" href="./EA9/EA11/EA15168.htm" target="_self">
+<area shape="rect" coords="28,1236,1995,1253" href="../EA1/EA9/EA12591.htm" target="_self">
+<area shape="rect" coords="28,1214,1995,1231" href="../EA1/EA9/EA12573.htm" target="_self">
+<area shape="rect" coords="28,1280,1995,1297" href="../EA1/EA9/EA12581.htm" target="_self">
+<area shape="rect" coords="28,893,1995,910" href="./EA8/EA15/EA14863.htm" target="_self">
+<area shape="rect" coords="28,965,1995,982" href="../EA1/EA8/EA12494.htm" target="_self">
+<area shape="rect" coords="28,989,1995,1006" href="./EA8/EA13/EA14832.htm" target="_self">
+<area shape="rect" coords="28,917,1995,934" href="./EA8/EA12/EA14815.htm" target="_self">
+<area shape="rect" coords="28,941,1995,958" href="./EA8/EA11/EA14777.htm" target="_self">
+<area shape="rect" coords="28,845,1995,862" href="../EA1/EA8/EA12480.htm" target="_self">
+<area shape="rect" coords="28,869,1995,886" href="../EA1/EA8/EA12476.htm" target="_self">
+<area shape="rect" coords="897,1067,1134,1084" href="../EA1/EA9/EA12605.htm" target="_self">
+<area shape="rect" coords="614,1067,851,1084" href="../EA1/EA9/EA12599.htm" target="_self">
+<area shape="rect" coords="21,1031,2012,1413" href="../EA1/EA9/EA12611.htm" target="_self">
+<area shape="rect" coords="1759,775,1996,792" href="../EA1/EA8/EA12488.htm" target="_self">
+<area shape="rect" coords="897,793,1134,810" href="./EA8/EA1/EA14518.htm" target="_self">
+<area shape="rect" coords="897,772,1134,789" href="./EA8/EA2/EA14537.htm" target="_self">
+<area shape="rect" coords="1481,773,1718,790" href="./EA8/EA4/EA14592.htm" target="_self">
+<area shape="rect" coords="1481,750,1718,767" href="./EA8/EA3/EA14572.htm" target="_self">
+<area shape="rect" coords="1759,797,1996,814" href="../EA1/EA8/EA12472.htm" target="_self">
+<area shape="rect" coords="1759,753,1996,770" href="../EA1/EA8/EA12468.htm" target="_self">
+<area shape="rect" coords="1759,819,1996,836" href="./EA8/EA5/EA14601.htm" target="_self">
+<area shape="rect" coords="1186,707,1996,724" href="../EA1/EA7/EA12416.htm" target="_self">
+<area shape="rect" coords="29,635,266,652" href="../EA1/EA7/EA12424.htm" target="_self">
+<area shape="rect" coords="29,666,266,683" href="../EA1/EA7/EA12422.htm" target="_self">
+<area shape="rect" coords="29,699,266,716" href="./EA7/EA1/EA14343.htm" target="_self">
+<area shape="rect" coords="1759,682,1996,699" href="../EA1/EA7/EA12408.htm" target="_self">
+<area shape="rect" coords="609,635,846,665" href="../EA1/EA7/EA12406.htm" target="_self">
+<area shape="rect" coords="1481,635,1718,652" href="../EA1/EA7/EA12400.htm" target="_self">
+<area shape="rect" coords="897,658,1134,675" href="./EA7/EA5/EA14390.htm" target="_self">
+<area shape="rect" coords="1759,635,1996,652" href="./EA7/EA9/EA14458.htm" target="_self">
+<area shape="rect" coords="1759,658,1996,675" href="../EA1/EA7/EA12384.htm" target="_self">
+<area shape="rect" coords="609,526,846,543" href="../EA1/EA6/EA12282.htm" target="_self">
+<area shape="rect" coords="609,549,846,566" href="../EA1/EA6/EA12298.htm" target="_self">
+<area shape="rect" coords="898,587,1135,604" href="./EA6/EA10/EA14143.htm" target="_self">
+<area shape="rect" coords="1185,536,1422,553" href="./EA6/EA12/EA14198.htm" target="_self">
+<area shape="rect" coords="1759,510,1996,527" href="../EA1/EA6/EA12292.htm" target="_self">
+<area shape="rect" coords="898,565,1135,582" href="../EA1/EA6/EA12288.htm" target="_self">
+<area shape="rect" coords="31,531,268,548" href="../EA1/EA6/EA12286.htm" target="_self">
+<area shape="rect" coords="31,557,268,574" href="../EA1/EA6/EA12284.htm" target="_self">
+<area shape="rect" coords="1481,510,1718,527" href="../EA1/EA6/EA12280.htm" target="_self">
+<area shape="rect" coords="1185,510,1422,527" href="../EA1/EA6/EA12278.htm" target="_self">
+<area shape="rect" coords="898,543,1135,560" href="./EA6/EA8/EA14024.htm" target="_self">
+<area shape="rect" coords="321,526,558,543" href="./EA6/EA3/EA13942.htm" target="_self">
+<area shape="rect" coords="609,428,846,445" href="../EA1/EA5/EA12212.htm" target="_self">
+<area shape="rect" coords="898,453,1135,470" href="../EA1/EA5/EA12210.htm" target="_self">
+<area shape="rect" coords="29,427,266,444" href="../EA1/EA5/EA12206.htm" target="_self">
+<area shape="rect" coords="609,453,846,470" href="../EA1/EA5/EA12202.htm" target="_self">
+<area shape="rect" coords="1481,470,1718,487" href="../EA1/EA5/EA12198.htm" target="_self">
+<area shape="rect" coords="609,480,846,497" href="./EA5/EA4/EA13685.htm" target="_self">
+<area shape="rect" coords="1482,430,1719,447" href="../EA1/EA5/EA12190.htm" target="_self">
+<area shape="rect" coords="1183,427,1420,444" href="./EA5/EA10/EA13789.htm" target="_self">
+<area shape="rect" coords="898,480,1135,497" href="../EA1/EA5/EA12184.htm" target="_self">
+<area shape="rect" coords="1183,470,1420,487" href="./EA5/EA9/EA13775.htm" target="_self">
+<area shape="rect" coords="319,427,556,444" href="../EA1/EA5/EA12176.htm" target="_self">
+<area shape="rect" coords="897,348,1134,365" href="../EA1/EA4/EA12113.htm" target="_self">
+<area shape="rect" coords="1759,334,1996,351" href="./EA4/EA10/EA13604.htm" target="_self">
+<area shape="rect" coords="1759,365,1996,382" href="./EA4/EA9/EA13586.htm" target="_self">
+<area shape="rect" coords="31,334,268,364" href="./EA4/EA2/EA13452.htm" target="_self">
+<area shape="rect" coords="609,335,846,352" href="./EA4/EA3/EA13465.htm" target="_self">
+<area shape="rect" coords="1481,223,1718,240" href="../EA1/EA3/EA12043.htm" target="_self">
+<area shape="rect" coords="1481,334,1718,351" href="./EA4/EA8/EA13559.htm" target="_self">
+<area shape="rect" coords="31,369,268,386" href="../EA1/EA4/EA12109.htm" target="_self">
+<area shape="rect" coords="1187,249,1997,266" href="../EA1/EA3/EA12051.htm" target="_self">
+<area shape="rect" coords="1187,282,1997,299" href="./EA3/EA11/EA13359.htm" target="_self">
+<area shape="rect" coords="1759,223,1996,240" href="../EA1/EA3/EA12049.htm" target="_self">
+<area shape="rect" coords="31,200,268,217" href="../EA1/EA3/EA12045.htm" target="_self">
+<area shape="rect" coords="1481,200,1718,217" href="./EA3/EA7/EA13185.htm" target="_self">
+<area shape="rect" coords="1185,200,1422,217" href="../EA1/EA3/EA12037.htm" target="_self">
+<area shape="rect" coords="897,214,1134,231" href="../EA1/EA3/EA12031.htm" target="_self">
+<area shape="rect" coords="608,201,845,218" href="./EA3/EA2/EA13058.htm" target="_self">
+<area shape="rect" coords="1759,200,1996,217" href="../EA1/EA3/EA12027.htm" target="_self">
+<area shape="rect" coords="1184,134,1421,151" href="../EA1/EA2/EA11994.htm" target="_self">
+<area shape="rect" coords="608,155,845,172" href="../EA1/EA2/EA11988.htm" target="_self">
+<area shape="rect" coords="30,83,267,100" href="../EA1/EA1/EA11966.htm" target="_self">
+<area shape="rect" coords="897,83,1134,100" href="../EA1/EA1/EA11964.htm" target="_self">
+<area shape="rect" coords="608,51,845,68" href="../EA1/EA1/EA11962.htm" target="_self">
+<area shape="rect" coords="31,55,268,72" href="../EA1/EA1/EA11958.htm" target="_self">
+<area shape="rect" coords="21,507,2012,618" href="../../EA2/EA399.htm" target="_self">
+<area shape="rect" coords="21,624,2012,736" href="../EA1/EA7/EA12382.htm" target="_self">
+<area shape="rect" coords="21,412,2012,501" href="../../EA2/EA398.htm" target="_self">
+<area shape="rect" coords="21,742,2012,1025" href="../../EA2/EA401.htm" target="_self">
+<area shape="rect" coords="21,44,2012,121" href="../../EA2/EA394.htm" target="_self">
+<area shape="rect" coords="21,184,2012,309" href="../../EA2/EA397.htm" target="_self">
+<area shape="rect" coords="21,315,2012,406" href="../../EA2/EA396.htm" target="_self">
+<area shape="rect" coords="20,127,2011,178" href="../../EA2/EA395.htm" target="_self">
+<area shape="rect" coords="1452,10,1731,1580" href="../../EA3/EA428.htm" target="_self">
+<area shape="rect" coords="1164,10,1443,1580" href="../../EA3/EA427.htm" target="_self">
+<area shape="rect" coords="1738,11,2017,1581" href="../../EA3/EA429.htm" target="_self">
+<area shape="rect" coords="876,10,1155,1580" href="../../EA3/EA426.htm" target="_self">
+<area shape="rect" coords="588,10,867,1580" href="../../EA3/EA425.htm" target="_self">
+<area shape="rect" coords="300,10,579,1580" href="../../EA3/EA424.htm" target="_self">
+<area shape="rect" coords="10,10,289,1580" href="../../EA3/EA423.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Functional Framework Aggregated Functions Level 1 diagram</div>
+	<div class="ObjectDetailsNotes">&lt;font color=&quot;#29313b&quot;&gt;The Following Figure shows Sub-Domains Functions Level 1 according to their localization in Horizontal and Vertical Domains.&lt;/font&gt;&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;As in Business Framework, some groupings cover several Vertical Domains such as FAB for Fulfillment &amp; Assurance &amp; Billing Revenue Management and ALL for all Verticals Domains.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;A Horizontal Domain &#8220;Cross Domain&#8221; Horizontal Domain has been added (to be validated) to contain Functions useful to different Horizontal Domains such as &#8220;Privacy Management&#8221; useful as well for Party playing Customer, Employee or Business Partner roles. &lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Common Domain has not been yet well studied and needs further investigation. Today it contains generic functions such as Catalog Entity Management instead of having specific functions for Product, Service and Resource Horizontal Domain as in each of it, specificities exist.&lt;/i&gt;&lt;/font&gt;&lt;/li&gt;&lt;/ul&gt;<br />&lt;font color=&quot;#29313b&quot;&gt;&lt;i&gt;Integration Domain has not been studied.&lt;/i&gt;&lt;/font&gt;&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">8/17/2022 10:49:51 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">1/26/2026 12:42:22 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">22.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{D79FFE22-9A62-42ef-AB90-09451FCFC739}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

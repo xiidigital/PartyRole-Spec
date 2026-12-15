@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure I.03 - Intent Example Two</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure I.03 - Intent Example Two </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA6069.htm">Intent ABE</a> / <a href="EA6065.htm">Figure I.03 - Intent Example Two</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA6061.htm">Figure I.01 - Intent ABE</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6063.htm">Figure I.02 - Intent Example One</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA6065.htm">Figure I.03 - Intent Example Two</a></li>
+<li><img src="../../../../../images/183.png" alt="Diagram"/> <a href="EA6067.htm">Figure I.04 - IntentHandler State Machine</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6076.htm">Intent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA6077.htm">IntentReport</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6072.htm">Intent Example 1: Intent</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6073.htm">Intent Report 1: IntentReport</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6074.htm">reportSOE: IntentReport</a></li>
+<li><img src="../../../../../images/25.png" alt="Object"/> <a href="EA6075.htm">SliceOptimizationExample: Intent</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA6066.png" usemap="#EA6066" border="0" />
+
+<MAP NAME="EA6066">
+<area shape="rect" coords="475,12,870,67" href="EA6074.htm" target="_self">
+<area shape="rect" coords="10,10,382,72" href="EA6075.htm" target="_self">
+<area shape="rect" coords="10,106,376,666" href="EA6070.htm" target="_self">
+<area shape="rect" coords="471,106,870,712" href="EA6071.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure I.03 - Intent Example Two diagram</div>
+	<div class="ObjectDetailsNotes">Following is a second, more detailed intent example, with a focus on expressions:&lt;br/&gt;&lt;b&gt;Intent Expression Example&lt;/b&gt;&lt;br/&gt;This example intent requires that two resources are delivered: a service called &#8220;ExampleService&#8221; and a slice called &#8220;ExampleSlice&#8221;. Both are specified through service descriptions in the operator&#39;s service catalog.&lt;br/&gt;The example first defines a set of prefixes for models used in the expression of this intent. Each model practically resides in its own namespace referred to by the prefix. The prefix also abbreviates long URIs by substituting their fixed portion into a short prefix string. This is a syntactic feature of Turtle, which enhances the human readability of model expressions. In this respect the string &quot;:&quot; is the shortest possible prefix. It is used in this example for the hypothetical operator&#39;s domain. All dynamic operational instances of intent management reside within this domain and its associated namespace. This is the sub-graph of all intent and its components.&lt;br/&gt;This example introduces a dedicated namespace referring to the catalog of the operator. This allows referring to entries in the catalog directly through IRI/URI. The example also postulates that there is an intent extension model specific to slice management and defined by an example standards defining organization called &quot;sdo1&#8220; (see sli prefix)&lt;br/&gt;&lt;br/&gt;&lt;b&gt;Intent Report Expression Example&lt;/b&gt;&lt;br/&gt;In this example intent report all expectations from the original intent are met and the system is therefore compliant to the intent.&lt;br/&gt;This example shows the intent report individual :IntentReport42. It is an individual of class icm:IntentReport. The property icm:reportsAbout states that it is a report for the intent individual :ExampleIntentXYZ.&lt;br/&gt;Using the icm:hasInformation property the report contains general information, such as the owner and handler of the intent, the timestamp of the report generation, the current handling and update states and the sequence number of this report.&lt;br/&gt;The report contains five expectation report individuals matching the five expectations in the intent. They are assigned to the intent using the icm:hasExpectationReport property.&lt;br/&gt;The intent report defines three targets corresponding to the targets of the intent. The intent did not specify a concrete resource for slice and service. The handler has however selected suitable resources and refers to them using the &lt;b&gt;icm:targetResource&lt;/b&gt; property in its target definition.&lt;br/&gt;The expectation report :ER1_SliceDelivery corresponds to the expectation :Exp1_slice_delivery in the intent. The requirement is to deliver a service according to a description found in the catalog. This did steer the selection of a resource for the respective target. The expectation report confirms compliance and reports the description of the selected target resource. It matches the required one and this has established compliance.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">5/2/2022 9:05:24 AM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/25/2022 8:14:16 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{9DEA81F6-D7BF-4562-BB20-2C05DC859246}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

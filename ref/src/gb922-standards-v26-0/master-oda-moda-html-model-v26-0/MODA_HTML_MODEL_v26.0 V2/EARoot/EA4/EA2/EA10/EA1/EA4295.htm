@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure BT.01 - Base Types</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure BT.01 - Base Types </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA4303.htm">Base Types ABE</a> / <a href="EA4295.htm">Figure BT.01 - Base Types</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA4327.htm">Base Types Example ABE</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4295.htm">Figure BT.01 - Base Types</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4297.htm">Figure BT.02 – I01 Point – Interval Relations</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4299.htm">Figure BT.03 – I02 Interval – Interval Relations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4301.htm">Figure BT.04 - Base Type Example</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4323.htm">URI</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4324.htm">URL</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4306.htm">AttributeValuePair</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4308.htm">CostRate</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4309.htm">DateTime</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA4310.htm">DaysOfMonth</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA4311.htm">DaysOfWeek</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4312.htm">Duration</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4313.htm">Filter</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4314.htm">Money</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4315.htm">ObjectName</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4316.htm">Quantity</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4317.htm">Range</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4318.htm">Rate</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA4319.htm">RecurrentInterval</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA4320.htm">ReportingPeriod</a></li>
+<li><img src="../../../../../images/247.png" alt="Enumeration"/> <a href="EA4321.htm">TimeGranularity</a></li>
+<li><img src="../../../../../images/230.png" alt="DataType"/> <a href="EA4322.htm">TimePeriod</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4296.png" usemap="#EA4296" border="0" />
+
+<MAP NAME="EA4296">
+<area shape="rect" coords="10,10,129,78" href="EA4306.htm" target="_self">
+<area shape="rect" coords="153,116,243,205" href="EA4316.htm" target="_self">
+<area shape="rect" coords="296,10,386,99" href="EA4312.htm" target="_self">
+<area shape="rect" coords="296,116,416,188" href="EA4317.htm" target="_self">
+<area shape="rect" coords="10,222,137,311" href="EA4318.htm" target="_self">
+<area shape="rect" coords="153,10,280,99" href="EA4308.htm" target="_self">
+<area shape="rect" coords="153,222,281,294" href="EA4322.htm" target="_self">
+<area shape="rect" coords="10,116,100,205" href="EA4314.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure BT.01 - Base Types diagram</div>
+	<div class="ObjectDetailsNotes">This paragraph covers the Base Types ABE from Common Business Domain that have been found to be useful during the documentation of the SID business models.&lt;br/&gt;Standard types like String, Integer etc are not covered as these are usually provided by commonly used programming languages.&lt;br/&gt;It is not intended to define simplistic restricted fundamental types like String(7) or Number(3).&lt;br/&gt;These Base Types are not intended to have their own identity (they don&#8217;t have an id like a Managed Entity). This means that these entities would not normally be shared, but would be private attributes of an entity.&lt;br/&gt;Fowler defines entities like these as &#8220;value objects&#8221;, which he defines as:&lt;br/&gt;&lt;i&gt;&#8220;A small simple object, like money or a date range, whose equality isn&#39;t based on identity&#8221; [Fowler-PoEAA]&lt;/i&gt;&lt;br/&gt;When there is a need to show that a Business Entity is only valid for a certain time, this will be shown by an attribute called validFor, of type TimePeriod. In the design model, temporal support may be implemented in other ways, [Fowler-time] but this approach has been chosen for the analysis model as it shows the requirement without cluttering up the model.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">6/8/2022 8:18:13 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{0D6A46BE-1FF5-43a8-BCAE-0CD903D03587}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

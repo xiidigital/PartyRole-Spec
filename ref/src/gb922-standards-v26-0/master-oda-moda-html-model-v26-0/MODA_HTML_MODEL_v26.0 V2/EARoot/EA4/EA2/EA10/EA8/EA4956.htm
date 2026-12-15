@@ -1,0 +1,172 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure CP.01 - Configuration Spec and Configuration</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure CP.01 - Configuration Spec and Configuration </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA4972.htm">Configuration and Profiling ABE</a> / <a href="EA4956.htm">Figure CP.01 - Configuration Spec and Configuration</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5011.htm">Configuration Model Instances</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4956.htm">Figure CP.01 - Configuration Spec and Configuration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4958.htm">Figure CP.01 – I01 - Resource and Configuration Examples</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4960.htm">Figure CP.02 - Configuration Specs Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4962.htm">Figure CP.02a - Configuration Specification Relationship</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4964.htm">Figure CP.03 - Configuration Spec and Configuration Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4966.htm">Figure CP.03a - Entities Serve as Configuration Specifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4968.htm">Figure CP.04 - Configuration Spec Characteristic Constraints</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4970.htm">Figure CP.05 - ConfigurationSpec Governed by Policy</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4974.htm">CompAtomicConfigSpecRel</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4975.htm">ConfigRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4976.htm">ConfigSpecCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4977.htm">ConfigSpecConstraintMember</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4978.htm">ConfigSpecRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4979.htm">Configuration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4981.htm">ConfigurationSpecConstraint</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4982.htm">ConfigurationSpecification</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4957.png" usemap="#EA4957" border="0" />
+
+<MAP NAME="EA4957">
+<area shape="rect" coords="506,406,616,441" href="../../EA5/EA4/EA1/EA1901.htm" target="_self">
+<area shape="rect" coords="677,406,787,441" href="../../EA6/EA4/EA2298.htm" target="_self">
+<area shape="rect" coords="840,406,950,441" href="../../EA7/EA3/EA2850.htm" target="_self">
+<area shape="rect" coords="160,406,309,441" href="../../EA7/EA2/EA2559.htm" target="_self">
+<area shape="rect" coords="10,406,153,441" href="../../EA6/EA3/EA2187.htm" target="_self">
+<area shape="rect" coords="320,406,470,441" href="../../EA5/EA2/EA1642.htm" target="_self">
+<area shape="rect" coords="648,10,819,69" href="EA4975.htm" target="_self">
+<area shape="rect" coords="139,10,338,69" href="EA4978.htm" target="_self">
+<area shape="rect" coords="817,289,973,324" href="../../EA7/EA4/EA3290.htm" target="_self">
+<area shape="rect" coords="659,289,805,324" href="../../EA6/EA5/EA2367.htm" target="_self">
+<area shape="rect" coords="484,289,638,324" href="../../EA5/EA8/EA2064.htm" target="_self">
+<area shape="rect" coords="160,289,309,324" href="../../EA7/EA4/EA3289.htm" target="_self">
+<area shape="rect" coords="10,289,145,324" href="../../EA6/EA5/EA2366.htm" target="_self">
+<area shape="rect" coords="326,289,465,324" href="../../EA5/EA8/EA2063.htm" target="_self">
+<area shape="rect" coords="664,130,802,213" href="EA4979.htm" target="_self">
+<area shape="rect" coords="145,130,327,225" href="EA4982.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure CP.01 - Configuration Spec and Configuration diagram</div>
+	<div class="ObjectDetailsNotes">A Configuration may contain one or more parts (which is realized by using the Atomic/Composite pattern, but it is represented as a single entity - ConfigurationRelationship), and each part may contain zero or more fields. Each field may have attributes that are statically or dynamically defined. Some of these fields have fixed values, while others provide values from which a choice or choices can be made (e.g., using the EntitySpec/Entity and/or CharacteristicSpec/CharacteristicValue patterns).&lt;br/&gt;The SID framework has defined both a Service Configuration ABE as well as a Resource Configuration ABE. There are eTOM L2 core processes that deal with configuring services (Service Configuration &amp; Activation) and provisioning resources (Resource Provisioning), as well as TAM applications that support these processes and ABEs. The purpose of this document is to define these two key concepts from these ABEs, and describe how they can be used to aid in the configuration process. There is also a Product Configuration ABE that has been added to the SID framework that is included in this guide book and the model. &lt;br/&gt;&lt;b&gt;Introduction and Motivation&lt;/b&gt;&lt;br/&gt;The configuration of products, services and resources may consist of a number of very complex processes. An approach to reducing the complex of the configuration process is to identify common patterns that can be re-used. To that end, this document and the associated business agreement (mentioned previously) sets out to identify common re-usable patterns in the area of product, service and resource configuration.&#160;&#160;These are modeled within the Configuration and Profiling ABE in the Common Business Entities domain. &lt;br/&gt;It is envisioned that SID implementers will begin to use the Service Configuration ABE as an alternative to Resource Facing Service Specification and Resource Facing Service ABEs.&#160;&#160;The reason is that the Service Configuration ABE provides a more complete model that represents how services are configured.&#160;&#160;However, the current Resource Facing Service ABEs will not be removed from the model to preserve backward compatibility and to not impact conformance to them.&lt;br/&gt;&lt;br/&gt;A Configuration (also referred to as a Profile) defines how a Resource, Service, or Product operates or functions. A Configuration may contain one or more parts (which is realized by using the Atomic/Composite pattern, but it is represented as a single entity - ConfigurationRelationship), and each part may contain zero or more fields. Each field may have attributes that are statically or dynamically defined. Some of these fields have fixed values, while others provide values from which a choice or choices can be made (e.g., using the EntitySpec/Entity and/or CharacteristicSpec/CharacteristicValue patterns).&lt;br/&gt;Starting from the right-side of the figure:&lt;br/&gt;&lt;ul&gt;<br />&lt;li&gt;The Resource, Service and Product classes are as defined in the SID model.&lt;/li&gt;&lt;/ul&gt;<br />&lt;ul&gt;<br />&lt;li&gt;The associated configuration objects are used to define additional properties (attributes) of the associated entity. For example, consider an Equipment instance (a Resource). The intrinsic properties of the Equipment instance (perhaps but not necessarily common to all Equipment instances) are defined in the Resource itself. Additional properties (which may not be common to all Equipment instances) are provided in one or one Resource Configuration instances.&lt;/li&gt;&lt;/ul&gt;<br />&lt;ul&gt;<br />&lt;li&gt;It is possible to relate one instance of Configuration to several others via the ConfigRelationship. This is useful when configuring complex (aggregate) entities. For example, to configure a circuit pack, one may also need to configure the various ports supported by the circuit pack and in turn, the connection termination points supported by the ports.&lt;/li&gt;&lt;/ul&gt;<br />On the left-side of the figure, there are various Configuration Specifications that correspond to the various Configuration classes on the right-side of the figure. This is the typical EntitySpecification/Entity pattern already present in the SID model but now applied to a particular kind of Entity, i.e., a Configuration.&#160;&#160;The EntitySpecification represents the definition of an entity. The idea is that the various ResourceConfigSpec instances are reusable across many instances of Resource.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">5/16/2026 2:16:00 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{3495BCAF-A736-40ec-8707-CD22ABFC920E}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

@@ -1,0 +1,226 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Policy ABE</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Policy ABE </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA432.htm">Information Framework</a> / <a href="../EA963.htm">Business Entity</a> / <a href="EA4267.htm">Patterns Domain</a> / <a href="./EA11/EA5424.htm">Policy ABE</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA1/EA5449.htm">Policy Application ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA2/EA5481.htm">Policy Framework ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA3/EA5493.htm">Policy Framework Spec ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA4/EA5505.htm">Policy Management ABE</a></li>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA11/EA5/EA5508.htm">Policy Structure ABE</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA11/EA5352.htm">Figure 1P-1.  Frameworx Viewpoints</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA11/EA5354.htm">Figure 1P-2.  Level One of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA11/EA5356.htm">Figure 1P-3.  Level Two of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA11/EA5358.htm">Figure 1P-4. The Concept of Model Mapping </a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5360.htm">Figure 1P-08 - Conceptual PolicyRule</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5362.htm">Figure 1P-09 - PolicyRule</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5364.htm">Figure 1P-09a - Event Condition Action</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5366.htm">Figure 1P-10 - PolicyGroup</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5368.htm">Figure 1P-11 - Simple PolicySet</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5370.htm">Figure 1P-12 - Detailed PolicySet</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA11/EA5372.htm">Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5374.htm">Figure 1P-14- Simple PolicyEvent</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5376.htm">Figure 1P-15 - Simple PolicyStatement</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5378.htm">Figure 1P-16 - Simple PolicyVariable</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5380.htm">Figure 1P-17 - Simple PolicyValue</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5382.htm">Figure 1P-18 - Simple PolicyCondition</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5384.htm">Figure 1P-19 - Simple PolicyAction</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5386.htm">Figure 1P-20 - PolicyApp Interactions</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5388.htm">Figure 1P-21 - PolicyApplication Subclasses</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA11/EA5390.htm">Figure 1P-22 - Anatomy of a PolicyServer</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5392.htm">Figure 1P-23 - PolicyBroker</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5394.htm">Figure 1P-24 - Principal Relationships of a PolicyDecisionPoint</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5396.htm">Figure 1P-25 - Principal Relationships of a PolicyExecutionPoint</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5398.htm">Figure 1P-26 - Principal Relationships of a PolicyEnforcementPoint</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5400.htm">Figure 1P-27- Policy Application Detailed Diagram</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5402.htm">Figure 1P-28 - PolicyApp Roles</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5404.htm">Figure 1P-29 - PolicyAppRole Subclasses</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5406.htm">Figure 1P-30 - Policy Management Overview</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5408.htm">Figure 1P-31- PolicyEventSpec</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5410.htm">Figure 1P-32 - PolicyEventType</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5412.htm">Figure 1P-33 - PolicySetSpec</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5414.htm">Figure 1P-34 - PolicyRuleSpec</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5416.htm">Figure 1P-35 - PolicyConditionSpec</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5418.htm">Figure 1P-36 - PolicyActionSpec</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5420.htm">Figure 1P-37 - PolicyStatementSpec</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA11/EA5422.htm">Figure 1P-38 - Policy ABE - PolicyApp ABE Interaction</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Policy ABE", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">The &lt;b&gt;Policy ABE&lt;/b&gt; represents specification of Policy (i.e. set of Policy Rules) as well as Policy Entities.&lt;br/&gt;It also carries information needed for managing Policies and tracking Policy application.&lt;br/&gt;A Policy Rule defines:&lt;br/&gt;&#160;&#160;&#160;- Events triggering the evaluation of the rule such as every first day of a month or the production of a bill...&lt;br/&gt;&#160;&#160;&#160;- Conditions that have to be checked such as If the invoice amount is above 100 &#8364; or If more than 2 hours of international call...&lt;br/&gt;&#160;&#160;&#160;- and actions that should be performed if the condition clause is evaluated to TRUE such as Give 5 hours of local call for free or apply a specific tariff.&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:38:46 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="../EA955.htm">SID  Map</a>, [ComD-01] Common ABEs Level 1, <a href="EA4261.htm">[PatternD-01] Pattern ABEs Level 1</a>, <a href="../EA957.htm">SID  Map II</a>, <a href="EA4263.htm">[PatternD-02] Pattern ABEs Level 1 & 2</a>, <a href="../EA959.htm"> SID Map III</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{57B5364A-4447-4b17-B5F2-8232BC257C4C}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">1/10/2022 12:03:20 PM</td>
+		</tr>
+	</table>	<div class="TableGroup" id="TableGroup">
+		<ul class="ItemTitle">
+			<li onClick="parent != null ? parent.toggleItem('TaggedVal') : toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
+		</ul>
+<div class="ObjectDetails" id="TaggedValTable">
+	<table align="center" border="0" cellspacing="0" cellpadding="0" class="ObjectDetails">
+		<tr>
+			<td width="50%" class="TableHeading">Property</td>
+			<td width="50%" class="TableHeading">Value</td>
+		</tr>
+		<tr>
+				<td width="50%" class="TableRow" valign="top">RefGUID</td>
+				<td width="50%" class="TableRow" valign="top">{62F67A23-B951-49c2-9D69-AF445B95BB8F}</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario16969" onclick="parent.toggleDiv('detailsDIVScenario16969','DetailsImageScenario16969')" />Specification:
+						<div id="detailsDIVScenario16969" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">rsa_guid</td>
+				<td width="50%" class="TableRow" valign="top">_3E3F0EC000E93E3F0ECE00AE</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario16970" onclick="parent.toggleDiv('detailsDIVScenario16970','DetailsImageScenario16970')" />Specification:
+						<div id="detailsDIVScenario16970" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr>
+	</table>
+</div>	</div>
+</div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

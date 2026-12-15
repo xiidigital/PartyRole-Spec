@@ -1,0 +1,164 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure CP.03 - Configuration Spec and Configuration Characteristics</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure CP.03 - Configuration Spec and Configuration Characteristics </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA4972.htm">Configuration and Profiling ABE</a> / <a href="EA4964.htm">Figure CP.03 - Configuration Spec and Configuration Characteristics</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5011.htm">Configuration Model Instances</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4956.htm">Figure CP.01 - Configuration Spec and Configuration</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA4958.htm">Figure CP.01 – I01 - Resource and Configuration Examples</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4960.htm">Figure CP.02 - Configuration Specs Associations</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4962.htm">Figure CP.02a - Configuration Specification Relationship</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4964.htm">Figure CP.03 - Configuration Spec and Configuration Characteristics</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4966.htm">Figure CP.03a - Entities Serve as Configuration Specifications</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4968.htm">Figure CP.04 - Configuration Spec Characteristic Constraints</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA4970.htm">Figure CP.05 - ConfigurationSpec Governed by Policy</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4974.htm">CompAtomicConfigSpecRel</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4975.htm">ConfigRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4976.htm">ConfigSpecCharUse</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4977.htm">ConfigSpecConstraintMember</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4978.htm">ConfigSpecRelationship</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4979.htm">Configuration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4981.htm">ConfigurationSpecConstraint</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA4982.htm">ConfigurationSpecification</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA4965.png" usemap="#EA4965" border="0" />
+
+<MAP NAME="EA4965">
+<area shape="rect" coords="43,299,220,367" href="EA4976.htm" target="_self">
+<area shape="rect" coords="686,10,831,63" href="../EA2/EA2/EA4622.htm" target="_self">
+<area shape="rect" coords="394,140,560,186" href="../EA2/EA2/EA4621.htm" target="_self">
+<area shape="rect" coords="258,233,456,292" href="../EA2/EA2/EA4626.htm" target="_self">
+<area shape="rect" coords="159,10,340,56" href="../EA2/EA2/EA4619.htm" target="_self">
+<area shape="rect" coords="60,115,204,167" href="../EA2/EA2/EA4624.htm" target="_self">
+<area shape="rect" coords="689,284,827,383" href="EA4979.htm" target="_self">
+<area shape="rect" coords="147,444,316,555" href="EA4982.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure CP.03 - Configuration Spec and Configuration Characteristics diagram</div>
+	<div class="ObjectDetailsNotes">The following Figure shows (in more detail) how a Configuration Specification acts on a Configuration instance.&lt;br/&gt;Let&#8217;s take the example of Bandwidth represented by an instance of CharacteristicSpecification and Upstream / Downstream Bandwidth represented by an instance of EntitySpecCharUse.&lt;br/&gt;In this example, a particular usage of Bandwidth (upstream and downstream) is applied to (constrain) a Characteristic Value of a given Configuration. EntitySpecCharValueUse enables a subset of the CharSpecValues to apply for a particular &#8220;use&#8221; of the CharSpec.&lt;br/&gt;The above may appear complex for usage over an interface. However, the entire set of entities/attributes shown here does not have to be sent across an interface. The interface operations may just carry the information via reference (not value). Further, this information model is intended to be independent of implementation. Various interface tooling can used to transform the information model to an implementation-specific (data) model.&lt;br/&gt;Note that a CharacteristicValue may be related directly to a CharacteristicSpecification for those specifications that do not have associated CharacteristicSpecValues (there is no enumeration of permitted values for the CharacteristicSpecification).&#160;&#160;In these cases the CharacteristicValue must be entered when an instance of it is created.&lt;br/&gt;In some cases a CharacteristicSpecification and its associated EntitySpecCharUse can be used to assign a value to an explicitly modeled attribute for an entity, such as the supportedConnectionRates attribute for a ConnectionTerminationPoint.&#160;&#160;The ConfigSpecCharUse entity shown in the following Figure is modeled to support this requirement.&#160;&#160;In this example the name of the Characteristic would be supportedConnectionRates; it would be matched to the explicit attribute in the entity in order to assign it a value.&#160;&#160;This use of characteristics is particularly useful if the explicit attribute can be assigned a value from a range of possible values.&#160;&#160;If an entity, such as Product, Service, or Resource, is desired to be used an entire series of entity instances would be required to accomplish this.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/15/2023 3:20:04 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{98D84F85-5AF0-40a0-8AEE-66E183307AFD}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

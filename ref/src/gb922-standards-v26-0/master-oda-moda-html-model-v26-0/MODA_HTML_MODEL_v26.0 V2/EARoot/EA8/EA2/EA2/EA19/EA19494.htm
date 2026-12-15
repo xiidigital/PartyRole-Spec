@@ -1,0 +1,224 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>SLAM</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> SLAM </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA16068.htm">Business Metrics</a> / <a href="../../EA16954.htm">Metrics</a> / <a href="../EA16998.htm">Metrics</a> / <a href="EA19494.htm">SLAM</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/188.png" alt="Diagram"/> <a href="EA19492.htm">SLAM</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19495.htm"># of Video over IP Sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19496.htm"># of Video over IP sessions with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19497.htm"># of Video over IP sessions with either audio or video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19498.htm"># of Video over IP sessions with video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19499.htm"># Packets delayed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19500.htm"># Packets Duplicated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19501.htm"># Packets lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19502.htm"># Packets Out of Sequence</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19503.htm"># Packets sent</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19504.htm"># Packets with Jitter</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19505.htm"># seconds of Video over IP Sessions</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19506.htm"># seconds of Video over IP Sessions with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19507.htm"># seconds of Video over IP Sessions with Video or audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19508.htm"># seconds of Video over IP Sessions with Video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19509.htm"># sessions experiencing a DSQ event of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19510.htm"># sessions non-synced audio/video of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19511.htm"># SLA Breaches</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19512.htm"># SLAs Active</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19513.htm"># SLAs Declined</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19514.htm"># SLAs In Development</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19515.htm"># SLAs in Special Category</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19516.htm"># SLAs Terminated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19517.htm"># video over IP sessions with multiple DSQ events &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19518.htm"># video over IP sessions with one or more DSQ event &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19519.htm">$ Cost of SLA Breach</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19520.htm">$ Costs Generated by Active SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19521.htm">$ Revenue Generated by SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19522.htm">$ Spent Developing SLAs</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19523.htm">% Packets delayed</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19524.htm">% Packets Duplicated</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19525.htm">% Packets lost</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19526.htm">% Packets Out of Sequence</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19527.htm">% Packets with Jitter</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19528.htm">% sessions non-synced audio/video of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19529.htm">% SLA Met</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19530.htm">Answer Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19531.htm">Burst Density</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19532.htm">Burst Length</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19533.htm">Call Premature Release Probability</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19534.htm">Distortion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19535.htm">Echo</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19536.htm">End System Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19537.htm">External R Factor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19538.htm">Gap Density</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19539.htm">Gap Length</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19540.htm">Jitter Buffer Configuration</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19541.htm">Jitter Buffer Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19542.htm">Mean Opinion Score Conversational Quality</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19543.htm">Mean Opinion Score Listening Quality</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19544.htm">MOS-CQO or MOS-CQE</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19545.htm">MOS-LQO or MOS-LQE</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19546.htm">Noise Level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19547.htm">Noise Level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19548.htm">Packet Discard Rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19549.htm">Packet Loss Rate</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19550.htm">Percentage of session time with combined audio/video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19551.htm">Percentage of session time with Video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19552.htm">Percentage of sessions experiencing multiple DSQ events &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19553.htm">Percentage of sessions experiencing one or more DSQ event &lt; x%</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19554.htm">Percentage of sessions with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19555.htm">Percentage of sessions with combined audio/video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19556.htm">Percentage of sessions with video quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19557.htm">Percentage of Video over IP session time with audio quality &lt; X (on MOS scale)</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19558.htm">Percentage sessions experiencing a DSQ event of &gt; T seconds / hour</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19559.htm">PLC Type</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19560.htm">Probability of Completion</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19561.htm">Probability of First Registration Failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19562.htm">Probability of Registration Failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19563.htm">Probability of Termination Failure</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19564.htm">R Factor</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19565.htm">Residual Echo Return Loss</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19566.htm">Round Trip Delay</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19567.htm">Short Call Ratio</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19569.htm">Signal Level</a></li>
+<li><img src="../../../../../images/5.png" alt="Class"/> <a href="EA19568.htm">Signal Level</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("SLAM", " : "))</script> SLA Management   </span>
+	
+		<div class="ObjectDetailsNotes">A small number of metrics related to SLA management.&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:31:42 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Giu Platania</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">22.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{6230DA1E-3BB7-4628-91A0-E40CEA2B6F99}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">5/23/2022 9:13:28 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

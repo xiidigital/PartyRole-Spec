@@ -1,0 +1,181 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Document ABE</title>
+<link href="../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Document ABE </h1>
+			<!-- <img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../index.htm">MODA</a> / <a href="../../EA432.htm">Information Framework</a> / <a href="../EA963.htm">Business Entity</a> / <a href="EA6528.htm">Shared Domain</a> / <a href="./EA10/EA7292.htm">Document ABE</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../images/4.png" alt="Package"/> <a href="./EA10/EA7340.htm">Document Example Elements</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA10/EA7268.htm">Figure D.01 - Document Overview</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA10/EA7270.htm">Figure D.02 - Document Specification</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA10/EA7272.htm">Figure D.03 - Document Catalog</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA10/EA7274.htm">Figure D.03 - I01 - Offer Subscription Document Template Illustration </a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA10/EA7276.htm">Figure D.03 - I.02 - Offer Subscription Illustration</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA10/EA7278.htm">Figure D.03 - I03 - Welcome Email</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA10/EA7280.htm">Figure D.04 - Generated Document</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA10/EA7282.htm">Figure D.04 - I.01 - Welcome Email Description</a></li>
+<li><img src="../../../../images/177.png" alt="Diagram"/> <a href="./EA10/EA7284.htm">Figure D.04 - I.02 - Welcome Email Description Illustration</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA10/EA7286.htm">Figure D.05 - Links Between Document and Other ABEs</a></li>
+<li><img src="../../../../images/175.png" alt="Diagram"/> <a href="./EA10/EA7288.htm">Figure D.06 - Document Complete View</a></li>
+<li><img src="../../../../images/183.png" alt="Diagram"/> <a href="./EA10/EA7290.htm">Figure D.07 - Document Lifecycle</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7333.htm">Attachment</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7334.htm">CharValueDocSpecType</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7335.htm">CharValueDocument</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7336.htm">CharValueDocumentType</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7337.htm">CharValueInformation</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7338.htm">CharValueInformationType</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7339.htm">Document</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7341.htm">DocumentCharacteristicValue</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7342.htm">DocumentFileType</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7343.htm">DocumentNature</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7344.htm">DocumentRepresentation</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7345.htm">DocumentSet</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7346.htm">DocumentSetSpecification</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7347.htm">DocumentSpecCharacteristic</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7348.htm">DocumentSpecCharValue</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7349.htm">DocumentSpecification</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7351.htm">GeneratedDocument</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7352.htm">PatternDocument</a></li>
+<li><img src="../../../../images/5.png" alt="Class"/> <a href="./EA10/EA7357.htm">SimpleDocument</a></li>
+<li><img src="../../../../images/99.png" alt="UMLDiagram"/> <a href="./EA10/EA7350.htm">Figure R.01 - View of the RootEntity Class</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Document ABE", " : "))</script>    </span>
+	
+		<div class="ObjectDetailsNotes">The &lt;b&gt;Document ABE&lt;/b&gt; defines the specification of documents and the corresponding records, i.e. documents of interest for a company.&lt;br/&gt;A Document might be a SimpleDocument (simple text or image), a GeneratedDocument (a Document generated using a PatternDocument like a welcome email customized for each new customer), or a PatternDocument (a Document specifying the background and the variables to fill in order to produce a GeneratedDocument).&lt;br/&gt;</div>
+
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/5/2026 10:39:10 PM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Proposed</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"><a href="../EA955.htm">SID  Map</a>, <a href="EA6524.htm">[SharedD-01] Shared ABEs Level 1</a>, <a href="EA6526.htm">[SharedD-02] Shared ABEs Level 1 & 2</a>, <a href="../EA959.htm"> SID Map III</a></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">Kevin Scaggs</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">1.0</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{AB027581-E851-4ab7-9BE1-CB8C26514360}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">2/12/2024 10:00:58 AM</td>
+		</tr>
+	</table></div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

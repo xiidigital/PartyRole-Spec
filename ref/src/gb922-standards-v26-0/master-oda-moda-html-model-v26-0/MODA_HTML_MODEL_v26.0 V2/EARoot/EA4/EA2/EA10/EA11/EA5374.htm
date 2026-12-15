@@ -1,0 +1,186 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Figure 1P-14- Simple PolicyEvent</title>
+<link href="../../../../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../../../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Figure 1P-14- Simple PolicyEvent </h1>
+			<!-- <img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../../../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../../../../index.htm">MODA</a> / <a href="../../../EA432.htm">Information Framework</a> / <a href="../../EA963.htm">Business Entity</a> / <a href="../EA4267.htm">Patterns Domain</a> / <a href="EA5424.htm">Policy ABE</a> / <a href="EA5374.htm">Figure 1P-14- Simple PolicyEvent</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA1/EA5449.htm">Policy Application ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA2/EA5481.htm">Policy Framework ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA3/EA5493.htm">Policy Framework Spec ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA4/EA5505.htm">Policy Management ABE</a></li>
+<li><img src="../../../../../images/4.png" alt="Package"/> <a href="./EA5/EA5508.htm">Policy Structure ABE</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5352.htm">Figure 1P-1.  Frameworx Viewpoints</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5354.htm">Figure 1P-2.  Level One of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5356.htm">Figure 1P-3.  Level Two of the Policy Domain of the SID Framework</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5358.htm">Figure 1P-4. The Concept of Model Mapping </a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5360.htm">Figure 1P-08 - Conceptual PolicyRule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5362.htm">Figure 1P-09 - PolicyRule</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5364.htm">Figure 1P-09a - Event Condition Action</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5366.htm">Figure 1P-10 - PolicyGroup</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5368.htm">Figure 1P-11 - Simple PolicySet</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5370.htm">Figure 1P-12 - Detailed PolicySet</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5372.htm">Figure 1P-13 - Common Evaluation Semantics for PolicyGroups and PolicyRules</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5374.htm">Figure 1P-14- Simple PolicyEvent</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5376.htm">Figure 1P-15 - Simple PolicyStatement</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5378.htm">Figure 1P-16 - Simple PolicyVariable</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5380.htm">Figure 1P-17 - Simple PolicyValue</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5382.htm">Figure 1P-18 - Simple PolicyCondition</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5384.htm">Figure 1P-19 - Simple PolicyAction</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5386.htm">Figure 1P-20 - PolicyApp Interactions</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5388.htm">Figure 1P-21 - PolicyApplication Subclasses</a></li>
+<li><img src="../../../../../images/177.png" alt="Diagram"/> <a href="EA5390.htm">Figure 1P-22 - Anatomy of a PolicyServer</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5392.htm">Figure 1P-23 - PolicyBroker</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5394.htm">Figure 1P-24 - Principal Relationships of a PolicyDecisionPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5396.htm">Figure 1P-25 - Principal Relationships of a PolicyExecutionPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5398.htm">Figure 1P-26 - Principal Relationships of a PolicyEnforcementPoint</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5400.htm">Figure 1P-27- Policy Application Detailed Diagram</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5402.htm">Figure 1P-28 - PolicyApp Roles</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5404.htm">Figure 1P-29 - PolicyAppRole Subclasses</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5406.htm">Figure 1P-30 - Policy Management Overview</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5408.htm">Figure 1P-31- PolicyEventSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5410.htm">Figure 1P-32 - PolicyEventType</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5412.htm">Figure 1P-33 - PolicySetSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5414.htm">Figure 1P-34 - PolicyRuleSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5416.htm">Figure 1P-35 - PolicyConditionSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5418.htm">Figure 1P-36 - PolicyActionSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5420.htm">Figure 1P-37 - PolicyStatementSpec</a></li>
+<li><img src="../../../../../images/175.png" alt="Diagram"/> <a href="EA5422.htm">Figure 1P-38 - Policy ABE - PolicyApp ABE Interaction</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="PageBody">
+	
+<img src="EA5375.png" usemap="#EA5375" border="0" />
+
+<MAP NAME="EA5375">
+<area shape="rect" coords="426,154,569,237" href="./EA5/EA3/EA5536.htm" target="_self">
+<area shape="rect" coords="226,230,392,274" href="./EA5/EA3/EA5537.htm" target="_self">
+<area shape="rect" coords="223,64,385,123" href="./EA5/EA3/EA5539.htm" target="_self">
+<area shape="rect" coords="550,68,681,128" href="./EA2/EA5489.htm" target="_self">
+<area shape="rect" coords="10,353,204,384" href="./EA5/EA3/EA5540.htm" target="_self">
+<area shape="rect" coords="371,353,543,384" href="./EA5/EA3/EA5538.htm" target="_self">
+</MAP>
+
+	<div class="ObjectTitle">Figure 1P-14- Simple PolicyEvent diagram</div>
+	<div class="ObjectDetailsNotes">PolicyEvents are significant occurrences that trigger the evaluation of one or more PolicyRules. The composite pattern is used to define atomic and composite PolicyEvents, as shown in Figure below.&lt;br/&gt;A PolicyEvent is a base class that represents the occurrence of an event, which is used to trigger the evaluation of the condition clause of a PolicyRule. It has two attributes, which are used by an external system (such as a Policy Server or policy control logic) to track individual events and to ensure that they have been evaluated.&lt;br/&gt;The composite pattern is used to build atomic and composite PolicyEvents. A PolicyEventAtomic is a base class that represents the occurrence of a single atomic event, which is used to trigger the evaluation of the condition clause of a PolicyRule. In contrast, a PolicyEventComposite is a base class that represents the occurrence of a composite event. A composite event is an event that is made up of a set of PolicyEventAtomic and/or PolicyEventComposite entities. Like a PolicyEventAtomic, a PolicyEventComposite can also be used to trigger the evaluation of the condition clause of a PolicyRule.&lt;br/&gt;In the system view, the HasPolicyEvents aggregation is implemented as a class. This class has an attribute that contains an OCL expression that can be used to filter the set of PolicyEvents that are aggregated by the PolicyEvent. This enables an external application, such as a Policy Server, to dynamically adjust the set of events that are being used to trigger the evaluation of a PolicyRule.&lt;br/&gt;The EventTriggerDetails class is an association class. Though arguably a system entity, it is shown in Figure 1P- 13 to provide the reader with a better understanding of the power and inherent flexibility of this model. This class defines five attributes that implement the semantics needed for the IsTriggeredBy aggregation, and defines the set of Events that can be used to trigger the evaluation of this PolicyRule.&lt;br/&gt;The retryNumber attribute specifies the number of times that this PolicyEvent should be resent to the specified PolicyRule. If the triggerEndTime elapses, then the PolicyEvent will not be resent anymore, even if the retryNumber indicates that additional retries should be attempted. Instead, the hasEventEvaluated attribute of this PolicyEvent must be set to the value of 2 (failed to be evaluated). &lt;br/&gt;The retryPolicy attribute is an enumerated integer that defines the policy for retrying triggers. An enumeration enables the policy application to choose among a set of pre-defined policies for determining how many times to retry sending this PolicyEvent to its associated PolicyRule.&lt;br/&gt;The triggerConstraints attribute contains the specific OCL expression to constrain how a given set of PolicyEvents are used to trigger the evaluation of the condition clause of a particular PolicyRule. Defining this as an attribute enables external applications to populate the constraint that will be applied to this PolicyRule.&lt;br/&gt;Finally, the triggerStartTime and triggerEndTime attributes specify the start and end of the time period in which this PolicyEvent can be sent to the associated PolicyRule.&lt;br/&gt;</div>
+
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Created:</td>
+			<td width="85%" class="ObjectDetailsValue">3/28/2022 3:51:09 PM</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic">Modified:</td>
+			<td width="85%" class="ObjectDetailsValue">9/16/2023 8:30:46 PM</td>
+		</tr>
+		<tr style="padding-top: 10px;">
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td width="85%" class="ObjectDetailsValue">broth</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td width="85%" class="ObjectDetailsValue">1.0.0</td>
+		</tr>
+		<tr>
+			<td width="15%" class="ObjectDetailsTopic"><img src="../../../../../images/plus03.gif" align="absmiddle" id="adv" onclick="parent.toggleData(this.id)" />Advanced:</td>
+			<td width="85%" class="ObjectDetailsValue"></td>			
+		</tr>
+		<tr id="adv00" style="display: none;">
+			<td width="15%" class="ObjectDetailsTopic" style="padding-left: 18px;">ID:</td>
+			<td width="85%" class="ObjectDetailsValue">{49F9BA42-352D-473c-BBFA-914C4404562A}</td>
+		</tr>
+	</table>
+
+</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+

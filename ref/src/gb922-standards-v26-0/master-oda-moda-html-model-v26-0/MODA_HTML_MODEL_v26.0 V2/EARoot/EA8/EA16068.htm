@@ -1,0 +1,391 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Business Metrics</title>
+<link href="../../css/ea.css" rel="stylesheet" type="text/css" />
+<script language="JavaScript" src="../../js/displayToc.js" type="text/javascript"></script>
+<script>
+
+  function switchProjectProperties() {
+			if (document.getElementById("proj00").style.display == "none") {
+				document.getElementById("proj00").style.display = "revert";
+				document.getElementById("proj01").style.display = "revert";
+				document.getElementById("proj02").style.display = "revert";
+				document.getElementById("proj03").style.display = "revert";
+				document.getElementById("proj04").style.display = "revert";
+				document.getElementById("proj05").style.display = "revert";
+			} else {
+				document.getElementById("proj00").style.display = "none";
+				document.getElementById("proj01").style.display = "none";
+				document.getElementById("proj02").style.display = "none";
+				document.getElementById("proj03").style.display = "none";
+				document.getElementById("proj04").style.display = "none";
+				document.getElementById("proj05").style.display = "none";
+			}
+}
+
+		function switchAdvancedProperties(){
+
+			if (document.getElementById("adv00").style.display == "none") {;
+				document.getElementById("adv00").style.display = "revert";
+				document.getElementById("adv01").style.display = "revert";
+			} else {
+				document.getElementById("adv00").style.display = "none";
+				document.getElementById("adv01").style.display = "none";
+			}
+		}
+		function initPage()
+        {			
+			var divs = document.getElementsByClassName("ObjectDetailsNotes");
+			for (var j = 0; j < divs.length; j++) {
+				var tmpStr = divs[j].innerHTML;
+				tmpStr = tmpStr.replace(/#gt;/g, "&gt;");
+				tmpStr = tmpStr.replace(/#lt;/g, "&lt;");
+
+				tmpStr = tmpStr.replace(/&gt;/g, ">");
+				tmpStr = tmpStr.replace(/&lt;/g, "<");
+
+				divs[j].innerHTML = tmpStr;
+			}
+
+            if (document.getElementById('TableGroup') != null)
+            {
+                toggleItem(document.getElementById('TableGroup').getElementsByTagName('li')[0].id.replace("Title", ""));
+            }
+
+        }
+</script>
+<style>
+
+</style>
+</head>
+<body onload="initPage();">
+<div class="section group" >
+
+		<div class="col span_2_of_2 header_frame">
+			<h1> Business Metrics </h1>
+			<!-- <img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />-->
+			<img class="header_image" src="../../images/ea-banner.png" align="right" alt="Header Image" />
+		</div>
+		<div class="col span_2_of_2 breadcrumb_frame">
+			<p><a href="../../index.htm">MODA</a> / <a href="EA16068.htm">Business Metrics</a></p>
+		</div>
+			
+		<table class="contentmaintable">
+			<!-- <tfoot>
+				<tr>
+					<td>foot1</td>
+					<td>foot2</td>
+				</tr>
+			</tfoot> -->
+			<tbody>
+				<tr>
+					<td class="indexcell">
+						<div class="projectBrowserTitle">Project: </div>
+						<ul>
+<li><img src="../../images/4.png" alt="Package"/> <a href="./EA1/EA16295.htm">MetricGroups</a></li>
+<li><img src="../../images/4.png" alt="Package"/> <a href="./EA2/EA16954.htm">Metrics</a></li>
+<li><img src="../../images/4.png" alt="Package"/> <a href="./EA3/EA19765.htm">Views</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA16058.htm">Business Metrics</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA16060.htm">Metrics Landing Page Draft</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA16062.htm">Metrics Framework Poster II</a></li>
+<li><img src="../../images/175.png" alt="Diagram"/> <a href="EA16064.htm">Business Metrics</a></li>
+<li><img src="../../images/176.png" alt="Diagram"/> <a href="EA16066.htm">Metrics</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16090.htm"># Activations Completed But Failed</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16091.htm"># Customer Contacts</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16092.htm"># Customer Orders Accepted By Customer</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16093.htm"># Customer Problem Reports Closed</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16094.htm"># Customer Requests</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16095.htm"># Customer Requests (x1000), Per Customer</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16096.htm"># Customers</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16097.htm"># Customers Digital</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16098.htm"># Days Bill Processing Time, From Bill Cycle Close, To Bill Dispatch</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16099.htm"># Days Billing Error Resolution Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16100.htm"># Hours Bill Processing Time, From Bill Cycle Close, To Bill Dispatch</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16101.htm"># Hours Billing Process Outage Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16102.htm"># Hours Customer Payment Handling Time, From Receipt, To Posted In Billing</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16103.htm"># Hours Delivery Delay - Committed</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16104.htm"># Hours Installation Delay - Actual</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16105.htm"># Hours Installation Time Difference</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16106.htm"># Hours Order Fulfillment Time, From Activation, To Bill Dispatch, Per Customer Order</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16107.htm"># Hours Order Fulfillment Time, From Ordering, To Acceptance, Per Customer Order Accepted By Customer</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16108.htm"># Hours Order Fulfillment Time, From Ordering, To Activation</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16109.htm"># Hours Order Fulfillment Time, From Ordering, To Activation, Per Customer Order Accepted By Customer</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16110.htm"># Kb/s Email Download Throughput</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16111.htm"># Kb/s MMS Download Throughput</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16112.htm"># Kb/s MMS Send Throughput</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16113.htm"># Minutes Customer Incident Handling Time, Per Customer Incident Resolved</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16114.htm"># Mobile Devices using on-device or security applications</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16115.htm"># Mobile Originated Call Attempts</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16116.htm"># Months Average Project Completion Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16117.htm"># Months New Product Delivery Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16118.htm"># Months Revenue Recovery Process Time, Per Revenue Recovery Case</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16119.htm"># Months System Time To Integrate Partner</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16120.htm"># Orders Successful</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16121.htm"># Problem Reports</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16122.htm"># Products Launched In Last 12 Months</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16123.htm"># Redials/Dropped Calls Voice/VoIP</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16124.htm"># Seconds Average Top-Up Activation Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16125.htm"># Seconds Email Login</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16126.htm"># Seconds Home Page Browsing Delay</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16127.htm"># Seconds per MMS Download</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16128.htm"># Seconds per Streaming Stall</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16129.htm"># Seconds Returning Roamer Registration</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16130.htm"># Servers patched that result in further security problems</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16131.htm"># Subscribers, Per Employee</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16132.htm"># Virtual_Network.Faults Auto-Resolved</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16133.htm">$ Assurance Cost</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16134.htm">$ Collections Cost</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16135.htm">$ Cost Leakage Detected And Recovered</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16136.htm">$ Cost, Per Employee</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16137.htm">$ Customer Management Cost</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16138.htm">$ Customer Management Cost, Per Customer Request</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16139.htm">$ Fulfillment Cost</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16140.htm">$ Future Infrastructure Build Investments</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16141.htm">$ Revenue Recoverable</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16142.htm">$ Revenue Recovered</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16143.htm">$ Revenue Unbilled And Underbilled</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16144.htm">$ Revenue, By Channel Type</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16145.htm">$ Revenue, Per Employee</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16146.htm">$ SLA Management Cost</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16147.htm">$ Stranded And Unused Asset Cost</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16148.htm">% Agent Time On Call, Of Agent Time At Work</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16149.htm">% Assets Purchased But Not In Registry</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16150.htm">% Assurance Cost, Of Opex</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16151.htm">% Assurance Cost, Of Revenue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16152.htm">% Bills Appealed</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16153.htm">% Bills Paperless</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16154.htm">% Calls Answered In Less Than 30 Seconds</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16155.htm">% Calls With Repeat Customer Issue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16156.htm">% Costs Saved From Projects Completed In Last 12 Months</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16157.htm">% Customer Contacts, By Contact Type</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16158.htm">% Customer Orders Requiring Rework, By Cause Type</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16159.htm">% Customer Problem Reports Resolved By Committed Date</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16160.htm">% Customers Who Are Detractors (Relational)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16161.htm">% Customers Who Are Detractors (Transactional)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16162.htm">% Customers Who Can Identify Brand Unaided</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16163.htm">% Customers With Multiple Services From Same Service Provider</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16164.htm">% Data Records Validated</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16165.htm">% Digital Applications Described In An APM (Applications Portfolio Management) Tool</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16166.htm">% Email Download Success</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16167.htm">% Email Login Success</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16168.htm">% Emails Suppressed As Spam</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16169.htm">% Fixed-Line Subscribers Active For At Least 3 Years</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16170.htm">% Future Infrastructure Build Investment, Of Revenue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16171.htm">% Inbound Calls Turned Turned Into Cross-Sell or Up-Sell Opportunity</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16172.htm">% Inbound Calls Turned Turned Into Revenue Opportunity</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16173.htm">% Inbound Calls, By Call Type</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16174.htm">% Initial Buffer Success</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16175.htm">% MMS Download Success</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16176.htm">% MMS Send Success</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16177.htm">% Mobile Devices using on-device or security applications</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16178.htm">% Outbound Calls, By Call Type</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16179.htm">% Prepaid Customers Erroneously Identified As Postpaid</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16180.htm">% Product Management Cost On New Products</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16181.htm">% Product Management Cost On Updates Or Maintenance Of Existing Products</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16182.htm">% Product Offerings That Met All Business Case Objectives</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16183.htm">% Returning Roamer Registrations - Border Cell</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16184.htm">% Revenue From Upgrades</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16185.htm">% Revenue Overbilled</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16186.htm">% Revenue Recovered</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16187.htm">% Revenue Unbilled And Underbilled</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16188.htm">% Security Cost, Of Revenue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16189.htm">% Servers patched resulting in further security problems</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16190.htm">% SLA Management Cost, Of Revenue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16191.htm">% Streaming Sessions Disconnected</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16192.htm">% Subscribers Lost, By Billing Type</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16193.htm">% Subscribers Who Cancel Or Don’t Renew At The End Of Their Initial Contract</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16194.htm">% Time Streaming Stalled</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16195.htm">% Wireless Subscribers Active For At Least 2 Years</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16196.htm">% XDRs Recovered, Processed And Billed After Recycling</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16197.htm">Accuracy of financial forecast for previous quarter and year</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16198.htm">Accuracy of the PNI data</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16199.htm">Age of Servers and IT equipment</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16200.htm">App Market Performance</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16201.htm">Audit Times and Frequency</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16202.htm">Auto discovery percentage</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16203.htm">Automatic and Remote Testing</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16204.htm">Average Call Center Revenue Per CSR</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16205.htm">Average cost per cell site (wireless operators only)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16206.htm">Average cost per cell site (wireless operators only)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16207.htm">Average Handle Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16208.htm">Average margin per user/subscriber (AMPU)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16209.htm">Average number of days delinquent</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16210.htm">Average number of tickets opened per day, week, month, quarter and year</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16211.htm">Average order to activation time by major process (or major service)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16212.htm">Average revenue per account (ARPA)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16213.htm">Average revenue per cell site (wireless operators)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16214.htm">Average time to deploying new equipment and construction</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16215.htm">Average utilization of servers and IT equipment</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16216.htm">Average Wait Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16217.htm">Average wait time for help desk response</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16218.htm">Base Station full</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16219.htm">Base Station handoff errors</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16220.htm">Basic Return Rate</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16222.htm">Compliance Education and Training</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16223.htm">Data Retention Times</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16224.htm">Days Sales Outstanding (DSO)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16225.htm">Detection of Link Failure</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16226.htm">Detection of security event spikes</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16227.htm">Detection of spikes</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16228.htm">Device summary report</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16229.htm">Effectiveness of Fulfillment process</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16230.htm">Employee engagement level</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16231.htm">End to End Service Performance</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16232.htm">Event reduction rate</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16233.htm">Field Replaceable Unit Returns</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16234.htm">Fill ratio</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16235.htm">First Call Resolution</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16236.htm">Fix Response Time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16239.htm">Inter-frame arrival time variations</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16237.htm">Interconnect cost as a percentage of revenue</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16238.htm">Interface Availability</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16240.htm">Link Availability</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16241.htm">Link Utilization</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16242.htm">Market Share</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16243.htm">Mean Time Between Failures (MTBF)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16244.htm">Metric1</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16247.htm">Mobile Money Payments</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16248.htm">Net Profit</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16249.htm">Net Promoter Score (NPS) trended over time</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16250.htm">Net Promoter Score (Relational) (NPS-R)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16251.htm">Net Promoter Score (Transactional) (NPS-T)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16252.htm">Network access revenue breakdown</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16253.htm">Network Element/Device Availability</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16254.htm">Network Errors</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16255.htm">Network Utilization</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16256.htm">Number of first call ticket closures</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16257.htm">Number of handsets returned with no fault found</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16258.htm">Number of known attacks</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16259.htm">Number of tickets opened on the last day of the week, month, quarter and year</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16260.htm">Number of updates per month, per quarter and per year</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16261.htm">Overall Equipment Effectiveness (OEE)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16262.htm">Overdue Problem Fix Responsiveness</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16263.htm">Percentage of Compliance Certification Sign-offs</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16264.htm">Propensity To Churn</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16265.htm">Propensity To Join</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16266.htm">Propensity To Upgrade</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16267.htm">Quality of Experience</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16268.htm">Ratio of repairs initiated by customer versus repairs initiated by the service provider</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16269.htm">Registration Delay</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16270.htm">Release Delay</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16271.htm">Release rate</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16272.htm">Return on invested Capital (ROIC)</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16273.htm">Revenue in backlog</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16274.htm">Revenue System Size</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16275.htm">Root cause event to trouble ticket percentage</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16276.htm">Round trip delay</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16277.htm">Route Flapping</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16278.htm">Sales revenue, exclusive of sales tax for each business unit</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16279.htm">Service Availability</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16280.htm">Service Impact Outage</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16281.htm">Service Quality</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16282.htm">Setup Delay</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16283.htm">Software Fix Quality</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16284.htm">Software Problem Report</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16285.htm">Speed of first level root cause analysis</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16286.htm">Ticket abandonment percentage</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16287.htm">Ticket Summary Report</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16288.htm">Time for reroute on a link failure</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16289.htm">Time to delete a user</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16290.htm">Total Cost of Ownership</a></li>
+<li><img src="../../images/5.png" alt="Class"/> <a href="EA16292.htm">VM dead-on-arrival ratio</a></li>
+</ul>
+
+					</td>
+					<td class="contentcell"><div class="pageHeader"></div>
+<div class="PageBody">
+	<div id="name_classifier" style="display: none;"></div>
+	<span class="ObjectTitle"><script type="text/javascript">document.write(nameClassifier("Business Metrics", " : "))</script>    </span>
+	
+		
+	
+	<table border="0" cellpadding="0" cellspacing="0" class="ObjectDetails">
+
+		<tr>
+			<td class="ObjectDetailsTopic">Release:</td>
+			<td class="ObjectDetailsValue">26.0.0</td>
+		</tr>
+				<tr>
+			<td class="ObjectDetailsTopic">Modified:</td>
+			<td class="ObjectDetailsValue">6/6/2026 7:31:07 AM</td>
+		</tr>
+		<tr>
+			<td class="ObjectDetailsTopic">Status:</td>
+			<td class="ObjectDetailsValue">Team Approved</td>
+		</tr>
+		<tr >
+			<td class="ObjectDetailsTopic">Appears In:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+
+		<tr style="height: 10px"><td colspan="2"></td></tr>
+		<tr>
+			<td class="ObjectDetailsTopic"><img src="../../images/plus03.gif" align="absmiddle" id="proj" onclick="parent.toggleData(this.id)" />Project:</td>
+			<td class="ObjectDetailsValue"></td>
+		</tr>
+		<tr id="proj00" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Author:</td>
+			<td class="ObjectDetailsValue">TMF</td>
+		</tr>
+		<tr id="proj01" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">Version:</td>
+			<td class="ObjectDetailsValue">25.5</td>
+		</tr>
+		<tr id="proj02" style="display: none;">
+			<td class="ObjectDetailsTopic" style="padding-left: 18px;">UUID:</td>
+			<td class="ObjectDetailsValue">{4001E562-BC3A-40db-9D8A-1619B1BE37F2}</td>
+		</tr>
+			<tr id="proj04" style="display: none;">
+				<td class="ObjectDetailsTopic" style="padding-left: 18px;">Created:</td>
+				<td class="ObjectDetailsValue">4/28/2019 9:19:13 PM</td>
+		</tr>
+	</table>	<div class="TableGroup" id="TableGroup">
+		<ul class="ItemTitle">
+			<li onClick="parent != null ? parent.toggleItem('TaggedVal') : toggleItem('TaggedVal');" id="TaggedValTitle">Tagged Values</li>
+		</ul>
+<div class="ObjectDetails" id="TaggedValTable">
+	<table align="center" border="0" cellspacing="0" cellpadding="0" class="ObjectDetails">
+		<tr>
+			<td width="50%" class="TableHeading">Property</td>
+			<td width="50%" class="TableHeading">Value</td>
+		</tr>
+		<tr>
+				<td width="50%" class="TableRow" valign="top">EndDate</td>
+				<td width="50%" class="TableRow" valign="top">01.06.2022</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario86586" onclick="parent.toggleDiv('detailsDIVScenario86586','DetailsImageScenario86586')" />Specification:
+						<div id="detailsDIVScenario86586" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr><tr>
+				<td width="50%" class="TableRow" valign="top">StartDate</td>
+				<td width="50%" class="TableRow" valign="top">01.05.2022</td>
+			</tr>	
+			<tr>
+				<td class="TableRowBottomDashed"  colspan="2">
+					<div class="DetailsDivParent"><img src="../../images/minus03.gif" align="absmiddle" id="DetailsImageScenario86587" onclick="parent.toggleDiv('detailsDIVScenario86587','DetailsImageScenario86587')" />Specification:
+						<div id="detailsDIVScenario86587" class="DetailsDiv" >
+						&nbsp;
+						</div>
+					</div>
+				</td>
+			</tr>
+	</table>
+</div>	</div>
+</div>
+   <div align="center"></div>
+  <div align="center">©2023 TM Forum</div> </td>
+				</tr>
+			</tbody>
+		</table>
+		
+</div>
+</body>
+</html>
+
