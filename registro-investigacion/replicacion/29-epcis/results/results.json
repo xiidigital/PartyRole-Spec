@@ -1,0 +1,265 @@
+{
+  "cases": {
+    "base": {
+      "fixture_sha256": {
+        "json": "bee60d5f3b8dd426d2c003b8127fa55f293ec1b49b2e346e062dc50a86108ed8",
+        "xml": "bec21cb430e71a20da7ec7618d8f6f1684d46d165322848ed60d7ac31fa9aba3"
+      },
+      "json_schema_draft7": {
+        "errors": [],
+        "valid": true
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 54,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "Dos eventos; A conserva la propiedad, B tiene posesión física temporal y la ubicación pasa de N a S.",
+      "xml_xsd": {
+        "errors": [],
+        "valid": true
+      }
+    },
+    "desfase_posesion_b_a_d": {
+      "fixture_sha256": {
+        "json": "6da33a1752ee22db18c3ecee046226fca9e2f4e8dc120c6bd1875037efdd02e6",
+        "xml": "d6a03fedb8ef96281af0eed52eccd7b6f6765cfe15bd6fa8fc699bc7c485b61e"
+      },
+      "json_schema_draft7": {
+        "errors": [],
+        "valid": true
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 54,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "La posesión de destino del primer evento es B y la posesión de origen del segundo se cambia a D.",
+      "xml_xsd": {
+        "errors": [],
+        "valid": true
+      }
+    },
+    "mismo_valor_tipo_location": {
+      "fixture_sha256": {
+        "json": "c8e9afdb5025ee9019a8bdeabe8e8651d03fb829d87740579568e187b3e4273c",
+        "xml": "576e1bde9cf85c1829a464389253e1e33da62a72e02d91847eff15e60300c8aa"
+      },
+      "json_schema_draft7": {
+        "errors": [],
+        "valid": true
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 54,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "Se conserva el identificador party:A, pero la etiqueta owning_party se sustituye por location.",
+      "xml_xsd": {
+        "errors": [],
+        "valid": true
+      }
+    },
+    "sin_owning_party_en_destino": {
+      "fixture_sha256": {
+        "json": "2c32cedf21238c29275b9f8d18f0dd635226a9c83bec41153572026a3a62430c",
+        "xml": "3c41e726fac2eb7bd10d97e39c63af25132ad9951a089110fb6d2ba6ff3221f9"
+      },
+      "json_schema_draft7": {
+        "errors": [],
+        "valid": true
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 51,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "Se omite solo la entrada owning_party de destino en el primer evento; las demás entradas permanecen.",
+      "xml_xsd": {
+        "errors": [],
+        "valid": true
+      }
+    },
+    "tipo_iri_personalizado": {
+      "fixture_sha256": {
+        "json": "e359d2b79e8e98dcbe43737d9f87913fafc1ddffaa91b46f07693357dab56c0e",
+        "xml": "f0c6dfb718b6dd9e6944abaa9b19686f8eb57b13c5c61ea768d441bc58125f15"
+      },
+      "json_schema_draft7": {
+        "errors": [],
+        "valid": true
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 54,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "Se reemplaza un tipo CBV por un IRI sintético externo, sin declarar que sea término CBV.",
+      "xml_xsd": {
+        "errors": [],
+        "valid": true
+      }
+    },
+    "type_ausente": {
+      "fixture_sha256": {
+        "json": "f169d68d2bb4cec9dd0870369da06f0f5e16431cf26890bd5640ebc1ec7e82f1",
+        "xml": "4b8c8b4162bcdc42b47d9999074bc44e138275fe883eb58c4bb5c1a13fd7bcd0"
+      },
+      "json_schema_draft7": {
+        "errors": [
+          {
+            "message": "'type' is a required property",
+            "path": [
+              "epcisBody",
+              "eventList",
+              "0",
+              "destinationList",
+              "0"
+            ],
+            "validator": "required"
+          }
+        ],
+        "valid": false
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 53,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "Se conserva el identificador de destino y se elimina solo su atributo type.",
+      "xml_xsd": {
+        "errors": [
+          {
+            "domain": "SCHEMASV",
+            "line": 19,
+            "message": "Element 'destination': The attribute 'type' is required but missing.",
+            "type": "SCHEMAV_CVC_COMPLEX_TYPE_4"
+          }
+        ],
+        "valid": false
+      }
+    },
+    "uri_destino_vacia": {
+      "fixture_sha256": {
+        "json": "d582a32f2aad67280475d738b2e03535a21d61e42d32172309be4efe2f7516a9",
+        "xml": "9230a18bb12375279d932be9adf7b8b5c38805353836cfe5ab5b3637c54197cf"
+      },
+      "json_schema_draft7": {
+        "errors": [
+          {
+            "message": "'' is not a 'uri'",
+            "path": [
+              "epcisBody",
+              "eventList",
+              "0",
+              "destinationList",
+              "0",
+              "destination"
+            ],
+            "validator": "format"
+          }
+        ],
+        "valid": false
+      },
+      "jsonld_shacl": {
+        "data_graph_triples": 54,
+        "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+        "status": "bloqueado_antes_de_evaluar_fixture",
+        "type": "ShapeLoadError"
+      },
+      "purpose": "Se conserva la entrada owning_party pero su identificador de destino queda como cadena vacía.",
+      "xml_xsd": {
+        "errors": [],
+        "valid": true
+      }
+    }
+  },
+  "cbv_source_destination_terms": {
+    "location": {
+      "comment": "The source or destination identifier denotes the physical location of the originating endpoint or terminating endpoint (respectively) of the business transfer of which this EPCIS event is a part. \nWhen a source of this type is specified on an EPCIS event at the originating endpoint of a business transfer, the source identifier SHOULD be consistent with the Read Point specified in that event. \nWhen a destination of this type is specified on an EPCIS event at the terminating endpoint of a business transfer, the destination identifier SHOULD be consistent with the Read Point specified in that event.",
+      "label": "location",
+      "uri": "https://ref.gs1.org/cbv/SDT-location"
+    },
+    "owning_party": {
+      "comment": "The source or destination identifier denotes the party who owns (or is intended to own) the objects at the originating endpoint or terminating endpoint (respectively) of the business transfer of which this EPCIS event is a part.",
+      "label": "owning party",
+      "uri": "https://ref.gs1.org/cbv/SDT-owning_party"
+    },
+    "possessing_party": {
+      "comment": "The source or destination identifier denotes the party who has (or is intended to have) physical possession of the objects at the originating endpoint or terminating endpoint (respectively) of the business transfer of which this EPCIS event is a part.",
+      "label": "possessing party",
+      "uri": "https://ref.gs1.org/cbv/SDT-possessing_party"
+    }
+  },
+  "classification": "reconstrucción local nueva; no son trazas ni datos XML históricos de #104",
+  "resolver": {
+    "json_schema": "solo referencias internas #/; toda referencia externa produce error",
+    "jsonld": "contexto local embebido desde epcis-context.jsonld.jsonld; sin document loader ni red",
+    "shacl": {
+      "advanced": false,
+      "do_owl_imports": false,
+      "inference": "none"
+    },
+    "turtle": "parseo de TTL local; owl:imports no se sigue",
+    "xml": "HTTPS/DTD/red externa bloqueados; imports/includes resueltos solo a bytes locales por URI exacta",
+    "xml_locations": [
+      "https://ref.gs1.org/standards/epcis/2.0.1/epcglobal.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/StandardBusinessDocumentHeader.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/DocumentIdentification.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/Partner.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/Manifest.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/BasicTypes.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/BusinessScope.xsd"
+    ]
+  },
+  "runtime": {
+    "format_checkers": [
+      "date",
+      "date-time",
+      "email",
+      "idn-email",
+      "ipv4",
+      "ipv6",
+      "regex",
+      "time",
+      "uri",
+      "uri-reference",
+      "uuid"
+    ],
+    "jsonschema": "4.26.0",
+    "libxml2": "2.14.6",
+    "lxml": "6.1.1",
+    "owlrl": "7.6.2",
+    "pyshacl": "0.30.1",
+    "python": "3.12.14",
+    "rdflib": "7.6.0"
+  },
+  "shacl_execution": {
+    "attempted_on": "base",
+    "diagnostic_localizers": [
+      "ref/src/EPICS/epcis-shacl.ttl.ttl:634-647 (SourceListShape y DestinationListShape se declaran NodeShape con sh:path)"
+    ],
+    "exception": {
+      "message": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.\nFor reference, see https://www.w3.org/TR/shacl/#node-shapes",
+      "type": "ShapeLoadError"
+    },
+    "status": "bloqueado_al_cargar_formas"
+  },
+  "shape_counts": {
+    "ontology_triples_epcis_cbv": 1765,
+    "shacl_triples": 887
+  },
+  "source": {
+    "commit": "de739ec91e37f54a3e4d8901e4e73cf47242dce6",
+    "directory": "ref/src/EPICS",
+    "head": "de739ec91e37f54a3e4d8901e4e73cf47242dce6",
+    "source_files": 22,
+    "verified_artifacts": 22
+  }
+}
