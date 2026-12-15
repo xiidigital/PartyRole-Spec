@@ -52,6 +52,18 @@ La síntesis combinará clasificación temática, comparación conceptual argume
 
 Conservar consultas, fechas, filtros, decisiones, razones, versiones y acceso. Toda modificación de pregunta, estrategia, criterio o código de extracción se registra en `01-protocolo-investigacion/enmiendas.md` con fecha, motivo e impacto.
 
+### Línea complementaria de evaluación institucional
+
+La [enmienda E07 · PR-11/#119](enmiendas.md#e07-evaluacion-especificacion-abierta) delimita una evaluación exploratoria separada. Sus escenarios y documentos técnicos/institucionales oficiales no se incorporan al piloto académico ni modifican RQ01–RQ09, E05/E06, los criterios de selección o el alcance de PR-10 · #29. La posible necesidad de una especificación se evalúa antes que cualquier vía institucional; un resultado negativo es válido. Los requisitos actuales de una fundación se informan solo después de cotejar fuentes oficiales identificables y fechadas.
+
+```mermaid
+flowchart LR
+  RQ[RQ01–RQ09 y corpus vigente] --> M[Trabajo metodológico existente]
+  X[PR-11/#119, línea separada] --> G{¿Brecha sustentada?}
+  G -->|No| Z[Sin nueva especificación]
+  G -->|Sí| I[Comparación institucional posterior]
+```
+
 ## Plan de ejecución
 
 El mapeo responde a RQ01 y separa la distribución de contribuciones de la evaluación de sus argumentos. El [balance del piloto](../registro-investigacion/balance-piloto.md#cotejo-de-guías-src-0004-y-src-0005-2026-12-12) delimita la lectura reportada de las dos guías. La [propuesta E06](enmiendas.md#e06--cotejo-con-las-guías-sms-y-ajustes-previos-a-la-ampliación-del-cribado) queda pendiente de ratificación. Para la recuperación sigue vigente E05. Los límites, rutas y reglas siguientes son decisiones del proyecto.

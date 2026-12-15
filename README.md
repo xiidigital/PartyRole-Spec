@@ -18,6 +18,7 @@ El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fun
 - [Antecedentes de discusión](00-proyecto/discusiones-previas.md)
 - [Protocolo de investigación](01-protocolo-investigacion/protocolo-investigacion.md)
 - [Preguntas de investigación](00-proyecto/preguntas-investigacion.md)
+- [Evaluación separada de una posible especificación abierta · PR-11/#119](00-proyecto/evaluacion-especificacion-abierta.md)
 - [Registro de fuentes](02-bibliografia/registro-fuentes.md)
 - [Hallazgos preliminares](08-vacios-investigacion/registro-hallazgos.md)
 - [Bitácora de investigación](registro-investigacion/bitacora-sesiones.md)
@@ -39,6 +40,8 @@ Cualquier persona puede consultar Track. Solo las personas autorizadas pueden ed
 ## Trazabilidad del trabajo
 
 Cada tema de trabajo sustantivo se sigue en un issue de GitHub; los comentarios conservan la discusión y el avance cronológico. El [índice de incidencias](incidencias/indice.md) conecta cada tema con su referencia remota o borrador, y `STATUS.md` muestra la situación actual y siguiente acción por línea. El registro general de cambios resume hitos consolidados y no reemplaza las discusiones particulares.
+
+La evaluación exploratoria de una posible especificación abierta se sigue por separado en [PR-11 · #119](00-proyecto/evaluacion-especificacion-abierta.md). No altera las preguntas vigentes, los conteos del piloto ni los criterios de PR-10 · #29.
 
 ## Idioma y convenciones de escritura
 
