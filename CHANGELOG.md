@@ -8,9 +8,7 @@ Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol inte
 
 La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
 
-La lectura dirigida de [PR-14 · #135](https://github.com/xiidigital/PartyRole-Spec/issues/135), publicada en [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137) vinculó compromisos sociales dirigidos entre agentes con instancias de rol por sesión en SRC-0175. El control estructural preserva debtor, creditor y los límites de la fuente; no generaliza a autoridad organizativa ni representa una validación de Role-SL.
-
-Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex, contraste DOI de compromisos y cruce S-0268. Excluye el material dependiente de PR-13, SRC-0172/0173 y todos los PDF. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin quitar solapamientos. S-0269/#140 queda separado por su P1 de revisión abierto.
+Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex y cruce S-0268. Excluye el análisis de compromisos SRC-0175, su PDF y el material dependiente de PR-13. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin retirar solapamientos. S-0269/#140 queda separado por su P1 de revisión abierto.
 
 ## 2026-12-15
 

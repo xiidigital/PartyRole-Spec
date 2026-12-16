@@ -1,6 +1,6 @@
 # S-0268 · Cruce por DOI de dudosos OpenAlex p. 1
 
-[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · rama de avance apilada tras PR-14/#137.
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · reproducción limpia e independiente en [PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141), a partir de los datos de página 1 ya integrados en #132. La base apilada histórica de #138 se describe en el apartado de ramas; no es dependencia de esta reproducción.
 
 ## Alcance y regla
 
