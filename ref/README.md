@@ -13,3 +13,6 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
 
 - [SRC-0175_boella-et-al-2007-common-ontology-agent-communication.pdf](pub/pdf/SRC-0175_boella-et-al-2007-common-ontology-agent-communication.pdf) — copia pública del sitio del coautor; derechos reservados en el archivo y versión final no verificada. Véase [ficha SRC-0175](../02-bibliografia/SRC-0175.md).
+- [SRC-0176_hlaszny-ocs-foundational-ontology-description.pdf](pub/pdf/SRC-0176_hlaszny-ocs-foundational-ontology-description.pdf) — descripción v1-001 de OCS, CC BY 4.0, DOI 10.5281/zenodo.21351407. Véase [ficha SRC-0176](../02-bibliografia/SRC-0176.md).
+- `ref/pub/owl/SRC-0176_hlaszny-ocs-ontology-v1-002.owl` — artefacto OWL de OCS v1-002, CC BY 4.0, DOI 10.5281/zenodo.21353522; traza y SHA-256 en [S-0269](../registro-investigacion/replicacion/S-0269-lectura-dirigida/README.md).
+- [SRC-0177_miyata-dynamic-formation-social-structures-v2026-08-14.pdf](pub/pdf/SRC-0177_miyata-dynamic-formation-social-structures-v2026-08-14.pdf) — preprint Zenodo, CC BY 4.0, DOI 10.5281/zenodo.21926792. Véase [ficha SRC-0177](../02-bibliografia/SRC-0177.md).
