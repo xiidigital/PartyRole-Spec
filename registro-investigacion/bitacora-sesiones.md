@@ -496,3 +496,20 @@ flowchart LR
   C --> D[Debtor y creditor preservados]
   C -. no demuestra .-> A[Autoridad organizativa]
 ```
+
+
+## 2026-12-16 · S-0268: cruce DOI de los dudosos OpenAlex p. 1
+
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · S-0268 · [datos, decisiones por ID y reproducción offline](replicacion/S-0268-doi-dudosos-openalex-p1/README.md). Se cotejaron 33 filas dudosas de la página 1 por `openalex_id` y 31 DOI exactos: Crossref devolvió 27 HTTP 200 y cuatro HTTP 404; los cuatro se resolvieron con registros alternativos (tres DataCite, uno DOI.org/Japan Link Center). Dos filas carecen de DOI. Disposición adicional: siete prioridades para lectura dirigida, seis fuera del alcance directo de roles de partes, 18 conservan la duda y dos siguen sin cruce. Las 33 filas permanecen `dudoso` en el corte E-05; no se relanzó la búsqueda por cadena ni se continuó la paginación.
+
+```mermaid
+flowchart LR
+  D[33 dudosos; ID OpenAlex] --> X[31 DOI exactos]
+  X --> C[27 Crossref 200]
+  X --> A[4 no hallados en Crossref; resueltos en otros registros]
+  D --> N[2 sin DOI]
+  C --> R[7 priorizar; 6 fuera del alcance directo; 18 conservar]
+  A --> R
+  N --> R
+  R --> E[E-05 histórico intacto]
+```
