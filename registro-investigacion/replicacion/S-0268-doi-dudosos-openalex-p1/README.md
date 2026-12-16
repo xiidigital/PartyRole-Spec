@@ -1,6 +1,6 @@
 # S-0268 · Cruce por DOI de dudosos OpenAlex p. 1
 
-[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · rama de avance apilada tras PR-14/#137.
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR #138](https://github.com/xiidigital/PartyRole-Spec/pull/138) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · rama de avance apilada tras PR-14/#137.
 
 ## Alcance y regla
 
@@ -47,3 +47,9 @@ sha256sum -c "$p/SHA256SUMS"
 `cruzar_doi_crossref.py` y `completar_doi_sin_crossref.py` documentan cómo recuperar las respuestas desde los registros por DOI exacto. Ejecutarlos de nuevo produciría trazas nuevas; no se deben usar para reanudar la paginación E-05. Los datos fuente de página 1 están en `registro-investigacion/replicacion/fase-1-roles/` y quedan verificados por su manifiesto SHA-256.
 
 La decisión por fila está en [`decisiones-S-0268.json`](decisiones-S-0268.json), el resultado agregado en [`resultado.json`](resultado.json), y las respuestas están en [`crossref-dois-pagina-1.json`](crossref-dois-pagina-1.json) y [`otros-registros-doi-pagina-1.json`](otros-registros-doi-pagina-1.json). No se consultó Scopus, no se relanzó la cadena Crossref, no se cambió E-05 y no se modificaron #3, #8 o #29.
+
+## Estado de ramas al abrir PR #138
+
+En la inspección de las dependencias, GitHub mostraba #134 con base `pr-12-recuperacion-roles` (`f6603e0d`) y cabeza `pr-13-lecturas-roles-contexto` (`7e021bc3`). PR #136 tenía como base **otra rama**, `pr-13-lecturas-roles`, también en `7e021bc3`, y cabeza `pr-12-openalex-p2` (`36869e9d`). La igualdad de SHA no hacía iguales las referencias: un avance posterior en una de esas ramas no avanzaba automáticamente la otra.
+
+GitHub reportó luego #132, #134, #136 y #137 como cerrados/mezclados en sus ramas destino respectivas. Al intentar actualizar la base de #136 a la cabeza nominal de #134, la API devolvió HTTP 422 porque #136 ya estaba cerrado y mezclado; no hubo segundo intento ni reescritura. #137 había tenido base `pr-12-openalex-p2` (`36869e9d`) y fue mezclado allí; la referencia quedó en `4a9c3dea`. PR #138 se abrió sobre esa referencia actual. Estas son relaciones de rama observadas en GitHub, no una afirmación de que todos los cambios estén ya en `main`.
