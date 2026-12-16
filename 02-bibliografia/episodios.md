@@ -4,7 +4,7 @@
 
 ## Caso y criterio
 
-RQ03–RQ06, 2026-12-13. Caso sintético. P presta servicios a O en enero y marzo de 2026 en la misma función R. En febrero cesa la asignación. Hay dos actividades y dos notas de crédito. Se presupone que P es la misma persona por evidencia independiente y que el registro de asignaciones es completo para esos tres meses. Para la vista documental P actúa en nombre propio como proveedor contable. La correspondencia entre ese papel, la función organizativa y la participación en la actividad es una hipótesis del caso.
+RQ-03–RQ-06, 2026-12-13. Caso sintético. P presta servicios a O en enero y marzo de 2026 en la misma función R. En febrero cesa la asignación. Hay dos actividades y dos notas de crédito. Se presupone que P es la misma persona por evidencia independiente y que el registro de asignaciones es completo para esos tres meses. Para la vista documental P actúa en nombre propio como proveedor contable. La correspondencia entre ese papel, la función organizativa y la participación en la actividad es una hipótesis del caso.
 
 Prueba de contraste manual. Mantener fijos P, O, R, actividades y notas. Sustituir los dos periodos por una asignación continua de enero a marzo. Si la representación puede permanecer igual en ambos escenarios, por sí sola no permite decidir entre ellos. Los nombres M1 y M2 designan episodios distintos por estipulación. No se presupone que dos nombres RDF obliguen a distinguir dos individuos.
 

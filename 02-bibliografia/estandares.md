@@ -4,7 +4,7 @@
 
 ## Cobertura
 
-Corte del 2026-12-13. Exploración dirigida para RQ01 y RQ03–RQ06, independiente del piloto académico. Los [antecedentes](../00-proyecto/discusiones-previas.md) motivan ARTS, SID, IBM, Oracle, Open-edi, CCTS, UBL e ISO 20022. Se amplía el alcance a SAP, W3C y referentes adyacentes. El número de páginas consultadas no mide el número de estándares existentes.
+Corte del 2026-12-13. Exploración dirigida para RQ-01 y RQ-03–RQ-06, independiente del piloto académico. Los [antecedentes](../00-proyecto/discusiones-previas.md) motivan ARTS, SID, IBM, Oracle, Open-edi, CCTS, UBL e ISO 20022. Se amplía el alcance a SAP, W3C y referentes adyacentes. El número de páginas consultadas no mide el número de estándares existentes.
 
 La columna de evidencia recoge la lectura parcial de páginas oficiales o extractos indexados. Las fichas de catálogo solo acreditan localización. La última columna es interpretación o tarea pendiente. Ninguna versión se presume la última por defecto. Queda pendiente verificar licencia, edición vigente y cláusulas normativas antes de afirmar conformidad. No se redistribuyen documentos.
 

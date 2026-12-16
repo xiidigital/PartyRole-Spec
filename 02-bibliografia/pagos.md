@@ -6,7 +6,7 @@
 
 [UN/CEFACT, ficha SRC-0025](https://unece.org/trade/documents/2009/09/uncefact-core-components-technical-specification-version-30) y [SRC-0057, Core Components Technical Specification 3.0](https://www.unece.org/fileadmin/DAM/cefact/codesfortrade/CCTS/CCTS-Version3.pdf), 29 de septiembre de 2009. Lectura parcial mediante extractos oficiales indexados. Localizadores de búsqueda dentro del documento: «Core Components Context Definition Model» y «individual business context category values». El componente básico (CC) carece de contexto de negocio particular. La entidad de información de negocio (BIE) se define mediante uno o más valores de categorías que en conjunto especifican su contexto. No se obtuvo el PDF completo para confirmar número de regla ni se inspeccionó una entrada Party de una biblioteca concreta.
 
-**Interpretación para RQ03–RQ06.** El contexto distingue usos de una estructura reutilizable. Identificar el uso como iniciador o deudor deja abierta la identidad de quien lo desempeña. El contraste no presupone que los tipos de pago deriven de CCTS ni que una BIE sea una persona.
+**Interpretación para RQ-03–RQ-06.** El contexto distingue usos de una estructura reutilizable. Identificar el uso como iniciador o deudor deja abierta la identidad de quien lo desempeña. El contraste no presupone que los tipos de pago deriven de CCTS ni que una BIE sea una persona.
 
 ## Mensaje y grado de comprobación
 

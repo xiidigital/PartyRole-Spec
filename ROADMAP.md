@@ -15,7 +15,7 @@
 
 ## Línea complementaria de fase 0
 
-[PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) evalúa de forma separada si la evidencia llegara a justificar una especificación abierta y, después, una posible vía institucional. Está delimitada por la [enmienda E07](01-protocolo-investigacion/enmiendas.md#e07-evaluacion-especificacion-abierta) y el [documento de alcance](00-proyecto/evaluacion-especificacion-abierta.md). Al 2026-12-15 no se ha realizado el contraste técnico ni institucional; el issue permanece en Backlog, sin milestone ni iteración. Esta línea no modifica PR-10 · #29 ni las preguntas RQ01–RQ09. Un resultado negativo es aceptable y no inicia diseño o candidatura.
+[PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) evalúa de forma separada si la evidencia llegara a justificar una especificación abierta y, después, una posible vía institucional. Está delimitada por la [enmienda E-07](01-protocolo-investigacion/enmiendas.md#e-07-evaluacion-especificacion-abierta) y el [documento de alcance](00-proyecto/evaluacion-especificacion-abierta.md). Al 2026-12-15 no se ha realizado el contraste técnico ni institucional; el issue permanece en Backlog, sin milestone ni iteración. Esta línea no modifica PR-10 · #29 ni las preguntas RQ-01–RQ-09. Un resultado negativo es aceptable y no inicia diseño o candidatura.
 
 ```mermaid
 flowchart LR

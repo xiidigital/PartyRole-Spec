@@ -2,7 +2,7 @@
 
 [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Mapa](estandares.md#pruebas-comparativas) · [Matriz](matriz-contrastes.md#documento-y-relación) · [Fuentes](fuentes.csv) · [S-0241–0244](../registro-investigacion/bitacora-busquedas.csv)
 
-**RQ03, RQ05 y RQ06.** Una persona aparece como solista e ingeniera de grabación en A9. ¿Qué dato permite atribuirle el violín solo como solista? ¿Se conserva su identidad al repetir la referencia en otro mensaje?
+**RQ-03, RQ-05 y RQ-06.** Una persona aparece como solista e ingeniera de grabación en A9. ¿Qué dato permite atribuirle el violín solo como solista? ¿Se conserva su identidad al repetir la referencia en otro mensaje?
 
 ## Edición y evidencia
 

@@ -4,7 +4,7 @@
 
 ## Evidencia por función
 
-Lectura dirigida del 2026-12-13 para RQ03–RQ06. Se distingue la semántica de los documentos de las decisiones locales del ensayo.
+Lectura dirigida del 2026-12-13 para RQ-03–RQ-06. Se distingue la semántica de los documentos de las decisiones locales del ensayo.
 
 | Documento oficial y localizador | Evidencia | Límite para el caso |
 |---|---|---|

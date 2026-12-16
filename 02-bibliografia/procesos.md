@@ -4,7 +4,7 @@
 
 ## Fuentes y alcance
 
-Cotejo dirigido del 2026-12-13 para RQ03–RQ06. La prueba distingue el modelo de colaboración, sus ejecuciones y las afirmaciones del expediente comercial.
+Cotejo dirigido del 2026-12-13 para RQ-03–RQ-06. La prueba distingue el modelo de colaboración, sus ejecuciones y las afirmaciones del expediente comercial.
 
 | Fuente y nivel de lectura | Evidencia localizada | Límite |
 |---|---|---|
@@ -14,6 +14,8 @@ Cotejo dirigido del 2026-12-13 para RQ03–RQ06. La prueba distingue el modelo d
 | SRC-0040 · [ISO/IEC 15944-4:2015](https://www.iso.org/standard/67199.html), edición 2, confirmación indicada de 2021, Abstract | La ontología de transacciones Open-edi (OeBTO) aborda la perspectiva operacional del negocio, estados, reglas y colaboraciones binarias o mediadas con un tercero. | La presencia de un tercero no permite atribuirle representación. Quedan por comprobar las clases, restricciones y transiciones concretas. |
 
 Las dos fichas ISO indicaban vigencia al corte. La previsualización OBP solicitó JavaScript sin mostrar cláusulas. Solo se leyeron los resúmenes oficiales. Quedan pendientes las definiciones normativas de parte, escenario y rol en 14662 y los diagramas y reglas pertinentes de 15944-4. No se presupone equivalencia ni derivación entre estos modelos.
+
+**Actualización del 15 de diciembre de 2026.** El alcance anterior corresponde al corte inicial. El [cotejo de Open-edi](open-edi.md#evidencia-por-parte) verificó el texto completo de ISO/IEC 15944-4:2015 (SRC-0040) en las cláusulas pertinentes y lo contrastó con la Parte 1 y las demás partes entregadas. El [#110](https://github.com/xiidigital/PartyRole-Spec/issues/110#issuecomment-7760127341) registra el cierre documental. El nivel de lectura de ISO/IEC 14662:2010 no cambia.
 
 ## Prueba reproducible
 

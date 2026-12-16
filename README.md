@@ -25,6 +25,27 @@ El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fun
 - [Registro general de cambios](CHANGELOG.md)
 - [Plantilla para issues](plantillas/plantilla-incidencia.md)
 
+## Identificadores y etiquetas
+
+Un identificador se escribe con **prefijo, guion y número**. Conserva sus ceros: `RQ-03`, no `RQ-3`. El prefijo dice qué se está referenciando, no qué importancia tiene.
+
+| Código | Qué identifica | Ejemplo |
+| --- | --- | --- |
+| `PR-NN` | Bloque de trabajo de investigación o de su documentación. No significa *pull request*. | [PR-10 · issue #29](https://github.com/xiidigital/PartyRole-Spec/issues/29): contraste de estándares y modelos empresariales. |
+| `OPS-NN` | Bloque de operación del proyecto. | [OPS-01 · issue #5](https://github.com/xiidigital/PartyRole-Spec/issues/5): calendario y seguimiento en Track. |
+| `RQ-NN` | Pregunta de investigación. | [RQ-03](00-proyecto/preguntas-investigacion.md): cómo se definen y distinguen las partes y los roles. |
+| `SRC-NNNN` | Fuente catalogada (publicación, estándar o artefacto versionado). | [SRC-0007](02-bibliografia/SRC-0007.md): el artefacto de gUFO estudiado. |
+| `S-NNNN` | Registro de cómo se buscó o recuperó material; no es una fuente. | `S-0016` en la [bitácora de búsquedas](registro-investigacion/bitacora-busquedas.csv). |
+| `F-NNNN` | Hallazgo documentado, que puede seguir siendo provisional. | [F-0001](08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03): distintas interpretaciones de «rol». |
+| `E-NN` / `V-N` | Enmienda al protocolo / entrada de versión del protocolo. | [E-05 y V-1](01-protocolo-investigacion/enmiendas.md). |
+| `I-NN` | Iteración planificada; no es una prioridad ni el número del milestone. | [I-01](CALENDARIO.md#seguimiento-ops-01). |
+
+**En GitHub:** `#29` es el número de un issue; [pull request #123](https://github.com/xiidigital/PartyRole-Spec/pull/123) es una propuesta de cambios vinculada al bloque `PR-10`. Un bloque puede relacionar varios issues y pull requests sin que compartan el mismo número de GitHub.
+
+- [`bloque:pr`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Apr) y [`bloque:ops`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Aops) permiten filtrar por familia. Usa también la etiqueta del bloque específico, por ejemplo [`pr-10`](https://github.com/xiidigital/PartyRole-Spec/labels/pr-10) u [`ops-01`](https://github.com/xiidigital/PartyRole-Spec/labels/ops-01).
+- `tipo:pull-request`, `tipo:documento` y `tipo:reclamo` indican la clase de elemento, no su tema. Un pull request de investigación puede llevar `tipo:pull-request`, `bloque:pr` y `pr-10` al mismo tiempo. Si un elemento contribuye a varios bloques, aplica las etiquetas justificadas; no etiquetes cada mención que solo sea una referencia.
+- En la documentación vigente se usa el formato con guion. Los enlaces históricos compatibles, los números de GitHub, los UID del calendario y los identificadores de terceros o de casos de prueba conservan su valor.
+
 ## Corpus documental
 
 Las copias de fuentes públicas se guardan en `ref/pub/`. Los textos completos de acceso restringido que facilite el usuario se guardan en `ref/priv/`, directorio excluido de Git. Si una fuente restringida es necesaria para continuar, se solicitará por su ID y referencia bibliográfica para que Niji la entregue.
@@ -53,10 +74,10 @@ Cada entregable de investigación incluye Mermaid, también en Markdown, inciden
 
 Conservar el fuente textual versionado. En superficies sin renderizado, enlazar el bloque Mermaid versionado desde el registro o su documentación asociada. UML con PlantUML, Graphviz DOT y otros formatos textuales renderizables pueden complementar Mermaid cuando aclaren otra dimensión. Versionar también esos fuentes.
 
-Ejemplo del [calendario](CALENDARIO.md#cronología-real) y del [hito I01](https://github.com/xiidigital/PartyRole-Spec/milestone/1).
+Ejemplo del [calendario](CALENDARIO.md#cronología-real) y del [hito I-01](https://github.com/xiidigital/PartyRole-Spec/milestone/1).
 
 ```mermaid
 flowchart LR
-  I01[Plan I01] --> R[Revisión prevista el 18 de diciembre de 2026]
+  It01[Plan I-01] --> R[Revisión prevista el 18 de diciembre de 2026]
   C[Cierre observado en GitHub] --> F[Fecha efectiva independiente]
 ```

@@ -4,7 +4,7 @@
 
 ## Caso
 
-Se conserva el [caso de dos episodios](episodios.md#caso-y-criterio) para RQ03–RQ06. P presta servicios a O en la función R en enero y marzo de 2026. Se compara febrero sin asignación con una asignación continua de enero a marzo, manteniendo las mismas dos actividades y notas de crédito. Como prueba adicional se rectifica el inicio del segundo episodio del 1 al 2 de marzo sin cambiar P, O ni R. Se presupone la identidad de P y cobertura completa del registro. Se compara documentación al 2026-12-13, sin ejecutar servicios ni inspeccionar bases instaladas.
+Se conserva el [caso de dos episodios](episodios.md#caso-y-criterio) para RQ-03–RQ-06. P presta servicios a O en la función R en enero y marzo de 2026. Se compara febrero sin asignación con una asignación continua de enero a marzo, manteniendo las mismas dos actividades y notas de crédito. Como prueba adicional se rectifica el inicio del segundo episodio del 1 al 2 de marzo sin cambiar P, O ni R. Se presupone la identidad de P y cobertura completa del registro. Se compara documentación al 2026-12-13, sin ejecutar servicios ni inspeccionar bases instaladas.
 
 ## Evidencia y límites
 
