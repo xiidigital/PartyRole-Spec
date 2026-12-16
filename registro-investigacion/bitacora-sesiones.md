@@ -17,7 +17,7 @@ flowchart LR
 - Se consolidó la secuencia histórica de marzo–mayo, julio y noviembre a partir de la nota retrospectiva de la sesión del 2026-12-12, y se separó de las decisiones metodológicas vigentes. Las propuestas anteriores de modelos, componentes, estándares y Arches permanecen como candidatos, no como requisitos.
 - Se documentaron procedencia y límites: no están las transcripciones originales ni la especificación de Django de julio; las fuentes SRC-0001–SRC-0003 aún no se han leído críticamente y no verifican por sí mismas las conversaciones.
 - Se actualizaron `00-proyecto/antecedentes.md`, `00-proyecto/discusiones-previas.md`, `incidencias/borradores/PR-01-antecedentes.md`, `incidencias/indice.md`, `STATUS.md` y `CHANGELOG.md`.
-- **Identidad Git:** `git var` informó un nombre efectivo distinto del nombre del perfil GitHub; el correo efectivo sí coincide con el del perfil. El conector y `gh auth status` confirmaron por separado la cuenta `cesarbenjamindotnet` para GitHub/Git HTTPS. Al no coincidir el nombre de autoría, no se crearon commits ni se hizo push. Pendiente: confirmar que el nombre de Git corresponde al investigador o configurar el `user.name` efectivo con el nombre confirmado.
+- **Identidad Git:** `git var` informó un nombre efectivo distinto del nombre del perfil GitHub; el correo efectivo sí coincide con el del perfil. La identidad remota se confirmó por separado. Al no coincidir el nombre de autoría, no se crearon commits ni se hizo push. Pendiente: confirmar que el nombre de Git corresponde al investigador o configurar el `user.name` efectivo con el nombre confirmado.
 - **Pendiente de PR-01:** cotejar documentos originales si se recuperan y verificar fuentes primarias de cada estándar o sistema mencionado.
 
 ## 2026-12-12 — Inicio documental y búsqueda piloto
@@ -325,6 +325,17 @@ flowchart LR
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [SRC-0137 y S-0240](../02-bibliografia/epcis.md#validación-json). Huella del JSON normalizado. SHACL pendiente.
 
+**Adenda de 2026-12-16 · reconstrucción EPCIS/CBV (#123).** En siete fixtures reconstruidos se observaron XSD 6/7 y JSON Schema 5/7. El SHACL original falló al cargar sus formas antes de evaluar datos; un fragmento derivado se probó solo como diagnóstico experimental y no sustituye el original. No es reproducción de #104 ni una declaración de conformidad. Las solicitudes #116 y #117 permanecen abiertas. Véase [PR #123](https://github.com/xiidigital/PartyRole-Spec/pull/123).
+
+```mermaid
+flowchart LR
+  F[7 fixtures reconstruidos] --> X[XSD: 6/7]
+  F --> J[JSON Schema: 5/7]
+  S[SHACL original] --> E[error al cargar formas]
+  D[fragmento diagnóstico derivado] -. experimental .-> S
+  E --> N[sin evaluación SHACL ni conformidad]
+```
+
 ```mermaid
 flowchart LR
   A[Cuatro documentos] --> B[Tres aceptados]
@@ -354,7 +365,7 @@ flowchart LR
 
 ## 2026-12-13 · PR-03 y salientes prioritarias
 
-[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; con Codex parado hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; tras la pausa de trabajo registrada hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
 
 ## 2026-12-14 · PR-04 y archivos OWL en el repo
 
