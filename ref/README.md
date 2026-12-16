@@ -12,4 +12,4 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
 
-- [SRC-0175_boella-et-al-2007-common-ontology-agent-communication.pdf](pub/pdf/SRC-0175_boella-et-al-2007-common-ontology-agent-communication.pdf) — copia pública del sitio del coautor; derechos reservados en el archivo y versión final no verificada. Véase [ficha SRC-0175](../02-bibliografia/SRC-0175.md).
+
