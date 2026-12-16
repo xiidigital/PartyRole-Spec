@@ -492,3 +492,11 @@ Extensiones de S-0270: [#149](https://github.com/xiidigital/PartyRole-Spec/pull/
 ## 2026-12-16 · S-0272 · Cotejo acotado de KIMAS
 
 [#145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [#146](https://github.com/xiidigital/PartyRole-Spec/pull/146) · [Registro y reproducción](replicacion/fase-1-contrastes/S-0272/README.md). Se cotejó la identidad bibliográfica del DOI `10.1109/KIMAS.2003.1245051` y su resumen. Su interés es la relación entre agentes, roles y contexto organizativo; lo disponible no verifica una asignación Party–Role ni evidencia de ejercicio. No se acreditaron la versión exacta de la copia localizada ni permisos de archivo/redistribución, por lo que no se incorporó PDF ni se asignó SRC. El límite de evidencia es metadatos y resumen. No se reanudó E-05, no se repitió la búsqueda Crossref por cadena y no se consultó Scopus.
+
+## 2026-12-16 · S-0275 · compromisos en Comma
+
+[#153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154) · [SRC-0179](../02-bibliografia/SRC-0179.md) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Contraste complementario de #135; no sustituye el cotejo de Boella. Se añadieron el expediente, el diagrama, la prueba y el seguimiento, sin alterar PR-12, S-0268, S-0270 ni S-0272.
+
+El archivo de referencia conserva el elemento JATS PMC4634947.1, 101128 bytes, SHA-256 `6d4610d2ab455029b92a12a1d13ca90afaa5a15a1cd326019826f361f5eb3928`, DOI `10.1371/journal.pone.0141202`, CC BY 4.0. No se conservan los gráficos, el suplemento, el PDF ni la captura HTML antigua en el árbol de integración. La historia previa de la rama del PR no forma parte del cambio que se integra por squash.
+
+El fixture sintético se ejecutó dos veces con salidas idénticas a `resultado.json`: cuatro casos, 28 aserciones, SHA-256 `a43e4aef3626308eb58b7fa78653bb7f8e4f18033e208e6fa281b1e5132da25d`. No replica la evaluación empírica ni acredita nombramiento, autoridad, delegación o ejercicio. No se reanudaron búsquedas.
