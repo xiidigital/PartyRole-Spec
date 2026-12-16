@@ -11,5 +11,3 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - [SRC-0012_toyoshima-2019.pdf](pub/pdf/SRC-0012_toyoshima-2019.pdf)
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
-
-
