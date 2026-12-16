@@ -1,0 +1,40 @@
+{
+  "case_id": "SYN-COR-01",
+  "synthetic": true,
+  "source_message": {
+    "message_id": "M-01",
+    "sent_at": "2025-01-10T09:00:00Z",
+    "text": "Se espera que P actúe como mediador en el contexto C."
+  },
+  "interpretations": [
+    {
+      "interpretation_id": "I-01",
+      "source_message_id": "M-01",
+      "recorded_at": "2025-01-11T12:00:00Z",
+      "classification": "assignment",
+      "reading": "La frase se leyó como si ya hubiera una asignación."
+    },
+    {
+      "interpretation_id": "I-02",
+      "source_message_id": "M-01",
+      "recorded_at": "2025-01-12T08:00:00Z",
+      "classification": "expectation",
+      "reading": "La frase formula una expectativa prospectiva; no documenta una asignación.",
+      "corrects_interpretation_id": "I-01"
+    }
+  ],
+  "rectifications": [
+    {
+      "rectification_id": "R-01",
+      "source_message_id": "M-01",
+      "prior_interpretation_id": "I-01",
+      "new_interpretation_id": "I-02",
+      "recorded_at": "2025-01-12T07:30:00Z",
+      "reason": "La expresión «se espera» es prospectiva y no declara una asignación vigente."
+    }
+  ],
+  "derived_relations": {
+    "assignments": [],
+    "exercises": []
+  }
+}
