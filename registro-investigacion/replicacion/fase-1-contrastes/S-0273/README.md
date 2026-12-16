@@ -28,4 +28,6 @@ Desde la raíz del repositorio, con Python 3 y acceso a Internet:
 python3 registro-investigacion/replicacion/fase-1-contrastes/S-0273/verificar_fuente.py
 ```
 
-El script consulta Crossref y las dos páginas oficiales de IAFOR, comprueba DOI, título, páginas y términos de licencia, e imprime estados HTTP, tamaños y huellas de la respuesta obtenida. No descarga el PDF. Los datos de traza y la decisión están en [cotejo.json](cotejo.json). La búsqueda fue dirigida y no exhaustiva; este cotejo no modifica la etiqueta o decisión histórica de S-0268 ni reanuda E-05/Scopus.
+El script consulta Crossref y las dos páginas oficiales de IAFOR, comprueba DOI, título, páginas y términos de licencia, e imprime estados HTTP, tamaños y huellas de la respuesta obtenida. No descarga el PDF: reproduce el cotejo de metadatos y de las páginas editoriales, no la lectura ni el juicio de pertinencia. La [ficha oficial del archivo editorial](https://papers.iafor.org/submission83796/) permite localizar hoy la versión publicada (pp. 213–221), pero no identifica una versión binaria inmutable. No hay copia local ni huella del PDF, por lo que el resguardo reproducible sigue pendiente.
+
+Los datos de traza y la decisión están en [cotejo.json](cotejo.json). La búsqueda fue dirigida y no exhaustiva; este cotejo no modifica la etiqueta o decisión histórica de S-0268 ni reanuda E-05/Scopus.
