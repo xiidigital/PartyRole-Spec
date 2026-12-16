@@ -24,6 +24,18 @@ Son cuatro casos con siete aserciones cada uno. Los booleanos de casos.json son 
 
 Los rótulos médico/paciente son artificiales. El fixture no modela cancelación, liberación, suspensión ni otros estados fuera de los casos nombrados; no infiere nombramiento, autoridad ni responsabilidad jurídica.
 
+## Trayectorias de los cuatro casos
+
+El diagrama resume únicamente las trayectorias codificadas en `casos.json`; no enumera un ciclo de vida completo ni añade estados al fixture.
+
+```mermaid
+flowchart LR
+    C1["C1: ambos en ventana"] --> C1A["activo condicional"] --> C1D["desacoplado"] --> C1S["satisfecho"]
+    C2["C2: consecuente solo tardío"] --> C2A["activo condicional"] --> C2D["desacoplado"] --> C2I["incumplido"]
+    C3["C3: antecedente falla por plazo"] --> C3A["activo condicional"] --> C3E["expirado antes de activarse"]
+    C4["C4: consecuente en ventana"] --> C4A["activo condicional"] --> C4S["satisfecho"]
+```
+
 ## Historial
 
 La rama contiene un commit ancestro con la antigua captura HTML. El commit de sustitución la quita del árbol actual, sin reescribir ni purgar el historial. Si el dueño autoriza una integración posterior, debe hacerse mediante squash desde el árbol final sin la captura; un merge que arrastre los ancestros volvería a incluir el historial de la captura.
