@@ -10,9 +10,12 @@ NO_INFERIDO = [
     "autoridad",
     "responsabilidad_juridica",
 ]
+ASERCIONES = 0
 
 
 def exigir(condicion, mensaje):
+    global ASERCIONES
+    ASERCIONES += 1
     if not condicion:
         raise AssertionError(mensaje)
 
@@ -20,25 +23,44 @@ def exigir(condicion, mensaje):
 def evaluar(caso):
     exigir(
         caso["creador"] == caso["deudor"],
-        "en este fixture el creador del compromiso debe ser su deudor",
+        "en este fixture el creador es el deudor del compromiso",
     )
     exigir(
         caso["deudor"] != caso["acreedor"],
-        "el deudor y el acreedor deben ser participantes distintos",
+        "deudor y acreedor deben ser participantes distintos",
     )
     exigir(
         caso["acto_creacion"] in ACTOS_CREADORES_ADMITIDOS,
         "acto de creación no reconocido",
     )
+    exigir(
+        not (
+            caso["antecedente_en_ventana"]
+            and caso["antecedente_fallido_por_plazo"]
+        ),
+        "el antecedente no puede clasificarse como oportuno y fallido por plazo",
+    )
+    exigir(
+        not (
+            caso["consecuente_en_ventana"]
+            and caso["consecuente_observado_tarde"]
+        ),
+        "el mismo consecuente no puede ser oportuno y tardío",
+    )
+    exigir(
+        not caso["consecuente_observado_tarde"]
+        or caso["consecuente_fallido_por_plazo"],
+        "una observación tardía no hace verdadero el consecuente en su ventana",
+    )
 
     estados = ["activo_condicional"]
-    if caso["antecedente_cumplido"]:
+    if caso["antecedente_en_ventana"]:
         estados.append("desacoplado")
-        if caso["consecuente_cumplido"]:
-            estados.append("satisfecho")
-        elif caso["plazo_consecuente_vencido"]:
-            estados.append("incumplido")
-    elif caso["plazo_antecedente_vencido"]:
+    if caso["consecuente_en_ventana"]:
+        estados.append("satisfecho")
+    elif caso["antecedente_en_ventana"] and caso["consecuente_fallido_por_plazo"]:
+        estados.append("incumplido")
+    elif caso["antecedente_fallido_por_plazo"]:
         estados.append("expirado_antes_de_activarse")
 
     exigir(
@@ -60,7 +82,11 @@ casos = json.load(sys.stdin)
 resultados = [evaluar(caso) for caso in casos]
 print(
     json.dumps(
-        {"casos": resultados, "aserciones": 4 * len(casos)},
+        {
+            "casos": resultados,
+            "aserciones": ASERCIONES,
+            "marcas_temporales": "preclasificadas_no_calculadas",
+        },
         ensure_ascii=False,
         indent=2,
     )

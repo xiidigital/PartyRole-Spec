@@ -1,10 +1,10 @@
 # S-0275 — ciclo de vida de compromisos
 
+Seguimiento: [issue #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154) · ficha [SRC-0179](../../../../02-bibliografia/SRC-0179.md).
+
 ## Propósito
 
-Contraste sintético de los estados que la fuente SRC-0179 atribuye al ciclo Comma: satisfecho, incumplido y expirado antes de activación. El conjunto usa el escenario médico/paciente solo como ejemplo artificial. No contiene datos clínicos ni reproduce la evaluación empírica del artículo.
-
-La nueva discriminación consiste en mantener separados: acto de creación, deudor, acreedor, condición, vencimiento y estado del compromiso. Los rótulos de rol no causan por sí solos la obligación ni prueban nombramiento o autoridad.
+Contraste sintético de los estados de compromiso descritos en la figura 1 de SRC-0179. Los rótulos médico/paciente son artificiales: separar creador, deudor, acreedor, antecedente, consecuente y estado no acredita nombramiento, autoridad ni responsabilidad jurídica.
 
 ## Reproducción
 
@@ -13,32 +13,17 @@ Requiere Python 3.8 o posterior; no usa dependencias externas.
     python3 fixture.py < casos.json > resultado-generado.json
     diff -u resultado.json resultado-generado.json
 
-El programa ejecuta doce aserciones (cuatro por caso): creador igual a deudor, deudor distinto de acreedor, acto creador admitido y trayectoria igual al estado esperado.
+Son cuatro casos con siete aserciones cada uno. Los booleanos de casos.json son hechos temporales preclasificados frente a la ventana sintética de cada antecedente/consecuente; el fixture no calcula timestamps ni fija una regla de frontera para “dentro del plazo”. Verifica que los campos de éxito/fallo y la observación tardía no se contradigan.
 
 ## Casos
 
-- C1-satisfecho: el antecedente ocurre; el médico proporciona el diagnóstico dentro del plazo.
-- C2-incumplido: el antecedente ocurre; el plazo del consecuente vence sin diagnóstico.
-- C3-expirado: el antecedente no ocurre antes de su vencimiento, por lo que nunca se activa el consecuente.
+- C1: antecedente y consecuente se cumplen en sus ventanas; el compromiso queda satisfecho.
+- C2: el antecedente se cumple; el consecuente se observa tarde y no es verdadero dentro de su ventana. Esa observación tardía no se cuenta como cumplimiento temporal; el resultado es incumplido.
+- C3: el antecedente falla al cerrar su ventana; el compromiso expira antes de activarse el consecuente.
+- C4: el consecuente se cumple aunque el antecedente no se cumpla; la figura 1 describe la satisfacción cuando el consecuente se cumple con independencia del antecedente.
 
-La transición de desacoplado corresponde a que se cumple el antecedente de un compromiso condicional. “Expirado antes de activación” no equivale a incumplimiento del consecuente: ese consecuente no llegó a activarse.
+El fixture no modela cancelación, liberación, suspensión ni resultados posteriores a la expiración; no agrega semántica sobre esos casos.
 
-## Límite inferencial
+## Fuente y límites
 
-Cada caso declara explícitamente que el resultado no acredita nombramiento, autoridad ni responsabilidad jurídica. Tampoco permite inferir que el rol de médico o paciente exista en una organización real, que el actor tenga facultad para asumir compromisos jurídicos o que haya ocurrido conducta fuera de los datos sintéticos.
-
-## Anclaje y licencia
-
-Véase SRC-0179: sección “Commitments” y figura 1 para el ciclo de estados; figuras 3 y 4 para el escenario y el modelo Comma. Fuente editorial versión de registro, CC BY 4.0, con copia HTML y huella consignadas en la ficha. El fixture es elaboración propia y no copia datos empíricos.
-
-## Diagrama de estados
-
-~~~mermaid
-flowchart LR
-  C[Compromiso activo condicional] --> A{Antecedente cumplido antes del plazo?}
-  A -- Sí --> D[Desacoplado]
-  A -- No: venció --> E[Expirado antes de activarse]
-  D --> S{Consecuente cumplido antes del plazo?}
-  S -- Sí --> T[Satisfecho]
-  S -- No: venció --> V[Incumplido]
-~~~
+Véase la ficha SRC-0179 para la captura y procedencia. La figura 1 es el anclaje del ciclo de estados. La captura HTML PLOS contiene el envoltorio del sitio además del artículo; el artículo declara CC BY 4.0, pero no se presume que esa licencia cubra scripts de la página. Se identificó el XML JATS oficial de PMC con el mismo DOI y licencia CC BY 4.0 como candidato de artículo sin envoltorio. No se sustituyó la captura en este cambio.
