@@ -2,9 +2,9 @@
 
 Seguimiento: [issue #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154) · ficha [SRC-0179](../../../02-bibliografia/SRC-0179.md).
 
-## Propósito
+## Propósito y fuente
 
-Contraste sintético de los estados de compromiso descritos en la figura 1 de SRC-0179. Los rótulos médico/paciente son artificiales: separar creador, deudor, acreedor, antecedente, consecuente y estado no acredita nombramiento, autoridad ni responsabilidad jurídica.
+Contraste sintético de los estados de compromiso descritos en la figura 1 de SRC-0179. El árbol actual conserva el elemento JATS 1.4 del artículo PMC4634947.1, cuyo propio aviso declara CC BY 4.0; véase SRC-0179 para URL OAI-PMH, huellas y atribución. No contiene la envoltura HTML de PLOS, los binarios de figuras ni el apéndice suplementario en PDF. Un commit ancestro de esta rama sí incluyó la captura HTML; sigue en el historial y este cambio no lo reescribe ni purga.
 
 ## Reproducción
 
@@ -13,17 +13,17 @@ Requiere Python 3.8 o posterior; no usa dependencias externas.
     python3 fixture.py < casos.json > resultado-generado.json
     diff -u resultado.json resultado-generado.json
 
-Son cuatro casos con siete aserciones cada uno. Los booleanos de casos.json son hechos temporales preclasificados frente a la ventana sintética de cada antecedente/consecuente; el fixture no calcula timestamps ni fija una regla de frontera para “dentro del plazo”. Verifica que los campos de éxito/fallo y la observación tardía no se contradigan.
+Son cuatro casos con siete aserciones cada uno. Los booleanos de casos.json son hechos temporales preclasificados frente a ventanas sintéticas; el fixture no calcula timestamps ni fija una regla de frontera. Verifica que los campos de éxito/fallo y la observación tardía no se contradigan.
 
 ## Casos
 
 - C1: antecedente y consecuente se cumplen en sus ventanas; el compromiso queda satisfecho.
-- C2: el antecedente se cumple; el consecuente se observa tarde y no es verdadero dentro de su ventana. Esa observación tardía no se cuenta como cumplimiento temporal; el resultado es incumplido.
+- C2: el antecedente se cumple; el consecuente se observa tarde y no es verdadero dentro de su ventana. Esa observación tardía no cuenta como cumplimiento temporal.
 - C3: el antecedente falla al cerrar su ventana; el compromiso expira antes de activarse el consecuente.
 - C4: el consecuente se cumple aunque el antecedente no se cumpla; la figura 1 describe la satisfacción cuando el consecuente se cumple con independencia del antecedente.
 
-El fixture no modela cancelación, liberación, suspensión ni resultados posteriores a la expiración; no agrega semántica sobre esos casos.
+Los rótulos médico/paciente son artificiales. El fixture no modela cancelación, liberación, suspensión ni otros estados fuera de los casos nombrados; no infiere nombramiento, autoridad ni responsabilidad jurídica.
 
-## Fuente y límites
+## Historial
 
-Véase la ficha SRC-0179 para la captura y procedencia. La figura 1 es el anclaje del ciclo de estados. La captura HTML PLOS contiene el envoltorio del sitio además del artículo; el artículo declara CC BY 4.0, pero no se presume que esa licencia cubra scripts de la página. Se identificó el XML JATS oficial de PMC con el mismo DOI y licencia CC BY 4.0 como candidato de artículo sin envoltorio. No se sustituyó la captura en este cambio.
+La rama contiene un commit ancestro con la antigua captura HTML. El commit de sustitución la quita del árbol actual, sin reescribir ni purgar el historial. Si el dueño autoriza una integración posterior, debe hacerse mediante squash desde el árbol final sin la captura; un merge que arrastre los ancestros volvería a incluir el historial de la captura.
