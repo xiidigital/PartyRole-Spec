@@ -460,3 +460,7 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 ## 2026-12-16 · Cierre metodológico de fase 0
 
 [Verificación final en main](salida-fase-0.md#verificación-final-y-relevo-a-fase-1) · [Conciliación del piloto](piloto-cierre-fase-0.csv) · [Hoja de ruta](../ROADMAP.md). Se verificó el piloto en el árbol integrado, se conservó el corte histórico y se documentaron las decisiones de la segunda etapa. Comienza fase 1 bajo E-05; E-06 no se ratifica y se mantienen explícitos los límites de cobertura y de acceso.
+
+## 2026-12-16 · PR-12: primer lote E-05 de fase 1
+
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · S-0260–S-0262 · [Programa, exportaciones, decisiones y regla de parada](replicacion/fase-1-roles/README.md). Se cribaron 100 registros de OpenAlex y 100 de Crossref por separado. OpenAlex tuvo 22 pertinentes y devolvió HTTP 401 al seguir el cursor sin clave; Crossref tuvo 7 pertinentes, por lo que se detuvo conforme a E-05. Cuatro DOI compartidos; no se modificó el piloto ni se consultó Scopus. Dos reproducciones locales con las entradas archivadas coincidieron byte a byte.
