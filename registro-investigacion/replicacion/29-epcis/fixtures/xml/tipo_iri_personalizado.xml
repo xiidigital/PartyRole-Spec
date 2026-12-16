@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<epcis:EPCISDocument xmlns:epcis="urn:epcglobal:epcis:xsd:2" schemaVersion="2.0" creationDate="2025-03-07T12:04:00Z">
+  <EPCISBody>
+    <EventList>
+      <ObjectEvent>
+        <eventTime>2025-03-03T10:00:00Z</eventTime>
+        <recordTime>2025-03-03T10:08:00Z</recordTime>
+        <eventTimeZoneOffset>+00:00</eventTimeZoneOffset>
+        <epcList>
+          <epc>urn:epc:id:sgtin:0614141.107346.2017</epc>
+        </epcList>
+        <action>OBSERVE</action>
+        <sourceList>
+          <source type="urn:epcglobal:cbv:sdt:owning_party">urn:example:party:A</source>
+          <source type="urn:epcglobal:cbv:sdt:possessing_party">urn:example:party:A</source>
+          <source type="urn:epcglobal:cbv:sdt:location">urn:example:location:N</source>
+        </sourceList>
+        <destinationList>
+          <destination type="https://example.org/vocab/custom-transfer-endpoint">urn:example:party:A</destination>
+          <destination type="urn:epcglobal:cbv:sdt:possessing_party">urn:example:party:B</destination>
+          <destination type="urn:epcglobal:cbv:sdt:location">urn:example:location:S</destination>
+        </destinationList>
+      </ObjectEvent>
+      <ObjectEvent>
+        <eventTime>2025-03-07T12:00:00Z</eventTime>
+        <recordTime>2025-03-07T12:03:00Z</recordTime>
+        <eventTimeZoneOffset>+00:00</eventTimeZoneOffset>
+        <epcList>
+          <epc>urn:epc:id:sgtin:0614141.107346.2017</epc>
+        </epcList>
+        <action>OBSERVE</action>
+        <sourceList>
+          <source type="urn:epcglobal:cbv:sdt:owning_party">urn:example:party:A</source>
+          <source type="urn:epcglobal:cbv:sdt:possessing_party">urn:example:party:B</source>
+          <source type="urn:epcglobal:cbv:sdt:location">urn:example:location:S</source>
+        </sourceList>
+        <destinationList>
+          <destination type="urn:epcglobal:cbv:sdt:owning_party">urn:example:party:C</destination>
+          <destination type="urn:epcglobal:cbv:sdt:possessing_party">urn:example:party:B</destination>
+          <destination type="urn:epcglobal:cbv:sdt:location">urn:example:location:S</destination>
+        </destinationList>
+      </ObjectEvent>
+    </EventList>
+  </EPCISBody>
+</epcis:EPCISDocument>

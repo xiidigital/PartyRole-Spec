@@ -1,0 +1,978 @@
+{
+  "checkout_head": "523d22f1da2ef3d444486a645cdbd3b7331ea386",
+  "classification": "lectura y ejecución local; caso derivado SHACL separado del artefacto original",
+  "commit": "de739ec91e37f54a3e4d8901e4e73cf47242dce6",
+  "runtime": {
+    "lxml": "6.1.1",
+    "pyshacl": "0.30.1",
+    "python": "3.12.14",
+    "rdflib": "7.6.0"
+  },
+  "shacl_diagnosis": {
+    "artifact_sha256_before_and_after": {
+      "epcis-context.jsonld.jsonld": {
+        "after": "5056c65f991425b1d3a35e35edf4f7d0c7ff56cf688c2912b930f93494713737",
+        "before": "5056c65f991425b1d3a35e35edf4f7d0c7ff56cf688c2912b930f93494713737",
+        "unchanged": true
+      },
+      "epcis-shacl.ttl.ttl": {
+        "after": "7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42",
+        "before": "7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42",
+        "unchanged": true
+      }
+    },
+    "minimal_derived_party_role_shapes": {
+      "cases": {
+        "base": {
+          "conforms": true,
+          "result_count": 0,
+          "results": [],
+          "synthetic_rdf_case": "base"
+        },
+        "desfase_posesion_b_a_d": {
+          "conforms": true,
+          "result_count": 0,
+          "results": [],
+          "synthetic_rdf_case": "discontinuity"
+        },
+        "mismo_valor_tipo_location": {
+          "conforms": true,
+          "result_count": 0,
+          "results": [],
+          "synthetic_rdf_case": "retype_location"
+        },
+        "sin_owning_party_en_destino": {
+          "conforms": true,
+          "result_count": 0,
+          "results": [],
+          "synthetic_rdf_case": "omit_owning_party_destination"
+        },
+        "tipo_iri_personalizado": {
+          "conforms": true,
+          "result_count": 0,
+          "results": [],
+          "synthetic_rdf_case": "custom_type_iri"
+        },
+        "type_ausente": {
+          "conforms": false,
+          "result_count": 1,
+          "results": [
+            {
+              "constraint_component": "http://www.w3.org/ns/shacl#MinCountConstraintComponent",
+              "focus_node": "https://ref.gs1.org/epcis/event1-destinationList-owning_party",
+              "message": "Within sourceList or destinationList, sourceOrDestinationType ('type') is mandatory, single-valued and must be an IRI/URI",
+              "result_path": "https://ref.gs1.org/epcis/sourceOrDestinationType",
+              "source_shape": "https://ref.gs1.org/epcis/SourceOrDestinationTypeShape"
+            }
+          ],
+          "synthetic_rdf_case": "missing_type"
+        },
+        "uri_destino_vacia": {
+          "conforms": false,
+          "result_count": 2,
+          "results": [
+            {
+              "constraint_component": "http://www.w3.org/ns/shacl#NodeKindConstraintComponent",
+              "focus_node": "https://ref.gs1.org/epcis/event1-destinationList-owning_party",
+              "message": "Within destinationList, sourceOrDestination ('destination') is mandatory, single-valued and must be an IRI/URI",
+              "result_path": "https://ref.gs1.org/epcis/sourceOrDestination",
+              "source_shape": "https://ref.gs1.org/epcis/DestinationShape"
+            },
+            {
+              "constraint_component": "http://www.w3.org/ns/shacl#PatternConstraintComponent",
+              "focus_node": "https://ref.gs1.org/epcis/event1-destinationList-owning_party",
+              "message": "Within destinationList, sourceOrDestination ('destination') is mandatory, single-valued and must be an IRI/URI",
+              "result_path": "https://ref.gs1.org/epcis/sourceOrDestination",
+              "source_shape": "https://ref.gs1.org/epcis/DestinationShape"
+            }
+          ],
+          "synthetic_rdf_case": "empty_identifier"
+        }
+      },
+      "classification": "diagnóstico local derivado; no es corrección oficial ni validación del grafo SHACL original",
+      "meta_shacl_conforms": true,
+      "meta_shacl_result_triples": 2,
+      "new_diagnostic_parent_triples": [
+        "<https://ref.gs1.org/epcis/DiagnosticPartyRoleEventShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+        "<https://ref.gs1.org/epcis/DiagnosticPartyRoleEventShape> <http://www.w3.org/ns/shacl#targetClass> <https://ref.gs1.org/epcis/ObjectEvent> .",
+        "<https://ref.gs1.org/epcis/DiagnosticPartyRoleEventShape> <http://www.w3.org/ns/shacl#property> <https://ref.gs1.org/epcis/SourceListShape> .",
+        "<https://ref.gs1.org/epcis/DiagnosticPartyRoleEventShape> <http://www.w3.org/ns/shacl#property> <https://ref.gs1.org/epcis/DestinationListShape> ."
+      ],
+      "source_shape_subjects": [
+        "https://ref.gs1.org/epcis/SourceListShape",
+        "https://ref.gs1.org/epcis/DestinationListShape",
+        "https://ref.gs1.org/epcis/SourceShape",
+        "https://ref.gs1.org/epcis/DestinationShape",
+        "https://ref.gs1.org/epcis/SourceOrDestinationTypeShape"
+      ],
+      "triples_in_fragment": 40,
+      "type_changes": [
+        {
+          "added_triple": "<https://ref.gs1.org/epcis/SourceListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .",
+          "node": "https://ref.gs1.org/epcis/SourceListShape",
+          "removed_triple": "<https://ref.gs1.org/epcis/SourceListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> ."
+        },
+        {
+          "added_triple": "<https://ref.gs1.org/epcis/DestinationListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#PropertyShape> .",
+          "node": "https://ref.gs1.org/epcis/DestinationListShape",
+          "removed_triple": "<https://ref.gs1.org/epcis/DestinationListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> ."
+        }
+      ]
+    },
+    "node_shapes_with_path": [
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/BizTransactionMandatoryShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/BizTransactionMandatoryShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/bizTransactionList> ."
+        ],
+        "line_label": "BizTransactionMandatoryShape",
+        "node": "https://ref.gs1.org/epcis/BizTransactionMandatoryShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/bizTransactionList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/BizTransactionShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/BizTransactionShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/bizTransactionList> ."
+        ],
+        "line_label": "BizTransactionShape",
+        "node": "https://ref.gs1.org/epcis/BizTransactionShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/bizTransactionList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/childQuantityList> ."
+        ],
+        "line_label": "ChildQuantityElementForbiddenShape",
+        "node": "https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/childQuantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/ChildQuantityElementShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/ChildQuantityElementShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/childQuantityList> ."
+        ],
+        "line_label": "ChildQuantityElementShape",
+        "node": "https://ref.gs1.org/epcis/ChildQuantityElementShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/childQuantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/DestinationListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/DestinationListShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/destinationList> ."
+        ],
+        "line_label": "DestinationListShape",
+        "node": "https://ref.gs1.org/epcis/DestinationListShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/destinationList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/EpcisBodyShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/EpcisBodyShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/epcisBody> ."
+        ],
+        "line_label": "EpcisBodyShape",
+        "node": "https://ref.gs1.org/epcis/EpcisBodyShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/epcisBody"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/EpcisHeaderShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/EpcisHeaderShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/epcisHeader> ."
+        ],
+        "line_label": "EpcisHeaderShape",
+        "node": "https://ref.gs1.org/epcis/EpcisHeaderShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/epcisHeader"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/ErrorDeclarationShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/ErrorDeclarationShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/errorDeclaration> ."
+        ],
+        "line_label": "ErrorDeclarationShape",
+        "node": "https://ref.gs1.org/epcis/ErrorDeclarationShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/errorDeclaration"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/EventListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/EventListShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/eventList> ."
+        ],
+        "line_label": "EventListShape",
+        "node": "https://ref.gs1.org/epcis/EventListShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/eventList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/inputQuantityList> ."
+        ],
+        "line_label": "InputQuantityElementForbiddenShape",
+        "node": "https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/inputQuantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/InputQuantityElementShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/InputQuantityElementShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/inputQuantityList> ."
+        ],
+        "line_label": "InputQuantityElementShape",
+        "node": "https://ref.gs1.org/epcis/InputQuantityElementShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/inputQuantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/outputQuantityList> ."
+        ],
+        "line_label": "OutputQuantityElementForbiddenShape",
+        "node": "https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/outputQuantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/OutputQuantityElementShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/OutputQuantityElementShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/outputQuantityList> ."
+        ],
+        "line_label": "OutputQuantityElementShape",
+        "node": "https://ref.gs1.org/epcis/OutputQuantityElementShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/outputQuantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/persistentDisposition> ."
+        ],
+        "line_label": "PersistentDispositionForbiddenShape",
+        "node": "https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/persistentDisposition"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/PersistentDispositionShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/PersistentDispositionShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/persistentDisposition> ."
+        ],
+        "line_label": "PersistentDispositionShape",
+        "node": "https://ref.gs1.org/epcis/PersistentDispositionShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/persistentDisposition"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/QuantityElementForbiddenShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/QuantityElementForbiddenShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/quantityList> ."
+        ],
+        "line_label": "QuantityElementForbiddenShape",
+        "node": "https://ref.gs1.org/epcis/QuantityElementForbiddenShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/quantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/QuantityElementShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/QuantityElementShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/quantityList> ."
+        ],
+        "line_label": "QuantityElementShape",
+        "node": "https://ref.gs1.org/epcis/QuantityElementShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/quantityList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/SensorElementShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/SensorElementShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/sensorElementList> ."
+        ],
+        "line_label": "SensorElementShape",
+        "node": "https://ref.gs1.org/epcis/SensorElementShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/sensorElementList"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/SensorMetadataShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/SensorMetadataShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/sensorMetadata> ."
+        ],
+        "line_label": "SensorMetadataShape",
+        "node": "https://ref.gs1.org/epcis/SensorMetadataShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/sensorMetadata"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/SensorReportShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/SensorReportShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/sensorReport> ."
+        ],
+        "line_label": "SensorReportShape",
+        "node": "https://ref.gs1.org/epcis/SensorReportShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/sensorReport"
+        ]
+      },
+      {
+        "exact_triples": [
+          "<https://ref.gs1.org/epcis/SourceListShape> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/shacl#NodeShape> .",
+          "<https://ref.gs1.org/epcis/SourceListShape> <http://www.w3.org/ns/shacl#path> <https://ref.gs1.org/epcis/sourceList> ."
+        ],
+        "line_label": "SourceListShape",
+        "node": "https://ref.gs1.org/epcis/SourceListShape",
+        "paths": [
+          "https://ref.gs1.org/epcis/sourceList"
+        ]
+      }
+    ],
+    "node_shapes_with_path_count": 21,
+    "official_graph_direct_validation": {
+      "exception": "ShapeLoadError",
+      "first_line": "A shape defined as a NodeShape cannot be the subject of a 'sh:path' predicate.",
+      "reportable_findings": []
+    },
+    "official_graph_meta_shacl": {
+      "exception": "ReportableRuntimeError",
+      "first_line": "SHACL File does not validate against the SHACL Shapes SHACL (MetaSHACL) file.",
+      "reportable_findings": [
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:BizTransactionMandatoryShape",
+          "message": "More than 0 values on epcis:BizTransactionMandatoryShape->sh:minCount",
+          "result_path": "sh:minCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:BizTransactionMandatoryShape",
+          "message": "More than 0 values on epcis:BizTransactionMandatoryShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:BizTransactionShape",
+          "message": "More than 0 values on epcis:BizTransactionShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:CertificationInfoShape",
+          "message": "More than 0 values on epcis:CertificationInfoShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:ChildQuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:ChildQuantityElementForbiddenShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:ChildQuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:ChildQuantityElementForbiddenShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:ChildQuantityElementShape",
+          "message": "More than 0 values on epcis:ChildQuantityElementShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:DestinationListShape",
+          "message": "More than 0 values on epcis:DestinationListShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:EpcisBodyShape",
+          "message": "More than 0 values on epcis:EpcisBodyShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:EpcisBodyShape",
+          "message": "More than 0 values on epcis:EpcisBodyShape->sh:minCount",
+          "result_path": "sh:minCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:EpcisBodyShape",
+          "message": "More than 0 values on epcis:EpcisBodyShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:EpcisHeaderShape",
+          "message": "More than 0 values on epcis:EpcisHeaderShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:EpcisHeaderShape",
+          "message": "More than 0 values on epcis:EpcisHeaderShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:ErrorDeclarationShape",
+          "message": "More than 0 values on epcis:ErrorDeclarationShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:ErrorDeclarationShape",
+          "message": "More than 0 values on epcis:ErrorDeclarationShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:EventListShape",
+          "message": "More than 0 values on epcis:EventListShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:InputQuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:InputQuantityElementForbiddenShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:InputQuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:InputQuantityElementForbiddenShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:InputQuantityElementShape",
+          "message": "More than 0 values on epcis:InputQuantityElementShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:OutputQuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:OutputQuantityElementForbiddenShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:OutputQuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:OutputQuantityElementForbiddenShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:OutputQuantityElementShape",
+          "message": "More than 0 values on epcis:OutputQuantityElementShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:PersistentDispositionForbiddenShape",
+          "message": "More than 0 values on epcis:PersistentDispositionForbiddenShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:PersistentDispositionForbiddenShape",
+          "message": "More than 0 values on epcis:PersistentDispositionForbiddenShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:PersistentDispositionShape",
+          "message": "More than 0 values on epcis:PersistentDispositionShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:PersistentDispositionShape",
+          "message": "More than 0 values on epcis:PersistentDispositionShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:QuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:QuantityElementForbiddenShape->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:QuantityElementForbiddenShape",
+          "message": "More than 0 values on epcis:QuantityElementForbiddenShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:QuantityElementShape",
+          "message": "More than 0 values on epcis:QuantityElementShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:SensorElementShape",
+          "message": "More than 0 values on epcis:SensorElementShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "epcis:SourceListShape",
+          "message": "More than 0 values on epcis:SourceListShape->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MinCountConstraintComponent",
+          "focus_node": "epcis:SpecifySetOrUnsetShape",
+          "message": "Less than 1 values on epcis:SpecifySetOrUnsetShape->sh:path",
+          "result_path": "sh:path"
+        }
+      ]
+    },
+    "official_graph_meta_shacl_finding_counts": {
+      "MaxCountConstraintComponent @ sh:maxCount": 9,
+      "MaxCountConstraintComponent @ sh:minCount": 2,
+      "MaxCountConstraintComponent @ sh:path": 20,
+      "MinCountConstraintComponent @ sh:path": 1
+    },
+    "reported_pr104_shacl_sha256": "7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42",
+    "shacl_raw_sha_matches_pr104": true,
+    "source_graph_triples": 889,
+    "three_artifact_hashes": {
+      "epcglobal-epcis-2_0.xsd.xml": {
+        "bytes": 42227,
+        "git_blob_sha1": "6d61b4244feb2e30705b18ea972ef91c779f0e03",
+        "sha256": "95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453"
+      },
+      "epcis-context.jsonld.jsonld": {
+        "bytes": 20690,
+        "git_blob_sha1": "09cdc6b450b1e636e1254a0b0caeab4baa35e505",
+        "sha256": "5056c65f991425b1d3a35e35edf4f7d0c7ff56cf688c2912b930f93494713737"
+      },
+      "epcis-shacl.ttl.ttl": {
+        "bytes": 36297,
+        "git_blob_sha1": "0c3c3214b649e633c091c7fe1013ab49e97cf484",
+        "sha256": "7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42"
+      }
+    },
+    "type_only_graph_variant_change_count": 21,
+    "type_only_graph_variant_changes": [
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/BizTransactionMandatoryShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/BizTransactionShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/ChildQuantityElementShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/DestinationListShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/EpcisBodyShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/EpcisHeaderShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/ErrorDeclarationShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/EventListShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/InputQuantityElementShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/OutputQuantityElementShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/PersistentDispositionShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/QuantityElementForbiddenShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/QuantityElementShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/SensorElementShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/SensorMetadataShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/SensorReportShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      },
+      {
+        "add": "http://www.w3.org/ns/shacl#PropertyShape",
+        "node": "https://ref.gs1.org/epcis/SourceListShape",
+        "remove": "http://www.w3.org/ns/shacl#NodeShape"
+      }
+    ],
+    "type_only_graph_variant_meta_findings_same_after_prefix_normalization": true,
+    "type_only_graph_variant_meta_shacl": {
+      "exception": "ReportableRuntimeError",
+      "first_line": "SHACL File does not validate against the SHACL Shapes SHACL (MetaSHACL) file.",
+      "reportable_findings": [
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/BizTransactionMandatoryShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/BizTransactionMandatoryShape>->sh:minCount",
+          "result_path": "sh:minCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/BizTransactionMandatoryShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/BizTransactionMandatoryShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/BizTransactionShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/BizTransactionShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/CertificationInfoShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/CertificationInfoShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/ChildQuantityElementForbiddenShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/ChildQuantityElementShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/ChildQuantityElementShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/DestinationListShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/DestinationListShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/EpcisBodyShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/EpcisBodyShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/EpcisBodyShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/EpcisBodyShape>->sh:minCount",
+          "result_path": "sh:minCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/EpcisBodyShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/EpcisBodyShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/EpcisHeaderShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/EpcisHeaderShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/EpcisHeaderShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/EpcisHeaderShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/ErrorDeclarationShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/ErrorDeclarationShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/ErrorDeclarationShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/ErrorDeclarationShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/EventListShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/EventListShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/InputQuantityElementForbiddenShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/InputQuantityElementShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/InputQuantityElementShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/OutputQuantityElementForbiddenShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/OutputQuantityElementShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/OutputQuantityElementShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/PersistentDispositionForbiddenShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/PersistentDispositionShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/PersistentDispositionShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/PersistentDispositionShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/PersistentDispositionShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/QuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/QuantityElementForbiddenShape>->sh:maxCount",
+          "result_path": "sh:maxCount"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/QuantityElementForbiddenShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/QuantityElementForbiddenShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/QuantityElementShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/QuantityElementShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/SensorElementShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/SensorElementShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MaxCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/SourceListShape>",
+          "message": "More than 0 values on <https://ref.gs1.org/epcis/SourceListShape>->sh:path",
+          "result_path": "sh:path"
+        },
+        {
+          "constraint_component": "MinCountConstraintComponent",
+          "focus_node": "<https://ref.gs1.org/epcis/SpecifySetOrUnsetShape>",
+          "message": "Less than 1 values on <https://ref.gs1.org/epcis/SpecifySetOrUnsetShape>->sh:path",
+          "result_path": "sh:path"
+        }
+      ]
+    },
+    "type_only_graph_variant_meta_shacl_finding_counts": {
+      "MaxCountConstraintComponent @ sh:maxCount": 9,
+      "MaxCountConstraintComponent @ sh:minCount": 2,
+      "MaxCountConstraintComponent @ sh:path": 20,
+      "MinCountConstraintComponent @ sh:path": 1
+    }
+  },
+  "xsd_hash_reconciliation": {
+    "bom_prefix_hex": "3c3f786d",
+    "bytes": 42227,
+    "c14n_sha256": "82afc2be4dacc63b9d44858db02082b8338d9615af9ec3c698b758fbc884fb38",
+    "crlf_count": 0,
+    "direct_schema_references": [
+      {
+        "kind": "import",
+        "namespace": "urn:epcglobal:xsd:1",
+        "schemaLocation": "https://ref.gs1.org/standards/epcis/2.0.1/epcglobal.xsd"
+      },
+      {
+        "kind": "import",
+        "namespace": "http://www.unece.org/cefact/namespaces/StandardBusinessDocumentHeader",
+        "schemaLocation": "https://ref.gs1.org/standards/epcis/2.0.1/StandardBusinessDocumentHeader.xsd"
+      }
+    ],
+    "ends_with_newline": false,
+    "git_blob_sha1": "6d61b4244feb2e30705b18ea972ef91c779f0e03",
+    "lf_count": 879,
+    "path": "ref/src/EPICS/epcglobal-epcis-2_0.xsd.xml",
+    "pr104_expected_raw_sha256": "5c91229c5a5af02d54fcad61dc34656ec578076011f0a7808b6be5f3b615ed2b",
+    "raw_matches_pr104": false,
+    "recursive_resolver_names_from_prior_run": [
+      "https://ref.gs1.org/standards/epcis/2.0.1/epcglobal.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/StandardBusinessDocumentHeader.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/DocumentIdentification.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/Partner.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/Manifest.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/BasicTypes.xsd",
+      "https://ref.gs1.org/standards/epcis/2.0.1/BusinessScope.xsd"
+    ],
+    "schema_version": "2.0",
+    "sha256_raw": "95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453",
+    "target_namespace": "urn:epcglobal:epcis:xsd:2",
+    "variants": {
+      "bom_removed": {
+        "bytes": 42227,
+        "matches_pr104_hash": false,
+        "sha256": "95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453"
+      },
+      "crlf_to_lf": {
+        "bytes": 42227,
+        "matches_pr104_hash": false,
+        "sha256": "95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453"
+      },
+      "lf_to_crlf": {
+        "bytes": 43106,
+        "matches_pr104_hash": false,
+        "sha256": "197451e60b1d54db47a2d33a08ba69d01076155f9e7211008f3c998aa8e9a05e"
+      },
+      "one_crlf_terminated": {
+        "bytes": 43108,
+        "matches_pr104_hash": false,
+        "sha256": "792ef96252f631f8fa71e9458485756bfd577c1da6f68963459c4e8cff005584"
+      },
+      "one_lf_terminated": {
+        "bytes": 42228,
+        "matches_pr104_hash": false,
+        "sha256": "89e5325e144bb6b7f8c34515e28d4f0e91e8e71973877770cadc5ab960458810"
+      },
+      "raw": {
+        "bytes": 42227,
+        "matches_pr104_hash": false,
+        "sha256": "95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453"
+      },
+      "trailing_newlines_removed": {
+        "bytes": 42227,
+        "matches_pr104_hash": false,
+        "sha256": "95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453"
+      },
+      "xml_c14n": {
+        "bytes": 45991,
+        "matches_pr104_hash": false,
+        "sha256": "82afc2be4dacc63b9d44858db02082b8338d9615af9ec3c698b758fbc884fb38"
+      }
+    },
+    "xml_well_formed": true
+  }
+}

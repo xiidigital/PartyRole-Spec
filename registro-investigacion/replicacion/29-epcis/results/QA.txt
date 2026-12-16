@@ -1,0 +1,97 @@
+QA — reconstrucción local EPCIS/CBV
+Fecha de verificación: 2026-12-15 (UTC)
+Commit/base: de739ec91e37f54a3e4d8901e4e73cf47242dce6
+Directorio: registro-investigacion/replicacion/29-epcis/
+
+Entorno
+- Python 3.12.14
+- lxml 6.1.1 / libxml2 2.14.6
+- jsonschema 4.26.0
+- rdflib 7.6.0
+- pyshacl 0.30.1
+- owlrl 7.6.2
+- Requisitos exactos: ../requirements.txt
+
+Ejecución
+1. Primera ejecución local previa: la salida capturada se conserva como results/run-1.json.
+2. Segunda ejecución:
+   .venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/run_epcis.py > /tmp/epcis-de739-run-2.json
+   cp /tmp/epcis-de739-run-2.json registro-investigacion/replicacion/29-epcis/results/run-2.json
+   El punto de entrada terminó con código 0.
+3. Réplica de comprobación:
+   .venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/run_epcis.py > /tmp/epcis-de739-run-3.json
+   Código de salida: 0.
+4. Comparaciones byte a byte:
+   cmp -s registro-investigacion/replicacion/29-epcis/results/run-1.json registro-investigacion/replicacion/29-epcis/results/run-2.json
+   Resultado: código 0.
+   cmp -s registro-investigacion/replicacion/29-epcis/results/run-1.json /tmp/epcis-de739-run-3.json
+   Resultado: código 0.
+   cmp -s registro-investigacion/replicacion/29-epcis/results/run-2.json /tmp/epcis-de739-run-3.json
+   Resultado: código 0.
+
+SHA-256 de las tres salidas comparadas (idénticas):
+0c8c0e118e2d3d0984d2a83c67f079c69013405e5fb42bd466afce37a59b79e4  results/run-1.json
+0c8c0e118e2d3d0984d2a83c67f079c69013405e5fb42bd466afce37a59b79e4  results/run-2.json
+0c8c0e118e2d3d0984d2a83c67f079c69013405e5fb42bd466afce37a59b79e4  /tmp/epcis-de739-run-3.json
+
+Resultados comprobados
+- 22 artefactos de origen cotejados por tamaño, SHA-256 y Git blob contra el commit fijado.
+- 7 escenarios sintéticos: XSD acepta 6 y rechaza 1 (falta `destination/@type`).
+- JSON Schema Draft-07 acepta 5 y rechaza 2 (`type` ausente y URI vacía).
+- JSON-LD/contexto local produjo grafo en los 7 escenarios; no se resolvió contexto por red.
+- SHACL: intento real con PySHACL 0.30.1 sobre el grafo fuente; bloqueado antes de validar instancias por ShapeLoadError (`NodeShape` con `sh:path`). No se atribuye conformidad SHACL a ningún caso.
+- Imports XSD resueltos: siete nombres locales esperados; el resolver falla ante URI distinta. No hubo acceso de red del parser.
+- El programa no cambió ningún artefacto fuente. Fixtures y datos son sintéticos.
+
+Comprobaciones de empaquetado
+- `manifest.json` y `SHA256SUMS` contienen exactamente los 22 archivos fuente del commit, no incluyen los resultados/fixtures propios.
+- `run_epcis.py` verifica el SHA, tamaño y Git blob antes de parsear.
+- La salida es reproducible en este entorno fijado. Esto no prueba autenticidad frente a GS1 ni comportamiento de un servicio productivo.
+
+Diagnóstico adicional de hashes y SHACL (ejecución local, commit de739ec91e37f54a3e4d8901e4e73cf47242dce6)
+Comando exacto:
+  .venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/diagnostics/shacl_xsd_diagnosis.py > /tmp/epcis-diagnosis.json
+Código de salida observado: 0. Resultado persistido: diagnostics/diagnosis-results.json.
+
+Tres artefactos (bytes exactos del commit):
+- epcglobal-epcis-2_0.xsd.xml: 42,227 bytes; blob 6d61b4244feb2e30705b18ea972ef91c779f0e03; SHA-256 95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453.
+- epcis-shacl.ttl.ttl: 36,297 bytes; blob 0c3c3214b649e633c091c7fe1013ab49e97cf484; SHA-256 7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42.
+- epcis-context.jsonld.jsonld: 20,690 bytes; blob 09cdc6b450b1e636e1254a0b0caeab4baa35e505; SHA-256 5056c65f991425b1d3a35e35edf4f7d0c7ff56cf688c2912b930f93494713737.
+El hash SHACL sí coincide con #104. El hash XSD esperado de #104 es 5c91229c5a5af02d54fcad61dc34656ec578076011f0a7808b6be5f3b615ed2b; raw, BOM eliminado, CRLF/LF, terminación de línea y C14N no coinciden.
+
+XSD: XML bien formado, version="2.0", targetNamespace urn:epcglobal:epcis:xsd:2, 2 imports directos. La clausura de esquema usada por el resolver local tiene 7 nombres/URLs. No hubo comparación con el servidor vivo.
+
+SHACL: 21 nodos declarados NodeShape con sh:path. PySHACL 0.30.1: validación directa original levanta ShapeLoadError antes de las instancias. `meta_shacl=True`: ReportableRuntimeError con 32 hallazgos (20 de maxCount 0 en sh:path, 1 minCount 1 en sh:path, 9 maxCount 0 en sh:maxCount y 2 maxCount 0 en sh:minCount). Una variante en memoria que retipa los 21 nodos a PropertyShape mantiene los mismos 32 hallazgos normalizados; no se considera arreglo.
+
+Grafo derivado mínimo (solo diagnóstico): 38 triples; toma cinco formas locales relacionadas con source/destination, cambia dos tipos de forma a PropertyShape y añade cuatro triples para un padre diagnóstico que las aplica como sh:property. MetaSHACL de este fragmento: conforme. Pruebas RDF sintéticas, sin conversión desde JSON-LD: base 0 resultados/conforme; omisión de propietario 0/conforme; discontinuidad de posesión 0/conforme; URI vacía 2/no conforme; type ausente 1/no conforme; mismo identificador con tipo location 0/conforme; tipo IRI personalizado 0/conforme. Ninguna salida valida el grafo SHACL oficial completo.
+
+Edición W3C consultada: Recomendación SHACL 20 julio 2017, SRC-0061 ya citado por el proyecto, §§2.2, 2.3 y 3.4.2. La sección 2.2 excluye sh:path en NodeShape; §2.3 define PropertyShape por sh:path; §3.4.2 dice que para grafos de formas mal formados el resultado es indefinido y el procesador SHOULD fallar. No se modificó ni se publicó la forma original.
+
+Repetibilidad del diagnóstico
+Mismo comando ejecutado dos veces:
+  .venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/diagnostics/shacl_xsd_diagnosis.py > /tmp/epcis-diagnosis-run-1.json
+  .venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/diagnostics/shacl_xsd_diagnosis.py > /tmp/epcis-diagnosis-run-2.json
+`cmp -s diagnostics/run-1.json diagnostics/run-2.json`: código 0.
+SHA-256 idéntico de ambas salidas: f589a19feaecb07a3c25955179327d8214d9667e7a041fb132551c54ba20cf42.
+
+Resultados adicionales de comprobación:
+- Las huellas del XSD, SHACL y contexto registradas antes/después son idénticas; el script no cambia los originales.
+- 8 variantes de huella del XSD, incluida C14N, no coinciden con el hash binario de #104.
+- MetaSHACL original: 32 hallazgos; una variante de 21 retipados mantiene 32 y el mismo conjunto normalizado.
+- Fragmento derivado Party/Role: MetaSHACL conforme; 7 controles RDF: 5 conformes y 2 no conformes (URI literal vacío produce 2 resultados SHACL; tipo ausente, 1).
+- Los controles RDF usan grafos manuales sintéticos, no los grafos de expansión JSON-LD. El resultado derivado no constituye validación del shape graph GS1.
+
+## Revalidación de integración
+
+Fecha: 2026-12-15 UTC. Base de ejecución: `main` `523d22f1da2ef3d444486a645cdbd3b7331ea386`; snapshot de entradas: `de739ec91e37f54a3e4d8901e4e73cf47242dce6`. El snapshot fuente es ancestro de la base, y los 22 artefactos mantuvieron tamaños, SHA-256 y Git blobs idénticos en el snapshot y en el checkout.
+
+Comandos ejecutados desde la raíz:
+
+```sh
+.venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/run_epcis.py > /tmp/epcis-main-final-1.json
+.venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/run_epcis.py > /tmp/epcis-main-final-2.json
+cmp /tmp/epcis-main-final-1.json /tmp/epcis-main-final-2.json
+.venv-epcis/bin/python registro-investigacion/replicacion/29-epcis/diagnostics/shacl_xsd_diagnosis.py > /tmp/epcis-main-final-diagnosis.json
+```
+
+El `cmp` terminó con código 0. Los dos resultados completos se guardan en `results/revalidation-main-523d-run-1.json` y `results/revalidation-main-523d-run-2.json`, idénticos con SHA-256 `5341b5ef9c2a2364e662889533a4ccb89cdac182eed6b03524643274bd21176d`. El diagnóstico se conserva en `diagnostics/revalidation-main-523d.json`, SHA-256 `9f15e608f6b069fa2d4ecb92bc0fd3e0aa054d1d5a693118cf89957fd801e101`. Resultado: 7 casos; XSD 6 aceptados y 1 rechazado; JSON Schema 5 aceptados y 2 rechazados; el SHACL original volvió a fallar al cargar las formas, antes de evaluar los fixtures. El ensayo de fragmento SHACL derivado sigue separado y experimental. No se editó el artefacto fuente ni se añadieron copias de terceros al paquete.

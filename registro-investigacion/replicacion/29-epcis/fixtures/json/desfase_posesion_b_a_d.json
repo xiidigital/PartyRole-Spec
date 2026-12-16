@@ -1,0 +1,86 @@
+{
+  "@context": "https://ref.gs1.org/standards/epcis/2.0.1/epcis-context.jsonld",
+  "type": "EPCISDocument",
+  "schemaVersion": "2.0",
+  "creationDate": "2025-03-07T12:04:00Z",
+  "epcisBody": {
+    "eventList": [
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2025-03-03T10:00:00Z",
+        "recordTime": "2025-03-03T10:08:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "epcList": [
+          "urn:epc:id:sgtin:0614141.107346.2017"
+        ],
+        "action": "OBSERVE",
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "urn:example:party:A"
+          },
+          {
+            "type": "possessing_party",
+            "source": "urn:example:party:A"
+          },
+          {
+            "type": "location",
+            "source": "urn:example:location:N"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "urn:example:party:A"
+          },
+          {
+            "type": "possessing_party",
+            "destination": "urn:example:party:B"
+          },
+          {
+            "type": "location",
+            "destination": "urn:example:location:S"
+          }
+        ]
+      },
+      {
+        "type": "ObjectEvent",
+        "eventTime": "2025-03-07T12:00:00Z",
+        "recordTime": "2025-03-07T12:03:00Z",
+        "eventTimeZoneOffset": "+00:00",
+        "epcList": [
+          "urn:epc:id:sgtin:0614141.107346.2017"
+        ],
+        "action": "OBSERVE",
+        "sourceList": [
+          {
+            "type": "owning_party",
+            "source": "urn:example:party:A"
+          },
+          {
+            "type": "possessing_party",
+            "source": "urn:example:party:D"
+          },
+          {
+            "type": "location",
+            "source": "urn:example:location:S"
+          }
+        ],
+        "destinationList": [
+          {
+            "type": "owning_party",
+            "destination": "urn:example:party:C"
+          },
+          {
+            "type": "possessing_party",
+            "destination": "urn:example:party:B"
+          },
+          {
+            "type": "location",
+            "destination": "urn:example:location:S"
+          }
+        ]
+      }
+    ]
+  }
+}

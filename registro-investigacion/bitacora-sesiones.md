@@ -345,6 +345,17 @@ flowchart LR
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [SRC-0137 y S-0240](../02-bibliografia/epcis.md#validación-json). Huella del JSON normalizado. SHACL pendiente.
 
+**Adenda de 2026-12-16 · reconstrucción EPCIS/CBV (#123).** En siete fixtures reconstruidos se observaron XSD 6/7 y JSON Schema 5/7. El SHACL original falló al cargar sus formas antes de evaluar datos; un fragmento derivado se probó solo como diagnóstico experimental y no sustituye el original. No es reproducción de #104 ni una declaración de conformidad. Las solicitudes #116 y #117 permanecen abiertas. Véase [PR #123](https://github.com/xiidigital/PartyRole-Spec/pull/123).
+
+```mermaid
+flowchart LR
+  F[7 fixtures reconstruidos] --> X[XSD: 6/7]
+  F --> J[JSON Schema: 5/7]
+  S[SHACL original] --> E[error al cargar formas]
+  D[fragmento diagnóstico derivado] -. experimental .-> S
+  E --> N[sin evaluación SHACL ni conformidad]
+```
+
 ```mermaid
 flowchart LR
   A[Cuatro documentos] --> B[Tres aceptados]
