@@ -12,17 +12,17 @@
       "run": "run-1",
       "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/run_ubl21_xsd.py --out registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1 > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1/stdout.jsonl 2> registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1/stderr.txt",
       "exit_status": 0,
+      "generated_utc": "2026-12-16T00:28:35+00:00",
       "stdout": "results/run-1/stdout.jsonl",
-      "stderr": "results/run-1/stderr.txt",
-      "generated_utc": "2026-12-15T06:08:15+00:00"
+      "stderr": "results/run-1/stderr.txt"
     },
     {
       "run": "run-2",
       "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/run_ubl21_xsd.py --out registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2 > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2/stdout.jsonl 2> registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2/stderr.txt",
       "exit_status": 0,
+      "generated_utc": "2026-12-16T00:28:47+00:00",
       "stdout": "results/run-2/stdout.jsonl",
-      "stderr": "results/run-2/stderr.txt",
-      "generated_utc": "2026-12-15T06:08:27+00:00"
+      "stderr": "results/run-2/stderr.txt"
     }
   ],
   "comparacion": {
@@ -39,5 +39,16 @@
       0
     ]
   },
-  "limite": "La repetición confirma estabilidad del control ejecutado sobre este checkout y entorno; no verifica el ZIP OASIS completo ni sustituye validación EN 16931."
+  "regeneracion_matriz": {
+    "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/genera_matriz_familias.py > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/matrix-generation.txt 2>&1",
+    "exit_status": 0,
+    "filas": 65,
+    "raices_con_raiz_excluida_del_conteo_comun": 65,
+    "comunes_por_raiz_min": 13,
+    "comunes_por_raiz_max": 13,
+    "invoice_archivos_en_clausura": 14,
+    "invoice_modulos_comunes": 13,
+    "salida": "results/matrix-generation.txt"
+  },
+  "limite": "El conteo del generador de matriz recorre las rutas schemaLocation locales, excluye la raíz de cada clausura y contrasta el tamaño total con results.json. La réplica no verifica el ZIP OASIS completo ni sustituye validación EN 16931."
 }

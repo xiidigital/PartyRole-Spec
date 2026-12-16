@@ -9,6 +9,7 @@ import re
 import subprocess
 from collections import Counter
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 from lxml import etree
 
 REPO = Path(__file__).resolve().parents[4]
@@ -133,7 +134,48 @@ def main() -> None:
     route_counts=Counter(r['document'] for r in csv.DictReader((RESULTS/'rutas-partes-roles.csv').open(newline='')))
     example_rows=list(csv.DictReader((RESULTS/'ejemplos-ubl21.csv').open(newline='')))
     compiled=json.loads((RESULTS/'results.json').read_text())['compiled_document_schemas']
-    dependencies={row['root_element']:row['dependency_count'] for row in compiled}
+    reported_closures={row['root_element']:row['dependency_count'] for row in compiled}
+    xsd_root=(REPO/'ref/src/UBL-2.1/xsd').resolve()
+    common_root=(xsd_root/'common').resolve()
+    parser=etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False)
+    def schema_closure(entry: Path) -> set[Path]:
+        # Recorre el grafo local real; no cuenta el esquema raíz como módulo común.
+        pending=[entry.resolve(strict=True)]; visited=set()
+        while pending:
+            current=pending.pop()
+            if current in visited: continue
+            if not current.is_relative_to(xsd_root):
+                raise ValueError(f'XSD fuera del árbol permitido: {current}')
+            visited.add(current)
+            root=etree.parse(str(current),parser).getroot()
+            for node in root.xpath('.//*[@schemaLocation]'):
+                location=node.get('schemaLocation','')
+                parsed=urlparse(location)
+                if parsed.scheme or parsed.netloc:
+                    raise ValueError(f'schemaLocation externo bloqueado: {location}')
+                target=(current.parent/unquote(location)).resolve(strict=True)
+                if not target.is_relative_to(xsd_root):
+                    raise ValueError(f'schemaLocation fuera del árbol XSD bloqueado: {location}')
+                pending.append(target)
+        return visited
+    common_counts={}; closure_counts={}
+    for root,doc in docs.items():
+        root_path=(REPO/doc['schema_path']).resolve(strict=True)
+        closure=schema_closure(root_path)
+        common_modules={path for path in closure if path.is_relative_to(common_root)}
+        if root_path not in closure:
+            raise AssertionError(f'la clausura no incluye su raíz: {root}')
+        if root_path in common_modules:
+            raise AssertionError(f'la raíz fue contada como módulo común: {root}')
+        if closure-{root_path} != common_modules:
+            raise AssertionError(f'la clausura de {root} contiene rutas que no son raíz ni XSD común')
+        if len(closure) != reported_closures[root]:
+            raise AssertionError(f'la clausura real de {root} ({len(closure)}) no coincide con results.json ({reported_closures[root]})')
+        common_counts[root]=len(common_modules)
+        closure_counts[root]=len(closure)
+    invoice_closure=closure_counts['Invoice']; invoice_common=common_counts['Invoice']
+    if (invoice_closure,invoice_common)!=(14,13):
+        raise AssertionError(f'Invoice debe tener 14 archivos de clausura (raíz incluida), 13 comunes; observado {(invoice_closure,invoice_common)}')
     examples_by_root={root:[r for r in example_rows if r['root_element']==root] for root in docs}
     sections={}
     for i,h in enumerate(headings):
@@ -167,7 +209,7 @@ def main() -> None:
                 'xsd_referido_en_pdf':meta['Normative schema'],
                 'xsd_raiz':doc['schema_path'],
                 'sha256_xsd_raiz':doc['source_sha256'],
-                'cantidad_xsd_comunes_reutilizadas':dependencies[root],
+                'cantidad_xsd_comunes_reutilizadas':common_counts[root],
                 'ejemplos_xml_locales':';'.join(x['path'] for x in ex),
                 'cantidad_ejemplos':len(ex),
                 'rutas_party_role_candidatas_lexicas':route_counts[root],
@@ -197,6 +239,6 @@ def main() -> None:
     except ValueError: out_label=str(out)
     try: summary_label=summary.relative_to(REPO).as_posix()
     except ValueError: summary_label=str(summary)
-    print(f'filas={len(docs)} procesos={len(grouped)} secciones={len(headings)} ejemplos={sum(len(v) for v in examples_by_root.values())} raíces_con_ejemplo={sum(bool(v) for v in examples_by_root.values())} pdf_sha256={sha(PDF)} salida={out_label} resumen={summary_label}')
+    print(f'filas={len(docs)} procesos={len(grouped)} secciones={len(headings)} ejemplos={sum(len(v) for v in examples_by_root.values())} raíces_con_ejemplo={sum(bool(v) for v in examples_by_root.values())} modulos_comunes_por_raiz={min(common_counts.values())}..{max(common_counts.values())} invoice_clausura={invoice_closure} invoice_comunes={invoice_common} pdf_sha256={sha(PDF)} salida={out_label} resumen={summary_label}')
 
 if __name__=='__main__': main()
