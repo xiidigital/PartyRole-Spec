@@ -20,7 +20,7 @@ def main():
     assert "adjustment" in text and "transformation" in text
     assert "p. 4; pp. 9–10" in text and "pp. 8, 17" in text
     assert "no mide directamente" in text
-    print(f"OK: SHA-256 {digest}; 6 controles de contenido/procedencia")
+    print(f"OK: SHA-256 {digest}; 7 controles de contenido/procedencia")
 
 if __name__ == "__main__":
     main()
