@@ -71,7 +71,9 @@ Lectura comparada de casos existentes, no nuevas corridas de validadores. Se for
 
 **Resultado del contraste:** no hay equivalencia automática entre participación técnica, función documental, delegación de procedencia y facultad de representar. Los cuatro casos apoyan mantener evidencia de actuación y evidencia del mandato por separado. No prueban que todos los modelos necesiten la misma implementación ni que falte necesariamente un estándar.
 
-## Dictamen de salida
+<a id="dictamen-de-salida"></a>
+
+## Dictamen de salida del corte previo a integrar
 
 | Condición | Resultado a este corte | Pendiente verificable |
 |---|---|---|
@@ -90,3 +92,14 @@ flowchart LR
   S -- "No" --> A["Trabajo de fase 0"]
   S -- "Sí" --> T["Registrar salida y pasar al estado del arte"]
 ```
+
+## Verificación final y relevo a fase 1
+
+**Decisión del 16 de diciembre de 2026 (CDMX): fase 0 metodológica completada.** La [hoja de ruta](../ROADMAP.md) separa consolidación y protocolo de la ejecución del estado del arte. Se verificó el árbol integrado en [`7337de2`](https://github.com/xiidigital/PartyRole-Spec/tree/7337de2269f321d55eead01347c550fe2263bb00), después de [#125](https://github.com/xiidigital/PartyRole-Spec/pull/125), [#127](https://github.com/xiidigital/PartyRole-Spec/pull/127), [#128](https://github.com/xiidigital/PartyRole-Spec/pull/128) y [#129](https://github.com/xiidigital/PartyRole-Spec/pull/129). La resolución de solapamientos conserva la nomenclatura, los alcances de evidencia, los historiales y las dos entradas de bitácora. El dictamen anterior se mantiene como corte histórico.
+
+- **Antecedentes y preguntas:** [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4) completado como consolidación documental. Se conservan los límites de atribución retrospectiva y las [preguntas vigentes](../00-proyecto/preguntas-investigacion.md).
+- **Búsqueda y selección:** se ejecutó el programa de esta página desde una copia de los archivos integrados. Resultado: 100 filas por índice; en OpenAlex, 11 entradas de control, 1 duplicada y 10 nuevas, de las cuales 1 E1 y 9 P. El [registro conciliado](piloto-cierre-fase-0.csv) preserva las decisiones históricas y muestra por separado la lectura posterior. La segunda comprobación del décimo registro distinto confirmó que el título y su DOI corresponden a un capítulo de 2020, distinto del libro de 2023; mantiene P y A, no inclusión a texto completo. Se preservaron las exportaciones y el instrumento histórico.
+- **Extracción y síntesis:** hay [pasajes de las semillas](../02-bibliografia/semillas.md), [registro de hallazgos](../08-vacios-investigacion/registro-hallazgos.md) y controles de [comparación por caso](#open-edi-frente-a-cuatro-casos-ya-documentados). Se verificaron 159 IDs bibliográficos únicos, las 13 claves de Open-edi, las ocho huellas del paquete derivado de EPCIS y la coincidencia de sus dos trazas conservadas. Esto no constituye una ejecución nueva del validador.
+- **Límites trasladados:** de los nueve pases, seis están incluidos **en el piloto dirigido**, dos no pudieron leerse (Fales y Natanson, no excluidos por contenido) y uno permanece A por falta de lectura completa (Witt 2020). No se declara un corpus final, saturación del rastreo, acuerdo entre revisores ni conformidad normativa. E-05 queda operativa para fase 1; E-06 sigue propuesta.
+
+**Trabajo de fase 1:** ampliar la recuperación reproducible bajo E-05 y justificar los niveles de evidencia en la síntesis primaria. [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [#8](https://github.com/xiidigital/PartyRole-Spec/issues/8) conservan la investigación de fuentes y ontologías; [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) conserva el contraste sustantivo bajo su alcance vigente, incluidas las entradas de Parte 7 no cotejadas. [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) permanece complementario. No se inicia implementación ni se reabre Scopus.

@@ -455,3 +455,8 @@ flowchart LR
 [#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Criterios de salida y reproducción](salida-fase-0.md#piloto-décimo-registro-nuevo). No se repitió la consulta. En la exportación archivada de OpenAlex, la posición 11 (W3012288473, Witt 2020) completa diez registros nuevos tras descontar el duplicado de SRC-0002: diez nuevos son un E1 y nueve pases. El capítulo de 2020 no se ha leído completo y no sustituye al libro de 2023. Se conservaron las 13 filas históricas y la procedencia separada de Crossref. La comprobación usa las exportaciones existentes.
 
 El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/PartyRole-Spec/issues/77#issuecomment-7716470370)), Trubina ([#79](https://github.com/xiidigital/PartyRole-Spec/issues/79#issuecomment-7716474816)) y el libro de Witt ([#81](https://github.com/xiidigital/PartyRole-Spec/issues/81#issuecomment-7716478534)). Fales y Natanson no se leyeron por falta de acceso. Las entradas previas permanecen como cortes históricos. El piloto no ratifica E-06 ni cierra el mapa.
+
+
+## 2026-12-16 · Cierre metodológico de fase 0
+
+[Verificación final en main](salida-fase-0.md#verificación-final-y-relevo-a-fase-1) · [Conciliación del piloto](piloto-cierre-fase-0.csv) · [Hoja de ruta](../ROADMAP.md). Se verificó el piloto en el árbol integrado, se conservó el corte histórico y se documentaron las decisiones de la segunda etapa. Comienza fase 1 bajo E-05; E-06 no se ratifica y se mantienen explícitos los límites de cobertura y de acceso.

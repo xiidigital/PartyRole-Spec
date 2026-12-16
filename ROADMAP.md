@@ -2,8 +2,8 @@
 
 | Fase | Entregable | Criterio de avance | Estado | Seguimiento |
 |---|---|---|---|---|
-| 0. Consolidación y protocolo | Antecedentes, preguntas, protocolo e instrumentos | Alcance, búsqueda, selección, extracción y síntesis documentados | En curso | [PR-01–PR-02](incidencias/indice.md) |
-| 1. Estado del arte | Corpus trazable y análisis de fuentes | Búsqueda reproducible y fuentes primarias analizadas | Pendiente | [PR-03 y siguientes](incidencias/indice.md) |
+| 0. Consolidación y protocolo | Antecedentes, preguntas, protocolo e instrumentos | Alcance, búsqueda, selección, extracción y síntesis documentados | Completada · 2026-12-16 | [Verificación de salida](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1) |
+| 1. Estado del arte | Corpus trazable y análisis de fuentes | Búsqueda reproducible y fuentes primarias analizadas | En curso · E-05 vigente | [PR-03 y siguientes](incidencias/indice.md) |
 | 2. Análisis crítico | Compromisos, capacidades, límites y contradicciones | Afirmaciones vinculadas a evidencia | Pendiente | Abrir incidencia al iniciar |
 | 3. Síntesis | Taxonomías, genealogía y vacíos | Síntesis comparativa justificada | Pendiente | Abrir incidencia al iniciar |
 | 4. Formulación teórica | Marco conceptual posible | Evidencia suficiente y necesidad demostrada | Pendiente | Condicionada a resultados de fase 3 |
