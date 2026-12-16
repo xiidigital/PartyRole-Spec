@@ -8,7 +8,7 @@
 
 | Fuente | Aporte cotejado | Límite decisivo |
 |---|---|---|
-| [SRC-0176](SRC-0176.md) · Hlaszny, OCS OWL v1-002 | Vocabulario OWL con `Social_Role`, estatus alcanzado y adscrito; artículo descriptivo relacionado. | No acredita asignación concreta, vigencia, nombramiento o autoridad. El artículo reporta 701 clases en el resumen y 674 en el cuerpo. |
+| [SRC-0176](SRC-0176.md) · Hlaszny, OCS | El PDF descriptivo v1-001 da “700+” en §1.1, p. 1; 674 en §4.4, p. 3; y 654 OCS + 36 BFO = 701 en p. 8 (la suma es 690). El OWL v1-002 tiene 665 declaraciones `owl:Class` locales contadas directamente; importa BFO, que no se expandió. | No acredita asignación concreta, vigencia, nombramiento o autoridad. Las declaraciones del PDF y el conteo del OWL se mantienen separados: son versiones distintas y no hay armonización de sus cifras. |
 | [SRC-0177](SRC-0177.md) · Miyata, preprint de 2026 | Contraste teórico de coordinación, fijación, posiciones vacantes/disputadas y cambio de roles. | Preprint; sin modelo formal Party–Role ni validación empírica en el texto leído. |
 
 ## Síntesis acotada

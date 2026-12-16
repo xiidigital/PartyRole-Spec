@@ -13,8 +13,14 @@ El 2026-12-16 se consultaron DataCite y la API oficial de Zenodo por DOI. Los re
 
 `fuentes.json` registra el acceso a cada endpoint y los datos completos de los registros consultados. `SHA256SUMS` verifica los archivos incorporados. La verificación reproducible local puede ejecutarse desde la raíz del repositorio con `sha256sum -c registro-investigacion/replicacion/S-0269-lectura-dirigida/SHA256SUMS`.
 
+## Recuento directo del OWL
+
+El script `contar_clases_owl.py` analiza el RDF/XML de OCS v1-002 sin seguir importaciones. Resultado: 665 elementos `owl:Class`, 665 IRI locales únicos, cero elementos `owl:Class` anónimos y cero declaraciones alternativas `rdf:Description` tipadas como clase. El encabezado importa BFO desde `http://purl.obolibrary.org/obo/bfo/2020/bfo.owl`; el conteo no descarga ni suma clases de esa dependencia. Para reproducir desde la raíz: `python3 registro-investigacion/replicacion/S-0269-lectura-dirigida/contar_clases_owl.py` y comparar con `conteo-owl.json`. El script y resultado también están en `SHA256SUMS`.
+
+El PDF descriptivo relacionado es v1-001, no el mismo artefacto/versionado que el OWL v1-002. Su resumen no tiene recuento de clases. La declaración “700+ classes” aparece en §1.1, p. 1; “674 classes” en §4.4, p. 3; y p. 8 afirma 654 clases OCS más 36 BFO, seguido de un total de 701. La suma de los dos sumandos impresos es 690. La lectura visual de pp. 1, 3 y 8 confirma esas ubicaciones. No corregimos ni resolvemos las discrepancias con la cuenta del OWL de otra versión.
+
 ## Lectura y decisión
 
-La lectura del OWL de OCS confirma la presencia de `Social_Role` y categorías de estatus alcanzado/adscrito. El artículo asociado se consultó como descripción y contiene una discrepancia interna en el recuento de clases (701 en resumen, 674 en cuerpo). El preprint de Miyata discute coordinación, fijación y reorganización de roles, además de posiciones vacantes o disputadas y un ejemplo de oficinista. Las fichas [SRC-0176](../../../02-bibliografia/SRC-0176.md) y [SRC-0177](../../../02-bibliografia/SRC-0177.md) conservan nivel de lectura y límites.
+La lectura del OWL de OCS confirma la presencia de `Social_Role` y categorías de estatus alcanzado/adscrito. El PDF descriptivo v1-001 y el OWL v1-002 se reportan con sus propios localizadores, versiones y recuentos; las diferencias no se armonizan. El preprint de Miyata discute coordinación, fijación y reorganización de roles, además de posiciones vacantes o disputadas y un ejemplo de oficinista. Las fichas [SRC-0176](../../../02-bibliografia/SRC-0176.md) y [SRC-0177](../../../02-bibliografia/SRC-0177.md) conservan nivel de lectura y límites.
 
 Se reservan SRC-0176 y SRC-0177 como contrastes dirigidos. La licencia declarada permite atribución y redistribución CC BY 4.0. Su incorporación no amplía recuentos del cribado ni demuestra asignación Party–Role, vigencia, autoridad o validación empírica. No se repitió OpenAlex, Crossref, Scopus ni la consulta detenida por E-05.

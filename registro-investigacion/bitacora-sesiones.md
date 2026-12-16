@@ -517,7 +517,7 @@ flowchart LR
 
 ## 2026-12-16 · S-0269: lectura dirigida de contrastes sobre roles sociales
 
-[#140](https://github.com/xiidigital/PartyRole-Spec/issues/140) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR #140](https://github.com/xiidigital/PartyRole-Spec/pull/140) · SRC-0176/0177 · [comparación](../02-bibliografia/roles-sociales-contrastes.md) · [traza de DOI, licencias, artefactos y hashes](replicacion/S-0269-lectura-dirigida/README.md). DataCite y Zenodo respondieron HTTP 200 para los DOI originales y sus DOI de versión. OCS corresponde a v1-002 y su artículo descriptivo a v1-001; ambos tienen CC BY 4.0. El artefacto OWL contiene `Social_Role` y distinciones de estatus; el texto descriptivo informa 701 clases en el resumen y 674 en el cuerpo. Miyata se clasifica como preprint, sin etiqueta de versión, con CC BY 4.0; se leyeron sus pasajes sobre coordinación, fijación y reorganización de roles. Ambos se reservan como contraste, no como prueba de asignación concreta, autoridad o validación empírica. No se reanudó OpenAlex, Crossref, Scopus ni E-05.
+[#140](https://github.com/xiidigital/PartyRole-Spec/pull/140) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · SRC-0176/0177 · [comparación](../02-bibliografia/roles-sociales-contrastes.md) · [traza de DOI, licencias, artefactos y hashes](replicacion/S-0269-lectura-dirigida/README.md). DataCite y Zenodo respondieron HTTP 200 para los DOI originales y sus DOI de versión. OCS OWL v1-002 y PDF descriptivo v1-001 tienen CC BY 4.0. El PDF no da un recuento en el resumen; §1.1 p. 1 dice “700+”, §4.4 p. 3 dice 674 y p. 8 declara 654 OCS + 36 BFO con total 701 (suma 690). El conteo reproducible directo de v1-002 arroja 665 declaraciones `owl:Class` locales; importa BFO, que no se expandió. No se comparan como una misma versión ni se armonizan. Miyata se clasifica como preprint, sin etiqueta de versión, con CC BY 4.0; se leyeron sus pasajes sobre coordinación, fijación y reorganización de roles. Ambos se reservan como contraste, no como prueba de asignación concreta, autoridad o validación empírica. No se reanudó OpenAlex, Crossref, Scopus ni E-05.
 
 ```mermaid
 flowchart LR
@@ -530,3 +530,22 @@ flowchart LR
 ```
 
 Siguiente bloque: revisión del PR #140 dependiente de #138; en paralelo, resolver el P1 de archivo durable de SRC-0172/0173 indicando un destino persistente autorizado antes de afirmar retención.
+
+
+## 2026-12-16 · Verificación del recuento OCS y del pendiente P1
+
+La revisión del [PR #140](https://github.com/xiidigital/PartyRole-Spec/pull/140) motivó cotejar nuevamente el PDF descriptivo exacto, DOI 10.5281/zenodo.21351407, v1-001. En lectura visual y extracción de texto del PDF de 11 páginas: el resumen no tiene un recuento; §1.1 p. 1 dice “700+ classes”; §4.4 p. 3 dice “674 classes”; p. 8 declara 654 clases OCS más 36 BFO y lo llama 701. La operación de los sumandos da 690. El conteo separado del RDF/XML v1-002 encontró 665 elementos `owl:Class`, 665 IRI locales únicos, sin expandir el `owl:imports` de BFO. Se añadieron script y resultado reproducibles; por ser versiones diferentes no se usa el conteo de OWL para corregir el PDF. La ficha, matriz, CSV, README, bitácora y descripción de PR se corrigieron antes de responder al hallazgo.
+
+La búsqueda de Google Drive por SRC-0172, SRC-0173 y nombre del proyecto no encontró destino para esos documentos; no hay unidades compartidas accesibles. La búsqueda amplia que devolvió un PDF era ajena al proyecto. El repo documenta `ref/priv/` para documentos restringidos proporcionados por el usuario, pero esa carpeta no existe en el checkout examinado y las copias exactas disponibles están en `ref/pub/pdf/` local, sin rastrear ni compartir; no se trasladaron. Los metadatos revisados no dan licencia explícita para SRC-0172 y atribuyen copyright Springer-Verlag 2008 a SRC-0173, sin licencia abierta localizada. La presencia pública de las URL no autoriza conservación adicional por sí misma; no se halló una autorización ni destino a la vez privado, durable y verificable. Se mantiene abierto el P1 de [#139](https://github.com/xiidigital/PartyRole-Spec/pull/139).
+
+El diff actual de #139 no contiene los PDF SRC-0172/0173, pero sí contiene el análisis derivado de su lectura; no lo describo como independiente de esas fuentes. Los avances de #136 (página 2) y #137 (compromisos) no dependen de esos PDF y permanecen presentes, sin borrar #134 ni duplicar la cadena. Si el dueño determina que el P1 bloquea la integración total, se puede preparar una integración parcial independiente y rehacer explícitamente la dependencia de #138/#140; no se hace aquí porque crearía una segunda cadena de integración concurrente.
+
+```mermaid
+flowchart LR
+  A[#139 conserva notas PR-13 sin binarios] --> B[P1 de SRC-0172/0173 permanece abierto]
+  C[#136 página 2] --> D[avance independiente]
+  E[#137 compromisos] --> D
+  B -. destino autorizado requerido .-> F[archivo durable verificable]
+```
+
+Próximo paso: revisión del dueño, conservando #139 → #138 → #140; confirmar si prefiere mantener una sola integración abierta o autorizar una integración parcial de los avances independientes mientras el P1 siga abierto.
