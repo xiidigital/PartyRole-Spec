@@ -464,3 +464,7 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 ## 2026-12-16 · PR-12: primer lote E-05 de fase 1
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · S-0260–S-0262 · [Programa, exportaciones, decisiones y regla de parada](replicacion/fase-1-roles/README.md). Se cribaron 100 registros de OpenAlex y 100 de Crossref por separado. OpenAlex tuvo 22 pertinentes y devolvió HTTP 401 al seguir el cursor sin clave; Crossref tuvo 7 pertinentes, por lo que se detuvo conforme a E-05. Cuatro DOI compartidos; no se modificó el piloto ni se consultó Scopus. Dos reproducciones locales con las entradas archivadas coincidieron byte a byte.
+
+## 2026-12-16 · PR-13: contexto de roles
+
+[#133](https://github.com/xiidigital/PartyRole-Spec/issues/133) · S-0263–S-0265 · [Pasajes y control](../02-bibliografia/roles-contexto-fase-1.md). Textos de Boella/van der Torre y Henriksson et al. leídos de forma dirigida; Plate limitado a resumen y notas editoriales. Se mantuvieron separados tipo elegible, asignación, facultad, ejercicio y posición relacional. Ocho filas sintéticas, cinco controles y dos salidas byte a byte idénticas. No se agregó ningún PDF ni se modificó el cribado histórico.
