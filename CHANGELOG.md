@@ -6,6 +6,10 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol integrado](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). El control incluye diez registros nuevos del piloto, conciliación de sus decisiones, fuentes Open-edi y precisión de F-0001: la ausencia de titular declarado en DnS no demuestra vacancia. Se inicia el estado del arte bajo E-05, sin declarar completa la revisión.
 
+La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
+
+Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex y cruce S-0268. Excluye el análisis de compromisos SRC-0175, su PDF y el material dependiente de PR-13. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin retirar solapamientos. S-0269/#140 queda separado por su P1 de revisión abierto.
+
 ## 2026-12-15
 
 Se delimitó [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) como evaluación separada y condicionada de la necesidad de una especificación abierta y de eventuales vías institucionales. La documentación fija una hipótesis falsable, un resultado negativo admisible y puertas de decisión; no afirma un vacío ni idoneidad de CNCF. No modifica RQ-01–RQ-09, el piloto, E-05/E-06 ni PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.
