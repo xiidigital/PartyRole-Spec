@@ -464,6 +464,25 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 ## 2026-12-16 · PR-12: primer lote E-05 de fase 1
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · S-0260–S-0262 · [Programa, exportaciones, decisiones y regla de parada](replicacion/fase-1-roles/README.md). Se cribaron 100 registros de OpenAlex y 100 de Crossref por separado. OpenAlex tuvo 22 pertinentes y devolvió HTTP 401 al seguir el cursor sin clave; Crossref tuvo 7 pertinentes, por lo que se detuvo conforme a E-05. Cuatro DOI compartidos; no se modificó el piloto ni se consultó Scopus. Dos reproducciones locales con las entradas archivadas coincidieron byte a byte.
-# 2026-12-16 · S-0270 · 03:10 CDMX
 
-Se leyó de forma dirigida la versión publicada de Friedrichs y Sommer (2025), DOI 10.1177/13540661241304533, depositada por LSE Research Online bajo CC BY 4.0. El PDF de repositorio se verificó como VoR, 27 páginas, SHA-256 `265d2b50da3675d6e30d43597f55db8effe6582f69a5837bbe8fe5bb34476994`; se archivó con atribución en `ref/pub/pdf/`. La ruta del PDF editorial devolvió un control anti-bot; se conserva la procedencia institucional real. S-0270 (#142) y SRC-0178 documentan que concepción/expectativas no equivalen por sí mismas a ejercicio del rol. No se replicó el análisis de 250 documentos ni el apéndice. E-05 y su parada no cambiaron; #29 conserva su alcance. Próximo bloque: releer desde el checkout del PR limpio cualquier comentario/revisión actualizado de #141; no fusionar.
+## 2026-12-16 · Ruta independiente OpenAlex p. 2 y S-0268
+
+[#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR-12/#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · revisión de [#141](https://github.com/xiidigital/PartyRole-Spec/pull/141), [#139](https://github.com/xiidigital/PartyRole-Spec/pull/139), [#138](https://github.com/xiidigital/PartyRole-Spec/pull/138) y [#140](https://github.com/xiidigital/PartyRole-Spec/pull/140). En una copia limpia del head `4b291cc2`, OpenAlex p. 2 se reprodujo con 100 títulos por ID estable y su CSV coincidió byte a byte; S-0268 reconstruyó sus 33 decisiones y pasó ocho verificaciones. Sus únicos insumos son la primera página ya integrada en #132 y las trazas por DOI; ambos bloques se reproducen sin archivos ignorados. No se reanudó E-05: hay 200/270 obras declaradas y se paró por 0/100 pertinentes. Crossref no se repitió y Scopus no se consultó.
+
+El control limpio encontró que el manifiesto antiguo de PR-14 requería un PDF SRC-0175 ausente. No hay destino autorizado de conservación durable identificado; por ello #141 excluye el análisis SRC-0175, su ficha y sus derivados, además de PR-13 y SRC-0172/0173. Esos avances permanecen en la cadena original; no se elimina ni se reescribe allí trabajo. El P1 de recuentos de #140 sigue abierto.
+
+```mermaid
+flowchart LR
+  M[main: #132] --> P2[#136 · OpenAlex p. 2]
+  M --> D[#138 · S-0268, cruce DOI p. 1]
+  P2 --> ALT[#141 · solo p. 2 + S-0268]
+  D --> ALT
+  R[#139 · cadena original] --> Q[#138]
+  Q --> H[#140 · S-0269; P1 abierto]
+```
+
+#141 no debe integrarse junto con #138/#139 sin retirar duplicados. Si #141 se elige para `main`, no fusionar #138 (S-0268 ya incluido); cotejar #139 para conservar únicamente su contenido todavía ausente, tras resolver los P1 de archivo de PR-13 y de acceso/retención de SRC-0175. Mantener #140 fuera hasta revisar su P1 de recuentos; no se fusionó ningún PR.
+
+## 2026-12-16 · S-0270 · 03:10 CDMX
+
+Se leyó de forma dirigida la versión publicada de Friedrichs y Sommer (2025), DOI 10.1177/13540661241304533, depositada por LSE Research Online bajo CC BY 4.0. El PDF de repositorio se verificó como VoR, 27 páginas, SHA-256 `265d2b50da3675d6e30d43597f55db8effe6582f69a5837bbe8fe5bb34476994`; se archivó con atribución en `ref/pub/pdf/`. La ruta del PDF editorial devolvió un control anti-bot; se conserva la procedencia institucional real. S-0270 (#142) y SRC-0178 documentan que concepción/expectativas no equivalen por sí mismas a ejercicio del rol. No se replicó el análisis de 250 documentos ni el apéndice. E-05 y su parada no cambiaron; #29 conserva su alcance. La integración conserva por separado el cribado S-0268 publicado por #141 y el contraste de S-0270.
