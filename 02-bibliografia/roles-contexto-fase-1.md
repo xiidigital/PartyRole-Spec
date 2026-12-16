@@ -47,3 +47,6 @@ sha256sum -c "$p/SHA256SUMS"
 ```
 
 PR-12 conserva las decisiones por título y el denominador original del lote. Esta lectura permite proponer otro control de selección: una afirmación sobre posiciones relacionales aporta un límite para el tesauro, pero no se cuenta como evidencia positiva de un mandato ni como un rol de negocio verificado.
+## Verificación reproducible de las copias consultadas
+
+Los identificadores, URL, tamaño y SHA-256 canónicos de SRC-0172 y SRC-0173 se conservan en [lecturas.json](../registro-investigacion/replicacion/fase-1-roles-contexto/lecturas.json). El procedimiento de recuperación y cotejo HTTP/bytes/hash está en [README y script](../registro-investigacion/replicacion/fase-1-roles-contexto/README.md). No se añade el PDF al repositorio: no se verificó licencia de redistribución. Las copias exactas se comprobaron en el workspace de esta sesión, pero no se declara retención durable; el hallazgo P1 de #134 sigue abierto hasta que exista archivo durable autorizado.
