@@ -20,9 +20,9 @@ La [página de publicaciones del coautor](https://jomifred.github.io/publication
 
 ## Evidencia y lectura selectiva
 
-El resumen describe conceptos ontológicos anotados con el contexto organizativo en que se aprendieron y usaron, razonamiento de agentes sobre uso y privacidad y roles sociales en comunidades web. En el texto extraído se cotejaron pasajes sobre los niveles individual, social y colectivo del modelo MOISE+, los vínculos entre roles y grupos, y la distinción entre lo que se espera que conozca quien desempeña un rol y lo que efectivamente conoce el agente. Esta lectura selectiva confirma pertinencia contextual; no prueba un modelo de asignación Party–Role, identidad de la parte, autoridad, vigencia ni cardinalidad.
+El resumen describe conceptos ontológicos anotados con el contexto organizativo en que se aprendieron y usaron, razonamiento de agentes sobre uso y privacidad y roles sociales en comunidades web. El visor permitió observar también pasajes sobre MOISE+, roles y grupos, pero no fue posible establecer si esa copia es la versión aceptada o final. Esas observaciones se registran como exploratorias, no como evidencia confirmada. Para la evaluación sustantiva se toma solo el resumen verificable; este no demuestra un modelo de asignación Party–Role, identidad de la parte, autoridad, vigencia ni cardinalidad.
 
-**Nivel de lectura:** metadatos, resumen y cotejo selectivo mediante texto extraído del PDF de seis páginas; no se realizó una lectura analítica completa. El resumen no aparece en Crossref. No se descargó ni conservó PDF, no se asigna SRC y no se afirma licencia abierta para redistribución.
+**Nivel de lectura:** metadatos y resumen verificables; se observaron pasajes en un PDF de seis páginas servido desde el directorio institucional del coautor, pero la versión exacta no se pudo identificar. Esas observaciones no se usan como evidencia confirmatoria ni equivalen a lectura analítica completa. No se descargó ni conservó PDF, no se asigna SRC y no se afirma licencia abierta para redistribución.
 
 ## Reproducción y límites
 
