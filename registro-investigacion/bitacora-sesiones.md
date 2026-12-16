@@ -17,7 +17,7 @@ flowchart LR
 - Se consolidó la secuencia histórica de marzo–mayo, julio y noviembre a partir de la nota retrospectiva de la sesión del 2026-12-12, y se separó de las decisiones metodológicas vigentes. Las propuestas anteriores de modelos, componentes, estándares y Arches permanecen como candidatos, no como requisitos.
 - Se documentaron procedencia y límites: no están las transcripciones originales ni la especificación de Django de julio; las fuentes SRC-0001–SRC-0003 aún no se han leído críticamente y no verifican por sí mismas las conversaciones.
 - Se actualizaron `00-proyecto/antecedentes.md`, `00-proyecto/discusiones-previas.md`, `incidencias/borradores/PR-01-antecedentes.md`, `incidencias/indice.md`, `STATUS.md` y `CHANGELOG.md`.
-- **Identidad Git:** `git var` informó un nombre efectivo distinto del nombre del perfil GitHub; el correo efectivo sí coincide con el del perfil. El conector y `gh auth status` confirmaron por separado la cuenta `cesarbenjamindotnet` para GitHub/Git HTTPS. Al no coincidir el nombre de autoría, no se crearon commits ni se hizo push. Pendiente: confirmar que el nombre de Git corresponde al investigador o configurar el `user.name` efectivo con el nombre confirmado.
+- **Identidad Git:** `git var` informó un nombre efectivo distinto del nombre del perfil GitHub; el correo efectivo sí coincide con el del perfil. La identidad remota se confirmó por separado. Al no coincidir el nombre de autoría, no se crearon commits ni se hizo push. Pendiente: confirmar que el nombre de Git corresponde al investigador o configurar el `user.name` efectivo con el nombre confirmado.
 - **Pendiente de PR-01:** cotejar documentos originales si se recuperan y verificar fuentes primarias de cada estándar o sistema mencionado.
 
 ## 2026-12-12 — Inicio documental y búsqueda piloto
@@ -282,6 +282,17 @@ flowchart LR
 ## 2026-12-13 · PR-10 y partes comerciales
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [BSP frente a CII](../02-bibliografia/bsp.md#extracción-local). S-0225–0230. Ocho identificadores del vocabulario. No se obtuvo UN/CCL 16B.
+
+**Adenda de 2026-12-16 · cotejo CCL 16B (#122).** La extracción de solo lectura fijó Buyer y Payee en CCL 16B y sus asociaciones de Message-BIE para CII; la reproducción coincidió con los resultados guardados. CII D16B sitúa Buyer bajo acuerdo y Payee bajo liquidación, con `TradePartyType` compartido. Las referencias cruzadas de componente de CCL están vacías; el resultado es correspondencia contextual, no `exactMatch`, identidad de parte ni asignación persistente. El bloqueo histórico de acceso al libro se conserva como antecedente, no como estado actual. Véase [PR #122](https://github.com/xiidigital/PartyRole-Spec/pull/122).
+
+```mermaid
+flowchart LR
+  A[CCL Buyer: Trade Agreement] --> B[CII BuyerTradeParty: acuerdo]
+  C[CCL Payee: Trade Settlement] --> D[CII PayeeTradeParty: liquidación]
+  B --> E[TradePartyType compartido]
+  D --> E
+  E -. no establece equivalencia exacta .-> F[sin UID de enlace explícito]
+```
 
 ## 2026-12-13 · PR-10 y delegación de procedencia
 
