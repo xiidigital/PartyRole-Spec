@@ -1,26 +1,45 @@
 {
   "case_id": "SYN-COR-01",
   "synthetic": true,
-  "source_message": {
-    "message_id": "M-01",
-    "sent_at": "2025-01-10T09:00:00Z",
-    "text": "Se espera que P actúe como mediador en el contexto C."
-  },
+  "source_messages": [
+    {
+      "message_id": "M-01",
+      "episode_id": "E-01",
+      "sent_at": "2025-01-10T09:00:00Z",
+      "text": "Se espera que P actúe como mediador en el contexto C."
+    },
+    {
+      "message_id": "M-02",
+      "episode_id": "E-02",
+      "sent_at": "2025-01-11T09:00:00Z",
+      "text": "Se espera que P actúe como mediador en el contexto C."
+    }
+  ],
   "interpretations": [
     {
       "interpretation_id": "I-01",
       "source_message_id": "M-01",
-      "recorded_at": "2025-01-11T12:00:00Z",
+      "episode_id": "E-01",
+      "recorded_at": "2025-01-10T10:00:00Z",
       "classification": "assignment",
       "reading": "La frase se leyó como si ya hubiera una asignación."
     },
     {
       "interpretation_id": "I-02",
       "source_message_id": "M-01",
-      "recorded_at": "2025-01-12T08:00:00Z",
+      "episode_id": "E-01",
+      "recorded_at": "2025-01-10T11:00:00Z",
       "classification": "expectation",
       "reading": "La frase formula una expectativa prospectiva; no documenta una asignación.",
       "corrects_interpretation_id": "I-01"
+    },
+    {
+      "interpretation_id": "I-03",
+      "source_message_id": "M-02",
+      "episode_id": "E-02",
+      "recorded_at": "2025-01-11T10:00:00Z",
+      "classification": "assignment",
+      "reading": "La frase aún conserva aquí su lectura inicial no rectificada."
     }
   ],
   "rectifications": [
@@ -29,7 +48,7 @@
       "source_message_id": "M-01",
       "prior_interpretation_id": "I-01",
       "new_interpretation_id": "I-02",
-      "recorded_at": "2025-01-12T07:30:00Z",
+      "recorded_at": "2025-01-10T10:30:00Z",
       "reason": "La expresión «se espera» es prospectiva y no declara una asignación vigente."
     }
   ],
