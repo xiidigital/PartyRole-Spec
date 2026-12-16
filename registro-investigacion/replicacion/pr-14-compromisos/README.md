@@ -1,6 +1,6 @@
 # PR-14 · Control dirigido de compromisos sociales y roles
 
-[Issue #135](https://github.com/xiidigital/PartyRole-Spec/issues/135) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [Fuente primaria SRC-0175](../../../02-bibliografia/SRC-0175.md) · [Análisis](../../../02-bibliografia/compromisos-sociales-agentes.md)
+[Issue #135](https://github.com/xiidigital/PartyRole-Spec/issues/135) · [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [Fuente primaria SRC-0175](../../../02-bibliografia/SRC-0175.md) · [Análisis](../../../02-bibliografia/compromisos-sociales-agentes.md)
 
 La [traza S-0267](S-0267.json) registra la ruta editorial (HTTP 403), el registro de DOI Crossref (HTTP 200) y la copia pública alojada por un autor (HTTP 200, 43 páginas, SHA-256). El PDF conserva el aviso de derechos reservados y la versión final no se confirmó contra la ruta editorial. No se consultó material restringido.
 
