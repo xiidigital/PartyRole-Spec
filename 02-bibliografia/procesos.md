@@ -4,7 +4,7 @@
 
 ## Fuentes y alcance
 
-Cotejo dirigido del 2026-12-13 para RQ03–RQ06. La prueba distingue el modelo de colaboración, sus ejecuciones y las afirmaciones del expediente comercial.
+Cotejo dirigido del 2026-12-13 para RQ-03–RQ-06. La prueba distingue el modelo de colaboración, sus ejecuciones y las afirmaciones del expediente comercial.
 
 | Fuente y nivel de lectura | Evidencia localizada | Límite |
 |---|---|---|

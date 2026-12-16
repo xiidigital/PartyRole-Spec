@@ -4,7 +4,7 @@
 
 ## Entidades y relaciones
 
-Lectura dirigida del 2026-12-13, RQ03–RQ06. Se consultaron las definiciones y propiedades publicadas en las siguientes recomendaciones SEMIC. Las versiones se fijan para reproducir el contraste.
+Lectura dirigida del 2026-12-13, RQ-03–RQ-06. Se consultaron las definiciones y propiedades publicadas en las siguientes recomendaciones SEMIC. Las versiones se fijan para reproducir el contraste.
 
 | Documento y localizador | Evidencia del vocabulario | Aplicación y límite |
 |---|---|---|

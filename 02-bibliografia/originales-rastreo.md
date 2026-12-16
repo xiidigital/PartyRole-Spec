@@ -10,7 +10,7 @@ Maureen Donnelly (2005), “Relative places”, *Applied Ontology* 1(1), 55–75
 
 **Evidencia.** Un lugar relativo perdura, puede ser ocupado por distintos objetos en distintos tiempos y mantiene relaciones espaciales fijas con uno o más objetos de referencia (resumen y §1). Los lugares con el mismo referente forman un complejo de localización con relaciones internas estables; las relaciones entre complejos pueden cambiar cuando se mueven los referentes (§2). La teoría asume que objetos y lugares no entran ni salen de existencia en el intervalo considerado (§3).
 
-**Interpretación.** De Donnelly procede el esquema de posición ocupable y persistente frente a ocupantes, relativa a un referente, con movimiento relativo entre complejos. No procede que la relación sea conceptual o institucional, que el referente sea una organización, ni que la posición otorgue funciones o derechos: eso es transformación analógica de Toyoshima. Para RQ03 apoya distinguir ocupante y posición sin individuar participaciones sociales; para RQ04, la dependencia respecto de un referente material no equivale a la fundación D2 de Masolo; para RQ06, que se mueva el referente no prueba cese ni vigencia del titular.
+**Interpretación.** De Donnelly procede el esquema de posición ocupable y persistente frente a ocupantes, relativa a un referente, con movimiento relativo entre complejos. No procede que la relación sea conceptual o institucional, que el referente sea una organización, ni que la posición otorgue funciones o derechos: eso es transformación analógica de Toyoshima. Para RQ-03 apoya distinguir ocupante y posición sin individuar participaciones sociales; para RQ-04, la dependencia respecto de un referente material no equivale a la fundación D2 de Masolo; para RQ-06, que se mueva el referente no prueba cese ni vigencia del titular.
 
 ## Turner (2011): alcance normativo de la especificación
 
@@ -18,7 +18,7 @@ Raymond Turner (2011), “Specification”, *Minds and Machines* 21(2), 135–15
 
 **Evidencia corroborada.** La especificación impone exigencias empíricas al dispositivo físico (p. 144, según Duncan) y algo es especificación cuando se le otorga jurisdicción de corrección sobre un artefacto (p. 147, según Duncan y SEP). Toyoshima cita de la p. 147 que la postura intencional determina qué se toma por especificación; su transcripción dice “normal force” donde otra fuente secundaria da “normative force”: discrepancia pendiente del original, no resoluble por conjetura.
 
-**Interpretación.** El alcance normativo admitido es de corrección intencional sobre artefactos físicos o computacionales: un artefacto puede ser defectuoso respecto de una especificación sin que ello decida membresía social. Turner no fundamenta por sí solo obligación deóntica general, autoridad institucional ni sanción; el traslado a estudiante y universidad es analogía de Toyoshima (RQ05). Queda pendiente de que Niji entregue el documento.
+**Interpretación.** El alcance normativo admitido es de corrección intencional sobre artefactos físicos o computacionales: un artefacto puede ser defectuoso respecto de una especificación sin que ello decida membresía social. Turner no fundamenta por sí solo obligación deóntica general, autoridad institucional ni sanción; el traslado a estudiante y universidad es analogía de Toyoshima (RQ-05). Queda pendiente de que Niji entregue el documento.
 
 ## Bird (2016): nivel de compromiso del potencial
 
@@ -26,7 +26,7 @@ Alexander Bird (2016), “Overpowering: How the powers ontology has overreached 
 
 **Evidencia.** Distingue uso predicativo de una propiedad —sin compromiso ontológico— de propiedad óntica, y dentro de esta, poder como propiedad con esencia disposicional e identidad fijada por su papel causal o nómico (§2.1–2.2). No toda disposición es un poder: una disposición predicativa no implica entidad óntica modalmente fija (§5).
 
-**Interpretación.** Bird permite comparar el nivel de compromiso al hablar del potencial de un rol —predicativo, óntico no esencial o poder modalmente fijo— y actúa como control antiinflacionario: de “puede desempeñar” no se sigue una entidad potencial. No compara la estructura de dependencia: no dice de qué depende el potencial ni resuelve identidad, persistencia o realización (RQ06). Debe cruzarse con Barton et al. (2018) y Röhl y Jansen (2011).
+**Interpretación.** Bird permite comparar el nivel de compromiso al hablar del potencial de un rol —predicativo, óntico no esencial o poder modalmente fijo— y actúa como control antiinflacionario: de “puede desempeñar” no se sigue una entidad potencial. No compara la estructura de dependencia: no dice de qué depende el potencial ni resuelve identidad, persistencia o realización (RQ-06). Debe cruzarse con Barton et al. (2018) y Röhl y Jansen (2011).
 
 ## Rastreo de citas: decisiones
 
