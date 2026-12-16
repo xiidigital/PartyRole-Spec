@@ -129,11 +129,11 @@ La [cronología de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-ma
 
 ## 2026-12-12 — Piloto literal de índices y enmienda E05 (PR-02)
 
-[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). A las 19:56, hora de México, OpenAlex y Crossref respondieron a la consulta literal tras los HTTP 403 de S-0005, S-0006 y S-0012 a S-0015. A las 20:34 se descargó la primera página completa de cada índice (S-0016: 100 de 31 552 declarados; S-0017: 100 de 3 501 970 declarados), con parámetro de selección de campos declarado como desviación instrumental. Precisión por título: OpenAlex 36 % (70 %, 55 % y 14 % por tramo); Crossref 0 %, sin solape de DOI entre ambas páginas. Decisiones de primera etapa de los diez primeros de OpenAlex en `piloto.csv`: 8 pases, 1 exclusión E1 y 1 duplicado de SRC-0002. Con esa evidencia se formuló la enmienda E05 de recuperación para la fase 1 y la convención de registrar en hora de México. Pendiente: cotejo de guías SRC-0004 y SRC-0005, relectura de dudosos y de cada décimo ingreso, contraste de resúmenes de los pases. La fase 0 sigue abierta.
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). A las 19:56, hora de México, OpenAlex y Crossref respondieron a la consulta literal tras los HTTP 403 de S-0005, S-0006 y S-0012 a S-0015. A las 20:34 se descargó la primera página completa de cada índice (S-0016: 100 de 31 552 declarados; S-0017: 100 de 3 501 970 declarados), con parámetro de selección de campos declarado como desviación instrumental. Precisión por título: OpenAlex 36 % (70 %, 55 % y 14 % por tramo); Crossref 0 %, sin solape de DOI entre ambas páginas. Decisiones de primera etapa de los diez primeros de OpenAlex en `piloto.csv`: 8 pases, 1 exclusión E1 y 1 duplicado de SRC-0002. Con esa evidencia se formuló la enmienda E05 de recuperación para la fase 1 y la convención de registrar en hora de México. Pendiente: cotejo de guías SRC-0004 y SRC-0005, relectura de dudosos y de cada décimo ingreso, contraste de resúmenes de los pases. La fase 0 sigue abierta. [Véase el corte complementario posterior](#piloto-diez-registros-nuevos).
 
 ## 2026-12-12 — Resúmenes, relectura y cotejo de guías (PR-02)
 
-[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de que Niji entregue el documento. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de que Niji entregue el documento. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta. [Véase el corte complementario posterior](#piloto-diez-registros-nuevos).
 
 ## 2026-12-13 — PR-01 · Alcance del diseño de julio
 
@@ -378,7 +378,7 @@ flowchart LR
 
 ## 2026-12-13 · PR-02 y lectura de segunda etapa
 
-[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de que Niji entregue los documentos.
+[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Pases](../02-bibliografia/pases-piloto.md). Hora de México. Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip leídos e incluidos; Trubina, Natanson y Witt en acceso pendiente documentado; SRC-0001 a SRC-0003 incluidas con pasajes. Fales y SRC-0005 siguen pendientes de que Niji entregue los documentos. [Véase el corte complementario posterior](#piloto-diez-registros-nuevos).
 
 ## 2026-12-13 · PR-03 y originales del rastreo
 
@@ -433,3 +433,11 @@ flowchart LR
   O["Open-edi: cláusulas no verificadas"] --> P["pendiente documental #110"]
   S["SHACL EPCIS original"] --> E["error de carga; sin evaluación"]
 ```
+
+<a id="piloto-diez-registros-nuevos"></a>
+
+## 2026-12-15 · PR-02: diez registros nuevos y cotejo posterior
+
+[#2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Criterios de salida y reproducción](salida-fase-0.md#piloto-décimo-registro-nuevo). No se repitió la consulta. En la exportación archivada de OpenAlex, la posición 11 (W3012288473, Witt 2020) completa diez registros nuevos tras descontar el duplicado de SRC-0002: diez nuevos son un E1 y nueve pases. El capítulo de 2020 no se ha leído completo y no sustituye al libro de 2023. Se conservaron las 13 filas históricas y la procedencia separada de Crossref. La comprobación usa las exportaciones existentes.
+
+El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/PartyRole-Spec/issues/77#issuecomment-7716470370)), Trubina ([#79](https://github.com/xiidigital/PartyRole-Spec/issues/79#issuecomment-7716474816)) y el libro de Witt ([#81](https://github.com/xiidigital/PartyRole-Spec/issues/81#issuecomment-7716478534)). Fales y Natanson no se leyeron por falta de acceso. Las entradas previas permanecen como cortes históricos. El piloto no ratifica E06 ni cierra el mapa.
