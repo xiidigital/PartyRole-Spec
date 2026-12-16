@@ -8,9 +8,11 @@ Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol inte
 
 La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
 
-Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex y cruce S-0268. Excluye el análisis de compromisos SRC-0175, su PDF y el material dependiente de PR-13. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin retirar solapamientos. S-0269/#140 queda separado por su P1 de revisión abierto.
+Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex y cruce S-0268. Excluye el análisis de compromisos SRC-0175, su PDF y el material dependiente de PR-13. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin retirar solapamientos. S-0269/#140 conserva su seguimiento separado. El P1 de recuentos del PR original fue corregido y el hilo quedó resuelto/obsoleto; el reemplazo limpio requiere revisión independiente.
 
 Se documentó S-0270 (#142) como contraste dirigido de teoría internacional: SRC-0178, versión publicada CC BY 4.0, separa concepción/expectativas del ejercicio del rol; se registran límites y discrepancia terminológica del artículo. E-05 permanece detenido.
+
+Se documentó S-0269 ([#140](https://github.com/xiidigital/PartyRole-Spec/issues/140)) como contraste dirigido de roles sociales. OCS conserva por separado las cifras del PDF descriptivo v1-001 (resumen sin cifra; §1.1 p. 1: 700+; §4.4 p. 3: 674; p. 8: 654 OCS + 36 BFO, total declarado 701 y suma aritmética 690) y el conteo directo del OWL v1-002 (665 clases locales, sin expandir BFO). SRC-0177 se registra como preprint CC BY 4.0 sin versión semántica declarada. Estos contrastes no prueban asignación Party–Role ni autoridad. El P1 de recuentos de #140 se corrigió y su hilo quedó resuelto/obsoleto; esta resolución no revisa el reemplazo limpio, que requiere revisión independiente.
 
 ## 2026-12-15
 

@@ -1,3 +1,6 @@
+Warning: truncated output (original token count: 12717)
+Total output lines: 508
+
 # Bitácora de sesiones
 
 
@@ -177,153 +180,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 
 ## 2026-12-13 · PR-10 y la representación en compras
 
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · S-0077 a S-0082. [Ensayo manual](../02-bibliografia/procesos.md#prueba-reproducible) con tres envíos y dos pedidos. BPMN 2.0.2 cotejado por sección. ISO/IEC 14662 y 15944-4 limitadas a fichas y resúmenes.
-
-## 2026-12-13 · PR-10 e identificación de partes
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/identificacion.md#prueba-manual). S-0083 a S-0089. Se contrastó la mudanza con identificadores separados y combinados. Los campos de UNECE proceden de extractos oficiales indexados. Sin consulta de entidades reales.
-
-## 2026-12-13 · PR-10 y pagos
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/pagos.md#prueba-manual). S-0090 a S-0093. CCTS 3.0 por extractos. V11 identificada en archivo. C34–C36 cotejadas en borrador, sin validar XSD.
-
-## 2026-12-13 · PR-10 y temporalidad
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro grafos y dos formas](../02-bibliografia/tiempo.md#ensayo-ejecutado). S-0094 a S-0096. Cinco conformidades y tres violaciones previstas. Sin inferencia OWL.
-
-## 2026-12-13 · PR-10 y autorización
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro variantes manuales](../02-bibliografia/autorizacion.md#prueba-manual). S-0097 a S-0103. Se aislaron la política y el alcance del mandato. RBAC por fuente explicativa de NIST. Sin pruebas en sistemas.
-
-## 2026-12-13 · PR-10 y trámites
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cuatro variantes manuales](../02-bibliografia/tramite.md#prueba-manual). S-0104 a S-0108. Se distinguieron pertenencia de la unidad, destinatario de lectura, uso por terceros y alcance del mandato.
-
-## 2026-12-13 · PR-10 y perfiles
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/perfiles.md#prueba-manual). S-0109–S-0113. Dos páginas admiten tanto una asignación continua como dos separadas. Se comprobó la diferencia entre las cadenas exactMatch y closeMatch.
-
-## 2026-12-13 · PR-10 y doble función comercial
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/empresa.md#prueba-manual). S-0114–0126. Se contrastaron dos historias con operaciones idénticas mediante lectura estática de Odoo y ERPNext.
-
-## 2026-12-13 · PR-10 y responsabilidades
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/conceptos.md#prueba-manual). S-0127–0138. Dos entregas admiten uno o dos encargos. Se cotejaron SBVR y FIBO. UML, ArchiMate y REA conservan límites documentales.
-
-## 2026-12-13 · PR-10 y facturación
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/facturas.md#prueba-manual). S-0139–0147. Lectura del subconjunto XSD CII, del diccionario UBL 2.4 CS01 y de reglas europeas para CII y UBL 2.1. No se comprobó equivalencia con CCL.
-
-## 2026-12-13 · PR-10 y cobro por terceros
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Ensayo](../02-bibliografia/cobro.md#ensayo-reproducible). S-0148–0149. Las dos transformaciones detectaron la omisión de cuenta para 30 y 58 con diagnósticos distintos. Los fragmentos tienen errores de base.
-
-## 2026-12-13 · PR-10 y facturas completas
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Validación](../02-bibliografia/instancias.md#resultados). S-0150–0152. Dos ejemplos CII superaron XSD y reglas europeas. El paquete XSD de UBL 2.1 quedó inaccesible.
-
-## 2026-12-13 · PR-10 y ebXML
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Prueba manual](../02-bibliografia/ebxml.md#prueba-manual). S-0153–0155. Tres mensajes se agrupan en dos conversaciones bajo dos CPA. El número de pedidos depende de la correlación de negocio.
-
-## 2026-12-13 · PR-10 y corrección de vigencia
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Ensayo](../02-bibliografia/asignaciones.md#ensayo-sin-conexión). S-0156–0159. ARTS separa clave y fecha. Dos comprobaciones parciales de TMF669 admitieron id duplicado. La recursión del validador impidió confirmar OpenAPI integralmente.
-
-## 2026-12-13 · PR-10 y procedencia de UBL 2.1
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Control](../02-bibliografia/instancias.md#control-de-procedencia-ubl). S-0160–0163. El ZIP europeo no incluye el XSD. Su XSLT incorpora UBL-SR-59 frente al de Git. Sin validación integral de UBL.
-
-**Adenda de 2026-12-16 · réplica local (#121).** La copia versionada de UBL 2.1 permitió compilar las 65 raíces y ejecutar 39 casos (36 ejemplos y 3 mutaciones sintéticas): 39/39 expectativas en cada una de dos corridas, con salidas normalizadas iguales. El grafo `schemaLocation` da 14 archivos en la clausura de Invoice: su raíz y 13 módulos comunes; los 65 conteos de la matriz excluyen su propia raíz. El HTTP 403 anterior se conserva como hecho histórico de acceso. La huella del XSD Invoice coincide con la registrada en #102, pero no se verificó el ZIP OASIS completo ni la procedencia byte a byte del árbol. Véase [PR #121](https://github.com/xiidigital/PartyRole-Spec/pull/121).
-
-```mermaid
-flowchart LR
-  R[Raíz documental] --> C[13 módulos comunes]
-  R --> T[Clausura: 14 archivos]
-  T --> V[Conteo común excluye la raíz]
-```
-
-## 2026-12-13 · PR-10 y comparación transversal
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Matriz de extracción](../02-bibliografia/matriz-contrastes.md). Relectura local de los casos hasta #48. Se separaron claves, intervalos, referencias documentales y permisos. El [registro de dependencias](../02-bibliografia/matriz-contrastes.md#dependencias-de-prueba) recoge los dos 403 previos de ISO 20022. Sin consultas nuevas ni repetición de ensayos.
-
-## 2026-12-13 · PR-10 e intercambio BIM
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Siete variantes IFC 4.3 ADD2](../02-bibliografia/ifc.md#ensayo-reproducible). S-0164–0169. Se distinguieron identidad de relación, agrupación de tareas y vigencia. Cuatro variantes sin diagnóstico y tres controles negativos.
-
-## 2026-12-13 · PR-10 y administración de tierras
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [LADM](../02-bibliografia/ladm.md#dos-episodios). S-0170–0174. Dos modelos XMI cotejados. Se distinguieron pertenencia, ejercicio recurrente y versión sin validar instancias.
-
-## 2026-12-13 · PR-10 y FHIR R5
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Periodos por ubicación](../02-bibliografia/fhir.md#dos-ubicaciones). S-0175–0188. Ocho entradas cotejadas estáticamente, dos con fechas invertidas. Pendiente el paquete terminológico del validador.
-
-## 2026-12-13 · PR-10 y relevo
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Relevo ORG y Popolo](../02-bibliografia/relevo.md#resultados). S-0189–0194. Se ejecutaron cuatro grafos y los esquemas de cargo y membresía. Se aisló la hipótesis local de cobertura.
-
-## 2026-12-13 · PR-10 y entrega por partida
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Seis controles OCDS](../02-bibliografia/proveedor.md#seis-controles). S-0195–0200. Se distinguieron forma de la dirección y resolución del proveedor.
-
-## 2026-12-13 · PR-10 y trazabilidad de transferencias
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [EPCIS y CBV](../02-bibliografia/epcis.md#contraste-sintético). S-0206–0213. Dos transferencias y dos controles locales. Pendiente validación estructural.
-
-## 2026-12-13 · PR-10 y versiones de SID
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [PartyRole por edición](../02-bibliografia/sid.md#evidencia-de-clase). S-0214–0219. Separación entre atributos de clase e informes de distribución. Sin repetir los ensayos de API.
-
-## 2026-12-13 · PR-10 e intercambio educativo
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [OneRoster](../02-bibliografia/oneroster.md#dos-episodios). S-0220 y S-0221. Dos historias organizativas con las mismas matrículas. Controles locales de fechas, referencias e identificadores.
-
-## 2026-12-13 · PR-10 y tarjetas de grupo
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [vCard y JSContact](../02-bibliografia/tarjetas.md#un-contacto-y-dos-historias). S-0222–0224. Proyecciones locales y referencia de organización sin inferir vigencia.
-
-## 2026-12-13 · PR-10 y partes comerciales
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [BSP frente a CII](../02-bibliografia/bsp.md#extracción-local). S-0225–0230. Ocho identificadores del vocabulario. No se obtuvo UN/CCL 16B.
-
-**Adenda de 2026-12-16 · cotejo CCL 16B (#122).** La extracción de solo lectura fijó Buyer y Payee en CCL 16B y sus asociaciones de Message-BIE para CII; la reproducción coincidió con los resultados guardados. CII D16B sitúa Buyer bajo acuerdo y Payee bajo liquidación, con `TradePartyType` compartido. Las referencias cruzadas de componente de CCL están vacías; el resultado es correspondencia contextual, no `exactMatch`, identidad de parte ni asignación persistente. El bloqueo histórico de acceso al libro se conserva como antecedente, no como estado actual. Véase [PR #122](https://github.com/xiidigital/PartyRole-Spec/pull/122).
-
-```mermaid
-flowchart LR
-  A[CCL Buyer: Trade Agreement] --> B[CII BuyerTradeParty: acuerdo]
-  C[CCL Payee: Trade Settlement] --> D[CII PayeeTradeParty: liquidación]
-  B --> E[TradePartyType compartido]
-  D --> E
-  E -. no establece equivalencia exacta .-> F[sin UID de enlace explícito]
-```
-
-## 2026-12-13 · PR-10 y delegación de procedencia
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Tres grafos y dos alcances de un mandato supuesto](../02-bibliografia/delegacion.md#control-de-contexto). S-0231–0233. Se distinguieron cierre OWL RL y política local.
-
-## 2026-12-13 · PR-10 y relaciones en Fusion
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Cinco controles locales](../02-bibliografia/fusion.md#cinco-controles). S-0234–0236. Se separaron identidad de fila, relación y validaciones de negocio no observadas.
-
-## 2026-12-13 · Conciliación de OPS-01
-
-La verificación del tablero y el cotejo independiente de la API del repositorio coinciden en las [asignaciones y eventos hasta el #62](../CALENDARIO.md#cronología-real). La segunda comprobación cubrió hitos y eventos de GitHub sin lectura directa de la vista. [Pauta visual](../README.md#diagramas-de-investigación).
-
-```mermaid
-flowchart LR
-  Total[12 incidencias] --> Plan[11 con hito]
-  Total --> Libre[PR-10 sin hito]
-```
-
-## 2026-12-13 · PR-10 y FIX
-
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [SRC-0135 y S-0237](../02-bibliografia/fix.md#control-local). Cuatro controles sobre ternas ficticias.
-
-```mermaid
-flowchart LR
-  A[Dos entradas iguales en un grupo] --> B[Una repetición]
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · S-0077 a S-0082. [Ensayo manual](../02-bibliografia/procesos.md#prueba-reproducible) con tres envíos y dos pedidos. BPMN 2.0.2 cotejado por sección. ISO/IEC 14662 y 15944-4 limi…2717 tokens truncated…ales en un grupo] --> B[Una repetición]
 ```
 
 ## 2026-12-13 · PR-10 y composición en TMF669
@@ -469,7 +326,7 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 
 [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR-12/#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · revisión de [#141](https://github.com/xiidigital/PartyRole-Spec/pull/141), [#139](https://github.com/xiidigital/PartyRole-Spec/pull/139), [#138](https://github.com/xiidigital/PartyRole-Spec/pull/138) y [#140](https://github.com/xiidigital/PartyRole-Spec/pull/140). En una copia limpia del head `4b291cc2`, OpenAlex p. 2 se reprodujo con 100 títulos por ID estable y su CSV coincidió byte a byte; S-0268 reconstruyó sus 33 decisiones y pasó ocho verificaciones. Sus únicos insumos son la primera página ya integrada en #132 y las trazas por DOI; ambos bloques se reproducen sin archivos ignorados. No se reanudó E-05: hay 200/270 obras declaradas y se paró por 0/100 pertinentes. Crossref no se repitió y Scopus no se consultó.
 
-El control limpio encontró que el manifiesto antiguo de PR-14 requería un PDF SRC-0175 ausente. No hay destino autorizado de conservación durable identificado; por ello #141 excluye el análisis SRC-0175, su ficha y sus derivados, además de PR-13 y SRC-0172/0173. Esos avances permanecen en la cadena original; no se elimina ni se reescribe allí trabajo. El P1 de recuentos de #140 sigue abierto.
+El control limpio encontró que el manifiesto antiguo de PR-14 requería un PDF SRC-0175 ausente. No hay destino autorizado de conservación durable identificado; por ello #141 excluye el análisis SRC-0175, su ficha y sus derivados, además de PR-13 y SRC-0172/0173. Esos avances permanecen en la cadena original; no se elimina ni se reescribe allí trabajo. En ese corte, el P1 de recuentos de #140 seguía abierto; la corrección posterior y resolución/obsolescencia de ese hilo se consignan al preparar el reemplazo limpio.
 
 ```mermaid
 flowchart LR
@@ -478,10 +335,10 @@ flowchart LR
   P2 --> ALT[#141 · solo p. 2 + S-0268]
   D --> ALT
   R[#139 · cadena original] --> Q[#138]
-  Q --> H[#140 · S-0269; P1 abierto]
+  Q --> H[#140 · P1 resuelto/obsoleto; no es revisión del reemplazo limpio]
 ```
 
-#141 no debe integrarse junto con #138/#139 sin retirar duplicados. Si #141 se elige para `main`, no fusionar #138 (S-0268 ya incluido); cotejar #139 para conservar únicamente su contenido todavía ausente, tras resolver los P1 de archivo de PR-13 y de acceso/retención de SRC-0175. Mantener #140 fuera hasta revisar su P1 de recuentos; no se fusionó ningún PR.
+#141 no debe integrarse junto con #138/#139 sin retirar duplicados. Si #141 se elige para `main`, no fusionar #138 (S-0268 ya incluido); cotejar #139 para conservar únicamente su contenido todavía ausente, tras resolver los P1 de archivo de PR-13 y de acceso/retención de SRC-0175. En ese corte, mantener #140 fuera hasta revisar el P1 de recuentos; no se fusionó ningún PR. Después se corrigió el hallazgo y el hilo quedó resuelto/obsoleto; esto no revisa ni aprueba el reemplazo limpio.
 
 ## 2026-12-16 · S-0270 · 03:10 CDMX
 
@@ -500,3 +357,9 @@ Extensiones de S-0270: [#149](https://github.com/xiidigital/PartyRole-Spec/pull/
 El archivo de referencia conserva el elemento JATS PMC4634947.1, 101128 bytes, SHA-256 `6d4610d2ab455029b92a12a1d13ca90afaa5a15a1cd326019826f361f5eb3928`, DOI `10.1371/journal.pone.0141202`, CC BY 4.0. No se conservan los gráficos, el suplemento, el PDF ni la captura HTML antigua en el árbol de integración. La historia previa de la rama del PR no forma parte del cambio que se integra por squash.
 
 El fixture sintético se ejecutó dos veces con salidas idénticas a `resultado.json`: cuatro casos, 28 aserciones, SHA-256 `a43e4aef3626308eb58b7fa78653bb7f8e4f18033e208e6fa281b1e5132da25d`. No replica la evaluación empírica ni acredita nombramiento, autoridad, delegación o ejercicio. No se reanudaron búsquedas.
+
+## 2026-12-16 · S-0269 · contrastes dirigidos de roles sociales
+
+[#140](https://github.com/xiidigital/PartyRole-Spec/pull/140) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [matriz](../02-bibliografia/roles-sociales-contrastes.md) · [traza](replicacion/S-0269-lectura-dirigida/README.md). El portado propuesto se separa de la cadena #138→#140 y parte del main vigente; no importa la historia ni los archivos de #139. DataCite/Zenodo identifican los DOI de versión y CC BY 4.0: OCS OWL 10.5281/zenodo.21353522 (v1-002), descripción 10.5281/zenodo.21351407 (v1-001) y preprint Miyata 10.5281/zenodo.21926792 (sin etiqueta de versión semántica). El concepto OCS 10.5281/zenodo.21353521 se enlaza a 10.5281/zenodo.21353522; el DOI de descubrimiento de Miyata 10.5281/zenodo.21926791 se relaciona con 10.5281/zenodo.21926792.
+
+En OCS se mantienen distintos los localizadores publicados del PDF y el conteo directo del OWL: resumen sin cifra; §1.1 p. 1, “700+”; §4.4 p. 3, 674; p. 8, 654 OCS + 36 BFO y total declarado 701 (suma 690); OWL v1-002, 665 clases locales, sin expandir BFO. Miyata se limita a un contraste teórico como preprint. No se infiere asignación, vigencia, nombramiento o autoridad. El hilo P1 de recuentos del PR original #140 aparece resuelto y obsoleto en GraphQL tras la corrección; esto no equivale a revisión de este reemplazo limpio, que sigue pendiente de revisión independiente. La preparación actual no reabre búsquedas ni vuelve a descargar o recomputar los binarios; las referencias de objetos y manifiestos se limitan a los artefactos CC BY ya cotejados.
