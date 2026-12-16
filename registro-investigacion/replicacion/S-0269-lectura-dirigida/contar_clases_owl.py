@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Count explicit OCS OWL class declarations without resolving imports."""
+"""Cuenta declaraciones explícitas de clases OCS sin resolver importaciones."""
 
 import json
 from pathlib import Path
@@ -38,7 +38,7 @@ def main() -> None:
     result = {
         "artifact": "SRC-0176 OCS OWL version 1-002",
         "path": "ref/pub/owl/SRC-0176_hlaszny-ocs-ontology-v1-002.owl",
-        "method": "Count explicit owl:Class elements in the RDF/XML file; do not dereference owl:imports.",
+        "method": "Contar elementos owl:Class explícitos en el RDF/XML, sin resolver owl:imports.",
         "owl_class_elements": len(class_elements),
         "distinct_named_iris": len({iri for iri in iris if iri}),
         "anonymous_owl_class_elements": sum(iri is None for iri in iris),
@@ -47,7 +47,7 @@ def main() -> None:
             iri.startswith(LOCAL_BASE) for iri in set(iri for iri in iris if iri)
         ),
         "imports_not_resolved": imports,
-        "limit": "This is a file-local declaration count for OWL v1-002, not a count including imported BFO and not a count claimed by the related v1-001 descriptive PDF.",
+        "limit": "Recuento local de declaraciones del archivo OWL v1-002; no incluye BFO importado ni es una cifra declarada en el PDF descriptivo v1-001 relacionado.",
     }
     out = HERE / "conteo-owl.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
