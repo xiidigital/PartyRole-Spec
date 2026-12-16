@@ -513,3 +513,20 @@ flowchart LR
   N --> R
   R --> E[E-05 histórico intacto]
 ```
+
+
+## 2026-12-16 · S-0269: lectura dirigida de contrastes sobre roles sociales
+
+[#140](https://github.com/xiidigital/PartyRole-Spec/issues/140) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR #140](https://github.com/xiidigital/PartyRole-Spec/pull/140) · SRC-0176/0177 · [comparación](../02-bibliografia/roles-sociales-contrastes.md) · [traza de DOI, licencias, artefactos y hashes](replicacion/S-0269-lectura-dirigida/README.md). DataCite y Zenodo respondieron HTTP 200 para los DOI originales y sus DOI de versión. OCS corresponde a v1-002 y su artículo descriptivo a v1-001; ambos tienen CC BY 4.0. El artefacto OWL contiene `Social_Role` y distinciones de estatus; el texto descriptivo informa 701 clases en el resumen y 674 en el cuerpo. Miyata se clasifica como preprint, sin etiqueta de versión, con CC BY 4.0; se leyeron sus pasajes sobre coordinación, fijación y reorganización de roles. Ambos se reservan como contraste, no como prueba de asignación concreta, autoridad o validación empírica. No se reanudó OpenAlex, Crossref, Scopus ni E-05.
+
+```mermaid
+flowchart LR
+  O[S-0268 candidatos DOI] --> M[Metadatos y licencias HTTP 200]
+  M --> A[SRC-0176 OCS OWL v1-002]
+  M --> B[SRC-0177 preprint]
+  A --> C[Contrastes dirigidos]
+  B --> C
+  C --> D[Sin prueba de asignación Party–Role]
+```
+
+Siguiente bloque: revisión del PR #140 dependiente de #138; en paralelo, resolver el P1 de archivo durable de SRC-0172/0173 indicando un destino persistente autorizado antes de afirmar retención.

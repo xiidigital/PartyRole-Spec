@@ -35,6 +35,8 @@ Las afirmaciones de esta tabla son descripciones de alcance observadas en regist
 
 [SRC-0175 · Boella et al. (2007)](SRC-0175.md) y [contraste entre compromisos sociales y roles de comunicación](compromisos-sociales-agentes.md), seleccionados para PR-14 · [#135](https://github.com/xiidigital/PartyRole-Spec/issues/135). El DOI y Crossref confirman la ficha editorial; la copia completa consultada proviene del sitio de un coautor y presenta discrepancias de versión/paginación. Lectura dirigida de §2.1 y §§4–6; no se generaliza a roles organizativos ni a compromisos jurídicos.
 
+[SRC-0176 · OCS](SRC-0176.md) y [SRC-0177 · Miyata](SRC-0177.md) son contrastes dirigidos reservados en S-0269 · [#140](https://github.com/xiidigital/PartyRole-Spec/issues/140). Se cotejaron DOI de descubrimiento y versión, tipo, licencia CC BY 4.0 y artefactos oficiales de Zenodo. Véase [la lectura comparativa](roles-sociales-contrastes.md) y la [traza reproducible](../registro-investigacion/replicacion/S-0269-lectura-dirigida/README.md). No son evidencia de asignación concreta ni cambian el corpus del cribado.
+
 ## Recuperación de textos sobre roles
 
 [PR-03 · #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Estado](../STATUS.md#pr-03) · [Índice](../incidencias/indice.md#pr-03) · [Metadatos](fuentes.csv)
