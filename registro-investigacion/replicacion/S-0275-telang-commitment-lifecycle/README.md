@@ -1,6 +1,6 @@
 # S-0275 — ciclo de vida de compromisos
 
-Seguimiento: [issue #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154) · ficha [SRC-0179](../../../../02-bibliografia/SRC-0179.md).
+Seguimiento: [issue #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154) · ficha [SRC-0179](../../../02-bibliografia/SRC-0179.md).
 
 ## Propósito
 
