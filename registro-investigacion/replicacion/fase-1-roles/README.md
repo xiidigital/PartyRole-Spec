@@ -1,6 +1,6 @@
 # PR-12: primer lote de roles bajo E-05
 
-[Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
+[Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR de continuación #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
 
 ## Alcance, consultas y parada
 
@@ -8,16 +8,20 @@ El 16 de diciembre de 2026 se recuperó la primera página de cada índice media
 
 | Índice | Total declarado | Página recuperada | Pertinentes | Dudosos | Ajenos | Resultado de la regla |
 |---|---:|---:|---:|---:|---:|---|
-| OpenAlex | 270 | 100 | 22 | 33 | 45 | 22 %: no se alcanza el umbral de parada. La página 2 devolvió HTTP 401 antes de entregar registros; se deja pendiente. |
+| OpenAlex, p. 1 | 270 | 100 | 22 | 33 | 45 | 22 %: continuar según E-05. |
+| OpenAlex, p. 2 | 270 | 100 | 0 | 10 | 90 | 0 %: parada E-05 por rendimiento; no agotamiento. |
 | Crossref | 1 690 366 | 100 | 7 | 67 | 26 | 7 %: parada de E-05 al finalizar la primera página, porque es inferior a 10 %. Los 67 dudosos no se vuelven rechazos por esta parada. |
 
-La página 2 de OpenAlex no es una respuesta vacía ni una condición de parada metodológica. El entorno no tenía clave; [la documentación de OpenAlex](https://help.openalex.org/api/paging/) indica que seguir el cursor más allá de la primera página requiere una clave. No se intentó continuar sin ella ni se consultó Scopus. Al reanudar, conservar el corte y el filtro; si el cursor ya no reproduce el borde de página, comenzar una corrida nueva con clave y registrar el cambio de total u orden sin reescribir este corte.
+La página 2 se recuperó el 2026-12-16, 00:38:35–00:38:36 CDMX, con HTTP 200 mediante encabezado `Authorization: Bearer`; el valor no se registra. Se reutilizó el cursor devuelto por la primera página de OpenAlex en S-0260. El total declarado siguió en 270. El último ID de la página 1 es W7222372351 y el primero de la página 2 W4414000528; no se repiten IDs ni DOI entre esa página y la página 1 de OpenAlex o Crossref. [consultas.json](consultas.json) conserva el intento HTTP 401 previo, la continuación autenticada, ambos cursores y sus URLs sin credenciales. No se abrió una corrida nueva ni se sobrescribió el corte anterior.
+
+El cribado manual de los 100 títulos de la página 2 dio 0 pertinentes, 10 dudosos y 90 ajenos. Conforme a E-05, la página completa queda bajo 10 % de pertinentes y la consulta OpenAlex se detiene. No se llegó al máximo de 500 ni se agotaron las 270 obras declaradas: hay 200 registros recuperados y 70 declarados no recorridos. El total del índice no equivale al corpus cribado. El resultado está sesgado por el orden de relevancia y solo evalúa títulos; los dudosos siguen sin exclusión definitiva. Crossref ya había parado con 7/100 y no se repitió.
 
 ## Selección y conciliación
 
-- **Pertinente:** el título identifica un rol como concepto, unidad de explicación, relación, función, contexto o compromiso. **Dudoso:** términos próximos o título genérico sin estructura comprobable. **Ajeno:** el tema del título no declara una unidad Party–Role comparable. La clasificación es manual; [decisiones.json](decisiones.json) enumera las decisiones y motivos de pertinentes y dudosos por posición, con un criterio explícito por defecto para los ajenos tras leer todos los títulos. No es un clasificador entrenado ni una decisión de texto completo.
+- **Pertinente:** el título identifica un rol como concepto, unidad de explicación, relación, función, contexto o compromiso. **Dudoso:** términos próximos o título genérico sin estructura comprobable. **Ajeno:** el tema del título no declara una unidad Party–Role comparable. La clasificación de la página 1 está en [decisiones.json](decisiones.json); la de la página 2 está en [decisiones-pagina2.json](decisiones-pagina2.json), asociada a IDs estables de OpenAlex, no a posiciones. La exportación [openalex-pagina-2.csv](openalex-pagina-2.csv) contiene los 100 títulos y decisión y motivo por fila. No es un clasificador entrenado ni una decisión de texto completo.
 - La [exportación OpenAlex](../../exportaciones/2026-12-16-openalex-roles-e05-pagina-1.csv) y la [exportación Crossref](../../exportaciones/2026-12-16-crossref-roles-e05-pagina-1.csv) contienen decisión y motivo por fila. [conciliacion.json](conciliacion.json) conserva los cuatro DOI comunes, con ambas procedencias y posiciones. Hay 200 filas y 196 grupos después de agrupar esos DOI, no un recuento exhaustivo de obras. La comparación conservadora de título, autor inicial y año no detectó cruces adicionales cuando faltaba DOI. Tres DOI comunes corresponden a títulos pertinentes en ambos índices: 29 filas pertinentes equivalen aquí a 26 entradas tras agrupar por DOI.
 - Fales, Natanson y Asuquo reaparecen en los dos índices; Masolo reaparece en OpenAlex como W7250647378. Son controles contra el piloto, no nuevas incorporaciones ni prueba de acceso recuperado. El cuarto DOI común corresponde a un título genérico de ontología social.
+- [conciliacion-pagina2.json](conciliacion-pagina2.json) documenta total y bordes, ausencia de DOI comunes con las páginas previas y la parada E-05; no interpreta la cola no recuperada como obras excluidas.
 - Contrastes a priorizar por título, pendientes de lectura: [A Foundational Ontology of Organizations and Roles](https://doi.org/10.1007/11961536_6) (rol y organización), [Ontology Design and Reuse with Conceptual Roles](https://doi.org/10.1007/978-3-540-88737-9_9) (reutilización conceptual) y [Towards an Ontology of Roles and States](https://doi.org/10.1007/s10670-025-01036-1) (rol y estado). Su presencia en un índice no valida definiciones, cobertura ni publicación primaria.
 
 ## Reproducción sin red
@@ -33,13 +37,23 @@ cmp /tmp/pr12-replica/conciliacion.json "$p/conciliacion.json"
 sha256sum -c "$p/SHA256SUMS"
 ```
 
+La segunda página se reproduce de forma independiente, sin red, a partir de metadata y decisiones por ID:
+
+```sh
+python3 "$p/clasificar_pagina2.py" "$p/openalex-metadatos-pagina-2.csv" "$p/decisiones-pagina2.json" /tmp/pr12-p2-replica
+cmp /tmp/pr12-p2-replica/openalex-pagina-2.csv "$p/openalex-pagina-2.csv"
+cmp "$p/openalex-pagina-2.csv" registro-investigacion/exportaciones/2026-12-16-openalex-roles-e05-pagina-2.csv
+```
+
 Para una nueva descarga autorizada, `recuperar.py openalex DIRECTORIO_NUEVO` y `recuperar.py crossref DIRECTORIO_NUEVO` producen metadata y bitácora. El resultado de una nueva consulta puede variar aunque el filtro de publicación no cambie. No trasladar las decisiones por posición a una exportación distinta sin verificar sus IDs.
 
 ```mermaid
 flowchart LR
-  OA["OpenAlex: 22 de 100 pertinentes"] --> P["Página 2 pendiente: HTTP 401"]
+  OA1["OpenAlex p. 1: 22/100 pertinentes"] --> OA2["OpenAlex p. 2: HTTP 200, cursor preservado"]
+  OA2 --> STOP["0/100 pertinentes: parada E-05"]
+  STOP --> LIMIT["200/270 recuperados; cola no agotada"]
   CR["Crossref: 7 de 100 pertinentes"] --> S["Parada E-05"]
-  OA --> D["Conciliar por DOI sin perder procedencia"]
+  OA2 --> D["Conciliar por DOI sin perder procedencia"]
   CR --> D
   D --> E["Cotejar fuentes primarias; sin inclusión automática"]
 ```
