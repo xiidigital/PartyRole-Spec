@@ -6,6 +6,12 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol integrado](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). El control incluye diez registros nuevos del piloto, conciliación de sus decisiones, fuentes Open-edi y precisión de F-0001: la ausencia de titular declarado en DnS no demuestra vacancia. Se inicia el estado del arte bajo E-05, sin declarar completa la revisión.
 
+La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) en [PR #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
+
+La lectura dirigida de [PR-14 · #135](https://github.com/xiidigital/PartyRole-Spec/issues/135), publicada en [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137) vinculó compromisos sociales dirigidos entre agentes con instancias de rol por sesión en SRC-0175. El control estructural preserva debtor, creditor y los límites de la fuente; no generaliza a autoridad organizativa ni representa una validación de Role-SL.
+
+Se verificó que [#132](https://github.com/xiidigital/PartyRole-Spec/pull/132) llegó a `main` en `7486060f`, mientras #134, #136 y #137 quedaron en ramas intermedias. La integración se prepara en [#139](https://github.com/xiidigital/PartyRole-Spec/issues/139); [#138](https://github.com/xiidigital/PartyRole-Spec/pull/138) conserva separado su delta S-0268. Se añadió una recuperación y verificación reproducible por URL/HTTP/SHA-256 de SRC-0172/0173 sin distribuir los PDF; el archivo durable sigue pendiente.
+
 ## 2026-12-15
 
 Se delimitó [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) como evaluación separada y condicionada de la necesidad de una especificación abierta y de eventuales vías institucionales. La documentación fija una hipótesis falsable, un resultado negativo admisible y puertas de decisión; no afirma un vacío ni idoneidad de CNCF. No modifica RQ-01–RQ-09, el piloto, E-05/E-06 ni PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.

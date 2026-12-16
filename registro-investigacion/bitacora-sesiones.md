@@ -464,3 +464,35 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 ## 2026-12-16 · PR-12: primer lote E-05 de fase 1
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · S-0260–S-0262 · [Programa, exportaciones, decisiones y regla de parada](replicacion/fase-1-roles/README.md). Se cribaron 100 registros de OpenAlex y 100 de Crossref por separado. OpenAlex tuvo 22 pertinentes y devolvió HTTP 401 al seguir el cursor sin clave; Crossref tuvo 7 pertinentes, por lo que se detuvo conforme a E-05. Cuatro DOI compartidos; no se modificó el piloto ni se consultó Scopus. Dos reproducciones locales con las entradas archivadas coincidieron byte a byte.
+
+## 2026-12-16 · PR-13: contexto de roles
+
+[#133](https://github.com/xiidigital/PartyRole-Spec/issues/133) · S-0263–S-0265 · [Pasajes y control](../02-bibliografia/roles-contexto-fase-1.md). Textos de Boella/van der Torre y Henriksson et al. leídos de forma dirigida; Plate limitado a resumen y notas editoriales. Se mantuvieron separados tipo elegible, asignación, facultad, ejercicio y posición relacional. Ocho filas sintéticas, cinco controles y dos salidas byte a byte idénticas. No se agregó ningún PDF ni se modificó el cribado histórico.
+
+
+## 2026-12-16 · Continuación OpenAlex de PR-12 bajo E-05
+
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · S-0266 · [PR #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) · [consulta, cursor, exportación y decisiones por título](replicacion/fase-1-roles/README.md). Se verificó OPENALEX_API_KEY solo por presencia no vacía y se usó en `Authorization` (sin guardar el valor). El cursor de la página 1 respondió HTTP 200: 100/100, total declarado 270 sin cambio. El borde previo W7222372351 antecede a W4414000528; no se repiten IDs ni DOI con las páginas previas. Cribado manual: 0 pertinentes, 10 dudosos y 90 ajenos; E-05 detuvo la consulta por rendimiento, tras 200 de 270 declarados. No se agotó el corpus ni se repitió Crossref. La réplica local por ID estable coincidió byte a byte.
+
+```mermaid
+flowchart LR
+  C[Cursor original] --> A[Authorization; HTTP 200]
+  A --> P[100 títulos; 0 pertinentes]
+  P --> E[Parada E-05]
+  E --> L[200/270 recuperados; 70 no recorridos]
+```
+
+Siguiente bloque: contrastar compromisos entre partes en la fuente primaria DOI 10.3233/apo-2007-043; sin tocar #3, #8 ni #29.
+
+
+## 2026-12-16 · PR-14: compromisos sociales y roles de comunicación
+
+[#135](https://github.com/xiidigital/PartyRole-Spec/issues/135) · [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137), apilado sobre [PR #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · SRC-0175/S-0267 · [ficha y contraste](../02-bibliografia/compromisos-sociales-agentes.md) · [control estructural reproducible](replicacion/pr-14-compromisos/README.md). Crossref respondió HTTP 200 con metadatos DOI 10.3233/apo-2007-043; la ruta editorial consultada devolvió HTTP 403; la copia de autor respondió HTTP 200, 43 páginas, SHA-256 registrado. Su encabezado difiere de los metadatos de la publicación y conserva derechos reservados; no se afirma versión final ni licencia abierta. Lectura dirigida de §§2.1, 4–6. Se distinguen compromiso dirigido debtor–creditor, agente y rol de comunicación situado en sesión. El control estructural conserva dirección y estados del ejemplo de solicitud, rechazo y propuesta recíproca; no ejecuta Role-SL. No se tocaron los alcances de #3, #8 o #29.
+
+```mermaid
+flowchart LR
+  P[Agentes participantes] --> R[Instancias de rol por sesión]
+  R --> C[Compromisos dirigidos]
+  C --> D[Debtor y creditor preservados]
+  C -. no demuestra .-> A[Autoridad organizativa]
+```
