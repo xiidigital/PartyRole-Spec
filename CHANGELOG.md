@@ -10,6 +10,8 @@ La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec
 
 La lectura dirigida de [PR-14 · #135](https://github.com/xiidigital/PartyRole-Spec/issues/135), publicada en [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137) vinculó compromisos sociales dirigidos entre agentes con instancias de rol por sesión en SRC-0175. El control estructural preserva debtor, creditor y los límites de la fuente; no generaliza a autoridad organizativa ni representa una validación de Role-SL.
 
+Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex, contraste DOI de compromisos y cruce S-0268. Excluye el material dependiente de PR-13, SRC-0172/0173 y todos los PDF. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin quitar solapamientos. S-0269/#140 queda separado por su P1 de revisión abierto.
+
 ## 2026-12-15
 
 Se delimitó [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) como evaluación separada y condicionada de la necesidad de una especificación abierta y de eventuales vías institucionales. La documentación fija una hipótesis falsable, un resultado negativo admisible y puertas de decisión; no afirma un vacío ni idoneidad de CNCF. No modifica RQ-01–RQ-09, el piloto, E-05/E-06 ni PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.

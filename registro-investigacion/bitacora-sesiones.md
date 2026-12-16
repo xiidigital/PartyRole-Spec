@@ -464,3 +464,23 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 ## 2026-12-16 · PR-12: primer lote E-05 de fase 1
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · S-0260–S-0262 · [Programa, exportaciones, decisiones y regla de parada](replicacion/fase-1-roles/README.md). Se cribaron 100 registros de OpenAlex y 100 de Crossref por separado. OpenAlex tuvo 22 pertinentes y devolvió HTTP 401 al seguir el cursor sin clave; Crossref tuvo 7 pertinentes, por lo que se detuvo conforme a E-05. Cuatro DOI compartidos; no se modificó el piloto ni se consultó Scopus. Dos reproducciones locales con las entradas archivadas coincidieron byte a byte.
+
+## 2026-12-16 · Ruta independiente de fase 1 desde main
+
+[#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR-12/#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR-14/#135](https://github.com/xiidigital/PartyRole-Spec/issues/135) · revisión de [#141](https://github.com/xiidigital/PartyRole-Spec/pull/141), [#139](https://github.com/xiidigital/PartyRole-Spec/pull/139), [#138](https://github.com/xiidigital/PartyRole-Spec/pull/138) y [#140](https://github.com/xiidigital/PartyRole-Spec/pull/140). En una rama nueva desde `main` (`7486060f`), se reprodujeron solo OpenAlex p. 2 (#136), el contraste de compromisos dirigido al DOI 10.3233/apo-2007-043 (#137) y el cruce DOI S-0268. Los insumos de S-0268 son las 33 filas dudosas de la página 1 ya integrada en #132; conserva ID de obra, DOI, fuente y decisión, y no depende de PR-13. PR-14 se desacopló quitando la referencia documental a #133; se mantuvo la lectura de la fuente DOI y se retiró su PDF del árbol. No se incorporaron SRC-0172/0173, sus citas ni resultados derivados.
+
+La revisión de commits de #140 muestra S-0269 como cambio separado sobre S-0268. Sin embargo, su P1 de recuentos sigue abierto; el bloque corregido no se traslada a la ruta alternativa ni se usa esta separación para eludir esa revisión. La página de título E-05 no se reanudó: permanecen 200/270 registros declarados, parada por página completa con 0/100 pertinentes, y la cola no está agotada. No se repitió Crossref ni se consultó Scopus.
+
+```mermaid
+flowchart LR
+  M[main: #132] --> P2[#136 · página 2 E-05]
+  P2 --> C[#137 · compromisos, DOI 10.3233/apo-2007-043]
+  M --> D[#138 · S-0268, cruce DOI p. 1]
+  C --> ALT[Ruta alternativa sin PR-13 ni PDF]
+  D --> ALT
+  R[#139 · cadena original con PR-13] --> Q[#138]
+  Q --> H[#140 · S-0269]
+  H -. P1 abierto; conservar en la cadena .-> STOP[No trasladado]
+```
+
+La rama alternativa requiere revisión y no debe integrarse junto con #139/#138 si eso duplica los mismos cambios. Después de decidir qué ruta llega a `main`, comparar #139 archivo por archivo y consolidar solo su contenido no duplicado; mantener #138/#140 como revisiones separadas hasta resolver sus dependencias, sin fusión aquí. P1 de archivo durable de SRC-0172/0173 y P1 de recuentos de #140 siguen abiertos.
