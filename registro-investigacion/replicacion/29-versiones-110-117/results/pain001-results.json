@@ -1,0 +1,235 @@
+{
+  "kind": "synthetic_local_reconstruction_not_historical_reproduction",
+  "environment": {
+    "python": "3.12.14",
+    "lxml": "6.1.1",
+    "libxml2": [
+      2,
+      14,
+      6
+    ]
+  },
+  "parser": {
+    "resolve_entities": false,
+    "no_network": true,
+    "load_dtd": false
+  },
+  "schemas": {
+    "11": {
+      "path": "ref/src/ISO_20022/pain.001.001.11.xsd",
+      "sha256": "136a8a76e4cc4c94bb9f12057232268d50cf09feca8351eea383a3b29604aed2",
+      "target_namespace": "urn:iso:std:iso:20022:tech:xsd:pain.001.001.11",
+      "compiled": true,
+      "includes_imports_redefines": 0
+    },
+    "12": {
+      "path": "ref/src/ISO_20022/archive_payments_initiation_14_5562feaf0d/pain.001.001.12.xsd",
+      "sha256": "7b045a27ad631255e5b5c9235046363a24792ecad774b3a18270da86ad6d8b2c",
+      "target_namespace": "urn:iso:std:iso:20022:tech:xsd:pain.001.001.12",
+      "compiled": true,
+      "includes_imports_redefines": 0
+    }
+  },
+  "fixtures": {
+    "11": {
+      "path": "registro-investigacion/replicacion/29-versiones-110-117/fixtures/pain001_v11.xml",
+      "sha256": "5f17517810ea8559ebaf476e9ea2554c817b79b232781aea3164b49786e15e9b"
+    },
+    "12": {
+      "path": "registro-investigacion/replicacion/29-versiones-110-117/fixtures/pain001_v12.xml",
+      "sha256": "3705c0c647e75c9191e84e914647b30c2202efea3192c184848ebc8bd3c97228"
+    }
+  },
+  "structural_cardinalities_checked": {
+    "11": {
+      "GroupHeader95": {
+        "MsgId": "1..1",
+        "CreDtTm": "1..1",
+        "Authstn": "0..2",
+        "NbOfTxs": "1..1",
+        "CtrlSum": "0..1",
+        "InitgPty": "1..1",
+        "FwdgAgt": "0..1",
+        "InitnSrc": "0..1"
+      },
+      "PaymentInstruction40": {
+        "PmtInfId": "1..1",
+        "PmtMtd": "1..1",
+        "ReqdAdvcTp": "0..1",
+        "BtchBookg": "0..1",
+        "NbOfTxs": "0..1",
+        "CtrlSum": "0..1",
+        "PmtTpInf": "0..1",
+        "ReqdExctnDt": "1..1",
+        "PoolgAdjstmntDt": "0..1",
+        "Dbtr": "1..1",
+        "DbtrAcct": "1..1",
+        "DbtrAgt": "1..1",
+        "DbtrAgtAcct": "0..1",
+        "InstrForDbtrAgt": "0..1",
+        "UltmtDbtr": "0..1",
+        "ChrgBr": "0..1",
+        "ChrgsAcct": "0..1",
+        "ChrgsAcctAgt": "0..1",
+        "CdtTrfTxInf": "1..unbounded"
+      },
+      "CreditTransferTransaction54": {
+        "PmtId": "1..1",
+        "PmtTpInf": "0..1",
+        "Amt": "1..1",
+        "XchgRateInf": "0..1",
+        "ChrgBr": "0..1",
+        "MndtRltdInf": "0..1",
+        "ChqInstr": "0..1",
+        "UltmtDbtr": "0..1",
+        "IntrmyAgt1": "0..1",
+        "IntrmyAgt1Acct": "0..1",
+        "IntrmyAgt2": "0..1",
+        "IntrmyAgt2Acct": "0..1",
+        "IntrmyAgt3": "0..1",
+        "IntrmyAgt3Acct": "0..1",
+        "CdtrAgt": "0..1",
+        "CdtrAgtAcct": "0..1",
+        "Cdtr": "0..1",
+        "CdtrAcct": "0..1",
+        "UltmtCdtr": "0..1",
+        "InstrForCdtrAgt": "0..unbounded",
+        "InstrForDbtrAgt": "0..1",
+        "Purp": "0..1",
+        "RgltryRptg": "0..10",
+        "Tax": "0..1",
+        "RltdRmtInf": "0..10",
+        "RmtInf": "0..1",
+        "SplmtryData": "0..unbounded"
+      }
+    },
+    "12": {
+      "GroupHeader114": {
+        "MsgId": "1..1",
+        "CreDtTm": "1..1",
+        "Authstn": "0..2",
+        "NbOfTxs": "1..1",
+        "CtrlSum": "0..1",
+        "InitgPty": "1..1",
+        "FwdgAgt": "0..1",
+        "InitnSrc": "0..1"
+      },
+      "PaymentInstruction44": {
+        "PmtInfId": "1..1",
+        "PmtMtd": "1..1",
+        "ReqdAdvcTp": "0..1",
+        "BtchBookg": "0..1",
+        "NbOfTxs": "0..1",
+        "CtrlSum": "0..1",
+        "PmtTpInf": "0..1",
+        "ReqdExctnDt": "1..1",
+        "PoolgAdjstmntDt": "0..1",
+        "Dbtr": "1..1",
+        "DbtrAcct": "1..1",
+        "DbtrAgt": "1..1",
+        "DbtrAgtAcct": "0..1",
+        "InstrForDbtrAgt": "0..1",
+        "UltmtDbtr": "0..1",
+        "ChrgBr": "0..1",
+        "ChrgsAcct": "0..1",
+        "ChrgsAcctAgt": "0..1",
+        "CdtTrfTxInf": "1..unbounded"
+      },
+      "CreditTransferTransaction61": {
+        "PmtId": "1..1",
+        "PmtTpInf": "0..1",
+        "Amt": "1..1",
+        "XchgRateInf": "0..1",
+        "ChrgBr": "0..1",
+        "MndtRltdInf": "0..1",
+        "ChqInstr": "0..1",
+        "UltmtDbtr": "0..1",
+        "IntrmyAgt1": "0..1",
+        "IntrmyAgt1Acct": "0..1",
+        "IntrmyAgt2": "0..1",
+        "IntrmyAgt2Acct": "0..1",
+        "IntrmyAgt3": "0..1",
+        "IntrmyAgt3Acct": "0..1",
+        "CdtrAgt": "0..1",
+        "CdtrAgtAcct": "0..1",
+        "Cdtr": "0..1",
+        "CdtrAcct": "0..1",
+        "UltmtCdtr": "0..1",
+        "InstrForCdtrAgt": "0..unbounded",
+        "InstrForDbtrAgt": "0..1",
+        "Purp": "0..1",
+        "RgltryRptg": "0..10",
+        "Tax": "0..1",
+        "RltdRmtInf": "0..10",
+        "RmtInf": "0..1",
+        "SplmtryData": "0..unbounded"
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "v11_native_positive",
+      "schema": "11",
+      "expected_valid": true,
+      "observed_valid": true,
+      "pass": true,
+      "operation": "fixture .11 sin mutación",
+      "errors": []
+    },
+    {
+      "case": "v12_native_positive",
+      "schema": "12",
+      "expected_valid": true,
+      "observed_valid": true,
+      "pass": true,
+      "operation": "fixture .12 sin mutación",
+      "errors": []
+    },
+    {
+      "case": "v12_on_v11_negative",
+      "schema": "11",
+      "expected_valid": false,
+      "observed_valid": false,
+      "pass": true,
+      "operation": "misma instancia .12 contrastada contra namespace/XSD .11",
+      "errors": [
+        "Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}Document': No matching global declaration available for the validation root."
+      ]
+    },
+    {
+      "case": "v11_on_v12_negative",
+      "schema": "12",
+      "expected_valid": false,
+      "observed_valid": false,
+      "pass": true,
+      "operation": "misma instancia .11 contrastada contra namespace/XSD .12",
+      "errors": [
+        "Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.11}Document': No matching global declaration available for the validation root."
+      ]
+    },
+    {
+      "case": "v12_missing_initiator_negative",
+      "schema": "12",
+      "expected_valid": false,
+      "observed_valid": false,
+      "pass": true,
+      "operation": "mutación única: quitar GrpHdr/InitgPty",
+      "errors": [
+        "Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}GrpHdr': Missing child element(s). Expected is one of ( {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}CtrlSum, {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}InitgPty )."
+      ]
+    },
+    {
+      "case": "v12_missing_debtor_negative",
+      "schema": "12",
+      "expected_valid": false,
+      "observed_valid": false,
+      "pass": true,
+      "operation": "mutación única: quitar PmtInf/Dbtr",
+      "errors": [
+        "Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}DbtrAcct': This element is not expected. Expected is one of ( {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}PoolgAdjstmntDt, {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}Dbtr )."
+      ]
+    }
+  ],
+  "all_expected_outcomes_matched": true,
+  "exit_status": 0
+}

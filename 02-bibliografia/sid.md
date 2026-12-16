@@ -19,4 +19,20 @@ Cotejo estático del contenido público indexado de TM Forum el 13 de diciembre 
 - [SRC-0028 · GB922-16](https://www.tmforum.org/resources/reference/information-framework-sid-excel-format-v26-0-gb922/), descripción y General Information. La referencia figura como versión 26.0.0, publicada el 2 de junio de 2026, pero se describe como anexo de Release 25.5. Es un informe de referencia. El acceso directo devolvió 403 al establecer la conexión. No se obtuvo el libro ni se determinó si la diferencia obedece a texto heredado o al modelo de origen.
 - La [página de PartyRole en master](https://datamodel.tmforum.org/en/master/EngagedParty/PartyRole/) y los [contratos TMF632 y TMF669](asignaciones.md#contratos-fijados) carecen en este cotejo de una correspondencia demostrada con esas dos entregas de SID. No se trasladan sus campos al modelo.
 
-**Prueba pendiente.** Para adjudicar una regla a 25.5 o 26.0 hace falta una exportación autorizada o un informe de conformidad que identifique la versión del modelo fuente y muestre PartyRole, sus bases, identificadores, restricciones temporales y estados. Para resolver la discrepancia del informe hace falta además la identificación de origen dentro de GB922-16 o una aclaración oficial. No se encontró un pasaje público de esas ediciones que dirima la renovación.
+**Corte histórico (13 de diciembre de 2026).** La falta de exportaciones verificables de 25.5 y 26.0 era el estado en esa fecha. La evidencia posterior de v26.0.0 y el retiro de la solicitud v25.5.0 se registran abajo; no se conserva aquella frase como pendiente vigente.
+
+<a id="sid-v26-0"></a>
+
+## Cotejo de GB922-72 v26.0.0
+
+La exportación XMI GB922-72 v26.0.0 fue recibida, leída y cotejada según [#115, comentario de cierre](https://github.com/xiidigital/PartyRole-Spec/issues/115#issuecomment-7754170296) y su [registro de lectura](https://github.com/xiidigital/PartyRole-Spec/issues/115#issuecomment-7753780516). El paquete reproducible de conciliación está fijado en el [commit `1e1ee5d`](https://github.com/xiidigital/PartyRole-Spec/tree/1e1ee5d6aaa51d62b2a4030c42f1db1dbc80f7af/registro-investigacion/replicacion/29-versiones-110-117), con resultados y alcance en el [README por solicitud](../registro-investigacion/replicacion/29-versiones-110-117/README.md#resultado-por-solicitud).
+
+En el XMI v26.0.0, `PartyRole` (`EAID_8443FBED_7972_4402_A242_59B4C5B541A7`) especializa `Entity` y declara `status` y `validFor`, ambos `1..1`. En `HasPartyRoles`, la multiplicidad es `PartyRole → Party 0..1` y `Party → PartyRole 0..*`. La lectura corresponde a una edición identificada; no demuestra persistencia de servicio, una clave global, historial ni continuidad entre publicaciones. La clase aparece como `Team Approved`; este estado del artefacto no debe confundirse con el estado Production atribuido al conjunto v26.0.
+
+La solicitud de cotejar GB922-72 v25.5.0 se retiró y #114 se cerró como no planificado ([comentario de cierre](https://github.com/xiidigital/PartyRole-Spec/issues/114#issuecomment-7753798278)). Esa edición no fue leída ni comparada longitudinalmente con v26.0.0. El paquete #124 conserva esta delimitación y no reabre #114.
+
+### Separación de evidencias ISO 20022
+
+El MDR aprobado Payments Initiation 2023–2024 y el XSD usado para su cotejo corresponden a `pain.001.001.12`; los localizadores de sus roles y la prueba 6/6 están en la [sección específica del paquete](../registro-investigacion/replicacion/29-versiones-110-117/README.md#iso-20022-pain001). El XSD `pain.001.001.11` fue verificado por separado en #112. No se atribuyen al mensaje `.11` las definiciones del MDR `.12` ni se presenta su XSD como sustituto del MDR aprobado.
+
+Open-edi continúa sin cláusulas normativas legibles en este cotejo (#110). Para EPCIS, se mantiene separada la línea base de XSD documentada en #116 de la huella previamente informada para #104; el SHACL original de #117 falló al cargar las formas y no produjo una evaluación de instancias. El [README de conciliación](../registro-investigacion/replicacion/29-versiones-110-117/README.md#resultado-por-solicitud) conserva ambos límites.

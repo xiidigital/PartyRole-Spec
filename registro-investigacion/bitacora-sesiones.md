@@ -31,7 +31,7 @@ flowchart LR
 
 ## 2026-12-12 — Convenciones de idioma y atribución
 
-- **Trabajo realizado:** se tradujeron al español los títulos y encabezados documentales; se creó una regla lingüística permanente en `AGENTS.md` y `README.md`; se aclaró que toda acción remota debe quedar bajo la cuenta del usuario.
+- **Trabajo realizado:** se tradujeron al español los títulos y encabezados documentales; se documentó la convención lingüística vigente junto con la atribución de toda acción remota a la cuenta del usuario.
 - **Decisión:** mantener en inglés solo nombres propios, títulos originales de publicaciones, términos técnicos necesarios, identificadores y nomenclatura de implementación internacional.
 - **Pendiente:** revisar nombres de archivo/rutas solo si el usuario también desea traducirlos; por ahora se mantienen como identificadores de organización ya existentes.
 
@@ -52,7 +52,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 
 ## 2026-12-12 — Convención de nombres canónicos
 
-- **Trabajo realizado:** se renombraron los documentos principales a `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`; se actualizaron sus referencias y se precisó en `AGENTS.md` que la convención afecta los nombres de archivo, no el idioma del contenido.
+- **Trabajo realizado:** se renombraron los documentos principales a `README.md`, `STATUS.md`, `ROADMAP.md` y `CHANGELOG.md`; se actualizaron sus referencias y se precisó la convención de nombres de archivo, separándola del idioma del contenido.
 - **Decisión:** esos nombres se mantienen en inglés por convención del repositorio. La documentación continúa en español.
 - **Seguimiento:** PR-09 quedó registrado en el índice; el issue remoto está pendiente de apertura.
 
@@ -96,7 +96,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 
 ## 2026-12-12 — PR-09
 
-[Incidencia #14](https://github.com/xiidigital/PartyRole-Spec/issues/14). La revisión confirmó los nombres canónicos en Git, la distinción editorial en AGENTS.md y los destinos locales de los enlaces Markdown. Las rutas existentes se conservaron.
+[Incidencia #14](https://github.com/xiidigital/PartyRole-Spec/issues/14). La revisión confirmó los nombres canónicos en Git, la distinción editorial vigente y los destinos locales de los enlaces Markdown. Las rutas existentes se conservaron.
 
 ## 2026-12-12 — Trazabilidad editorial
 
@@ -412,4 +412,19 @@ flowchart LR
   P[Bytes del ZIP con SHA verificado] --> X[XSLT EN 16931]
   X --> R[27 casos; 26 SVRL]
   X -. HTTP 403 .-> N[XSD UBL 2.1 pendiente]
+```
+
+
+## 2026-12-16 · Conciliación de versiones SID e ISO 20022 (#124)
+
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [#124](https://github.com/xiidigital/PartyRole-Spec/pull/124) · [Resultado por solicitud y paquete reproducible](../registro-investigacion/replicacion/29-versiones-110-117/README.md#resultado-por-solicitud) · [Cotejo SID v26.0.0](../02-bibliografia/sid.md#sid-v26-0). GB922-72 v26.0.0 quedó leído y cotejado en #115; 25.5.0 se retiró en #114 sin lectura ni comparación longitudinal. En ISO 20022, el MDR aprobado y XSD .12 se refieren a `pain.001.001.12`; el XSD .11 de #112 permanece como evidencia estructural separada. El texto normativo de Open-edi sigue sin verificarse. En EPCIS, #116 conserva la discrepancia de huella y #117 el error de carga SHACL; no se informan conformidad ni cierre de esas solicitudes.
+
+```mermaid
+flowchart LR
+  SID26["SID GB922-72 v26.0.0 leído: #115"] --> SID1["evidencia de una edición"]
+  SID25["SID v25.5.0 retirada sin cotejo: #114"] --> NO["sin comparación longitudinal"]
+  MDR["MDR aprobado + XSD pain.001.001.12"] --> V12["alcance .12"]
+  X11["XSD pain.001.001.11"] --> V11["evidencia estructural separada"]
+  O["Open-edi: cláusulas no verificadas"] --> P["pendiente documental #110"]
+  S["SHACL EPCIS original"] --> E["error de carga; sin evaluación"]
 ```
