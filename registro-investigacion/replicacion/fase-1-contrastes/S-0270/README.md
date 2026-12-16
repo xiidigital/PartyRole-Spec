@@ -6,9 +6,9 @@
 
 ## Resultado dirigido
 
-La fuente primaria define los roles sociales en términos de posición/categoría reconocida y expectativas de ego/alter; separa esa noción de la concepción que el actor tiene de su posición y de las expectativas ajenas. Su codificación observa instrumentos, metas y otros significativos en documentos, y estudia cambios por rol y en la composición/j jerarquía del conjunto de roles. La fuente no presenta un esquema de asignaciones Party–Role ni prueba que una concepción declarada corresponda al ejercicio efectivo.
+La fuente primaria define los roles sociales en términos de posición/categoría reconocida y expectativas de ego/alter; separa esa noción de la concepción que el actor tiene de su posición y de las expectativas ajenas. Su codificación observa instrumentos, metas y otros significativos en documentos, y estudia cambios por rol y en la composición y jerarquía del conjunto de roles. La fuente no presenta un esquema de asignaciones Party–Role ni prueba que una concepción declarada corresponda al ejercicio efectivo.
 
-El caso empírico es la UE ante el conflicto Rusia–Ucrania. El artículo informa 15 conclusiones del Consejo Europeo y 235 comunicados de la Comisión Europea entre 2015-02-15 y 2023-07-31. Clasifica algunos roles como ajustados, adaptados, innovados o abandonados (SRC-0178, pp. 5, 8–11, 16–20). Los autores dejan abierta la traducción de concepción a enactment y el análisis de contestación por miembros de la UE (p. 20).
+El caso empírico es la UE ante el conflicto Rusia–Ucrania. El artículo informa 15 conclusiones del Consejo Europeo y 235 comunicados de la Comisión Europea entre 2015-02-15 y 2023-07-31 (resumen, p. 4; método, pp. 9–10). Clasifica algunos roles como ajustados, adaptados, innovados o abandonados (SRC-0178, pp. 8–18). Los autores dejan abierta la traducción de concepción a enactment y el análisis de contestación por miembros de la UE (p. 20).
 
 **Interpretación para el proyecto.** El contraste apoya mantener separadas las descripciones de una expectativa/concepción y la evidencia de ejercicio, y recuerda que una entidad colectiva puede ser actor analítico. No permite inferir identidad, autorización, temporalidad, cardinalidad o autoridad de una relación Party–Role. Queda fuera de #29, que conserva su alcance; tampoco reinicia la búsqueda E-05.
 
@@ -20,10 +20,10 @@ El control reproducible compara categorías y cifras declaradas por el texto, si
 |---|---|---|
 | Definición social de rol y concepción | pp. 6–7 | Posición/categoría y expectativas; percepción del actor y expectativas ajenas |
 | Variables de codificación | pp. 10–11 | Instrumentos/estrategias, metas y otros significativos |
-| Corpus y periodo | p. 5; pp. 10–11 | 15 conclusiones; 235 comunicados; 2015-02-15–2023-07-31 |
+| Corpus y periodo | p. 4; pp. 9–10 | 15 conclusiones; 235 comunicados; 2015-02-15–2023-07-31 |
 | Resultados de cambio | pp. 11–18 | 3 ajustes; 4 adaptaciones; 2 innovaciones; mediador abandonado |
 | Concepción no equivale a ejercicio observado | p. 20 | Los autores proponen estudiar esa traducción en investigación futura |
-| Discrepancia terminológica | pp. 9, 20 | Tabla/resultados: adjustment; primera frase de conclusión: transformation |
+| Discrepancia terminológica | pp. 8, 17 | Tabla/resultados: adjustment; primera frase de conclusión: transformation |
 
 El conteo 3/4/2 aquí resume las listas categóricas de los autores; no es una nueva codificación independiente. La etiqueta “innovaciones” cubre protector y proveedor de seguridad militar.
 

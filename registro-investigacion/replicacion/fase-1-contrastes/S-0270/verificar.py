@@ -18,6 +18,7 @@ def main():
     assert "15 conclusiones" in text and "235 comunicados" in text
     assert "2015-02-15–2023-07-31" in text
     assert "adjustment" in text and "transformation" in text
+    assert "p. 4; pp. 9–10" in text and "pp. 8, 17" in text
     assert "no mide directamente" in text
     print(f"OK: SHA-256 {digest}; 6 controles de contenido/procedencia")
 
