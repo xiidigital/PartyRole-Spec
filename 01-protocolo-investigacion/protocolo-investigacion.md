@@ -54,11 +54,11 @@ Conservar consultas, fechas, filtros, decisiones, razones, versiones y acceso. T
 
 ### Línea complementaria de evaluación institucional
 
-La [enmienda E07 · PR-11/#119](enmiendas.md#e07-evaluacion-especificacion-abierta) delimita una evaluación exploratoria separada. Sus escenarios y documentos técnicos/institucionales oficiales no se incorporan al piloto académico ni modifican RQ01–RQ09, E05/E06, los criterios de selección o el alcance de PR-10 · #29. La posible necesidad de una especificación se evalúa antes que cualquier vía institucional; un resultado negativo es válido. Los requisitos actuales de una fundación se informan solo después de cotejar fuentes oficiales identificables y fechadas.
+La [enmienda E-07 · PR-11/#119](enmiendas.md#e-07-evaluacion-especificacion-abierta) delimita una evaluación exploratoria separada. Sus escenarios y documentos técnicos/institucionales oficiales no se incorporan al piloto académico ni modifican RQ-01–RQ-09, E-05/E-06, los criterios de selección o el alcance de PR-10 · #29. La posible necesidad de una especificación se evalúa antes que cualquier vía institucional; un resultado negativo es válido. Los requisitos actuales de una fundación se informan solo después de cotejar fuentes oficiales identificables y fechadas.
 
 ```mermaid
 flowchart LR
-  RQ[RQ01–RQ09 y corpus vigente] --> M[Trabajo metodológico existente]
+  RQ[RQ-01–RQ-09 y corpus vigente] --> M[Trabajo metodológico existente]
   X[PR-11/#119, línea separada] --> G{¿Brecha sustentada?}
   G -->|No| Z[Sin nueva especificación]
   G -->|Sí| I[Comparación institucional posterior]
@@ -66,11 +66,11 @@ flowchart LR
 
 ## Plan de ejecución
 
-El mapeo responde a RQ01 y separa la distribución de contribuciones de la evaluación de sus argumentos. El [balance del piloto](../registro-investigacion/balance-piloto.md#cotejo-de-guías-src-0004-y-src-0005-2026-12-12) delimita la lectura reportada de las dos guías. La [propuesta E06](enmiendas.md#e06--cotejo-con-las-guías-sms-y-ajustes-previos-a-la-ampliación-del-cribado) queda pendiente de ratificación. Para la recuperación sigue vigente E05. Los límites, rutas y reglas siguientes son decisiones del proyecto.
+El mapeo responde a RQ-01 y separa la distribución de contribuciones de la evaluación de sus argumentos. El [balance del piloto](../registro-investigacion/balance-piloto.md#cotejo-de-guías-src-0004-y-src-0005-2026-12-12) delimita la lectura reportada de las dos guías. La [propuesta E-06](enmiendas.md#e-06--cotejo-con-las-guías-sms-y-ajustes-previos-a-la-ampliación-del-cribado) queda pendiente de ratificación. Para la recuperación sigue vigente E-05. Los límites, rutas y reglas siguientes son decisiones del proyecto.
 
 ### Recuperación
 
-La recuperación siguiente rige para la fase 1 según la enmienda E05 (2026-12-12), formulada tras ejecutar el piloto literal de la primera consulta de roles (S-0016 y S-0017, con precisión por título de 36 % en OpenAlex y 0 % en Crossref). El piloto ya ejecutado no se reclasifica.
+La recuperación siguiente rige para la fase 1 según la enmienda E-05 (2026-12-12), formulada tras ejecutar el piloto literal de la primera consulta de roles (S-0016 y S-0017, con precisión por título de 36 % en OpenAlex y 0 % en Crossref). El piloto ya ejecutado no se reclasifica.
 
 En OpenAlex (/works) ejecutar por separado cada cadena del cuadro restringida a título y resumen, con el filtro `title_and_abstract.search` en vez del parámetro `search` sobre texto completo; la frase entrecomillada se conserva como frase dentro de ese campo. Usar `filter=to_publication_date:2026-12-12`, `per_page=100` y `cursor=*`. En Crossref (/works) no usar `query.bibliographic`, que no impone frase ni términos: usar `query.title` con los términos de la cadena y `query.container-title` solo cuando se busque una sede concreta, con `filter=until-pub-date:2026-12-12`, `rows=100` y cursor inicial `*`; Crossref actúa como contraste de cobertura por título, no como réplica de la consulta de OpenAlex, y ambas procedencias se conservan separadas.
 
@@ -105,4 +105,4 @@ La [enmienda del instrumento](enmiendas.md#instrumento-de-selección) registra e
 
 Para cada texto elegible revisar referencias y citas entrantes en OpenAlex mediante el filtro `cites` con su ID y el mismo corte. Registrar pares origen–destino y dirección. Repetir sobre incorporaciones hasta una ronda completa sin nuevas obras elegibles. Si faltan índices o textos, informar cobertura parcial y pendientes por separado. Conciliar recuperados con duplicados y registros únicos, y estos con excluidos por etapa, pendientes e incluidos.
 
-Extraer de cada propuesta con definición o restricción explícita un pasaje localizado por concepto y sus excepciones. Para RQ02 exigir vínculo documental para atribuir influencia. Para RQ03–RQ06 comparar por propósito y unidad de análisis, justificando cada celda con la ficha y registrando contraejemplos. Una inferencia exige premisas enumeradas. Reservar «ausente» para límites demostrados. Para RQ07–RQ08 revisar si un vacío persiste al incorporar fuentes de menor transparencia y variantes históricas. Si la conclusión cambia, comunicar ambas lecturas. Cerrar el mapa solo al conciliar recuentos y documentar la cobertura de cada línea.
+Extraer de cada propuesta con definición o restricción explícita un pasaje localizado por concepto y sus excepciones. Para RQ-02 exigir vínculo documental para atribuir influencia. Para RQ-03–RQ-06 comparar por propósito y unidad de análisis, justificando cada celda con la ficha y registrando contraejemplos. Una inferencia exige premisas enumeradas. Reservar «ausente» para límites demostrados. Para RQ-07–RQ-08 revisar si un vacío persiste al incorporar fuentes de menor transparencia y variantes históricas. Si la conclusión cambia, comunicar ambas lecturas. Cerrar el mapa solo al conciliar recuentos y documentar la cobertura de cada línea.

@@ -4,7 +4,7 @@
 
 ## Evidencia por nivel
 
-Consulta dirigida del 2026-12-13 para RQ03–RQ06. Se mantiene el directorio histórico D.00A del mapa. Las reglas GS1 posteriores se usan como contraste independiente. No se presupone que las incorporara aquel directorio.
+Consulta dirigida del 2026-12-13 para RQ-03–RQ-06. Se mantiene el directorio histórico D.00A del mapa. Las reglas GS1 posteriores se usan como contraste independiente. No se presupone que las incorporara aquel directorio.
 
 | Fuente oficial y localizador | Qué permite distinguir | Límite |
 |---|---|---|

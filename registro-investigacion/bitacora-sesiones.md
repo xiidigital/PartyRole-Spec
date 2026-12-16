@@ -2,7 +2,7 @@
 
 ## 2026-12-15 — PR-11: alcance separado para la evaluación de especificación abierta
 
-[PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) y [reclamo de coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7752125322). Se delimitó una hipótesis falsable y una secuencia con puertas de evidencia: primero contrastar si estándares existentes preservan las distinciones en escenarios federados; solo si persiste una brecha transversal, comparar vías institucionales mediante fuentes oficiales fechadas. Se registró un resultado negativo válido y se dejó explícito que aún no se ha realizado ninguno de esos contrastes. La enmienda E07 mantiene esta línea separada de RQ01–RQ09, del piloto y de PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.
+[PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) y [reclamo de coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7752125322). Se delimitó una hipótesis falsable y una secuencia con puertas de evidencia: primero contrastar si estándares existentes preservan las distinciones en escenarios federados; solo si persiste una brecha transversal, comparar vías institucionales mediante fuentes oficiales fechadas. Se registró un resultado negativo válido y se dejó explícito que aún no se ha realizado ninguno de esos contrastes. La enmienda E-07 mantiene esta línea separada de RQ-01–RQ-09, del piloto y de PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.
 
 ```mermaid
 flowchart LR
@@ -92,7 +92,7 @@ La recuperación histórica incorporó conversaciones de marzo–mayo, julio y n
 
 ## 2026-12-12 — Control del piloto
 
-[PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2). Se normalizaron las comillas CSV de S-0001 y S-0002 y se verificaron las consultas literales. Se corrigió la procedencia de SRC-0009 en E04. El [balance](balance-piloto.md) concilia diez fuentes. S-0012 a S-0015 documentan el rechazo del proxy antes de alcanzar los índices.
+[PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2). Se normalizaron las comillas CSV de S-0001 y S-0002 y se verificaron las consultas literales. Se corrigió la procedencia de SRC-0009 en E-04. El [balance](balance-piloto.md) concilia diez fuentes. S-0012 a S-0015 documentan el rechazo del proxy antes de alcanzar los índices.
 
 ## 2026-12-12 — PR-09
 
@@ -122,13 +122,13 @@ El [registro por fecha y afirmación](../00-proyecto/discusiones-previas.md#cote
 
 La [cronología de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-marzo-mayo) fecha las opciones de diseño y delimita qué atribuciones siguen pendientes. Se propone consolidar el registro de los pasajes disponibles. El cotejo de las discrepancias restantes continúa en [PR-01 · #4](https://github.com/xiidigital/PartyRole-Spec/issues/4).
 
-## 2026-12-12 — Piloto literal de índices y enmienda E05 (PR-02)
+## 2026-12-12 — Piloto literal de índices y enmienda E-05 (PR-02)
 
-[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). A las 19:56, hora de México, OpenAlex y Crossref respondieron a la consulta literal tras los HTTP 403 de S-0005, S-0006 y S-0012 a S-0015. A las 20:34 se descargó la primera página completa de cada índice (S-0016: 100 de 31 552 declarados; S-0017: 100 de 3 501 970 declarados), con parámetro de selección de campos declarado como desviación instrumental. Precisión por título: OpenAlex 36 % (70 %, 55 % y 14 % por tramo); Crossref 0 %, sin solape de DOI entre ambas páginas. Decisiones de primera etapa de los diez primeros de OpenAlex en `piloto.csv`: 8 pases, 1 exclusión E1 y 1 duplicado de SRC-0002. Con esa evidencia se formuló la enmienda E05 de recuperación para la fase 1 y la convención de registrar en hora de México. Pendiente: cotejo de guías SRC-0004 y SRC-0005, relectura de dudosos y de cada décimo ingreso, contraste de resúmenes de los pases. La fase 0 sigue abierta.
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). A las 19:56, hora de México, OpenAlex y Crossref respondieron a la consulta literal tras los HTTP 403 de S-0005, S-0006 y S-0012 a S-0015. A las 20:34 se descargó la primera página completa de cada índice (S-0016: 100 de 31 552 declarados; S-0017: 100 de 3 501 970 declarados), con parámetro de selección de campos declarado como desviación instrumental. Precisión por título: OpenAlex 36 % (70 %, 55 % y 14 % por tramo); Crossref 0 %, sin solape de DOI entre ambas páginas. Decisiones de primera etapa de los diez primeros de OpenAlex en `piloto.csv`: 8 pases, 1 exclusión E1 y 1 duplicado de SRC-0002. Con esa evidencia se formuló la enmienda E-05 de recuperación para la fase 1 y la convención de registrar en hora de México. Pendiente: cotejo de guías SRC-0004 y SRC-0005, relectura de dudosos y de cada décimo ingreso, contraste de resúmenes de los pases. La fase 0 sigue abierta.
 
 ## 2026-12-12 — Resúmenes, relectura y cotejo de guías (PR-02)
 
-[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de que Niji entregue el documento. Del cotejo resulta la enmienda E06. La fase 0 sigue abierta.
+[PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2). Hacia las 20:50, hora de México, se comprobó la disponibilidad de resumen para los 8 pases del piloto: 7 pasan a lectura completa y Fales (1977) queda en acceso pendiente sin resumen accesible. La relectura de dudosos y décimos (56 registros únicos, mismo responsable, sin estimación de acuerdo entre revisores) resolvió 7 discrepancias; la precisión por título de OpenAlex queda en 39 % tras la resolución. SRC-0004 se cotejó en texto completo; SRC-0005, en resumen y metadatos, con la referencia secundaria sin identificar y el texto completo pendiente de que Niji entregue el documento. Del cotejo resulta la enmienda E-06. La fase 0 sigue abierta.
 
 ## 2026-12-13 — PR-01 · Alcance del diseño de julio
 
@@ -144,7 +144,7 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 
 ## 2026-12-13 · Lectura dirigida de PR-03
 
-[Incidencia #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Fichas y matriz](../02-bibliografia/semillas.md#matriz-rq03rq06). Cotejo visual de SRC-0001 (pp. 98–99), SRC-0002 (PDF 6–7) y SRC-0003 (pp. 166–167). F-0001 conserva carácter provisional. Pendientes el rastreo de citas y la comprobación de antecedentes. Sin búsquedas ni cambios en el piloto.
+[Incidencia #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Fichas y matriz](../02-bibliografia/semillas.md#matriz-rq-03-rq-06). Cotejo visual de SRC-0001 (pp. 98–99), SRC-0002 (PDF 6–7) y SRC-0003 (pp. 166–167). F-0001 conserva carácter provisional. Pendientes el rastreo de citas y la comprobación de antecedentes. Sin búsquedas ni cambios en el piloto.
 
 ## 2026-12-13 · Rastreo retrospectivo de PR-03
 

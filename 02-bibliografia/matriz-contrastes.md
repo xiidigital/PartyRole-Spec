@@ -8,7 +8,7 @@
 
 ## Corrección del inicio
 
-**RQ03 y RQ06.** Mantener partes y función. Cambiar el inicio del segundo episodio del 1 al 2 de marzo. ¿Qué identificador se conserva?
+**RQ-03 y RQ-06.** Mantener partes y función. Cambiar el inicio del segundo episodio del 1 al 2 de marzo. ¿Qué identificador se conserva?
 
 | Unidad y evidencia | Nivel y resultado | Límite de la afirmación |
 |---|---|---|
@@ -22,7 +22,7 @@
 
 ## Dos episodios
 
-**RQ05 y RQ06.** Conservar la actividad de enero y marzo. ¿Qué dato distingue una interrupción en febrero de una relación continua?
+**RQ-05 y RQ-06.** Conservar la actividad de enero y marzo. ¿Qué dato distingue una interrupción en febrero de una relación continua?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
@@ -47,7 +47,7 @@ flowchart LR
   A[Dos mensajes con la misma terna] --> B[Número de asignaciones indeterminado]
 ```
 
-**RQ03 y RQ05.** Mantener el contenido observado. ¿Qué se puede contar sin resolver previamente la identidad de las partes o de la operación?
+**RQ-03 y RQ-05.** Mantener el contenido observado. ¿Qué se puede contar sin resolver previamente la identidad de las partes o de la operación?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
@@ -65,7 +65,7 @@ flowchart LR
 
 ## Permiso y mandato
 
-**RQ04 y RQ05.** Mantener la solicitud y cambiar solo la regla o solo la constancia. ¿Qué conclusión cambia?
+**RQ-04 y RQ-05.** Mantener la solicitud y cambiar solo la regla o solo la constancia. ¿Qué conclusión cambia?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
@@ -90,4 +90,4 @@ flowchart LR
 | [Factura UBL 2.1](instancias.md#validación-xsd-ubl-21-2026-12-14) | `UBL-2.1.zip` (`SRC-0147`) y `UBL-Invoice-2.1.xsd` verificados por SHA-256 y ejecutados sobre `guide-example1.xml`, `guide-example2.xml`, 16 ejemplos europeos, 2 ejemplos OASIS y 8 variaciones aisladas. Queda pendiente ejecutar con Saxon la hoja XSLT 2.0 `EN16931-UBL-validation.xslt` del ZIP oficial (`UBL-SR-59`, cotejada estáticamente) sobre instancias UBL completas, además de perfiles nacionales o Peppol. |
 | [ISO 20022 pain.001.001.11](pagos.md#mensaje-y-grado-de-comprobación) | El intento anterior del 13 de diciembre obtuvo dos 403 de conexión, sin bytes, para [el mensaje 22096](https://www.iso20022.org/message/22096/download) y [el conjunto 1031](https://www.iso20022.org/message-set/1031/download). Faltan el XSD exacto, el informe aprobado y los controles de iniciador, deudor y deudor último. SRC-0058 es catálogo y SRC-0059 es borrador. No se incorporan resultados de validación. |
 
-Para reutilizar una fila se debe conservar su unidad, versión, nivel, condición y límite junto con el localizador. Las filas que reutilizan un ensayo constituyen una sola base de evidencia. Esta matriz no sustituye la [lectura de semillas](semillas.md#matriz-rq03rq06) ni modifica los criterios de avance.
+Para reutilizar una fila se debe conservar su unidad, versión, nivel, condición y límite junto con el localizador. Las filas que reutilizan un ensayo constituyen una sola base de evidencia. Esta matriz no sustituye la [lectura de semillas](semillas.md#matriz-rq-03-rq-06) ni modifica los criterios de avance.

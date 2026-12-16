@@ -118,7 +118,7 @@ for caso in ('heredado', 'reiterado', 'ausente'):
 
 ## Tipo de referencia y tipo referido
 
-[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0239](../registro-investigacion/bitacora-busquedas.csv) · [Matriz](matriz-contrastes.md#dependencias-de-prueba) · [Datos originales](#ensayo-sin-conexión). RQ03 y RQ05, 2026-12-13.
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [S-0239](../registro-investigacion/bitacora-busquedas.csv) · [Matriz](matriz-contrastes.md#dependencias-de-prueba) · [Datos originales](#ensayo-sin-conexión). RQ-03 y RQ-05, 2026-12-13.
 
 **Pregunta.** Si P identifica una organización, ¿puede sustituirse el tipo de la referencia por el de la organización? En SRC-0045, [EntityRef, líneas 2114–2134](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L2114-L2134) reserva `@referredType` al tipo del objeto referido. El [mapa de PartyRef](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4688-L4696) usa `@type` y declara la entrada PartyRef. El [mapa de PartyRole](https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4801-L4809) incluye Supplier. La función VENDOR se mantiene en el atributo role durante el contraste.
 

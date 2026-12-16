@@ -1,6 +1,6 @@
 # DOLCE-Lite y DnS — el rol como concepto definido por una descripción
 
-[PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · RQ03–RQ06 · 2026-12-13, hora de México
+[PR-04 · #8](https://github.com/xiidigital/PartyRole-Spec/issues/8) · RQ-03–RQ-06 · 2026-12-13, hora de México
 
 Tercer contraste fundacional de PR-04, junto a [BFO 2020](SRC-0006.md) y [gUFO](SRC-0007.md). Artefactos oficiales del Laboratory for Applied Ontology (LOA-ISTC), ingeniería OWL de Aldo Gangemi, versión 397 en ambos archivos: [DOLCE-Lite](https://www.loa.istc.cnr.it/ontologies/DOLCE-Lite.owl) (SRC-0142, SHA-256 `e14a8ada…d3140`) y [ExtendedDnS](https://www.loa.istc.cnr.it/ontologies/ExtendedDnS.owl) (SRC-0143, SHA-256 `70a4d509…b1ef`), consultados el 2026-12-13. Los artefactos no declaran licencia en su cabecera; a petición expresa de César Benjamín el 2026-12-14 se copian a `ref/pub/` como `SRC-0142_DOLCE-Lite.owl` y `SRC-0143_ExtendedDnS.owl`, descargados de las URL citadas y verificados por SHA-256 contra la huella registrada. Las líneas remiten a esa copia. La lectura es focalizada y no se extrapola a la teoría DOLCE completa ni a sus versiones en lógica de primer orden.
 
