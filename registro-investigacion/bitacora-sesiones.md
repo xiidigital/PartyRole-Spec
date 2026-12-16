@@ -469,7 +469,7 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 
 [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR-12/#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · revisión de [#141](https://github.com/xiidigital/PartyRole-Spec/pull/141), [#139](https://github.com/xiidigital/PartyRole-Spec/pull/139), [#138](https://github.com/xiidigital/PartyRole-Spec/pull/138) y [#140](https://github.com/xiidigital/PartyRole-Spec/pull/140). En una copia limpia del head `4b291cc2`, OpenAlex p. 2 se reprodujo con 100 títulos por ID estable y su CSV coincidió byte a byte; S-0268 reconstruyó sus 33 decisiones y pasó ocho verificaciones. Sus únicos insumos son la primera página ya integrada en #132 y las trazas por DOI; ambos bloques se reproducen sin archivos ignorados. No se reanudó E-05: hay 200/270 obras declaradas y se paró por 0/100 pertinentes. Crossref no se repitió y Scopus no se consultó.
 
-El control limpio encontró que el manifiesto antiguo de PR-14 requería un PDF SRC-0175 ausente. No hay destino autorizado de conservación durable identificado; por ello #141 excluye el análisis SRC-0175, su ficha y sus derivados, además de PR-13 y SRC-0172/0173. Esos avances permanecen en la cadena original; no se elimina ni se reescribe allí trabajo. El P1 de recuentos de #140 sigue abierto.
+El control limpio encontró que el manifiesto antiguo de PR-14 requería un PDF SRC-0175 ausente. No hay destino autorizado de conservación durable identificado; por ello #141 excluye el análisis SRC-0175, su ficha y sus derivados, además de PR-13 y SRC-0172/0173. Esos avances permanecen en la cadena original; no se elimina ni se reescribe allí trabajo. En ese corte, el P1 de recuentos de #140 seguía abierto; la corrección posterior y resolución/obsolescencia de ese hilo se consignan al preparar el reemplazo limpio.
 
 ```mermaid
 flowchart LR
@@ -478,10 +478,10 @@ flowchart LR
   P2 --> ALT[#141 · solo p. 2 + S-0268]
   D --> ALT
   R[#139 · cadena original] --> Q[#138]
-  Q --> H[#140 · S-0269; P1 abierto]
+  Q --> H[#140 · P1 resuelto/obsoleto; no es revisión del reemplazo limpio]
 ```
 
-#141 no debe integrarse junto con #138/#139 sin retirar duplicados. Si #141 se elige para `main`, no fusionar #138 (S-0268 ya incluido); cotejar #139 para conservar únicamente su contenido todavía ausente, tras resolver los P1 de archivo de PR-13 y de acceso/retención de SRC-0175. Mantener #140 fuera hasta revisar su P1 de recuentos; no se fusionó ningún PR.
+#141 no debe integrarse junto con #138/#139 sin retirar duplicados. Si #141 se elige para `main`, no fusionar #138 (S-0268 ya incluido); cotejar #139 para conservar únicamente su contenido todavía ausente, tras resolver los P1 de archivo de PR-13 y de acceso/retención de SRC-0175. En ese corte, mantener #140 fuera hasta revisar el P1 de recuentos; no se fusionó ningún PR. Después se corrigió el hallazgo y el hilo quedó resuelto/obsoleto; esto no revisa ni aprueba el reemplazo limpio.
 
 ## 2026-12-16 · S-0270 · 03:10 CDMX
 
@@ -500,3 +500,9 @@ Extensiones de S-0270: [#149](https://github.com/xiidigital/PartyRole-Spec/pull/
 El archivo de referencia conserva el elemento JATS PMC4634947.1, 101128 bytes, SHA-256 `6d4610d2ab455029b92a12a1d13ca90afaa5a15a1cd326019826f361f5eb3928`, DOI `10.1371/journal.pone.0141202`, CC BY 4.0. No se conservan los gráficos, el suplemento, el PDF ni la captura HTML antigua en el árbol de integración. La historia previa de la rama del PR no forma parte del cambio que se integra por squash.
 
 El fixture sintético se ejecutó dos veces con salidas idénticas a `resultado.json`: cuatro casos, 28 aserciones, SHA-256 `a43e4aef3626308eb58b7fa78653bb7f8e4f18033e208e6fa281b1e5132da25d`. No replica la evaluación empírica ni acredita nombramiento, autoridad, delegación o ejercicio. No se reanudaron búsquedas.
+
+## 2026-12-16 · S-0269 · contrastes dirigidos de roles sociales
+
+[#140](https://github.com/xiidigital/PartyRole-Spec/pull/140) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [matriz](../02-bibliografia/roles-sociales-contrastes.md) · [traza](replicacion/S-0269-lectura-dirigida/README.md). El portado propuesto se separa de la cadena #138→#140 y parte del main vigente; no importa la historia ni los archivos de #139. DataCite/Zenodo identifican los DOI de versión y CC BY 4.0: OCS OWL 10.5281/zenodo.21353522 (v1-002), descripción 10.5281/zenodo.21351407 (v1-001) y preprint Miyata 10.5281/zenodo.21926792 (sin etiqueta de versión semántica). El concepto OCS 10.5281/zenodo.21353521 se enlaza a 10.5281/zenodo.21353522; el DOI de descubrimiento de Miyata 10.5281/zenodo.21926791 se relaciona con 10.5281/zenodo.21926792.
+
+En OCS se mantienen distintos los localizadores publicados del PDF y el conteo directo del OWL: resumen sin cifra; §1.1 p. 1, “700+”; §4.4 p. 3, 674; p. 8, 654 OCS + 36 BFO y total declarado 701 (suma 690); OWL v1-002, 665 clases locales, sin expandir BFO. Miyata se limita a un contraste teórico como preprint. No se infiere asignación, vigencia, nombramiento o autoridad. El hilo P1 de recuentos del PR original #140 aparece resuelto y obsoleto en GraphQL tras la corrección; esto no equivale a revisión de este reemplazo limpio, que sigue pendiente de revisión independiente. La preparación actual no reabre búsquedas ni vuelve a descargar o recomputar los binarios; las referencias de objetos y manifiestos se limitan a los artefactos CC BY ya cotejados.
