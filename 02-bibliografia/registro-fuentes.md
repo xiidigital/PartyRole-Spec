@@ -131,3 +131,5 @@ flowchart LR
 [SRC-0137 · EPCIS 2.0.1, esquema JSON y controles](epcis.md#validación-json).
 
 [SRC-0138–0141 · DDEX ERN y guías de créditos musicales](ddex.md#edición-y-evidencia).
+
+[SRC-0178 · Concepción y ejercicio del rol en teoría internacional](SRC-0178.md) · [S-0270 · #142](https://github.com/xiidigital/PartyRole-Spec/issues/142). Lectura dirigida de la versión publicada en LSE Research Online, CC BY 4.0. El texto diferencia expectativas/concepción, cambios en el conjunto de roles y enactment; no constituye una asignación Party–Role.

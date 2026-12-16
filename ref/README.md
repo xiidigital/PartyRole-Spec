@@ -9,5 +9,6 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - `ref/priv/pdf/SRC-0003_toyoshima-2021.pdf`
 - `ref/priv/pdf/SRC-0011_steimann-2007.pdf`
 - [SRC-0012_toyoshima-2019.pdf](pub/pdf/SRC-0012_toyoshima-2019.pdf)
+- [SRC-0178_friedrichs-sommer-2025-role-conception-change.pdf](pub/pdf/SRC-0178_friedrichs-sommer-2025-role-conception-change.pdf) · CC BY 4.0; atribución y huella en [SRC-0178](../02-bibliografia/SRC-0178.md)
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`

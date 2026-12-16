@@ -67,3 +67,4 @@ flowchart LR
 ## Convenciones de registro
 
 Cada entrada debe describir cambios ya realizados y, cuando exista, enlazar el issue. Evitar registrar tareas futuras como si estuvieran completadas.
+Se documentó S-0270 (#142) como contraste dirigido de teoría internacional: SRC-0178, versión publicada CC BY 4.0, separa concepción/expectativas del ejercicio del rol; se registran límites y discrepancia terminológica del artículo. E-05 permanece detenido.
