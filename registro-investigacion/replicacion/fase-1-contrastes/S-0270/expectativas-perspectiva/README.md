@@ -40,7 +40,7 @@ Resultado esperado:
 
     PASS: 3 expectativas enviadas, 3 perspectivas, 1 interpretación recibida discrepante; 0 asignaciones, terminaciones, conductas observadas o equivalencias SKOS inferidas.
 
-No se reservó SRC ni se editaron los registros bibliográficos compartidos: #139, #140 y #143 aún cambian `fuentes.csv`, `referencias.bib` o `registro-fuentes.md`. La identidad y edición están verificadas en la ficha oficial, pero la asignación de identificador canónico queda para la reconciliación de esos cambios. No se publicó PDF ni se afirmó conservación durable.
+Durante el cotejo no se reservó SRC ni se editaron los registros bibliográficos compartidos. #143 ya se integró; la conciliación bibliográfica con #139 y #140 sigue pendiente. La identidad y edición están verificadas en la ficha oficial, pero la asignación de identificador canónico queda para la reconciliación de esos cambios. No se publicó PDF ni se afirmó conservación durable.
 
 ## Próximo paso de investigación
 
