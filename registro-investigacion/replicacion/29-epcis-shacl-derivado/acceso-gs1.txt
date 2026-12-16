@@ -1,0 +1,18 @@
+Comprobación de las URL oficiales enumeradas por la ficha GS1 de artefactos EPCIS/CBV 2.0.1
+Fecha: 2026-12-16 (UTC; sesión de cotejo).
+
+Fuente de localizadores: https://ref.gs1.org/standards/epcis/2.0.1/artefacts/
+XSD enlazado: https://ref.gs1.org/standards/epcis/2.0.1/epcglobal-epcis-2_0.xsd
+SHACL enlazado: https://ref.gs1.org/standards/epcis/2.0.1/epcis-shacl.ttl
+
+GET HTTPS ordinario, sin autenticación, sin seguir redirecciones:
+
+$ curl --connect-timeout 8 --max-time 20 --silent --show-error --output /tmp/gs1-epcis-xsd-official.xml --write-out 'HTTP=%{http_code} BYTES=%{size_download} URL=%{url_effective}\n' 'https://ref.gs1.org/standards/epcis/2.0.1/epcglobal-epcis-2_0.xsd'
+curl: (56) CONNECT tunnel failed, response 403
+HTTP=000 BYTES=0 URL=https://ref.gs1.org/standards/epcis/2.0.1/epcglobal-epcis-2_0.xsd
+
+$ curl --connect-timeout 8 --max-time 20 --silent --show-error --output /tmp/gs1-epcis-shacl-official.ttl --write-out 'HTTP=%{http_code} BYTES=%{size_download} URL=%{url_effective}\n' 'https://ref.gs1.org/standards/epcis/2.0.1/epcis-shacl.ttl'
+curl: (56) CONNECT tunnel failed, response 403
+HTTP=000 BYTES=0 URL=https://ref.gs1.org/standards/epcis/2.0.1/epcis-shacl.ttl
+
+Resultado: ninguno de los dos intentos entregó bytes HTTP ni redirección; no hay comparación de hashes con el servidor ni versión autorizada confirmada por contenido de respuesta. La ficha del catálogo establece que esas URL se ofrecen para EPCIS 2.0.1; no demuestra que los bytes locales sean idénticos. No se reintentó por rutas alternativas.
