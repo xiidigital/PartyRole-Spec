@@ -41,3 +41,7 @@ La documentación del proyecto mantendrá una voz académica, directa y coherent
 ## Etapas
 
 Fase 0: consolidación y protocolo. Fase 1: estado del arte. Fase 2: análisis crítico. Fase 3: síntesis. Fase 4: formulación teórica condicionada a evidencia. Fase 5: validación conceptual. Fase 6: especificación independiente de tecnología. Fase 7: implementación futura y con autorización explícita.
+
+## Identificadores y etiquetas de seguimiento
+
+Usar la [convención del README](README.md#identificadores-y-etiquetas): prefijo, guion y número para códigos del proyecto, y etiquetas de familia, bloque y tipo según corresponda. Preservar los identificadores externos, los casos de prueba y los destinos de enlaces históricos.

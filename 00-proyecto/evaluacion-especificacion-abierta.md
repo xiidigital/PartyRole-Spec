@@ -10,7 +10,7 @@ Evaluar, solo si la evidencia lo justifica, si hace falta una especificación ab
 
 Django podrá considerarse, si la evidencia y las etapas posteriores lo justifican, como posible implementación de referencia; no es una dependencia conceptual ni normativa de la especificación evaluada.
 
-La línea usa las preguntas RQ01–RQ09 vigentes como antecedentes, sin cambiarlas ni sustituir sus criterios. Sus subpreguntas operativas no pasan a ser nuevas RQ ni se agregan al piloto académico.
+La línea usa las preguntas RQ-01–RQ-09 vigentes como antecedentes, sin cambiarlas ni sustituir sus criterios. Sus subpreguntas operativas no pasan a ser nuevas RQ ni se agregan al piloto académico.
 
 ## Hipótesis falsable y resultado negativo
 
@@ -38,7 +38,7 @@ flowchart TD
 
 ## Registro y límites metodológicos
 
-- Esta línea se mantiene separada del piloto académico, de E05/E06 y de los conteos de selección; tampoco modifica el corpus o los criterios de PR-10 (#29). Si se abre un registro de fuentes, cada elemento tendrá emisor, edición, fecha de consulta, autoridad y nivel de lectura propios, y recibirá identificador solo al verificar la fuente.
+- Esta línea se mantiene separada del piloto académico, de E-05/E-06 y de los conteos de selección; tampoco modifica el corpus o los criterios de PR-10 (#29). Si se abre un registro de fuentes, cada elemento tendrá emisor, edición, fecha de consulta, autoridad y nivel de lectura propios, y recibirá identificador solo al verificar la fuente.
 - Se registrarán escenarios, requisitos comparados, mapeos, pérdidas, dependencias entre fuentes y evidencia que refutaría cada conclusión. Una API, esquema o prueba sintética no demuestra por sí sola semántica normativa, comportamiento de todas las implementaciones, mandato jurídico ni interoperabilidad real.
 - Las afirmaciones sobre requisitos actuales de CNCF u otros organismos quedan pendientes de cotejo en sus fuentes oficiales y fecha de consulta. Este documento no los resume ni los da por satisfechos.
 - Citar o resumir/parafrasear una fuente con atribución se distingue metodológicamente de reproducir o redistribuir textos o artefactos restringidos. Se registrarán las condiciones de uso declaradas cuando puedan verificarse y no se incorporará material restringido como si fuera propio. Esta pauta de manejo documental no constituye una conclusión jurídica.
@@ -46,4 +46,4 @@ flowchart TD
 
 ## Seguimiento
 
-El issue [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) conserva alcance y entregables. El elemento correspondiente ya aparece en el [Track público](https://github.com/orgs/xiidigital/projects/1/views/3) con estado **Backlog**; al 2026-12-15 no tiene milestone ni iteración. No se le asigna fecha porque las iteraciones I01/I02 existentes tienen otro alcance y no hay planificación aprobada para esta línea. Ver [calendario](../CALENDARIO.md#linea-sin-fecha-programada).
+El issue [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) conserva alcance y entregables. El elemento correspondiente ya aparece en el [Track público](https://github.com/orgs/xiidigital/projects/1/views/3) con estado **Backlog**; al 2026-12-15 no tiene milestone ni iteración. No se le asigna fecha porque las iteraciones I-01/I-02 existentes tienen otro alcance y no hay planificación aprobada para esta línea. Ver [calendario](../CALENDARIO.md#linea-sin-fecha-programada).

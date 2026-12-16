@@ -8,7 +8,7 @@
 
 ## Corrección del inicio
 
-**RQ03 y RQ06.** Mantener partes y función. Cambiar el inicio del segundo episodio del 1 al 2 de marzo. ¿Qué identificador se conserva?
+**RQ-03 y RQ-06.** Mantener partes y función. Cambiar el inicio del segundo episodio del 1 al 2 de marzo. ¿Qué identificador se conserva?
 
 | Unidad y evidencia | Nivel y resultado | Límite de la afirmación |
 |---|---|---|
@@ -22,7 +22,7 @@
 
 ## Dos episodios
 
-**RQ05 y RQ06.** Conservar la actividad de enero y marzo. ¿Qué dato distingue una interrupción en febrero de una relación continua?
+**RQ-05 y RQ-06.** Conservar la actividad de enero y marzo. ¿Qué dato distingue una interrupción en febrero de una relación continua?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
@@ -47,7 +47,7 @@ flowchart LR
   A[Dos mensajes con la misma terna] --> B[Número de asignaciones indeterminado]
 ```
 
-**RQ03 y RQ05.** Mantener el contenido observado. ¿Qué se puede contar sin resolver previamente la identidad de las partes o de la operación?
+**RQ-03 y RQ-05.** Mantener el contenido observado. ¿Qué se puede contar sin resolver previamente la identidad de las partes o de la operación?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
@@ -66,7 +66,7 @@ flowchart LR
 
 ## Permiso y mandato
 
-**RQ04 y RQ05.** Mantener la solicitud y cambiar solo la regla o solo la constancia. ¿Qué conclusión cambia?
+**RQ-04 y RQ-05.** Mantener la solicitud y cambiar solo la regla o solo la constancia. ¿Qué conclusión cambia?
 
 | Unidad y evidencia | Nivel y resultado | Límite o contraejemplo |
 |---|---|---|
@@ -91,4 +91,4 @@ flowchart LR
 | [Factura UBL 2.1](instancias.md#validación-xsd-ubl-21-2026-12-14) | El paquete #121 compiló 65/65 raíces y coincidió con 39/39 expectativas en cada una de dos corridas; la corrida histórica de 18 facturas y 8 controles mantiene su propio denominador. | Evidencia estructural del conjunto aportado, no verificación del ZIP OASIS íntegro. EN 16931 se informa por separado arriba; perfiles nacionales y Peppol quedan fuera. |
 | [ISO 20022 pain.001.001.11 y pain.001.001.12, #112–#113](pagos.md#mensaje-y-grado-de-comprobación) | El XSD `pain.001.001.11` y el MDR aprobado con XSD `pain.001.001.12` se cotejaron como ediciones separadas; los fixtures .12 son sintéticos. | El MDR de .12 no acredita requisitos de .11. La estructura de mensaje no demuestra mandato, titularidad ni autorización jurídica. Los 403 anteriores permanecen como antecedente histórico de acceso, no como resultado de las validaciones posteriores. |
 
-Para reutilizar una fila se debe conservar su unidad, versión, nivel, condición y límite junto con el localizador. Las filas que reutilizan un ensayo constituyen una sola base de evidencia. Esta matriz no sustituye la [lectura de semillas](semillas.md#matriz-rq03rq06) ni modifica los criterios de avance.
+Para reutilizar una fila se debe conservar su unidad, versión, nivel, condición y límite junto con el localizador. Las filas que reutilizan un ensayo constituyen una sola base de evidencia. Esta matriz no sustituye la [lectura de semillas](semillas.md#matriz-rq-03-rq-06) ni modifica los criterios de avance.
