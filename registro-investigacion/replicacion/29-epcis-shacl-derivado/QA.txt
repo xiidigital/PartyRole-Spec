@@ -1,0 +1,36 @@
+QA local — EPCIS #116/#117, derivación SHACL completa
+Fecha: 2026-12-16 UTC. Resultado local, sin publicación ni cierre de issues.
+
+Entorno de ejecución:
+- Python 3.12.14
+- PySHACL 0.30.1
+- RDFLib 7.6.0
+- lxml 6.1.1; libxml2 2.14.6
+- Dependencias fijadas en ../29-epcis/requirements.txt
+- Checkout aislado: cd58934aa536df7abbda3aeb18cc1b563fbc3d7f
+- main observado: a0d1a8d65c37ee26547626f9656778f4fe6689bb; subárboles ref/src/EPICS y replicacion/29-epcis iguales en los dos árboles.
+
+Puntos de entrada, ambos ejecutados dos veces en sucesión:
+$ /tmp/epcis-pyenv-de739/bin/python registro-investigacion/replicacion/29-epcis-shacl-derivado/derivar_validar.py
+
+Código de salida: 0 en ambas corridas. Corrida 1/2: resultados.json SHA-256 ca2df94cd3252529a523843c7abc4b2a0d29b5aac636207ad0d13a0deb5c4e10; transformaciones.json SHA-256 b3e8268e66ff0b68051feff92720ee8e57688df2d1ea1231040f5a392e168395; stdout SHA-256 7bd10c299b004ec19042cf57cdcde0d40a3fffa07f627de98f01d3319fc5e2d9; stderr vacío (0 bytes). Los archivos de salida JSON y stdout fueron idénticos byte por byte (`cmp` 0); stderr vacío en ambas.
+
+Resultados ejecutados:
+- Original SHACL: 887 triples al parsear, SHA-256 7db2547a7a55e7d6e6f19c0ad472d1f0987ef19f3d04a43b195bca55c0cc7f42; MetaSHACL declara 32 hallazgos. Los 32 quedan trazados a operaciones concretas en `original_finding_resolution` de resultados.json.
+- Derivado: 80 operaciones declaradas (21 cambios de tipo, 58 referencias node→property, 1 property→node); 80 triples estructurales sustituidos y cero triples no estructurales cambiados. Grafo derivado 887 triples; SHA canónico N-Triples cd3285f2da4fe23517456ae8aa39e8579a82563bc25833b7952222d9d631fbae. MetaSHACL: conforme. Las mutaciones que el motor añade a una copia de validación se enumeran; la fuente y derivación permanecen intactas.
+- SHACL: 13 casos (7 fixtures existentes + 6 controles nuevos); 7 conformes, 6 no conformes; 12 expectativas determinadas satisfechas, el JSON de identificador vacío queda indeterminado.
+- XSD: verificación de 22 artefactos del manifiesto; EPCIS 2.0 local, SHA-256 95739038ff1bd9fa608f0878df753814bddf109c9cfaf0b1fc8e5bec8dcb8453; siete imports/includes locales; 7 fixtures XML, 6 conformes y 1 no conforme (`type_ausente`). La traza con cada error/fixture está en resultados.json. No son los cinco XML históricos de #104.
+
+Comprobación normal de acceso a los dos artefactos oficiales exactos: dos GET HTTPS ordinarios registrados en acceso-gs1.txt; ambos CONNECT 403 / HTTP 000 / 0 bytes. No se siguieron redirecciones ni hubo reintentos por rutas alternativas.
+
+Integridad: el runner verifica antes y después los hashes SHACL y contexto JSON-LD. Los originales no se modificaron. No se copió al paquete el SHACL, XSD, JSON Schema, contexto ni otro archivo de terceros.
+
+Verificaciones documentales: enlaces relativos a archivos locales resueltos; enlaces externos identifican issues, commits, Recomendación SHACL y ficha oficial GS1; bloques Mermaid presentes; sin errores de whitespace en diff-check de archivos nuevos. Las rutas/hash son locales al checkout aislado; este QA no es commit ni publicación.
+
+Revalidación desde una segunda copia limpia, fijada a main a0d1a8d6:
+- Se verificaron las diez huellas del paquete recuperado antes de actualizar esta documentación.
+- Se ejecutó dos veces el generador con las dependencias fijadas; resultados, operaciones y stdout de ambas corridas fueron idénticos; stderr vacío.
+- Las operaciones y stdout coinciden exactamente con el registro original. En resultados.json solo se excluyeron etiquetas del entorno Python y la referencia de checkout para la comparación; la evidencia restante coincide.
+- Se conservan 586 triples de predicados no estructurales. En el derivado hay 887 triples, 80 reemplazos estructurales, y no se guarda su grafo completo.
+- La revalidación no sustituyó originales ni repitió el intento de red reportado en acceso-gs1.txt.
+Las dos salidas stderr eran vacías (SHA-256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855) y no se versionan como archivos independientes.
