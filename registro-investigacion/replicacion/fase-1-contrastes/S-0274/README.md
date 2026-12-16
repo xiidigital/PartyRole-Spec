@@ -23,6 +23,12 @@ Consulta dirigida del sitio oficial de Sea Cliff el 2026-12-16, 06:03 CDMX. Cons
 
 No se encontró una licencia de redistribución indicada en estas publicaciones. No se les asigna SRC ni se calculan huellas porque no se hizo copia local. Los registros y el boletín permanecen enlazados al sitio oficial; no se afirma archivo durable.
 
+### Localizadores de archivo y límite de conservación
+
+Además de las URL consultadas, el [índice municipal de boletines](https://www.seacliff-ny.gov/272/Village-Bulletin) identifica los ejemplares de septiembre de 2017 ([registro 471](https://www.seacliff-ny.gov/DocumentCenter/View/471/September-2017)) y diciembre de 2017 ([registro 472](https://www.seacliff-ny.gov/DocumentCenter/View/472/December-2017)). Para el registro 472 se verificó la entrada del índice, no la entrega del archivo por esa ruta alternativa. Para las cuatro actas no identifiqué una copia archivada por versión; la del 1 de mayo tiene un localizador propio en el sitio municipal.
+
+Los identificadores permiten volver a localizar los boletines; no fijan los bytes ni acreditan permiso de redistribución. La [normativa municipal de acceso a registros](https://ecode360.com/7244559) prevé solicitar una copia certificada; no hice esa solicitud ni uso la norma como permiso de publicación. El cotejo in situ se mantiene separado del resguardo reproducible, que sigue pendiente.
+
 ## Matriz de evidencia
 
 | Distinción | Observación documental | Decisión acotada |
