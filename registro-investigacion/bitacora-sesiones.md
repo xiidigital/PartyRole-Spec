@@ -482,3 +482,7 @@ flowchart LR
 ```
 
 #141 no debe integrarse junto con #138/#139 sin retirar duplicados. Si #141 se elige para `main`, no fusionar #138 (S-0268 ya incluido); cotejar #139 para conservar únicamente su contenido todavía ausente, tras resolver los P1 de archivo de PR-13 y de acceso/retención de SRC-0175. Mantener #140 fuera hasta revisar su P1 de recuentos; no se fusionó ningún PR.
+
+## 2026-12-16 · S-0270 · 03:10 CDMX
+
+Se leyó de forma dirigida la versión publicada de Friedrichs y Sommer (2025), DOI 10.1177/13540661241304533, depositada por LSE Research Online bajo CC BY 4.0. El PDF de repositorio se verificó como VoR, 27 páginas, SHA-256 `265d2b50da3675d6e30d43597f55db8effe6582f69a5837bbe8fe5bb34476994`; se archivó con atribución en `ref/pub/pdf/`. La ruta del PDF editorial devolvió un control anti-bot; se conserva la procedencia institucional real. S-0270 (#142) y SRC-0178 documentan que concepción/expectativas no equivalen por sí mismas a ejercicio del rol. No se replicó el análisis de 250 documentos ni el apéndice. E-05 y su parada no cambiaron; #29 conserva su alcance. La integración conserva por separado el cribado S-0268 publicado por #141 y el contraste de S-0270.
