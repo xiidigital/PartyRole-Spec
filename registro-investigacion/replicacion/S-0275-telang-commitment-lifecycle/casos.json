@@ -1,0 +1,50 @@
+[
+  {
+    "id": "C1-satisfecho",
+    "creador": "medico-1",
+    "deudor": "medico-1",
+    "acreedor": "paciente-1",
+    "rol_deudor": "medico",
+    "rol_acreedor": "paciente",
+    "acto_creacion": "oferta_de_diagnostico",
+    "antecedente": "paciente_asiste_a_imagen_y_biopsia",
+    "antecedente_cumplido": true,
+    "plazo_antecedente_vencido": false,
+    "consecuente": "diagnostico_proporcionado",
+    "consecuente_cumplido": true,
+    "plazo_consecuente_vencido": false,
+    "estados_esperados": ["activo_condicional", "desacoplado", "satisfecho"]
+  },
+  {
+    "id": "C2-incumplido",
+    "creador": "medico-1",
+    "deudor": "medico-1",
+    "acreedor": "paciente-1",
+    "rol_deudor": "medico",
+    "rol_acreedor": "paciente",
+    "acto_creacion": "oferta_de_diagnostico",
+    "antecedente": "paciente_asiste_a_imagen_y_biopsia",
+    "antecedente_cumplido": true,
+    "plazo_antecedente_vencido": false,
+    "consecuente": "diagnostico_proporcionado",
+    "consecuente_cumplido": false,
+    "plazo_consecuente_vencido": true,
+    "estados_esperados": ["activo_condicional", "desacoplado", "incumplido"]
+  },
+  {
+    "id": "C3-expirado",
+    "creador": "medico-1",
+    "deudor": "medico-1",
+    "acreedor": "paciente-1",
+    "rol_deudor": "medico",
+    "rol_acreedor": "paciente",
+    "acto_creacion": "oferta_de_diagnostico",
+    "antecedente": "paciente_asiste_a_imagen_y_biopsia",
+    "antecedente_cumplido": false,
+    "plazo_antecedente_vencido": true,
+    "consecuente": "diagnostico_proporcionado",
+    "consecuente_cumplido": false,
+    "plazo_consecuente_vencido": false,
+    "estados_esperados": ["activo_condicional", "expirado_antes_de_activarse"]
+  }
+]
