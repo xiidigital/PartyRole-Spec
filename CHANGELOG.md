@@ -12,6 +12,8 @@ La lectura dirigida de [PR-14 · #135](https://github.com/xiidigital/PartyRole-S
 
 El avance S-0268 en [PR #138](https://github.com/xiidigital/PartyRole-Spec/pull/138) cruzó por DOI 33 títulos dudosos de OpenAlex p. 1 sin repetir la búsqueda ni cambiar E-05. Se resolvieron 31 DOI; siete quedan priorizados para lectura, seis fuera del alcance directo y 18 aún dudosos. Dos no tenían DOI.
 
+Se verificó que [#132](https://github.com/xiidigital/PartyRole-Spec/pull/132) llegó a `main` en `7486060f`, mientras #134, #136 y #137 quedaron en ramas intermedias. La integración se prepara en [#139](https://github.com/xiidigital/PartyRole-Spec/pull/139); #138 conserva separado su delta S-0268. Se añadió una recuperación y verificación reproducible por URL/HTTP/SHA-256 de SRC-0172/0173 sin distribuir los PDF; el archivo durable sigue pendiente.
+
 ## 2026-12-15
 
 Se delimitó [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) como evaluación separada y condicionada de la necesidad de una especificación abierta y de eventuales vías institucionales. La documentación fija una hipótesis falsable, un resultado negativo admisible y puertas de decisión; no afirma un vacío ni idoneidad de CNCF. No modifica RQ-01–RQ-09, el piloto, E-05/E-06 ni PR-10 · #29. El issue ya estaba en Track en Backlog, sin milestone ni iteración; no se añadieron fechas.
