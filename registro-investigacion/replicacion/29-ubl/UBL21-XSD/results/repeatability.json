@@ -1,0 +1,54 @@
+{
+  "estado": "REPLICA_LOCAL_NUEVA",
+  "base_commit": "64a1d5d2ff76758bdf1dec737850c2ee5d3aca2c",
+  "entorno": {
+    "python": "3.12.14",
+    "lxml": "6.1.1.0",
+    "libxml2": "2.14.6",
+    "libxml2_compiled": "2.14.6"
+  },
+  "comandos": [
+    {
+      "run": "run-1",
+      "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/run_ubl21_xsd.py --out registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1 > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1/stdout.jsonl 2> registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-1/stderr.txt",
+      "exit_status": 0,
+      "generated_utc": "2026-12-16T00:28:35+00:00",
+      "stdout": "results/run-1/stdout.jsonl",
+      "stderr": "results/run-1/stderr.txt"
+    },
+    {
+      "run": "run-2",
+      "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/run_ubl21_xsd.py --out registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2 > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2/stdout.jsonl 2> registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/run-2/stderr.txt",
+      "exit_status": 0,
+      "generated_utc": "2026-12-16T00:28:47+00:00",
+      "stdout": "results/run-2/stdout.jsonl",
+      "stderr": "results/run-2/stderr.txt"
+    }
+  ],
+  "comparacion": {
+    "metodo": "comparar results.json tras retirar únicamente generated_utc",
+    "coinciden": true,
+    "casos_por_ejecucion": 39,
+    "expectativas_coincidentes_por_ejecucion": 39,
+    "positivos_esperados": 36,
+    "negativos_esperados": 3,
+    "esquemas_raiz_compilados": 65,
+    "dependencias_y_huellas": "idénticas según results.json",
+    "stderr_bytes_por_ejecucion": [
+      0,
+      0
+    ]
+  },
+  "regeneracion_matriz": {
+    "command": "python3 registro-investigacion/replicacion/29-ubl/UBL21-XSD/genera_matriz_familias.py > registro-investigacion/replicacion/29-ubl/UBL21-XSD/results/matrix-generation.txt 2>&1",
+    "exit_status": 0,
+    "filas": 65,
+    "raices_con_raiz_excluida_del_conteo_comun": 65,
+    "comunes_por_raiz_min": 13,
+    "comunes_por_raiz_max": 13,
+    "invoice_archivos_en_clausura": 14,
+    "invoice_modulos_comunes": 13,
+    "salida": "results/matrix-generation.txt"
+  },
+  "limite": "El conteo del generador de matriz recorre las rutas schemaLocation locales, excluye la raíz de cada clausura y contrasta el tamaño total con results.json. La réplica no verifica el ZIP OASIS completo ni sustituye validación EN 16931."
+}

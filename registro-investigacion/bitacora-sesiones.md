@@ -230,6 +230,15 @@ Se conservaron los originales y se verificó la extracción de 143 páginas. El 
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Control](../02-bibliografia/instancias.md#control-de-procedencia-ubl). S-0160–0163. El ZIP europeo no incluye el XSD. Su XSLT incorpora UBL-SR-59 frente al de Git. Sin validación integral de UBL.
 
+**Adenda de 2026-12-16 · réplica local (#121).** La copia versionada de UBL 2.1 permitió compilar las 65 raíces y ejecutar 39 casos (36 ejemplos y 3 mutaciones sintéticas): 39/39 expectativas en cada una de dos corridas, con salidas normalizadas iguales. El grafo `schemaLocation` da 14 archivos en la clausura de Invoice: su raíz y 13 módulos comunes; los 65 conteos de la matriz excluyen su propia raíz. El HTTP 403 anterior se conserva como hecho histórico de acceso. La huella del XSD Invoice coincide con la registrada en #102, pero no se verificó el ZIP OASIS completo ni la procedencia byte a byte del árbol. Véase [PR #121](https://github.com/xiidigital/PartyRole-Spec/pull/121).
+
+```mermaid
+flowchart LR
+  R[Raíz documental] --> C[13 módulos comunes]
+  R --> T[Clausura: 14 archivos]
+  T --> V[Conteo común excluye la raíz]
+```
+
 ## 2026-12-13 · PR-10 y comparación transversal
 
 [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Matriz de extracción](../02-bibliografia/matriz-contrastes.md). Relectura local de los casos hasta #48. Se separaron claves, intervalos, referencias documentales y permisos. El [registro de dependencias](../02-bibliografia/matriz-contrastes.md#dependencias-de-prueba) recoge los dos 403 previos de ISO 20022. Sin consultas nuevas ni repetición de ensayos.
@@ -354,7 +363,7 @@ flowchart LR
 
 ## 2026-12-13 · PR-03 y salientes prioritarias
 
-[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; con Codex parado hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
+[#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Salientes](../02-bibliografia/salientes-prioritarias.md). Hora de México; tras la pausa de trabajo registrada hasta las 00:40 del 2026-12-14. Vieu et al. (2008, SRC-0145) y Barton et al. (2018, SRC-0146) cotejados en texto completo; Mizoguchi et al. (2015, SRC-0144) en acceso pendiente con resumen y antecedente de 2012 corroborados. F-0001 reforzado y precisado, sigue provisional. Rama apilada sobre `pr-04-dolce` (PR #73); orden de fusión #73 → este PR.
 
 ## 2026-12-14 · PR-04 y archivos OWL en el repo
 
