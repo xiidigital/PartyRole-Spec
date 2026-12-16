@@ -422,7 +422,7 @@ flowchart LR
 
 ## 2026-12-16 · Conciliación de versiones SID e ISO 20022 (#124)
 
-[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [#124](https://github.com/xiidigital/PartyRole-Spec/pull/124) · [Resultado por solicitud y paquete reproducible](../registro-investigacion/replicacion/29-versiones-110-117/README.md#resultado-por-solicitud) · [Cotejo SID v26.0.0](../02-bibliografia/sid.md#sid-v26-0). GB922-72 v26.0.0 quedó leído y cotejado en #115; 25.5.0 se retiró en #114 sin lectura ni comparación longitudinal. En ISO 20022, el MDR aprobado y XSD .12 se refieren a `pain.001.001.12`; el XSD .11 de #112 permanece como evidencia estructural separada. El texto normativo de Open-edi sigue sin verificarse. En EPCIS, #116 conserva la discrepancia de huella y #117 el error de carga SHACL; no se informan conformidad ni cierre de esas solicitudes.
+[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [#124](https://github.com/xiidigital/PartyRole-Spec/pull/124) · [Resultado por solicitud y paquete reproducible](../registro-investigacion/replicacion/29-versiones-110-117/README.md#resultado-por-solicitud) · [Cotejo SID v26.0.0](../02-bibliografia/sid.md#sid-v26-0). GB922-72 v26.0.0 quedó leído y cotejado en #115; 25.5.0 se retiró en #114 sin lectura ni comparación longitudinal. En ISO 20022, el MDR aprobado y XSD .12 se refieren a `pain.001.001.12`; el XSD .11 de #112 permanece como evidencia estructural separada. En ese corte anterior aún no se habían verificado las cláusulas de Open-edi; véase la [actualización de la serie 15944](#open-edi-15944). En EPCIS, #116 conserva la discrepancia de huella y #117 el error de carga SHACL; no se informan conformidad ni cierre de esas solicitudes.
 
 ```mermaid
 flowchart LR
@@ -430,6 +430,20 @@ flowchart LR
   SID25["SID v25.5.0 retirada sin cotejo: #114"] --> NO["sin comparación longitudinal"]
   MDR["MDR aprobado + XSD pain.001.001.12"] --> V12["alcance .12"]
   X11["XSD pain.001.001.11"] --> V11["evidencia estructural separada"]
-  O["Open-edi: cláusulas no verificadas"] --> P["pendiente documental #110"]
+  O["Open-edi: corte anterior de #124"] --> P["#110 actualizado en el cotejo siguiente"]
   S["SHACL EPCIS original"] --> E["error de carga; sin evaluación"]
+```
+
+<a id="open-edi-15944"></a>
+
+## Serie Open-edi 15944 · PR-10
+
+15 de diciembre de 2026 (CDMX). [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [#110](https://github.com/xiidigital/PartyRole-Spec/issues/110#issuecomment-7760127341) · [Cotejo y localizadores](../02-bibliografia/open-edi.md#evidencia-por-parte). Se verificó la Parte 4:2015, SRC-0040; sus cláusulas sobre colaboraciones, estados y reglas respaldan el cierre documental. Se registraron doce referencias complementarias, SRC-0160–0171, con niveles por edición. La Parte 7 base y Amd 2 quedan en ficha; Amd 1 tiene lectura selectiva. No se redistribuyeron los PDF ni se declaró conformidad. El [contraste con BPMN, PROV, EPCIS y UBL](https://github.com/xiidigital/PartyRole-Spec/blob/45fa3d8f0f10bd3934e350bcc6260404808f2875/registro-investigacion/salida-fase-0.md#open-edi-frente-a-cuatro-casos-ya-documentados) está en #129; #29 sigue abierto.
+
+```mermaid
+flowchart LR
+  C["Cotejo dirigido: Parte 4:2015"] --> D["#110 cerrado"]
+  B["Doce referencias complementarias"] --> E["Nivel de lectura por edición"]
+  D --> P["#29: contraste e integración"]
+  E --> P
 ```

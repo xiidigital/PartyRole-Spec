@@ -15,6 +15,8 @@ Cotejo dirigido del 2026-12-13 para RQ-03–RQ-06. La prueba distingue el modelo
 
 Las dos fichas ISO indicaban vigencia al corte. La previsualización OBP solicitó JavaScript sin mostrar cláusulas. Solo se leyeron los resúmenes oficiales. Quedan pendientes las definiciones normativas de parte, escenario y rol en 14662 y los diagramas y reglas pertinentes de 15944-4. No se presupone equivalencia ni derivación entre estos modelos.
 
+**Actualización del 15 de diciembre de 2026.** El alcance anterior corresponde al corte inicial. El [cotejo de Open-edi](open-edi.md#evidencia-por-parte) verificó el texto completo de ISO/IEC 15944-4:2015 (SRC-0040) en las cláusulas pertinentes y lo contrastó con la Parte 1 y las demás partes entregadas. El [#110](https://github.com/xiidigital/PartyRole-Spec/issues/110#issuecomment-7760127341) registra el cierre documental. El nivel de lectura de ISO/IEC 14662:2010 no cambia.
+
 ## Prueba reproducible
 
 **Premisas sintéticas.** La organización C compra al vendedor V en enero y marzo de 2026. Una segunda parte A interviene por cuenta de C. Se conserva el mismo modelo de colaboración con C como compradora, V como vendedor y A como remitente de la solicitud. La atribución de representación proviene del expediente supuesto. El registro de ejecución de C asocia cada compra a una instancia distinta. Las referencias son locales al ensayo.
