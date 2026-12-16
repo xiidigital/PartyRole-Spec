@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Document xmlns="urn:iso:std:iso:20022:tech:xsd:pain.001.001.12">
+  <CstmrCdtTrfInitn>
+    <GrpHdr><MsgId>M-12</MsgId><CreDtTm>2024-01-01T12:00:00Z</CreDtTm><NbOfTxs>1</NbOfTxs><InitgPty><Nm>Initiator Ltd</Nm></InitgPty></GrpHdr>
+    <PmtInf>
+      <PmtInfId>P-12</PmtInfId><PmtMtd>TRF</PmtMtd><ReqdExctnDt><Dt>2024-01-02</Dt></ReqdExctnDt>
+      <Dbtr><Nm>Debtor Ltd</Nm></Dbtr>
+      <DbtrAcct><Id><Othr><Id>DEBTOR-ACCOUNT</Id></Othr></Id></DbtrAcct>
+      <DbtrAgt><FinInstnId><BICFI>ABCDEFGHXXX</BICFI></FinInstnId></DbtrAgt>
+      <CdtTrfTxInf>
+        <PmtId><EndToEndId>E2E-12</EndToEndId></PmtId>
+        <Amt><InstdAmt Ccy="USD">1.00</InstdAmt></Amt>
+        <CdtrAgt><FinInstnId><BICFI>HGFEDCBAXXX</BICFI></FinInstnId></CdtrAgt>
+        <Cdtr><Nm>Creditor Ltd</Nm></Cdtr>
+      </CdtTrfTxInf>
+    </PmtInf>
+  </CstmrCdtTrfInitn>
+</Document>

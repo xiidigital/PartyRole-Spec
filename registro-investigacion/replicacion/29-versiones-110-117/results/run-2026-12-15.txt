@@ -1,0 +1,12 @@
+v11_native_positive: schema=11 expected=valid observed=valid pass=True
+v12_native_positive: schema=12 expected=valid observed=valid pass=True
+v12_on_v11_negative: schema=11 expected=invalid observed=invalid pass=True
+  error: Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}Document': No matching global declaration available for the validation root.
+v11_on_v12_negative: schema=12 expected=invalid observed=invalid pass=True
+  error: Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.11}Document': No matching global declaration available for the validation root.
+v12_missing_initiator_negative: schema=12 expected=invalid observed=invalid pass=True
+  error: Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}GrpHdr': Missing child element(s). Expected is one of ( {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}CtrlSum, {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}InitgPty ).
+v12_missing_debtor_negative: schema=12 expected=invalid observed=invalid pass=True
+  error: Element '{urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}DbtrAcct': This element is not expected. Expected is one of ( {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}PoolgAdjstmntDt, {urn:iso:std:iso:20022:tech:xsd:pain.001.001.12}Dbtr ).
+RESULT: 6 cases; 6/6 expected outcomes; structural assertions passed; output=registro-investigacion/replicacion/29-versiones-110-117/results/pain001-results.json
+exit=0
