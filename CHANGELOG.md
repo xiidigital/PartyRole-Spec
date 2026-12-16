@@ -6,7 +6,7 @@ Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las di
 
 Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol integrado](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). El control incluye diez registros nuevos del piloto, conciliación de sus decisiones, fuentes Open-edi y precisión de F-0001: la ausencia de titular declarado en DnS no demuestra vacancia. Se inicia el estado del arte bajo E-05, sin declarar completa la revisión.
 
-La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
+La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) en [PR #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
 
 ## 2026-12-15
 

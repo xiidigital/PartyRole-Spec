@@ -472,7 +472,7 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 
 ## 2026-12-16 · Continuación OpenAlex de PR-12 bajo E-05
 
-[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · S-0266 · [consulta, cursor, exportación y decisiones por título](replicacion/fase-1-roles/README.md). Se verificó OPENALEX_API_KEY solo por presencia no vacía y se usó en `Authorization` (sin guardar el valor). El cursor de la página 1 respondió HTTP 200: 100/100, total declarado 270 sin cambio. El borde previo W7222372351 antecede a W4414000528; no se repiten IDs ni DOI con las páginas previas. Cribado manual: 0 pertinentes, 10 dudosos y 90 ajenos; E-05 detuvo la consulta por rendimiento, tras 200 de 270 declarados. No se agotó el corpus ni se repitió Crossref. La réplica local por ID estable coincidió byte a byte.
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · S-0266 · [PR #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) · [consulta, cursor, exportación y decisiones por título](replicacion/fase-1-roles/README.md). Se verificó OPENALEX_API_KEY solo por presencia no vacía y se usó en `Authorization` (sin guardar el valor). El cursor de la página 1 respondió HTTP 200: 100/100, total declarado 270 sin cambio. El borde previo W7222372351 antecede a W4414000528; no se repiten IDs ni DOI con las páginas previas. Cribado manual: 0 pertinentes, 10 dudosos y 90 ajenos; E-05 detuvo la consulta por rendimiento, tras 200 de 270 declarados. No se agotó el corpus ni se repitió Crossref. La réplica local por ID estable coincidió byte a byte.
 
 ```mermaid
 flowchart LR

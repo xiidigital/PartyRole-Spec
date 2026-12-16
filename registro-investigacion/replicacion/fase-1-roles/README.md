@@ -1,6 +1,6 @@
 # PR-12: primer lote de roles bajo E-05
 
-[Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
+[Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR de continuación #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
 
 ## Alcance, consultas y parada
 
