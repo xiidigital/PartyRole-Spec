@@ -4,7 +4,7 @@ Este cotejo responde una pregunta limitada de PR-10 / [#29](https://github.com/x
 
 ## Evidencia de la fuente
 
-La fuente es el paquete oficial HL7 FHIR R5 Core 5.0.0, `hl7.fhir.r5.core`, publicado con licencia CC0-1.0. Su archivo de distribución `hl7.fhir.r5.core-5.0.0.tgz` tiene SHA-256 `09f22107bef64313545a50d2c127d20f81173c499a395672fae089bc23e72fab`; se conserva `package.json` exacto y una extracción de los elementos `snapshot.element` pertinentes de Claim y PractitionerRole, además de ValueSet-claim-use, en `../../../../ref/pub/`. Los JSON de extracción no son StructureDefinition completos: registran nombre, ruta seleccionada y SHA-256 del archivo original de cada recurso.
+La fuente es el paquete oficial HL7 FHIR R5 Core 5.0.0, `hl7.fhir.r5.core`, publicado con licencia CC0-1.0. Su archivo de distribución `hl7.fhir.r5.core-5.0.0.tgz` tiene SHA-256 `09f22107bef64313545a50d2c127d20f81173c499a395672fae089bc23e72fab`; se conserva `package.json` exacto y una extracción de los elementos `snapshot.element` pertinentes de Claim y PractitionerRole, además de ValueSet-claim-use, en `../../../ref/pub/`. Los JSON de extracción no son StructureDefinition completos: registran nombre, ruta seleccionada y SHA-256 del archivo original de cada recurso.
 
 Localizadores en los JSON Snapshot del paquete:
 
