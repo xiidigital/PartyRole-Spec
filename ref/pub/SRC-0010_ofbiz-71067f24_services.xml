@@ -1209,4 +1209,434 @@ under the License.
     <service name="createPartyInvitation" engine="groovy" default-entity-name="PartyInvitation"
             location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyInvitationServices.groovy" invoke="createPartyInvitation">
         <description>Create Party Invitation</description>
-        <auto-attributes include="pk" mode
+        <auto-attributes include="pk" mode="IN" optional="true"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <override name="partyInvitationId" mode="OUT" optional="false"/>
+    </service>
+    <service name="updatePartyInvitation" engine="groovy" default-entity-name="PartyInvitation"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyInvitationServices.groovy" invoke="updatePartyInvitation">
+        <description>Update Party Invitation</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="deletePartyInvitation" default-entity-name="PartyInvitation"
+             engine="entity-auto" invoke="delete">
+        <description>Remove Party Invitation</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
+    <service name="createPartyInvitationGroupAssoc" default-entity-name="PartyInvitationGroupAssoc"
+             engine="entity-auto" invoke="create">
+        <description>Create PartyInvitationGroupAssoc</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
+    <service name="deletePartyInvitationGroupAssoc" default-entity-name="PartyInvitationGroupAssoc"
+             engine="entity-auto" invoke="delete">
+        <description>Remove PartyInvitationGroupAssoc</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
+    <service name="createPartyInvitationRoleAssoc" default-entity-name="PartyInvitationRoleAssoc"
+             engine="entity-auto" invoke="create">
+        <description>Create PartyInvitationRoleAssoc</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
+    <service name="deletePartyInvitationRoleAssoc" default-entity-name="PartyInvitationRoleAssoc"
+             engine="entity-auto" invoke="delete">
+        <description>Remove PartyInvitationRoleAssoc</description>
+        <auto-attributes include="pk" mode="IN"/>
+    </service>
+    <service name="acceptPartyInvitation" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyInvitationServices.groovy" invoke="acceptPartyInvitation">
+        <permission-service service-name="accAndDecPartyInvitationPermissionCheck"/>
+        <attribute name="partyInvitationId" type="String" mode="IN" optional="false">
+             <type-validate>
+                 <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyInvitationId"/>
+             </type-validate>
+         </attribute>
+         <attribute name="partyId" type="String" mode="IN" optional="false">
+             <type-validate>
+                 <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyId"/>
+             </type-validate>
+         </attribute>
+    </service>
+    <service name="declinePartyInvitation" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyInvitationServices.groovy" invoke="declinePartyInvitation">
+        <permission-service service-name="accAndDecPartyInvitationPermissionCheck"/>
+        <attribute name="partyInvitationId" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyInvitationId"/>
+            </type-validate>
+        </attribute>
+    </service>
+    <service name="cancelPartyInvitation" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyInvitationServices.groovy" invoke="cancelPartyInvitation">
+        <permission-service service-name="cancelPartyInvitationPermissionCheck"/>
+        <attribute name="partyInvitationId" type="String" mode="IN"/>
+    </service>
+
+    <!-- Permission checking services-->
+    <service name="partyBasePermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="basePermissionCheck">
+        <description>
+            Performs a basic Party Manager security check. The user must have one of the base PARTYMGR
+            CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+    </service>
+    <service name="basePermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="basePermissionCheck">
+        <description>
+            Performs a basic security check. The user must have the base PARTYMGR  permission.
+        </description>
+        <implements service="permissionInterface"/>
+    </service>
+    <service name="partyIdPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="basePlusPartyIdPermissionCheck">
+        <description>
+            Performs a party ID security check. The userLogin partyId must equal
+            the partyId parameter, or the logged-in user must have the correct permission
+            to perform the operation.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyId" type="String" mode="INOUT" optional="true"/>
+    </service>
+    <service name="partyStatusPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyStatusPermissionCheck">
+        <description>
+            Performs a party status security check. The userLogin partyId must equal the partyId parameter OR
+            the user must have one of the base PARTYMGR or PARTYMGR_STS CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyId" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="partyGroupPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyGroupPermissionCheck">
+        <description>
+            Performs a party group security check. The userLogin partyId must equal the partyId parameter OR
+            the user has one of the base PARTYMGR or PARTYMGR_GRP CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyId" type="String" mode="INOUT" optional="true"/>
+    </service>
+    <service name="partyDatasourcePermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyDatasourcePermissionCheck">
+        <description>
+            Performs a party datasource security check. The user must have one of the base PARTYMGR or
+            PARTYMGR_SRC CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+    </service>
+    <service name="partyRolePermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyRolePermissionCheck">
+        <description>
+            Performs a party role security check. The user must have one of the base PARTYMGR or
+            PARTYMGR_ROLE CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyId" type="String" mode="INOUT" optional="true"/>
+    </service>
+    <service name="partyRelationshipPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyRelationshipPermissionCheck">
+        <description>
+            Performs a party relationship security check. The user must have one of the base PARTYMGR or
+            PARTYMGR_REL CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyIdFrom" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="partyContactMechPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyContactMechPermissionCheck">
+        <description>
+            Performs a party contact mech security check. The userLogin partyId must equal the partyId parameter OR
+            the user must have one of the base PARTYMGR or PARTYMGR_PCM CRUD+ADMIN permissions.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyId" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="accAndDecPartyInvitationPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="accAndDecPartyInvitationPermissionCheck">
+        <description>
+            Performs accept and decline PartyInvitation security check. The userLogin partyId must equal the
+            partyIdTo in PartyInvitation OR partyId fetched using emailAdress in PartyInvitation.
+            The user with PARTYMGR_UPDATE permission can also perform this function.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyInvitationId" type="String" mode="IN" optional="false">
+             <type-validate>
+                 <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyInvitationId"/>
+             </type-validate>
+         </attribute>
+    </service>
+    <service name="cancelPartyInvitationPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="cancelPartyInvitationPermissionCheck">
+        <description>
+            Performs cancel PartyInvitation security check. The userLogin partyId must equal the
+            partyId/partyIdFrom in PartyInvitation OR partyId fetched using emailAdress in PartyInvitation.
+            The user with PARTYMGR_UPDATE permission can also perform this function.
+        </description>
+        <implements service="permissionInterface"/>
+        <attribute name="partyInvitationId" type="String" mode="IN" optional="false">
+             <type-validate>
+                 <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyInvitationId"/>
+             </type-validate>
+         </attribute>
+    </service>
+    <service name="partyCommunicationEventPermissionCheck" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyPermissionServices.groovy" invoke="partyCommunicationEventPermissionCheck">
+        <description>Party CommunicationEvents Permission Checking Logic</description>
+        <implements service="permissionInterface"/>
+        <attribute name="communicationEventId" type="String" mode="IN" optional="true"/>
+        <attribute name="partyIdFrom" type="String" mode="IN" optional="true"/>
+        <attribute name="partyIdTo" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="createPostalAddressAndPurposes" engine="simple" location="component://party/minilang/contact/PartyContactMechServices.xml" invoke="createPostalAddressAndPurposes">
+        <description>Create postal address, purposes and set them defaults</description>
+        <implements service="createPartyPostalAddress"/>
+        <attribute name="setShippingPurpose" type="String" mode="IN" optional="true"/>
+        <attribute name="setBillingPurpose" type="String" mode="IN" optional="true"/>
+        <attribute name="productStoreId" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="updatePostalAddressAndPurposes" engine="simple" location="component://party/minilang/contact/PartyContactMechServices.xml" invoke="updatePostalAddressAndPurposes">
+        <description>Update postal address, purposes and set them defaults. The setShippingPurpose and setBillingPurpose enable the service to create purposes for PostalAddress and make them default addresses of party</description>
+        <implements service="updatePartyPostalAddress"/>
+        <attribute name="setShippingPurpose" type="String" mode="IN" optional="true"/>
+        <attribute name="setBillingPurpose" type="String" mode="IN" optional="true"/>
+        <attribute name="productStoreId" type="String" mode="IN" optional="true"/>
+        <override name="contactMechId" optional="false"/>
+    </service>
+    <service name="updateContactMechAndPurposes" engine="simple" location="component://party/minilang/contact/PartyContactMechServices.xml" invoke="updateContactMechAndPurposes">
+        <description>Update postal address, telecom number and purposes. The setShippingPurpose and setBillingPurpose enable the service to create purposes for TelecomNumber</description>
+        <implements service="updatePostalAddressAndPurposes"/>
+        <auto-attributes entity-name="TelecomNumber" include="nonpk" mode="IN" optional="true"/>
+        <attribute name="phoneContactMechId" type="String" mode="IN" optional="true"/>
+    </service>
+    <service name="createUpdatePerson" engine="groovy" default-entity-name="Person"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy" invoke="createUpdatePerson" auth="false">
+        <description>Create and Update a person</description>
+        <auto-attributes mode="INOUT" include="pk" optional="true"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+        <attribute name="userLogin" type="org.apache.ofbiz.entity.GenericValue" mode="IN" optional="true"/>
+        <override name="firstName" optional="false"/>
+        <override name="lastName" optional="false"/>
+    </service>
+    <service name="createUpdatePartyTelecomNumber" engine="simple"
+            location="component://party/minilang/contact/PartyContactMechServices.xml" invoke="createUpdatePartyTelecomNumber" auth="false">
+        <description>Create and Update telecom number</description>
+        <attribute name="partyId" type="String" mode="IN" optional="false"/>
+        <auto-attributes entity-name="PartyContactMech" include="all" mode="IN" optional="true"/>
+        <auto-attributes entity-name="TelecomNumber" include="nonpk" mode="IN" optional="true"/>
+        <attribute name="userLogin" type="org.apache.ofbiz.entity.GenericValue" mode="IN" optional="true"/>
+        <attribute name="contactMechPurposeTypeId" type="String" mode="IN" optional="true"/>
+        <attribute name="roleTypeId" type="String" mode="IN" optional="true"/>
+        <attribute name="contactMechId" type="String" mode="INOUT" optional="true"/>
+    </service>
+    <service name="createUpdatePartyEmailAddress" engine="simple"
+        location="component://party/minilang/contact/PartyContactMechServices.xml" invoke="createUpdatePartyEmailAddress" auth="false">
+        <description>Create and Update email address</description>
+        <attribute name="partyId" type="String" mode="IN" optional="true"/>
+        <attribute name="userLogin" type="org.apache.ofbiz.entity.GenericValue" mode="IN" optional="true"/>
+        <attribute name="contactMechPurposeTypeId" type="String" mode="IN" optional="true"/>
+        <attribute name="emailAddress" type="String" mode="INOUT" optional="false"/>
+        <attribute name="contactMechId" type="String" mode="IN" optional="true"/>
+        <attribute name="contactMechId" type="String" mode="OUT" optional="false"/>
+    </service>
+    <service name="createUpdatePartyPostalAddress" engine="simple"
+        location="component://party/minilang/contact/PartyContactMechServices.xml" invoke="createUpdatePartyPostalAddress" auth="false">
+        <description>Create or Update a postal address</description>
+        <attribute name="partyId" type="String" mode="IN" optional="false"/>
+        <auto-attributes entity-name="PartyContactMech" include="all" mode="IN" optional="true"/>
+        <auto-attributes entity-name="PostalAddress" include="nonpk" mode="IN" optional="true"/>
+        <attribute name="userLogin" type="org.apache.ofbiz.entity.GenericValue" mode="IN" optional="true"/>
+        <attribute name="contactMechPurposeTypeId" type="String" mode="IN" optional="true"/>
+        <attribute name="contactMechId" type="String" mode="INOUT" optional="true"/>
+        <override name="address1" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingAddress1"/>
+            </type-validate>
+        </override>
+        <override name="city" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingCity"/>
+            </type-validate>
+        </override>
+        <override name="postalCode" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPostalCode"/>
+            </type-validate>
+        </override>
+    </service>
+
+     <!--  bounced message processing -->
+    <service name="processBouncedMessage" engine="java"
+            location="org.apache.ofbiz.party.communication.CommunicationEventServices" invoke="processBouncedMessage">
+        <implements service="mailProcessInterface"/>
+    </service>
+
+    <!--  log incoming message MCA -->
+    <service name="logIncomingMessage" engine="java"
+            location="org.apache.ofbiz.party.communication.CommunicationEventServices" invoke="logIncomingMessage">
+        <implements service="mailProcessInterface"/>
+    </service>
+
+    <service name="quickCreateCustomer" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy" invoke="quickCreateCustomer">
+        <description>Create customer profile on basis of First Name ,Last Name and Email Address</description>
+        <attribute name="firstName" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingFirstName"/>
+            </type-validate>
+        </attribute>
+        <attribute name="lastName" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingLastName"/>
+            </type-validate>
+        </attribute>
+        <attribute name="emailAddress" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingEmailAddress"/>
+            </type-validate>
+        </attribute>
+        <attribute name="partyId" type="String" mode="OUT" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyId"/>
+            </type-validate>
+        </attribute>
+        <attribute name="contactListId" type="String" mode="IN" optional="true"/>
+        <attribute name="subscribeContactList" type="String" mode="IN" optional="true"/>
+    </service>
+
+    <service name="getPartyMainRole" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy" invoke="getPartyMainRole">
+        <description>Get the main role of this party which is a child of the MAIN_ROLE roletypeId</description>
+        <attribute name="partyId" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyId"/>
+            </type-validate>
+        </attribute>
+        <attribute name="roleTypeId" type="String" mode="OUT" optional="true"/>
+        <attribute name="description" type="String" mode="OUT" optional="true"/>
+    </service>
+
+    <service name="sendContactUsEmailToCompany" engine="groovy"
+             location="component://party/src/main/groovy/org/apache/ofbiz/party/communication/CommunicationEventServicesScript.groovy" invoke="sendContactUsEmailToCompany" auth="false">
+        <description>Create communication event and send mail to company</description>
+        <implements service="createCommunicationEventWithoutPermission"/>
+        <attribute name="emailAddress" type="String" mode="IN" optional="true"/>
+        <attribute name="firstName" type="String" mode="IN" optional="true"/>
+        <attribute name="lastName" type="String" mode="IN" optional="true"/>
+        <attribute name="postalCode" type="String" mode="IN" optional="true"/>
+        <attribute name="countryCode" type="String" mode="IN" optional="true"/>
+        <attribute name="emailType" type="String" mode="IN" optional="true"/>
+        <attribute name="productStoreId" type="String" mode="IN" optional="true"/>
+        <override name="partyIdTo" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingPartyIdTo"/>
+            </type-validate>
+        </override>
+    </service>
+    
+    <!-- send account activated email notification -->
+    <service name="sendAccountActivatedEmailNotification" engine="groovy"
+            location="component://party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy" invoke="sendAccountActivatedEmailNotification" auth="false">
+        <attribute name="userLoginId" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingUserLoginId"/>
+            </type-validate>
+        </attribute>
+        <attribute name="productStoreId" type="String" mode="IN" optional="false">
+            <type-validate>
+                <fail-property resource="PartyErrorUiLabels" property="PartyRequiredFieldMissingProductStoreId"/>
+            </type-validate>
+        </attribute>
+    </service>
+    <service name="createAgreementAttribute" default-entity-name="AgreementAttribute" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a AgreementAttribute entry</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="updateAgreementAttribute" default-entity-name="AgreementAttribute" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a AgreementAttribute record</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="deleteAgreementAttribute" default-entity-name="AgreementAttribute" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a AgreementAttribute record</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+
+    <service name="importParty" engine="java"
+        location="org.apache.ofbiz.party.party.PartyServices" invoke="importParty" auth="true">
+        <description>Import an party with related main role, company and contact info in csv format, will ignore parties already entered</description>
+        <permission-service service-name="partyGroupPermissionCheck" main-action="CREATE"/>
+        <attribute mode="IN" name="uploadedFile" type="java.nio.ByteBuffer" optional="true" />
+    </service>
+    <service name="createAgreementItemTypeAttr" default-entity-name="AgreementItemTypeAttr" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a AgreementItemTypeAttr entry</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="updateAgreementItemTypeAttr" default-entity-name="AgreementItemTypeAttr" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a AgreementItemTypeAttr record</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="deleteAgreementItemTypeAttr" default-entity-name="AgreementItemTypeAttr" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a AgreementItemTypeAttr record</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+
+    <!-- Party Role services -->
+    <service name="updateRoleType" default-entity-name="RoleType" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a RoleType Record</description>
+        <auto-attributes mode="IN" include="pk"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
+    <service name="deleteRoleType" default-entity-name="RoleType" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a RoleType Record</description>
+        <auto-attributes mode="IN" include="pk"/>
+    </service>
+    <service name="createRoleTypeAttr" default-entity-name="RoleTypeAttr" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a RoleTypeAttr Record</description>
+        <auto-attributes mode="IN" include="pk"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
+    <service name="updateRoleTypeAttr" default-entity-name="RoleTypeAttr" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a RoleTypeAttr Record</description>
+        <auto-attributes mode="IN" include="pk"/>
+        <auto-attributes mode="IN" include="nonpk" optional="true"/>
+    </service>
+    <service name="deleteRoleTypeAttr" default-entity-name="RoleTypeAttr" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a RoleTypeAttr Record</description>
+        <auto-attributes mode="IN" include="pk"/>
+    </service>
+
+    <service name="createNeedType" default-entity-name="NeedType" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a NeedType</description>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+    </service>
+    <service name="updateNeedType" default-entity-name="NeedType" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a NeedType</description>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+    <service name="deleteNeedType" default-entity-name="NeedType" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a NeedType</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+
+    <!-- CommunicationEventPrpTyp services -->
+    <service name="createCommunicationEventPrpTyp" default-entity-name="CommunicationEventPrpTyp" engine="entity-auto" invoke="create" auth="true">
+        <description>Create a CommunicationEventPrpTyp</description>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+        <auto-attributes include="pk" mode="INOUT" optional="true"/>
+    </service>
+    <service name="updateCommunicationEventPrpTyp" default-entity-name="CommunicationEventPrpTyp" engine="entity-auto" invoke="update" auth="true">
+        <description>Update a CommunicationEventPrpTyp</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+        <auto-attributes include="nonpk" mode="IN" optional="true"/>
+    </service>
+    <service name="deleteCommunicationEventPrpTyp" default-entity-name="CommunicationEventPrpTyp" engine="entity-auto" invoke="delete" auth="true">
+        <description>Delete a CommunicationEventPrpTyp</description>
+        <auto-attributes include="pk" mode="IN" optional="false"/>
+    </service>
+</services>

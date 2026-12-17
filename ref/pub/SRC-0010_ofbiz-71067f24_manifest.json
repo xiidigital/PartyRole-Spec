@@ -169,3 +169,87 @@
           "must_contain": [
             "setFields",
             "thruDate",
+            "store()"
+          ]
+        },
+        {
+          "start": 99,
+          "end": 100,
+          "must_contain": [
+            "createPartyRelationship"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_path": "applications/datamodel/entitydef/party-entitymodel.xml",
+      "ranges": [
+        {
+          "start": 2301,
+          "end": 2344,
+          "must_contain": [
+            "entity-name=\"PartyRelationship\"",
+            "field name=\"fromDate\"",
+            "field name=\"thruDate\"",
+            "prim-key field=\"fromDate\""
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_path": "framework/entity/dtd/entitymodel.xsd",
+      "ranges": [
+        {
+          "start": 163,
+          "end": 168,
+          "must_contain": [
+            "enable-audit-log",
+            "default=\"false\""
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_path": "framework/entity/src/main/java/org/apache/ofbiz/entity/GenericDelegator.java",
+      "ranges": [
+        {
+          "start": 2544,
+          "end": 2551,
+          "must_contain": [
+            "createEntityAuditLogAll",
+            "getEnableAuditLog"
+          ]
+        },
+        {
+          "start": 2562,
+          "end": 2623,
+          "must_contain": [
+            "createEntityAuditLogSingle",
+            "this.create(entityAuditLog)"
+          ]
+        }
+      ]
+    },
+    {
+      "upstream_path": "applications/party/webapp/partymgr/WEB-INF/controller.xml",
+      "ranges": [
+        {
+          "start": 643,
+          "end": 669,
+          "must_contain": [
+            "request-map uri=\"createPartyRelationship\"",
+            "request-map uri=\"updatePartyRelationship\"",
+            "request-map uri=\"deletePartyRelationship\""
+          ]
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "script_path": "registro-investigacion/replicacion/29-ofbiz-relaciones/verificar_archivo.py",
+    "script_sha256": "4e97e9fcf7443cfbc38c13c5883e2279efb1c651c2dd21267c65b10abd76910f",
+    "readme_path": "registro-investigacion/replicacion/29-ofbiz-relaciones/README.md",
+    "readme_sha256": "9327227821a1a703fcf4dba80a110d8c16015ce3c8c1bdf2f05abccb9aba5c8d",
+    "execution": "cada corrida obtiene en un bare Git temporal únicamente la etiqueta fijada y los blobs enumerados; emite resumen, no texto fuente"
+  }
+}

@@ -46,4 +46,12 @@ rm -rf "$tmp"
 | `applications/datamodel/entitydef/party-entitymodel.xml` | Entidad `PartyRelationship`, campos y clave compuesta | 2301–2344 | `fromDate` forma parte de la clave; `thruDate` no. Archivo existente reutilizado byte por byte. |
 | `framework/entity/dtd/entitymodel.xsd` | atributo `enable-audit-log` | 163–168 | El valor predeterminado declarado es `false`. |
 | `framework/entity/src/main/java/org/apache/ofbiz/entity/GenericDelegator.java` | `createEntityAuditLogAll`; `createEntityAuditLogSingle` | 2544–2551; 2562–2623 | El código recorre campos y crea auditoría solo cuando `getEnableAuditLog()` es verdadero. |
-| `applications/party/webapp/partymgr/WEB-INF/c
+| `applications/party/webapp/partymgr/WEB-INF/controller.xml` | rutas de alta, actualización y baja | 643–669 | Enlaces de la interfaz a los servicios declarados. |
+
+Los siete objetos fuente tienen sus blob IDs y huellas individuales en el manifiesto. Los IDs de los dos archivos que motivaron las observaciones de revisión son `78528f9de37554b711e5c5ae1700c2ebf563d8fe` (`PartyServicesScript.groovy`) y `ea2e46438d0e62a2cff97eff63886e473cc29e38` (`GenericDelegator.java`). En esos objetos fijados, los métodos comienzan en las líneas 431, 455, 472, 2544 y 2562, respectivamente; `createEntityAuditLogSingle` termina en la línea 2623, después de la línea 2577. La inspección local confirma las ubicaciones sin depender de los comentarios del visor web.
+
+## Lectura y límites
+
+`PartyRelationship` identifica la fila mediante `partyIdFrom`, `partyIdTo`, `roleTypeIdFrom`, `roleTypeIdTo` y `fromDate`. `thruDate` queda fuera de la clave. El servicio ordinario de actualización no modifica campos PK; el de baja elimina la fila. El servicio especial cierra por `thruDate` y crea una fila nueva. La declaración de `PartyRelationship` no activa `enable-audit-log` en sus campos, y el esquema fija `false` por defecto; el código Java condiciona la generación a esa opción.
+
+Esto es evidencia del código fuente fijado y sus declaraciones, no comportamiento ejecutado. No se instaló OFBiz ni se observaron transacciones, base de datos, respuestas de servicio o registros persistidos de `EntityAuditLog`. Tampoco se infiere conducta real, autoridad, ejercicio o vigencia legal. La prueba repetida valida identidad de objetos, archivo y localizadores; no ejecuta los servicios.

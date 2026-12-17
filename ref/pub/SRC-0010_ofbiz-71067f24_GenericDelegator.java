@@ -2064,4 +2064,768 @@ public class GenericDelegator implements Delegator {
 
         //if never cached, then don't bother clearing
         if (value.getModelEntity().getNeverCache()) {
-         
+            return;
+        }
+
+        cache.remove(value);
+
+        if (!distribute) {
+            return;
+        }
+
+        DistributedCacheClear dcc = getDistributedCacheClear();
+        if (dcc != null) {
+            dcc.distributedClearCacheLine(value);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#clearAllCacheLinesByDummyPK(java.util.Collection)
+     */
+    @Override
+    public void clearAllCacheLinesByDummyPK(Collection<GenericPK> dummyPKs) {
+        if (dummyPKs == null) {
+            return;
+        }
+        for (GenericEntity entity: dummyPKs) {
+            this.clearCacheLineFlexible(entity);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#clearAllCacheLinesByValue(java.util.Collection)
+     */
+    @Override
+    public void clearAllCacheLinesByValue(Collection<GenericValue> values) {
+        if (values == null) {
+            return;
+        }
+        for (GenericValue value: values) {
+            this.clearCacheLine(value);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#getFromPrimaryKeyCache(org.apache.ofbiz.entity.GenericPK)
+     */
+    @Override
+    public GenericValue getFromPrimaryKeyCache(GenericPK primaryKey) {
+        if (primaryKey == null) {
+            return null;
+        }
+        GenericValue value = cache.get(primaryKey);
+        if (value == GenericValue.NULL_VALUE) {
+            return null;
+        }
+        return value;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#putInPrimaryKeyCache(org.apache.ofbiz.entity.GenericPK, org.apache.ofbiz.entity.GenericValue)
+     */
+    @Override
+    public void putInPrimaryKeyCache(GenericPK primaryKey, GenericValue value) {
+        if (primaryKey == null) {
+            return;
+        }
+
+        if (primaryKey.getModelEntity().getNeverCache()) {
+            if (Debug.warningOn()) {
+                Debug.logWarning("Tried to put a value of the " + value.getEntityName() + " entity in the BY PRIMARY KEY cache but this entity"
+                        + "has never-cache set to true, not caching.", MODULE);
+            }
+            return;
+        }
+
+        // before going into the cache, make this value immutable
+        value.setImmutable();
+        cache.put(primaryKey, value);
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#putAllInPrimaryKeyCache(java.util.List)
+     */
+    @Override
+    public void putAllInPrimaryKeyCache(List<GenericValue> values) {
+        if (values == null) {
+            return;
+        }
+        for (GenericValue value: values) {
+            this.putInPrimaryKeyCache(value.getPrimaryKey(), value);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#setDistributedCacheClear(org.apache.ofbiz.entity.util.DistributedCacheClear)
+     */
+    @Override
+    public void setDistributedCacheClear(DistributedCacheClear distributedCacheClear) {
+        this.distributedCacheClear.set(new ConstantFuture<>(distributedCacheClear));
+    }
+
+    // ======= XML Related Methods ========
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#readXmlDocument(java.net.URL)
+     */
+    @Override
+    public List<GenericValue> readXmlDocument(URL url) throws SAXException, ParserConfigurationException, java.io.IOException {
+        if (url == null) {
+            return null;
+        }
+        return this.makeValues(UtilXml.readXmlDocument(url, false));
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#makeValues(org.w3c.dom.Document)
+     */
+    @Override
+    public List<GenericValue> makeValues(Document document) {
+        if (document == null) {
+            return null;
+        }
+        List<GenericValue> values = new LinkedList<>();
+
+        Element docElement = document.getDocumentElement();
+
+        if (docElement == null) {
+            return null;
+        }
+        if (!"entity-engine-xml".equals(docElement.getTagName())) {
+            Debug.logError("[GenericDelegator.makeValues] Root node was not <entity-engine-xml>", MODULE);
+            throw new java.lang.IllegalArgumentException("Root node was not <entity-engine-xml>");
+        }
+        docElement.normalize();
+        Node curChild = docElement.getFirstChild();
+
+        if (curChild != null) {
+            do {
+                if (curChild.getNodeType() == Node.ELEMENT_NODE) {
+                    Element element = (Element) curChild;
+                    GenericValue value = this.makeValue(element);
+
+                    if (value != null) {
+                        values.add(value);
+                    }
+                }
+                curChild = curChild.getNextSibling();
+            } while (curChild != null);
+        } else {
+            Debug.logWarning("[GenericDelegator.makeValues] No child nodes found in document.", MODULE);
+        }
+
+        return values;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#makePK(org.w3c.dom.Element)
+     */
+    @Override
+    public GenericPK makePK(Element element) {
+        GenericValue value = makeValue(element);
+
+        return value.getPrimaryKey();
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#makeValue(org.w3c.dom.Element)
+     */
+    @Override
+    public GenericValue makeValue(Element element) {
+        if (element == null) {
+            return null;
+        }
+        String entityName = element.getTagName();
+
+        // if a dash or colon is in the tag name, grab what is after it
+        if (entityName.indexOf('-') > 0) {
+            entityName = entityName.substring(entityName.indexOf('-') + 1);
+        }
+        if (entityName.indexOf(':') > 0) {
+            entityName = entityName.substring(entityName.indexOf(':') + 1);
+        }
+        GenericValue value = this.makeValue(entityName);
+
+        ModelEntity modelEntity = value.getModelEntity();
+
+        Iterator<ModelField> modelFields = modelEntity.getFieldsIterator();
+
+        while (modelFields.hasNext()) {
+            ModelField modelField = modelFields.next();
+            String name = modelField.getName();
+            String attr = element.getAttribute(name);
+
+            if (UtilValidate.isNotEmpty(attr)) {
+                // GenericEntity.makeXmlElement() sets null values to GenericEntity.NULL_FIELD.toString(), so look for
+                //     that and treat it as null
+                if (GenericEntity.NULL_FIELD.toString().equals(attr)) {
+                    value.set(name, null);
+                } else {
+                    value.setString(name, attr);
+                }
+            } else {
+                // if no attribute try a subelement
+                Element subElement = UtilXml.firstChildElement(element, name);
+
+                if (subElement != null) {
+                    value.setString(name, UtilXml.elementValue(subElement));
+                }
+            }
+        }
+
+        return value;
+    }
+
+    // ======= Misc Methods ========
+
+    protected static class EntityEcaRuleRunner<T> {
+        private EntityEcaHandler<T> entityEcaHandler;
+        private Map<String, List<T>> eventMap;
+
+        protected EntityEcaRuleRunner(EntityEcaHandler<T> entityEcaHandler, Map<String, List<T>> eventMap) {
+            this.entityEcaHandler = entityEcaHandler;
+            this.eventMap = eventMap;
+        }
+
+        /**
+         * Eval rules.
+         * @param event            the event
+         * @param currentOperation the current operation
+         * @param value            the value
+         * @param isError          the is error
+         * @throws GenericEntityException the generic entity exception
+         */
+        protected void evalRules(String event, String currentOperation, GenericEntity value, boolean isError) throws GenericEntityException {
+            if (entityEcaHandler == null) {
+                return;
+            }
+            entityEcaHandler.evalRules(currentOperation, eventMap, event, value, isError);
+        }
+    }
+
+    /**
+     * Gets eca rule runner.
+     * @param entityName the entity name
+     * @return the eca rule runner
+     */
+    protected EntityEcaRuleRunner<?> getEcaRuleRunner(String entityName) {
+        if (this.testRollbackInProgress) {
+            return createEntityEcaRuleRunner(null, null);
+        }
+        return createEntityEcaRuleRunner(getEntityEcaHandler(), entityName);
+    }
+
+    protected static <T> EntityEcaRuleRunner<T> createEntityEcaRuleRunner(EntityEcaHandler<T> entityEcaHandler, String entityName) {
+        return new EntityEcaRuleRunner<>(entityEcaHandler, entityEcaHandler != null ? entityEcaHandler.getEntityEventMap(entityName) : null);
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#setEntityEcaHandler(org.apache.ofbiz.entity.eca.EntityEcaHandler)
+     */
+    @Override
+    public <T> void setEntityEcaHandler(EntityEcaHandler<T> entityEcaHandler) {
+        this.entityEcaHandler.set(new ConstantFuture<>(entityEcaHandler));
+        this.warnNoEcaHandler = false;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#getEntityEcaHandler()
+     */
+    @Override
+    public <T> EntityEcaHandler<T> getEntityEcaHandler() {
+        Future<EntityEcaHandler<?>> future = this.entityEcaHandler.get();
+        try {
+            return UtilGenerics.cast(future != null ? future.get() : null);
+        } catch (ExecutionException | InterruptedException e) {
+            Debug.logError(e, "Could not fetch EntityEcaHandler from the asynchronous instantiation", MODULE);
+        }
+        return null;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#getNextSeqId(java.lang.String)
+     */
+    @Override
+    public String getNextSeqId(String seqName) {
+        return this.getNextSeqId(seqName, 1);
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#getNextSeqId(java.lang.String, long)
+     */
+    @Override
+    public String getNextSeqId(String seqName, long staggerMax) {
+        Long nextSeqLong = this.getNextSeqIdLong(seqName, staggerMax);
+
+        if (nextSeqLong == null) {
+            // NOTE: the getNextSeqIdLong method SHOULD throw a runtime exception when no sequence value is found,
+            // which means we should never see it get here
+            throw new IllegalArgumentException("Could not get next sequenced ID for sequence name: " + seqName);
+        }
+
+        if (UtilValidate.isNotEmpty(this.delegatorInfo.getSequencedIdPrefix())) {
+            return this.delegatorInfo.getSequencedIdPrefix() + nextSeqLong.toString();
+        }
+        return nextSeqLong.toString();
+    }
+
+    @Override
+    public Long getNextSeqIdLong(String seqName) {
+        return this.getNextSeqIdLong(seqName, 1);
+    }
+
+    @Override
+    public Long getNextSeqIdLong(String seqName, long staggerMax) {
+        try {
+            SequenceUtil sequencer = this.atomicRefSequence.get();
+            if (sequencer == null) {
+                ModelEntity seqEntity = this.getModelEntity("SequenceValueItem");
+                sequencer = new SequenceUtil(this.getEntityHelperInfo("SequenceValueItem"), seqEntity, "seqName", "seqId");
+                if (!atomicRefSequence.compareAndSet(null, sequencer)) {
+                    sequencer = this.atomicRefSequence.get();
+                }
+            }
+            ModelEntity seqModelEntity = null;
+            try {
+                seqModelEntity = getModelReader().getModelEntity(seqName);
+            } catch (GenericEntityException e) {
+                Debug.logInfo("Entity definition not found for sequence name " + seqName, MODULE);
+            }
+            Long newSeqId = sequencer == null ? null : sequencer.getNextSeqId(seqName, staggerMax, seqModelEntity);
+            return newSeqId;
+        } catch (Exception e) {
+            String errMsg = "Failure in getNextSeqIdLong operation for seqName [" + seqName + "]: " + e.toString() + ". Rolling back transaction.";
+            Debug.logError(e, errMsg, MODULE);
+            throw new GeneralRuntimeException(errMsg, e);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#setSequencer(org.apache.ofbiz.entity.util.SequenceUtil)
+     */
+    @Override
+    public void setSequencer(SequenceUtil sequencer) {
+        this.atomicRefSequence.set(sequencer);
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#refreshSequencer()
+     */
+    @Override
+    public void refreshSequencer() {
+        this.atomicRefSequence.set(null);
+    }
+
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#setNextSubSeqId(org.apache.ofbiz.entity.GenericValue, java.lang.String, int, int)
+     */
+    @Override
+    public void setNextSubSeqId(GenericValue value, String seqFieldName, int numericPadding, int incrementBy) {
+        if (value != null && UtilValidate.isEmpty(value.getString(seqFieldName))) {
+            String sequencedIdPrefix = this.delegatorInfo.getSequencedIdPrefix();
+
+            value.remove(seqFieldName);
+            GenericValue lookupValue = this.makeValue(value.getEntityName());
+            lookupValue.setPKFields(value);
+
+            boolean beganTransaction = false;
+            try {
+                if (ALWAYS_USE_TRANS) {
+                    beganTransaction = TransactionUtil.begin();
+                }
+
+                // get values in whatever order, we will go through all of them to find the highest value
+                List<GenericValue> allValues = this.findByAnd(value.getEntityName(), lookupValue, null, false);
+                Integer highestSeqVal = null;
+                for (GenericValue curValue: allValues) {
+                    String currentSeqId = curValue.getString(seqFieldName);
+                    if (currentSeqId != null) {
+                        if (UtilValidate.isNotEmpty(sequencedIdPrefix)) {
+                            if (currentSeqId.startsWith(sequencedIdPrefix)) {
+                                currentSeqId = currentSeqId.substring(sequencedIdPrefix.length());
+                            } else {
+                                continue;
+                            }
+                        }
+                        try {
+                            int seqVal = Integer.parseInt(currentSeqId);
+                            if (highestSeqVal == null || seqVal > highestSeqVal) {
+                                highestSeqVal = seqVal;
+                            }
+                        } catch (NumberFormatException e) {
+                            Debug.logWarning("Error in make-next-seq-id converting SeqId [" + currentSeqId + "] in field: " + seqFieldName
+                                    + " from entity: " + value.getEntityName() + " to a number: " + e.toString(), MODULE);
+                        }
+                    }
+                }
+
+                int seqValToUse = (highestSeqVal == null ? 1 : highestSeqVal + incrementBy);
+                String newSeqId = sequencedIdPrefix + UtilFormatOut.formatPaddedNumber(seqValToUse, numericPadding);
+                value.set(seqFieldName, newSeqId);
+
+                // only commit the transaction if we started one...
+                TransactionUtil.commit(beganTransaction);
+            } catch (GenericEntityException e) {
+                String errMsg = "Failure in setNextSubSeqId operation for entity [" + value.getEntityName() + "]: " + e.toString()
+                        + ". Rolling back transaction.";
+                Debug.logError(e, errMsg, MODULE);
+                try {
+                    // only rollback the transaction if we started one...
+                    TransactionUtil.rollback(beganTransaction, errMsg, e);
+                } catch (GenericEntityException e2) {
+                    Debug.logError(e2, "[GenericDelegator] Could not rollback transaction: " + e2.toString(), MODULE);
+                }
+                Debug.logError(e, "Error making next seqId", MODULE);
+            }
+        }
+    }
+
+    @Override
+    public Object encryptFieldValue(String entityName, ModelField.EncryptMethod encryptMethod, Object fieldValue) throws EntityCryptoException {
+        if (encryptMethod == null) {
+            encryptMethod = ModelField.EncryptMethod.TRUE;
+        }
+        if (fieldValue != null) {
+            if (fieldValue instanceof String && UtilValidate.isEmpty(fieldValue)) {
+                return fieldValue;
+            }
+            return this.crypto.encrypt(entityName, encryptMethod, fieldValue);
+        }
+        return fieldValue;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#encryptFieldValue(java.lang.String, java.lang.Object)
+     */
+    @Override
+    public Object decryptFieldValue(String entityName, ModelField.EncryptMethod encryptMethod, String encValue) throws EntityCryptoException {
+        if (UtilValidate.isNotEmpty(encValue)) {
+            return this.crypto.decrypt(entityName, encryptMethod, encValue);
+        }
+        return null;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#setEntityCrypto(org.apache.ofbiz.entity.util.EntityCrypto)
+     */
+    @Override
+    public void setEntityCrypto(EntityCrypto crypto) {
+        this.crypto = crypto;
+    }
+
+    /**
+     * Absorb list.
+     * @param lst the lst
+     */
+    protected void absorbList(List<GenericValue> lst) {
+        if (lst == null) {
+            return;
+        }
+        for (GenericValue value: lst) {
+            value.setDelegator(this);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#getCache()
+     */
+    @Override
+    public Cache getCache() {
+        return cache;
+    }
+
+    /**
+     * Create entity audit log all.
+     * @param value    the value
+     * @param isUpdate the is update
+     * @param isRemove the is remove
+     * @throws GenericEntityException the generic entity exception
+     */
+    protected void createEntityAuditLogAll(GenericValue value, boolean isUpdate, boolean isRemove) throws GenericEntityException {
+        Timestamp nowTimestamp = UtilDateTime.nowTimestamp();
+        for (ModelField mf: value.getModelEntity().getFieldsUnmodifiable()) {
+            if (mf.getEnableAuditLog()) {
+                createEntityAuditLogSingle(value, mf, isUpdate, isRemove, nowTimestamp);
+            }
+        }
+    }
+
+    /**
+     * Create entity audit log single.
+     * @param value        the value
+     * @param mf           the mf
+     * @param isUpdate     the is update
+     * @param isRemove     the is remove
+     * @param nowTimestamp the now timestamp
+     * @throws GenericEntityException the generic entity exception
+     */
+    protected void createEntityAuditLogSingle(GenericValue value, ModelField mf, boolean isUpdate, boolean isRemove, Timestamp nowTimestamp)
+            throws GenericEntityException {
+        if (value == null || mf == null || !mf.getEnableAuditLog() || this.testRollbackInProgress) {
+            return;
+        }
+
+        String newValueText = null;
+        String oldValueText = null;
+
+        GenericValue oldGv = null;
+        if (isUpdate) {
+            // it's an update, get it from the database
+            oldGv = this.findOne(value.getEntityName(), value.getPrimaryKey(), false);
+        } else if (isRemove) {
+            oldGv = value;
+        }
+        if (oldGv == null) {
+            if (isUpdate || isRemove) {
+                oldValueText = "[ERROR] Old value not found even though it was an update or remove";
+            }
+        } else {
+            // lookup old value
+            Object oldValue = oldGv.get(mf.getName());
+            if (oldValue != null) {
+                oldValueText = oldValue.toString();
+                if (oldValueText.length() > 250) {
+                    oldValueText = oldValueText.substring(0, 250);
+                }
+            }
+        }
+
+        if (!isRemove) {
+            Object newValue = value.get(mf.getName());
+            if (newValue != null) {
+                newValueText = newValue.toString();
+                if (newValueText.length() > 250) {
+                    newValueText = newValueText.substring(0, 250);
+                }
+            }
+        }
+
+        if (!(newValueText == null ? "" : newValueText).equals((oldValueText == null ? "" : oldValueText))) {
+            // only save changed values
+            GenericValue entityAuditLog = this.makeValue("EntityAuditLog");
+            entityAuditLog.set("auditHistorySeqId", this.getNextSeqId("EntityAuditLog"));
+            entityAuditLog.set("changedEntityName", value.getEntityName());
+            entityAuditLog.set("changedFieldName", mf.getName());
+
+            String pkCombinedValueText = value.getPkShortValueString();
+            if (pkCombinedValueText.length() > 250) {
+                // uh-oh, the string is too long!
+                pkCombinedValueText = pkCombinedValueText.substring(0, 250);
+            }
+            entityAuditLog.set("pkCombinedValueText", pkCombinedValueText);
+            entityAuditLog.set("newValueText", newValueText);
+            entityAuditLog.set("oldValueText", oldValueText);
+            entityAuditLog.set("changedDate", nowTimestamp);
+            entityAuditLog.set("changedByInfo", getCurrentUserIdentifier());
+            entityAuditLog.set("changedSessionInfo", getCurrentSessionIdentifier());
+            this.create(entityAuditLog);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#cloneDelegator(java.lang.String)
+     */
+    @Override
+    public Delegator cloneDelegator(String delegatorFullName) {
+        // creates an exact clone of the delegator; except for the sequencer
+        // note that this will not be cached and should be used only when
+        // needed to change something for single instance (use).
+        GenericDelegator newDelegator = new GenericDelegator();
+        newDelegator.modelReader = this.modelReader;
+        newDelegator.modelGroupReader = this.modelGroupReader;
+        newDelegator.setDelegatorNames(UtilValidate.isNotEmpty(delegatorFullName) ? delegatorFullName : this.delegatorFullName);
+        // set the delegatorBaseName to be the same so that configuration settings all work the same as the current
+        //   delegator, allowing the new delegatorFullName to not match a delegator name in the entityengine.xml file
+        newDelegator.delegatorBaseName = this.delegatorBaseName;
+        newDelegator.delegatorInfo = this.delegatorInfo;
+        newDelegator.cache = this.cache;
+        newDelegator.distributedCacheClear.set(this.distributedCacheClear.get());
+        newDelegator.originalDelegatorName = getOriginalDelegatorName();
+        newDelegator.entityEcaHandler.set(this.entityEcaHandler.get());
+        newDelegator.crypto = this.crypto;
+        // In case this delegator is in testMode give it a reference to
+        // the rollback list
+        newDelegator.testMode = this.testMode;
+        TEST_OPERATIONS_UPDATER.set(newDelegator, this.testOperations);
+        // not setting the sequencer so that we have unique sequences.
+
+        return newDelegator;
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#cloneDelegator()
+     */
+    @Override
+    public Delegator cloneDelegator() {
+        return this.cloneDelegator(this.delegatorFullName);
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#makeTestDelegator(java.lang.String)
+     */
+    @Override
+    public Delegator makeTestDelegator(String delegatorName) {
+        GenericDelegator testDelegator = (GenericDelegator) this.cloneDelegator(delegatorName);
+        testDelegator.entityEcaHandler.set(null);
+        testDelegator.initEntityEcaHandler();
+        testDelegator.setTestMode(true);
+        return testDelegator;
+    }
+
+    private void setTestMode(boolean testMode) {
+        this.testMode = testMode;
+        if (testMode) {
+            TEST_OPERATIONS_UPDATER.set(this, new LinkedBlockingDeque<TestOperation>());
+        } else {
+            this.testOperations.clear();
+        }
+    }
+
+    private void storeForTestRollback(TestOperation testOperation) {
+        if (!this.testMode || this.testRollbackInProgress) {
+            throw new IllegalStateException("An attempt was made to store a TestOperation during rollback or outside of test mode");
+        }
+        if (testOperation.getValue().isMutable()) {
+            this.testOperations.add(testOperation);
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#rollback()
+     */
+    @Override
+    public void rollback() {
+        if (!this.testMode) {
+            Debug.logError("Rollback requested outside of testmode", MODULE);
+        }
+        this.testMode = false;
+        this.testRollbackInProgress = true;
+        if (Debug.infoOn()) {
+            Debug.logInfo("Rolling back " + testOperations.size() + " entity operations", MODULE);
+        }
+        while (!this.testOperations.isEmpty()) {
+            TestOperation testOperation = this.testOperations.pollLast();
+            if (testOperation == null) {
+                break;
+            }
+            try {
+                GenericValue gv = testOperation.getValue();
+                gv = gv.isMutable()
+                        ? gv
+                        : GenericValue.create(gv);
+                switch (testOperation.getOperation()) {
+                case INSERT -> this.removeValue(gv);
+                case UPDATE -> this.store(gv);
+                case DELETE -> {
+                    if (this.findOne(gv.getEntityName(), gv.getPrimaryKey().getAllFields(), false) == null) {
+                        this.create(gv);
+                    }
+                }
+                }
+            } catch (GenericEntityException e) {
+                Debug.logWarning(e.toString(), MODULE);
+            }
+        }
+        this.testOperations.clear();
+        this.testRollbackInProgress = false;
+        this.testMode = true;
+    }
+
+    public static final class TestOperation {
+        private final OperationType operation;
+        private final GenericValue value;
+
+        public TestOperation(OperationType operation, GenericValue value) {
+            this.operation = operation;
+            this.value = value;
+        }
+
+        public OperationType getOperation() {
+            return operation;
+        }
+
+        public GenericValue getValue() {
+            return value;
+        }
+    }
+
+    /* (non-Javadoc)
+     * @see org.apache.ofbiz.entity.Delegator#initDistributedCacheClear()
+     */
+    @Override
+    public void initDistributedCacheClear() {
+        // Nothing to do if already assigned: the class loader has already been called, the class instantiated and casted to DistributedCacheClear
+        if (this.distributedCacheClear.get() != null) {
+            return;
+        }
+
+        Callable<DistributedCacheClear> creator = this::createDistributedCacheClear;
+        FutureTask<DistributedCacheClear> futureTask = new FutureTask<>(creator);
+        if (distributedCacheClear.compareAndSet(null, futureTask)) {
+            ExecutionPool.GLOBAL_BATCH.submit(futureTask);
+        }
+    }
+
+    /**
+     * Create distributed cache clear distributed cache clear.
+     * @return the distributed cache clear
+     */
+    protected DistributedCacheClear createDistributedCacheClear() {
+        // If useDistributedCacheClear is false do nothing: the DCC member field with a null value would cause DCC code to do nothing
+        if (useDistributedCacheClear()) {
+            //time to do some tricks with manual class loading that resolves circular dependencies, like calling services
+            ClassLoader loader = Thread.currentThread().getContextClassLoader();
+            // initialize the distributedCacheClear mechanism
+            String distributedCacheClearClassName = this.delegatorInfo.getDistributedCacheClearClassName();
+
+            try {
+                Class<?> dccClass = loader.loadClass(distributedCacheClearClassName);
+                DistributedCacheClear distributedCacheClear = UtilGenerics.cast(dccClass.getDeclaredConstructor().newInstance());
+                distributedCacheClear.setDelegator(this, this.delegatorInfo.getDistributedCacheClearUserLoginId());
+                return distributedCacheClear;
+            } catch (ReflectiveOperationException e) {
+                Debug.logWarning(e, "DistributedCacheClear class with name " + distributedCacheClearClassName
+                        + " was not found, distributed cache clearing will be disabled", MODULE);
+            } catch (ClassCastException e) {
+                Debug.logWarning(e, "DistributedCacheClear class with name " + distributedCacheClearClassName
+                        + " does not implement the DistributedCacheClear interface, distributed cache clearing will be disabled", MODULE);
+            }
+        } else {
+            if (Debug.verboseOn()) {
+                Debug.logVerbose("Distributed Cache Clear System disabled for delegator [" + delegatorFullName + "]", MODULE);
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Gets distributed cache clear.
+     * @return the distributed cache clear
+     */
+    protected DistributedCacheClear getDistributedCacheClear() {
+        Future<DistributedCacheClear> future = this.distributedCacheClear.get();
+        try {
+            return future != null ? future.get() : null;
+        } catch (ExecutionException | InterruptedException e) {
+            Debug.logError(e, "Could not fetch DistributedCacheClear from the asynchronous instantiation", MODULE);
+        }
+        return null;
+    }
+
+    @Override
+    public boolean useDistributedCacheClear() {
+        return this.delegatorInfo.getDistributedCacheClearEnabled();
+    }
+
+    @Override
+    public String getCurrentSessionIdentifier() {
+        List<String> curValList = getSessionIdentifierStack();
+        return !curValList.isEmpty() ? curValList.get(0) : null;
+    }
+
+    @Override
+    public String getCurrentUserIdentifier() {
+        List<String> curValList = getUserIdentifierStack();
+        return !curValList.isEmpty() ? curValList.get(0) : null;
+    }
+}

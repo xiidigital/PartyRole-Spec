@@ -766,4 +766,208 @@ Map quickCreateCustomer() {
 }
 
 /**
- * Get the main role of this party which is
+ * Get the main role of this party which is a child of the MAIN_ROLE roletypeId
+ */
+Map getPartyMainRole() {
+    Map resultMap = success()
+
+    List<GenericValue> partyRoles = from('PartyRole')
+        .where(partyId: parameters.partyId)
+        .queryList()
+    // find the role in the list
+    String mainRoleTypeId = null
+    for (GenericValue partyRole : partyRoles) {
+        if (!mainRoleTypeId) {
+            List<GenericValue> roleTypeIn3Levels = from('RoleTypeIn3Levels')
+                    .where(topRoleTypeId: 'MAIN_ROLE', lowRoleTypeId: partyRole.roleTypeId)
+                    .queryList()
+            if (roleTypeIn3Levels) {
+                mainRoleTypeId = partyRole.roleTypeId
+            }
+        }
+    }
+    if (mainRoleTypeId) {
+        resultMap.roleTypeId = mainRoleTypeId
+        GenericValue roleType = from('RoleType')
+                .where(roleTypeId: mainRoleTypeId)
+                .cache()
+                .queryOne()
+        resultMap.description = roleType.description
+    }
+
+    return resultMap
+}
+
+// Specific methods
+
+/**
+ * Follow PartyRelationships
+ * Uses the following fields in the env (with * are required):
+ * relatedPartyIdList* (initial partyIdFrom should be in this list; accumulator of new partyIds,
+ *                      ie all partyIdTo found will be added to this, thus can support recursion)
+ * partyRelationshipTypeId
+ * roleTypeIdFrom
+ * roleTypeIdFromIncludeAllChildTypes
+ * roleTypeIdTo
+ * roleTypeIdToInclueAllChildTypes
+ * includeFromToSwitched
+ * recurse
+ * useCache (should be "true" or "false")
+ */
+Map followPartyRelationshipsInline(List relatedPartyIdList, String partyRelationshipTypeId, String roleTypeIdFrom,
+                                   String roleTypeIdFromIncludeAllChildTypes, String roleTypeIdTo, String roleTypeIdToInclueAllChildTypes,
+                                   String includeFromToSwitched, String recurse, String useCache) {
+    Map resultMap = success()
+    Timestamp nowTimestamp = UtilDateTime.nowTimestamp()
+
+    List roleTypeIdFromList = null
+    if (roleTypeIdFrom) {
+        roleTypeIdFromList = [roleTypeIdFrom]
+    }
+    if (roleTypeIdFromIncludeAllChildTypes == 'Y') {
+        List roleTypeIdListName = roleTypeIdFromList
+        Map res = getChildRoleTypesInline(roleTypeIdListName)
+        List childRoleTypeIdFromList = res.childRoleTypeIdList ?: []
+        roleTypeIdFromList = roleTypeIdFrom ? [roleTypeIdFrom] + childRoleTypeIdFromList : childRoleTypeIdFromList
+    }
+
+    List roleTypeIdToList = null
+    if (roleTypeIdTo) {
+        roleTypeIdToList = [roleTypeIdTo]
+    }
+    if (roleTypeIdToInclueAllChildTypes == 'Y') {
+        List roleTypeIdListName = roleTypeIdToList
+        Map res = getChildRoleTypesInline(roleTypeIdListName)
+        List childRoleTypeIdToList = res.childRoleTypeIdList ?: []
+        roleTypeIdToList = roleTypeIdTo ? [roleTypeIdTo] + childRoleTypeIdToList : childRoleTypeIdToList
+    }
+
+    Map res = followPartyRelationshipsInlineRecurse(relatedPartyIdList, roleTypeIdFromList, roleTypeIdToList,
+        partyRelationshipTypeId, includeFromToSwitched, recurse, nowTimestamp, useCache)
+    for (String newPartyId : res.NewRelatedPartyIdList) {
+        if (!relatedPartyIdList.contains(newPartyId)) {
+            relatedPartyIdList << newPartyId
+        }
+    }
+    resultMap.relatedPartyIdList = relatedPartyIdList
+    return resultMap
+}
+
+/**
+ * Follow PartyRelationships Recurse
+ */
+Map followPartyRelationshipsInlineRecurse (List relatedPartyIdList, List roleTypeIdFromList, List roleTypeIdToList, String partyRelationshipTypeId,
+     String includeFromToSwitched, String recurse, Timestamp searchTimestamp, String useCache) {
+
+    Map resultMap = success()
+    List newRelatedPartyIdList = []
+    List relatedPartyIdAlreadySearchedList = []
+    for (String relatedPartyId : relatedPartyIdList) {
+        if (!relatedPartyIdAlreadySearchedList.contains(relatedPartyId)) {
+            relatedPartyIdAlreadySearchedList.add(relatedPartyId)
+
+            List<EntityCondition> entityConditionList = [EntityCondition.makeCondition('partyIdFrom', relatedPartyId)]
+            if (roleTypeIdFromList) {
+                entityConditionList << EntityCondition.makeCondition('roleTypeIdFrom', EntityOperator.IN, roleTypeIdFromList)
+            }
+            if (roleTypeIdToList) {
+                entityConditionList << EntityCondition.makeCondition('roleTypeIdTo', EntityOperator.IN, roleTypeIdToList)
+            }
+            if (partyRelationshipTypeId) {
+                entityConditionList << EntityCondition.makeCondition('partyRelationshipTypeId', partyRelationshipTypeId)
+            }
+            EntityCondition condition = EntityCondition.makeCondition(entityConditionList)
+
+            // get the newest (highest date) first
+            List partyRelationshipList = from('PartyRelationship')
+                     .where(condition)
+                     .orderBy('-fromDate')
+                     .filterByDate(searchTimestamp)
+                     .cache(useCache == 'Y')
+                     .queryList()
+            partyRelationshipList.findAll { partyRel ->
+                !relatedPartyIdList.contains(partyRel.partyIdTo) && !newRelatedPartyIdList.contains(partyRel.partyIdTo) }.each {
+                newRelatedPartyIdList << it.partyIdTo
+            }
+
+            if (includeFromToSwitched == 'Y') {
+                entityConditionList = [EntityCondition.makeCondition('partyIdTo', relatedPartyId)]
+                // The roles are reversed
+                if (roleTypeIdFromList) {
+                    entityConditionList << EntityCondition.makeCondition('roleTypeIdFrom', EntityOperator.IN, roleTypeIdToList)
+                }
+                if (roleTypeIdToList) {
+                    entityConditionList << EntityCondition.makeCondition('roleTypeIdTo', EntityOperator.IN, roleTypeIdFromList)
+                }
+                if (partyRelationshipTypeId) {
+                    entityConditionList << EntityCondition.makeCondition('partyRelationshipTypeId', partyRelationshipTypeId)
+                }
+                condition = EntityCondition.makeCondition(entityConditionList)
+
+                partyRelationshipList = from('PartyRelationship')
+                        .where(condition)
+                        .orderBy('-fromDate')
+                        .filterByDate(searchTimestamp)
+                        .cache(useCache == 'Y')
+                        .queryList()
+                partyRelationshipList.findAll { partyRel ->
+                    !relatedPartyIdList.contains(partyRel.partyIdFrom) && !newRelatedPartyIdList.contains(partyRel.partyIdFrom) }.each {
+                    newRelatedPartyIdList << it.partyIdFrom
+                }
+            }
+        }
+    }
+
+    // if we found new ones, add them to the master list and if recurse=Y then recurse
+    if (newRelatedPartyIdList) {
+        relatedPartyIdList = newRelatedPartyIdList
+        if (recurse == 'Y') {
+            logVerbose("Recursively calling followPartyRelationshipsInlineRecurse NewRelatedPartyIdList=${newRelatedPartyIdList}")
+            Map res = followPartyRelationshipsInlineRecurse(relatedPartyIdList, roleTypeIdFromList, roleTypeIdToList,
+                partyRelationshipTypeId, includeFromToSwitched, recurse, searchTimestamp, useCache)
+            for (String newPartyId : res.NewRelatedPartyIdList) {
+                if ( !newRelatedPartyIdList.contains(newPartyId)) {
+                    newRelatedPartyIdList << newPartyId
+                }
+            }
+        }
+    }
+    resultMap.NewRelatedPartyIdList = newRelatedPartyIdList
+    return resultMap
+}
+
+/**
+ * Get Child RoleTypes Inline
+ */
+Map getChildRoleTypesInline (List roleTypeIdListName) {
+    Map resultMap = success()
+    List newRoleTypeIdList = []
+    List roleTypeIdAlreadySearchedList = []
+
+    for (String roleTypeId : roleTypeIdListName) {
+        if (!roleTypeIdAlreadySearchedList.contains(roleTypeId)) {
+            roleTypeIdAlreadySearchedList << roleTypeId
+
+            List roleTypeList = from('RoleType').where(parentTypeId: roleTypeId).cache().queryList()
+            roleTypeList.findAll { roleType ->
+                !roleTypeIdListName.contains(roleType.roleTypeId) && !newRoleTypeIdList.contains(roleType.roleTypeId) }.each {
+                newRoleTypeIdList << it.roleTypeId
+            }
+        }
+    }
+
+    // if we found new ones, add them to the master list and if recurse=Y then recurse
+    if (newRoleTypeIdList) {
+        roleTypeIdListName = newRoleTypeIdList
+        logVerbose("Recursively calling getChildRoleTypesInline roleTypeIdListName=${roleTypeIdListName}, newRoleTypeIdList=${newRoleTypeIdList}")
+        Map res = getChildRoleTypesInline(roleTypeIdListName)
+        for (String childRoleTypeId : res.childRoleTypeIdList) {
+            if ( !newRoleTypeIdList.contains(childRoleTypeId)) {
+                newRoleTypeIdList << childRoleTypeId
+            }
+        }
+    }
+
+    resultMap.childRoleTypeIdList = newRoleTypeIdList
+    return resultMap
+}

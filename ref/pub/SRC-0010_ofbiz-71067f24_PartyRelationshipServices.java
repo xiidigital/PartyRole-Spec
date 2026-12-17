@@ -89,4 +89,31 @@ public class PartyRelationshipServices {
                 String sideChecked = partyIdFrom.equals(partyId) ? "partyIdFrom" : "partyIdTo";
                 // We consider the last one (in time) as sole active (we try to maintain a unique relationship and keep changes history)
                 GenericValue oldPartyRelationShip = EntityQuery.use(delegator).from("PartyRelationship")
-                        .where(si
+                        .where(sideChecked, partyId, "roleTypeIdFrom", roleTypeIdFrom, "roleTypeIdTo", roleTypeIdTo, "partyRelationshipTypeId",
+                                partyRelationshipTypeId).filterByDate().queryFirst();
+                if (oldPartyRelationShip != null) {
+                    oldPartyRelationShip.setFields(UtilMisc.toMap("thruDate", UtilDateTime.nowTimestamp())); // Current becomes inactive
+                    oldPartyRelationShip.store();
+                }
+                try {
+                    Map<String, Object> resultMap = dispatcher.runSync("createPartyRelationship", context); // Create new one
+                    if (ServiceUtil.isError(resultMap)) {
+                        return ServiceUtil.returnError(ServiceUtil.getErrorMessage(resultMap));
+                    }
+                } catch (GenericServiceException e) {
+                    Debug.logWarning(e.getMessage(), MODULE);
+                    return ServiceUtil.returnError(UtilProperties.getMessage(RES_ERROR,
+                            "partyrelationshipservices.could_not_create_party_role_write",
+                            UtilMisc.toMap("errorString", e.getMessage()), locale));
+                }
+            }
+        } catch (GenericEntityException e) {
+            Debug.logWarning(e.getMessage(), MODULE);
+            return ServiceUtil.returnError(UtilProperties.getMessage(RES_ERROR,
+                    "partyrelationshipservices.could_not_create_party_role_write",
+                    UtilMisc.toMap("errorString", e.getMessage()), locale));
+        }
+        result.put(ModelService.RESPONSE_MESSAGE, ModelService.RESPOND_SUCCESS);
+        return result;
+    }
+}

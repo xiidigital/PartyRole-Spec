@@ -87,4 +87,31 @@ def main() -> None:
         notice_bytes = contents_by_path["NOTICE"]
         if b"Apache License" not in license_bytes[:300] or b"Version 2.0" not in license_bytes[:300]:
             raise SystemExit("LICENSE no identifica Apache License 2.0.")
-        if b"Apache OFBiz" not in notice_bytes or b"Apach
+        if b"Apache OFBiz" not in notice_bytes or b"Apache Software Foundation" not in notice_bytes:
+            raise SystemExit("NOTICE no contiene la atribución ASF esperada.")
+
+        for check in manifest["source_locators"]:
+            lines = contents_by_path[check["upstream_path"]].decode("utf-8").splitlines()
+            for anchor in check["ranges"]:
+                excerpt = "\n".join(lines[anchor["start"] - 1 : anchor["end"]])
+                for needle in anchor["must_contain"]:
+                    if needle not in excerpt:
+                        raise SystemExit(
+                            f"Localizador no coincide: {check['upstream_path']}"
+                            f" {anchor['start']}-{anchor['end']} falta {needle!r}."
+                        )
+
+    checksum_lines = CHECKSUMS.read_text(encoding="utf-8").splitlines()
+    if not checksum_lines:
+        raise SystemExit("SHA256SUMS está vacío.")
+    for line in checksum_lines:
+        expected, relative = line.split("  ", 1)
+        if sha256((ROOT / relative).read_bytes()) != expected:
+            raise SystemExit(f"SHA-256 local distinto: {relative}.")
+
+    print(f"OK: {verified} objetos fuente byte a byte; tag={manifest['release_tag']}; commit={commit}")
+    print("OK: blobs Git, SHA-256, tamaño, licencia/NOTICE, copias existentes y rangos de símbolo/línea.")
+
+
+if __name__ == "__main__":
+    main()
