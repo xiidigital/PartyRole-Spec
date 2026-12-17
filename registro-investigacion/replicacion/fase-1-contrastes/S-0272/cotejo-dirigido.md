@@ -1,6 +1,6 @@
 # Cotejo dirigido no archivado — S-0272
 
-[Issue #145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [ficha de S-0272](README.md) · [avance documental propuesto](https://github.com/xiidigital/PartyRole-Spec)
+[Issue #145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [ficha de S-0272](README.md) · [PR #170](https://github.com/xiidigital/PartyRole-Spec/pull/170)
 
 ## Fuente, identidad y método
 
@@ -12,7 +12,7 @@ No se descargó ni archivó el PDF y no se copió texto sustancial. El archivo n
 
 ## Observaciones directas del texto visible
 
-- **§3, tras la Fig. 1; página 2 de 6 del visor.** Describe los roles como restricciones que el agente debe seguir al entrar en un grupo desempeñando el rol; distingue la especificación del grupo de un grupo instanciado, donde pueden jugarse roles. Describe estados secuenciales de la entidad organizativa que registran, entre otros aspectos, adopción de rol y compromisos con misiones. En ese apartado el aspecto deóntico del modelo se menciona como no tratado. El texto también menciona vínculos de autoridad entre agentes en el nivel social: esto no acredita por sí mismo una autorización jurídica o un mandato externo.
+- **§3, tras la Fig. 1; páginas 2–3 de 6 del visor.** La página 2 describe los roles como restricciones que el agente debe seguir al entrar en un grupo desempeñando el rol; la página 3 distingue la especificación del grupo de un grupo instanciado, donde pueden jugarse roles. Describe estados secuenciales de la entidad organizativa que registran, entre otros aspectos, adopción de rol y compromisos con misiones. En ese apartado el aspecto deóntico del modelo se menciona como no tratado. El texto también menciona vínculos de autoridad entre agentes en el nivel social: esto no acredita por sí mismo una autorización jurídica o un mandato externo.
 - **§4, Fig. 2 y explicación; páginas 3–4 de 6 del visor.** Distingue KUOS (situación de uso del conocimiento, con agente, grupo, esquema social, rol, misión y fecha, además de valoraciones); KAOS (situación de adquisición/aprendizaje); y Accessibility (constructos autorizados para acceder o compartir, con un valor de permiso). Son dimensiones diferentes dentro de su modelo de contexto organizativo.
 - **Ejemplo de Fig. 2; página 4 de 6 del visor.** Dos entradas KUOS usan el mismo identificador textual «Myself» y el rol professor, pero señalan grupos G4 y G5 y fechas 4 de junio y 1 de diciembre de 2010. El ejemplo ilustra dos contextos de uso fechados. No declara que sean una asignación continua de la misma entidad de negocio, ni define una relación persistente de asignación Party–Role.
 
