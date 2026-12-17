@@ -72,6 +72,12 @@ def validate_source_contexts(data):
     require(roster_ctx["source_artifact"] != vote_ctx["source_artifact"], "el roster y Vote 001 deben permanecer como fuentes distintas")
     require("roster" in roster_ctx["provenance"].casefold(), "procedencia del roster no explícita")
     require("vote 001" in vote_ctx["provenance"].casefold(), "procedencia de Vote 001 no explícita")
+    access = data.get("exact_pdf_access_review", {})
+    for key in ("roster", "vote_001"):
+        record = access.get(key, {})
+        require(record.get("transcription_status") == "prior manual transcription not independently verified in this review", f"estado de transcripción no conservado: {key}")
+        require("not_retrievable" in record.get("access_in_review", "").casefold(), f"límite de acceso no conservado: {key}")
+    require("not a substitute" in access.get("gpo_relationship", "").casefold(), "GPO debe quedar explícitamente separado")
 
 
 def can_join(person_a, person_b, context_a, context_b):
@@ -188,20 +194,23 @@ def main(path):
         "ranking_member_report_is_separate_source": True,
         "missing_selection_mutation": "rejected" if missing_selection_rejected else "unexpectedly accepted",
         "missing_ranking_member_report_mutation": "rejected" if missing_role_report_rejected else "unexpectedly accepted",
-        "roster_to_vote_join": "accepted: independently recorded source contexts agree on committee/date/event and person name+state",
-        "raskin_vote_recorded": vote_rows[target]["vote"],
-        "other_named_row_control": "Norton DC remains a separate participant row",
+        "roster_to_vote_join": "not verified: exact roster and Vote 001 PDFs were not independently accessible; only prior manual transcriptions are present",
+        "transcription_context_consistency": "internal fixture consistency only; source rows unverified in this review",
+        "raskin_vote_recorded": "unverified prior manual transcription: " + vote_rows[target]["vote"],
+        "gpo_is_substitute_for_roster_or_vote001": False,
+        "other_named_row_control": "prior manual Norton transcription remains a separate fixture row; source unverified",
         "name_only_without_state_or_context": "rejected",
         "context_mutations": mutation_results,
-        "vote_metadata_matches_gpo": True,
+        "prior_transcription_fields_match_separately_documented_gpo_account": True,
         "gpo_vote_identity_mutations": vote_mutation_results,
-        "gpo_transcript_corroboration": "separate GPO transcript matches the manually transcribed Raskin No. 1 vote identity, 19 yea / 23 nay tally, and failed outcome before No. 2 begins",
+        "gpo_transcript_corroboration": "separate GPO transcript corroborates a distinct account of the Raskin No. 1 vote identity, 19 yea / 23 nay tally, and failed outcome before No. 2 begins; it does not replace either exact PDF",
+        "exact_pdf_source_status": "both document PDFs remain uncotejados in this review; file-specific rights and offline reproducibility are unverified",
         "gpo_html_sha256_is_local_archive": False,
         "assignment_id_cited_by_vote": False,
         "resolution_id_cited_by_vote": False,
         "supports_action_exclusively_in_virtue_of_role": False,
         "supports_authority_or_mandate": False,
-        "interpretation": "recorded committee participation only; not causal attribution to the role"
+        "interpretation": "no source-verified roster-to-vote inference; the prior transcription remains exploratory"
     }
     print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2))
 
