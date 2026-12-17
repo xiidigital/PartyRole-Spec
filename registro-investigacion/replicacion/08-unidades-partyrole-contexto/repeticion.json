@@ -23,23 +23,29 @@
   ],
   "assignment_projection": [
     {
-      "assignment_id": "ARTS-A-101",
+      "tmf_party_role_id": "TMF-PR-101",
+      "party_role_assignment_id": "ARTS-A-101",
       "party_id": "P1",
       "role_spec_id": "SPEC-VENDOR",
+      "role_label": "VENDOR",
       "context_id": "C1",
       "valid_for": "2026-01/2026-12"
     },
     {
-      "assignment_id": "ARTS-A-102",
+      "tmf_party_role_id": "TMF-PR-102",
+      "party_role_assignment_id": "ARTS-A-102",
       "party_id": "P2",
       "role_spec_id": "SPEC-VENDOR",
+      "role_label": "VENDOR",
       "context_id": "C1",
       "valid_for": "2026-01/2026-12"
     },
     {
-      "assignment_id": "ARTS-A-103",
+      "tmf_party_role_id": "TMF-PR-103",
+      "party_role_assignment_id": "ARTS-A-103",
       "party_id": "P2",
       "role_spec_id": "SPEC-VENDOR",
+      "role_label": "VENDOR",
       "context_id": "C2",
       "valid_for": "2026-01/2026-12"
     }
@@ -60,8 +66,8 @@
   },
   "limitations": [
     "El conteo BFO de instancias de rol de P2 entre C1 y C2 no se deduce; la identidad a través de contextos queda sin resolver.",
-    "context_id y party_role_assignment_id son campos del fixture para representar una relación contextual sintética; no se declaran campos nativos de TMF669.",
-    "Los IDs técnicos identifican filas/recursos de los esquemas; no se equiparan a un identificador de instancia ontológica.",
+    "context_id es un campo sintético del fixture, no una columna nativa de ARTS ODM 7.3 ni un campo TMF669; party_role_assignment_id corresponde al atributo técnico que ARTS denomina PartyRoleAssignmentID.",
+    "tmf_party_role_id y party_role_assignment_id son IDs técnicos de recurso/fila; no se equiparan a un identificador de instancia ontológica.",
     "La salida prueba pérdida por estas proyecciones de datos, no equivalencia ontológica ni restricciones de implementación TMF/ARTS."
   ]
 }

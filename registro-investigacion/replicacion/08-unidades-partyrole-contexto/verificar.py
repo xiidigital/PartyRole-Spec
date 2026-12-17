@@ -20,9 +20,11 @@ def proyectar(rows):
     ]
     contextual = [
         {
-            "assignment_id": row["party_role_assignment_id"],
+            "tmf_party_role_id": row["tmf_party_role_id"],
+            "party_role_assignment_id": row["party_role_assignment_id"],
             "party_id": row["party_id"],
             "role_spec_id": row["role_spec_id"],
+            "role_label": row["role_label"],
             "context_id": row["context_id"],
             "valid_for": row["valid_for"],
         }
@@ -44,8 +46,8 @@ def proyectar(rows):
         },
         "limitations": [
             "El conteo BFO de instancias de rol de P2 entre C1 y C2 no se deduce; la identidad a través de contextos queda sin resolver.",
-            "context_id y party_role_assignment_id son campos del fixture para representar una relación contextual sintética; no se declaran campos nativos de TMF669.",
-            "Los IDs técnicos identifican filas/recursos de los esquemas; no se equiparan a un identificador de instancia ontológica.",
+            "context_id es un campo sintético del fixture, no una columna nativa de ARTS ODM 7.3 ni un campo TMF669; party_role_assignment_id corresponde al atributo técnico que ARTS denomina PartyRoleAssignmentID.",
+            "tmf_party_role_id y party_role_assignment_id son IDs técnicos de recurso/fila; no se equiparan a un identificador de instancia ontológica.",
             "La salida prueba pérdida por estas proyecciones de datos, no equivalencia ontológica ni restricciones de implementación TMF/ARTS.",
         ],
     }
@@ -67,4 +69,6 @@ assert len(set(assignment_ids)) == len(rows)
 assert set(tmf_ids).isdisjoint(assignment_ids)
 assert all(r["ontological_instance_id"] is None for r in rows)
 assert result["technical_vs_ontological_identifier_control"]["mapping_asserted"] is False
+assert {r["tmf_party_role_id"] for r in result["assignment_projection"]} == set(tmf_ids)
+assert {r["party_role_assignment_id"] for r in result["assignment_projection"]} == set(assignment_ids)
 print(json.dumps(result, ensure_ascii=False, indent=2))
