@@ -2,6 +2,12 @@
 
 [Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
 
+## Alcance temático E-08 (propuesta pendiente de revisión)
+
+Las etiquetas “pertinente”, “dudoso” y “ajeno” de la tabla histórica se basan en título y no equivalen a inclusión temática final. E-08 propone auditar el mecanismo transferible sin cambiar E-05, etiquetas, cortes, consultas ni hashes. No inicia otra consulta ni ratifica E-06. Véanse [enmienda](../../../01-protocolo-investigacion/enmiendas.md#e08--alcance-tematico-de-la-recuperacion-de-roles), [auditoría por fuente](auditoria-alcance-E08.md), [disposiciones](disposiciones-E08.json) y [verificador offline](verificar_enfoque.py).
+
+La propuesta deja fuera del corpus directo solo las lecturas registradas que no aportan mecanismo formal Party–Role (SRC-0178 y #148/S-0273); mantiene OCS/KIMAS como candidatos formales acotados, Miyata como contextual y los casos no decididos como ambiguos, no activos. #149/#150 son fixtures sintéticos. La propuesta espera revisión y no reemplaza decisiones S-0268.
+
 ## Alcance, consultas y parada
 
 El 16 de diciembre de 2026 se recuperó la primera página de cada índice mediante la cadena literal `"social roles" ontology`, con corte de publicación del 12 de diciembre de 2026. OpenAlex filtró título y resumen; Crossref consultó por título con orden de relevancia. Crossref no se interpreta como réplica exacta de OpenAlex ni se presupone que imponga una frase literal. [consultas.json](consultas.json) conserva la URL sin secretos, la hora de Ciudad de México, HTTP, el cursor recibido y el total declarado. No se usó `select` ni se conservan respuestas con resúmenes; las exportaciones locales retienen solo los campos bibliográficos.
@@ -19,7 +25,8 @@ El cribado manual de los 100 títulos de la página 2 dio 0 pertinentes, 10 dudo
 ## Selección y conciliación
 
 - **Pertinente:** el título identifica un rol como concepto, unidad de explicación, relación, función, contexto o compromiso. **Dudoso:** términos próximos o título genérico sin estructura comprobable. **Ajeno:** el tema del título no declara una unidad Party–Role comparable. La clasificación de la página 1 está en [decisiones.json](decisiones.json); la de la página 2 está en [decisiones-pagina2.json](decisiones-pagina2.json), asociada a IDs estables de OpenAlex, no a posiciones. La exportación [openalex-pagina-2.csv](openalex-pagina-2.csv) contiene los 100 títulos y decisión y motivo por fila. No es un clasificador entrenado ni una decisión de texto completo.
-- La [exportación OpenAlex](../../exportaciones/2026-12-16-openalex-roles-e05-pagina-1.csv) y la [exportación Crossref](../../exportaciones/2026-12-16-crossref-roles-e05-pagina-1.csv) contienen decisión y motivo por fila. [conciliacion.json](conciliacion.json) conserva los cuatro DOI comunes, con ambas procedencias y posiciones. Hay 200 filas y 196 grupos después de agrupar esos DOI, no un recuento exhaustivo de obras. La comparación conservadora de título, autor inicial y año no detectó cruces adicionales cuando faltaba DOI. Tres DOI comunes corresponden a títulos pertinentes en ambos índices: 29 filas pertinentes equivalen aquí a 26 entradas tras agrupar por DOI.
+- La [exportación OpenAlex](../../exportaciones/2026-12-16-openalex-roles-e05-pagina-1.csv) y la [exportación Crossref](../../exportaciones/2026-12-16-crossref-roles-e05-pagina-1.csv) contienen decisión y motivo por fila.
+- La auditoría retrospectiva E-08 cubre 300 filas recuperadas: 267 residuales y 33 S-0268. En las residuales, 12 filas/9 obras enlazan antecedentes del piloto por ID/DOI exacto o duplicado explícito; 252 no tienen cruce piloto exacto y siguen ambiguas solo por metadatos; 3 conservan seguimientos previos. S-0268 añade un cruce exacto (Witt, libro 2023) y una coincidencia exacta de título sin ID/DOI que permanece ambigua y no hereda lectura. Entre las 13 filas exactas (10 obras) hay lecturas completas, dirigidas/parciales y registros sin contenido leído; ninguna decide inclusión/exclusión E-08. Véanse [auditoría completa](auditoria-lotes-E08.md), [cruce reproducible de 300 filas](cruce-piloto-E08.csv), [ambigüedades separadas](ambiguedades-piloto-E08.csv), [disposiciones residuales](disposiciones-resto-E08.csv) y [verificador offline](verificar_restantes_E08.py). Las exportaciones E-05, etiquetas y hashes originales se conservan. [conciliacion.json](conciliacion.json) registra sus cuatro DOI comunes entre índices; no equivale a un censo exhaustivo de obras.
 - Fales, Natanson y Asuquo reaparecen en los dos índices; Masolo reaparece en OpenAlex como W7250647378. Son controles contra el piloto, no nuevas incorporaciones ni prueba de acceso recuperado. El cuarto DOI común corresponde a un título genérico de ontología social.
 - [conciliacion-pagina2.json](conciliacion-pagina2.json) documenta total y bordes, ausencia de DOI comunes con las páginas previas y la parada E-05; no interpreta la cola no recuperada como obras excluidas.
 - Contrastes a priorizar por título, pendientes de lectura: [A Foundational Ontology of Organizations and Roles](https://doi.org/10.1007/11961536_6) (rol y organización), [Ontology Design and Reuse with Conceptual Roles](https://doi.org/10.1007/978-3-540-88737-9_9) (reutilización conceptual) y [Towards an Ontology of Roles and States](https://doi.org/10.1007/s10670-025-01036-1) (rol y estado). Su presencia en un índice no valida definiciones, cobertura ni publicación primaria.
@@ -36,6 +43,33 @@ cmp /tmp/pr12-replica/crossref-pagina-1.csv registro-investigacion/exportaciones
 cmp /tmp/pr12-replica/conciliacion.json "$p/conciliacion.json"
 sha256sum -c "$p/SHA256SUMS"
 ```
+
+La validación del cruce E-08 es de solo lectura sobre el árbol versionado: comprueba primero todos los hashes del manifiesto, regenera los resultados en un temporal y compara los cinco artefactos generados byte a byte con los registrados. Si falta un archivo o difiere, falla sin repararlo. La salida debe coincidir con `corrida-1-restantes-E08.json`:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles
+python3 "$p/verificar_restantes_E08.py" > /tmp/e08-validacion.json
+cmp /tmp/e08-validacion.json "$p/corrida-1-restantes-E08.json"
+```
+
+La generación explícita también opera en una copia nueva fuera del repositorio; nunca sobrescribe los artefactos versionados. El destino debe no existir o estar vacío:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles
+python3 "$p/verificar_restantes_E08.py" --regenerate /tmp/e08-generacion
+```
+
+Los controles de no autoreparación se reproducen en copias temporales construidas solo con fuentes textuales y los paths de `SHA256SUMS`. Incluyen positivos repetidos y negativos de disposición y localizador de Loebe (con hash del fixture actualizado para llegar a la comparación de generación), además de un artefacto ausente. Cada fallo verifica que los bytes modificados no cambien y que el archivo faltante no se recree:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles
+python3 "$p/probar_verificador_restantes_E08.py" > /tmp/e08-guard-1.json
+cmp /tmp/e08-guard-1.json "$p/prueba-verificador-restantes-E08-1.json"
+python3 "$p/probar_verificador_restantes_E08.py" > /tmp/e08-guard-2.json
+cmp /tmp/e08-guard-2.json "$p/prueba-verificador-restantes-E08-2.json"
+```
+
+Estas pruebas no hacen consultas, no leen ni copian PDFs y no cambian E-05 ni adjudican E-08.
 
 La segunda página se reproduce de forma independiente, sin red, a partir de metadata y decisiones por ID:
 

@@ -2,6 +2,8 @@
 
 [#142 · S-0270](https://github.com/xiidigital/PartyRole-Spec/issues/142) · [SRC-0178](../../../../../02-bibliografia/SRC-0178.md) · [PR-10/#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [PR #149](https://github.com/xiidigital/PartyRole-Spec/pull/149)
 
+> **Estado E-08 propuesto:** SRC-0178 queda como registro histórico, excluido del corpus directo y de la síntesis activa. Los fixtures de #149/#150 siguen siendo sintéticos; las citas a la fuente preservan procedencia de diseño, no evidencia empírica.
+
 ## Alcance y no duplicación
 
 La matriz de #29 separa expectativa, ocupación, participación y ejercicio; el ensayo SKOS de [perfiles.md](../../../../../02-bibliografia/perfiles.md) conserva perfiles y correspondencias terminológicas. SRC-0178, leído en #142/#143, trata la concepción del rol desde la perspectiva del actor y las expectativas de otros; deja abierta su relación con el enactment. La búsqueda en #29, #142, índice, registros históricos y PR abiertos no encontró un ensayo previo que modele juntos emisor, persona focal, expectativa enviada e interpretación recibida. Este bloque se limita a esa distinción documental. Los ejemplos del JSON son inventados y no describen hechos de la UE.

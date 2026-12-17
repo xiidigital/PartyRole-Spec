@@ -2,6 +2,8 @@
 
 [Seguimiento de S-0270 en #142](https://github.com/xiidigital/PartyRole-Spec/issues/142) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [expectativas y perspectiva de rol en PR #149](https://github.com/xiidigital/PartyRole-Spec/pull/149) · [matriz de PR-10/#29](../../../../../02-bibliografia/posicion-obligacion-ejercicio.md)
 
+> **Estado E-08 propuesto:** SRC-0178 queda como registro histórico, excluido del corpus directo y de la síntesis activa. Los fixtures de #149/#150 siguen siendo sintéticos; las citas a la fuente preservan procedencia de diseño, no evidencia empírica.
+
 ## Hueco acotado y términos
 
 #29 ya cubre correcciones de fechas/identificadores de asignación y la necesidad de distinguir rectificación de reemplazo cuando hay estados enlazados antes/después ([control en #29](https://github.com/xiidigital/PartyRole-Spec/issues/29#issuecomment-7673967646)). #149 conserva expectativas enviadas e interpretaciones recibidas de rol con marcas de tiempo propias, pero no modela el mensaje fuente ni la corrección posterior de una lectura documental.

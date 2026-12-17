@@ -4,6 +4,8 @@
 
 **Pregunta.** ¿Qué distingue la concepción del rol de su ejercicio en el análisis de Friedrichs y Sommer, y qué alcance tiene para PartyRole?
 
+> **Estado E-08 propuesto:** SRC-0178 queda como registro histórico, excluido del corpus directo y de la síntesis activa. Los fixtures de #149/#150 siguen siendo sintéticos; las citas a la fuente preservan procedencia de diseño, no evidencia empírica.
+
 ## Resultado dirigido
 
 La fuente primaria define los roles sociales en términos de posición/categoría reconocida y expectativas de ego/alter; separa esa noción de la concepción que el actor tiene de su posición y de las expectativas ajenas. Su codificación observa instrumentos, metas y otros significativos en documentos, y estudia cambios por rol y en la composición y jerarquía del conjunto de roles. La fuente no presenta un esquema de asignaciones Party–Role ni prueba que una concepción declarada corresponda al ejercicio efectivo.
