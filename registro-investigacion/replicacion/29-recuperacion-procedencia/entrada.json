@@ -1,0 +1,52 @@
+{
+  "version_fixture": "1.0.0",
+  "sintetico": true,
+  "nota": "Derivado del C1 sintético de #160. La correspondencia externa es una simulación propia, no un campo ni un requisito de UBL o TMF669.",
+  "inventario_fuente_version": "tmf669-fixture-1.0.0",
+  "registros_fuente": [
+    {
+      "id": "PR-A",
+      "engagedParty": "P-17",
+      "role": "Supplier",
+      "contexto_externo": "Contrato-A",
+      "validFor": {"startDateTime": "2026-01-01T00:00:00Z", "endDateTime": "2026-12-31T23:59:59Z"}
+    },
+    {
+      "id": "PR-B",
+      "engagedParty": "P-17",
+      "role": "Supplier",
+      "contexto_externo": "Contrato-B",
+      "validFor": {"startDateTime": "2026-05-01T00:00:00Z", "endDateTime": "2026-08-31T23:59:59Z"}
+    }
+  ],
+  "proyeccion": {
+    "document_id": "INV-2026-42",
+    "issueDate": "2026-06-15",
+    "ruta": "/Invoice/AccountingSupplierParty/Party/PartyIdentification/ID",
+    "party_id": "P-17",
+    "party_id_scheme": "urn:fixture:party-id",
+    "funcion_documental": "AccountingSupplierParty",
+    "fragmento_xml": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-42</cbc:ID><cbc:IssueDate>2026-06-15</cbc:IssueDate><cac:AccountingSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"urn:fixture:party-id\">P-17</cbc:ID></cac:PartyIdentification></cac:Party></cac:AccountingSupplierParty></Invoice>"
+  },
+  "tabla_correspondencia": {
+    "version": "correspondencia-sintetica-1.0.0",
+    "esquema_clave": ["document_id", "ruta", "fragmento_sha256"],
+    "filas": [
+      {
+        "document_id": "INV-2026-42",
+        "ruta": "/Invoice/AccountingSupplierParty/Party/PartyIdentification/ID",
+        "fragmento_sha256": "19d54725ecdd1c7482e2124cb4834e04256c094867269eb9d83570fd63479e12",
+        "ids_registros_fuente_asociados": ["PR-A", "PR-B"],
+        "semantica": "Conjunto de IDs que esta tabla sintética registra como asociados a la proyección; no selecciona cuál actuó."
+      }
+    ]
+  },
+  "tabla_clave_ambigua": {
+    "version": "correspondencia-ambigua-1.0.0",
+    "esquema_clave": ["party_id", "role_label"],
+    "filas": [
+      {"party_id": "P-17", "role_label": "Supplier", "source_record_id": "PR-A"},
+      {"party_id": "P-17", "role_label": "Supplier", "source_record_id": "PR-B"}
+    ]
+  }
+}
