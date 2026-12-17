@@ -19,7 +19,7 @@
 | SRC-0003 §3.2, 166 | Borgo et al. (2014), *Technical artifact: An integrated perspective* | Menciona el artefacto técnico como término de comparación. |
 | SRC-0003 §3.2, 166–167 | Turner (2011), *Specification* | Adopta el criterio normativo de especificación y remite a las pp. 144 y 147. |
 | SRC-0003 §3.2, 166 | Turner (2005), *The foundations of specification* | Menciona una formalización complementaria. |
-| SRC-0003 §3.2, 167 | Duncan (2017), *Ontological distinctions between hardware and software* | Discute el incumplimiento de una especificación mediante un ejemplo de las pp. 16–17. |
+| SRC-0003 §3.2, 167 | Duncan (2017), *Ontological distinctions between hardware and software* | Discute el incumplimiento de una especificación mediante el ejemplo de la pila, §2.4, pp. impresas 16–17; cotejo dirigido del original en [originales-rastreo.md](originales-rastreo.md#duncan-2017). No acredita roles organizacionales. |
 | SRC-0003 §3.2, 167 | Vieu et al. (2008), *Artefacts and roles: Modelling strategies in a multiplicative ontology* | Menciona la cercanía entre modelar artefactos y roles. |
 | SRC-0003 §3.3, 167 | Miranda et al. (2016), *An ontological analysis of capability modeling in defense enterprise architecture frameworks* | Adopta como punto de partida la capacidad como disposición. |
 | SRC-0003 §3.3, 167 | Merrell et al. (2019), *Mental capabilities* | Apoya la misma clasificación mediante una cita conjunta con Miranda et al. |
@@ -38,3 +38,7 @@ Para [F-0001](../08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03
 ## Cotejo del 2026-12-13
 
 Donnelly (2005) y Bird (2016) se cotejaron en copias de autor; Turner (2011) quedó en acceso pendiente con pasajes corroborados por fuentes secundarias. Decisiones de rastreo y revisión de F-0001 en [originales-rastreo.md](originales-rastreo.md).
+
+## Cotejo del 2026-12-17
+
+Duncan (2017), DOI 10.3233/AO-170175: metadatos cotejados con SAGE y pasaje §2.4, pp. impresas 16–17, verificado en copia de autor visible en ResearchGate. Se añadió el localizador y el límite interpretativo a [originales-rastreo.md](originales-rastreo.md#duncan-2017). La obra ya está incluida en las 14 obras distintas; el recuento no cambia. Esta actualización no vuelve a verificar visualmente la ocurrencia en SRC-0003, no añade una obra ni modifica el estado provisional de F-0001.
