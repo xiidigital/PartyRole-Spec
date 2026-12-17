@@ -38,7 +38,7 @@ flowchart LR
 ## Qué sigue abierto
 
 - **Estado del arte:** el [registro F-0001](08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03) y las lecturas de [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) siguen provisionales. Cada resultado indica si se consultó el texto completo, el resumen o solo los metadatos.
-- **Traducción entre estándares:** [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) pone a prueba qué se conserva y qué no puede reconstruirse al cambiar de representación. El [#160](https://github.com/xiidigital/PartyRole-Spec/pull/160) documenta la comparación entre ORG, TMF669, ARTS y UBL; sigue en revisión y no se presenta como resultado integrado.
+- **Traducción entre estándares:** [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) pone a prueba qué se conserva y qué no puede reconstruirse al cambiar de representación. El [PR #160](https://github.com/xiidigital/PartyRole-Spec/pull/160) ya está integrado en `main` en `037bbc6cf0e3b515747e9fe2cd64cea7999cce5a`; documenta una comparación sintética entre ORG, TMF669, ARTS y UBL, sin declarar conformidad ni probar autoridad o ejercicio.
 - **Propuesta conceptual:** aún se evalúa si hace falta. No hay una especificación adoptada ni una implementación Django en curso.
 
 ## Navegación
