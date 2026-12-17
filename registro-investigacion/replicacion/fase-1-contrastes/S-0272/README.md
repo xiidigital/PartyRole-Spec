@@ -24,6 +24,11 @@ El resumen describe conceptos ontológicos anotados con el contexto organizativo
 
 **Nivel de lectura:** metadatos y resumen verificables; se observaron pasajes en un PDF de seis páginas servido desde el directorio institucional del coautor, pero la versión exacta no se pudo identificar. Esas observaciones no se usan como evidencia confirmatoria ni equivalen a lectura analítica completa. No se descargó ni conservó PDF, no se asigna SRC y no se afirma licencia abierta para redistribución.
 
+
+## Cotejo dirigido adicional
+
+La observación exploratoria anterior se amplió con un cotejo selectivo de pasajes sobre roles, estados organizativos y contexto de uso, sin descargar ni archivar el PDF. El resultado y sus localizadores están en el [cotejo dirigido](cotejo-dirigido.md). La versión exacta sigue sin identificarse y no se acredita permiso de archivo o redistribución; el resumen y los metadatos del registro de #146 siguen siendo la evidencia confirmatoria.
+
 ## Reproducción y límites
 
 Desde la raíz del repositorio, con red disponible:
