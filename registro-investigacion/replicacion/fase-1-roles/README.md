@@ -44,6 +44,33 @@ cmp /tmp/pr12-replica/conciliacion.json "$p/conciliacion.json"
 sha256sum -c "$p/SHA256SUMS"
 ```
 
+La validación del cruce E-08 es de solo lectura sobre el árbol versionado: comprueba primero todos los hashes del manifiesto, regenera los resultados en un temporal y compara los cinco artefactos generados byte a byte con los registrados. Si falta un archivo o difiere, falla sin repararlo. La salida debe coincidir con `corrida-1-restantes-E08.json`:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles
+python3 "$p/verificar_restantes_E08.py" > /tmp/e08-validacion.json
+cmp /tmp/e08-validacion.json "$p/corrida-1-restantes-E08.json"
+```
+
+La generación explícita también opera en una copia nueva fuera del repositorio; nunca sobrescribe los artefactos versionados. El destino debe no existir o estar vacío:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles
+python3 "$p/verificar_restantes_E08.py" --regenerate /tmp/e08-generacion
+```
+
+Los controles de no autoreparación se reproducen en copias temporales construidas solo con fuentes textuales y los paths de `SHA256SUMS`. Incluyen positivos repetidos y negativos de disposición y localizador de Loebe (con hash del fixture actualizado para llegar a la comparación de generación), además de un artefacto ausente. Cada fallo verifica que los bytes modificados no cambien y que el archivo faltante no se recree:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles
+python3 "$p/probar_verificador_restantes_E08.py" > /tmp/e08-guard-1.json
+cmp /tmp/e08-guard-1.json "$p/prueba-verificador-restantes-E08-1.json"
+python3 "$p/probar_verificador_restantes_E08.py" > /tmp/e08-guard-2.json
+cmp /tmp/e08-guard-2.json "$p/prueba-verificador-restantes-E08-2.json"
+```
+
+Estas pruebas no hacen consultas, no leen ni copian PDFs y no cambian E-05 ni adjudican E-08.
+
 La segunda página se reproduce de forma independiente, sin red, a partir de metadata y decisiones por ID:
 
 ```sh
