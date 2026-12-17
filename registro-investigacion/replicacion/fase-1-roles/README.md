@@ -2,6 +2,12 @@
 
 [Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
 
+## Alcance temático E-08 (propuesta pendiente de revisión)
+
+Las etiquetas “pertinente”, “dudoso” y “ajeno” de la tabla histórica se basan en título y no equivalen a inclusión temática final. E-08 propone auditar el mecanismo transferible sin cambiar E-05, etiquetas, cortes, consultas ni hashes. No inicia otra consulta ni ratifica E-06. Véanse [enmienda](../../../01-protocolo-investigacion/enmiendas.md#e08--alcance-tematico-de-la-recuperacion-de-roles), [auditoría por fuente](auditoria-alcance-E08.md), [disposiciones](disposiciones-E08.json) y [verificador offline](verificar_enfoque.py).
+
+La propuesta deja fuera del corpus directo solo las lecturas registradas que no aportan mecanismo formal Party–Role (SRC-0178 y #148/S-0273); mantiene OCS/KIMAS como candidatos formales acotados, Miyata como contextual y los casos no decididos como ambiguos, no activos. #149/#150 son fixtures sintéticos. La propuesta espera revisión y no reemplaza decisiones S-0268.
+
 ## Alcance, consultas y parada
 
 El 16 de diciembre de 2026 se recuperó la primera página de cada índice mediante la cadena literal `"social roles" ontology`, con corte de publicación del 12 de diciembre de 2026. OpenAlex filtró título y resumen; Crossref consultó por título con orden de relevancia. Crossref no se interpreta como réplica exacta de OpenAlex ni se presupone que imponga una frase literal. [consultas.json](consultas.json) conserva la URL sin secretos, la hora de Ciudad de México, HTTP, el cursor recibido y el total declarado. No se usó `select` ni se conservan respuestas con resúmenes; las exportaciones locales retienen solo los campos bibliográficos.

@@ -12,6 +12,7 @@
 
 | E-06 | 2026-12-12 | [PR-02](https://github.com/xiidigital/PartyRole-Spec/issues/2) coteja el protocolo con las guías SMS SRC-0004 (texto completo) y SRC-0005 (resumen y metadatos) y propone ajustar subpreguntas del mapa, esquema de clasificación, segunda revisión, validación de búsqueda y parada, *snowballing*, calidad y reporte antes de ampliar el cribado. | El piloto no se reclasifica. Sin estos ajustes, el mapa carecería de facetas, de estimación de acuerdo y de límites de cobertura defendibles. La ratificación espera que Niji entregue el texto completo de SRC-0005. |
 | E-07 | 2026-12-15 | [PR-11 · #119](https://github.com/xiidigital/PartyRole-Spec/issues/119) incorpora una evaluación exploratoria, separada y condicionada, de la necesidad de una especificación abierta y, solo si la evidencia lo justifica, de posibles vías institucionales. | No modifica RQ-01–RQ-09, E-05/E-06, el piloto académico, sus recuentos, ni PR-10 · #29. La hipótesis es falsable y admite como resultado válido que la combinación de estándares existentes baste para los escenarios examinados. Las fuentes técnicas e institucionales se registrarán por separado; no se presume vacío, vigencia de requisitos, idoneidad de CNCF, candidatura ni contacto. [Alcance y puertas](../00-proyecto/evaluacion-especificacion-abierta.md). |
+| E-08 | 2026-12-17 | [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) propone un criterio temático posterior al corte E-05 para convertir etiquetas léxicas en selección dirigida por mecanismo. | Las etiquetas históricas de título, DOI y cruce se conservan intactas. La propuesta separa inclusión formal transferible, exclusión sustentada por lectura/constructo, contexto y ambigüedad; no modifica consultas ni conteos de E-05, no sustituye registros originales y no ratifica E-06. Está pendiente de revisión antes de aplicarse a nuevas lecturas. [Auditoría y reproducción](../registro-investigacion/replicacion/fase-1-roles/auditoria-alcance-E08.md). |
 
 <a id="e07-evaluacion-especificacion-abierta"></a>
 <a id="e-07-evaluacion-especificacion-abierta"></a>
@@ -31,6 +32,20 @@ flowchart LR
   D -->|Indeterminada| L[Conservar límite de evidencia]
   D -->|Sí| I[Comparar vías institucionales oficiales]
 ```
+
+<a id="e08--alcance-tematico-de-la-recuperacion-de-roles"></a>
+
+## E-08 · Alcance temático de la recuperación de roles
+
+2026-12-17 · [Propuesta vinculada a PR-12 / #131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7814150387). **Estado: propuesta pendiente de revisión; no operativa para reabrir la recuperación.** Esta enmienda afina la interpretación temática posterior de los resultados ya recuperados; no modifica consulta, orden, cuotas, etiquetas de título, cursores, recuentos ni reglas de parada de E-05. E-06 sigue propuesta pendiente de ratificación.
+
+1. **Pertinencia por mecanismo.** Una coincidencia con “social roles”, “role”, “expectations” o términos afines no establece pertinencia. Para conservar como comparador directo se requiere que el texto o artefacto verificado explicite un mecanismo formal/estructurado transferible a una pregunta vigente: identidad de parte/agente, tipo de rol, asignación contextual/temporal, participación, facultad, delegación o ejercicio. Registrar pregunta y mecanismo.
+2. **Exclusión sustentada.** Se excluye del corpus directo una obra cuyo aporte verificado se limite a roles de género, patriarcado, feminismo u otras expectativas socioculturales si no presenta además un mecanismo formal transferible. La decisión se apoya en el constructo y lectura disponible, nunca en una palabra del título sola. Las etiquetas históricas “ajeno” y “dudoso” no sustituyen esta justificación.
+3. **Ambigüedad.** Si solo hay ficha/resumen, acceso incompleto o falta evidencia para decidir la transferencia, mantener ambiguo/en espera; no promover a bibliografía activa ni excluir por inferencia.
+4. **Fuentes y derivados.** Los fixtures sintéticos no son evidencia empírica ni fuente directa. Una fuente contextual puede quedar enlazada sin integrar corpus directo. Revisar PR compuestos por artefacto: una pieza formal no vuelve pertinente a cada componente y una pieza contextual no invalida el resto.
+5. **Preservación.** Mantener exportaciones crudas, versiones, hashes, cursores, fuentes y decisiones históricas. La auditoría añade una capa por registro y conserva literalmente campos E-05/S-0268. No iniciar otra página/consulta ni reabrir Scopus hasta revisar la enmienda. E-08 no implica agotamiento, cobertura nueva ni modificación de E-05.
+
+La aplicación retrospectiva se documenta en [la auditoría por fuente y derivado](../registro-investigacion/replicacion/fase-1-roles/auditoria-alcance-E08.md), con verificador offline. Hasta revisión, las disposiciones son propuestas aditivas y las decisiones históricas siguen como se ejecutaron.
 
 ## Instrumento de selección
 
