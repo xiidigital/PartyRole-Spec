@@ -14,7 +14,7 @@ Issue: https://github.com/xiidigital/PartyRole-Spec/issues/165 · Coordinación:
 
 ## Adenda de revisión · 2026-12-17
 
-La revisión automática de PR #166 señaló que el issue y paquete carecían de referencias en STATUS e índice. Se añadieron enlaces aditivos únicamente a la fila PR-10 de `STATUS.md` y `incidencias/indice.md`, con estado “en revisión” y el orden de integración pendiente de reconciliar PRs concurrentes. No se reescribió la bitácora general ni otras filas. El alcance del fixture y sus tres salidas permanece igual.
+La revisión automática de PR #166 señaló que el issue y paquete carecían de referencias en STATUS e índice. Se añadieron enlaces aditivos únicamente a la fila PR-10 de `STATUS.md` y `incidencias/indice.md`; no se reescribió la bitácora general ni otras filas. La coordinación inicial en #76 pospuso esta integración mientras se revisaban PRs concurrentes. La comparación posterior de sus deltas comprobó que no dependen del contenido del paquete: #139/#140 cambian PR-12/13/14, #148 agrega S-0273, #152 agrega S-0274 y #155 agrega S-0269. La fila PR-10 queda protegida al reconciliar esos registros. Esta nota conserva la secuencia de decisiones sin afirmar que #166 ya se fusionó. El fixture conserva sus tres casos y el control M1 separado.
 
 ## Ajustes de revisión · 2026-12-17
 
