@@ -15,7 +15,9 @@
 | [Evento organizativo 115267](https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=115267) y [roster adjunto, p. 1](https://docs.house.gov/meetings/GO/GO00/20230131/115267/HMTG-118-GO00-20230131-SD002.pdf#page=1) | Repositorio oficial del Comité; reunión del comité pleno, 31-ene-2023 | El evento enlaza un roster del comité pleno del 118.º Congreso. El roster lista Jamie Raskin (MD), *Ranking Member*, y Eleanor Holmes Norton (DC); declara cero vacantes. | Registro primario de composición en esa fecha. El ID de la página de evento y el código `GO00` son contexto de navegación/ruta; no son IDs de persona o asignación citados por la votación. El roster no identifica un ID de asignación. |
 | [Vote 001, p. 1](https://docs.house.gov/meetings/GO/GO00/20230131/115267/CRPT-118-GO00-Vote001-20230131-U1.pdf#page=1) | Repositorio oficial del Comité; 31-ene-2023 | Voto sobre una enmienda a las reglas ofrecida por Raskin. La fila “Mr. Raskin (MD) (Ranking Member)” marca Aye. La fila distinta “Ms. Norton (DC)” también marca Aye. Resultado: 19 Ayes, 23 Nays; falló. | Acta nominal primaria de un voto registrado. La fila repite el rótulo del cargo y registra la participación del miembro; no dice que votó en virtud exclusiva de ese cargo ni enlaza la resolución o un ID de asignación. |
 
-No se descargan ni archivan los PDF. No se ha verificado una licencia de redistribución para los adjuntos; este candidato conserva solo metadatos, localizadores y datos factuales mínimos derivados. No afirma que el sitio o los adjuntos estén bajo una licencia abierta.
+### <a id="limite-de-conservacion"></a>Conservación pendiente
+
+No se descargan ni archivan los PDF. No se ha verificado una licencia de redistribución para los adjuntos; este candidato conserva solo metadatos, localizadores y datos factuales mínimos derivados. No afirma que el sitio o los adjuntos estén bajo una licencia abierta. La regla general de AGENTS.md pide preservar fuentes públicas; aquí no se cumple porque la instrucción de este bloque prohíbe copiar los PDF o texto sustancial. En esta interacción se pudo leer el texto del original mediante la apertura del evento oficial y su enlace al PDF; la revisión automática informó que sus propios accesos a los dos PDF devolvieron 403. Sin el original conservado, la réplica offline y la verificación independiente siguen limitadas. El punto de conservación permanece pendiente y la transcripción no sustituye al original.
 
 ## Unión y conclusión limitada
 
@@ -33,7 +35,7 @@ Requiere Python 3, solo biblioteca estándar. El JSON registra datos derivados y
 python3 verify.py case.json
 ```
 
-`run-1.json` y `run-2.json` son salidas de dos ejecuciones limpias. `SHA256SUMS` fija el paquete. El control prueba una regla de unión sintética sobre datos estructurados manualmente; no extrae los originales ni valida la corrección de la transcripción.
+`run-1.json` y `run-2.json` son salidas de dos ejecuciones. `SHA256SUMS` fija el paquete. El verificador exige los campos fuente que distinguen la elección para el comité de la elección partidaria reportada como Ranking Member, y rechaza mutaciones que borren cualquiera de esos bloques. El control prueba una regla de unión sintética sobre datos estructurados manualmente; no extrae los originales ni valida la corrección de la transcripción.
 
 ## Diagrama
 
