@@ -6,7 +6,9 @@
 
 Una coincidencia con “social role” o “role” no determina pertinencia. Para conservar un comparador directo hace falta un mecanismo formal o estructurado explícito que corresponda a una pregunta vigente: identidad de parte/agente, tipo de rol, asignación contextual/temporal, participación, facultad, delegación o ejercicio. Si el expediente accesible no permite decidir, mantener ambiguo/en espera y fuera de la bibliografía activa. Excluir una obra de género, patriarcado, feminismo u otras expectativas socioculturales exige verificar su constructo y que no ofrece un mecanismo formal transferible; nunca decidir por una palabra del título sola.
 
-La matriz añade una disposición E-08, preservando literalmente E-05 y S-0268. “Candidato formal” no es inclusión final ni prueba de asignación. “Solo contexto” no entra en el corpus directo. Ambiguo/sin DOI no es descarte ni fuente activa.
+La matriz añade una disposición E-08, preservando literalmente E-05 y S-0268.
+
+La disposición de las 33 filas S-0268 no cubría las otras 267 filas ya recuperadas. El inventario complementario [audita los lotes completos](auditoria-lotes-E08.md) por procedencia e identificador y deja los restantes en espera metadata-only; no los clasifica por título como exclusión. “Candidato formal” no es inclusión final ni prueba de asignación. “Solo contexto” no entra en el corpus directo. Ambiguo/sin DOI no es descarte ni fuente activa.
 
 ## Cortes y preservación
 
