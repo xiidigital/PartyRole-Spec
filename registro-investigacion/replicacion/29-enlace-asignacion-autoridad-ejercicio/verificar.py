@@ -159,14 +159,14 @@ def main():
         "results": results,
         "interpretation_limit": "Rule checks on declared synthetic/transcribed fields only; no source extraction, legal validation, schema conformance, or source authentication."
     }
-    serialized = json.dumps(output, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    serialized_bytes = (json.dumps(output, ensure_ascii=False, sort_keys=True, indent=2) + "\n").encode("utf-8")
     if args.check_references:
         for name in ("run-1.json", "run-2.json"):
-            expected = (package_dir / name).read_text(encoding="utf-8")
-            if serialized != expected:
-                print(f"La salida calculada difiere de {name}; manifiesto y trazas deben revisarse.", file=sys.stderr)
+            expected = (package_dir / name).read_bytes()
+            if serialized_bytes != expected:
+                print(f"La salida calculada difiere byte a byte de {name}; manifiesto y trazas deben revisarse.", file=sys.stderr)
                 return 1
-    print(serialized, end="")
+    sys.stdout.buffer.write(serialized_bytes)
     return 0
 
 

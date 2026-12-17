@@ -57,7 +57,7 @@ cmp run-1.json run-2.json
 sha256sum -c SHA256SUMS
 ```
 
-`--check-references` compara cada salida calculada, en memoria, byte a byte con ambos JSON versionados y falla si difiere; la redirección va a `/tmp`, por lo que no sobrescribe los controles. Cada ejecución verifica mutaciones internas: retirar un instrumento del caso con acto conserva la participación reportada pero cambia autoridad de respaldada a no establecida; cambiar contexto, acción, sujeto o vencimiento del mandato revoca ese respaldo en el fixture. Para ejercicio, quitar enlace, capacidad, contexto o vigencia impide la conclusión. Si ambos valores de capacidad son nulos, tampoco hay ejercicio: el verificador exige valores presentes antes de comparar, y no permite que `None == None` funcione como enlace.
+`--check-references` serializa la salida como UTF-8, la compara como bytes con `read_bytes()` contra ambos JSON versionados y falla si difiere. También escribe el resultado por `sys.stdout.buffer`; la redirección a `/tmp` permite comparar el flujo de salida sin normalización de saltos de línea y no sobrescribe los controles. Cada ejecución verifica mutaciones internas: retirar un instrumento del caso con acto conserva la participación reportada pero cambia autoridad de respaldada a no establecida; cambiar contexto, acción, sujeto o vencimiento del mandato revoca ese respaldo en el fixture. Para ejercicio, quitar enlace, capacidad, contexto o vigencia impide la conclusión. Si ambos valores de capacidad son nulos, tampoco hay ejercicio: el verificador exige valores presentes antes de comparar, y no permite que `None == None` funcione como enlace.
 
 ### Control negativo del registro de referencia
 
@@ -80,6 +80,34 @@ if python3 verificar.py --check-references > /tmp/enlace-mutado.json; then
   echo "ERROR: la mutación pasó la comparación de referencia"; exit 1
 else
   echo "PASS: la mutación se detectó aunque SHA256SUMS sea coherente"
+fi
+```
+
+### Control negativo CRLF
+
+Este control convierte solo `run-1.json` a CRLF en una copia temporal y recalcula allí el manifiesto. Así, la huella queda coherente con la copia mutada, pero la comparación binaria de la salida fresca debe detectar la diferencia de bytes. Los archivos de referencia versionados permanecen intactos:
+
+```sh
+tmp=$(mktemp -d)
+cp README.md cases.json verificar.py run-1.json run-2.json SHA256SUMS "$tmp"/
+python3 - "$tmp/run-1.json" <<'PY'
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+data = p.read_bytes()
+assert b"\n" in data and b"\r\n" not in data
+g = data.replace(b"\n", b"\r\n")
+assert g != data
+p.write_bytes(g)
+PY
+cd "$tmp"
+sha256sum README.md cases.json verificar.py run-1.json run-2.json > SHA256SUMS
+sha256sum -c SHA256SUMS
+if python3 verificar.py --check-references > /tmp/enlace-crlf.json 2>/tmp/enlace-crlf.err; then
+  echo "ERROR: CRLF pasó la comparación binaria"; exit 1
+else
+  grep -F "difiere byte a byte de run-1.json" /tmp/enlace-crlf.err
+  echo "PASS: CRLF detectado aunque SHA256SUMS sea coherente"
 fi
 ```
 
