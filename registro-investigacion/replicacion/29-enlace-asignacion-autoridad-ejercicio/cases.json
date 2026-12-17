@@ -1,0 +1,79 @@
+{
+  "version": "1.0",
+  "provenance_note": "Los registros de Raskin son una transcripción resumida de referencias ya documentadas en #169 y del cotejo visual reportado en #29. No se archivan los PDF ni se reproduce su inspección. Los casos UBL y de mandato/asignación son sintéticos.",
+  "sources": {
+    "hres15": "https://www.govinfo.gov/content/pkg/BILLS-118hres15eh/html/BILLS-118hres15eh.htm",
+    "raskin_release": "https://raskin.house.gov/2022/12/rep-jamie-raskin-to-lead-democrats-on-house-oversight-committee",
+    "visual_crosscheck": "https://github.com/xiidigital/PartyRole-Spec/issues/29#issuecomment-7821663387",
+    "raskin_record": "https://github.com/xiidigital/PartyRole-Spec/blob/184bea100dfc41d479845b7598de8b100076313f/registro-investigacion/replicacion/29-comite-nominal-raskin/README.md",
+    "openedi": "https://github.com/xiidigital/PartyRole-Spec/blob/184bea100dfc41d479845b7598de8b100076313f/02-bibliografia/open-edi.md#evidencia-por-parte",
+    "ubl": "https://github.com/xiidigital/PartyRole-Spec/blob/184bea100dfc41d479845b7598de8b100076313f/02-bibliografia/instancias.md#validación-xsd-ubl-21-2026-12-14",
+    "translation": "https://github.com/xiidigital/PartyRole-Spec/blob/184bea100dfc41d479845b7598de8b100076313f/registro-investigacion/replicacion/29-partyrole-traduccion-direccional/README.md",
+    "provenance_control": "https://github.com/xiidigital/PartyRole-Spec/blob/184bea100dfc41d479845b7598de8b100076313f/registro-investigacion/replicacion/29-recuperacion-procedencia/README.md"
+  },
+  "cases": [
+    {
+      "id": "raskin_registros_separados",
+      "kind": "reported_existing_evidence",
+      "appointment": {"subject": "Jamie Raskin", "position": "committee_member", "context": "House Committee on Oversight and Accountability", "date": "2023-01-10", "source": "hres15", "scope": "selected_for_committee", "assignment_id": null},
+      "role_status": {"subject": "Jamie Raskin", "role": "Ranking Member", "context": "House Committee on Oversight and Accountability", "date": "2023-01-31", "source": "visual_crosscheck", "verification": "visual_observation_reported_not_archived", "assignment_id": null},
+      "action": {"subject": "Jamie Raskin", "event": "committee_vote_amendment_1", "context": "House Committee on Oversight and Accountability", "date": "2023-01-31", "outcome": "Aye", "source": "visual_crosscheck", "verification": "visual_observation_reported_not_archived", "assignment_ref": null, "capacity_claim": null},
+      "mandate": null,
+      "document_function": null
+    },
+    {
+      "id": "ubl_invoice_function_only",
+      "kind": "synthetic_document_projection",
+      "appointment": null,
+      "role_status": null,
+      "action": null,
+      "mandate": null,
+      "document_function": {"subject": "P-17", "function": "AccountingSupplierParty", "context": "Invoice INV-SYN-01", "date": "2026-12-17", "edition": "UBL 2.1", "source": "ubl", "synthetic_instance": true}
+    },
+    {
+      "id": "synthetic_mandate_without_event",
+      "kind": "synthetic",
+      "appointment": null,
+      "role_status": null,
+      "action": null,
+      "mandate": {"subject": "P-17", "principal": "C-4", "action": "submit_order", "context": "transaction T-8", "from": "2026-12-01", "to_exclusive": "2027-01-01", "instrument_id": "M-8", "explicit": true},
+      "document_function": null
+    },
+    {
+      "id": "synthetic_mandate_action_unlinked",
+      "kind": "synthetic",
+      "appointment": null,
+      "role_status": null,
+      "action": {"subject": "P-17", "event": "submit_order", "context": "transaction T-8", "date": "2026-12-17", "outcome": "recorded", "source": "synthetic", "assignment_ref": null, "capacity_claim": null},
+      "mandate": {"subject": "P-17", "principal": "C-4", "action": "submit_order", "context": "transaction T-8", "from": "2026-12-01", "to_exclusive": "2027-01-01", "instrument_id": "M-8", "explicit": true},
+      "document_function": null
+    },
+    {
+      "id": "positivo_sintetico",
+      "kind": "synthetic",
+      "appointment": {"subject": "P-17", "position": "purchasing_agent", "context": "transaction T-8", "date": "2026-12-01", "source": "synthetic", "scope": "assignment_record", "assignment_id": "ASG-8", "from": "2026-12-01", "to_exclusive": "2027-01-01"},
+      "role_status": null,
+      "action": {"subject": "P-17", "event": "submit_order", "context": "transaction T-8", "date": "2026-12-17", "outcome": "recorded", "source": "synthetic", "assignment_ref": "ASG-8", "capacity_claim": "purchasing_agent"},
+      "mandate": null,
+      "document_function": null
+    },
+    {
+      "id": "negativo_sintetico_solo_coincidencia",
+      "kind": "synthetic",
+      "appointment": {"subject": "P-17", "position": "purchasing_agent", "context": "transaction T-8", "date": "2026-12-01", "source": "synthetic", "scope": "assignment_record", "assignment_id": "ASG-8", "from": "2026-12-01", "to_exclusive": "2027-01-01"},
+      "role_status": null,
+      "action": {"subject": "P-17", "event": "submit_order", "context": "transaction T-8", "date": "2026-12-17", "outcome": "recorded", "source": "synthetic", "assignment_ref": null, "capacity_claim": null},
+      "mandate": null,
+      "document_function": null
+    },
+    {
+      "id": "negativo_sintetico_contexto_distinto",
+      "kind": "synthetic",
+      "appointment": {"subject": "P-17", "position": "purchasing_agent", "context": "transaction T-8", "date": "2026-12-01", "source": "synthetic", "scope": "assignment_record", "assignment_id": "ASG-8", "from": "2026-12-01", "to_exclusive": "2027-01-01"},
+      "role_status": null,
+      "action": {"subject": "P-17", "event": "submit_order", "context": "transaction T-9", "date": "2026-12-17", "outcome": "recorded", "source": "synthetic", "assignment_ref": "ASG-8", "capacity_claim": "purchasing_agent"},
+      "mandate": null,
+      "document_function": null
+    }
+  ]
+}
