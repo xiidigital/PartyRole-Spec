@@ -1,0 +1,67 @@
+{
+  "source_records": 3,
+  "distinct_role_types": 1,
+  "bearer_type_pairs": 2,
+  "contextual_assignments": 3,
+  "type_projection": [
+    {
+      "role_spec_id": "SPEC-VENDOR",
+      "role_label": "VENDOR"
+    }
+  ],
+  "bearer_type_projection": [
+    {
+      "party_id": "P1",
+      "role_spec_id": "SPEC-VENDOR",
+      "source_rows": 1
+    },
+    {
+      "party_id": "P2",
+      "role_spec_id": "SPEC-VENDOR",
+      "source_rows": 2
+    }
+  ],
+  "assignment_projection": [
+    {
+      "assignment_id": "ARTS-A-101",
+      "party_id": "P1",
+      "role_spec_id": "SPEC-VENDOR",
+      "context_id": "C1",
+      "valid_for": "2026-01/2026-12"
+    },
+    {
+      "assignment_id": "ARTS-A-102",
+      "party_id": "P2",
+      "role_spec_id": "SPEC-VENDOR",
+      "context_id": "C1",
+      "valid_for": "2026-01/2026-12"
+    },
+    {
+      "assignment_id": "ARTS-A-103",
+      "party_id": "P2",
+      "role_spec_id": "SPEC-VENDOR",
+      "context_id": "C2",
+      "valid_for": "2026-01/2026-12"
+    }
+  ],
+  "technical_vs_ontological_identifier_control": {
+    "tmf_party_role_record_ids": [
+      "TMF-PR-101",
+      "TMF-PR-102",
+      "TMF-PR-103"
+    ],
+    "arts_party_role_assignment_ids": [
+      "ARTS-A-101",
+      "ARTS-A-102",
+      "ARTS-A-103"
+    ],
+    "ontological_instance_ids": [],
+    "mapping_asserted": false
+  },
+  "limitations": [
+    "El conteo BFO de instancias de rol de P2 entre C1 y C2 no se deduce; la identidad a través de contextos queda sin resolver.",
+    "context_id y party_role_assignment_id son campos del fixture para representar una relación contextual sintética; no se declaran campos nativos de TMF669.",
+    "Los IDs técnicos identifican filas/recursos de los esquemas; no se equiparan a un identificador de instancia ontológica.",
+    "La salida prueba pérdida por estas proyecciones de datos, no equivalencia ontológica ni restricciones de implementación TMF/ARTS."
+  ]
+}
