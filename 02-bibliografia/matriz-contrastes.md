@@ -1,6 +1,6 @@
 # Qué se puede defender con los contrastes de PR-10
 
-[Incidencia #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Mapa](estandares.md#pruebas-comparativas) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Hoja de ruta](../ROADMAP.md)
+[Incidencia #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [Mapa](estandares.md#pruebas-comparativas) · [Estado](../STATUS.md#pr-10) · [Índice](../incidencias/indice.md#pr-10) · [Hoja de ruta](../ROADMAP.md) · [Matriz direccional y reproducción PR #160](../registro-investigacion/replicacion/29-partyrole-traduccion-direccional/README.md)
 
 **Corte de extracción original: 13 de diciembre de 2026.** Esta matriz conserva la selección dirigida inicial de los PR #31–#48 y su revisión `0a4904d5e1f4cb823156b0e5a3485df4cdf14018`; no recalcula aquel corte. La actualización posterior integra evidencia publicada en #121–#124, como se registra en la [auditoría de #29](https://github.com/xiidigital/PartyRole-Spec/issues/29#issuecomment-7756228837). No estima prevalencias ni establece consenso. Las filas comparan preguntas concretas y no presuponen equivalencia entre asignación, vínculo bilateral, actividad y mensaje.
 
@@ -83,6 +83,7 @@ flowchart LR
 
 **Contraste con unificación.** De acuerdo con [#84](https://github.com/xiidigital/PartyRole-Spec/issues/84), la traducción no puede completar una obligación o un vínculo ausente. De acuerdo con [#85](https://github.com/xiidigital/PartyRole-Spec/issues/85), compartir un identificador no enlaza por sí solo afirmaciones de documentos, eventos y asignaciones. Estas reglas se aplican sin repetir los casos de esos reclamos.
 
+<a id="traduccion-direccional-partyrole"></a>
 ## Dependencias de prueba
 
 | Pregunta abierta | Evidencia disponible | Pendiente o límite |
