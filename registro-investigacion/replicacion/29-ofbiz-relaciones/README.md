@@ -1,47 +1,57 @@
-# PartyRelationship en OFBiz 24.09.09: cotejo estático
+# PartyRelationship en OFBiz 24.09.09: cotejo estático reproducible
 
-[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [SRC-0010](../../../02-bibliografia/SRC-0010.md) · [Apache OFBiz, release24.09.09](https://github.com/apache/ofbiz-framework/tree/71067f24d15fb567b00af4dedba5b6a626d2051b).
+[PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · seguimiento de revisión de [#163](https://github.com/xiidigital/PartyRole-Spec/pull/163) · [SRC-0010](../../../02-bibliografia/SRC-0010.md).
 
-## Revisión fijada y reproducción
+## Edición y resguardo
 
-La etiqueta oficial `release24.09.09` resuelve al commit `71067f24d15fb567b00af4dedba5b6a626d2051b`. La lectura se limita a código fuente oficial público; no se copió código fuente ni se ejecutó la aplicación.
+Se verificó la etiqueta oficial `release24.09.09` en `71067f24d15fb567b00af4dedba5b6a626d2051b`. Los insumos de texto utilizados están preservados sin transformación en [`ref/pub/SRC-0010_ofbiz-71067f24_manifest.json`](../../../ref/pub/SRC-0010_ofbiz-71067f24_manifest.json): seis archivos de código/configuración, además del modelo `party-entitymodel.xml`, `LICENSE` y `NOTICE` que ya existían. Para estos tres últimos, blob Git y SHA-256 coinciden exactamente con la revisión indicada; no se agregó una segunda copia. Cada archivo de código conserva su encabezado ASF y la licencia Apache 2.0. No se incluyen binarios, PDFs ni dependencias.
 
-Para reproducir la inspección en un checkout temporal del repositorio Apache:
+El manifiesto registra ruta original, blob Git, SHA-256, tamaño, ruta archivada y condición de reutilización. [`SHA256SUMS`](../../../ref/pub/SRC-0010_ofbiz-71067f24_SHA256SUMS) verifica las copias y los tres elementos reutilizados. La verificación descarga solo el objeto Git y los blobs de texto indicados; no usa el visor web para decidir qué líneas contiene el objeto.
+
+Las copias son exactas, por lo que conservan cuatro líneas con espacios finales que ya están en los blobs oficiales (`entitymodel.xsd` tres, `services.xml` una). No se normalizan: `git diff --check` se ejecuta sobre la documentación y el manifiesto, excluyendo las instantáneas de referencia.
+
+## Reproducción desde un checkout limpio
+
+Requiere Git y Python 3 estándar. Desde la raíz de un checkout limpio del repositorio PartyRole-Spec, ejecutar dos veces:
 
 ```sh
-git clone --filter=blob:none --no-checkout https://github.com/apache/ofbiz-framework.git ofbiz-audit
-cd ofbiz-audit
-git fetch --depth=1 origin 71067f24d15fb567b00af4dedba5b6a626d2051b
-test "$(git rev-parse FETCH_HEAD^{commit})" = 71067f24d15fb567b00af4dedba5b6a626d2051b
+python3 registro-investigacion/replicacion/29-ofbiz-relaciones/verificar_archivo.py
+python3 registro-investigacion/replicacion/29-ofbiz-relaciones/verificar_archivo.py
 ```
 
-Abrir los siguientes rangos fijados al commit (los enlaces llevan al mismo objeto):
+Cada ejecución crea un directorio temporal nuevo y obtiene solo `release24.09.09` del repositorio oficial Apache con `--filter=blob:none --depth=1`. El verificador confirma la etiqueta/commit, los IDs de blob de `git rev-parse <commit>:<ruta>`, la salida binaria de `git show <commit>:<ruta>`, la copia local byte por byte, los SHA-256 y los anclajes de símbolo y líneas. No imprime el código fuente.
 
-| Ruta y líneas | Elemento que se revisa |
-|---|---|
-| [`services.xml` 379–450](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/applications/party/servicedef/services.xml#L379-L450) | Nombres de servicio de alta, actualización y baja; autorización y permisos declarados. |
-| [`PartyServicesScript.groovy` 431–483](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/applications/party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy#L431-L483) | Implementaciones `createPartyRelationship`, `updatePartyRelationship` y `deletePartyRelationship`. |
-| [`PartyRelationshipServices.java` 51–100](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/applications/party/src/main/java/org/apache/ofbiz/party/party/PartyRelationshipServices.java#L51-L100) | Servicio distinto que cierra una relación activa y crea otra para mantener episodios. |
-| [`party-entitymodel.xml` 2301–2344](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/applications/datamodel/entitydef/party-entitymodel.xml#L2301-L2344) | Campos y clave primaria compuesta de `PartyRelationship`. |
-| [`entitymodel.xsd` 163–168](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/framework/entity/dtd/entitymodel.xsd#L163-L168) | El valor por defecto de `enable-audit-log` es falso. |
-| [`GenericDelegator.java` 2544–2608](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/framework/entity/src/main/java/org/apache/ofbiz/entity/GenericDelegator.java#L2544-L2608) | `EntityAuditLog` se genera para campos cuyo modelo activa esa opción. |
-| [`controller.xml` 643–671](https://github.com/apache/ofbiz-framework/blob/71067f24d15fb567b00af4dedba5b6a626d2051b/applications/party/webapp/partymgr/WEB-INF/controller.xml#L643-L671) | Rutas de interfaz Partymgr hacia los servicios. |
+Para inspeccionar una sola localización manualmente, primero comprobar su blob y después emitir únicamente el rango requerido:
 
-Para volver a mostrar un rango localmente: `git show 71067f24d15fb567b00af4dedba5b6a626d2051b:RUTA | nl -ba | sed -n 'INICIO,FINp'`, sustituyendo `RUTA`, `INICIO` y `FIN` por una fila de la tabla.
+```sh
+tmp=$(mktemp -d)
+git init --bare -q "$tmp/ofbiz.git"
+git -C "$tmp/ofbiz.git" remote add origin https://github.com/apache/ofbiz-framework.git
+git -C "$tmp/ofbiz.git" fetch --filter=blob:none --depth=1 origin refs/tags/release24.09.09:refs/tags/release24.09.09
+commit=$(git -C "$tmp/ofbiz.git" rev-parse 'refs/tags/release24.09.09^{commit}')
+test "$commit" = 71067f24d15fb567b00af4dedba5b6a626d2051b
+path=applications/party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy
+git -C "$tmp/ofbiz.git" rev-parse "$commit:$path"
+git -C "$tmp/ofbiz.git" show "$commit:$path" | nl -ba | sed -n '431,450p'
+rm -rf "$tmp"
+```
 
-## Lectura del modelo y servicios
+## Anclajes verificables del objeto fijado
 
-`PartyRelationship` identifica una fila por la clave compuesta `partyIdFrom`, `partyIdTo`, `roleTypeIdFrom`, `roleTypeIdTo` y `fromDate`. `thruDate` no forma parte de la clave.
+| Ruta original | Símbolo o elemento | Líneas impresas con `nl -ba` | Conclusión estática examinada |
+|---|---|---:|---|
+| `applications/party/servicedef/services.xml` | Servicios `createPartyRelationship`, `updatePartyRelationship`, `deletePartyRelationship`; servicio separado `createUpdatePartyRelationshipAndRoles` | 380–381; 393–394; 408–409; 439–440 | Motor, método enlazado y autorización declarada. |
+| `applications/party/src/main/groovy/org/apache/ofbiz/party/party/PartyServicesScript.groovy` | `createPartyRelationship`; `updatePartyRelationship`; `deletePartyRelationship` | 431–450; 455–466; 472–482 | Alta consulta relaciones vigentes; actualización guarda campos no PK; baja llama `remove()`. |
+| `applications/party/src/main/java/org/apache/ofbiz/party/party/PartyRelationshipServices.java` | `createUpdatePartyRelationshipAndRoles` | 57–118; en particular `thruDate`/`store()` 94–96 y alta 99–100 | Servicio especial que cierra una relación activa y luego intenta crear otra. |
+| `applications/datamodel/entitydef/party-entitymodel.xml` | Entidad `PartyRelationship`, campos y clave compuesta | 2301–2344 | `fromDate` forma parte de la clave; `thruDate` no. Archivo existente reutilizado byte por byte. |
+| `framework/entity/dtd/entitymodel.xsd` | atributo `enable-audit-log` | 163–168 | El valor predeterminado declarado es `false`. |
+| `framework/entity/src/main/java/org/apache/ofbiz/entity/GenericDelegator.java` | `createEntityAuditLogAll`; `createEntityAuditLogSingle` | 2544–2551; 2562–2623 | El código recorre campos y crea auditoría solo cuando `getEnableAuditLog()` es verdadero. |
+| `applications/party/webapp/partymgr/WEB-INF/controller.xml` | rutas de alta, actualización y baja | 643–669 | Enlaces de la interfaz a los servicios declarados. |
 
-| Operación | Servicio | Consecuencia que describe el código fijado |
-|---|---|---|
-| Alta | `createPartyRelationship` | Si falta `fromDate`, asigna el momento actual; valores omitidos de los tipos de rol usan `_NA_`. Consulta relaciones vigentes con los mismos extremos y tipos y solo crea si no encuentra una. |
-| Actualización | `updatePartyRelationship` | Recupera la fila por parámetros de identificación y guarda campos no pertenecientes a la clave. `thruDate` puede cambiar; `fromDate`, como parte de la clave, no se modifica mediante este servicio. |
-| Baja | `deletePartyRelationship` | Llama a `remove()` sobre la fila. El código describe borrado de esa fila, no su cierre mediante `thruDate`. |
-| Cierre y alta | `createUpdatePartyRelationshipAndRoles` | Ruta separada: obtiene relación activa, le asigna `thruDate` y crea una relación nueva; registra episodios, no un historial de cambios por `EntityAuditLog`. |
+Los siete objetos fuente tienen sus blob IDs y huellas individuales en el manifiesto. Los IDs de los dos archivos que motivaron las observaciones de revisión son `78528f9de37554b711e5c5ae1700c2ebf563d8fe` (`PartyServicesScript.groovy`) y `ea2e46438d0e62a2cff97eff63886e473cc29e38` (`GenericDelegator.java`). En esos objetos fijados, los métodos comienzan en las líneas 431, 455, 472, 2544 y 2562, respectivamente; `createEntityAuditLogSingle` termina en la línea 2623, después de la línea 2577. La inspección local confirma las ubicaciones sin depender de los comentarios del visor web.
 
-La definición `PartyRelationship` no marca campos con `enable-audit-log="true"` y el XSD da valor por defecto falso. El `GenericDelegator` recorre los campos y solo registra los que tienen la opción activa. Por tanto, el cotejo estático no espera entradas de auditoría para esos campos en este modelo; no se verificó una corrida ni el contenido persistido de `EntityAuditLog`.
+## Lectura y límites
 
-## Límite de la evidencia
+`PartyRelationship` identifica la fila mediante `partyIdFrom`, `partyIdTo`, `roleTypeIdFrom`, `roleTypeIdTo` y `fromDate`. `thruDate` queda fuera de la clave. El servicio ordinario de actualización no modifica campos PK; el de baja elimina la fila. El servicio especial cierra por `thruDate` y crea una fila nueva. La declaración de `PartyRelationship` no activa `enable-audit-log` en sus campos, y el esquema fija `false` por defecto; el código Java condiciona la generación a esa opción.
 
-Es una lectura de código del commit fijado. No hubo instalación, llamadas a servicios, transacciones, consulta de base de datos, snapshots antes/después ni medición de auditoría. Las consecuencias dinámicas, validaciones adicionales y configuración de una instalación quedan sin comprobar; no se presenta código como conducta observada.
+Esto es evidencia del código fuente fijado y sus declaraciones, no comportamiento ejecutado. No se instaló OFBiz ni se observaron transacciones, base de datos, respuestas de servicio o registros persistidos de `EntityAuditLog`. Tampoco se infiere conducta real, autoridad, ejercicio o vigencia legal. La prueba repetida valida identidad de objetos, archivo y localizadores; no ejecuta los servicios.
