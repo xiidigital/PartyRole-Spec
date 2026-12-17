@@ -1,0 +1,56 @@
+{
+  "artefactos": [
+    "README.md",
+    "entrada.json",
+    "verificar.py",
+    "resultado.json",
+    "repeticion.json",
+    "manifest.json",
+    "SHA256SUMS"
+  ],
+  "coordinacion": "https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7795462091",
+  "fecha_corte_cdmx": "2026-12-16",
+  "fuentes_fijadas": [
+    {
+      "id": "SRC-0023",
+      "localizadores": "§2.2; §§5.3.4–5.3.5",
+      "version": "W3C ORG Recommendation 2014-01-16"
+    },
+    {
+      "id": "SRC-0044",
+      "localizadores": "Organization; API GET /organization/{id}",
+      "revision": "11c6a0ecf2b9a7007f43e86601b37e45d9f39b1e",
+      "version": "TMF632 Party Management v5.0.0"
+    },
+    {
+      "id": "SRC-0045",
+      "localizadores": "#/components/schemas/PartyRole; PartyRef; TimePeriod",
+      "revision": "c55514aa2c28b5f63e328395b747457148800f99",
+      "version": "TMF669 Party Role Management v5.0.0"
+    },
+    {
+      "id": "SRC-0111–0112",
+      "localizadores": "PartyRoleAssignment; PartyRole; PA_RO_PRTY",
+      "version": "ARTS ODM 7.3"
+    },
+    {
+      "id": "UBL 2.1",
+      "localizadores": "InvoiceType / AccountingSupplierParty, XSD line 619; root XSD SHA-256 40fae8cb436f3a9506d7acce65ba162caef3b0bed4d5cbc0992b2153ded4edf4",
+      "version": "OASIS Standard 2013-11-04; source tree pinned at 64a1d5d2ff76758bdf1dec737850c2ee5d3aca2c"
+    }
+  ],
+  "issue": "https://github.com/xiidigital/PartyRole-Spec/issues/29",
+  "main_sha": "932cb45ea9de5872a94e0a5bd054e123f5c9663c",
+  "paquete": "PR-10 · matriz direccional Party–Role",
+  "reproduccion": {
+    "comando": "python3 verificar.py entrada.json",
+    "fuentes_redistribuidas": false,
+    "python": "3.12+ stdlib",
+    "salidas": [
+      "resultado.json",
+      "repeticion.json"
+    ],
+    "validacion_ubl_xsd": false
+  },
+  "version": "1.0.0"
+}
