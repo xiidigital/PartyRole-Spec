@@ -1,12 +1,12 @@
 # Cobertura y estados de evidencia de rol
 
-Candidato local para #8, separado del candidato R-10. El fixture sintético distingue cuatro resultados de evidencia: asignación no acreditada, registro completo sin fila para el alcance, declaración explícita de vacancia por una fuente y asignación registrada sin constancia de ejercicio. Incluye controles para una afirmación de vacancia en otro contexto y una asignación fuera del intervalo consultado.
+Paquete sintético reproducible de seguimiento a #8. El fixture distingue cuatro resultados de evidencia: asignación no acreditada, registro completo sin fila para el alcance, declaración explícita de vacancia por una fuente y asignación registrada sin constancia de ejercicio. Incluye controles para una afirmación en otro contexto, una asignación fuera del intervalo, una asignación con solapamiento parcial y otra que solo toca el extremo del intervalo consultado.
 
 ## Precisión del criterio
 
-Una fuente de asignaciones con cobertura completa puede permitir la frase acotada «en este registro no figura ninguna asignación para esta posición, contexto e intervalo». Eso no demuestra por sí solo que la posición exista formalmente, esté habilitada para cubrirse o haya sido declarada vacante. El fixture codifica por separado evidencia de existencia de una posición y una afirmación positiva de vacancia; esta última se presenta como declaración sintética de su fuente, no como verdad jurídica verificada. La cobertura completa sola no genera vacancia.
+Una fuente de asignaciones con cobertura completa puede permitir la frase acotada «en este registro no figura ninguna asignación para esta posición, contexto e intervalo». Eso no demuestra por sí solo que la posición exista formalmente, esté habilitada para cubrirse o haya sido declarada vacante. El fixture codifica por separado evidencia de existencia de una posición y una afirmación positiva de vacancia; esta última se presenta como declaración sintética de su fuente, no como verdad jurídica verificada. La cobertura completa sola no genera vacancia. Las filas de asignación requieren identidad coincidente de posición, tipo y contexto, y solapamiento de intervalos válidos. Para este fixture, `[inicio, fin)` usa fechas ISO, inicio inclusivo y fin exclusivo; tocar un extremo no es solapamiento. No se generaliza a otros calendarios ni convenciones temporales.
 
-La ausencia de fila o triple nunca se usa para inferir una afirmación de vacancia. Si hay una asignación, pero el registro de actividad parcial no contiene un acto, la salida es «sin evidencia de ejercicio en los registros disponibles», no «no ocurrió ejercicio». La lógica sirve solo para estos ejemplos con contexto e intervalo explícitos; no es regla universal, especificación de PartyRole ni razonamiento OWL.
+Solo se reconoce una declaración con tipo explícito `explicit_vacancy_declaration` y alcance exactamente coincidente de posición, tipo, contexto e intervalo; una cadena descriptiva no tipada no basta. Si una asignación y una declaración explícita contradicen el mismo alcance, el verificador rechaza esa entrada como fuera del fixture en vez de resolverla. La ausencia de fila o triple nunca se usa para inferir una afirmación de vacancia. Si hay una asignación, pero el registro de actividad parcial no contiene un acto, la salida es «sin evidencia de ejercicio en los registros disponibles», no «no ocurrió ejercicio». La lógica sirve solo para estos ejemplos con contexto e intervalo explícitos; no es regla universal, especificación de PartyRole ni razonamiento OWL.
 
 ## Anclajes ya publicados
 
@@ -30,7 +30,9 @@ El aporte estrecho del candidato es hacer que un solo control no colapse estos e
 | C | POS-01 / ORG-01 / abril 2026 | Completo para alcance; cero filas | La fuente declara vacante exactamente ese alcance | No inferido | La fuente declara vacancia para ese alcance |
 | D | POS-01 / ORG-01 / abril 2026 | Completo; consta ASG-01 para P-17 | Ninguna | Parcial; cero actos registrados | Asignación documentada; ejercicio sin evidencia disponible |
 | E | POS-01 / ORG-01 / abril 2026 | La fuente cubre ORG-02 | Declara vacante en ORG-02 | Parcial | La cobertura/afirmación de otro contexto no resuelve ORG-01 |
-| F | POS-01 / ORG-01 / abril 2026 | Completo para abril; ASG-OUT es de marzo | Ninguna | Parcial | La asignación fuera de abril no figura en abril; eso no establece vacancia |
+| F | POS-01 / ORG-01 / abril 2026 | Completo para abril; ASG-OUT es de marzo | Ninguna | Parcial | ASG-OUT no intersecta abril; no establece vacancia |
+| G | POS-01 / ORG-01 / abril 2026 | Completo; ASG-PARTIAL es del 10 al 20 de abril | Ninguna | Parcial | El solapamiento parcial cuenta como fila en alcance |
+| H | POS-01 / ORG-01 / abril 2026 | Completo; ASG-TOUCH empieza el 1 de mayo | Ninguna | Parcial | Tocar el extremo final exclusivo no es solapamiento |
 
 La cobertura del caso B o F informa solo lo registrado para una posición/contexto/intervalo exactos. No resuelve la habilitación formal de una posición. El caso C conserva la fuente de la afirmación y no la convierte en conclusión independiente del modelo.
 
@@ -41,7 +43,9 @@ flowchart LR
   C[Cobertura completa exacta<br/>fuente declara vacancia] --> V[Vacancia declarada<br/>solo en ese contexto/intervalo]
   D[Asignación documentada<br/>sin acto en registro parcial] --> X[Ejercicio sin evidencia<br/>no prueba de inactividad]
   E[Declaración/cobertura<br/>de otro contexto] -. no se traslada .-> U
-  F[Asignación fuera del intervalo] --> R
+  F[Asignación totalmente fuera] --> R
+  G[Asignación con solapamiento parcial] --> D
+  H[Empieza en el extremo final exclusivo] --> R
   N[Ausencia de fila o triple] -. no implica .-> V
   K[Cobertura completa sola] -. no implica .-> V
 ```
@@ -58,4 +62,4 @@ cmp run-1.json resultado-esperado.json
 sha256sum -c SHA256SUMS
 ```
 
-`verificar.py` compara claves sintéticas explícitas y aplica aserciones para los seis casos. No parsea OWL/RDF, no cambia ni valida las ontologías, no prueba cobertura de un corpus real y no es un razonador sobre mundo abierto o cerrado. La evidencia de las fuentes enlazadas se limita a sus cotejos ya publicados; el fixture no los amplía.
+`verificar.py` compara identidad y contexto de forma exacta e intersección de intervalos `[inicio, fin)` para filas de asignación; aplica aserciones para los ocho casos, un control de declaración no tipada y uno de evidencia contradictoria (rechazada como fuera del fixture). Los nombres de campos e identificadores técnicos se conservan; las etiquetas de salida, explicaciones y límites se presentan en español. No parsea OWL/RDF, no cambia ni valida las ontologías, no prueba cobertura de un corpus real y no es un razonador sobre mundo abierto o cerrado. La evidencia de las fuentes enlazadas se limita a sus cotejos ya publicados; el fixture no los amplía.

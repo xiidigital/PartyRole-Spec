@@ -2,54 +2,105 @@
 """Clasificador sintético de evidencia acotada; no es razonador ni regla universal."""
 import json
 import sys
+from datetime import date
 from pathlib import Path
 
-SCOPE_KEYS = ("position_id", "role_type", "organization_context", "interval")
+IDENTITY_KEYS = ("position_id", "role_type", "organization_context")
+def parse_interval(value):
+    """Acepta únicamente [YYYY-MM-DD, YYYY-MM-DD), inicio inclusivo y fin exclusivo."""
+    if not isinstance(value, str):
+        raise ValueError(f"intervalo no textual: {value!r}")
+    if not (value.startswith("[") and value.endswith(")")):
+        raise ValueError(f"intervalo fuera de la sintaxis fijada por el fixture: {value!r}")
+    parts = value[1:-1].split(", ")
+    if len(parts) != 2:
+        raise ValueError(f"intervalo fuera de la sintaxis fijada por el fixture: {value!r}")
+    start, end = (date.fromisoformat(part) for part in parts)
+    if start.isoformat() != parts[0] or end.isoformat() != parts[1]:
+        raise ValueError(f"fecha no canónica en intervalo: {value!r}")
+    if start >= end:
+        raise ValueError(f"intervalo vacío o invertido: {value!r}")
+    return start, end
 
 
-def matches(item, scope):
-    return all(item.get(key) == scope[key] for key in SCOPE_KEYS)
+def same_identity(item, scope):
+    return all(item.get(key) == scope[key] for key in IDENTITY_KEYS)
+
+
+def intervals_intersect(left, right):
+    left_start, left_end = parse_interval(left)
+    right_start, right_end = parse_interval(right)
+    return left_start < right_end and right_start < left_end
+
+
+def row_matches_scope(row, scope):
+    return same_identity(row, scope) and intervals_intersect(row["interval"], scope["interval"])
+
+
+def coverage_is_exact(coverage, scope):
+    return (
+        coverage.get("status") == "complete"
+        and same_identity(coverage, scope)
+        and coverage.get("interval") == scope["interval"]
+    )
+
+
+def claim_is_exact_explicit_vacancy(claim, scope):
+    return (
+        claim.get("kind") == "explicit_vacancy_declaration"
+        and same_identity(claim, scope)
+        and claim.get("interval") == scope["interval"]
+    )
 
 
 def classify(case, scope):
     coverage = case["assignment_coverage"]
-    coverage_applies = coverage.get("status") == "complete" and matches(coverage, scope)
-    in_scope_assignments = [row for row in case["assignment_records"] if matches(row, scope)]
+    coverage_applies = coverage_is_exact(coverage, scope)
+    in_scope_assignments = [
+        row for row in case["assignment_records"] if row_matches_scope(row, scope)
+    ]
     outside_scope_assignment_ids = sorted(
-        row["assignment_id"] for row in case["assignment_records"] if not matches(row, scope)
+        row["assignment_id"] for row in case["assignment_records"]
+        if not row_matches_scope(row, scope)
     )
     in_scope_vacancy_claims = [
         claim for claim in case["vacancy_assertions"]
-        if matches(claim, scope) and claim.get("statement")
+        if claim_is_exact_explicit_vacancy(claim, scope)
     ]
 
+    if in_scope_assignments and in_scope_vacancy_claims:
+        raise ValueError(
+            f"{case['id']}: asignación y vacancia explícita coinciden en el mismo alcance; "
+            "la evidencia contradictoria está fuera de este fixture"
+        )
+
     if in_scope_assignments:
-        assignment_state = "assignment_documented_in_scope"
-        register_state = "assignment_row_found"
-        vacancy_state = "not_asserted_for_scope"
+        assignment_state = "asignacion_documentada_en_alcance"
+        register_state = "fila_de_asignacion_intersecta_alcance_consultado"
+        vacancy_state = "sin_declaracion_para_alcance"
         exercise_state = (
-            "activity_record_present; relation_to_assignment_not_inferred"
+            "Hay un registro de actividad; no se infiere su relación con la asignación"
             if case["activity_records"]
-            else "no_exercise_evidence_in_available_activity_records"
+            else "Sin evidencia de ejercicio en los registros de actividad disponibles"
         )
     elif in_scope_vacancy_claims:
-        assignment_state = "source_declares_vacancy_for_exact_scope"
+        assignment_state = "fuente_declara_vacancia_para_alcance_exacto"
         register_state = (
-            "complete_register_has_no_matching_row"
-            if coverage_applies else "coverage_not_complete_for_exact_scope"
+            "registro_completo_sin_fila_coincidente"
+            if coverage_applies else "cobertura_no_completa_para_alcance_exacto"
         )
-        vacancy_state = "source_explicitly_declares_vacancy_in_scope"
-        exercise_state = "not_inferred"
+        vacancy_state = "fuente_declara_vacancia_en_alcance"
+        exercise_state = "No inferido"
     elif coverage_applies:
-        assignment_state = "no_assignment_recorded_in_complete_register_for_scope"
-        register_state = "complete_register_has_no_matching_row"
-        vacancy_state = "not_established_by_register_absence"
-        exercise_state = "not_evidenced; activity coverage is partial"
+        assignment_state = "sin_asignacion_en_registro_completo_para_alcance"
+        register_state = "registro_completo_sin_fila_coincidente"
+        vacancy_state = "vacancia_no_establecida_por_ausencia_en_registro"
+        exercise_state = "Sin evidencia; la cobertura de actividad es parcial"
     else:
-        assignment_state = "assignment_not_evidenced"
-        register_state = "coverage_does_not_match_exact_scope_or_is_partial"
-        vacancy_state = "indeterminate"
-        exercise_state = "not_evidenced; activity coverage is partial"
+        assignment_state = "asignacion_no_acreditada"
+        register_state = "cobertura_parcial_o_alcance_no_coincidente"
+        vacancy_state = "indeterminado"
+        exercise_state = "Sin evidencia; la cobertura de actividad es parcial"
 
     return {
         "case_id": case["id"],
@@ -61,23 +112,74 @@ def classify(case, scope):
         "assignment_coverage_applies_to_query": coverage_applies,
         "assignment_ids_in_scope": sorted(row["assignment_id"] for row in in_scope_assignments),
         "assignment_ids_outside_scope": outside_scope_assignment_ids,
-        "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval."
+        "rule_note": "Las filas de asignación requieren coincidencia de posición, tipo y contexto, e intersección no vacía de intervalos semiabiertos; las declaraciones explícitas de vacancia requieren coincidencia exacta del alcance."
     }
 
 
 def main(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     scope = data["query_scope"]
+    parse_interval(scope["interval"])
+    for case in data["cases"]:
+        parse_interval(case["assignment_coverage"]["interval"])
+        for row in case["assignment_records"]:
+            parse_interval(row["interval"])
+        for claim in case["vacancy_assertions"]:
+            parse_interval(claim["interval"])
     results = [classify(case, scope) for case in data["cases"]]
     by_id = {result["case_id"]: result for result in results}
-    assert by_id["A-no-assignment-evidence"]["vacancy_evidence"] == "indeterminate"
-    assert by_id["B-complete-register-no-row"]["vacancy_evidence"] == "not_established_by_register_absence"
-    assert by_id["C-source-declares-vacancy"]["vacancy_evidence"] == "source_explicitly_declares_vacancy_in_scope"
-    assert by_id["D-assignment-no-exercise-record"]["assignment_evidence"] == "assignment_documented_in_scope"
-    assert by_id["D-assignment-no-exercise-record"]["exercise_evidence"] == "no_exercise_evidence_in_available_activity_records"
-    assert by_id["E-vacancy-context-mismatch"]["vacancy_evidence"] == "indeterminate"
+    assert by_id["A-no-assignment-evidence"]["vacancy_evidence"] == "indeterminado"
+    assert by_id["B-complete-register-no-row"]["vacancy_evidence"] == "vacancia_no_establecida_por_ausencia_en_registro"
+    assert by_id["C-source-declares-vacancy"]["vacancy_evidence"] == "fuente_declara_vacancia_en_alcance"
+    assert by_id["D-assignment-no-exercise-record"]["assignment_evidence"] == "asignacion_documentada_en_alcance"
+    assert by_id["D-assignment-no-exercise-record"]["exercise_evidence"] == "Sin evidencia de ejercicio en los registros de actividad disponibles"
+    assert by_id["E-vacancy-context-mismatch"]["vacancy_evidence"] == "indeterminado"
     assert by_id["F-assignment-outside-interval"]["assignment_ids_outside_scope"] == ["ASG-OUT"]
-    assert by_id["F-assignment-outside-interval"]["vacancy_evidence"] == "not_established_by_register_absence"
+    assert by_id["F-assignment-outside-interval"]["assignment_ids_in_scope"] == []
+    assert by_id["F-assignment-outside-interval"]["vacancy_evidence"] == "vacancia_no_establecida_por_ausencia_en_registro"
+    assert by_id["G-assignment-partial-overlap"]["assignment_ids_in_scope"] == ["ASG-PARTIAL"]
+    assert by_id["G-assignment-partial-overlap"]["assignment_evidence"] == "asignacion_documentada_en_alcance"
+    assert by_id["H-assignment-touches-query-end"]["assignment_ids_in_scope"] == []
+    assert by_id["H-assignment-touches-query-end"]["assignment_ids_outside_scope"] == ["ASG-TOUCH"]
+    assert by_id["H-assignment-touches-query-end"]["assignment_evidence"] == "sin_asignacion_en_registro_completo_para_alcance"
+    untyped = {
+        "id": "untyped-vacancy-control",
+        "assignment_coverage": {
+            "status": "complete", **{k: scope[k] for k in IDENTITY_KEYS},
+            "interval": scope["interval"]
+        },
+        "assignment_records": [],
+        "vacancy_assertions": [{
+            **{k: scope[k] for k in IDENTITY_KEYS},
+            "interval": scope["interval"], "statement": "vacant"
+        }],
+        "activity_records": []
+    }
+    assert classify(untyped, scope)["vacancy_evidence"] == "vacancia_no_establecida_por_ausencia_en_registro"
+    contradictory = {
+        "id": "contradictory-scope-control",
+        "assignment_coverage": {
+            "status": "complete", **{k: scope[k] for k in IDENTITY_KEYS},
+            "interval": scope["interval"]
+        },
+        "assignment_records": [{
+            "assignment_id": "ASG-CONFLICT",
+            **{k: scope[k] for k in IDENTITY_KEYS},
+            "interval": scope["interval"]
+        }],
+        "vacancy_assertions": [{
+            "kind": "explicit_vacancy_declaration",
+            **{k: scope[k] for k in IDENTITY_KEYS},
+            "interval": scope["interval"]
+        }],
+        "activity_records": []
+    }
+    try:
+        classify(contradictory, scope)
+    except ValueError as error:
+        assert "fuera de este fixture" in str(error)
+    else:
+        raise AssertionError("contradictory exact-scope evidence must be rejected")
     output = {
         "fixture_version": data["fixture_version"],
         "synthetic": data["synthetic"],
@@ -85,9 +187,11 @@ def main(path):
         "query_scope": scope,
         "cases": results,
         "limits": [
-            "A complete register supports only the scoped negative statement about rows in that register.",
-            "A vacancy statement is attributed to the synthetic source and is not independently validated.",
-            "An assignment record without an activity record does not prove that no activity occurred."
+            "Un registro completo solo permite la afirmación negativa acotada sobre las filas que figuran en ese registro.",
+            "La declaración de vacancia solo se reconoce con el tipo explícito de afirmación y coincidencia exacta de identidad, contexto e intervalo; se atribuye a la fuente sintética y no se valida de forma independiente.",
+            "Una fila de asignación sin una fila de actividad no demuestra que no haya ocurrido actividad.",
+            "Los intervalos se limitan al formato semiabierto estricto con fechas ISO de este fixture; otros calendarios y convenciones quedan fuera del alcance.",
+            "La evidencia contradictoria de asignación y vacancia para el mismo alcance exacto queda fuera de este fixture y provoca un error de entrada."
         ]
     }
     print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))

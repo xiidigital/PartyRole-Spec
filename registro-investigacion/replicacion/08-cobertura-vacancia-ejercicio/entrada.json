@@ -1,19 +1,19 @@
 {
-  "fixture_version": "1.1.0",
+  "fixture_version": "1.2.0",
   "synthetic": true,
   "position_evidence": {
     "position_id": "POS-01",
-    "role_type": "Coordinator",
+    "role_type": "Coordinador",
     "organization_context": "ORG-01",
     "interval": "[2026-04-01, 2026-05-01)",
-    "existence_statement": "the source in this fixture affirms the position for this scope"
+    "existence_statement": "la fuente sintética afirma la existencia de la posición para este alcance"
   },
   "query_scope": {
     "position_id": "POS-01",
-    "role_type": "Coordinator",
+    "role_type": "Coordinador",
     "organization_context": "ORG-01",
     "interval": "[2026-04-01, 2026-05-01)",
-    "interval_convention": "start inclusive, end exclusive; stipulated for this fixture"
+    "interval_convention": "inicio inclusivo y fin exclusivo; convención estipulada para este fixture"
   },
   "cases": [
     {
@@ -21,7 +21,7 @@
       "assignment_coverage": {
         "status": "partial",
         "position_id": "POS-01",
-        "role_type": "Coordinator",
+        "role_type": "Coordinador",
         "organization_context": "ORG-01",
         "interval": "[2026-04-01, 2026-05-01)"
       },
@@ -35,7 +35,7 @@
       "assignment_coverage": {
         "status": "complete",
         "position_id": "POS-01",
-        "role_type": "Coordinator",
+        "role_type": "Coordinador",
         "organization_context": "ORG-01",
         "interval": "[2026-04-01, 2026-05-01)"
       },
@@ -49,7 +49,7 @@
       "assignment_coverage": {
         "status": "complete",
         "position_id": "POS-01",
-        "role_type": "Coordinator",
+        "role_type": "Coordinador",
         "organization_context": "ORG-01",
         "interval": "[2026-04-01, 2026-05-01)"
       },
@@ -57,10 +57,10 @@
       "vacancy_assertions": [
         {
           "position_id": "POS-01",
-          "role_type": "Coordinator",
+          "role_type": "Coordinador",
           "organization_context": "ORG-01",
           "interval": "[2026-04-01, 2026-05-01)",
-          "statement": "source explicitly declares the position vacant"
+          "kind": "explicit_vacancy_declaration"
         }
       ],
       "activity_coverage": "partial",
@@ -71,7 +71,7 @@
       "assignment_coverage": {
         "status": "complete",
         "position_id": "POS-01",
-        "role_type": "Coordinator",
+        "role_type": "Coordinador",
         "organization_context": "ORG-01",
         "interval": "[2026-04-01, 2026-05-01)"
       },
@@ -80,7 +80,7 @@
           "assignment_id": "ASG-01",
           "party_id": "P-17",
           "position_id": "POS-01",
-          "role_type": "Coordinator",
+          "role_type": "Coordinador",
           "organization_context": "ORG-01",
           "interval": "[2026-04-01, 2026-05-01)"
         }
@@ -94,7 +94,7 @@
       "assignment_coverage": {
         "status": "complete",
         "position_id": "POS-01",
-        "role_type": "Coordinator",
+        "role_type": "Coordinador",
         "organization_context": "ORG-02",
         "interval": "[2026-04-01, 2026-05-01)"
       },
@@ -102,10 +102,10 @@
       "vacancy_assertions": [
         {
           "position_id": "POS-01",
-          "role_type": "Coordinator",
+          "role_type": "Coordinador",
           "organization_context": "ORG-02",
           "interval": "[2026-04-01, 2026-05-01)",
-          "statement": "source explicitly declares the position vacant"
+          "kind": "explicit_vacancy_declaration"
         }
       ],
       "activity_coverage": "partial",
@@ -116,7 +116,7 @@
       "assignment_coverage": {
         "status": "complete",
         "position_id": "POS-01",
-        "role_type": "Coordinator",
+        "role_type": "Coordinador",
         "organization_context": "ORG-01",
         "interval": "[2026-04-01, 2026-05-01)"
       },
@@ -125,9 +125,55 @@
           "assignment_id": "ASG-OUT",
           "party_id": "P-22",
           "position_id": "POS-01",
-          "role_type": "Coordinator",
+          "role_type": "Coordinador",
           "organization_context": "ORG-01",
-          "interval": "[2026-03-01, 2026-04-01)"
+          "interval": "[2026-03-01, 2026-03-15)"
+        }
+      ],
+      "vacancy_assertions": [],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "G-assignment-partial-overlap",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinador",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [
+        {
+          "assignment_id": "ASG-PARTIAL",
+          "party_id": "P-23",
+          "position_id": "POS-01",
+          "role_type": "Coordinador",
+          "organization_context": "ORG-01",
+          "interval": "[2026-04-10, 2026-04-20)"
+        }
+      ],
+      "vacancy_assertions": [],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "H-assignment-touches-query-end",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinador",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [
+        {
+          "assignment_id": "ASG-TOUCH",
+          "party_id": "P-24",
+          "position_id": "POS-01",
+          "role_type": "Coordinador",
+          "organization_context": "ORG-01",
+          "interval": "[2026-05-01, 2026-06-01)"
         }
       ],
       "vacancy_assertions": [],
