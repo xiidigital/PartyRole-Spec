@@ -11,3 +11,7 @@ Se añadió una tabla externa sintética y versionada para contrastar tres consu
 **Diferencia documental:** #95 comprobó pérdida de capacidad de distinguir ciertas consultas cuando se omite procedencia; #160 demuestra la proyección muchos-a-uno; este paquete prueba el conjunto recuperable solo bajo una correspondencia exacta, y la ambigüedad cuando la clave no es única. No se amplían los hallazgos de #158 ni se atribuye esta tabla a UBL, TMF669, ORG o ARTS.
 
 Issue: https://github.com/xiidigital/PartyRole-Spec/issues/165 · Coordinación: https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7798396456.
+
+## Adenda de revisión · 2026-12-17
+
+La revisión automática de PR #166 señaló que el issue y paquete carecían de referencias en STATUS e índice. Se añadieron enlaces aditivos únicamente a la fila PR-10 de `STATUS.md` y `incidencias/indice.md`, con estado “en revisión” y el orden de integración pendiente de reconciliar PRs concurrentes. No se reescribió la bitácora general ni otras filas. El alcance del fixture y sus tres salidas permanece igual.
