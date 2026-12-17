@@ -44,13 +44,18 @@
       "estado": "no_recuperable_desde_mensaje",
       "id": "N1-solo-mensaje",
       "ids_registros_fuente_recuperados": [],
-      "mensaje": {
+      "mensaje_inspeccionado_desde_xml": {
         "document_id": "INV-2026-42",
         "funcion_documental": "AccountingSupplierParty",
+        "identificadores_cbc_id_en_fragmento": [
+          "INV-2026-42",
+          "P-17"
+        ],
+        "ids_asignacion_fuente_presentes": [],
         "party_id": "P-17",
-        "ruta": "/Invoice/AccountingSupplierParty/Party/PartyIdentification/ID"
+        "ruta_id_parte": "/Invoice/AccountingSupplierParty/Party/PartyIdentification/ID"
       },
-      "razon": "El fragmento no incluye IDs TMF ni la tabla externa de correspondencia."
+      "razon": "El XML parseado contiene el ID documental y el ID de parte, pero ninguno de los IDs de asignación fuente; no incluye la tabla externa."
     },
     {
       "asignacion_que_realmente_participo": "no inferida",
@@ -69,6 +74,16 @@
       "version_tabla": "correspondencia-ambigua-1.0.0"
     }
   ],
+  "control_mutacion": {
+    "coincidencias_para_clave_mutada": 0,
+    "estado": "sin_coincidencia_de_clave_exacta",
+    "filas_en_tabla_sin_cambios": 1,
+    "fragmento_mutado_parseable": true,
+    "huella_mutada_sha256": "364774d57236627fb3e9c8eeea6385a0ca158d6ec7912f3b18af494ee059dd14",
+    "huella_original_sha256": "19d54725ecdd1c7482e2124cb4834e04256c094867269eb9d83570fd63479e12",
+    "id": "M1-fragmento-cambiado-tabla-fija",
+    "limite": "La huella detecta un cambio de bytes; no determina equivalencia XML ni valida UBL XSD."
+  },
   "huella_fragmento_sha256": "19d54725ecdd1c7482e2124cb4834e04256c094867269eb9d83570fd63479e12",
   "limites": [
     "La tabla y las filas son supuestos sintéticos; el resultado verifica solo su consistencia interna.",

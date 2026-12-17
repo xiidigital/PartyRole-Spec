@@ -3,6 +3,7 @@
 import hashlib
 import json
 import sys
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
@@ -42,20 +43,51 @@ def main(path):
         "vigencia_efectiva_para_el_hecho": "no inferida",
     }
 
-    # Negativo 1: el mensaje contiene solo identidad documental y función.
-    message_only = {
-        "document_id": projection["document_id"],
-        "ruta": projection["ruta"],
-        "party_id": projection["party_id"],
-        "funcion_documental": projection["funcion_documental"],
+    # Negativo 1: comprueba los identificadores en el XML real, no en un
+    # diccionario construido aparte. La inspección es sintáctica y no valida XSD.
+    ns = {
+        "cbc": "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2",
+        "cac": "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2",
     }
-    assert not any(k.startswith("source_record") or k.startswith("ids_") for k in message_only)
+    xml_root = ET.fromstring(projection["fragmento_xml"])
+    xml_document_id = xml_root.findtext("cbc:ID", default="", namespaces=ns).strip()
+    supplier = xml_root.find("cac:AccountingSupplierParty", ns)
+    party_id_node = xml_root.find(
+        "cac:AccountingSupplierParty/cac:Party/cac:PartyIdentification/cbc:ID", ns
+    )
+    assert supplier is not None and party_id_node is not None and party_id_node.text
+    xml_party_id = party_id_node.text.strip()
+    assert xml_document_id == projection["document_id"]
+    assert xml_party_id == projection["party_id"]
+    xml_identifier_values = [
+        (node.text or "").strip()
+        for node in xml_root.iter()
+        if node.tag == f"{{{ns['cbc']}}}ID" and (node.text or "").strip()
+    ]
+    xml_values_and_attributes = {
+        value
+        for node in xml_root.iter()
+        for value in [(node.text or "").strip(), *node.attrib.values()]
+        if value
+    }
+    source_ids = sorted(records)
+    source_ids_present = [source_id for source_id in source_ids if source_id in xml_values_and_attributes]
+    assert not source_ids_present
+    assert all(source_id not in projection["fragmento_xml"] for source_id in source_ids)
+    message_only = {
+        "document_id": xml_document_id,
+        "ruta_id_parte": projection["ruta"],
+        "funcion_documental": supplier.tag.rsplit("}", 1)[-1],
+        "party_id": xml_party_id,
+        "identificadores_cbc_id_en_fragmento": xml_identifier_values,
+        "ids_asignacion_fuente_presentes": source_ids_present,
+    }
     negative_message = {
         "id": "N1-solo-mensaje",
         "estado": "no_recuperable_desde_mensaje",
-        "mensaje": message_only,
+        "mensaje_inspeccionado_desde_xml": message_only,
         "ids_registros_fuente_recuperados": [],
-        "razon": "El fragmento no incluye IDs TMF ni la tabla externa de correspondencia.",
+        "razon": "El XML parseado contiene el ID documental y el ID de parte, pero ninguno de los IDs de asignación fuente; no incluye la tabla externa.",
         "asignacion_que_realmente_participo": "no inferida",
     }
 
@@ -79,11 +111,38 @@ def main(path):
         "asignacion_que_realmente_participo": "no inferida",
     }
 
+    # Control metamórfico: cambia solo el fragmento, deja fija la tabla y
+    # confirma que la huella exacta ya no selecciona su fila. Esto compara bytes,
+    # no semántica ni equivalencia XML.
+    original_xml = projection["fragmento_xml"]
+    assert original_xml.count("P-17") == 1
+    mutated_xml = original_xml.replace("P-17", "P-18", 1)
+    ET.fromstring(mutated_xml)  # sigue siendo XML parseable; no valida esquema
+    mutated_fingerprint = hashlib.sha256(mutated_xml.encode("utf-8")).hexdigest()
+    assert mutated_fingerprint != fingerprint
+    mutation_matches = [
+        row for row in data["tabla_correspondencia"]["filas"]
+        if (row["document_id"], row["ruta"], row["fragmento_sha256"])
+        == (projection["document_id"], projection["ruta"], mutated_fingerprint)
+    ]
+    assert not mutation_matches and len(data["tabla_correspondencia"]["filas"]) == 1
+    mutation_control = {
+        "id": "M1-fragmento-cambiado-tabla-fija",
+        "estado": "sin_coincidencia_de_clave_exacta",
+        "fragmento_mutado_parseable": True,
+        "huella_original_sha256": fingerprint,
+        "huella_mutada_sha256": mutated_fingerprint,
+        "filas_en_tabla_sin_cambios": len(data["tabla_correspondencia"]["filas"]),
+        "coincidencias_para_clave_mutada": len(mutation_matches),
+        "limite": "La huella detecta un cambio de bytes; no determina equivalencia XML ni valida UBL XSD.",
+    }
+
     result = {
         "version_fixture": data["version_fixture"],
         "sintetico": data["sintetico"],
         "huella_fragmento_sha256": fingerprint,
         "casos": [positive, negative_message, negative_ambiguous],
+        "control_mutacion": mutation_control,
         "limites": [
             "La tabla y las filas son supuestos sintéticos; el resultado verifica solo su consistencia interna.",
             "Recuperar el conjunto de IDs registrado no determina cuál asignación participó en la factura.",

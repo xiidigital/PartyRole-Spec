@@ -15,3 +15,9 @@ Issue: https://github.com/xiidigital/PartyRole-Spec/issues/165 · Coordinación:
 ## Adenda de revisión · 2026-12-17
 
 La revisión automática de PR #166 señaló que el issue y paquete carecían de referencias en STATUS e índice. Se añadieron enlaces aditivos únicamente a la fila PR-10 de `STATUS.md` y `incidencias/indice.md`, con estado “en revisión” y el orden de integración pendiente de reconciliar PRs concurrentes. No se reescribió la bitácora general ni otras filas. El alcance del fixture y sus tres salidas permanece igual.
+
+## Ajustes de revisión · 2026-12-17
+
+Se corrigió la frase inicial del README: el paquete no cambia la matriz y añade referencias a STATUS e índice. Se fortaleció N1 inspeccionando el fragmento XML con `xml.etree.ElementTree`: se derivan el ID documental, la función `AccountingSupplierParty`, el ID de parte y los valores `cbc:ID`, y se confirma que los IDs fuente `PR-A`/`PR-B` no están en el XML parseado ni en sus valores/atributos. Esto solo inspecciona XML sintáctico, no valida XSD.
+
+Se agregó M1 como control metamórfico separado: sustituye `P-17` por `P-18` en una copia parseable del fragmento, mantiene sin cambios la tabla y verifica que su clave SHA-256 exacta ya no encuentra la fila. SHA-256 se usa como huella de bytes; la prueba no afirma equivalencia XML. La entrada C1 original no se modifica.
