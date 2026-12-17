@@ -1,0 +1,82 @@
+{
+  "casos": [
+    {
+      "asignacion_que_realmente_participo": "no inferida",
+      "autoridad": "no inferida",
+      "clave": {
+        "document_id": "INV-2026-42",
+        "fragmento_sha256": "19d54725ecdd1c7482e2124cb4834e04256c094867269eb9d83570fd63479e12",
+        "ruta": "/Invoice/AccountingSupplierParty/Party/PartyIdentification/ID"
+      },
+      "estado": "conjunto_registrado_recuperado",
+      "id": "P1-clave-exacta-con-procedencia",
+      "ids_registros_fuente_recuperados": [
+        "PR-A",
+        "PR-B"
+      ],
+      "registros_fuente": [
+        {
+          "contexto_externo": "Contrato-A",
+          "engagedParty": "P-17",
+          "id": "PR-A",
+          "role": "Supplier",
+          "validFor": {
+            "endDateTime": "2026-12-31T23:59:59Z",
+            "startDateTime": "2026-01-01T00:00:00Z"
+          }
+        },
+        {
+          "contexto_externo": "Contrato-B",
+          "engagedParty": "P-17",
+          "id": "PR-B",
+          "role": "Supplier",
+          "validFor": {
+            "endDateTime": "2026-08-31T23:59:59Z",
+            "startDateTime": "2026-05-01T00:00:00Z"
+          }
+        }
+      ],
+      "version_tabla": "correspondencia-sintetica-1.0.0",
+      "vigencia_efectiva_para_el_hecho": "no inferida"
+    },
+    {
+      "asignacion_que_realmente_participo": "no inferida",
+      "estado": "no_recuperable_desde_mensaje",
+      "id": "N1-solo-mensaje",
+      "ids_registros_fuente_recuperados": [],
+      "mensaje": {
+        "document_id": "INV-2026-42",
+        "funcion_documental": "AccountingSupplierParty",
+        "party_id": "P-17",
+        "ruta": "/Invoice/AccountingSupplierParty/Party/PartyIdentification/ID"
+      },
+      "razon": "El fragmento no incluye IDs TMF ni la tabla externa de correspondencia."
+    },
+    {
+      "asignacion_que_realmente_participo": "no inferida",
+      "clave_consultada": {
+        "party_id": "P-17",
+        "role_label": "Supplier"
+      },
+      "estado": "ambiguo_sin_enlace_exacto_al_documento",
+      "id": "N2-clave-ambigua",
+      "ids_candidatos": [
+        "PR-A",
+        "PR-B"
+      ],
+      "ids_registros_fuente_recuperados_como_vinculo_exacto": [],
+      "razon": "La clave coincide con ambas asignaciones y no identifica una fila de procedencia del documento.",
+      "version_tabla": "correspondencia-ambigua-1.0.0"
+    }
+  ],
+  "huella_fragmento_sha256": "19d54725ecdd1c7482e2124cb4834e04256c094867269eb9d83570fd63479e12",
+  "limites": [
+    "La tabla y las filas son supuestos sintéticos; el resultado verifica solo su consistencia interna.",
+    "Recuperar el conjunto de IDs registrado no determina cuál asignación participó en la factura.",
+    "Se muestran los intervalos almacenados en los registros, pero no se evalúa su vigencia efectiva.",
+    "No se infiere ejercicio, autoridad, mandato, cumplimiento ni identidad legal.",
+    "No valida UBL XSD, TMF669 ni el comportamiento de un sistema externo."
+  ],
+  "sintetico": true,
+  "version_fixture": "1.0.0"
+}

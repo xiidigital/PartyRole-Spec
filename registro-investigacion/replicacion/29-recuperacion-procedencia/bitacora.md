@@ -1,0 +1,13 @@
+# Bitácora de recuperación por procedencia
+
+## 2026-12-17 · PR-10 · issue #165
+
+El punto de partida es el caso C1 sintético ya integrado en PR #160. Se cotejó el objeto de entrada vigente en main (`registro-investigacion/replicacion/29-partyrole-traduccion-direccional/entrada.json`, blob `cec232cced70c8a5982df9f522522e09e8b24524`): mantiene exactamente `PR-A`, `PR-B`, la emisión `2026-06-15` y el fragmento `AccountingSupplierParty`. El ensayo no modifica esa fuente de datos ni su proyección.
+
+Se añadió una tabla externa sintética y versionada para contrastar tres consultas: clave exacta compuesta por documento, ruta y huella del fragmento; solo el mensaje; y una clave ambigua de parte + etiqueta. El resultado positivo recupera solo el conjunto que la tabla declara asociado (`PR-A`, `PR-B`). No identifica cuál asignación participó, ni prueba vigencia efectiva, ejercicio, autoridad o mandato. La ausencia de correspondencia en los casos negativos tampoco demuestra inexistencia de asignaciones.
+
+**Reproducción:** `python3 verificar.py entrada.json` se ejecutó dos veces en este bloque. Las salidas coincidieron entre sí y con `traza-1.json`/`traza-2.json`; las huellas listadas en `SHA256SUMS` pasaron. El verificador usa Python estándar y no consulta red ni servicios externos.
+
+**Diferencia documental:** #95 comprobó pérdida de capacidad de distinguir ciertas consultas cuando se omite procedencia; #160 demuestra la proyección muchos-a-uno; este paquete prueba el conjunto recuperable solo bajo una correspondencia exacta, y la ambigüedad cuando la clave no es única. No se amplían los hallazgos de #158 ni se atribuye esta tabla a UBL, TMF669, ORG o ARTS.
+
+Issue: https://github.com/xiidigital/PartyRole-Spec/issues/165 · Coordinación: https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7798396456.
