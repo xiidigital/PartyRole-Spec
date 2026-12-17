@@ -464,3 +464,12 @@ El cotejo posterior confirma SRC-0005 ([#77](https://github.com/xiidigital/Party
 ## 2026-12-16 · PR-12: primer lote E-05 de fase 1
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · S-0260–S-0262 · [Programa, exportaciones, decisiones y regla de parada](replicacion/fase-1-roles/README.md). Se cribaron 100 registros de OpenAlex y 100 de Crossref por separado. OpenAlex tuvo 22 pertinentes y devolvió HTTP 401 al seguir el cursor sin clave; Crossref tuvo 7 pertinentes, por lo que se detuvo conforme a E-05. Cuatro DOI compartidos; no se modificó el piloto ni se consultó Scopus. Dos reproducciones locales con las entradas archivadas coincidieron byte a byte.
+
+
+## 2026-12-16 · S-0274 · seguimiento maestro
+
+[#151](https://github.com/xiidigital/PartyRole-Spec/issues/151) · [PR #152](https://github.com/xiidigital/PartyRole-Spec/pull/152) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [ficha S-0274 en la rama del PR](https://github.com/xiidigital/PartyRole-Spec/blob/codex/s0274-seacliff-evidence/registro-investigacion/replicacion/fase-1-contrastes/S-0274/README.md).
+
+La inserción propuesta añade una fila independiente S-0274 en STATUS y el índice maestro, sin sustituir PR-12, S-0272 ni S-0275. La ficha distingue el nombramiento y aceptación/juramento de Edward Lieberman, la decisión de nombrar a Michael Mandarino, la directiva aprobada al cargo de Superintendent of Buildings y el autoinforme posterior. La directiva no identifica a su ejecutor ni documenta cumplimiento; los boletines apoyan la correspondencia de las formas Mike/Michael y el cargo, pero no prueban ejecución individual ni vigencia jurídica. No se infiere vacancia ni falta de ejercicio.
+
+Esta adenda y las filas propuestas atenderían el P1 de seguimiento al integrarse, con referencias a #151, #152 y la ficha. No atienden el P1 separado de conservación: no se hizo copia local, no hay SRC ni huellas, y no están acreditados permisos para conservar o redistribuir los seis documentos. Los localizadores municipales son referencias de consulta, no resguardo durable. No se reanudan E-05, Scopus ni paginación.
