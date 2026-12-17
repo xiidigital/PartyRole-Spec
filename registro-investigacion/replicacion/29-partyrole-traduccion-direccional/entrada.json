@@ -1,0 +1,58 @@
+{
+  "version_fixture": "1.0.0",
+  "nota": "Todos los registros son sintéticos. Los campos de contexto adicionales se identifican expresamente como supuestos del fixture, no como propiedades nativas de los esquemas fuente.",
+  "casos": [
+    {
+      "id": "C1-tmf-a-ubl-invoice",
+      "nombre": "Dos asignaciones PartyRole vigentes producen el mismo fragmento UBL Invoice",
+      "fecha_documento": "2026-06-15",
+      "asignaciones_tmf669": [
+        {
+          "id": "PR-A",
+          "engagedParty": "P-17",
+          "role": "Supplier",
+          "contexto_externo": "Contrato-A",
+          "validFor": {"startDateTime": "2026-01-01T00:00:00Z", "endDateTime": "2026-12-31T23:59:59Z"}
+        },
+        {
+          "id": "PR-B",
+          "engagedParty": "P-17",
+          "role": "Supplier",
+          "contexto_externo": "Contrato-B",
+          "validFor": {"startDateTime": "2026-05-01T00:00:00Z", "endDateTime": "2026-08-31T23:59:59Z"}
+        }
+      ],
+      "factura": {
+        "id": "INV-2026-42",
+        "issueDate": "2026-06-15",
+        "partyId": "P-17",
+        "partyIdScheme": "urn:fixture:party-id",
+        "elemento_funcion": "AccountingSupplierParty"
+      },
+      "regla_proyeccion": "Mapear partyId, issueDate, Invoice ID y el nombre del elemento de función documental. Omitir deliberadamente el id de PartyRole, el contexto contractual externo y validFor porque el fragmento sintético no define enlaces para ellos. No validar el fragmento contra XSD."
+    },
+    {
+      "id": "C2-org-membership-a-tmf-partyrole",
+      "nombre": "Dos Membership con organizaciones distintas colapsan bajo una proyección parcial a PartyRole",
+      "membresias_org": [
+        {
+          "iri": "urn:fixture:membership:M1",
+          "member": "urn:fixture:party:P-17",
+          "organization": "urn:fixture:org:O-1",
+          "role_uri": "urn:fixture:role:Supplier",
+          "role_label": "Supplier",
+          "memberDuring": {"start": "2026-01-01", "end": "2026-12-31"}
+        },
+        {
+          "iri": "urn:fixture:membership:M2",
+          "member": "urn:fixture:party:P-17",
+          "organization": "urn:fixture:org:O-2",
+          "role_uri": "urn:fixture:role:Supplier",
+          "role_label": "Supplier",
+          "memberDuring": {"start": "2026-01-01", "end": "2026-12-31"}
+        }
+      ],
+      "regla_proyeccion": "Mapear member a engagedParty, role_label a role y memberDuring a validFor. Omitir Membership IRI, org:organization y role_uri. No asignar id TMF ni mapear organization a relatedParty: cualquiera de esas decisiones exigiría una regla de correspondencia explícita. Esta es una proyección parcial sintética, no una limitación de expresividad total de TMF669."
+    }
+  ]
+}
