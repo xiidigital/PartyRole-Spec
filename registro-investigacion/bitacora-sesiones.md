@@ -1,4 +1,4 @@
-# Bitácora de sesiones
+# Bitácora de sesiones\n\n## 2026-12-17 · PR-10: enlace entre asignación, autoridad y ejercicio\n\n[#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · [reclamo #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7823191660) · [PR #173](https://github.com/xiidigital/PartyRole-Spec/pull/173) · [paquete reproducible](replicacion/29-enlace-asignacion-autoridad-ejercicio/README.md). El contraste reutiliza Open-edi (SRC-0040/SRC-0160/SRC-0168), UBL 2.1 y evidencia ya registrada en #160/#166 y #169. La observación visual de Raskin/Vote 001 remite al comentario #29 7821663387; no se guardan ni se cotejan de nuevo los PDF. Siete casos y cuatro mutaciones separan selección, rótulo/función declarada, participación, mandato y ejercicio enlazado. Dos ejecuciones limpias de Python 3 coinciden; `sha256sum -c SHA256SUMS` pasa. Las salidas sintéticas no verifican fuentes ni conformidad. El P1 de conservación/cotejo reproducible de #169 sigue abierto; #29 no se cierra.\n
 
 ## 2026-12-17 · S-0272 · Cotejo dirigido exploratorio
 
