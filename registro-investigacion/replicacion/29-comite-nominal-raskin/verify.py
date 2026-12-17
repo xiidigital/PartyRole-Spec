@@ -107,10 +107,22 @@ def validate_gpo_transcript(data):
     require(gpo.get("not_same_artifact_as") == "Vote 001 PDF or committee roster PDF; corroborating official hearing transcript.", "relación entre artefactos GPO mal descrita")
 
 
+
+def validate_vote_corroboration(data):
+    vote = data.get("vote")
+    require(isinstance(vote, dict), "falta el voto nominal transcrito")
+    require(vote.get("vote_number") == 1, "el voto principal no es Raskin Amendment No. 1")
+    require(vote.get("subject") == "amendment to committee rules offered by Raskin", "asunto del voto principal inesperado")
+    require(vote.get("result") == "failed", "desenlace del voto principal no concuerda")
+    tally = data.get("gpo_transcript", {}).get("first_vote_result", {})
+    require(vote.get("totals") == {"aye": tally.get("yea"), "nay": tally.get("nay")}, "totales del voto principal no concuerdan con la transcripción GPO")
+
+
 def main(path):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     validate_selections(data)
     validate_gpo_transcript(data)
+    validate_vote_corroboration(data)
     validate_source_contexts(data)
     missing_selection_rejected = reject_if_missing(data, "selection")
     missing_role_report_rejected = reject_if_missing(data, "ranking_member_report")
@@ -134,6 +146,7 @@ def main(path):
         "different_date": lambda r, v: v.update(meeting_date="2023-02-01"),
         "different_committee": lambda r, v: v.update(committee="Committee on Agriculture"),
         "different_event": lambda r, v: v.update(event_id="115268", event_page="https://docs.house.gov/Committee/Calendar/ByEvent.aspx?EventID=115268"),
+        "different_state": lambda r, v: None,
     }
     mutation_results = {}
     for name, mutate in mutations.items():
@@ -145,6 +158,24 @@ def main(path):
             mutate(r_ctx, v_ctx)
         assert not can_join(p_roster, p_vote, r_ctx, v_ctx), f"mutación no rechazada: {name}"
         mutation_results[name] = "rejected"
+
+    vote_mutations = {
+        "different_vote_number": lambda vote: vote.update(vote_number=2),
+        "different_subject": lambda vote: vote.update(subject="amendment to committee rules offered by Mr. Lynch"),
+        "different_result": lambda vote: vote.update(result="passed"),
+        "different_totals": lambda vote: vote.update(totals={"aye": 23, "nay": 19}),
+        "vote_2_lynch_approved_23_19": lambda vote: vote.update(vote_number=2, subject="amendment to committee rules offered by Mr. Lynch", result="passed", totals={"aye": 23, "nay": 19}),
+    }
+    vote_mutation_results = {}
+    for name, mutate in vote_mutations.items():
+        mutated = deepcopy(data)
+        mutate(mutated["vote"])
+        try:
+            validate_vote_corroboration(mutated)
+        except ValueError:
+            vote_mutation_results[name] = "rejected"
+        else:
+            raise AssertionError(f"mutación de voto no rechazada: {name}")
 
     assert roster[target]["role_label"] == "Ranking Member"
     assert vote_rows[target]["role_label"] == "Ranking Member"
@@ -162,7 +193,9 @@ def main(path):
         "other_named_row_control": "Norton DC remains a separate participant row",
         "name_only_without_state_or_context": "rejected",
         "context_mutations": mutation_results,
-        "gpo_transcript_corroboration": "first Raskin No. 1 vote corrected to 19 yea / 23 nay and failed before No. 2 begins",
+        "vote_metadata_matches_gpo": True,
+        "gpo_vote_identity_mutations": vote_mutation_results,
+        "gpo_transcript_corroboration": "separate GPO transcript matches the manually transcribed Raskin No. 1 vote identity, 19 yea / 23 nay tally, and failed outcome before No. 2 begins",
         "gpo_html_sha256_is_local_archive": False,
         "assignment_id_cited_by_vote": False,
         "resolution_id_cited_by_vote": False,
