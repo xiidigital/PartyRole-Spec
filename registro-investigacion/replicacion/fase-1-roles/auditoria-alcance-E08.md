@@ -8,7 +8,7 @@ Una coincidencia con “social role” o “role” no determina pertinencia. Pa
 
 La matriz añade una disposición E-08, preservando literalmente E-05 y S-0268.
 
-La disposición de las 33 filas S-0268 no cubría las otras 267 filas ya recuperadas. El inventario complementario [audita los lotes completos](auditoria-lotes-E08.md) por procedencia e identificador: 259 quedan ambiguas solo por metadatos, 5 filas corresponden a 4 obras ya leídas en el piloto pero sin adjudicación E-08, y 3 conservan seguimientos previos. Ninguna de estas categorías cambia E-05 ni determina inclusión/exclusión final. “Candidato formal” no es inclusión final ni prueba de asignación. “Solo contexto” no entra en el corpus directo. Ambiguo/sin DOI no es descarte ni fuente activa.
+La disposición de las 33 filas S-0268 no cubría las otras 267 filas ya recuperadas. El inventario complementario [audita los lotes completos](auditoria-lotes-E08.md) por procedencia e identificador: de las residuales, 12 filas/9 obras enlazan antecedentes piloto exactos, 252 no tienen cruce exacto y quedan ambiguas solo por metadatos, y 3 conservan seguimientos previos. En S-0268, una fila cruza exactamente con el libro Witt y una fila comparte su título sin ID/DOI: se conserva como ambigüedad, no como unión. Ninguna categoría cambia E-05 ni decide inclusión/exclusión final. “Candidato formal” no es inclusión final ni prueba de asignación. “Solo contexto” no entra en el corpus directo. Ambiguo/sin DOI no es descarte ni fuente activa.
 
 ## Cortes y preservación
 
