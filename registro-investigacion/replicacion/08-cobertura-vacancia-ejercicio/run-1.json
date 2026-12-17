@@ -1,0 +1,137 @@
+{
+  "cases": [
+    {
+      "assignment_coverage_applies_to_query": false,
+      "assignment_evidence": "assignment_not_evidenced",
+      "assignment_ids_in_scope": [],
+      "assignment_ids_outside_scope": [],
+      "assignment_register_result": "coverage_does_not_match_exact_scope_or_is_partial",
+      "case_id": "A-no-assignment-evidence",
+      "exercise_evidence": "not_evidenced; activity coverage is partial",
+      "query_scope": {
+        "interval": "[2026-04-01, 2026-05-01)",
+        "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+        "organization_context": "ORG-01",
+        "position_id": "POS-01",
+        "role_type": "Coordinator"
+      },
+      "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval.",
+      "vacancy_evidence": "indeterminate"
+    },
+    {
+      "assignment_coverage_applies_to_query": true,
+      "assignment_evidence": "no_assignment_recorded_in_complete_register_for_scope",
+      "assignment_ids_in_scope": [],
+      "assignment_ids_outside_scope": [],
+      "assignment_register_result": "complete_register_has_no_matching_row",
+      "case_id": "B-complete-register-no-row",
+      "exercise_evidence": "not_evidenced; activity coverage is partial",
+      "query_scope": {
+        "interval": "[2026-04-01, 2026-05-01)",
+        "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+        "organization_context": "ORG-01",
+        "position_id": "POS-01",
+        "role_type": "Coordinator"
+      },
+      "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval.",
+      "vacancy_evidence": "not_established_by_register_absence"
+    },
+    {
+      "assignment_coverage_applies_to_query": true,
+      "assignment_evidence": "source_declares_vacancy_for_exact_scope",
+      "assignment_ids_in_scope": [],
+      "assignment_ids_outside_scope": [],
+      "assignment_register_result": "complete_register_has_no_matching_row",
+      "case_id": "C-source-declares-vacancy",
+      "exercise_evidence": "not_inferred",
+      "query_scope": {
+        "interval": "[2026-04-01, 2026-05-01)",
+        "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+        "organization_context": "ORG-01",
+        "position_id": "POS-01",
+        "role_type": "Coordinator"
+      },
+      "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval.",
+      "vacancy_evidence": "source_explicitly_declares_vacancy_in_scope"
+    },
+    {
+      "assignment_coverage_applies_to_query": true,
+      "assignment_evidence": "assignment_documented_in_scope",
+      "assignment_ids_in_scope": [
+        "ASG-01"
+      ],
+      "assignment_ids_outside_scope": [],
+      "assignment_register_result": "assignment_row_found",
+      "case_id": "D-assignment-no-exercise-record",
+      "exercise_evidence": "no_exercise_evidence_in_available_activity_records",
+      "query_scope": {
+        "interval": "[2026-04-01, 2026-05-01)",
+        "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+        "organization_context": "ORG-01",
+        "position_id": "POS-01",
+        "role_type": "Coordinator"
+      },
+      "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval.",
+      "vacancy_evidence": "not_asserted_for_scope"
+    },
+    {
+      "assignment_coverage_applies_to_query": false,
+      "assignment_evidence": "assignment_not_evidenced",
+      "assignment_ids_in_scope": [],
+      "assignment_ids_outside_scope": [],
+      "assignment_register_result": "coverage_does_not_match_exact_scope_or_is_partial",
+      "case_id": "E-vacancy-context-mismatch",
+      "exercise_evidence": "not_evidenced; activity coverage is partial",
+      "query_scope": {
+        "interval": "[2026-04-01, 2026-05-01)",
+        "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+        "organization_context": "ORG-01",
+        "position_id": "POS-01",
+        "role_type": "Coordinator"
+      },
+      "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval.",
+      "vacancy_evidence": "indeterminate"
+    },
+    {
+      "assignment_coverage_applies_to_query": true,
+      "assignment_evidence": "no_assignment_recorded_in_complete_register_for_scope",
+      "assignment_ids_in_scope": [],
+      "assignment_ids_outside_scope": [
+        "ASG-OUT"
+      ],
+      "assignment_register_result": "complete_register_has_no_matching_row",
+      "case_id": "F-assignment-outside-interval",
+      "exercise_evidence": "not_evidenced; activity coverage is partial",
+      "query_scope": {
+        "interval": "[2026-04-01, 2026-05-01)",
+        "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+        "organization_context": "ORG-01",
+        "position_id": "POS-01",
+        "role_type": "Coordinator"
+      },
+      "rule_note": "A missing row/triple never becomes a vacancy claim; a source statement applies only to its matching context and interval.",
+      "vacancy_evidence": "not_established_by_register_absence"
+    }
+  ],
+  "fixture_version": "1.1.0",
+  "limits": [
+    "A complete register supports only the scoped negative statement about rows in that register.",
+    "A vacancy statement is attributed to the synthetic source and is not independently validated.",
+    "An assignment record without an activity record does not prove that no activity occurred."
+  ],
+  "position_evidence": {
+    "existence_statement": "the source in this fixture affirms the position for this scope",
+    "interval": "[2026-04-01, 2026-05-01)",
+    "organization_context": "ORG-01",
+    "position_id": "POS-01",
+    "role_type": "Coordinator"
+  },
+  "query_scope": {
+    "interval": "[2026-04-01, 2026-05-01)",
+    "interval_convention": "start inclusive, end exclusive; stipulated for this fixture",
+    "organization_context": "ORG-01",
+    "position_id": "POS-01",
+    "role_type": "Coordinator"
+  },
+  "synthetic": true
+}

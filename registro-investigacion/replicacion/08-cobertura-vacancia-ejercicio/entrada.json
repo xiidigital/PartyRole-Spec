@@ -1,0 +1,138 @@
+{
+  "fixture_version": "1.1.0",
+  "synthetic": true,
+  "position_evidence": {
+    "position_id": "POS-01",
+    "role_type": "Coordinator",
+    "organization_context": "ORG-01",
+    "interval": "[2026-04-01, 2026-05-01)",
+    "existence_statement": "the source in this fixture affirms the position for this scope"
+  },
+  "query_scope": {
+    "position_id": "POS-01",
+    "role_type": "Coordinator",
+    "organization_context": "ORG-01",
+    "interval": "[2026-04-01, 2026-05-01)",
+    "interval_convention": "start inclusive, end exclusive; stipulated for this fixture"
+  },
+  "cases": [
+    {
+      "id": "A-no-assignment-evidence",
+      "assignment_coverage": {
+        "status": "partial",
+        "position_id": "POS-01",
+        "role_type": "Coordinator",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [],
+      "vacancy_assertions": [],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "B-complete-register-no-row",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinator",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [],
+      "vacancy_assertions": [],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "C-source-declares-vacancy",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinator",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [],
+      "vacancy_assertions": [
+        {
+          "position_id": "POS-01",
+          "role_type": "Coordinator",
+          "organization_context": "ORG-01",
+          "interval": "[2026-04-01, 2026-05-01)",
+          "statement": "source explicitly declares the position vacant"
+        }
+      ],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "D-assignment-no-exercise-record",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinator",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [
+        {
+          "assignment_id": "ASG-01",
+          "party_id": "P-17",
+          "position_id": "POS-01",
+          "role_type": "Coordinator",
+          "organization_context": "ORG-01",
+          "interval": "[2026-04-01, 2026-05-01)"
+        }
+      ],
+      "vacancy_assertions": [],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "E-vacancy-context-mismatch",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinator",
+        "organization_context": "ORG-02",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [],
+      "vacancy_assertions": [
+        {
+          "position_id": "POS-01",
+          "role_type": "Coordinator",
+          "organization_context": "ORG-02",
+          "interval": "[2026-04-01, 2026-05-01)",
+          "statement": "source explicitly declares the position vacant"
+        }
+      ],
+      "activity_coverage": "partial",
+      "activity_records": []
+    },
+    {
+      "id": "F-assignment-outside-interval",
+      "assignment_coverage": {
+        "status": "complete",
+        "position_id": "POS-01",
+        "role_type": "Coordinator",
+        "organization_context": "ORG-01",
+        "interval": "[2026-04-01, 2026-05-01)"
+      },
+      "assignment_records": [
+        {
+          "assignment_id": "ASG-OUT",
+          "party_id": "P-22",
+          "position_id": "POS-01",
+          "role_type": "Coordinator",
+          "organization_context": "ORG-01",
+          "interval": "[2026-03-01, 2026-04-01)"
+        }
+      ],
+      "vacancy_assertions": [],
+      "activity_coverage": "partial",
+      "activity_records": []
+    }
+  ]
+}
