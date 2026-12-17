@@ -2,9 +2,11 @@
 """Valida reglas locales de inferencia; no extrae ni autentica documentos fuente."""
 import argparse
 import copy
+import hashlib
 import json
 from datetime import date
 from pathlib import Path
+import sys
 
 
 def in_interval(day, start, end):
@@ -24,17 +26,23 @@ def evaluate(case):
     document_role = "declared_in_document" if doc_function and doc_function.get("function") else "not_established"
 
     authority = "not_established"
-    if mandate and mandate.get("explicit") is True and action:
+    mandate_fields = ("subject", "principal", "action", "context", "from", "to_exclusive", "instrument_id")
+    mandate_complete = bool(mandate) and mandate.get("explicit") is True and all(mandate.get(k) not in (None, "") for k in mandate_fields)
+    if mandate_complete and action:
         if (mandate.get("subject") == action.get("subject")
                 and mandate.get("action") == action.get("event")
                 and mandate.get("context") == action.get("context")
                 and in_interval(action["date"], mandate["from"], mandate["to_exclusive"])):
             authority = "supported_within_synthetic_scope"
-    elif mandate and mandate.get("explicit") is True and not action:
+    elif mandate_complete and not action:
         authority = "instrument_recorded_scope_not_tested_against_act"
 
     exercise = "not_established"
-    if appointment and action and appointment.get("assignment_id"):
+    assignment_fields = ("subject", "position", "context", "assignment_id", "from", "to_exclusive")
+    action_fields = ("subject", "event", "context", "date", "assignment_ref", "capacity_claim")
+    assignment_complete = bool(appointment) and all(appointment.get(k) not in (None, "") for k in assignment_fields)
+    action_complete = bool(action) and all(action.get(k) not in (None, "") for k in action_fields)
+    if assignment_complete and action_complete:
         same = (
             appointment.get("subject") == action.get("subject")
             and appointment.get("context") == action.get("context")
@@ -59,9 +67,12 @@ def evaluate(case):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="cases.json")
+    package_dir = Path(__file__).resolve().parent
+    parser.add_argument("--input", default=str(package_dir / "cases.json"))
+    parser.add_argument("--check-references", action="store_true", help="Compara la salida calculada con run-1.json y run-2.json sin escribir esos archivos.")
     args = parser.parse_args()
-    data = json.loads(Path(args.input).read_text(encoding="utf-8"))
+    input_bytes = Path(args.input).read_bytes()
+    data = json.loads(input_bytes.decode("utf-8"))
     results = [evaluate(case) for case in data["cases"]]
     by_id = {r["id"]: r for r in results}
     assert len(by_id) == len(results), "case IDs must be unique"
@@ -86,23 +97,61 @@ def main():
     positive = next(c for c in data["cases"] if c["id"] == "positivo_sintetico")
     no_reference = copy.deepcopy(positive)
     no_reference["action"]["assignment_ref"] = None
+    no_capacity = copy.deepcopy(positive)
+    no_capacity["action"]["capacity_claim"] = None
+    both_capacity_missing = copy.deepcopy(positive)
+    both_capacity_missing["appointment"]["position"] = None
+    both_capacity_missing["action"]["capacity_claim"] = None
+    empty_link = copy.deepcopy(positive)
+    empty_link["action"]["assignment_ref"] = ""
     wrong_context = copy.deepcopy(positive)
     wrong_context["action"]["context"] = "transaction T-9"
+    wrong_subject = copy.deepcopy(positive)
+    wrong_subject["action"]["subject"] = "P-99"
     outside_interval = copy.deepcopy(positive)
     outside_interval["action"]["date"] = "2027-01-01"
-    mandate_only = next(c for c in data["cases"] if c["id"] == "synthetic_mandate_without_event")
-    without_mandate = copy.deepcopy(mandate_only)
-    without_mandate["mandate"] = None
+    mandate_case = next(c for c in data["cases"] if c["id"] == "synthetic_mandate_action_unlinked")
+    action_changed = copy.deepcopy(mandate_case)
+    action_changed["action"]["event"] = "approve_order"
+    mandate_without_instrument = copy.deepcopy(mandate_case)
+    mandate_without_instrument["mandate"] = None
+    mandate_wrong_context = copy.deepcopy(mandate_case)
+    mandate_wrong_context["mandate"]["context"] = "transaction T-9"
+    mandate_wrong_action = copy.deepcopy(mandate_case)
+    mandate_wrong_action["mandate"]["action"] = "approve_order"
+    mandate_wrong_subject = copy.deepcopy(mandate_case)
+    mandate_wrong_subject["mandate"]["subject"] = "P-99"
+    mandate_expired = copy.deepcopy(mandate_case)
+    mandate_expired["mandate"]["to_exclusive"] = "2026-12-17"
+
+    positive_result = evaluate(mandate_case)
+    removed_instrument_result = evaluate(mandate_without_instrument)
+    assert positive_result["authority"] == "supported_within_synthetic_scope"
+    assert positive_result["participation"] == "reported"
+    assert removed_instrument_result["authority"] == "not_established"
+    assert removed_instrument_result["participation"] == "reported"
+    assert removed_instrument_result["participation"] == positive_result["participation"]
+
     mutations = [
-        {"id": "quitar_referencia_asignacion", "expected": "not_established", "actual": evaluate(no_reference)["exercise_of_assigned_role"]},
-        {"id": "cambiar_contexto", "expected": "not_established", "actual": evaluate(wrong_context)["exercise_of_assigned_role"]},
-        {"id": "fecha_fuera_intervalo", "expected": "not_established", "actual": evaluate(outside_interval)["exercise_of_assigned_role"]},
-        {"id": "retirar_instrumento", "expected": "not_established", "actual": evaluate(without_mandate)["authority"]},
+        {"id": "acto_sin_referencia_asignacion", "expected": "not_established", "actual": evaluate(no_reference)["exercise_of_assigned_role"]},
+        {"id": "acto_sin_capacidad", "expected": "not_established", "actual": evaluate(no_capacity)["exercise_of_assigned_role"]},
+        {"id": "capacidad_ausente_en_ambos", "expected": "not_established", "actual": evaluate(both_capacity_missing)["exercise_of_assigned_role"]},
+        {"id": "enlace_vacio", "expected": "not_established", "actual": evaluate(empty_link)["exercise_of_assigned_role"]},
+        {"id": "asignacion_contexto_distinto", "expected": "not_established", "actual": evaluate(wrong_context)["exercise_of_assigned_role"]},
+        {"id": "asignacion_sujeto_distinto", "expected": "not_established", "actual": evaluate(wrong_subject)["exercise_of_assigned_role"]},
+        {"id": "asignacion_vencida", "expected": "not_established", "actual": evaluate(outside_interval)["exercise_of_assigned_role"]},
+        {"id": "mandato_ausente_con_acto", "baseline_authority": positive_result["authority"], "baseline_participation": positive_result["participation"], "expected": "not_established", "actual": removed_instrument_result["authority"], "participation_after": removed_instrument_result["participation"]},
+        {"id": "mandato_contexto_distinto", "expected": "not_established", "actual": evaluate({**mandate_case, "mandate": mandate_wrong_context["mandate"]})["authority"]},
+        {"id": "mandato_accion_distinta", "expected": "not_established", "actual": evaluate({**mandate_case, "mandate": mandate_wrong_action["mandate"]})["authority"]},
+        {"id": "mandato_sujeto_distinto", "expected": "not_established", "actual": evaluate({**mandate_case, "mandate": mandate_wrong_subject["mandate"]})["authority"]},
+        {"id": "mandato_vencido_extremo_exclusivo", "expected": "not_established", "actual": evaluate({**mandate_case, "mandate": mandate_expired["mandate"]})["authority"]},
+        {"id": "acto_distinto_del_alcance", "expected": "not_established", "actual": evaluate(action_changed)["authority"]},
     ]
     assert all(item["expected"] == item["actual"] for item in mutations)
 
     output = {
         "fixture_version": data["version"],
+        "input_sha256": hashlib.sha256(input_bytes).hexdigest(),
         "evidence_limit": data["provenance_note"],
         "assertions": "PASS",
         "case_count": len(results),
@@ -110,8 +159,16 @@ def main():
         "results": results,
         "interpretation_limit": "Rule checks on declared synthetic/transcribed fields only; no source extraction, legal validation, schema conformance, or source authentication."
     }
-    print(json.dumps(output, ensure_ascii=False, sort_keys=True, indent=2))
+    serialized = json.dumps(output, ensure_ascii=False, sort_keys=True, indent=2) + "\n"
+    if args.check_references:
+        for name in ("run-1.json", "run-2.json"):
+            expected = (package_dir / name).read_text(encoding="utf-8")
+            if serialized != expected:
+                print(f"La salida calculada difiere de {name}; manifiesto y trazas deben revisarse.", file=sys.stderr)
+                return 1
+    print(serialized, end="")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

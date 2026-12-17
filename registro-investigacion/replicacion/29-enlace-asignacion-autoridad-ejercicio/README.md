@@ -49,13 +49,39 @@ flowchart LR
 Requiere Python 3, sin dependencias. En esta carpeta:
 
 ```sh
-python3 verificar.py > /tmp/enlace-run-1.json
-python3 verificar.py > /tmp/enlace-run-2.json
-cmp /tmp/enlace-run-1.json /tmp/enlace-run-2.json
+python3 verificar.py --check-references > /tmp/enlace-fresh-1.json
+python3 verificar.py --check-references > /tmp/enlace-fresh-2.json
+cmp /tmp/enlace-fresh-1.json run-1.json
+cmp /tmp/enlace-fresh-2.json run-2.json
+cmp run-1.json run-2.json
 sha256sum -c SHA256SUMS
 ```
 
-`run-1.json` y `run-2.json` son los controles versionados. En cada corrida, el programa también aplica en memoria cuatro mutaciones negativas: quita la referencia a la asignación, cambia el contexto, mueve el acto al extremo exclusivo del intervalo y retira el instrumento. Las tres primeras dejan el ejercicio como no establecido; la última deja la autoridad como no establecida. No escribe sobre los datos ni sobre las salidas de referencia. Quitar un mandato no cambia el estado del acto; un instrumento sin evento no crea ejercicio.
+`--check-references` compara cada salida calculada, en memoria, byte a byte con ambos JSON versionados y falla si difiere; la redirección va a `/tmp`, por lo que no sobrescribe los controles. Cada ejecución verifica mutaciones internas: retirar un instrumento del caso con acto conserva la participación reportada pero cambia autoridad de respaldada a no establecida; cambiar contexto, acción, sujeto o vencimiento del mandato revoca ese respaldo en el fixture. Para ejercicio, quitar enlace, capacidad, contexto o vigencia impide la conclusión. Si ambos valores de capacidad son nulos, tampoco hay ejercicio: el verificador exige valores presentes antes de comparar, y no permite que `None == None` funcione como enlace.
+
+### Control negativo del registro de referencia
+
+Esta comprobación cambia solo una nota en una copia temporal y recalcula su manifiesto. La integridad local queda coherente, pero la salida calculada difiere de `run-1.json`/`run-2.json` y `--check-references` debe fallar. No altera los controles versionados:
+
+```sh
+tmp=$(mktemp -d)
+cp README.md cases.json verificar.py run-1.json run-2.json SHA256SUMS "$tmp"/
+python3 - "$tmp/cases.json" <<'PY'
+import json, pathlib, sys
+p = pathlib.Path(sys.argv[1])
+d = json.loads(p.read_text(encoding="utf-8"))
+d["provenance_note"] += " Mutación negativa de integridad."
+p.write_text(json.dumps(d, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+PY
+cd "$tmp"
+sha256sum README.md cases.json verificar.py run-1.json run-2.json > SHA256SUMS
+sha256sum -c SHA256SUMS
+if python3 verificar.py --check-references > /tmp/enlace-mutado.json; then
+  echo "ERROR: la mutación pasó la comparación de referencia"; exit 1
+else
+  echo "PASS: la mutación se detectó aunque SHA256SUMS sea coherente"
+fi
+```
 
 ## Resultado y límites
 

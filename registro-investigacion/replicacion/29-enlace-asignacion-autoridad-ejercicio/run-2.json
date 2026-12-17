@@ -3,27 +3,76 @@
   "case_count": 7,
   "evidence_limit": "Los registros de Raskin son una transcripción resumida de referencias ya documentadas en #169 y del cotejo visual reportado en #29. No se archivan los PDF ni se reproduce su inspección. Los casos UBL y de mandato/asignación son sintéticos.",
   "fixture_version": "1.0",
+  "input_sha256": "5c36dda1b57fa612e572c00af23e2e4a9d5aa4ced3c3d486a56ac9f35acf32e3",
   "interpretation_limit": "Rule checks on declared synthetic/transcribed fields only; no source extraction, legal validation, schema conformance, or source authentication.",
   "mutation_controls": [
     {
       "actual": "not_established",
       "expected": "not_established",
-      "id": "quitar_referencia_asignacion"
+      "id": "acto_sin_referencia_asignacion"
     },
     {
       "actual": "not_established",
       "expected": "not_established",
-      "id": "cambiar_contexto"
+      "id": "acto_sin_capacidad"
     },
     {
       "actual": "not_established",
       "expected": "not_established",
-      "id": "fecha_fuera_intervalo"
+      "id": "capacidad_ausente_en_ambos"
     },
     {
       "actual": "not_established",
       "expected": "not_established",
-      "id": "retirar_instrumento"
+      "id": "enlace_vacio"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "asignacion_contexto_distinto"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "asignacion_sujeto_distinto"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "asignacion_vencida"
+    },
+    {
+      "actual": "not_established",
+      "baseline_authority": "supported_within_synthetic_scope",
+      "baseline_participation": "reported",
+      "expected": "not_established",
+      "id": "mandato_ausente_con_acto",
+      "participation_after": "reported"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "mandato_contexto_distinto"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "mandato_accion_distinta"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "mandato_sujeto_distinto"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "mandato_vencido_extremo_exclusivo"
+    },
+    {
+      "actual": "not_established",
+      "expected": "not_established",
+      "id": "acto_distinto_del_alcance"
     }
   ],
   "results": [
