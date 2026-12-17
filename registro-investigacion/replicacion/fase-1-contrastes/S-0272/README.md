@@ -1,6 +1,6 @@
 # S-0272 · KIMAS 2003: agentes, roles y contexto organizativo
 
-[Issue #145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR #146](https://github.com/xiidigital/PartyRole-Spec/pull/146) · Fase 1 / PR-12
+[Issue #145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR #146](https://github.com/xiidigital/PartyRole-Spec/pull/146) · [PR #170](https://github.com/xiidigital/PartyRole-Spec/pull/170) · Fase 1 / PR-12
 
 ## Pregunta y alcance
 
