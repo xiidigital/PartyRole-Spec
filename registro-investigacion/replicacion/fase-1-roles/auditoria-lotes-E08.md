@@ -6,16 +6,29 @@
 
 | Procedencia | Filas originales | Etiqueta histórica por título | Situación E-08 de las filas fuera de S-0268 |
 |---|---:|---|---|
-| OpenAlex p. 1 | 100 | 22 pertinentes; 33 dudosas; 45 ajenas | Se separan 33 dudosas S-0268 ya auditadas. Las 67 restantes (22/45) quedan sin decisión de contenido. |
-| OpenAlex p. 2 | 100 | 0 pertinentes; 10 dudosas; 90 ajenas | Las 100 quedan sin decisión de contenido. |
-| Crossref p. 1 | 100 | 7 pertinentes; 67 dudosas; 26 ajenas | Las 100 quedan sin decisión de contenido, conservando coincidencias por DOI y procedencia. |
-| **Total** | **300 filas de proveedor** | **29/110/161 etiquetas históricas** | **267 filas fuera del overlay S-0268: 236 con DOI y 31 sin DOI.** |
+| OpenAlex p. 1 | 100 | 22 pertinentes; 33 dudosas; 45 ajenas | Tras separar 33 S-0268: 5 filas (4 obras DOI) tienen lectura completa previa en piloto pero sin adjudicación E-08; 62 siguen ambiguas solo por metadatos. |
+| OpenAlex p. 2 | 100 | 0 pertinentes; 10 dudosas; 90 ajenas | Las 100 quedan ambiguas solo por metadatos/título. |
+| Crossref p. 1 | 100 | 7 pertinentes; 67 dudosas; 26 ajenas | 1 fila repite por DOI Asuquo (ya leído en piloto), 96 quedan ambiguas y 3 conservan seguimiento previo (#139 ×2; #137 ×1). |
+| **Total** | **300 filas de proveedor** | **29/110/161 etiquetas históricas** | **267 filas fuera de S-0268: 259 ambiguas solo por metadatos, 5 filas/4 obras con lectura piloto previa y E-08 sin adjudicar, y 3 seguimientos previos; 236 con DOI y 31 sin DOI.** |
 
 Las etiquetas “pertinente”, “dudoso” y “ajeno” son el resultado histórico del cribado de **títulos**; aquí no se elevan a inclusión o exclusión temática. Entre las 300 filas hay 267 registros con DOI que forman 263 DOI distintos y cuatro pares con coincidencia exacta entre índices. En las 267 filas restantes tras separar los 33 IDs S-0268 hay 236 filas con DOI, 233 DOI distintos y tres repeticiones entre índices; otras 31 no tienen DOI y no se deduplican por semejanza de título. Se conservan las filas de cada índice para no perder procedencia.
 
-La exportación contiene metadatos bibliográficos y título, no resúmenes ni texto completo. Por eso las 267 filas reciben `ambiguo_metadatos_solo`, salvo anotaciones de seguimiento ya existentes. Ninguna se añade a la bibliografía activa ni se excluye por su título. Las etiquetas históricas y los hashes E-05 permanecen intactos. La [matriz fila por fila](disposiciones-resto-E08.csv) conserva ID del proveedor, DOI, título y etiqueta E-05 al lado de la disposición nueva.
+La exportación contiene metadatos y títulos, no resúmenes ni textos fuente. Por ello solo 259 filas quedan como `ambiguo_metadatos_solo`. Cinco filas corresponden, por ID/DOI exacto, a cuatro obras cuya lectura completa ya está registrada en el piloto PR-02; la fila de Asuquo aparece en ambos proveedores y no representa una quinta obra. Esa lectura previa no adjudica E-08: las cinco filas siguen con `corpus_directo_activo=no`, `exclusion_sustentada=no` y mecanismo E-08 sin verificar. Tres otras filas preservan seguimientos previos (#139 ×2, #137 ×1). Ninguna se promueve ni excluye automáticamente. E-05, etiquetas históricas y hashes se mantienen literalmente. La [matriz por fila](disposiciones-resto-E08.csv) ahora enlaza el pase, localizador, mecanismo/RQ documentado y disposición E-08 separada.
 
 El registro de fuentes y BibTeX de `main` se cotejó por DOI: el único cruce con estas filas es SRC-0178/W4405883415, ya contenido entre los 33 registros tratados por S-0268. No se detectó otro DOI de las filas restantes como fuente activa. Esto no afirma exhaustividad fuera de esos registros.
+
+## Lecturas previas del piloto vinculadas por ID/DOI
+
+El cotejo de esta enmienda identificó cinco filas de proveedor que se corresponden con cuatro obras leídas completas y registradas en [pases-piloto.md](../../../02-bibliografia/pases-piloto.md). Se enlazan aquí como antecedentes de lectura; no se volvió a abrir ni leer ninguna fuente primaria en esta auditoría:
+
+| Obra y filas E-08 | Localizador de lectura registrado | Mecanismo descrito en el pase y RQ asociado | Límite E-08 |
+|---|---|---|---|
+| Loebe, DOI `10.3233/APO-2007-031`, `W2121939662` (OpenAlex p. 1) | [pases-piloto.md · Loebe](https://github.com/xiidigital/PartyRole-Spec/blob/44b4fcfc3d1a5ea4373cca7ccbd68e147a71511b/02-bibliografia/pases-piloto.md#L23-L29) | Jugador–individuo/universal de rol–contexto; criterios de identidad del individuo de rol (RQ-03); tensiones sobre dinamicidad/transferencia (RQ-06). | Lectura piloto acreditada; mecanismo transferible E-08 no re-adjudicado. |
+| Boella y van der Torre, DOI `10.1007/s10506-007-9030-8`, `W2099405401` (OpenAlex p. 1) | [pases-piloto.md · Boella y van der Torre](https://github.com/xiidigital/PartyRole-Spec/blob/44b4fcfc3d1a5ea4373cca7ccbd68e147a71511b/02-bibliografia/pases-piloto.md#L31-L37) | Dependencia institución–rol y poderes institucionales; RQ-05. El pase identifica manuscrito de autor de 2005, pp. 1–15. | Versión de autor; no se cotejaron cambios editoriales ni se adjudicó E-08. |
+| Calafiore et al., DOI `10.4230/LIPIcs.COSIT.2017.6`, `W2760571717` (OpenAlex p. 1) | [pases-piloto.md · Calafiore et al.](https://github.com/xiidigital/PartyRole-Spec/blob/44b4fcfc3d1a5ea4373cca7ccbd68e147a71511b/02-bibliografia/pases-piloto.md#L39-L45) | Roles antirrígidos/fundados, prácticas colectivas y temporalidad (RQ-03/04); marco estático y recurrencia sin formalizar. | Lectura piloto acreditada; mecanismo transferible E-08 no re-adjudicado. |
+| Asuquo y Usip, DOI `10.25046/aj030235`, `W2804814898` (OpenAlex p. 1 y Crossref p. 1) | [pases-piloto.md · Asuquo y Usip](https://github.com/xiidigital/PartyRole-Spec/blob/44b4fcfc3d1a5ea4373cca7ccbd68e147a71511b/02-bibliografia/pases-piloto.md#L55-L61) | Roles como modos de interacción determinados por interfaces, con límite sobre identidad, normatividad y vigencia (RQ-03/05/06). | Una obra, dos filas de proveedor por DOI; caso límite, no definición ni adjudicación E-08. |
+
+Conteo por fila: 5 filas (OpenAlex p. 1 ×4 y Crossref p. 1 ×1); conteo por obra con DOI exacto: 4. La categoría específica `lectura_previa_piloto_sin_adjudicacion_E08` evita presentar esas filas como “solo metadatos” sin convertir la lectura piloto en inclusión/exclusión temática E-08.
 
 ## Fuentes ya seguidas y casos prioritarios
 
@@ -65,5 +78,5 @@ cmp /tmp/e08-restantes-1.json /tmp/e08-restantes-2.json
 sha256sum -c registro-investigacion/replicacion/fase-1-roles/SHA256SUMS
 ~~~
 
-El verificador comprueba que las 267 filas son exactamente las exportaciones menos los 33 IDs S-0268, copia sus etiquetas históricas, valida el cruce DOI y comprueba que ninguna fila residual se promueve o excluye por título. Es una validación de inventario/procedencia, no lee abstracts ni fuentes, no estima exhaustividad y no resuelve elegibilidad final.
+El verificador comprueba que las 267 filas son exactamente las exportaciones menos los 33 IDs S-0268; preserva campos y etiquetas históricas, valida DOI, reconoce los cinco antecedentes piloto por ID/DOI, exige sus localizadores/mecanismos/RQ y falla ante una mutación que vuelva a etiquetarlos como solo metadatos. Reproduce los conteos 259 ambiguas solo por metadata, 5 filas/4 obras con lectura previa no adjudicada y 3 seguimientos. No relee fuentes, no evalúa elegibilidad E-08 final y no estima exhaustividad.
 

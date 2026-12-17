@@ -71,6 +71,38 @@ for index, source_rows in raw.items():
           "decision_historica_E05": row.get("clasificacion_titulo","")
         }
 actual = read_csv(OVERLAY)
+PILOT = {
+ "10.3233/apo-2007-031": {"id":"W2121939662", "rq":"RQ-03; RQ-06", "anchor":"#L23-L29"},
+ "10.1007/s10506-007-9030-8": {"id":"W2099405401", "rq":"RQ-05", "anchor":"#L31-L37"},
+ "10.4230/lipics.cosit.2017.6": {"id":"W2760571717", "rq":"RQ-03; RQ-04", "anchor":"#L39-L45"},
+ "10.25046/aj030235": {"id":"W2804814898", "rq":"RQ-03; RQ-05; RQ-06", "anchor":"#L55-L61"},
+}
+PILOT_DISPOSITION = "lectura_previa_piloto_sin_adjudicacion_E08"
+def pilot_error(row):
+    doi = norm_doi(row.get("doi"))
+    by_id = next((d for d,v in PILOT.items() if row.get("id_indice") == v["id"]), None)
+    if doi not in PILOT and by_id is None:
+        return None
+    if doi not in PILOT or (by_id is not None and by_id != doi):
+        return "ID/DOI de antecedente piloto no coincide"
+    spec = PILOT[doi]
+    if row.get("indice") == "OpenAlex_p1" and row.get("id_indice") != spec["id"]:
+        return "OpenAlex ID de antecedente piloto no coincide"
+    if row.get("indice") == "Crossref_p1" and doi != "10.25046/aj030235":
+        return "cruce Crossref piloto no esperado"
+    if row.get("disposicion_E08") != PILOT_DISPOSITION:
+        return "lectura piloto exacta quedó como metadatos/otra disposición"
+    if row.get("mecanismo_transferible_verificado") != "no" or row.get("corpus_directo_activo") != "no" or row.get("exclusion_sustentada") != "no":
+        return "el antecedente piloto se promovió/excluyó como decisión E-08"
+    if not row.get("localizador_lectura_piloto", "").endswith(spec["anchor"] + " · " + row.get("localizador_lectura_piloto", "").split(" · ",1)[-1]):
+        return "falta localizador del pase piloto"
+    if not row.get("nivel_evidencia", "").startswith("Lectura completa registrada en piloto PR-02"):
+        return "lectura previa exacta quedó descrita como metadatos solamente"
+    if not row.get("mecanismo_y_RQ_lectura_piloto") or spec["rq"] not in row["mecanismo_y_RQ_lectura_piloto"]:
+        return "falta mecanismo/RQ documentado del pase piloto"
+    if not row.get("antecedente_lectura_piloto", "").startswith("PR-02 /"):
+        return "falta vínculo al antecedente PR-02"
+    return None
 if len(actual) != 267:
     fail(f"la capa restante debe tener 267 filas; tiene {len(actual)}")
 if len({(r["indice"], r["fila"]) for r in actual}) != len(actual):
@@ -84,17 +116,33 @@ for row in actual:
             fail(f"campo histórico distinto en {key}: {field}")
     if row["disposicion_E08"] not in {
       "ambiguo_metadatos_solo", "candidato_preexistente_pendiente_reconciliacion",
-      "contraste_preexistente_no_duplicar"
+      "contraste_preexistente_no_duplicar", PILOT_DISPOSITION
     }:
         fail("disposición no permitida para una fila sin nuevo cotejo: " + key[1])
     if row["corpus_directo_activo"] != "no" or row["exclusion_sustentada"] != "no":
         fail("se promovió o excluyó una fila por metadatos/título: " + key[1])
     if row["mecanismo_transferible_verificado"] != "no":
         fail("la metadata se presenta como mecanismo verificado: " + key[1])
-    if row["doi"] not in {"10.1007/11961536_6", "10.1007/978-3-540-88737-9_9", "10.1007/s10670-025-01036-1", "10.3233/apo-2007-043"} and row["decision_historica_E05"] in {"pertinente", "dudoso"} and not row["seguimiento_preexistente"].startswith("E-05:"):
+    if norm_doi(row["doi"]) not in {"10.1007/11961536_6", "10.1007/978-3-540-88737-9_9", "10.1007/s10670-025-01036-1", "10.3233/apo-2007-043"} and norm_doi(row["doi"]) not in PILOT and row["decision_historica_E05"] in {"pertinente", "dudoso"} and not row["seguimiento_preexistente"].startswith("E-05:"):
         fail("la prioridad histórica de título no quedó señalada como pendiente de cotejo: " + key[1])
 if {(r["indice"], r["fila"]) for r in actual} != set(expected):
     fail("cobertura de filas residual incompleta")
+pilot_rows = [r for r in actual if norm_doi(r.get("doi")) in PILOT or any(r.get("id_indice") == v["id"] for v in PILOT.values())]
+for row in pilot_rows:
+    err = pilot_error(row)
+    if err:
+        fail(err + ": " + row.get("fila", ""))
+pilot_dois = {norm_doi(r.get("doi")) for r in pilot_rows}
+pilot_asuquo_rows = [r for r in pilot_rows if norm_doi(r.get("doi")) == "10.25046/aj030235"]
+if len(pilot_rows) != 5 or len(pilot_dois) != 4 or len(pilot_asuquo_rows) != 2 or {r["indice"] for r in pilot_asuquo_rows} != {"OpenAlex_p1", "Crossref_p1"}:
+    fail("recuento piloto esperado: 5 filas, 4 obras DOI; Asuquo en dos proveedores")
+for field in ("titulo", "anio", "autor_inicial"):
+    if len({r[field] for r in pilot_asuquo_rows}) != 1:
+        fail("los dos proveedores no concuerdan en metadatos de Asuquo: " + field)
+# Negative mutation: prove that the guard rejects an exact prior reading relabeled as metadata-only.
+mutated = dict(pilot_rows[0]); mutated["disposicion_E08"] = "ambiguo_metadatos_solo"
+if pilot_error(mutated) is None:
+    fail("control negativo permitió lectura piloto exacta como solo metadatos")
 residual_dois = collections.Counter(norm_doi(r.get("doi")) for index, rows in raw.items() for r in rows
     if norm_doi(r.get("doi")) and not (index == "OpenAlex_p1" and r["id_indice"] in ids))
 all_doi_rows = sum(len(v) for v in all_doi.values())
@@ -136,6 +184,7 @@ result = {
  "dois_unicos_en_300_filas": unique_dois,
  "dois_duplicados_exactos_en_300_filas": sum(len(n) > 1 for n in all_doi.values()),
  "disposiciones_E08": dict(sorted(collections.Counter(r["disposicion_E08"] for r in actual).items())),
+ "antecedentes_piloto": {"filas": len(pilot_rows), "obras_DOI": len(pilot_dois), "Asuquo_filas_dos_proveedores": len(pilot_asuquo_rows), "negativo_lectura_piloto_como_solo_metadatos": "rechazado"},
  "alertas_lexicas_sin_decision": len(flagged),
  "seguimientos_preexistentes": queue_found,
  "sha256_exportaciones_E05_verificadas": dict(sorted(verified.items())),
