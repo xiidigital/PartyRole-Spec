@@ -22,3 +22,15 @@ flowchart LR
 ```
 
 La revisión no introduce citas de segunda mano como lecturas, no reabre búsquedas ni cambia el protocolo. No hay PDFs añadidos. El límite es el mismo en las ocho fichas: una distinción del modelo no equivale a observar una asignación, una facultad o un acto.
+
+## Claridad del propósito de las cinco propuestas
+
+Esta dimensión se registra por separado, como pide el [protocolo vigente](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/01-protocolo-investigacion/protocolo-investigacion.md#L39-L44), sin puntuaciones ni una lectura adicional.
+
+- **Guizzardi et al. (2004):** el propósito es dar fundamento ontológico a un perfil UML. Sus reglas se evalúan como ayuda de representación conceptual, no como un procedimiento operativo de asignación.
+- **Guizzardi et al. (2021):** el propósito es formalizar categorías de tipos y sus restricciones. La distinción entre rol sortal y `roleMixin` se lee en ese marco, no como una taxonomía de permisos.
+- **Fukazawa et al. (2006):** el propósito es ayudar a navegar o recomendar servicios según la tarea y el rol. Los registros de selección informan la recomendación, no demuestran la ejecución del servicio.
+- **Loebe (2007):** el propósito es distinguir teóricamente categorías de roles y sus dependencias. Su condición de semilla de citas no lo convierte en una obra citante nueva.
+- **Boella y van der Torre (2006):** el propósito es modelar organizaciones y roles ontológicamente. Se remite al cotejo de #134 para el poder institucional modelado; no se contabiliza una lectura adicional.
+
+Se mantienen cinco propuestas y tres pendientes. No se cambia el nivel de evidencia por versión ni se resuelve la conservación de las copias.
