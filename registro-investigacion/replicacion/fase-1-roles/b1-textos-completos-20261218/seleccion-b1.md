@@ -34,3 +34,16 @@ Esta dimensión se registra por separado, como pide el [protocolo vigente](https
 - **Boella y van der Torre (2006):** el propósito es modelar organizaciones y roles ontológicamente. Se remite al cotejo de #134 para el poder institucional modelado; no se contabiliza una lectura adicional.
 
 Se mantienen cinco propuestas y tres pendientes. No se cambia el nivel de evidencia por versión ni se resuelve la conservación de las copias.
+
+## Conservación de las copias leídas
+
+No se incorporan PDF al árbol. El acceso público prueba lectura en el alcance descrito, no permiso de copia en otro repositorio.
+
+| Lectura | Versión y custodia comprobables | Límite de conservación |
+|---|---|---|
+| Guizzardi et al. (2004) | [Copia en B-TU](https://www-docs.b-tu.de/fg-internet-technologie/public/publications/wagner/CAiSE2004-LNCS3084.pdf), portada y paginación coincidentes con la ficha Springer; no se identificó AAM/VOR. | La copia indica © Springer-Verlag; no se verificó permiso de archivo en otro repositorio ni de republicación. |
+| Guizzardi et al. (2021) | [Twente](https://research.utwente.nl/en/publications/types-and-taxonomic-structures-in-conceptual-modeling-a-novel-ont/) identifica la versión final publicada y la conserva por Taverne. | La [política institucional](https://www.utwente.nl/en/service-portal/university-library/publication-archiving/open-access) permite el acceso en ese depósito, no volver a alojar su copia en PartyRole-Spec. |
+| Fukazawa et al. (2006) | [Copia alojada por UZH](https://files.ifi.uzh.ch/ddis/iswc_archive/iswc/pps/web/2006/lsdis.cs.uga.edu/iswc06/items/Fukazawa2006qy.pdf), título y cuatro autores coincidentes con Springer; edición de la copia sin identificar. | No se verificó licencia explícita ni permiso de nuevo depósito. |
+| Loebe (2007) | [Copia alojada en Onto-Med](https://www.onto-med.de/sites/www.onto-med.de/files/files/uploads/Publications/2007/loebe-f-2007-127-a.pdf), portada y páginas identificadas; no se cotejó equivalencia binaria con la editorial. | La portada indica derechos reservados; no se verificó permiso para copiar el archivo a otro repositorio. |
+
+Se pueden reproducir los localizadores mientras los archivos del origen se mantengan. El depósito identificado para la obra de 2021 no sustituye la comprobación de conservación de las otras tres, ni se heredan derechos de un archivo a otro. El cotejo previo de Boella se mantiene en #134 y no se vuelve a contar.
