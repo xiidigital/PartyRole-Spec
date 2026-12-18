@@ -21,7 +21,7 @@ Desde la raíz del repo:
 
 ```sh
 python3 registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-001-030/verify.py
-sha256sum -c registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-001-030/SHA256SUMS
+(cd registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-001-030 && sha256sum -c SHA256SUMS)
 ```
 
 El verificador comprueba rango, unicidad, procedencia, estados permitidos y ausencia de inclusión adjudicada; no consulta internet ni altera el CSV. `run-1.json` y `run-2.json` son dos ejecuciones idénticas. Blob Git de `screening-batch-02.csv` en la fuente #184: `b5f34d77cda6bc168dfb9415ef74b47d7548929c`. Este avance depende de la revisión de esa fuente antes de integrar los resultados.
