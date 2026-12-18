@@ -11,9 +11,9 @@ Paquete autónomo para #131 que documenta este tramo consecutivo sin modificar e
 
 ## Cotejo de contenido
 
-Se consultaron abstracts, fichas o pasajes públicos para ordinales 154, 155, 156, 165, 170, 171 y 178. Los otros 23 quedan como metadatos únicamente. Los niveles, versiones, localizadores, observaciones y límites están en `records.jsonl`; un resumen no se convierte en texto completo.
+Se consultaron abstracts, fichas o pasajes públicos para ordinales 154, 155, 156, 165, 170, 171 y 178. Para 155 se cotejaron solo las secciones 1–2 del texto de IJCAI enlazado desde el registro oficial; no es lectura completa. Los otros 23 quedan como metadatos únicamente. Los niveles, versiones, localizadores, observaciones y límites están en `records.jsonl`; un resumen no se convierte en texto completo.
 
-Para la posible identidad 150/178, el enlace PDF de 150 contiene el mismo DOI de capítulo que la fila 178 y el índice de Springer coincide en título, autores y páginas. Esto apoya identidad del capítulo, no equivalencia de dos binarios/versiones ni transferencia de evidencia. Se conservan ambas filas y decisiones.
+Para la posible identidad 150/178, la URL PDF de 150 contiene el mismo DOI de capítulo explícito que la fila 178; el índice Springer coincide en título, autores y páginas. El cruce automático solo compara los campos OpenAlex ID y DOI normalizado: no extrae DOI de `source_url`, ni compara títulos, autores o páginas. Por ello el cruce de claves no detecta ese vínculo. Un control negativo acotado copia la clave previa 150, añade a esa copia el DOI extraído de su URL y comprueba que el cruce señale solo 178; no altera claves ni filas originales. Esto apoya identidad bibliográfica del capítulo, no igualdad binaria/versional ni transferencia de evidencia. Se conservan ambas filas y decisiones.
 
 ```mermaid
 flowchart LR
