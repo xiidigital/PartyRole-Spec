@@ -29,4 +29,4 @@ node "$p/verificar.mjs" > /tmp/cruce-e05.json
 cmp /tmp/cruce-e05.json "$p/traza-esperada.json"
 ```
 
-El resultado esperado se obtuvo ejecutando dos veces la función de cruce sobre los textos recuperados por blob; ambas salidas coincidieron. En este cotejo no se ejecutó el lanzador Node que lee archivos, por lo que la comprobación de ese comando en un checkout queda para revisión.
+La comprobación inicial en memoria se complementó ejecutando el lanzador Node v24.24.0 dos veces, sin red, en una copia aislada con las rutas y los cuatro CSV exactos recuperados por blob desde GitHub. Ambas salidas coincidieron byte a byte con la traza: SHA-256 `c778284425cc87414c6d5b36d6329af55e54f37412bb71c958d59f80e63bccb3`. La mutación de ID detectó una única coincidencia y mantuvo los denominadores; al añadir un salto al CSV de prueba, el lanzador rechazó el blob antes del cruce. No se modificaron los insumos versionados ni se ejecutó en un checkout completo.
