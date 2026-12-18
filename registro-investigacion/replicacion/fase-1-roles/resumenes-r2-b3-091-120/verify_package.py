@@ -35,6 +35,13 @@ def main():
     if any(x["tranche"]!="B3-consecutivo-61-120" for x in src+rows): fail("se alteró la etiqueta fuente")
     if len({x["openalex_id"] for x in src})!=30 or len({x["identity_key"] for x in src})!=30:
         fail("identificadores/clave de identidad repetidos en el corte")
+    dated = {91, 92, 93, 94, 95, 96, 98, 99, 100, 101, 103, 104, 105, 106, 107, 109, 110, 112, 114, 115, 116, 117, 118, 119, 120}
+    for row in rows:
+        ordinal = int(row["canonical_ordinal"])
+        if ordinal in dated:
+            if row.get("access_date") != "2026-12-18": fail(f"fecha de cotejo ausente o incorrecta: {ordinal}")
+        elif "access_date" in row:
+            fail(f"fecha sin cotejo documentado: {ordinal}")
     source_fields=set(src[0])
     src_by={x["canonical_ordinal"]:x for x in src}
     for r in rows:

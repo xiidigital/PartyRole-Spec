@@ -16,6 +16,8 @@
 
 ## Reproducir
 
+`access_date` registra la fecha del [bloque de cotejo documentado](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7845898136) en los 25 registros revisados. No es la fecha de publicación ni una comprobación independiente de la hora por URL.
+
 Desde una copia limpia de esta carpeta:
 
 ```sh
