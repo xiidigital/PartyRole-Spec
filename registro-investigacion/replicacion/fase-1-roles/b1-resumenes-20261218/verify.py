@@ -21,5 +21,7 @@ for r in rows:
 for f in p.iterdir():
     assert f.is_file(), f"No se admite subdirectorio o binario: {f.name}"
     assert (f.name == "SHA256SUMS" or f.suffix.lower() in {".md", ".json", ".py", ".txt"}), f"Extensión no documental: {f.name}"
-    assert not any(part in str(f) for part in ("/tmp/", "/private/", "/workspace/PartyRole-Spec/")), "Ruta privada"
+    if f.name not in {"SHA256SUMS", "verify.py"}:
+        content = f.read_text(encoding="utf-8")
+        assert not any(part in content for part in ("/tmp/", "/private/", "/workspace/PartyRole-Spec/")), "Ruta privada en contenido publicado"
 print("OK: 8/8 filas; IDs y DOI únicos; 7 dimensiones completas; 8/8 P provisionales; 0 inclusiones formales; sin binarios ni rutas privadas.")
