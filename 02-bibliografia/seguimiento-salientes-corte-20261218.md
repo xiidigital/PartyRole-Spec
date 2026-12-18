@@ -32,6 +32,8 @@ flowchart LR
 | M14 / O13 | SRC-0003 §3.3, 167 | Bird (2016), *Overpowering: How the powers ontology has overreached itself* | Cotejo dirigido, manuscrito aceptado KCL; §§2.1–2.2 y §5. [Ficha](originales-rastreo.md#bird-2016-nivel-de-compromiso-del-potencial) | RQ-06: hablar de un potencial no obliga a tratarlo como entidad ni acredita su realización. |
 | M15 / O14 | SRC-0003 §3.3, 167 | Guarino (2016), *BFO and DOLCE: So far, so close…* | Original sin cotejo registrado; diferido. | Aporte pendiente; la discusión de la semilla no sustituye el original. |
 
+**Nivel del citante, separado del original.** Para M01–M15, el inventario histórico declara comprobadas la llamada y la entrada bibliográfica en la semilla. Este cotejo no volvió a leer el cuerpo de SRC-0003. Para M12 y M13 solo pudo corroborarse el localizador común (§3.3, p. 167), no separar las dos llamadas por frase o nota. Para M04, las pp. 144 y 147 pertenecen al **original citado**, no son páginas de la semilla; la comprobación en #82 no implica una nueva lectura del citante.
+
 ## Cómo repetir el control
 
 1. Contar las 14 filas de referencia del inventario fijado y conservar semilla, sección y página u hoja. Solo una fila explicita más de una ocurrencia: Toyoshima (2020b), §3.3 p. 167. Se desdobla para controlar denominadores, no para afirmar nuevas transcripciones. Mientras falten sus micro-localizadores, no asignar orden dentro del pasaje ni contexto distinto por ocurrencia.
