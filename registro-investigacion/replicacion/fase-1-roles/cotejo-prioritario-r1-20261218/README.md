@@ -27,6 +27,17 @@ flowchart LR
 
 **Lectura transversal para #29.** Una asignación computacional, una facultad jurídica y un rol inferido de eventos responden preguntas distintas. Pueden coexistir para la misma party, pero ni una etiqueta compartida ni una traza de actividad permiten sustituir la evidencia de una facultad o de una asignación autorizada. Esta lectura es una interpretación comparativa, no una afirmación de equivalencia entre los tres modelos.
 
+## Evaluación propuesta de calidad para segunda etapa
+
+Apliqué las [dimensiones del protocolo vigente](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/01-protocolo-investigacion/protocolo-investigacion.md#L39-L44) de forma separada, sin una puntuación agregada. Los localizadores, citas, fechas y versiones de la tabla anterior forman parte de esta evaluación. Es una recomendación, no una admisión formal.
+
+| Obra | Autoridad y procedencia · versión · acceso | Propósito · transparencia conceptual · evidencia | Adecuación al alcance y recomendación |
+|---|---|---|---|
+| Campbell–Wu | Artículo de revista, DOI editorial y copia de lectura alojada por UCF. Cito por sección y hojas de esa copia, sin equiparar su paginación al rango de la revista. Redistribución no acreditada. | Compara mecanismos de asignación computacional; §2.1 separa rol, tarea y actividad; §4.2.1 y §5.1.1 explican asignación bajo diferentes condiciones. Es evidencia de diseño de sistemas multiagente. | Recomiendo para distinguir asignación computacional, tarea y actividad; no para afirmar identidad jurídica, vigencia de nombramientos o facultades. |
+| Griffo et al. | Capítulo ER 2022, versión final identificada en depósito institucional Taverne; la política de depósito no autoriza republicación. | Patrón ontológico para poder y sujeción. §§3–4, A3–A4, separan el titular, la posición correlativa, el acto institucional y el efecto jurídico. El apoyo es formal, no documental de un acto observado. | Recomiendo como contraste entre facultad y participación operativa; no como modelo general de asignación ni prueba de ejercicio real. |
+| Shen et al. | Capítulo CAiSE 2026, cotejo del postprint de abril enlazado por un coautor. No se presume identidad editorial ni derecho de redistribución. | Busca patrones de comportamiento para simulación. §§4.1–4.2, tablas 3–4 y ejemplo Ag3, distinguen grupos, roles inferidos y eventos; §5 evalúa el método con registros de actividad. | Recomiendo para contrastar evidencia de actividad con inferencia de rol contextual; no para inferir un nombramiento, mandato o autoridad. |
+| Bera et al. | Resumen y ejemplos del apéndice editorial; el cuerpo y su versión de lectura íntegra siguen pendientes en #203. | Las figs. 11 y 13 muestran opciones de representación, no permiten verificar toda la formulación ni su evaluación experimental. | Lectura parcial; sin recomendación fundada de texto completo. Mantengo pendiente, no excluyo. |
+
 ## Conservación de las versiones consultadas
 
 - Campbell–Wu: el [archivo de UCF](https://www.cs.ucf.edu/~ecl/papers/1004.jaamas.pdf#page=1) identifica DOI y derechos de autor; no se encontró licencia explícita de redistribución para esa copia.
