@@ -24,7 +24,9 @@ python3 registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-001-030/
 (cd registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-001-030 && sha256sum -c SHA256SUMS)
 ```
 
-El verificador comprueba rango, unicidad, procedencia, estados permitidos y ausencia de inclusión adjudicada; no consulta internet ni altera el CSV. `run-1.json` y `run-2.json` son dos ejecuciones idénticas. Blob Git de `screening-batch-02.csv` en la fuente #184: `b5f34d77cda6bc168dfb9415ef74b47d7548929c`. Este avance depende de la revisión de esa fuente antes de integrar los resultados.
+El verificador coteja cada fila con el extracto `source-rows.jsonl` de la fuente fijada: ordinal, ID OpenAlex, DOI, semilla SRC, ID OpenAlex de la semilla y posición de origen. Incluye mutaciones negativas independientes para esos seis campos, además de comprobar rango, unicidad, estados y ausencia de inclusión adjudicada. No consulta internet ni altera el CSV.
+
+El extracto se contrastó desde los blobs de GitHub con la exportación fijada en #184: 30/30 filas coinciden en los seis campos. La ejecución local del verificador actualizado no pudo realizarse: el lanzador de comandos falló antes de ejecutar por falta de espacio en `/tmp`. Por ello, las trazas `run-1.json` y `run-2.json` preservadas son del verificador anterior y no acreditan este control nuevo; hace falta ejecutarlo en una copia limpia antes de resolver el P1. `run-1.json` y `run-2.json` son dos ejecuciones idénticas. Blob Git de `screening-batch-02.csv` en la fuente #184: `b5f34d77cda6bc168dfb9415ef74b47d7548929c`. Este avance depende de la revisión de esa fuente antes de integrar los resultados.
 
 ```mermaid
 flowchart LR

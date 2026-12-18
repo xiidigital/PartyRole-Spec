@@ -4,9 +4,37 @@ from pathlib import Path
 p=Path(__file__).resolve().parent
 with (p/'screening-b2-001-030.csv').open(encoding='utf-8',newline='') as f: rows=list(csv.DictReader(f))
 assert len(rows)==30 and [int(x['ordinal_r2']) for x in rows]==list(range(1,31))
+source_rows=[json.loads(line) for line in (p/'source-rows.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+manifest=json.loads((p/'manifest.json').read_text(encoding='utf-8'))
+source_fields={
+ 'ordinal_r2':'canonical_ordinal',
+ 'openalex_id':'openalex_id',
+ 'doi':'doi',
+ 'semilla_src':'seed_src',
+ 'semilla_openalex_id':'seed_openalex_id',
+ 'source_position':'source_position'
+}
+assert len(source_rows)==30
+source_ordinals=[int(x['canonical_ordinal']) for x in source_rows]
+assert source_ordinals==list(range(1,31))
+source_by_ordinal={x['canonical_ordinal']:x for x in source_rows}
+assert len(source_by_ordinal)==30
+assert manifest['source_head']=='465404299015010c2c24b6c63ab327fb311614a5'
+assert manifest['source_file']=='registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/screening-batch-02.csv'
+assert manifest['source_git_blob']=='b5f34d77cda6bc168dfb9415ef74b47d7548929c'
+def provenance_mismatches(record, source):
+ return [field for field, source_field in source_fields.items() if record[field] != source[source_field]]
 ids=[x['openalex_id'] for x in rows]; assert len(set(ids))==30 and all(i.startswith('W') for i in ids)
 assert all(x['doi'] or x['landing_page_url'] for x in rows)
 assert all(x['semilla_src'] and x['semilla_openalex_id'] and x['source_position'] for x in rows)
+for row in rows:
+ source=source_by_ordinal[row['ordinal_r2']]
+ assert not provenance_mismatches(row,source)
+ # Mutar por separado cada campo de procedencia debe invalidar esa fila.
+ for field in source_fields:
+  mutated=dict(row)
+  mutated[field]='__mutation__' if row[field]!='__mutation__' else '__mutation__2'
+  assert field in provenance_mismatches(mutated,source)
 assert all(x['inclusion_formal']=='no_decidida' for x in rows)
 assert all(x['decision_etapa1_provisional'] in {'P','A','E1'} for x in rows)
 for x in rows:
