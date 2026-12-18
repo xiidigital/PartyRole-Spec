@@ -1,0 +1,30 @@
+# PR-12 · Cotejo de cuatro lecturas prioritarias del rastreo R1
+
+**Fecha de cotejo:** 18 de diciembre de 2026 (Ciudad de México). **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [paquete R1 #181](https://github.com/xiidigital/PartyRole-Spec/pull/181), [contraste #29](https://github.com/xiidigital/PartyRole-Spec/issues/29). **Resultado:** tres propuestas de segunda etapa y una obra pendiente de texto completo; cero inclusiones formales.
+
+## Procedimiento reproducible
+
+1. Partir del [cribado de 163 obras](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/cribado-163-obras.csv) y del [registro de pares semilla–citante](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/pares-semilla-citante.csv). Ubicar las cuatro obras por DOI, no por orden de recuperación.
+2. Comparar autoría, título y edición con la ficha editorial. En cada copia de lectura ir a los pasajes indicados y distinguir la página del PDF de la página impresa.
+3. Registrar del pasaje el mecanismo formal y una afirmación que **no** permita sostener. Conservar la decisión como propuesta hasta revisar la selección conforme al protocolo. Las exportaciones y los conteos de R1 no se modifican.
+
+```mermaid
+flowchart LR
+  A["Cuatro candidatas de R1"] --> B{"¿Texto íntegro cotejable?"}
+  B -->|"Sí: tres"| C["Localizar mecanismo y límite"]
+  C --> D["Propuesta de segunda etapa"]
+  B -->|"No: una"| E["Pendiente de texto: #203"]
+```
+
+## Resultados por obra
+
+| Obra y nivel de lectura | Pasajes comprobables | Transferencia propuesta y límite |
+|---|---|---|
+| Adam Campbell y Annie S. Wu. [*Multi-Agent Role Allocation: Issues, Approaches, and Multiple Perspectives*](https://doi.org/10.1007/s10458-010-9127-4). *Autonomous Agents and Multi-Agent Systems* 22, 317–355 (2011); en línea 2010. Texto completo en [copia alojada en UCF](https://www.cs.ucf.edu/~ecl/papers/1004.jaamas.pdf#page=1). | §2.1, PDF pp. 2–3 / impreso pp. 319–320; §4.2.1, PDF p. 11 / impreso p. 328; §5.1.1. | Distingue rol, tarea y actividad, y compara mecanismos para asignar roles explícitos o implícitos a agentes. Sirve para contrastar estructura de asignación y cambios entre agentes, no para deducir identidad jurídica, autoridad o vigencia de un nombramiento. |
+| Cristine Griffo, Tiago Prince Sales, Giancarlo Guizzardi y João Paulo A. Almeida. [*Legal Power-Subjection Relations: Ontological Analysis and Modeling Pattern*](https://doi.org/10.1007/978-3-031-17995-2_5). ER 2022, LNCS 13607, pp. 65–81. Texto completo en [copia de Twente](https://ris.utwente.nl/ws/files/300281715/978_3_031_17995_2_5.pdf). | §3, PDF p. 5 / impreso p. 70; §§3–4, axiomas A3–A4, PDF pp. 6–7 / impresas pp. 71–72. | El patrón separa titular de poder, posición correlativa, acto institucional y efecto jurídico. Sirve para evitar que una asignación operativa se modele como facultad jurídica. El patrón no prueba que se haya realizado un acto ni sustituye un modelo general de asignación de cargos. |
+| Qingtan Shen, Artem Polyvyanyy, Nir Lipovetzky y Timotheus Kampik. [*Mining Role-based Behavioral Patterns From Event Data for Effective Process Simulation*](https://doi.org/10.1007/978-3-032-28117-3_6). CAiSE 2026, pp. 94–110. Texto completo en [postprint de abril de 2026](https://nirlipo.github.io/publication/shen-2026-mining/); sin afirmar identidad con el archivo editorial. | §4.1, PDF pp. 5–6; §4.2, tablas 3–4 y ejemplo Ag3, PDF pp. 7–8; §5, PDF pp. 10–14. | Infiere un rol por grupo y lo vincula a eventos observados; un mismo agente puede recibir roles inferidos distintos según el grupo. Sirve para contrastar evidencia de actividad e inferencia contextual, no para acreditar designación autorizada, representación o mandato. |
+| Palash Bera, Andrew Burton-Jones y Yair Wand. [*Improving the representation of roles in conceptual modeling: theory, method, and evidence*](https://doi.org/10.1007/s00766-017-0275-9). *Requirements Engineering* 23(4), 465–491 (2018); en línea 2017. Solo se pudo consultar el resumen editorial. | Sin pasajes del texto íntegro. [Solicitud #203](https://github.com/xiidigital/PartyRole-Spec/issues/203). | El resumen apunta a una definición formal de rol, guías EER y evaluación experimental. No permite verificar cómo separa entidad, tipo y asignación; queda pendiente, no excluida. |
+
+**Lectura transversal para #29.** Una asignación computacional, una facultad jurídica y un rol inferido de eventos responden preguntas distintas. Pueden coexistir para la misma party, pero ni una etiqueta compartida ni una traza de actividad permiten sustituir la evidencia de una facultad o de una asignación autorizada. Esta lectura es una interpretación comparativa, no una afirmación de equivalencia entre los tres modelos.
+
+No se incorporan copias de los textos, no se ejecutaron nuevas consultas por proveedor ni pruebas de software, no se enmienda el protocolo y no se declara saturación.
