@@ -24,7 +24,7 @@ En la versión previa, `A` se usó para 204 filas cuya duda era de pertinencia, 
 | R1 + R2, pares acumulados | 634 | 167 + 467; pares dirigidos, no obras. |
 | R1 + R2, obras únicas acumuladas | 587 | 163 + 467 − 43 IDs comunes. |
 
-En los 394 ordinales, el conteo de etapa 1 es **P=387, A=0, E1=6, D=1**. Son etiquetas iniciales por título/metadatos. Todas las filas tienen `formal_inclusion = not decided`. B1 mantiene su propio campo y estado; no se mezcla con esas cifras. La coincidencia de una obra entre tandas no borra la relación semilla→obra ni hereda automáticamente decisiones anteriores.
+En los 394 ordinales, el conteo de etapa 1 es **P=389, A=0, E1=5, D=0**. Son etiquetas iniciales por título/metadatos. Todas las filas tienen `formal_inclusion = not decided`. El ordinal 60 permanece P porque título/metadatos no resuelven la duda sobre el sentido técnico de “role”. El ordinal 178 también permanece P, junto al ordinal 150: coinciden por título/autores/año, pero la equivalencia de versión todavía no está cotejada; no se fusionan procedencias ni se transfiere evidencia. Los otros cinco E1 conservan motivos de incompatibilidad explícita por el objeto descrito en título/metadatos; no se afirma haber revisado sus textos completos. B1 mantiene su propio campo y estado; no se mezcla con esas cifras. La coincidencia de una obra entre tandas no borra la relación semilla→obra ni hereda automáticamente decisiones anteriores.
 
 ## Reproducción desde un clon Git
 
@@ -49,13 +49,13 @@ flowchart LR
   A["Metadatos de citas: 467 pares"] --> B["43 IDs coinciden con R1"]
   A --> C["30 prioridades B1, separadas"]
   A --> D["394 ordinales B2–B8"]
-  D --> E["P 387 · A 0 · E1 6 · D 1"]
+  D --> E["P 389 · A 0 · E1 5 · D 0"]
   E --> F["Resumen o texto por revisar"]
   F -. no implica .-> G["Inclusión formal"]
 ```
 
 ## Límites y continuación
 
-El rastreo es parcial y sigue sujeto al protocolo vigente: la tanda no demuestra agotamiento de rondas, cobertura exhaustiva ni saturación. B1 solo prioriza metadatos; B2–B8 solo clasifican títulos/metadatos. Las P pasan a la siguiente etapa de cribado y no son inclusión final. A se reserva para un acceso pendiente; no se intentó acceso para las entradas B2–B8 y por eso el conteo A es cero. La incertidumbre de pertinencia se conserva como P y los límites de lectura siguen descritos en `text_level` y `uncertainty_or_next_step`. El D es una decisión provisional de etapa 1 y no elimina la relación de procedencia. No se reabrieron consultas, no se modificó E-05 y no se ratificó E-06/E-08. La corrección conserva las 394 filas y sus motivos, y cambia únicamente la etiqueta de etapa 1 cuando A se había usado para una duda de pertinencia. El caso de “A Path to Loving” (ordinal 393; DOI 10.2139/ssrn.5370895) se mantiene P: el [resumen oficial de SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5370895) sí informa una caracterización ontológica BFO de sensación, evaluación/juicio y relación causal, pero no acredita transferencia a parties y roles. No se leyó el manuscrito. El siguiente paso es continuar la aplicación del protocolo por obra, registrando separado el nivel de acceso/lectura; no repetir consultas ya registradas.
+El rastreo es parcial y sigue sujeto al protocolo vigente: la tanda no demuestra agotamiento de rondas, cobertura exhaustiva ni saturación. B1 solo prioriza metadatos; B2–B8 solo clasifican títulos/metadatos. Las P pasan a la siguiente etapa de cribado y no son inclusión final. A se reserva para un acceso pendiente; no se intentó acceso para las entradas B2–B8 y por eso el conteo A es cero. La incertidumbre de pertinencia se conserva como P y los límites de lectura siguen descritos en `text_level` y `uncertainty_or_next_step`. No hay D en esta revisión: la posible duplicidad de los ordinales 150/178 sigue como P hasta cotejar la versión; ambas procedencias permanecen visibles. No se reabrieron consultas, no se modificó E-05 y no se ratificó E-06/E-08. La corrección conserva las 394 filas y sus motivos, y cambia únicamente la etiqueta de etapa 1 cuando A se había usado para una duda de pertinencia. El caso de “A Path to Loving” (ordinal 393; DOI 10.2139/ssrn.5370895) se mantiene P: el [resumen oficial de SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5370895) sí informa una caracterización ontológica BFO de sensación, evaluación/juicio y relación causal, pero no acredita transferencia a parties y roles. No se leyó el manuscrito. El siguiente paso es continuar la aplicación del protocolo por obra, registrando separado el nivel de acceso/lectura; no repetir consultas ya registradas.
 
 Seguimiento: [issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [primera tanda #181](https://github.com/xiidigital/PartyRole-Spec/pull/181).

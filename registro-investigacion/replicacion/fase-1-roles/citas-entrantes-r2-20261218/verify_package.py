@@ -77,10 +77,19 @@ if set(canonical_ids)&set(cross_ids): fail("el cribado ordinal incluye una coinc
 if set(b1_ids)&set(cross_ids): fail("B1 se solapa con cruce R1")
 if work_ids != (set(canonical_ids)|set(b1_ids)|set(cross_ids)): fail("B1 + B2–B8 + cruce no particionan R2")
 labels=collections.Counter(r["decision_stage1"] for r in canonical)
-if labels!={"P":387,"E1":6,"D":1}: fail(f"conteos de etapa 1 inesperados: {dict(labels)}")
+if labels!={"P":389,"E1":5}: fail(f"conteos de etapa 1 inesperados: {dict(labels)}")
 if labels.get("A",0)!=0: fail("A debe reservarse para acceso pendiente; no hay intentos de acceso registrados en B2–B8")
 if any(r["decision_stage1"]=="A" for r in canonical): fail("A debe reservarse para acceso pendiente; no hay intentos de acceso registrados en B2–B8")
 if any(r["decision_stage1"]=="P" and r["formal_inclusion"]!="not decided" for r in canonical): fail("P no debe convertirse en inclusión formal")
+row60=[r for r in canonical if r.get("canonical_ordinal")=="60"]
+if len(row60)!=1 or row60[0]["decision_stage1"]!="P": fail("ordinal 60 debe permanecer P mientras haya duda de pertinencia")
+row150=[r for r in canonical if r.get("canonical_ordinal")=="150"]
+row178=[r for r in canonical if r.get("canonical_ordinal")=="178"]
+if len(row150)!=1 or len(row178)!=1: fail("faltan filas para cotejar la posible duplicidad 150/178")
+row150,row178=row150[0],row178[0]
+if row150["decision_stage1"]!="P" or row178["decision_stage1"]!="P" or row178["duplicate_of"]: fail("la posible duplicidad 150/178 debe seguir abierta sin descartar ni fusionar evidencia")
+normalize=lambda value: re.sub(r"[^a-z0-9]+", "", value.casefold())
+if not (normalize(row150["title"])==normalize(row178["title"]) and row150["authors"].split(";")[0].strip()==row178["authors"].split(";")[0].strip() and row150["year"]==row178["year"]): fail("la comparación provisional 150/178 cambió; requiere revisión humana")
 loving=[r for r in canonical if r.get("canonical_ordinal")=="393"]
 if len(loving)!=1: fail("falta la fila ordinal 393")
 loving=loving[0]
