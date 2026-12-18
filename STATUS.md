@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-17
+Fecha de actualización: 2026-12-18
 
 ## Estado general
 
@@ -63,3 +63,7 @@ flowchart LR
   It01[I-01] --> A[4 incidencias]
   It02[I-02] --> B[7 incidencias]
 ```
+
+## Adenda PR-12 · dos variantes de modelado conceptual (2026-12-18)
+
+El [PR #183](https://github.com/xiidigital/PartyRole-Spec/pull/183), borrador de #131 coordinado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594), registra dos variantes ejecutadas, sin modificar la fila histórica PR-12 ni consultas anteriores. El paquete contiene 600 filas de proveedor, no 600 obras. De ellas, 37 apariciones/filas reciben `PERTINENTE_TITULO` (OpenAlex: 16 por variante; Crossref: 4 para `modeling` y 1 para `modelling`). Sus 18 valores de clave de deduplicación no constituyen un recuento verificado de obras únicas. OpenAlex se detuvo en p. 2 (4/100 por variante); Crossref en p. 1 (1/100 y 4/100). El cribado es por título y no decide inclusión final ni modifica E-05/E-06/E-08.
