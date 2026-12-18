@@ -31,14 +31,16 @@ La posición se entiende respecto de una entidad de referencia, como la instituc
 <a id="matriz-rq03rq06"></a>
 <a id="matriz-rq-03-rq-06"></a>
 
-## Matriz RQ-03–RQ-06
+## Matriz de ejes analíticos relacionados con RQ-03–RQ-06
 
-| Pregunta y eje | [SRC-0001](#src-0001) | [SRC-0002](#src-0002) | [SRC-0003](#src-0003) | Inferencia o prueba pendiente |
+**Alcance:** identidad, dependencia, contexto/límites y temporalidad/relaciones son ejes de lectura de las semillas; no renombran las preguntas oficiales. Véanse las [formulaciones oficiales RQ-03–RQ-06](../00-proyecto/preguntas-investigacion.md#L6-L9). Las filas vinculan evidencia de esos ejes con las preguntas, sin proponer una equivalencia uno a uno.
+
+| Pregunta oficial y eje analítico | [SRC-0001](#src-0001) | [SRC-0002](#src-0002) | [SRC-0003](#src-0003) | Inferencia o prueba pendiente |
 |---|---|---|---|---|
-| RQ-03 · Identidad y rol | Mismo objeto en distintos empleos (§4.2) | Entidad clasificada distinta del concepto (A11, D3) | El estudiante ocupa una posición (6) | Dos empleos no bastan para postular dos personas. Queda por identificar qué distingue cada participación. |
-| RQ-04 · Dependencia | Participar en una asociación (§4.2, punto 2) | Fundación con dependencia externa (D2) | Referencia relativa a una institución (§3.1) | Una referencia contextual por sí sola no demuestra que se cumpla D2. Habría que identificar el otro concepto y su instancia. |
-| RQ-05 · Contexto y límites | Salario por asociación (punto 10) | Descripción que define frente a otra que usa (T2) | Condiciones de dedicación académica (§3.2) | Distinguir un dato de la participación de una regla para calificarla. El importe salarial no define por sí solo el concepto de empleado. |
-| RQ-06 · Temporalidad y relaciones | Altas y bajas de asociaciones (puntos 5–6) | Clasificación temporal y reserva sobre D1 | Las relaciones entre posiciones pueden variar al cambiar sus referentes (§3.1) | Comparación parcial. Una reorganización puede modificar posiciones relativas sin probar el cese del titular. No se deduce una regla común de vigencia. |
+| RQ-03 · Definiciones y distinciones (eje: identidad y rol) | Mismo objeto en distintos empleos (§4.2) | Entidad clasificada distinta del concepto (A11, D3) | El estudiante ocupa una posición (6) | Dos empleos no bastan para postular dos personas. Queda por identificar qué distingue cada participación. |
+| RQ-04 · Compromisos y restricciones (eje: dependencia) | Participar en una asociación (§4.2, punto 2) | Fundación con dependencia externa (D2) | Referencia relativa a una institución (§3.1) | Una referencia contextual por sí sola no demuestra que se cumpla D2. Habría que identificar el otro concepto y su instancia. |
+| RQ-05 · Capacidades y límites (eje: contexto y límites) | Salario por asociación (punto 10) | Descripción que define frente a otra que usa (T2) | Condiciones de dedicación académica (§3.2) | Distinguir un dato de la participación de una regla para calificarla. El importe salarial no define por sí solo el concepto de empleado. |
+| RQ-06 · Correspondencias y diferencias (eje: temporalidad y relaciones) | Altas y bajas de asociaciones (puntos 5–6) | Clasificación temporal y reserva sobre D1 | Las relaciones entre posiciones pueden variar al cambiar sus referentes (§3.1) | Comparación parcial. Una reorganización puede modificar posiciones relativas sin probar el cese del titular. No se deduce una regla común de vigencia. |
 
 **Contraste provisional.** F-0001 recibe apoyo para distinguir el lugar relacional, el concepto social y las facetas analíticas. El caso de empleos simultáneos separa identidad y multiplicidad de participaciones, pero no establece una correspondencia unívoca entre las tres propuestas. Falta completar el rastreo de citas, cotejar los antecedentes en sus originales y comprobar si otros pasajes modifican estos límites. La lectura dirigida no altera la selección del piloto.
 
