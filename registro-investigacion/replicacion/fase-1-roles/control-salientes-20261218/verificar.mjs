@@ -26,8 +26,10 @@ const verificar = (historico, control)=>{
     if(!nivel.startsWith('Original sin cotejo registrado'))lecturas.add(o);
   });
   if(cuenta.size!==14||cuenta.get('O12')!==2||[...cuenta].some(([k,n])=>k!=='O12'&&n!==1))throw Error('Identidad o repetición inesperada');
-  if(lecturas.size!==8||locFinoPendiente!==2||lecturas.has('O12'))throw Error('Nivel de evidencia distinto del corte');
-  return {menciones:b.length,obras:cuenta.size,obras_con_cotejo_directo_documentado:lecturas.size,obras_sin_cotejo_directo_documentado:cuenta.size-lecturas.size,localizadores_finos_pendientes:locFinoPendiente,obra_repetida:'O12',ocurrencias_de_obra_repetida:cuenta.get('O12')};
+  const lecturasEsperadas = ['O01','O02','O04','O06','O07','O10','O11','O13'];
+  const clavesLeidas = [...lecturas].sort();
+  if(clavesLeidas.join(',')!==lecturasEsperadas.join(',')||locFinoPendiente!==2)throw Error('Nivel de evidencia por obra distinto del corte');
+  return {menciones:b.length,obras:cuenta.size,obras_con_cotejo_directo_documentado:lecturas.size,obras_sin_cotejo_directo_documentado:cuenta.size-lecturas.size,localizadores_finos_pendientes:locFinoPendiente,claves_con_cotejo_directo:clavesLeidas,obra_repetida:'O12',ocurrencias_de_obra_repetida:cuenta.get('O12')};
 };
 const result = verificar(bytes.toString('utf8'), readFileSync('02-bibliografia/seguimiento-salientes-corte-20261218.md', 'utf8'));
 process.stdout.write(JSON.stringify(result, null, 2) + '\n');
