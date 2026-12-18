@@ -41,8 +41,10 @@ flowchart TD
   S --> D[300 filas de proveedor; selección por título]
   D --> E[Deduplicación exacta parcial: 4 DOI comunes]
   E --> I[E-08 pendiente; sin corpus final confirmado]
-  R[Referencias salientes de semillas] --> T[15 menciones / 14 obras]
-  T --> U[Citas entrantes sin ejecución documentada en los artefactos revisados]
+  R[Referencias salientes de semillas] --> T[15 menciones / 14 obras citadas]
+  CITE[Citas entrantes: método separado] --> B1[Primera tanda documentada en PR 181]
+  B1 --> B2[4 semillas; 167 pares dirigidos / 163 obras]
+  B2 --> B3[Ronda completa y saturación pendientes]
 ~~~
 
 ## Rastreo de referencias y citas
