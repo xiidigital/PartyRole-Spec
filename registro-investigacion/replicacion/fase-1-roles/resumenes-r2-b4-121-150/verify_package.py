@@ -28,6 +28,7 @@ assert all(x["review"]["review_disposition"] in {"mantener_P","pendiente_de_cont
 assert sum(x["review"]["review_disposition"]=="mantener_P" for x in records)==23
 assert sum(x["review"]["review_disposition"]=="pendiente_de_contenido_primario" for x in records)==7
 assert all(x["review"]["evidence_limit"] for x in records)
+assert all(x["review"]["accessed_on"]=="2026-12-18" for x in records)
 r150=next(x for x in records if x["source_row"]["canonical_ordinal"]=="150")
 assert "ni se fusionan identidades" in r150["review"]["evidence_limit"]
 assert manifest["overlap_check"]["checked_rows"]==150

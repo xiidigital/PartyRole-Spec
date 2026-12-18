@@ -12,7 +12,7 @@ La comparación exacta por ID OpenAlex o DOI contra B1 y los paquetes #193–#19
 
 ## Niveles de evidencia
 
-Se cotejaron resúmenes o registros primarios para 23 obras; se leyeron de forma dirigida los textos en actas de Colman–Han (142) y Kozaki et al. (143). Siete fichas permanecen pendientes de contenido primario verificable (121, 131, 137, 139, 146, 149 y 150). Los niveles, versiones, localizadores, mecanismo técnico posible y límite por obra constan en `records.jsonl`. Un resumen o diseño técnico no acredita por sí mismo una asignación real, autoridad o ejercicio.
+Se cotejaron resúmenes o registros primarios para 23 obras; se leyeron de forma dirigida los textos en actas de Colman–Han (142) y Kozaki et al. (143). Siete fichas permanecen pendientes de contenido primario verificable (121, 131, 137, 139, 146, 149 y 150). Los niveles, fecha de acceso (2026-12-18), versiones, localizadores, mecanismo técnico posible y límite por obra constan en `records.jsonl`. La ficha editorial de 147 lista dos coautores adicionales frente a la fila de metadatos fuente; se registra como discrepancia sin corregir el dato histórico. Un resumen o diseño técnico no acredita por sí mismo una asignación real, autoridad o ejercicio.
 
 El resultado mantiene el estado original P en las 30 y ninguna inclusión formal decidida. No es selección final, no modifica E-05/E-06/E-08, no completa una ronda ni demuestra saturación. No incluye PDF, resumen completo, cursor ni datos privados.
 
