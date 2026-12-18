@@ -77,12 +77,13 @@ if set(canonical_ids)&set(cross_ids): fail("el cribado ordinal incluye una coinc
 if set(b1_ids)&set(cross_ids): fail("B1 se solapa con cruce R1")
 if work_ids != (set(canonical_ids)|set(b1_ids)|set(cross_ids)): fail("B1 + B2–B8 + cruce no particionan R2")
 labels=collections.Counter(r["decision_stage1"] for r in canonical)
-if labels!={"P":389,"E1":5}: fail(f"conteos de etapa 1 inesperados: {dict(labels)}")
+if labels!={"P":391,"E1":3}: fail(f"conteos de etapa 1 inesperados: {dict(labels)}")
 if labels.get("A",0)!=0: fail("A debe reservarse para acceso pendiente; no hay intentos de acceso registrados en B2–B8")
 if any(r["decision_stage1"]=="A" for r in canonical): fail("A debe reservarse para acceso pendiente; no hay intentos de acceso registrados en B2–B8")
 if any(r["decision_stage1"]=="P" and r["formal_inclusion"]!="not decided" for r in canonical): fail("P no debe convertirse en inclusión formal")
-row60=[r for r in canonical if r.get("canonical_ordinal")=="60"]
-if len(row60)!=1 or row60[0]["decision_stage1"]!="P": fail("ordinal 60 debe permanecer P mientras haya duda de pertinencia")
+for ordinal in ("60","310","379"):
+    candidate=[r for r in canonical if r.get("canonical_ordinal")==ordinal]
+    if len(candidate)!=1 or candidate[0]["decision_stage1"]!="P": fail(f"ordinal {ordinal} debe permanecer P mientras haya duda de pertinencia")
 row150=[r for r in canonical if r.get("canonical_ordinal")=="150"]
 row178=[r for r in canonical if r.get("canonical_ordinal")=="178"]
 if len(row150)!=1 or len(row178)!=1: fail("faltan filas para cotejar la posible duplicidad 150/178")
