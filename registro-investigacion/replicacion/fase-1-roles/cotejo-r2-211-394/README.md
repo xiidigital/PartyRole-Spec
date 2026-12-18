@@ -22,11 +22,15 @@ flowchart LR
 
 El [verificador](verificar.py) comprueba identidad de los CSV, rango, estados fuente y cobertura de la tabla. No automatiza el juicio bibliográfico. No requiere credenciales de los índices ni bibliotecas externas. Las huellas Git de los cuatro archivos no se equiparan con los formatos de hash de comprobaciones históricas.
 
-Desde la raíz del checkout, el commit fuente de #184 debe estar disponible. Si no lo está, la referencia publicada del PR puede obtenerse desde GitHub; el script siempre exige el commit fijado y no sustituye una revisión por otra.
+Desde la raíz del checkout, el commit fuente de #184 debe estar disponible. Si no lo está, la referencia publicada del PR puede obtenerse desde GitHub; el script siempre exige el commit fijado y no sustituye una revisión por otra. Si la referencia del PR avanzó y el commit fijado no llega con su historial, detener el cotejo en vez de usar `FETCH_HEAD` como sustituto.
 
 ```sh
 p=registro-investigacion/replicacion/fase-1-roles/cotejo-r2-211-394
-git cat-file -e '465404299015010c2c24b6c63ab327fb311614a5^{commit}'
+fuente=465404299015010c2c24b6c63ab327fb311614a5
+if ! git cat-file -e "${fuente}^{commit}" 2>/dev/null; then
+    git fetch --no-tags origin refs/pull/184/head
+fi
+git cat-file -e "${fuente}^{commit}" || exit 1
 python3 "$p/verificar.py" "$p/README.md" > /tmp/cotejo-r2-211-394.txt
 cmp /tmp/cotejo-r2-211-394.txt "$p/traza-esperada.txt"
 ```
