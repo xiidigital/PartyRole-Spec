@@ -8,6 +8,10 @@ Este lote conserva los pares semilla→obra citante recuperados para las tres se
 
 No se incluyen PDF, documentos de fuentes, exportaciones de otros lotes, respuestas crudas con valores opacos ni archivos de las tareas de participación previamente bloqueadas.
 
+## Corrección de estados de etapa 1
+
+En la versión previa, `A` se usó para 204 filas cuya duda era de pertinencia, aunque su `text_level` indicaba que solo se habían revisado título y metadatos. El protocolo reserva `A` para acceso pendiente y define `P` como pasa a la siguiente etapa cuando existe pertinencia plausible o duda. Se conserva la incertidumbre en los motivos y el nivel de lectura; no se inventa una categoría ni se modifica el protocolo. El único E1 de B8 revisado por resumen fue reclasificado a P porque el resumen describe un mecanismo ontológico BFO, pero no permite decidir su transferencia a parties y roles.
+
 ## Denominadores reconciliados
 
 | Unidad | Cantidad | Tratamiento |
@@ -20,7 +24,7 @@ No se incluyen PDF, documentos de fuentes, exportaciones de otros lotes, respues
 | R1 + R2, pares acumulados | 634 | 167 + 467; pares dirigidos, no obras. |
 | R1 + R2, obras únicas acumuladas | 587 | 163 + 467 − 43 IDs comunes. |
 
-En los 394 ordinales, el conteo de etapa 1 es **P=182, A=204, E1=7, D=1**. Son etiquetas iniciales por título/metadatos. Todas las filas tienen `formal_inclusion = not decided`. B1 mantiene su propio campo y estado; no se mezcla con esas cifras. La coincidencia de una obra entre tandas no borra la relación semilla→obra ni hereda automáticamente decisiones anteriores.
+En los 394 ordinales, el conteo de etapa 1 es **P=387, A=0, E1=6, D=1**. Son etiquetas iniciales por título/metadatos. Todas las filas tienen `formal_inclusion = not decided`. B1 mantiene su propio campo y estado; no se mezcla con esas cifras. La coincidencia de una obra entre tandas no borra la relación semilla→obra ni hereda automáticamente decisiones anteriores.
 
 ## Reproducción desde un clon Git
 
@@ -45,13 +49,13 @@ flowchart LR
   A["Metadatos de citas: 467 pares"] --> B["43 IDs coinciden con R1"]
   A --> C["30 prioridades B1, separadas"]
   A --> D["394 ordinales B2–B8"]
-  D --> E["P 182 · A 204 · E1 7 · D 1"]
+  D --> E["P 387 · A 0 · E1 6 · D 1"]
   E --> F["Resumen o texto por revisar"]
   F -. no implica .-> G["Inclusión formal"]
 ```
 
 ## Límites y continuación
 
-El rastreo es parcial y sigue sujeto al protocolo vigente: la tanda no demuestra agotamiento de rondas, cobertura exhaustiva ni saturación. B1 solo prioriza metadatos; B2–B8 solo clasifican títulos/metadatos. Las P no son inclusión y las A siguen sin decidirse. El D es una decisión provisional de etapa 1 y no elimina la relación de procedencia. No se reabrieron consultas, no se modificó E-05 y no se ratificó E-06/E-08. El siguiente paso es continuar la aplicación del protocolo a las entradas pertinentes, con lectura de resumen/texto y decisión documentada por obra; no repetir consultas ya registradas.
+El rastreo es parcial y sigue sujeto al protocolo vigente: la tanda no demuestra agotamiento de rondas, cobertura exhaustiva ni saturación. B1 solo prioriza metadatos; B2–B8 solo clasifican títulos/metadatos. Las P pasan a la siguiente etapa de cribado y no son inclusión final. A se reserva para un acceso pendiente; no se intentó acceso para las entradas B2–B8 y por eso el conteo A es cero. La incertidumbre de pertinencia se conserva como P y los límites de lectura siguen descritos en `text_level` y `uncertainty_or_next_step`. El D es una decisión provisional de etapa 1 y no elimina la relación de procedencia. No se reabrieron consultas, no se modificó E-05 y no se ratificó E-06/E-08. La corrección conserva las 394 filas y sus motivos, y cambia únicamente la etiqueta de etapa 1 cuando A se había usado para una duda de pertinencia. El caso de “A Path to Loving” (ordinal 393; DOI 10.2139/ssrn.5370895) se mantiene P: el [resumen oficial de SSRN](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5370895) sí informa una caracterización ontológica BFO de sensación, evaluación/juicio y relación causal, pero no acredita transferencia a parties y roles. No se leyó el manuscrito. El siguiente paso es continuar la aplicación del protocolo por obra, registrando separado el nivel de acceso/lectura; no repetir consultas ya registradas.
 
 Seguimiento: [issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [primera tanda #181](https://github.com/xiidigital/PartyRole-Spec/pull/181).

@@ -77,7 +77,16 @@ if set(canonical_ids)&set(cross_ids): fail("el cribado ordinal incluye una coinc
 if set(b1_ids)&set(cross_ids): fail("B1 se solapa con cruce R1")
 if work_ids != (set(canonical_ids)|set(b1_ids)|set(cross_ids)): fail("B1 + B2–B8 + cruce no particionan R2")
 labels=collections.Counter(r["decision_stage1"] for r in canonical)
-if labels!={"P":182,"A":204,"E1":7,"D":1}: fail(f"conteos de etapa 1 inesperados: {dict(labels)}")
+if labels!={"P":387,"E1":6,"D":1}: fail(f"conteos de etapa 1 inesperados: {dict(labels)}")
+if labels.get("A",0)!=0: fail("A debe reservarse para acceso pendiente; no hay intentos de acceso registrados en B2–B8")
+if any(r["decision_stage1"]=="A" for r in canonical): fail("A debe reservarse para acceso pendiente; no hay intentos de acceso registrados en B2–B8")
+if any(r["decision_stage1"]=="P" and r["formal_inclusion"]!="not decided" for r in canonical): fail("P no debe convertirse en inclusión formal")
+loving=[r for r in canonical if r.get("canonical_ordinal")=="393"]
+if len(loving)!=1: fail("falta la fila ordinal 393")
+loving=loving[0]
+if loving["doi"].lower()!="10.2139/ssrn.5370895" or loving["openalex_id"]!="W4412739891" or loving["decision_stage1"]!="P": fail("identidad/decisión de A Path to Loving inesperada")
+if "official SSRN abstract reviewed" not in loving["text_level"] or "abstract_id=5370895" not in loving["text_level"]: fail("nivel de evidencia del resumen SSRN no registrado")
+if "BFO" not in loving["reason"] or "parties y roles" not in loving["reason"]: fail("razón de A Path to Loving no registra mecanismo y límite")
 if any(r.get("formal_inclusion")!="not decided" for r in canonical): fail("B2–B8 no debe adjudicar inclusión formal")
 if any(r.get("formal_inclusion")!="no decidida" for r in b1): fail("B1 no debe adjudicar inclusión formal")
 
