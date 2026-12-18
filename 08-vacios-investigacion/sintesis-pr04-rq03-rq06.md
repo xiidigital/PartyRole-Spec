@@ -11,7 +11,7 @@ La [nota #157](https://github.com/xiidigital/PartyRole-Spec/issues/3#issuecommen
 
 ## Evidencia organizada según las preguntas oficiales
 
-Las preguntas oficiales se citan desde [RQ-03–RQ-06](../00-proyecto/preguntas-investigacion.md#L6-L9). Identidad, dependencia, realización/participación y contexto/temporalidad son ejes analíticos usados para leer las fuentes; no son nombres alternativos de las RQ. La [matriz de las tres semillas](../02-bibliografia/semillas.md#matriz-rq03rq06) organiza observaciones por esos ejes y ahora declara expresamente ese alcance.
+Las preguntas oficiales se citan desde [RQ-03–RQ-06](../00-proyecto/preguntas-investigacion.md#L7-L10). Identidad, dependencia, realización/participación y contexto/temporalidad son ejes analíticos usados para leer las fuentes; no son nombres alternativos de las RQ. La [matriz de las tres semillas](../02-bibliografia/semillas.md#matriz-rq03rq06) organiza observaciones por esos ejes y ahora declara expresamente ese alcance.
 
 | Pregunta oficial | Evidencia primaria y localizador | Aporte de los ejes analíticos | Pruebas sintéticas y límites |
 |---|---|---|---|

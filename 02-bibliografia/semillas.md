@@ -33,7 +33,7 @@ La posición se entiende respecto de una entidad de referencia, como la instituc
 
 ## Matriz de ejes analíticos relacionados con RQ-03–RQ-06
 
-**Alcance:** identidad, dependencia, contexto/límites y temporalidad/relaciones son ejes de lectura de las semillas; no renombran las preguntas oficiales. Véanse las [formulaciones oficiales RQ-03–RQ-06](../00-proyecto/preguntas-investigacion.md#L6-L9). Las filas vinculan evidencia de esos ejes con las preguntas, sin proponer una equivalencia uno a uno.
+**Alcance:** identidad, dependencia, contexto/límites y temporalidad/relaciones son ejes de lectura de las semillas; no renombran las preguntas oficiales. Véanse las [formulaciones oficiales RQ-03–RQ-06](../00-proyecto/preguntas-investigacion.md#L7-L10). Las filas vinculan evidencia de esos ejes con las preguntas, sin proponer una equivalencia uno a uno.
 
 | Pregunta oficial y eje analítico | [SRC-0001](#src-0001) | [SRC-0002](#src-0002) | [SRC-0003](#src-0003) | Inferencia o prueba pendiente |
 |---|---|---|---|---|
