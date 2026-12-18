@@ -2,7 +2,7 @@
 
 **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · fuente: [PR #184](https://github.com/xiidigital/PartyRole-Spec/pull/184), head `465404299015010c2c24b6c63ab327fb311614a5`. El tramo fuente es `screening-batch-03.csv`, blob Git `e68a5b090d35e386323f92e6262194a6fd887164`.
 
-Este paquete trata los ordinales canónicos 61–90 en su orden fuente. No repite B1/#193 (1–30) ni #194 (31–60); no incluye 91–120. El cruce exacto por OpenAlex ID y DOI no encontró solapamiento con las 30 entradas de #193 ni #194. El ordinal 83 se mantiene aparte: es una obra Helena distinta por DOI/título; solo se enlaza la lectura relacionada ya publicada para evitar trasladar evidencia entre obras.
+Este paquete trata los ordinales canónicos 61–90 en su orden fuente. No repite #193 (1–30) ni #194 (31–60); no incluye 91–120. El cruce exacto por OpenAlex ID y DOI no encontró solapamiento con las 30 entradas de #193 ni #194. El ordinal 83 se mantiene aparte: es una obra Helena distinta por DOI/título; solo se enlaza la lectura relacionada ya publicada para evitar trasladar evidencia entre obras.
 
 ## Resultado del cotejo
 
@@ -32,6 +32,8 @@ Los demás registros separan expresamente resumen cotejado, metadatos únicament
 ## Lecturas relacionadas ya publicadas
 
 Las lecturas Helena/ensembles y CERIF siguen enlazadas desde #131 y #76, con sus localizadores y límites. `contexto-lecturas-previas.json` ofrece navegación versionada: Helena se refiere a §1.2/§3 y CERIF a §5.2, pp. 8–9, según el comentario citado. Esos modelos describen estructura o capacidad; no evidencia de ejercicio real. No se copiaron ni se redistribuyeron las fuentes.
+
+La columna `access_date` registra la fecha del [bloque de cotejo documentado](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7845281573), no la de publicación ni una hora por URL. Solo figura en los 19 registros con consulta de contenido primario en este bloque.
 
 ## Reproducción
 

@@ -64,6 +64,13 @@ def main():
     if any(r["tranche"]!="B3-consecutivo-61-90" for r in src+rec): fail("tramo fuente distinto")
     if any(r["source_head"]!=HEAD or r["source_git_blob"]!=BLOB or r["source_path"]!=SOURCE for r in rec):
         fail("ancla de fuente inconsistente")
+    dated = {61, 62, 63, 64, 65, 66, 68, 69, 70, 72, 73, 74, 75, 78, 82, 84, 85, 86, 87}
+    for row in rec:
+        ordinal = int(row["canonical_ordinal"])
+        if ordinal in dated:
+            if row.get("access_date") != "2026-12-18": fail(f"fecha de cotejo ausente o incorrecta: {ordinal}")
+        elif "access_date" in row:
+            fail(f"fecha sin cotejo documentado: {ordinal}")
     source_by_ord={r["canonical_ordinal"]:r for r in src}
     base_fields=set(src[0])
     for r in rec:
