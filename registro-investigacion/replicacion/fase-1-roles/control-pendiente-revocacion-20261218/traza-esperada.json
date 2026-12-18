@@ -1,0 +1,54 @@
+{
+  "casos": [
+    {
+      "id": "C1",
+      "asignacion": "vigente",
+      "facultad": "vigente_en_el_registro",
+      "pendiente": "abierto",
+      "coincide": true
+    },
+    {
+      "id": "C2",
+      "asignacion": "vigente",
+      "facultad": "revocada",
+      "pendiente": "abierto",
+      "coincide": true
+    },
+    {
+      "id": "C3",
+      "asignacion": "terminada",
+      "facultad": "revocada",
+      "pendiente": "abierto",
+      "coincide": true
+    },
+    {
+      "id": "C4",
+      "asignacion": "terminada",
+      "facultad": "revocada",
+      "pendiente": "cerrado",
+      "coincide": true
+    },
+    {
+      "id": "C5",
+      "asignacion": "terminada",
+      "facultad": "no_acreditada",
+      "pendiente": "abierto",
+      "coincide": true
+    },
+    {
+      "id": "C6",
+      "asignacion": "terminada",
+      "facultad": "vigente_en_el_registro",
+      "pendiente": "abierto",
+      "coincide": true
+    }
+  ],
+  "control_negativo": {
+    "regla_erronea": "pendiente abierto implica facultad vigente",
+    "detectado_en": [
+      "C2",
+      "C3",
+      "C5"
+    ]
+  }
+}
