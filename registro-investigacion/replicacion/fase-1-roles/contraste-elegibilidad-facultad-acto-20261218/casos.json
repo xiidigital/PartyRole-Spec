@@ -1,0 +1,242 @@
+{
+  "cualificaciones": [
+    {
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-A"
+    },
+    {
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-B"
+    }
+  ],
+  "asignaciones": [
+    {
+      "id": "A-17-A",
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-A",
+      "desde": "2026-01-01",
+      "hasta": "2026-12-01"
+    },
+    {
+      "id": "D-A",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "rol": "delegado",
+      "instrumento": "M-9",
+      "desde": "2026-01-01",
+      "hasta": "2026-09-01"
+    },
+    {
+      "id": "D-B",
+      "parte": "P-43",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "rol": "delegado",
+      "instrumento": null,
+      "desde": "2026-01-01",
+      "hasta": "2026-12-01"
+    }
+  ],
+  "instrumentos": [
+    {
+      "id": "M-9",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "desde": "2026-01-01",
+      "hasta": "2026-12-01"
+    }
+  ],
+  "trazas": [
+    {
+      "id": "T-A",
+      "tipo": "ACTO",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "asignacion": "D-A",
+      "instrumento": "M-9"
+    },
+    {
+      "id": "T-B",
+      "tipo": "ACTO",
+      "parte": "P-43",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "asignacion": null,
+      "instrumento": null
+    },
+    {
+      "id": "T-S",
+      "tipo": "SELECCION",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "asignacion": "D-A",
+      "instrumento": "M-9"
+    },
+    {
+      "id": "T-X",
+      "tipo": "ACTO",
+      "parte": "P-42",
+      "contexto": "compras-ajeno",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "asignacion": "D-A",
+      "instrumento": "M-9"
+    }
+  ],
+  "controles": [
+    {
+      "id": "C1-01",
+      "pregunta": "cualificacion",
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-A",
+      "esperado": true
+    },
+    {
+      "id": "C1-02",
+      "pregunta": "cualificacion",
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-B",
+      "esperado": true
+    },
+    {
+      "id": "C1-03",
+      "pregunta": "asignacion",
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-A",
+      "fecha": "2026-04-15",
+      "esperado": true
+    },
+    {
+      "id": "C1-04",
+      "pregunta": "asignacion",
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-B",
+      "fecha": "2026-04-15",
+      "esperado": false
+    },
+    {
+      "id": "C1-05",
+      "pregunta": "asignacion",
+      "parte": "P-17",
+      "rol": "revisor",
+      "asignacion": "A-17-A",
+      "contexto": "C-B",
+      "fecha": "2026-04-15",
+      "esperado": false
+    },
+    {
+      "id": "C1-06",
+      "pregunta": "asignacion",
+      "parte": "P-17",
+      "rol": "revisor",
+      "contexto": "C-A",
+      "fecha": "2026-12-01",
+      "esperado": false
+    },
+    {
+      "id": "C2-01",
+      "pregunta": "facultad",
+      "asignacion": "D-A",
+      "fecha": "2026-04-15",
+      "esperado": true
+    },
+    {
+      "id": "C2-02",
+      "pregunta": "facultad",
+      "asignacion": "D-B",
+      "fecha": "2026-04-15",
+      "esperado": false
+    },
+    {
+      "id": "C2-03",
+      "pregunta": "facultad",
+      "asignacion": "D-A",
+      "fecha": "2026-09-01",
+      "esperado": false
+    },
+    {
+      "id": "C2-04",
+      "pregunta": "acto_registrado",
+      "traza": "T-A",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": true
+    },
+    {
+      "id": "C2-05",
+      "pregunta": "acto_enlazado",
+      "traza": "T-A",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": true
+    },
+    {
+      "id": "C2-06",
+      "pregunta": "acto_registrado",
+      "traza": "T-B",
+      "parte": "P-43",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": true
+    },
+    {
+      "id": "C2-07",
+      "pregunta": "acto_enlazado",
+      "traza": "T-B",
+      "parte": "P-43",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": false
+    },
+    {
+      "id": "C2-08",
+      "pregunta": "acto_registrado",
+      "traza": "T-S",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": false
+    },
+    {
+      "id": "C2-09",
+      "pregunta": "acto_enlazado",
+      "traza": "T-X",
+      "parte": "P-42",
+      "contexto": "compras-ajeno",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": false
+    },
+    {
+      "id": "C2-10",
+      "pregunta": "acto_registrado",
+      "traza": "NO-EXISTE",
+      "parte": "P-42",
+      "contexto": "compras-9",
+      "accion": "aprobar",
+      "fecha": "2026-04-15",
+      "esperado": false
+    }
+  ]
+}
