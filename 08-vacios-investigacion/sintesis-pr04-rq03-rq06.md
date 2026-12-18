@@ -1,6 +1,6 @@
 # Síntesis de alcance PR-04: RQ-03–RQ-06
 
-**Corte de evidencia PR-04:** `main` `ec0f4defc5d4ab12bf832d63f8583000c099e40a` (base donde ya estaban integrados #156/#157/#167). **Árbol reconciliado para revisión:** `main` `80abbc4a4416691a74aa2d94acda817f95d89b1d`.
+**Corte de evidencia PR-04:** `main` `ec0f4defc5d4ab12bf832d63f8583000c099e40a` (base donde ya estaban integrados #156/#157/#167). **Árbol de referencia anterior:** `main` `80abbc4a4416691a74aa2d94acda817f95d89b1d`; **base del PR de corrección:** `main` `ad047cfe6b339262fda51d61d33f6a73a0e00d54`.
 **Propósito:** hacer explícito qué respaldan las lecturas ya integradas y qué no se puede inferir al contrastar ontologías fundacionales con los mapeos operativos de [PR-10 / #29](https://github.com/xiidigital/PartyRole-Spec/issues/29). No añade fuentes ni vuelve a ejecutar ensayos.
 
 ## Decisión acotada
