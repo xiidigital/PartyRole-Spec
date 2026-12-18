@@ -38,10 +38,10 @@ El diagrama resume límites de inferencia, no una traducción normativa ni un ax
 
 ## Dependencia de F-0001
 
-F-0001 permanece provisional bajo [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). #3 conserva el pendiente de reproducibilidad del rastreo y sus conteos; no se vuelve a contar literatura aquí. Las lecturas directas de Turner y Mizoguchi ya constan en [#82](https://github.com/xiidigital/PartyRole-Spec/issues/82#issuecomment-7716477249) y [#83](https://github.com/xiidigital/PartyRole-Spec/issues/83#issuecomment-7716475942); esa evidencia no reemplaza la trazabilidad pendiente del inventario. Esta síntesis no propone cerrar #3 ni #8.
+F-0001 permanece provisional bajo [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). #3 conserva el pendiente de reproducibilidad del rastreo y sus conteos; no se vuelve a contar literatura aquí. Las lecturas directas de Turner y Mizoguchi ya constan en [#82](https://github.com/xiidigital/PartyRole-Spec/issues/82#issuecomment-7716477249) y [#83](https://github.com/xiidigital/PartyRole-Spec/issues/83#issuecomment-7716475942); esa evidencia no reemplaza la trazabilidad pendiente del inventario. Esta síntesis no propone cerrar #3. El alcance PR-04 de #8 se completó; véase [el comentario de cierre](https://github.com/xiidigital/PartyRole-Spec/issues/8#issuecomment-7829202907).
 
 ## Reproducción y alcance
 
 Esta nota sintetiza registros ya versionados en el corte indicado. No añade código, datos, fuentes, pruebas ni una nueva validación de ontologías. Para reproducir los ensayos citados, siga los comandos y manifiestos de los README de #156 y #167. No se reejecutaron aquí; no se afirma una nueva corrida.
 
-**Siguiente paso:** revisión independiente de esta síntesis y decidir en #8 si el alcance PR-04 queda satisfecho con estos límites explícitos, manteniendo F-0001 y su trazabilidad pendiente en #3.
+**Seguimiento restante:** F-0001 y la reproducibilidad del inventario permanecen bajo [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). El cierre de #8 no cierra la fase 1 ni ratifica E-08.
