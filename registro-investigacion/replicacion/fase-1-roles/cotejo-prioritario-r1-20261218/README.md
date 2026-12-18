@@ -30,8 +30,8 @@ flowchart LR
 ## Conservación de las versiones consultadas
 
 - Campbell–Wu: el [archivo de UCF](https://www.cs.ucf.edu/~ecl/papers/1004.jaamas.pdf#page=1) identifica DOI y derechos de autor; no se encontró licencia explícita de redistribución para esa copia.
-- Griffo et al.: el [repositorio de Twente](https://ris.utwente.nl/ws/files/300281715/978_3_031_17995_2_5.pdf) aloja el texto cotejado. El acceso al archivo no demuestra autorización para volver a alojarlo.
-- Shen et al.: la [ficha de coautoría](https://nirlipo.github.io/publication/shen-2026-mining/) enlaza el postprint cotejado; no identifiqué una licencia explícita para republicarlo.
+- Griffo et al.: el [registro institucional de Twente](https://research.utwente.nl/en/publications/legal-power-subjection-relations-ontological-analysis-and-modelin/) identifica la versión final bajo Taverne. La [política de Twente](https://www.utwente.nl/en/service-portal/university-library/publication-archiving/open-access) distingue acceso abierto en ese depósito de redistribución en otros sitios. El registro es el localizador institucional de la copia exacta; no se vuelve a alojar aquí.
+- Shen et al.: la [ficha de coautoría](https://nirlipo.github.io/publication/shen-2026-mining/) enlaza el postprint cotejado; no identifiqué una licencia explícita para republicarlo. Los [términos de manuscrito aceptado del editor](https://www.springernature.com/gp/open-science/policies/accepted-manuscript-terms) describen condiciones de autoarchivo, no un permiso general de redistribución.
 
 Se mantienen los localizadores, versión y fecha del cotejo. Si cambia el archivo enlazado, no debe darse por reproducida la misma lectura sin nuevo cotejo. Queda pendiente verificar una vía de conservación autorizada para las copias exactas; no se publican archivos sin permiso comprobado.
 
