@@ -30,6 +30,8 @@ Todas las páginas recibidas tuvieron HTTP 200 y 100 filas. El total declarado p
 
 Hay 600 filas de proveedor: 400 OpenAlex y 200 Crossref; 532 con DOI, que corresponden a 349 DOI normalizados, y 68 sin DOI. Se obtuvieron 383 claves de deduplicación exactas, 204 grupos repetidos y 217 filas adicionales en esos grupos. La clave sin DOI usa título, primer autor y año; si faltan, se conserva una clave local por ocurrencia. Por ello, las claves no son recuento de obras confirmadas.
 
+El cribado marca **37 apariciones en filas de proveedor** como `PERTINENTE_TITULO`: 16 para cada variante OpenAlex (12 en p. 1 y 4 en p. 2), 4 para Crossref `modeling` y 1 para Crossref `modelling`. Las filas OpenAlex de ambas variantes se repiten en esta corrida. Al aplicar las claves trazables de `deduplicacion_trazable.csv`, esas apariciones corresponden a 18 valores de clave; no se informa que sean 18 obras únicas, porque una clave es un mecanismo de agrupación, no una comprobación bibliográfica de identidad.
+
 Entre grupos DOI, 170 se repiten entre variantes y 13 aparecen en ambos proveedores. `deduplicacion_trazable.csv` conserva cada ocurrencia, no solo el registro deduplicado.
 
 ## Candidata de la etapa previa

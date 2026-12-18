@@ -61,3 +61,7 @@ flowchart LR
   It01[I-01] --> A[4 incidencias]
   It02[I-02] --> B[7 incidencias]
 ```
+
+## Adenda de seguimiento PR-12 · PR #183
+
+El [avance de las dos variantes de modelado conceptual](https://github.com/xiidigital/PartyRole-Spec/pull/183) está vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y reclamado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594). Son 600 filas de proveedor y 37 apariciones marcadas `PERTINENTE_TITULO`, no obras únicas. Las 18 claves resultantes son valores de agrupación, no identidad bibliográfica confirmada. No hay inclusión final ni cambio de protocolo.
