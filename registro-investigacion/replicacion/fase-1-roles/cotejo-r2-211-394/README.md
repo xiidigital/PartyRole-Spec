@@ -35,7 +35,7 @@ python3 "$p/verificar.py" "$p/README.md" > /tmp/cotejo-r2-211-394.txt
 cmp /tmp/cotejo-r2-211-394.txt "$p/traza-esperada.txt"
 ```
 
-La [traza esperada](traza-esperada.txt) corresponde al control estructural de las entradas fijadas. Comprobé la lógica equivalente dos veces en memoria sobre los archivos remotos; retirar una fila del Markdown hizo fallar la cobertura. No ejecuté Python en un checkout en este cotejo.
+La [traza esperada](traza-esperada.txt) corresponde al control estructural de las entradas fijadas. Además de las comprobaciones en memoria, ejecuté Python 3.12.16 dos veces en un repositorio temporal en nube con el commit exacto de #184 y los tres archivos publicados de este paquete. Ambas salidas fueron idénticas y coincidieron con la traza (SHA-256 `1da4d03dfd39caa81b33f6a905086aab5e45295492973151da6da67cd5482732`). Al retirar la fila 278 de una copia del Markdown falló el control de cobertura. No se modificaron los artefactos del repositorio fuente ni se volvió a consultar un índice.
 
 ## Continuación
 
