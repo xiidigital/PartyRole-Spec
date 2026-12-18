@@ -1,4 +1,4 @@
-# R2 B6 — ordinales 181–210
+# R2 B6: ordinales 181–210
 
 Este paquete registra un tramo consecutivo de 30 filas de la cohorte batch-05 (181–240) de #184. Preserva las 30 decisiones P y `formal_inclusion=not decided`. No reescribe la recuperación ni E-05/E-06/E-08, no presenta estas filas como inclusión formal, agotamiento o saturación.
 
@@ -13,6 +13,12 @@ Se cotejó el resumen editorial de la obra 193; la ficha editorial de la 206 sol
 ## Registro adicional de fuentes
 
 `source-controls.json` fija tres cotejos complementarios sin modificar filas ni conteos: (a) relación de versión para los ordinales 150/178, preservando ambos registros y sin afirmar igualdad binaria; (b) el postprint institucional de Werner et al. del ordinal 146, que trata sincronización de modelos de software; y (c) la versión alojada por autor para el ordinal 126, donde se distingue la bibliografía de una ocurrencia de cita en el texto. No se guardan PDF, copias, capturas ni texto sustancial.
+
+## Adenda de seguimiento
+
+La prosa analítica nueva de `records.jsonl` y las descripciones del manifiesto están en español; se preservan títulos originales, claves, identificadores, estados, conteos y artefactos de ejecución. Esta nota de seguimiento permanece dentro del paquete para no competir con #206 por `STATUS.md` y `registro-investigacion/bitacora-sesiones.md`. Después de integrar #206, habrá que conciliar el enlace de B6 en esos registros desde la base vigente; esta adenda no afirma que ya estén actualizados.
+
+[Detalle de seguimiento](seguimiento.md).
 
 ## Reproducir
 
