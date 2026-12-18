@@ -1,0 +1,126 @@
+{
+  "base_main": "ec0f4defc5d4ab12bf832d63f8583000c099e40a",
+  "cobertura_registrada_del_set_tecnico": {
+    "RQ-03": [
+      "Loebe",
+      "Calafiore",
+      "Asuquo y Usip"
+    ],
+    "RQ-04": [
+      "Calafiore"
+    ],
+    "RQ-05": [
+      "Boella y van der Torre",
+      "Asuquo y Usip"
+    ],
+    "RQ-06": [
+      "Loebe",
+      "Asuquo y Usip"
+    ]
+  },
+  "corte_propuesto_sin_cambiar_estado_E08": {
+    "ambiguos_en_espera": {
+      "doi_distintos": 249,
+      "doi_registros": 251,
+      "filas_proveedor": 283,
+      "filas_sin_doi": 32,
+      "nota": "incluye el saldo E-08 ambiguo más 3 filas de dos antecedentes piloto sin contenido cotejado; no se convierte título en exclusión ni se afirma exhaustividad"
+    },
+    "antecedentes_no_directos": {
+      "filas_proveedor": 4,
+      "obras": 3
+    },
+    "comparadores_formales_pendientes": {
+      "filas_proveedor": 2,
+      "obras": 2
+    },
+    "contexto_no_directo": {
+      "filas_proveedor": 1,
+      "obras": 1
+    },
+    "exclusiones_con_contenido_registrado": {
+      "filas_proveedor": 2,
+      "obras": 2
+    },
+    "filas_proveedor_en_inventario_resumido": 17,
+    "fuentes_en_inventario_resumido_no_ambiguas": 15,
+    "identidad_piloto_sin_contenido_cotejado_ambigua": {
+      "filas_proveedor": 3,
+      "nota": "Fales aparece en dos proveedores con el mismo DOI; Witt solo tiene título/localizador de piloto. No se excluyen por título ni se cuentan como soporte; estados E-08 intactos.",
+      "obras_con_doi": 2
+    },
+    "particion_propuesta_300_filas": {
+      "ambiguo_antecedente_sin_contenido_cotejado": 3,
+      "ambiguo_en_espera": 280,
+      "antecedente_no_directo": 4,
+      "comparador_formal_pendiente": 2,
+      "contexto_no_directo": 1,
+      "exclusion_con_contenido_registrado": 2,
+      "seguimiento_preexistente": 3,
+      "soporte_tecnico_previo_no_adjudicado": 5
+    },
+    "seguimientos_preexistentes": {
+      "filas_proveedor": 3,
+      "obras": "sin volver a deduplicar fuera de claves ya registradas"
+    },
+    "set_minimo_para_evaluar_la_regla": {
+      "composicion": "4 soportes técnicos + 2 exclusiones documentadas + 1 contexto",
+      "filas_proveedor": 8,
+      "obras": 7
+    },
+    "soporte_tecnico_previo": {
+      "filas_proveedor": 5,
+      "obras": 4,
+      "uso": "conjunto mínimo para evaluar mecanismo; sigue sin adjudicación E-08"
+    }
+  },
+  "entradas": {
+    "cruce-piloto-E08.csv": {
+      "ruta": "registro-investigacion/replicacion/fase-1-roles/cruce-piloto-E08.csv",
+      "sha256": "3010cf3d0ac1816137149952046cab98a6fed46aa603843db62487601b826040"
+    },
+    "disposiciones-E08.json": {
+      "ruta": "registro-investigacion/replicacion/fase-1-roles/disposiciones-E08.json",
+      "sha256": "bb1446dbdc1d615acd3bbe84236bd257415728545a66e75dc68a17fdcb2f6729"
+    },
+    "disposiciones-resto-E08.csv": {
+      "ruta": "registro-investigacion/replicacion/fase-1-roles/disposiciones-resto-E08.csv",
+      "sha256": "7b68b74cf74343ddb21de6e26e366c003425268e6bb56b5c97c8d46a79bd06b2"
+    }
+  },
+  "fase_1": {
+    "pendientes": [
+      "decidir E-08; esta propuesta no la ratifica",
+      "conservar la parada E-05: 200/270 registros OpenAlex; 70 declarados no recorridos; Crossref parado tras 7/100",
+      "resolver dependencias abiertas de #3/F-0001, #8 y #29 según sus criterios, sin nuevas consultas",
+      "revisar los dos comparadores formales y los tres seguimientos existentes; mantener 280 filas ambiguas fuera del corpus directo"
+    ],
+    "puede_cerrarse": false
+  },
+  "invariantes": {
+    "no_cambia_disposiciones_E08": true,
+    "no_consultas": true,
+    "no_incluye_fuentes_privadas": true,
+    "no_infiere_inclusion_por_titulo_ni_falta_de_DOI": true,
+    "no_modifica_exportaciones_ni_hashes_E05": true
+  },
+  "limite_RQ": "RQ-04 queda representada por un único trabajo en el set mínimo. El conjunto no prueba un vínculo causal de asignación con acto real ni reemplaza #3, #8 o #29.",
+  "propuesta": "corte finito evaluativo; no ratifica E-08 ni cambia E-05",
+  "recuperacion": {
+    "doi_distintos": 263,
+    "doi_registros": 267,
+    "etiquetas_historicas_E05_inalteradas": {
+      "ajeno": 161,
+      "dudoso": 110,
+      "pertinente": 29
+    },
+    "filas_extra_por_duplicado_doi": 4,
+    "filas_proveedor": 300,
+    "filas_sin_doi_identidad_no_resuelta": 33,
+    "por_proveedor": {
+      "Crossref_p1": 100,
+      "OpenAlex_p1": 100,
+      "OpenAlex_p2": 100
+    }
+  }
+}
