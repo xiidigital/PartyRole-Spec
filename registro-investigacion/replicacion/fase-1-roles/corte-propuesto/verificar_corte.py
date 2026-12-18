@@ -59,6 +59,17 @@ def row_ref(row: dict[str, str]) -> str:
     return f"{row['indice']}/{row['fila']}"
 
 
+def pilot_refs(row: dict[str, str]) -> str:
+    refs = row.get("referencias_piloto", "").strip()
+    follow = row.get("seguimiento_preexistente", "").strip()
+    if follow:
+        if "PR #139" in follow:
+            follow += "; https://github.com/xiidigital/PartyRole-Spec/pull/139; https://github.com/xiidigital/PartyRole-Spec/issues/133"
+        elif "PR #137" in follow:
+            follow += "; https://github.com/xiidigital/PartyRole-Spec/pull/137; https://github.com/xiidigital/PartyRole-Spec/issues/135"
+    return "; ".join(x for x in (refs, follow) if x)
+
+
 def csv_bytes(rows: list[dict[str, str]]) -> bytes:
     import io
     out = io.StringIO(newline="")
@@ -144,7 +155,7 @@ def main(csv_out: Path | None = None, class_out: Path | None = None) -> dict:
             "localizador_registrado": first["localizador_lectura_piloto"],
             "mecanismo_y_RQ_registrados": first["mecanismo_y_RQ_lectura_piloto"],
             "limite_de_uso_en_el_corte": caveat,
-            "referencias_de_trazabilidad": first["referencias_piloto"],
+            "referencias_de_trazabilidad": pilot_refs(first),
         })
 
     # Cuatro obras cuya lectura completa y mecanismo ya constan en el piloto.
@@ -243,6 +254,24 @@ def main(csv_out: Path | None = None, class_out: Path | None = None) -> dict:
     if len(residual) + len(s0268) != len(cross):
         raise SystemExit("Las capas no forman exactamente el corte de 300 filas")
 
+    exact_residual = [r for r in cross if r["capa"] == "267_residuales" and r["match"] == "antecedente_piloto_exacto"]
+    exact_s0268 = [r for r in cross if r["capa"] == "S0268_33" and r["match"] == "antecedente_piloto_exacto"]
+    if len(exact_residual) != 12 or len(exact_s0268) != 1 or exact_s0268[0]["fila"] != "W4381888725":
+        raise SystemExit("El control 12+1 de antecedentes piloto exactos cambió")
+    for source_id, expected_state, expected_locator in [
+        ("W4381888725", "ambiguo_en_espera", "pp. 12–16, 40–44 y 119–122"),
+    ]:
+        item = next((x for x in s0268 if x.get("openalex_id") == source_id), None)
+        if item is None or item.get("e08", {}).get("disposition") != expected_state:
+            raise SystemExit(f"Witt 2023 {source_id} perdió estado E-08")
+        match = next(x for x in exact_s0268 if x["fila"] == source_id)
+        if match.get("pilot_record") != "W4381888725" or expected_locator not in match.get("locator", ""):
+            raise SystemExit("Witt 2023 perdió el cruce exacto o sus localizadores piloto")
+    for source_id in ("W3012288473", "W4402326894"):
+        item = next((x for x in s0268 if x.get("openalex_id") == source_id), None)
+        if item and item.get("e08", {}).get("disposition") != "ambiguo_en_espera":
+            raise SystemExit(f"El Witt/título sin cruce {source_id} heredó estado ajeno")
+
     # Clasificación propuesta fila por fila. Las decisiones históricas se copian,
     # mientras la nueva categoría se obtiene por ID/DOI exacto y estado registrado.
     s0268_by_id = {item.get("openalex_id"): (i, item) for i, item in enumerate(s0268)}
@@ -274,7 +303,7 @@ def main(csv_out: Path | None = None, class_out: Path | None = None) -> dict:
             edition = source["edition"]
             locator = residual_item["localizador_lectura_piloto"]
             mechanism = residual_item["mecanismo_y_RQ_lectura_piloto"]
-            refs = source["refs"]
+            refs = source["refs"] or pilot_refs(residual_item)
             method = f"{source['match']}; {source['basis']}"
         elif s0268_pair:
             idx, item = s0268_pair
@@ -286,12 +315,14 @@ def main(csv_out: Path | None = None, class_out: Path | None = None) -> dict:
                 "excluido_directo": ("exclusion_con_contenido_registrado", "Exclusión apoyada en contenido documentado; conservar registro e historial, no relectura en este corte."),
             }
             category, caveat = category_map.get(status, ("ambiguo_en_espera", "Mantener en espera con la disposición E-08 original; no inferir por título."))
-            level = "según la ficha E-08; no inferir nivel de lectura adicional"
+            level = source["level"] or "según la ficha E-08; no inferir nivel de lectura adicional"
             edition = source["edition"]
-            locator = e08.get("question", "")
-            mechanism = e08.get("reason", "")
-            refs = f"https://github.com/xiidigital/PartyRole-Spec/blob/ec0f4defc5d4ab12bf832d63f8583000c099e40a/registro-investigacion/replicacion/fase-1-roles/disposiciones-E08.json#/fuentes_s0268/{idx}"
-            method = "fila S-0268 por OpenAlex ID exacto; decisión E-05 conservada"
+            locator = source["locator"] or e08.get("question", "")
+            mechanism = source["mechanism"] or e08.get("reason", "")
+            if source["rq"]:
+                mechanism += f" ({source['rq']})"
+            refs = source["refs"] or f"https://github.com/xiidigital/PartyRole-Spec/blob/ec0f4defc5d4ab12bf832d63f8583000c099e40a/registro-investigacion/replicacion/fase-1-roles/disposiciones-E08.json#/fuentes_s0268/{idx}"
+            method = f"fila S-0268; {source['match']}; {source['basis']}"
         else:
             raise SystemExit(f"Fila sin correspondencia en la capa histórica: {ref}")
         work_key = f"doi:{doi}" if doi else f"registro_no_resuelto:{source['proveedor']}:{source['fila']}"
@@ -302,7 +333,7 @@ def main(csv_out: Path | None = None, class_out: Path | None = None) -> dict:
             "fila_proveedor": source["fila"],
             "clave_obra": work_key,
             "doi": source["doi"],
-            "id_openalex": source["openalex_id_o_fila"],
+            "id_openalex": source["openalex_id_o_fila"] if source["proveedor"].startswith("OpenAlex_") and source["openalex_id_o_fila"].startswith("W") else "",
             "titulo": source["titulo"],
             "decision_historica_E05": source["decision_historica_E05"],
             "decision_S0268_historica": source["decision_S0268"],
@@ -328,6 +359,16 @@ def main(csv_out: Path | None = None, class_out: Path | None = None) -> dict:
     })
     if len(class_rows) != 300 or class_counts != expected_class_counts:
         raise SystemExit(f"La partición propuesta no suma 300 filas: {dict(class_counts)}")
+    classified_by_id = {r["id_openalex"]: r for r in class_rows if r["id_openalex"]}
+    witt2023 = classified_by_id.get("W4381888725")
+    if not witt2023 or witt2023["estado_E08_sin_cambio"] != "ambiguo_en_espera" or "antecedente_piloto_exacto" not in witt2023["metodo_cruce_piloto"] or "pp. 12–16, 40–44 y 119–122" not in witt2023["localizador_registrado"]:
+        raise SystemExit("Witt 2023 no retuvo en la salida su cruce, localizador o estado histórico")
+    witt2020 = classified_by_id.get("W3012288473")
+    title_collision = classified_by_id.get("W4402326894")
+    if not witt2020 or "lectura" in witt2020["nivel_evidencia_registrado"].lower() and "sin_lectura" not in witt2020["nivel_evidencia_registrado"].lower():
+        raise SystemExit("Witt 2020 recibió un nivel de lectura no registrado")
+    if not title_collision or "titulo_exacto_sin_id_doi_ambiguo; titulo_exacto_sin_id_doi" not in title_collision["metodo_cruce_piloto"]:
+        raise SystemExit(f"La coincidencia de título heredó una identidad o lectura no probada: {title_collision!r}")
     class_rows.sort(key=lambda r: (r["capa_historica"], r["proveedor"], r["fila_proveedor"]))
     generated_class = classification_bytes(class_rows)
     class_path = HERE / "clasificacion-300-filas.csv"

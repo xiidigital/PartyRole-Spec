@@ -25,10 +25,12 @@ El conjunto sirve para evaluar esta regla de clasificación; **no basta para dec
 | Comparador formal pendiente | 2 | OCS y KIMAS en S-0268; permanecen fuera del corpus activo |
 | Contexto no directo | 1 | Miyata / S-0269 |
 | Exclusión con fundamento de contenido registrado | 2 | Dos registros S-0268; se conserva el historial y la justificación |
-| Ambiguo en espera | 280 | Saldo sin adjudicar: 251 registros DOI (249 DOI distintos) y 32 sin DOI |
+| Ambiguo en espera | 280 | Saldo E-08: 248 registros DOI (247 DOI distintos) y 32 sin DOI |
 | **Total** | **300** | 267 residuales + 33 S-0268 |
 
-La tabla completa separa filas de proveedor y obras: 300 filas incluyen 267 registros con DOI, 263 valores DOI distintos, cuatro filas adicionales por DOI repetido y 33 filas sin DOI; la falta de DOI no crea una obra única. El inventario resumido `fuentes-corte.csv` tiene 17 filas para 15 unidades DOI/registro no ambiguas. Las 283 filas en espera se forman con las 280 ambiguas del cruce E-08 más las tres filas de Fales/Witt sin contenido cotejado. Fales y Witt mantienen exactamente sus disposiciones históricas E-08; aquí se proponen en espera por insuficiencia de contenido, no se excluyen por título.
+La tabla completa separa filas de proveedor y obras: 300 filas incluyen 267 registros con DOI, 263 valores DOI distintos, cuatro filas adicionales por DOI repetido y 33 filas sin DOI; la falta de DOI no crea una obra única. El inventario resumido `fuentes-corte.csv` tiene 17 filas para 15 unidades DOI/registro no ambiguas. Por separado, las 283 filas en espera propuestas suman 251 registros DOI (249 DOI distintos) y 32 sin DOI: las 280 filas ambiguas del cruce E-08 (248 registros DOI, 247 DOI distintos y 32 sin DOI) más tres filas de Fales/Witt sin contenido cotejado. Fales y Witt mantienen exactamente sus disposiciones históricas E-08; aquí se proponen en espera por insuficiencia de contenido, no se excluyen por título.
+
+El control del cruce conserva 12 enlaces exactos en la capa residual y 1 en S-0268. Witt 2023, W4381888725, retiene el cruce exacto y lectura dirigida en pp. 12–16, 40–44 y 119–122 mientras continúa `ambiguo_en_espera`. Witt 2020, W3012288473, es otra obra sin lectura completa; W4402326894 es una coincidencia de título sin ID/DOI exacto. Ninguna de esas dos filas hereda la lectura de Witt 2023.
 
 La capa S-0268 permanece en los estados registrados: 26 `ambiguo_en_espera`, 2 `ambiguo_sin_doi`, 2 `comparador_formal_candidato`, 1 `solo_contexto` y 2 `excluido_directo`. Los estados residuales de #139/#137, las exportaciones y las decisiones E-05 tampoco se modifican.
 
