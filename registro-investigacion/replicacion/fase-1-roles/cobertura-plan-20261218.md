@@ -41,23 +41,29 @@ flowchart TD
   S --> D[300 filas de proveedor; selección por título]
   D --> E[Deduplicación exacta parcial: 4 DOI comunes]
   E --> I[E-08 pendiente; sin corpus final confirmado]
-  R[Referencias salientes de semillas] --> T[15 menciones / 14 obras]
-  T --> U[Citas entrantes sin ejecución documentada en los artefactos revisados]
+  R[Referencias salientes de semillas] --> T[15 menciones / 14 obras citadas]
+  CITE[Citas entrantes: método separado] --> B1[Primera tanda documentada en PR 181]
+  B1 --> B2[4 semillas; 167 pares dirigidos / 163 obras]
+  B2 --> B3[Ronda completa y saturación pendientes]
 ~~~
 
 ## Rastreo de referencias y citas
 
 El inventario de #3 registra 15 menciones a 14 obras citadas en las tres semillas; cuenta obras y menciones por separado y acompaña cada fila con semilla/localizador. Es rastreo de **referencias salientes** desde SRC-0001–SRC-0003; no equivale a la recuperación por las 11 cadenas ni a 14 obras admitidas al corpus ([inventario de rastreo, alcance y referencias](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/02-bibliografia/rastreo-semillas.md#L7-L30); [criterio actual de #3](https://github.com/xiidigital/PartyRole-Spec/issues/3#issuecomment-7827038485)).
 
-El protocolo también pide **citas entrantes** en OpenAlex (filtro cites), registrar pares dirigidos y continuar hasta una ronda completa sin nuevas obras elegibles. No se localizó una ejecución cites, tabla de pares entrantes ni evidencia de una ronda saturada en los registros de búsqueda y consulta comprobados. Esto es una laguna de documentación localizada, no prueba de que el proveedor no devolviera citas.
+El protocolo también pide **citas entrantes** en OpenAlex (filtro `cites`), registrar pares semilla→obra citante y continuar hasta una ronda completa sin nuevas obras elegibles. La primera tanda ya quedó documentada en [PR #181](https://github.com/xiidigital/PartyRole-Spec/pull/181) y en su [paquete de reproducción fijado en este `main`](https://github.com/xiidigital/PartyRole-Spec/blob/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/README.md): cuatro semillas, 167 pares dirigidos y 163 IDs de obra únicos; el cribado de etapa 1 deja 4 D, 12 E1 y 147 P pendientes. No hay resúmenes ni textos completos de esas 147 obras, inclusión final ni una ronda completa. Por ello, la primera tanda no prueba saturación y no reemplaza el rastreo de referencias salientes descrito arriba.
 
 ## Reproducción documental
 
 1. Leer las 11 cadenas y los parámetros por proveedor en [protocolo § Recuperación](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/01-protocolo-investigacion/protocolo-investigacion.md#L75-L85).
 2. Buscar cada cadena y proveedor en [consultas.json](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/registro-investigacion/replicacion/fase-1-roles/consultas.json#L1-L57) y [bitácora CSV, filas S-0260–S-0268](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/registro-investigacion/bitacora-busquedas.csv#L254-L257). Separar el piloto S-0016/S-0017, que utilizó otras opciones de consulta, del corte E-05.
 3. Conciliar páginas, clasificaciones y parada con [README del lote](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/registro-investigacion/replicacion/fase-1-roles/README.md#L11-L31), coincidencias DOI con [conciliacion.json](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/registro-investigacion/replicacion/fase-1-roles/conciliacion.json), y clasificación retrospectiva sin adjudicar inclusión con [auditoría E-08](https://github.com/xiidigital/PartyRole-Spec/blob/7146c4d9839edca79763a583687b59d77da623d0/registro-investigacion/replicacion/fase-1-roles/auditoria-lotes-E08.md#L5-L16).
-4. Tratar aparte el inventario de referencias salientes de #3. No considerar citas entrantes cubiertas sin una consulta cites y sus pares de origen–destino.
+4. Tratar aparte el inventario de referencias salientes de #3. La primera tanda de citas entrantes de #181 conserva pares de origen–destino, pero no completa el rastreo ni demuestra saturación.
+
+## Estado verificable del plan de 11 × 2
+
+El plan prevé 11 cadenas por dos índices. En los artefactos de GitHub revisados, esta matriz documenta una cadena ejecutada y dos combinaciones cadena–índice con resultados: OpenAlex p. 1–2 y Crossref p. 1. PR #181 añade el primer lote de citas entrantes de cuatro semillas; ese lote es un método separado, no una ejecución adicional de las 22 combinaciones de búsqueda. El inventario de 20 combinaciones restantes preparado en nube no se incorpora aquí porque sus registros de soporte no están versionados en este repositorio y no pueden verificarse desde este PR. Sus conteos locales quedan pendientes de integración y no se usan para modificar la cobertura canónica. Ninguna cifra de filas de proveedor se interpreta como corpus ni como saturación.
 
 ## Qué sigue pendiente
 
-Esta matriz concilia cobertura **parcial** y no cierra fase 1 ni #131. Sigue pendiente resolver documentalmente el alcance de las otras diez cadenas, reparar la discrepancia de bitácora/continuación de OpenAlex p. 2 a partir del registro existente, definir el conjunto elegible/activo tras una decisión expresa de alcance, completar la deduplicación y conciliación de selección con denominadores obra/registro, y documentar el rastreo de citas entrantes y la condición de saturación. No se iniciaron consultas para este bloque; cualquier ejecución futura requiere conservar la separación de E-05 y no tratar el total declarado del índice como agotamiento.
+Esta matriz concilia cobertura **parcial** y no cierra fase 1 ni #131. Sigue pendiente resolver documentalmente el alcance de las otras diez cadenas, reparar la discrepancia de bitácora/continuación de OpenAlex p. 2 a partir del registro existente, definir el conjunto elegible/activo tras una decisión expresa de alcance, completar la deduplicación y conciliación de selección con denominadores obra/registro, y completar el rastreo de citas entrantes a partir de la primera tanda de #181, incluida la lectura/decisión sobre las 147 P pendientes y una ronda completa sin nuevas obras elegibles; la tanda inicial no prueba saturación. No se iniciaron consultas para este bloque; cualquier ejecución futura requiere conservar la separación de E-05 y no tratar el total declarado del índice como agotamiento.
