@@ -1,6 +1,6 @@
 # Rastreo entrante OpenAlex: primera tanda y cribado inicial
 
-**Estado:** candidato local independiente para revisión; no es una decisión de inclusión final ni cierre de rastreo. **Alcance:** primera tanda de `cites` para cuatro fuentes del piloto con P/I documentado, seguida de cribado inicial del lote por título y metadatos. No se repitieron consultas para este cribado. No se consultaron resúmenes ni textos completos de las 163 obras citantes.
+**Estado:** contenido del PR #181, listo para revisión; no es una decisión de inclusión final ni cierre de rastreo. **Alcance:** primera tanda de `cites` para cuatro fuentes del piloto con P/I documentado, seguida de cribado inicial del lote por título y metadatos. No se repitieron consultas para este cribado. No se consultaron resúmenes ni textos completos de las 163 obras citantes.
 
 ## Semillas y ejecución ya registrada
 
@@ -32,8 +32,8 @@ Se aplicaron exclusivamente las etiquetas de etapa 1 del protocolo vigente: **D*
 | Decisión por obra única | Cantidad | Tratamiento |
 |---|---:|---|
 | D | 4 | Registro existente o lote previo identificado; se conserva cada par y procedencia. |
-| E1 | 14 | Títulos de dominios claramente alejados de parties y roles; motivo individual en CSV, siempre provisional a nivel de metadatos. |
-| P | 145 | Conserva para revisión posterior; motivo individual en CSV. Sin resumen/texto cotejado ni inclusión final. |
+| E1 | 12 | Títulos de dominios claramente alejados de parties y roles; motivo individual en CSV, siempre provisional a nivel de metadatos. |
+| P | 147 | Conserva para revisión posterior; motivo individual en CSV. Sin resumen/texto cotejado ni inclusión final. |
 | **Total** | **163** | Las 167 relaciones semilla→obra permanecen en `pares-semilla-citante.csv`. |
 
 La lista E1 se limita a títulos inequívocos de semántica de caracteres, biología, medicina, materiales, agrosistemas, numerales, percepción de color, desarrollo IoT/manufactura, biología/biomedicina, organismos marinos o ECG, numerales, y un texto centrado en una persona. Se mantienen en P los títulos de espacios habitables extremos y el cotejo de ontología lingüística por ambigüedad contextual/técnica. Un título con términos como ciudad, contexto, función, ontología, agentes o roles, o cuya pertinencia sea dudosa, se deja en P. No se pretende que una lectura de título sustituya la etapa de texto completo.
