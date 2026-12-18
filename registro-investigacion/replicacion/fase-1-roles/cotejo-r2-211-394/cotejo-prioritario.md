@@ -25,3 +25,11 @@ flowchart LR
 **Para el modelo comparativo:** en RQ-03 se distinguen cualificación, asignación y acto; en RQ-04/RQ-05 se registra qué concede la autoridad y bajo qué límites; en RQ-06 una coincidencia de etiquetas o una traza de software no justifica equiparar asignación, autorización y ejercicio entre estándares.
 
 **Controles propuestos, no ejecutados:** (1) un agente elegible sin vínculo actual no pasa el control de asignación; (2) un despacho en el motor sin instrumento ni registro externo no pasa el control de ejercicio institucional; (3) el control de autoridad distingue una etiqueta de «delegado» de un nombramiento y un evento de autorización respaldados, y exige evidencia aparte para el acto. No se convierte la cardinalidad discutida de E-CARGO en condición de los controles.
+
+## Propuesta de segunda etapa, limitada a estos tres ordinales
+
+- **392 · Weigand et al.** Priorizar para revisión de segunda etapa. La versión publicada localizada en Twente y §3.3, figura 3, pp. 288–289, dan un mecanismo diferenciable: nombramiento, autorización que constituye una posición y acción posterior. Es apoyo conceptual para RQ-03/RQ-04; no da evidencia de un acto observado.
+- **278 · E-CARGO.** Conservar como contraste con pasaje y resolver la reserva de versión y cardinalidad antes de extraer una regla definitiva. §§4.2.1 y 4.3.2 distinguen cualificación, rol potencial, asignación y ejecución; ese aporte no elimina la discrepancia del texto ni prueba que sea la versión editorial.
+- **394 · Ontología de políticas.** Mantener en metadatos/resumen. No hay pasaje del original documentado y no se traslada evidencia de 392 aunque comparta líneas temáticas o autores. No se propone una nueva búsqueda para resolver este bloque.
+
+Las propuestas no modifican la clasificación por título ni las 184 filas del lote. No se asigna inclusión definitiva.
