@@ -17,7 +17,7 @@ El script verifica los cuatro blobs Git fijados y lee CSV con campos entrecomill
 
 ## Control separado por ID de OpenAlex
 
-OpenAlex tiene **200 IDs distintos en cada paquete y 0 IDs compartidos entre paquetes**. De las 101 filas que no traen DOI, las 101 sí traen un ID de OpenAlex en este corte: 33 filas con 33 IDs en el inicial y 68 filas con 34 IDs en las dos variantes conceptuales. Los 34 no se cuentan dos veces por aparecer en variantes distintas. Esto mide solapamiento exacto de IDs de un proveedor, no equivalencia de ediciones ni identidad de obra entre proveedores. Al introducir un ID del segundo paquete en una fila del primero, el control registró una coincidencia y conservó el denominador de filas.
+OpenAlex tiene **200 IDs distintos en cada paquete y 0 IDs compartidos entre paquetes**. De las 101 filas que no traen DOI, las 101 sí traen un ID de OpenAlex en este corte: 33 filas con 33 IDs en el inicial y 68 filas con 34 IDs en las dos variantes conceptuales. Los 34 no se cuentan dos veces por aparecer en variantes distintas. Esto mide solapamiento exacto de IDs de un proveedor, no equivalencia de ediciones ni identidad de obra entre proveedores. El lanzador verifica también una mutación en memoria, después de comprobar los blobs de origen: sustituye un ID de la página 2 por uno del segundo paquete, exige detectar la única coincidencia y comprueba que no cambien los denominadores. La mutación no escribe ni se aplica al cruce de referencia.
 
 ## Reproducción sin red
 

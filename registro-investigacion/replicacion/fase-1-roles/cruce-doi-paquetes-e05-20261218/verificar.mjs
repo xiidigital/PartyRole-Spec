@@ -53,5 +53,22 @@ const a=new Set(first.map(x=>x.k)),b=new Set(second.map(x=>x.k));
 const cross=[...a].filter(x=>b.has(x));
 const left=first.filter(x=>!x.doi),right=second.filter(x=>!x.doi);
 return {groups:all.map(x=>x.length),firstW:a.size,secondW:b.size,cross:cross.map(k=>({k,a:first.filter(x=>x.k===k),b:second.filter(x=>x.k===k)})),noDoiA:[left.length,new Set(left.map(x=>x.k)).size],noDoiB:[right.length,new Set(right.map(x=>x.k)).size],bOpenAlex:second.length};};
-const result = { ...cruzar(textos), controlOpenAlex: cruzarOpenAlex(textos) };
+const baseOpenAlex = cruzarOpenAlex(textos);
+const copia = textos.slice();
+const idOriginal = 'W4414000528';
+const idDelSegundoPaquete = 'W4391931807';
+if (!copia[1].includes(',' + idOriginal + ',')) throw Error('No se encontró la fila fijada para el control');
+copia[1] = copia[1].replace(',' + idOriginal + ',', ',' + idDelSegundoPaquete + ',');
+const mutacion = cruzarOpenAlex(copia);
+const detalle = mutacion.cross.map(x => x.k);
+if (baseOpenAlex.cross.length !== 0 || detalle.join(',') !== idDelSegundoPaquete ||
+    mutacion.groups.join(',') !== baseOpenAlex.groups.join(',')) {
+  throw Error('El cruce no detecta el único ID compartido que se introdujo');
+}
+const controlMutacionId = {
+  idsComunesBase: baseOpenAlex.cross.length,
+  idsComunesMutacion: detalle.length,
+  denominadoresIguales: true
+};
+const result = { ...cruzar(textos), controlOpenAlex: baseOpenAlex, controlMutacionId };
 process.stdout.write(JSON.stringify(result, null, 2) + '\n');
