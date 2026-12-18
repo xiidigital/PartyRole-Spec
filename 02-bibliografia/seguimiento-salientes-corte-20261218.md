@@ -36,6 +36,16 @@ flowchart LR
 
 ## Cómo repetir el control
 
+Verificación de los denominadores y correspondencia de filas desde la raíz del repositorio, sin red:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles/control-salientes-20261218
+node "$p/verificar.mjs" > /tmp/control-salientes.json
+cmp /tmp/control-salientes.json "$p/traza-esperada.json"
+```
+
+El verificador contrasta esta tabla con el inventario histórico fijado por su blob y rechaza cambios de claves, localizadores o denominadores. La traza se reprodujo dos veces ejecutando la función en memoria. Una mutación que elimina la segunda mención de O12 y otra que hace pasar su localizador fino por verificado son rechazadas. Esto prueba la conciliación de registros, no la página original. El lanzador Node de checkout queda pendiente de ejecución.
+
 1. Contar las 14 filas de referencia del inventario fijado y conservar semilla, sección y página u hoja. Solo una fila explicita más de una ocurrencia: Toyoshima (2020b), §3.3 p. 167. Se desdobla para controlar denominadores, no para afirmar nuevas transcripciones. Mientras falten sus micro-localizadores, no asignar orden dentro del pasaje ni contexto distinto por ocurrencia.
 2. Contrastar los originales con [cotejos versionados](originales-rastreo.md), [salientes prioritarias](salientes-prioritarias.md) y los comentarios enlazados. El estado pendiente de Turner (2011) del 13-dic se conserva como historia; el cotejo posterior de #82 lo actualiza, no se pide el texto otra vez. Una lectura documentada no acredita por sí sola la edición exacta (Gangemi–Mika) ni autoriza conservar copias.
 3. Contar claves M (15), claves O únicas (14), y O con cotejo directo registrado (8: incluye lecturas dirigidas y no presupone 8 versiones editoriales). El complemento son 6 obras, no 7 obras, porque las dos menciones pendientes de O12 son de la misma referencia. Evaluar las etapas aplicables con [el protocolo](../01-protocolo-investigacion/protocolo-investigacion.md#criterios-de-inclusión-y-exclusión), no a partir de la etiqueta de prioridad. No se asignan motivos nuevos de exclusión.
