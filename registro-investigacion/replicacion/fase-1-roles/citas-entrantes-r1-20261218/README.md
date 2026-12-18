@@ -62,13 +62,17 @@ No son resultados de esta tanda: las consultas se limitaron a cuatro IDs confirm
 
 ## Control reproducible
 
-Desde una copia del repositorio con los artefactos versionados:
+Desde cualquier directorio dentro de un clon limpio del repositorio:
 
 ```sh
-python /workspace/openalex-cites-r1-candidato-20261218/verificar_paquete.py \
-  --repo /workspace/PartyRole-Spec
-sha256sum -c /workspace/openalex-cites-r1-candidato-20261218/SHA256SUMS
+repo_root="$(git rev-parse --show-toplevel)"
+package_dir="$repo_root/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218"
+cd "$package_dir"
+sha256sum -c SHA256SUMS
+python3 verificar_paquete.py --repo "$repo_root"
 ```
+
+El comando usa el directorio versionado del paquete y la raíz del clon detectada por Git; no depende de una ruta de trabajo externa.
 
 El control es offline: reconcilia las cuatro semillas con los registros locales, vuelve a contar pares/obras, aplica los cotejos exactos de duplicados, y comprueba que las 163 obras tienen decisión y razón, que no se fusionan las tres variantes dudosas y que las siete prioridades siguen P y sin lectura. No reconstruye las respuestas del proveedor ni certifica consultas nuevas.
 
