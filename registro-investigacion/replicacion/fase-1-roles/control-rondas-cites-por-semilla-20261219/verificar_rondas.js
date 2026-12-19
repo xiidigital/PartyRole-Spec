@@ -65,6 +65,10 @@ function countBy(rows, keyOf) {
 function normDoi(value) {
   return String(value || "").trim().toLowerCase().replace(/^https?:\/\/doi\.org\//, "").replace(/^doi:\s*/, "");
 }
+function requireCrosswalkMember(id, r1Works, r2Works) {
+  assert(r1Works.has(id), "crosswalk ID absent in R1");
+  assert(r2Works.has(id), "crosswalk ID absent in R2");
+}
 function analyze(raw) {
   const r1Pairs = csv(raw.r1Pairs);
   const r1Unique = csv(raw.r1Unique);
@@ -91,8 +95,7 @@ function analyze(raw) {
     if (x.match_basis === "ID+DOI_exact") crossBySeed[x.seed_src].doiExact++;
     else if (x.match_basis === "ID_exact_only") crossBySeed[x.seed_src].idOnly++;
     else throw new Error("clasificación de crosswalk inesperada");
-    assert(r1Works.has(x.citing_openalex_id), "crosswalk ID absent in R1");
-    assert(r2Works.has(x.citing_openalex_id), "crosswalk ID absent in R2");
+    requireCrosswalkMember(x.citing_openalex_id, r1Works, r2Works);
     const doi1 = r1DoiById.get(x.citing_openalex_id) || "";
     const doi2 = r2DoiById.get(x.citing_openalex_id) || "";
     if (x.match_basis === "ID+DOI_exact") assert(doi1 && doi1 === doi2, "DOI exacto no coincide");
@@ -142,6 +145,7 @@ function analyze(raw) {
   assert.equal(idIntersection, 43); assert.equal(newR2Ids, 424); assert.equal(sharedEdges, 0);
   assert.equal(r1Seeds.size, 4); assert.equal(r2Seeds.size, 3);
   assert([...r1Seeds].every(id => !r2Seeds.has(id)), "seed cohorts should be disjoint");
+  assert.equal(r1Doi.size, 115); assert.equal(r2Doi.size, 338);
   assert.equal(sharedDoi, 28); assert.equal(new Set([...r1Doi, ...r2Doi]).size, 425);
   assert.equal(r2Batches.length, 424); assert.equal(b1.length, 30); assert.equal(ordinalRows.length, 394);
   assert.equal(new Set(r2Batches.map(x => x.openalex_id)).size, 424);
@@ -181,12 +185,12 @@ function loadAll() {
 function main() {
   const raw = loadAll();
   const result = analyze(raw);
-  const mutated = JSON.parse(raw.r2Crosswalk);
+  const r1Works = new Set(csv(raw.r1Pairs).map(x => x.citing_openalex_id));
+  const r2Works = new Set(raw.r2Pairs.trim().split(/\r?\n/).map(JSON.parse).map(x => x.citing_work.openalex_id));
   const rows = csv(raw.r2Crosswalk);
   rows[0].citing_openalex_id = "W-FAKE";
-  const validIds = new Set([...csv(raw.r1Pairs).map(x => x.citing_openalex_id), ...JSON.parse(raw.r2Pairs.trim().split(/\r?\n/)[0]).citing_work.openalex_id]);
-  assert(!validIds.has("W-FAKE"), "negativo: ID ajeno debe rechazarse");
+  assert.throws(() => requireCrosswalkMember(rows[0].citing_openalex_id, r1Works, r2Works), /crosswalk ID absent/);
   console.log(JSON.stringify(result, null, 2));
-  console.log("Negativo aprobado: ID ajeno al crosswalk no pertenece al universo R1/R2.");
+  console.log("Negativo aprobado: el validador rechaza el ID de crosswalk ajeno a los universos R1 y R2.");
 }
 main();
