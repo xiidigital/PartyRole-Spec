@@ -88,6 +88,27 @@ def expect_rejection(label: str, action) -> None:
     raise AssertionError(f"La mutación no fue rechazada: {label}")
 
 
+def validate_r1_pair_structure(
+    rows: list[dict[str, str]],
+) -> dict[str, set[str]]:
+    seeds_by_citing: dict[str, set[str]] = defaultdict(set)
+    directed_pairs = set()
+    for row in rows:
+        seed = row["seed_openalex_id"].strip()
+        citing = row["citing_openalex_id"].strip()
+        pair = (seed, citing)
+        require(pair not in directed_pairs, "R1 contiene un par semilla→citante duplicado")
+        directed_pairs.add(pair)
+        seeds_by_citing[citing].add(seed)
+    shared = {citing: seeds for citing, seeds in seeds_by_citing.items() if len(seeds) > 1}
+    expected = {
+        citing: {"W2099405401", "W2121939662"}
+        for citing in ("W1522799395", "W1796076224", "W2276825710", "W2998269553")
+    }
+    require(shared == expected, "Destinos de R1 compartidos entre semillas no concilian")
+    return shared
+
+
 def main() -> None:
     raw = {}
     for name, (commit, path, blob) in SOURCES.items():
@@ -250,6 +271,7 @@ def main() -> None:
 
     validate_crosswalk(crosswalk)
     validate_seed_links(r1_pairs)
+    shared_r1 = validate_r1_pair_structure(r1_pairs)
 
     mutated_crosswalk = [dict(row) for row in crosswalk]
     mutated_crosswalk[0]["citing_openalex_id"] = "W_MUTATION_NOT_IN_SOURCES"
@@ -258,6 +280,26 @@ def main() -> None:
     mutated_pairs = [dict(row) for row in r1_pairs]
     mutated_pairs[0]["seed_openalex_id"] = "W_MUTATION_NOT_IN_VERIFIED_SEEDS"
     expect_rejection("enlace semilla→citante alterado en memoria", lambda: validate_seed_links(mutated_pairs))
+
+    duplicated_pairs = [dict(row) for row in r1_pairs]
+    target = next(
+        row for row in duplicated_pairs
+        if row["citing_openalex_id"].strip() == "W1796076224"
+        and row["seed_openalex_id"].strip() == "W2099405401"
+    )
+    target["seed_openalex_id"] = "W2121939662"
+    require(len(duplicated_pairs) == 167, "El negativo no conserva las 167 filas")
+    require(Counter(row["citing_openalex_id"].strip() for row in duplicated_pairs) == r1_pair_counts,
+            "El negativo altera los destinos o su multiplicidad")
+    require({row["seed_openalex_id"].strip() for row in duplicated_pairs} == seed_ids,
+            "El negativo no conserva las cuatro semillas")
+    validate_seed_links(duplicated_pairs)
+    expect_rejection(
+        "par semilla→citante duplicado con agregados intactos",
+        lambda: validate_r1_pair_structure(duplicated_pairs),
+    )
+    for citing, seeds in sorted(shared_r1.items()):
+        print(f"R1, destino compartido {citing}: {', '.join(sorted(seeds))}")
 
     print("R1: pares=167; IDs=163; DOI no vacíos distintos=115")
     print("R2: pares=467; IDs=467; DOI no vacíos distintos=338")
