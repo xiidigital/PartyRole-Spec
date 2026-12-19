@@ -63,7 +63,7 @@ Desde un clon con refs disponibles:
     git fetch origin refs/pull/184/head:refs/remotes/origin/pr-184
     node registro-investigacion/replicacion/fase-1-roles/control-rondas-cites-por-semilla-20261219/verificar_rondas.js
 
-El script usa Node estándar y git show de refs fijados; no consulta proveedores ni escribe archivos. En esta tarea se leyeron blobs GitHub y se reprodujo el comparador en memoria dos veces: JSON de 1.801 bytes idéntico; control negativo que cambia un ID del crosswalk por uno ajeno, rechazado. **No se ejecutó el lanzador Node en un checkout.**
+El script usa Node estándar y git show de refs fijados; no consulta proveedores ni escribe archivos. En esta tarea se ejecutó dos veces el código exacto del verificador en V8, abastecido con los contenidos y SHA de blobs devueltos por GitHub mediante un lector Git simulado; ambas salidas tuvieron 1.329 caracteres idénticos. Se rechazaron dos negativos: ID ajeno al universo de ambos inventarios y seed ID permutado respecto al manifiesto R2. Esto comprueba la lógica con los blobs fijados, no el comando git real ni Node en un checkout.
 
 ```mermaid
 flowchart LR
