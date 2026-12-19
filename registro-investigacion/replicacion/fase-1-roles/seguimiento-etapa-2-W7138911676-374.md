@@ -28,7 +28,7 @@ flowchart LR
 
 La flecha de salida indica el límite de la relación, no que toda relación deba tener ya registrada su terminación. El diagrama representa el modelo conceptual de §8.6; no es evidencia de una asignación concreta ni de una facultad jurídica.
 
-## Referencias salientes de §8.6: cotejo dirigido
+## Referencias salientes de §8.6
 
 Cotejé las llamadas del [texto editorial, §8.6](https://link.springer.com/chapter/10.1007/978-981-96-5290-7_8#Sec6) con la [bibliografía del mismo capítulo](https://link.springer.com/chapter/10.1007/978-981-96-5290-7_8#Bib1). Dirección: **SRC-0182 → obra citada**. Fecha de cotejo: 2026-12-18, Ciudad de México.
 
@@ -39,4 +39,13 @@ Cotejé las llamadas del [texto editorial, §8.6](https://link.springer.com/chap
 | Allen (1983) · DOI [10.1145/182.358434](https://doi.org/10.1145/182.358434) | Def. 8.1: antecedente de relaciones entre intervalos. No es una cita que atribuya el modelo de roles de la def. 8.2. |
 | Castelfranchi (1998) · DOI [10.1016/S0004-3702(98)00056-3](https://doi.org/10.1016/S0004-3702(98)00056-3) | Párrafo posterior a def. 8.2: antecedente para responsabilidades normativas. No se atribuye a esta llamada la regla de cualificación o sus eventos. |
 
-Son cuatro pares verificados para este corte dirigido, no la totalidad de §8.6 ni del capítulo. No leí de nuevo ni incluí las obras citadas. En los párrafos que introducen `Qᵣ(a)`, `enact` y `deact` no hay llamada directa a una obra; no imputo ese constructo a un antecedente por proximidad. No consulté citas entrantes ni declaré saturación.
+| Schank y Abelson (1977) · *Scripts, plans, goals and understanding* | Encuadre de situaciones sociales, primer párrafo; sin DOI en la bibliografía del capítulo. |
+| Goffman (1981) · *Forms of talk* | Metáfora escénica, primer párrafo; sin DOI en esa bibliografía. |
+| Wooldridge (2009) · *An introduction to multiagent systems*, 2.ª ed. | Contexto de sistemas multiagente, primer párrafo; conservar la edición citada. |
+| McBurney y Parsons (2002) · DOI [10.1023/A:1015586128739](https://doi.org/10.1023/A:1015586128739) | Contexto multiagente, primer párrafo. El capítulo cita también otra obra de los mismos autores de 2009 fuera de §8.6; no se fusionan. |
+| Bresciani et al. (2004) · DOI [10.1023/B:AGNT.0000018806.20944.ef](https://doi.org/10.1023/B:AGNT.0000018806.20944.ef) | TROPOS como ejemplo de enfoque de especificación de sistemas multiagente, segundo párrafo. |
+| Partsakoulakis y Vouros (2004) · *Roles in MAS*, pp. 133–154 | Estructura de agentes, grupos, roles, relaciones y entorno, tercer párrafo; sin DOI en esa bibliografía. |
+| Austin (1962) · *How to do things with words* | Ejemplo ilustrativo de efecto institucional en el párrafo sobre poderes; no es una afirmación jurídica de este registro. |
+| Malone y Crowston (1994) · DOI [10.1145/174666.174668](https://doi.org/10.1145/174666.174668) | Dependencias y coordinación, penúltimo párrafo. |
+
+Son **13 llamadas correspondientes a 12 pares salientes** de §8.6; no es el recuento de todo el capítulo. Se conserva título, edición o DOI según lo que cita el capítulo; no se heredan lecturas de obras parecidas. No leí de nuevo ni incluí las obras citadas. En los párrafos que introducen `Qᵣ(a)`, `enact` y `deact` no hay llamada directa a una obra; no imputo ese constructo a un antecedente por proximidad. No consulté citas entrantes ni declaré saturación.
