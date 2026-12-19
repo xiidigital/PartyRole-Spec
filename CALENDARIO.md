@@ -52,6 +52,8 @@ Esta adenda no reemplaza el corte anterior. Las fechas reales vienen de `created
 
 Verifiqué el 19 de diciembre que los cuatro PR ya estaban agregados en Track. Las columnas **Apertura real** y **Cierre o merge real** quedaron guardadas en ambos casos con el 17 de diciembre para #173 y #180 y el 18 de diciembre para #181 y #183, en fechas de Ciudad de México. Track guarda el día; esta cronología conserva la hora y el evento de origen. [Conciliación en OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5#issuecomment-7866907271).
 
+**Evento posterior, PR-03.** [#239](https://github.com/xiidigital/PartyRole-Spec/pull/239) abrió como borrador el **2026-12-19 a las 07:42:50** en Ciudad de México (`2026-12-19T13:42:50Z`, `created_at`). Está en [Cronología real de Track](https://github.com/orgs/xiidigital/projects/1/views/7) con **Apertura real** del 19 de diciembre, comprobada tras recargar. No se registró **Cierre o merge real** porque sigue abierto, ni se le asignó aquí una iteración. El evento no forma parte del corte de cuatro fusiones de arriba.
+
 ```mermaid
 flowchart LR
   Plan[Calendario e hitos] --> Ruta[Hoja de ruta de Track] --> Revision[Revisión prevista]
