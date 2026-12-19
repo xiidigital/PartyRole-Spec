@@ -4,7 +4,7 @@ Paquete aislado para reproducir los denominadores comentados en [#131, comentari
 
 ## Alcance y unidades
 
-- Un par dirigido es una arista semilla → obra citante; una obra se cuenta por ID OpenAlex distinto.
+- Un par dirigido documenta una obra que cita a una semilla. Aquí la relación se escribe semilla → citante como orden de recorrido, no como dirección de la cita. Se cuentan IDs OpenAlex distintos, no obras bibliográficamente adjudicadas.
 - R1 usa la primera página de cuatro semillas del piloto. R2 parte de tres semillas originales de #3; sus 467 pares provienen de SRC-0001 (459) y SRC-0003 (8), mientras SRC-0002 produjo 0.
 - En R2, B1 (30 prioridades) y B2–B8 (ordinales 1–394) suman 424 filas de cribado. El crosswalk separa otras 43 obras ya presentes en R1; esas 43 conservan su par de R2, pero no se vuelven a contar como filas nuevas del cribado.
 - Los conteos de DOI usan solo valores no vacíos, recortados, en minúsculas y sin prefijo http(s)://doi.org/. DOI no sustituye el denominador por ID.
@@ -24,7 +24,7 @@ El verificador ejecuta git show sobre estos commits inmutables y rechaza cualqui
 | R2 manifiesto | 465404299015010c2c24b6c63ab327fb311614a5 | f493dcbf3acab964097aa2d16c6150d5a24c4ef6 |
 | R2 screening batches 01–08 | 465404299015010c2c24b6c63ab327fb311614a5 | fijados individualmente por el script |
 
-Los seis archivos de screening completan la comprobación de B1+ordinales: no se copian al paquete. El manifiesto se lee solo para validar número de semillas, páginas, conteos y banderas de integridad; el verificador no imprime campos opacos.
+Los ocho archivos de cribado completan la comprobación de B1+ordinales: no se copian al paquete. El manifiesto se lee solo para validar número de semillas, páginas, conteos y banderas de integridad; el verificador no imprime campos opacos.
 
 ## Reproducción desde un clon
 
@@ -35,16 +35,19 @@ Desde la raíz del repositorio, asegúrate de tener disponible el head de #184 y
 
 El programa lee blobs con git show y hace las mutaciones negativas solo en memoria. No escribe artefactos ni modifica ramas.
 
-## Salida esperada — no es una traza Python
+## Traza observada
 
-Las cifras siguientes se cotejaron por lectura y cálculo en memoria de los blobs fijados para preparar este control. El lanzador Python no se ejecutó durante esta tarea; por tanto, este bloque no representa una salida observada del programa.
+Dos corridas con Python 3.12.16 desde un repositorio limpio, con los commits de entrada fijados, produjeron exactamente los mismos bytes de salida. SHA-256 de la salida: `0ac98d8c772efee5eb90972365052d059159fb31318cdac1f8578dbd0c162e75`. SHA-256 del script ejecutado: `d8fff4cbb5f4d4eba2187db857232102d2924feb9400e7a5d24454b024ac5c5c`.
 
+El [primer head del PR](https://github.com/xiidigital/PartyRole-Spec/commit/576a85fdf371404f836f54ac2ba34a60150a6ce1) falló al comparar las filas R2 con el manifiesto: SRC-0002 tenía cero citas y no aparecía en el contador de pares. El [ajuste](https://github.com/xiidigital/PartyRole-Spec/commit/1374311df203da6d00da5057ef5e5748aa1c2ee3) inicia cada semilla en cero sin descartar fuentes inesperadas. También comprueba que ninguna de las 30 filas de B1 tenga decisión formal de inclusión. Los datos fuente no cambiaron.
+
+    Mutación rechazada: ID del crosswalk reemplazado en memoria
+    Mutación rechazada: enlace semilla→citante alterado en memoria
     R1: pares=167; IDs=163; DOI no vacíos distintos=115
     R2: pares=467; IDs=467; DOI no vacíos distintos=338
     Crosswalk: IDs comunes=43; DOI comunes=28; ID+DOI exactos=28; solo ID=15 (DOI ausente en ambos); DOI-only=0
     R2 cribado: B1=30; ordinales=394; filas=424; B2-B8 P=391; E1=3; inclusiones formales=0
     Unión: pares dirigidos=634; IDs distintos=587; DOI no vacíos distintos=425
-    Mutaciones: ID del crosswalk rechazada; enlace semilla→citante rechazado
 
 ## Separación de R2
 
