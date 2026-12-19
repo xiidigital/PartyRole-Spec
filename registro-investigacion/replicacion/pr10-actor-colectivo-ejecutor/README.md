@@ -42,7 +42,26 @@ Desde esta carpeta, con Python estándar y sin dependencias:
 python3 verificar.py casos.json
 ```
 
-El verificador contiene aserciones positivas y negativas. En esta entrega no se ejecutó Python: la sesión previa reportó ENOSPC y no repetí terminal. Por tanto, no hay trazas de ejecución ni archivos de salida observada. Las aserciones y los resultados esperados se distinguen del resultado ejecutado; el siguiente paso de revisión es correr el comando en un entorno habilitado y confirmar que la mutación negativa de contexto falla como se espera.
+## Traza observada y mutaciones
+
+El 18 de diciembre de 2026 (Ciudad de México), ejecuté dos veces el verificador publicado en el [head de insumos](https://github.com/xiidigital/PartyRole-Spec/commit/e726f213473e967119bff4ebb4c57f97fd67a139) desde una copia limpia, con Python 3.12.16 y una semilla de hash diferente en la segunda corrida. Hubo **4/4 controles aprobados**, salidas idénticas byte por byte y equivalencia con el JSON de expectativa. La [salida observada](salida-observada.json) se conserva aparte del archivo de expectativa original.
+
+| Archivo | SHA-256 |
+| --- | --- |
+| `casos.json` | `4c7079154e24ec2f742a8b75c0c95891d986ea67aedadd39aa68ad136a87246b` |
+| `verificar.py` | `79ad1c3a7050108db1ded7d1a2423229062197e72bae1ff07f36b283f04927b3` |
+| `salida-observada.json` | `dcd491b9618a20cf68c0e095fb12fa0874e5e26bbfbce0c6c56c63a15c8b429f` |
+
+En cuatro copias temporales separadas cambié un solo campo por vez y ejecuté `python3 verificar.py <copia>`. En cada mutación preservé las expectativas originales y el programa devolvió código 1 con `AssertionError: Control fallido:` en el control indicado.
+
+| Evento | Único cambio | Control que rechazó |
+| --- | --- | --- |
+| `EVT-CONTEXT-NEGATIVE` | `context = "PROJECT-ALPHA"` (ahora sí coincide con la asignación) | `N1-context-mismatch-rejects-assignment-link` |
+| `EVT-EXPLICIT` | `occurred_at = "2027-01-01"` (exactamente al extremo excluido) | `C3-explicit-event-link-identifies-executor` |
+| `EVT-EXPLICIT` | `assignment_ref = "ASG-AJENA"` | `C3-explicit-event-link-identifies-executor` |
+| `EVT-EXPLICIT` | `executed_by = null` | `C3-explicit-event-link-identifies-executor` |
+
+Este control prueba el comportamiento de los datos sintéticos y el código especificados, no la autoridad o la identidad de una persona real.
 
 ## Límite de lectura
 
