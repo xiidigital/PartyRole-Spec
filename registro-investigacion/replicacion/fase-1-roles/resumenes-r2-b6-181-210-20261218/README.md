@@ -18,16 +18,20 @@ Se cotejó el resumen editorial de la obra 193; la ficha editorial de la 206 sol
 
 ## Ejecución y trazas
 
-`run-1.json` y `run-2.json` se preservan byte por byte como trazas históricas de la versión anterior del verificador. No acreditan los controles nuevos. El verificador actualizado ahora incluye dos negativos: rechazar la omisión de una clave B5 y rechazar la permuta de los enlaces 126/146 aun conservando el número de vínculos. No se ejecutó el verificador actualizado en este cambio debido al bloqueo previo por falta de espacio; no se afirma que esos negativos hayan corrido.
+`run-1.json` y `run-2.json` se preservan byte por byte como trazas históricas de la versión anterior del verificador. No acreditan los controles nuevos. El verificador incluye tres negativos: omitir una clave B5, permutar los enlaces de 126/146 conservando el número de vínculos y permutar las filas de SC-126/SC-146 en `source-controls.json` dejando los enlaces intactos. Para el head anterior `eb091317ea2283f76ba67c6bf2012d358c130c77`, el usuario reportó dos corridas con Python 3.12.16, 12/12 huellas correctas y SHA-256 de salida `510fa3a89d0a6cd3305f32b1ffeb43a4a10c530dd94a285f8ae6931815178285`; esas corridas preceden al negativo nuevo. En este turno no pude ejecutar el verificador: el lanzador falló antes de iniciarlo con `ENOSPC` al crear el directorio marcador de sandbox. No generé trazas para el cambio actual ni usé otra vía. `run-1.json` y `run-2.json` quedan intactos como trazas históricas. Al recuperar espacio, ejecutar dos veces y guardar ambas salidas como nuevos archivos, sin sobrescribir las trazas históricas.
 
 ## Reproducir
 
 Desde el directorio de este paquete en un clon:
 
 ```sh
-python3 verify_package.py
+python3 verify_package.py > run-3.json
+python3 verify_package.py > run-4.json
+cmp run-3.json run-4.json
 sha256sum -c SHA256SUMS
 ```
+
+Los archivos `run-3.json` y `run-4.json` son salidas previstas, aún no creadas para este head; al generarlos deben añadirse también a `SHA256SUMS`.
 
 El verificador coteja el intervalo B6, las decisiones conservadas, las 180 claves históricas más las 30 claves B5, la comparación exacta de ID/DOI y los cuatro vínculos de control. No consulta índices ni sustituye lectura o selección metodológica.
 

@@ -33,6 +33,11 @@ EXPECTED_PACKAGE_KEY_REFS = {
     178: ("b5-prior-keys.jsonl", 28),
 }
 EXPECTED_CONTROL_IDS = ["SC-150-178-MODELSOC", "SC-146-WERNER-SEAA", "SC-126-JENSEN-STEIMANN-EDGE"]
+EXPECTED_CONTROL_ROWS = {
+    "SC-150-178-MODELSOC": [150, 178],
+    "SC-146-WERNER-SEAA": [146],
+    "SC-126-JENSEN-STEIMANN-EDGE": [126],
+}
 
 def lines(path):
     return [json.loads(s) for s in (ROOT / path).read_text(encoding="utf-8").splitlines() if s.strip()]
@@ -103,6 +108,13 @@ def validate(prior, b5, current, records, controls, links):
     require(not dois & prior_dois, "DOI normalizado B6 cruza las 210 claves previas")
 
     require([x["id"] for x in controls["controls"]] == EXPECTED_CONTROL_IDS, "controles o su orden cambiaron")
+    declared_rows = {x["id"]: sorted(int(n) for n in x["rows"]) for x in controls["controls"]}
+    linked_rows = {}
+    for link in links:
+        linked_rows.setdefault(link["control_id"], []).append(int(link["ordinal"]))
+    linked_rows = {control_id: sorted(ordinals) for control_id, ordinals in linked_rows.items()}
+    require(declared_rows == EXPECTED_CONTROL_ROWS, "filas declaradas por control de fuente no coinciden")
+    require(declared_rows == linked_rows, "filas de source-controls.json no coinciden con los vínculos por ordinal")
     require(len(links) == 4, "se requieren cuatro vínculos: 126, 146, 150 y 178")
     require([int(x["ordinal"]) for x in links] == [126, 146, 150, 178], "ordinales de los vínculos no coinciden")
     for link in links:
@@ -139,7 +151,7 @@ def validate(prior, b5, current, records, controls, links):
         "duplicate_openalex_ids": 0, "duplicate_normalized_dois": 0,
         "content_review_levels": {"publisher_abstract": 1, "institutional_abstract": 1, "publisher_metadata_only": 1, "title_metadata_only": 27},
         "source_controls": 3, "source_control_links": 4, "source_control_ordinals": [126, 146, 150, 178],
-        "negative_mutations": {"omit_one_B5_key": "rejected", "swap_126_146_control_associations": "rejected"},
+        "negative_mutations": {"omit_one_B5_key": "rejected", "swap_126_146_control_associations": "rejected", "swap_126_146_source_control_rows": "rejected"},
         "exhaustiveness_or_saturation_claimed": False
     }
 
@@ -165,6 +177,11 @@ def main():
     i146 = next(i for i, x in enumerate(swapped) if int(x["ordinal"]) == 146)
     swapped[i126]["control_id"], swapped[i146]["control_id"] = swapped[i146]["control_id"], swapped[i126]["control_id"]
     expect_rejected("swap_126_146_control_associations", {"prior": prior, "b5": b5, "current": current, "records": records, "controls": controls, "links": swapped})
+    swapped_rows = json.loads(json.dumps(controls))
+    by_control = {item["id"]: item for item in swapped_rows["controls"]}
+    by_control["SC-126-JENSEN-STEIMANN-EDGE"]["rows"], by_control["SC-146-WERNER-SEAA"]["rows"] = (
+        by_control["SC-146-WERNER-SEAA"]["rows"], by_control["SC-126-JENSEN-STEIMANN-EDGE"]["rows"])
+    expect_rejected("swap_126_146_source_control_rows", {"prior": prior, "b5": b5, "current": current, "records": records, "controls": swapped_rows, "links": links})
     sys.stdout.write(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
 
 if __name__ == "__main__":

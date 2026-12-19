@@ -163,9 +163,26 @@
     }
   ],
   "execution": {
-    "updated_verifier_executed": false,
-    "reason": "No se reintentó la ejecución local después del bloqueo previo por falta de espacio.",
-    "traces": "run-1.json y run-2.json se preservan byte por byte como trazas históricas del verificador previo; no acreditan las mutaciones añadidas."
+    "prior_revision_report": {
+      "head": "eb091317ea2283f76ba67c6bf2012d358c130c77",
+      "python_version": "3.12.16",
+      "runs": 2,
+      "package_hashes_passed": 12,
+      "package_hashes_total": 12,
+      "output_sha256": "510fa3a89d0a6cd3305f32b1ffeb43a4a10c530dd94a285f8ae6931815178285",
+      "negative_mutations": [
+        "omit_one_B5_key",
+        "swap_126_146_control_associations"
+      ],
+      "provenance": "reported_by_user_instruction; precedes the source-controls rows mutation in this revision"
+    },
+    "current_revision": {
+      "updated_verifier_executed": false,
+      "new_negative": "swap rows for SC-126 and SC-146 in source-controls.json while control-links.json stays unchanged",
+      "reason": "exec_command failed before launch: ENOSPC while creating sandbox marker directory; no alternate execution path was used",
+      "new_trace_files_created": []
+    },
+    "trace_policy": "run-1.json and run-2.json remain unchanged as historical traces. After storage is available, run the updated verifier twice and add new output trace files without overwriting them."
   },
   "prior_keys_source_blob": "88c4a696146785a9e2bc64404e415cd576334fda",
   "prior_keys_package_blob": "0dcd030ab42ab76ac2e90b02155c093f2a6a7895"
