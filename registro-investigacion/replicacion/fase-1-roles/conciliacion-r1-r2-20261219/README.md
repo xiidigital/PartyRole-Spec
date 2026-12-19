@@ -35,7 +35,7 @@ Desde la raíz del repositorio, asegúrate de tener disponible el head de #184 y
 
 El programa lee blobs con git show y hace las mutaciones negativas solo en memoria. No escribe artefactos ni modifica ramas.
 
-## Traza observada
+## Traza observada del corte anterior
 
 Dos corridas con Python 3.12.16 desde un repositorio limpio, con los commits de entrada fijados, produjeron exactamente los mismos bytes de salida. SHA-256 de la salida: `0ac98d8c772efee5eb90972365052d059159fb31318cdac1f8578dbd0c162e75`. SHA-256 del script ejecutado: `d8fff4cbb5f4d4eba2187db857232102d2924feb9400e7a5d24454b024ac5c5c`.
 
@@ -63,6 +63,21 @@ El crosswalk clasifica 28 filas como ID+DOI exactos y 15 como ID exacto con DOI 
 ## Controles negativos
 
 El programa altera copias en memoria: sustituye un ID del crosswalk por un valor sintético ajeno a las fuentes y luego sustituye el ID de semilla en un par R1. Debe rechazar ambos casos mediante condiciones explícitas de pertenencia al cruce y al conjunto de semillas verificadas. No modifica los datos originales.
+
+## Control adicional: par dirigido duplicado con los mismos agregados
+
+Sobre el [verificador corregido](https://github.com/xiidigital/PartyRole-Spec/commit/ec633e9376671d086ffd349075a9a233fb2f58bf) ejecuté nuevamente el comando anterior dos veces con Python 3.12.16 y las mismas entradas Git. Las salidas coincidieron byte por byte; SHA-256 `de3c40c67abc5c35471b87035fe88140507bb494360646062dd891ccdf3ccd0a`. SHA-256 del script `2b3bf89db0446eb4d1908f17b1116c76ab5c3aacd73d8f409254f74783977d47`. La traza anterior se conserva como histórica.
+
+El nuevo control exige que cada par (semilla, citante) sea único. Los destinos `W1522799395`, `W1796076224`, `W2276825710` y `W2998269553` están ligados cada uno a `W2099405401` y `W2121939662`. En la copia en memoria se cambia solo la semilla de la fila citante `W1796076224`, de `W2099405401` a `W2121939662`. Conserva las 167 filas, el conjunto de cuatro semillas y la multiplicidad exacta de los 163 citantes. Las entradas versionadas no se editan. En un ensayo comparativo inyecté la misma fila mutada **después** de leer y comprobar el blob fijado: el verificador anterior aceptó los agregados; el corregido rechazó la entrada por un par duplicado.
+
+    Mutación rechazada: par semilla→citante duplicado con agregados intactos
+    R1, destino compartido W1522799395: W2099405401, W2121939662
+    R1, destino compartido W1796076224: W2099405401, W2121939662
+    R1, destino compartido W2276825710: W2099405401, W2121939662
+    R1, destino compartido W2998269553: W2099405401, W2121939662
+    Unión: pares dirigidos=634; IDs distintos=587; DOI no vacíos distintos=425
+
+Este control no altera denominadores, reglas de selección ni el cierre de la ronda. Véase el [hallazgo de revisión](https://github.com/xiidigital/PartyRole-Spec/pull/215#issuecomment-7867587648) y su [reclamo](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7867630140).
 
 ## Diagrama de unidades
 
