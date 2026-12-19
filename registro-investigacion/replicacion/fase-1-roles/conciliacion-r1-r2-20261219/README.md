@@ -1,6 +1,6 @@
 # Conciliación reproducible del rastreo entrante R1/R2
 
-Paquete aislado para reproducir los denominadores comentados en [#131, comentario 7860776593](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7860776593). Reutiliza los artefactos fijados de [R1 integrado](https://github.com/xiidigital/PartyRole-Spec/tree/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218) y [R2 en el borrador #184](https://github.com/xiidigital/PartyRole-Spec/tree/465404299015010c2c24b6c63ab327fb311614a5/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218). No copia filas, consulta índices ni altera los paquetes fuente.
+Paquete aislado para reproducir los denominadores comentados en [#131, comentario 7860776593](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7860776593). Reutiliza los artefactos fijados de [R1 integrado](https://github.com/xiidigital/PartyRole-Spec/tree/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218) y [R2 integrado por #184 (insumo fijado)](https://github.com/xiidigital/PartyRole-Spec/tree/465404299015010c2c24b6c63ab327fb311614a5/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218). No copia filas, consulta índices ni altera los paquetes fuente.
 
 ## Alcance y unidades
 
@@ -8,7 +8,7 @@ Paquete aislado para reproducir los denominadores comentados en [#131, comentari
 - R1 usa la primera página de cuatro semillas del piloto. R2 parte de tres semillas originales de #3; sus 467 pares provienen de SRC-0001 (459) y SRC-0003 (8), mientras SRC-0002 produjo 0.
 - En R2, B1 (30 prioridades) y B2–B8 (ordinales 1–394) suman 424 filas de cribado. El crosswalk separa otras 43 obras ya presentes en R1; esas 43 conservan su par de R2, pero no se vuelven a contar como filas nuevas del cribado.
 - Los conteos de DOI usan solo valores no vacíos, recortados, en minúsculas y sin prefijo http(s)://doi.org/. DOI no sustituye el denominador por ID.
-- Esto no combina las 22 combinaciones consulta–proveedor ni las referencias salientes de #3. No constituye inclusión final, exhaustividad, saturación ni integración de #184.
+- Esto no combina las 22 combinaciones consulta–proveedor ni las referencias salientes de #3. No constituye inclusión final, exhaustividad, saturación ni cambia el estado de los issues.
 
 ## Fuentes fijadas
 
@@ -28,12 +28,15 @@ Los ocho archivos de cribado completan la comprobación de B1+ordinales: no se c
 
 ## Reproducción desde un clon
 
-Desde la raíz del repositorio, asegúrate de tener disponible el head de #184 y ejecuta el verificador con Python 3 estándar:
+Desde la raíz de una copia de `main` que incluya [la integración de #184](https://github.com/xiidigital/PartyRole-Spec/commit/ae8c44824aafbe6e9e3bb2115f5ee18156ec0059) y tenga disponibles los commits fijados, ejecuta el verificador con Python 3 estándar. No hace falta descargar la referencia del PR #184:
 
-    git fetch origin refs/pull/184/head:refs/remotes/origin/pr-184
     python3 registro-investigacion/replicacion/fase-1-roles/conciliacion-r1-r2-20261219/verificar_conciliacion.py
 
 El programa lee blobs con git show y hace las mutaciones negativas solo en memoria. No escribe artefactos ni modifica ramas.
+
+## Reproducción usando solo las entradas de `main`
+
+El 19 de diciembre de 2026 (Ciudad de México), en un repositorio Git nuevo descargué únicamente `refs/heads/main`, comprobé que los dos commits fijados eran ancestros de `origin/main` y ejecuté dos veces el verificador exacto de `9203c0d` con Python 3.12.16. Las dos salidas coincidieron, SHA-256 `de3c40c67abc5c35471b87035fe88140507bb494360646062dd891ccdf3ccd0a`. Se reprodujeron 634 pares dirigidos, 587 IDs OpenAlex distintos y 425 DOI normalizados distintos no vacíos y los tres controles negativos. El verificador conserva los objetos originales fijados: no se consultaron proveedores ni se alteraron los insumos. El resultado no acredita una ronda completa sin obras nuevas elegibles, inclusión o saturación.
 
 ## Traza observada del corte anterior
 
