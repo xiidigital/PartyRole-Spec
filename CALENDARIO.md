@@ -35,16 +35,18 @@ La [vista Cronología real](https://github.com/orgs/xiidigital/projects/1/views/
 
 <a id="cronologia-real-pr-12"></a>
 
-### PR-12: fusiones verificadas el 18 de diciembre de 2026
+### PR-12: aperturas y fusiones verificadas el 18 de diciembre de 2026
 
-Esta adenda no reemplaza el corte anterior. La fecha real viene de `merged_at` en GitHub; no es una revisión programada ni asigna una iteración. [Seguimiento PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Vista Cronología real de Track](https://github.com/orgs/xiidigital/projects/1/views/7).
+Esta adenda no reemplaza el corte anterior. Las fechas reales vienen de `created_at` y `merged_at` en GitHub; no son revisiones programadas ni asignan una iteración. [Seguimiento PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Vista Cronología real de Track](https://github.com/orgs/xiidigital/projects/1/views/7).
 
 | Evento | Ciudad de México | Instante UTC | Evidencia |
 | --- | --- | --- | --- |
+| Apertura de [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181) | 2026-12-18 00:04:31 | `2026-12-18T06:04:31Z` | Metadato `created_at` del PR |
 | Fusión de [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181), primer lote de citas entrantes | 2026-12-18 00:50:09 | `2026-12-18T06:50:09Z` | [Commit de fusión](https://github.com/xiidigital/PartyRole-Spec/commit/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c) |
+| Apertura de [#183](https://github.com/xiidigital/PartyRole-Spec/pull/183) | 2026-12-18 03:37:46 | `2026-12-18T09:37:46Z` | Metadato `created_at` del PR |
 | Fusión de [#183](https://github.com/xiidigital/PartyRole-Spec/pull/183), variantes de modelado conceptual | 2026-12-18 04:03:22 | `2026-12-18T10:03:22Z` | [Commit de fusión](https://github.com/xiidigital/PartyRole-Spec/commit/525fe2c770ea42ffb46386883edc3d9c81fa900b) |
 
-La tabla documenta las fusiones en el repositorio; no certifica que los dos PR estén cargados en la vista ni que sus campos de Track estén completos.
+Verifiqué el 19 de diciembre que ambos PR ya estaban agregados y en Done en Track. Las columnas **Apertura real** y **Cierre o merge real** quedaron guardadas con el 18 de diciembre para ambos, en fechas de Ciudad de México. Track guarda el día; esta cronología conserva la hora y el evento de origen. [Conciliación en OPS-01](https://github.com/xiidigital/PartyRole-Spec/issues/5#issuecomment-7866907271).
 
 ```mermaid
 flowchart LR
