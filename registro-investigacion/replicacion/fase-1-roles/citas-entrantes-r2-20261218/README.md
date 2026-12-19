@@ -22,7 +22,7 @@ En la versión previa, `A` se usó para 204 filas cuya duda era de pertinencia, 
 | B1, prioridades por título/metadatos | 30 | Subconjunto priorizado independiente; no se suma al cribado ordinal ni se presenta como decisión final. |
 | B2–B8, cribado ordinal consecutivo | 394 | Ordinales 1–394, disjuntos de las 43 coincidencias y de B1. |
 | R1 + R2, pares acumulados | 634 | 167 + 467; pares dirigidos, no obras. |
-| R1 + R2, obras únicas acumuladas | 587 | 163 + 467 − 43 IDs comunes. |
+| R1 + R2, IDs OpenAlex distintos de citantes | 587 | 163 + 467 − 43 IDs comunes; no adjudica equivalencias entre obras o ediciones. |
 
 En los 394 ordinales, el conteo de etapa 1 es **P=391, A=0, E1=3, D=0**. Son etiquetas iniciales por título/metadatos. Todas las filas tienen `formal_inclusion = not decided`. Los ordinales 60, 310 y 379 permanecen P: título/metadatos dejan abierta una duda sobre el sentido técnico de “role” o posibles roles de participantes en arquitecturas RSS/pub-sub; no se revisaron sus resúmenes. Los ordinales 150/178 también permanecen P: comparten título/autores/año, pero su equivalencia de versión todavía no está cotejada; no se fusionan procedencias ni se transfiere evidencia. Los otros tres E1 (93, 256 y 369) tienen objetos claramente distintos por el título; para el ordinal 93, la ficha editorial confirma bases de datos biológicas de artrópodos. No se afirma lectura integral de los cinco textos restantes. B1 mantiene su propio campo y estado; no se mezcla con esas cifras. La coincidencia de una obra entre tandas no borra la relación semilla→obra ni hereda automáticamente decisiones anteriores.
 
