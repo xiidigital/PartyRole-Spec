@@ -16,3 +16,14 @@ Registro aditivo de seguimiento de etapa 2 dentro de la fase 1. Recoge la decisi
 | Pendiente | Incorporar esta decisión a la consolidación de etapa 2 y conciliar las referencias salientes y el rastreo entrante conforme al corte E-05. No iniciar consultas nuevas ni inferir inclusión por esta ficha. |
 
 El significado de P como paso a la siguiente etapa, el registro separado de `motivo_etapa2` y la preservación de la acción pendiente siguen el [protocolo versionado en main](../../../01-protocolo-investigacion/protocolo-investigacion.md#L91-L100). La decisión y sus localizadores de texto corresponden al comentario de #200 enlazado arriba; el archivo es una ficha de seguimiento y no altera los CSV históricos.
+
+## Mecanismo formal y límite
+
+```mermaid
+flowchart LR
+  Q["Qᵣ(a): condición de cualificación"] -->|"precondición necesaria, no suficiente"| E["enact(a,r,t): evento de entrada"]
+  E --> P["a :ₜ r: relación agente–rol en el tiempo"]
+  P --> S["deact(a,r,t): evento de salida"]
+```
+
+La flecha de salida indica el límite de la relación, no que toda relación deba tener ya registrada su terminación. El diagrama representa el modelo conceptual de §8.6; no es evidencia de una asignación concreta ni de una facultad jurídica.
