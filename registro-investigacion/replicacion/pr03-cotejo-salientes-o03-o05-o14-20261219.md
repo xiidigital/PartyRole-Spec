@@ -60,3 +60,14 @@ Estas dos lecturas no son nuevas obras: O03 y O14 ya constaban en las 14 del inv
 Cotejo del 19 de diciembre de 2026 (Ciudad de México), posterior a la lectura anterior. La [referencia 62 de Toyoshima (2021)](https://sage.cnpereading.com/doi/10.3233/AO-210244) atribuye a N. Guarino el mismo título y los mismos datos de revista, volumen, número y páginas: *Cosmos + Taxis* **4(4), 10–18**, pero consigna **2016**. El [fascículo oficial](https://cosmosandtaxis.org/wp-content/uploads/2017/06/ct_vol4_iss4.pdf) y el [CV de Guarino publicado por ISTC-CNR](https://www.istc.cnr.it/sites/default/files/curricula/guarinoenglishcv_0.pdf#page=6) coinciden en esos datos y consignan **2017**.
 
 La coincidencia de autor, título y ubicación editorial permite identificar el artículo citado en el fascículo de **2017**. Conservo **2016** como año de la referencia, no como una edición distinta comprobada. No se verificó una difusión previa en 2016 ni qué copia consultó Toyoshima. Esta adenda no cambia el pasaje leído, no aumenta el número de obras del corte histórico #207 y no resuelve el cierre de citas ni la selección.
+
+### Huellas de las copias consultables · 19 de diciembre de 2026
+
+Estas huellas identifican los archivos servidos por las URL en la comprobación de esta fecha. No se afirma que coincidan byte por byte con la primera lectura ni con la copia que usó el texto citante. Las dos copias se usaron solo para cotejar identidad y paginación; no se incorporan al repositorio.
+
+| Obra | Archivo comprobado y derechos | Páginas PDF · bytes · SHA-256 |
+| --- | --- | --- |
+| O03 · Borgo et al. (2014), DOI 10.3233/AO-140137 | [Copia alojada en Ritsumeikan](https://www.ritsumei.ac.jp/~y-kita/pub/documents/EuJ-Artifact-JAO2014.pdf), pp. 217–235; aviso de IOS Press y autores con derechos reservados. No se afirma identidad binaria con la copia servida por SAGE. | 19 · 324 173 · `26465b32248022f41204c7910952e6616050e81bd48afdef783e044a9bfc4c60` |
+| O14 · Guarino, edición publicada 2017 | [PDF de *Cosmos + Taxis*](https://cosmosandtaxis.org/wp-content/uploads/2017/06/guarino_vol4_iss4.pdf), pp. 10–18; no pude verificar permiso de redistribución para esta edición. Se conserva 2016 como año de la referencia citante. | 9 · 138 261 · `730825e4544dd076418095948a4758412e32d422328c2b3ec3899e76d1eff023` |
+
+Cuando la URL permita el acceso, recuperar una copia temporal y comprobarla con `pdfinfo` y `sha256sum`. Si la huella difiere, no se trata como reproducción exacta de la descarga de esta fecha. Las huellas sirven para verificar identidad de archivo, no sustituyen la lectura ni conceden permiso de difusión.
