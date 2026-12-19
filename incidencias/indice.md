@@ -65,3 +65,8 @@ flowchart LR
 ## Adenda de seguimiento PR-12 · PR #183
 
 El [avance de las dos variantes de modelado conceptual](https://github.com/xiidigital/PartyRole-Spec/pull/183) está vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y reclamado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594). Son 600 filas de proveedor y 37 apariciones marcadas `PERTINENTE_TITULO`, no obras únicas. Las 18 claves resultantes son valores de agrupación, no identidad bibliográfica confirmada. No hay inclusión final ni cambio de protocolo.
+
+
+## Adenda de seguimiento PR-12 · control de rondas cites por semilla (2026-12-19)
+
+[PR-12 / #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [reclamo #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863333020) · [PR de control](https://github.com/xiidigital/PartyRole-Spec/pull/XXX) · [análisis y reproducción](../registro-investigacion/replicacion/fase-1-roles/control-rondas-cites-por-semilla-20261219/README.md). El cotejo de blobs fija R1 y R2 como capturas de citas entrantes con cohortes distintas, no como rondas completas sucesivas. Se comprueba el resultado por semilla y se define el test de elegibilidad/ronda pendiente; no cambia E-05, etiquetas históricas ni inclusión final.
