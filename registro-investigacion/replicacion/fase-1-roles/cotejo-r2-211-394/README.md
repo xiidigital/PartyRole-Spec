@@ -37,6 +37,27 @@ cmp /tmp/cotejo-r2-211-394.txt "$p/traza-esperada.txt"
 
 La [traza esperada](traza-esperada.txt) corresponde al control estructural de las entradas fijadas. Además de las comprobaciones en memoria, ejecuté Python 3.12.16 dos veces en un repositorio temporal en nube con el commit exacto de #184 y los tres archivos publicados de este paquete. Ambas salidas fueron idénticas y coincidieron con la traza (SHA-256 `1da4d03dfd39caa81b33f6a905086aab5e45295492973151da6da67cd5482732`). Al retirar la fila 278 de una copia del Markdown falló el control de cobertura. No se modificaron los artefactos del repositorio fuente ni se volvió a consultar un índice.
 
+## Cruce de claves con B1 y R2 1–210
+
+El cotejo entre las 240 claves previas (B1 y R2 1–210) y R2 211–394 está documentado en [#131, comentario 7858736465](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7858736465). Para reproducirlo sin copiar los CSV o JSONL, el nuevo [verificador de cruce](verificar_cruce_claves.py) lee los siete blobs fijados en GitHub, valida primero sus SHA Git y rangos, y luego compara ID OpenAlex exacto y DOI normalizado. Su control negativo sustituye simultáneamente ambas claves en una copia en memoria; no escribe archivos.
+
+Desde la raíz del checkout, con los commits fijados disponibles localmente:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles/cotejo-r2-211-394
+python3 "$p/verificar_cruce_claves.py"
+```
+
+Si falta alguno de los objetos Git fijados, puede traerse el historial de los PR fuente y después ejecutar el verificador:
+
+```sh
+git fetch --no-tags origin refs/pull/184/head
+git fetch --no-tags origin refs/pull/199/head
+python3 "$p/verificar_cruce_claves.py"
+```
+
+El script se detiene si falta un commit/blob o cambia un ordinal. No modifica decisiones, fuentes ni trazas. El resultado comparativo previo está registrado en #131; el lanzador nuevo no se ejecutó durante esta actualización por ENOSPC del entorno, así que no se añade una traza ni se afirma una corrida de este archivo.
+
 ## Continuación
 
 Cotejar primero E-CARGO (278), SocialRbSC (383), los contextos y poderes de 374, así como políticas y delegación (392/394). Los registros de 216/241 y 187/362 no se consolidan sin cotejo de versiones. El contraste documental del manual de Monterrey se mantiene fuera de esta recuperación.
