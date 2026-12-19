@@ -15,7 +15,7 @@ La navegación se registra en la fila PR-12 de STATUS y del índice, y aquí en 
 
 ## 2026-12-19 · PR-12 · conciliación de citas entrantes R1/R2
 
-Integré [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184) en [`ae8c448`](https://github.com/xiidigital/PartyRole-Spec/commit/ae8c44824aafbe6e9e3bb2115f5ee18156ec0059) por separado de #175. Reproduje [#215](https://github.com/xiidigital/PartyRole-Spec/pull/215) desde una copia que descargó solo `main`; conserva 634 pares dirigidos, 587 IDs OpenAlex distintos y 425 DOI normalizados distintos no vacíos. Dos corridas y tres controles negativos concordaron; [comandos y huellas](replicacion/fase-1-roles/conciliacion-r1-r2-20261219/README.md). #215 queda en revisión; no se decide inclusión, ronda completa ni saturación.
+Integré [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184) en [`ae8c448`](https://github.com/xiidigital/PartyRole-Spec/commit/ae8c44824aafbe6e9e3bb2115f5ee18156ec0059) por separado de #175. Reproduje [#215](https://github.com/xiidigital/PartyRole-Spec/pull/215) desde una copia que descargó solo `main`; conserva 634 pares dirigidos, 587 IDs OpenAlex distintos y 425 DOI normalizados distintos no vacíos. Dos corridas y tres controles negativos concordaron; [comandos y huellas](replicacion/fase-1-roles/conciliacion-r1-r2-20261219/README.md). Este ensayo no decide inclusión ni demuestra ronda completa o saturación.
 
 ## 2026-12-18 · PR-12 · corte finito evaluativo propuesto para E-08
 
