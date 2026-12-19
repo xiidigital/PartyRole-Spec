@@ -158,8 +158,11 @@ function analyze(raw) {
   assert.equal(r1Doi.size, 115); assert.equal(r2Doi.size, 338);
   assert.equal(sharedDoi, 28); assert.equal(new Set([...r1Doi, ...r2Doi]).size, 425);
   assert.equal(r2Batches.length, 424); assert.equal(b1.length, 30); assert.equal(ordinalRows.length, 394);
-  assert.equal(new Set(r2Batches.map(x => x.openalex_id)).size, 424);
-  assert.equal(ordinals[0], 1); assert.equal(ordinals[393], 394);
+  const batchIds = new Set(r2Batches.map(x => x.openalex_id));
+  assert.equal(batchIds.size, 424);
+  assert([...batchIds].every(id => r2Works.has(id) && !r1Works.has(id)), "screening IDs must be new R2 works");
+  assert([...r2Works].filter(id => !r1Works.has(id)).every(id => batchIds.has(id)), "every new R2 ID must have one screening row");
+  assert.deepEqual(ordinals, Array.from({ length: 394 }, (_, i) => i + 1));
   assert(formalValues.size <= 2 && [...formalValues].every(x => ["no decidida", "not decided"].includes(x)));
   assert.equal(new Set(r2Batches.map(x => x.openalex_id)).size, newR2Ids);
   assert.deepEqual(newIdsBySeed, { "SRC-0001": 419, "SRC-0002": 0, "SRC-0003": 5 });
