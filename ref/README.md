@@ -13,3 +13,5 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - [SRC-0179-PMC-4634947.1.xml](pub/SRC-0179-PMC-4634947.1.xml) · JATS de PMC, versión 4634947.1, CC BY 4.0; atribución y procedencia en [SRC-0179](../02-bibliografia/SRC-0179.md)
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
+
+- [SRC-0182_hulstijn-2026-roles-and-relationships.pdf](pub/pdf/SRC-0182_hulstijn-2026-roles-and-relationships.pdf) · PDF editorial CC BY 4.0; atribución y huella en [SRC-0182](../02-bibliografia/SRC-0182.md).

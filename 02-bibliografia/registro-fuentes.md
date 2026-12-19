@@ -134,3 +134,7 @@ flowchart LR
 
 [SRC-0178 · Concepción y ejercicio del rol en teoría internacional](SRC-0178.md) · [S-0270 · #142](https://github.com/xiidigital/PartyRole-Spec/issues/142). Lectura dirigida de la versión publicada en LSE Research Online, CC BY 4.0. El texto diferencia expectativas/concepción, cambios en el conjunto de roles y enactment; no constituye una asignación Party–Role.
 [SRC-0179 · Modeling Healthcare Processes Using Commitments: An Empirical Evaluation](SRC-0179.md) · [S-0275 · #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154). JATS PMC4634947.1; licencia CC BY 4.0; lectura dirigida de “Commitments” y figuras 1, 3–4. El contraste sintético no acredita asignación Party–Role, autoridad ni ejercicio.
+
+## Conservación dirigida de R2 (sin decisión de inclusión)
+
+- [SRC-0182 · Hulstijn (2026), *Roles and Relationships*](SRC-0182.md): ordinal 374 de #200. PDF editorial conservado sin cambios con CC BY 4.0, atribución y huellas. Candidata comparativa; no modifica el cribado.
