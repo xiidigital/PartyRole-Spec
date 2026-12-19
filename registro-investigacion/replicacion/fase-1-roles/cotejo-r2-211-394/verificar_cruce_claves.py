@@ -126,8 +126,24 @@ def main():
     earlier_r2 = [row for row in prior if row.get("batch") != "B1"]
     require(len(b1) == 30 and all(not row.get("ordinal") for row in b1),
             "el segmento B1 no coincide con las 30 claves esperadas")
-    require(sorted(ordinals(earlier_r2, "ordinal")) == list(range(1, 151)),
-            "prior-keys.jsonl no cubre exactamente R2 1–150")
+    # El lote de #193 conserva sus claves, pero no lleva ordinal en este JSONL.
+    legacy = [row for row in earlier_r2 if row.get("batch") == "193"]
+    numbered = [row for row in earlier_r2 if row.get("batch") != "193"]
+    require(len(legacy) == 30 and all(not row.get("ordinal") for row in legacy),
+            "el tramo histórico #193 no contiene 30 claves sin ordinal")
+    require(sorted(ordinals(numbered, "ordinal")) == list(range(31, 151)),
+            "prior-keys.jsonl no cubre exactamente R2 31–150")
+    name = "screening-batch-02.csv"
+    origin = csv_records(
+        git_blob(SOURCE_HEAD, SOURCE_DIR + name, "b5f34d77cda6bc168dfb9415ef74b47d7548929c"),
+        name,
+    )
+    require(ordinals(origin, "canonical_ordinal") == list(range(1, 61)),
+            "el CSV histórico no contiene R2 1–60 en orden")
+    for old, source in zip(legacy, origin[:30]):
+        require((openalex_id(old), norm_doi(old.get("doi"))) ==
+                (openalex_id(source), norm_doi(source.get("doi"))),
+                "la clave histórica #193 no coincide con R2 " + source["canonical_ordinal"])
     require(len(added) == 30 and all(row.get("batch") == "B5" for row in added),
             "b5-prior-keys.jsonl no contiene 30 claves B5")
     require(sorted(ordinals(added, "ordinal")) == list(range(151, 181)),

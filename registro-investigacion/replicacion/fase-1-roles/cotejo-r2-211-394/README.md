@@ -39,7 +39,7 @@ La [traza esperada](traza-esperada.txt) corresponde al control estructural de la
 
 ## Cruce de claves con B1 y R2 1–210
 
-El cotejo entre las 240 claves previas (B1 y R2 1–210) y R2 211–394 está documentado en [#131, comentario 7858736465](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7858736465). Para reproducirlo sin copiar los CSV o JSONL, el nuevo [verificador de cruce](verificar_cruce_claves.py) lee los siete blobs fijados en GitHub, valida primero sus SHA Git y rangos, y luego compara ID OpenAlex exacto y DOI normalizado. Su control negativo sustituye simultáneamente ambas claves en una copia en memoria; no escribe archivos.
+El cotejo entre las 240 claves previas (B1 y R2 1–210) y R2 211–394 está documentado en [#131, comentario 7858736465](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7858736465). Para reproducirlo sin copiar los CSV o JSONL, el nuevo [verificador de cruce](verificar_cruce_claves.py) lee los ocho blobs fijados en GitHub, valida primero sus SHA Git y rangos, y luego compara ID OpenAlex exacto y DOI normalizado. Su control negativo sustituye simultáneamente ambas claves en una copia en memoria; no escribe archivos.
 
 Desde la raíz del checkout, con los commits fijados disponibles localmente:
 
@@ -56,7 +56,9 @@ git fetch --no-tags origin refs/pull/199/head
 python3 "$p/verificar_cruce_claves.py"
 ```
 
-El script se detiene si falta un commit/blob o cambia un ordinal. No modifica decisiones, fuentes ni trazas. El resultado comparativo previo está registrado en #131; el lanzador nuevo no se ejecutó durante esta actualización por ENOSPC del entorno, así que no se añade una traza ni se afirma una corrida de este archivo.
+El script se detiene si falta un commit/blob, cambia un ordinal o las claves no coinciden con la fuente fijada. El JSONL histórico de #193 no lleva ordinales para esas 30 filas. Los ordinales 1–30 se verifican por correspondencia fila a fila de ID y DOI contra `screening-batch-02.csv` de #184. El cotejo no reasigna ordinales en los datos ni modifica decisiones, fuentes o trazas históricas.
+
+Dos ejecuciones con Python 3.12.16 en una copia Git aislada produjeron salidas idénticas a la [traza del cruce](traza-cruce-claves.txt), SHA-256 `93631571bdf15b0371bb7fe4eee4c4c88fce9f92baaf86f9bf96ea369840a32b`. Se compararon 240 filas previas con las 184 del tramo: no hubo coincidencias por ID OpenAlex ni por DOI normalizado. El control de mutación detectó ambas colisiones esperadas. Esto no comprueba duplicados sin estas claves, ni cambia la selección.
 
 ## Continuación
 
