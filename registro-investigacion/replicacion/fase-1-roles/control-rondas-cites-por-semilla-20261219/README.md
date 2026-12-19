@@ -55,15 +55,18 @@ Para afirmar “ronda completa sin nuevas obras elegibles” se requiere:
 ## Fuentes fijadas y reproducción
 
 - Protocolo/E-05: main 525fe2c770ea42ffb46386883edc3d9c81fa900b, archivo protocolo, blob 152454ac78484f237d5093e6f7428b61649fdbc6.
-- R1 integrado: [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181), merge 12155fd4f7fa385188c1c9360a3d0e4aa411f543; [README fijado](https://github.com/xiidigital/PartyRole-Spec/blob/12155fd4f7fa385188c1c9360a3d0e4aa411f543/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/README.md). Blobs: pares 56891540a6363417d72965901e9e8146c31ee3ca; únicas bd9857fd3bd5982139e0fce1cce32973b531ee01; cribado 24dcbaa73dcc914e91d74dde736f712424c98393; resumen a8d4226bf60755a7bad1744e00e3db97c4cd108e.
+- R1 integrado: [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181), merge 12155fd4f7fa385188fa05d01e09eb8a8ab04c5c; [README fijado](https://github.com/xiidigital/PartyRole-Spec/blob/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/README.md). Blobs: pares 56891540a6363417d72965901e9e8146c31ee3ca; únicas bd9857fd3bd5982139e0fce1cce32973b531ee01; cribado 24dcbaa73dcc914e91d74dde736f712424c98393; resumen a8d4226bf60755a7bad1744e00e3db97c4cd108e.
 - R2 borrador: [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184), head 465404299015010c2c24b6c63ab327fb311614a5; pares 79875855b25c73aecfe463475dea9e38cecc441e; crosswalk 57aa38bc42354ffa011df8b70361ffb7bfe75396; manifiesto f493dcbf3acab964097aa2d16c6150d5a24c4ef6; screening batches 01–08 fijados por el script.
 - Conciliación agregada: [#215](https://github.com/xiidigital/PartyRole-Spec/pull/215), head 00c0c82c09b50bec0771e7820d97bdc9dd256ca1. Este control añade distribución por semilla/dirección y criterio de ronda, no reemplaza los denominadores ni el mapa general de [#222](https://github.com/xiidigital/PartyRole-Spec/pull/222).
 
 Desde un clon con refs disponibles:
+    git fetch origin 12155fd4f7fa385188fa05d01e09eb8a8ab04c5c
     git fetch origin refs/pull/184/head:refs/remotes/origin/pr-184
     node registro-investigacion/replicacion/fase-1-roles/control-rondas-cites-por-semilla-20261219/verificar_rondas.js
 
 El script usa Node estándar y git show de refs fijados; no consulta proveedores ni escribe archivos. En esta tarea se ejecutó dos veces el código exacto del verificador en V8, abastecido con los contenidos y SHA de blobs devueltos por GitHub mediante un lector Git simulado; ambas salidas tuvieron 1.329 caracteres idénticos. Se rechazaron dos negativos: ID ajeno al universo de ambos inventarios y seed ID permutado respecto al manifiesto R2. Esto comprueba la lógica con los blobs fijados, no el comando git real ni Node en un checkout.
+
+**Reproducción posterior en copia limpia (19 de diciembre de 2026).** En `ad62b3a` el comando falló antes de analizar los datos: la referencia R1 no existía en Git. Con la referencia corregida al merge real de #181, se ejecutó dos veces en Git y Node v24.24.0. Las salidas coincidieron byte a byte, incluidos los dos controles negativos; SHA-256 `d8020d676ddacf7b4292340b3811a1df7c5a9a0832d073a52672e735ff5cdc71`. No se cambiaron los blobs fuente ni los criterios, ni se acredita una ronda completa.
 
 ```mermaid
 flowchart LR

@@ -7,7 +7,7 @@
 const { execFileSync } = require("node:child_process");
 const assert = require("node:assert/strict");
 
-const R1 = "12155fd4f7fa385188c1c9360a3d0e4aa411f543";
+const R1 = "12155fd4f7fa385188fa05d01e09eb8a8ab04c5c";
 const R2 = "465404299015010c2c24b6c63ab327fb311614a5";
 const P1 = "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/";
 const P2 = "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/";
