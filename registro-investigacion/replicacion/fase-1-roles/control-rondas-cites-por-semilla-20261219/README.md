@@ -1,6 +1,6 @@
 # Control de rondas de citas por semilla bajo E-05
 
-**Estado:** análisis aditivo de blobs existentes; no cierra el rastreo, no cambia decisiones ni modifica E-05. Fecha: 2026-12-19. Coordinación: [reclamo #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863333020); registro en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). PR: #XXX.
+**Estado:** análisis aditivo de blobs existentes; no cierra el rastreo, no cambia decisiones ni modifica E-05. Fecha: 2026-12-19. Coordinación: [reclamo #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863333020); registro en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). PR: [PR #232](https://github.com/xiidigital/PartyRole-Spec/pull/232).
 
 ## Criterio operativo
 
