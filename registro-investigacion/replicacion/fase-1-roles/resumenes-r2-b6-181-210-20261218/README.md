@@ -45,3 +45,7 @@ flowchart LR
   G[3 controles] --> H[4 vínculos por ordinal<br/>126 · 146 · 150 · 178]
   H -. no transfiere evidencia .-> E
 ```
+
+### Ejecución del control acumulado
+
+Con Python 3.12.16 ejecuté dos veces `python3 verify_package.py` desde una copia aislada del paquete en el commit [`0af19f0`](https://github.com/xiidigital/PartyRole-Spec/commit/0af19f0aed8d84429cc5f87f21cc5cb08f9e9356), redirigiendo las salidas fuera del directorio. `cmp` confirmó igualdad byte a byte; la huella SHA-256 de ambas es `95a9baf7e9f47ce203ce86c4fd7dfcb7f6307067b7094b71701a6d286c498efb`. Las salidas están en [primera corrida](traza-b6-210-1.json) y [segunda corrida](traza-b6-210-2.json); las trazas históricas se conservan intactas. Las dos ejecuciones compararon 210 claves previas con las 30 filas B6 y confirmaron cero cruces por ID o DOI normalizado. Fallan los tres controles negativos: omitir una clave B5, permutar los vínculos 126/146 y permutar las filas declaradas por esos dos controles sin cambiar los vínculos. No se decidió inclusión formal ni se verificó saturación.
