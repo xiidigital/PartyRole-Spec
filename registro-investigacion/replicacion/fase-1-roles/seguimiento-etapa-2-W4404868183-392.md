@@ -25,3 +25,14 @@ flowchart LR
 ```
 
 La secuencia resume el ejemplo citado, no una instancia observada ni una regla normativa. Se conservan la selección y el estado fuente de etapa 1; el ordinal 394 tiene otro DOI y no hereda esta evidencia.
+
+## Referencias salientes del pasaje cotejado
+
+Fecha: 2026-12-18, Ciudad de México. Dirección: **W4404868183 → obra citada**. La llamada [16, 17] del [inicio de §3.3, p. 288](https://ris.utwente.nl/ws/files/479471611/978-3-031-77908-4_17.pdf#page=10) cita las dos obras juntas como antecedente UFO-C y advierte que el patrón propuesto difiere de él. No atribuye cada relación o condición de la figura 3 a una cita distinta.
+
+| Llamada | Identidad cotejada |
+| --- | --- |
+| [16] | Bringuente, Falbo y Guizzardi (2011), “Using a Foundational Ontology for Reengineering a Software Process Ontology”, *Journal of Information and Data Management* 2(3), p. 511 y ss. [Ficha de la revista, registro 140](https://periodicos.ufmg.br/index.php/jidm/article/view/140). DOI no indicado en los registros consultados; no se imputó uno. |
+| [17] | Poletaeva, Guizzardi, Almeida y Abdulrab (2017), “Revisiting the DEMO Transaction Pattern with the Unified Foundational Ontology (UFO)”, pp. 181–195. La [ficha de Springer](https://link.springer.com/chapter/10.1007/978-3-319-57955-9_14) confirma DOI `10.1007/978-3-319-57955-9_14`, no consignado en la bibliografía del capítulo citante. |
+
+En [§4, proposiciones 1–3, pp. 291–292](https://ris.utwente.nl/ws/files/479471611/978-3-031-77908-4_17.pdf#page=13), el nombramiento, la asignación de clase y el evento de impartirla son parte de la aplicación construida por los autores. Esos tres puntos no contienen llamadas bibliográficas explícitas: no se atribuye el caso universitario a [16] o [17]. El cotejo documenta dos enlaces del pasaje, no equivale a leer o incluir las dos obras, ni cubre todas las referencias del capítulo, la recuperación entrante o la saturación.
