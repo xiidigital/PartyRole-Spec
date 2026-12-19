@@ -33,6 +33,19 @@ Cada bloque comienza con una incidencia identificada por PR-NN para investigaci�
 
 La [vista Cronología real](https://github.com/orgs/xiidigital/projects/1/views/7) es pública. Al 13 de diciembre de 2026, el cotejo del tablero y el recuento independiente de [incidencias](https://github.com/xiidigital/PartyRole-Spec/issues?q=is%3Aissue) y [PR](https://github.com/xiidigital/PartyRole-Spec/pulls?q=is%3Apr) hasta el #62 cubren 12 incidencias y 50 PR fusionados. I-01 agrupa #2, #5, #7 y #14. I-02 agrupa #3, #4, #8, #9, #10, #12 y #13. [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) permanece abierta sin iteración asignada.
 
+<a id="cronologia-real-pr-12"></a>
+
+### PR-12: fusiones verificadas el 18 de diciembre de 2026
+
+Esta adenda no reemplaza el corte anterior. La fecha real viene de `merged_at` en GitHub; no es una revisión programada ni asigna una iteración. [Seguimiento PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Vista Cronología real de Track](https://github.com/orgs/xiidigital/projects/1/views/7).
+
+| Evento | Ciudad de México | Instante UTC | Evidencia |
+| --- | --- | --- | --- |
+| Fusión de [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181), primer lote de citas entrantes | 2026-12-18 00:50:09 | `2026-12-18T06:50:09Z` | [Commit de fusión](https://github.com/xiidigital/PartyRole-Spec/commit/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c) |
+| Fusión de [#183](https://github.com/xiidigital/PartyRole-Spec/pull/183), variantes de modelado conceptual | 2026-12-18 04:03:22 | `2026-12-18T10:03:22Z` | [Commit de fusión](https://github.com/xiidigital/PartyRole-Spec/commit/525fe2c770ea42ffb46386883edc3d9c81fa900b) |
+
+La tabla documenta las fusiones en el repositorio; no certifica que los dos PR estén cargados en la vista ni que sus campos de Track estén completos.
+
 ```mermaid
 flowchart LR
   Plan[Calendario e hitos] --> Ruta[Hoja de ruta de Track] --> Revision[Revisión prevista]
