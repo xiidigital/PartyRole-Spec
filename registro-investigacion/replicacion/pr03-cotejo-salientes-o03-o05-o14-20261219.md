@@ -54,3 +54,9 @@ flowchart LR
 ## Estado del corte
 
 Estas dos lecturas no son nuevas obras: O03 y O14 ya constaban en las 14 del inventario. La ficha no reexamina visualmente sus llamadas en SRC-0003; O03 mantiene el localizador existente §3.2 p. 166 y O14 §3.3 p. 167. El corte #207 conserva sus cifras históricas. O05 requiere acceso al artículo de revista de 2005; O12 requiere resolver por separado las dos llamadas en SRC-0003 y el cotejo del original, sin atribuir localizadores finos no comprobados.
+
+### Adenda O14 · identidad bibliográfica corroborada
+
+Cotejo del 19 de diciembre de 2026 (Ciudad de México), posterior a la lectura anterior. La [referencia 62 de Toyoshima (2021)](https://sage.cnpereading.com/doi/10.3233/AO-210244) atribuye a N. Guarino el mismo título y los mismos datos de revista, volumen, número y páginas: *Cosmos + Taxis* **4(4), 10–18**, pero consigna **2016**. El [fascículo oficial](https://cosmosandtaxis.org/wp-content/uploads/2017/06/ct_vol4_iss4.pdf) y el [CV de Guarino publicado por ISTC-CNR](https://www.istc.cnr.it/sites/default/files/curricula/guarinoenglishcv_0.pdf#page=6) coinciden en esos datos y consignan **2017**.
+
+La coincidencia de autor, título y ubicación editorial permite identificar el artículo citado en el fascículo de **2017**. Conservo **2016** como año de la referencia, no como una edición distinta comprobada. No se verificó una difusión previa en 2016 ni qué copia consultó Toyoshima. Esta adenda no cambia el pasaje leído, no aumenta el número de obras del corte histórico #207 y no resuelve el cierre de citas ni la selección.
