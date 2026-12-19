@@ -107,7 +107,7 @@ function analyze(raw) {
   const stage1 = countBy(r1Screen, x => x.stage1_label);
   const pendingR1P = r1Screen.filter(x => x.stage1_label === "P" && String(x.stage2_state).startsWith("Pendiente:")).length;
   const b1 = r2Batches.filter(x => String(x.batch || "").includes("prioridad"));
-  const ordinalRows = r2Batches.filter(x => x.canonical_ordinal !== "");
+  const ordinalRows = r2Batches.filter(x => Boolean(x.canonical_ordinal));
   const formalValues = new Set(r2Batches.map(x => x.formal_inclusion));
   const ordinals = ordinalRows.map(x => Number(x.canonical_ordinal)).sort((a, b) => a - b);
   const rowsByR2Seed = Object.fromEntries(manifest.seeds.map(s => [s.src, r2Pairs.filter(p => p.src === s.src)]));
