@@ -2,7 +2,7 @@
 
 ## 2026-12-19 · PR-12 · control de rondas cites por semilla bajo E-05
 
-[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [reclamo #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863333020) · [análisis y fuentes fijadas](replicacion/fase-1-roles/control-rondas-cites-por-semilla-20261219/README.md) · [PR de control](https://github.com/xiidigital/PartyRole-Spec/pull/XXX).
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [reclamo #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863333020) · [análisis y fuentes fijadas](replicacion/fase-1-roles/control-rondas-cites-por-semilla-20261219/README.md) · [PR de control](https://github.com/xiidigital/PartyRole-Spec/pull/232).
 
 Leí los blobs de R1 en el merge de #181 y R2 en el head de #184. Ambas tandas consultan citas entrantes; sus cuatro y tres semillas son cohortes disjuntas. Por semilla, R1 produce 87/68/11/1 pares; R2, 459/0/8. R2 tiene 43 IDs de obra comunes con R1 (28 DOI iguales y 15 sin DOI en ambos) y 424 IDs de citante nuevos; no comparten aristas dirigidas. La salida unitaria de R1 (W2804814898) y la semilla R2 vacía (W7250647378) no acreditan transición cero→una. Toyoshima W3135634956 conserva el ID y aparece con aristas distintas bajo Loebe y Steimann. Ninguna cifra de recuperación se trata como elegibilidad. R1 tiene 147 P de texto pendiente; las 424 filas cribadas R2 permanecen sin inclusión formal. El test E-05 requiere decisiones de texto y ambas direcciones de rastreo para las incorporaciones.
 
