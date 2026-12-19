@@ -2,7 +2,7 @@
 
 **Fecha de cotejo:** 2026-12-19 (CDMX).  
 **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · reclamo [#76, comentario 7864102418](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7864102418).  
-**Cohorte y estados de origen:** R1 integrado en [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181), commit `12155fd4f7fa385188c1c9360a3d0e4aa411f543`, archivo [cribado-163-obras.csv](https://github.com/xiidigital/PartyRole-Spec/blob/12155fd4f7fa385188c1c9360a3d0e4aa411f543/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/cribado-163-obras.csv). Las tres filas identificadas por OpenAlex ID estaban en estado histórico P; aquí se deja intacto ese cribado.
+**Cohorte y estados de origen:** R1 integrado en [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181), commit `12155fd4f7fa385188fa05d01e09eb8a8ab04c5c`, archivo [cribado-163-obras.csv](https://github.com/xiidigital/PartyRole-Spec/blob/12155fd4f7fa385188fa05d01e09eb8a8ab04c5c/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/cribado-163-obras.csv). Las tres filas identificadas por OpenAlex ID estaban en estado histórico P; aquí se deja intacto ese cribado.
 
 ## Alcance y criterio
 
