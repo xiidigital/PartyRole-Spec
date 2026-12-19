@@ -142,7 +142,8 @@ def main() -> None:
     manifest = json.loads(raw["r2_manifest"].decode("utf-8"))
     seeds = manifest.get("seeds", [])
     manifest_rows = {row.get("src"): row.get("cites_rows_total") for row in seeds}
-    pair_rows_by_src = Counter(obj["src"] for obj in r2_pairs)
+    pair_rows_by_src = Counter({src: 0 for src in manifest_rows})
+    pair_rows_by_src.update(obj["src"] for obj in r2_pairs)
     require(len(seeds) == 3, "El manifiesto R2 debe conservar tres semillas de entrada")
     require(manifest_rows == {"SRC-0001": 459, "SRC-0002": 0, "SRC-0003": 8}, "Conteos seguros del manifiesto R2 distintos")
     require(dict(pair_rows_by_src) == manifest_rows, "Pares R2 no concilian con el manifiesto")
@@ -226,6 +227,8 @@ def main() -> None:
     require(screen_id_set | crosswalk_ids == r2_ids, "Crosswalk y B1–B8 no particionan los IDs R2")
     stage_counts = Counter(row["decision_stage1"].strip() for row in ordinal_rows)
     require(stage_counts == Counter({"P": 391, "E1": 3}), "Etiquetas B2–B8 distintas de P=391/E1=3")
+    require(all(row["formal_inclusion"].strip().casefold() == "no decidida" for row in b1),
+            "Alguna fila B1 tiene decisión formal de inclusión")
     require(all(row["formal_inclusion"].strip().casefold() == "not decided" for row in ordinal_rows),
             "Alguna fila ordinal tiene decisión formal de inclusión")
 
