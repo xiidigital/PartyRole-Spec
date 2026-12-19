@@ -38,7 +38,6 @@ Cotejé las llamadas del [texto editorial, §8.6](https://link.springer.com/chap
 | Boella, Damiano, Hulstijn y van der Torre (2006) · DOI [10.1109/IAT.2006.119](https://doi.org/10.1109/IAT.2006.119) | Dos menciones, un mismo par saliente: introducción multiagente y párrafo anterior a la tabla 8.3, sobre responsabilidades y poderes asociados al rol. No es el [trabajo de dos autores y DOI 10.1007/s10506-007-9030-8](../../../02-bibliografia/pases-piloto.md), ni hereda de él su decisión de lectura. |
 | Allen (1983) · DOI [10.1145/182.358434](https://doi.org/10.1145/182.358434) | Def. 8.1: antecedente de relaciones entre intervalos. No es una cita que atribuya el modelo de roles de la def. 8.2. |
 | Castelfranchi (1998) · DOI [10.1016/S0004-3702(98)00056-3](https://doi.org/10.1016/S0004-3702(98)00056-3) | Párrafo posterior a def. 8.2: antecedente para responsabilidades normativas. No se atribuye a esta llamada la regla de cualificación o sus eventos. |
-
 | Schank y Abelson (1977) · *Scripts, plans, goals and understanding* | Encuadre de situaciones sociales, primer párrafo; sin DOI en la bibliografía del capítulo. |
 | Goffman (1981) · *Forms of talk* | Metáfora escénica, primer párrafo; sin DOI en esa bibliografía. |
 | Wooldridge (2009) · *An introduction to multiagent systems*, 2.ª ed. | Contexto de sistemas multiagente, primer párrafo; conservar la edición citada. |
