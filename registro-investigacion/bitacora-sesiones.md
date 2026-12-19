@@ -6,7 +6,7 @@
 
 Leí los blobs de R1 en el merge de #181 y R2 en el head de #184. Ambas tandas consultan citas entrantes; sus cuatro y tres semillas son cohortes disjuntas. Por semilla, R1 produce 87/68/11/1 pares; R2, 459/0/8. R2 tiene 43 IDs de obra comunes con R1 (28 DOI iguales y 15 sin DOI en ambos) y 424 IDs de citante nuevos; no comparten aristas dirigidas. La salida unitaria de R1 (W2804814898) y la semilla R2 vacía (W7250647378) no acreditan transición cero→una. Toyoshima W3135634956 conserva el ID y aparece con aristas distintas bajo Loebe y Steimann. Ninguna cifra de recuperación se trata como elegibilidad. R1 tiene 147 P de texto pendiente; las 424 filas cribadas R2 permanecen sin inclusión formal. El test E-05 requiere decisiones de texto y ambas direcciones de rastreo para las incorporaciones.
 
-Ejecuté el código del verificador de la rama dos veces en V8, suministrando contenido y SHA de blobs obtenidos por el conector mediante un stub del lector Git; las salidas tuvieron 1.326 caracteres idénticos y el negativo de ID ajeno falló como se esperaba. Esto verifica la lógica con los blobs fijados, pero no ejecuta Node ni los comandos Git en un checkout.
+Ejecuté el código del verificador de la rama dos veces en V8, suministrando contenido y SHA de blobs obtenidos por el conector mediante un stub del lector Git; las salidas tuvieron 1.329 caracteres idénticos; fallaron los negativos de ID ajeno y seed ID incompatible con el manifiesto. Esto verifica la lógica con los blobs fijados, pero no ejecuta Node ni los comandos Git en un checkout.
 
 ## 2026-12-18 · PR-12 · primera tanda de citas entrantes
 
