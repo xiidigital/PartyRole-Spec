@@ -13,7 +13,7 @@ Registro aditivo de seguimiento de etapa 2 dentro de la fase 1. Recoge la decisi
 | Versión y nivel | Texto completo de “Roles and Relationships”, capítulo 8 de la edición editorial Springer, 2026, pp. 141–156; copia, ficha y procedencia están fijadas en [#200, head c45709a4dd14e141a41781b2caefb0e938a15388](https://github.com/xiidigital/PartyRole-Spec/tree/c45709a4dd14e141a41781b2caefb0e938a15388/02-bibliografia) ([ficha SRC-0182](https://github.com/xiidigital/PartyRole-Spec/blob/c45709a4dd14e141a41781b2caefb0e938a15388/02-bibliografia/SRC-0182.md)). |
 | `motivo_etapa2` | §8.6, defs. 8.1–8.2, separa la condición de cualificación para desempeñar un rol del evento de entrada y de la relación temporal de ejercicio; §§8.1 y 8.3–8.4 sitúan las relaciones en contexto. El mecanismo formal es pertinente como contraste para RQ-03/RQ-04. |
 | Límites de la evidencia | La exposición conceptual no acredita una clave de identidad compartida entre organizaciones, un instrumento jurídicamente válido de representación, una asignación observada ni el ejercicio efectivo o cumplimiento. |
-| Pendiente | Incorporar esta decisión a la consolidación de etapa 2 y conciliar las referencias salientes y el rastreo entrante conforme al corte E-05. No iniciar consultas nuevas ni inferir inclusión por esta ficha. |
+| Pendiente | Incorporar esta decisión a la consolidación de etapa 2 y completar el rastreo saliente del capítulo y conciliar el rastreo entrante conforme al corte E-05. No iniciar consultas nuevas ni inferir inclusión por esta ficha. |
 
 El significado de P como paso a la siguiente etapa, el registro separado de `motivo_etapa2` y la preservación de la acción pendiente siguen el [protocolo versionado en main](../../../01-protocolo-investigacion/protocolo-investigacion.md#L91-L100). La decisión y sus localizadores de texto corresponden al comentario de #200 enlazado arriba; el archivo es una ficha de seguimiento y no altera los CSV históricos.
 
@@ -27,3 +27,16 @@ flowchart LR
 ```
 
 La flecha de salida indica el límite de la relación, no que toda relación deba tener ya registrada su terminación. El diagrama representa el modelo conceptual de §8.6; no es evidencia de una asignación concreta ni de una facultad jurídica.
+
+## Referencias salientes de §8.6: cotejo dirigido
+
+Cotejé las llamadas del [texto editorial, §8.6](https://link.springer.com/chapter/10.1007/978-981-96-5290-7_8#Sec6) con la [bibliografía del mismo capítulo](https://link.springer.com/chapter/10.1007/978-981-96-5290-7_8#Bib1). Dirección: **SRC-0182 → obra citada**. Fecha de cotejo: 2026-12-18, Ciudad de México.
+
+| Obra efectivamente citada | Función del pasaje y control de identidad |
+| --- | --- |
+| Steimann (2000) · DOI [10.1016/S0169-023X(00)00023-9](https://doi.org/10.1016/S0169-023X(00)00023-9) | Contextualiza el modelado formal de roles en el primer párrafo. El DOI coincide con [SRC-0001](../../../02-bibliografia/semillas.md). La llamada no atribuye a esta obra la fórmula de cualificación de la def. 8.2. |
+| Boella, Damiano, Hulstijn y van der Torre (2006) · DOI [10.1109/IAT.2006.119](https://doi.org/10.1109/IAT.2006.119) | Dos menciones, un mismo par saliente: introducción multiagente y párrafo anterior a la tabla 8.3, sobre responsabilidades y poderes asociados al rol. No es el [trabajo de dos autores y DOI 10.1007/s10506-007-9030-8](../../../02-bibliografia/pases-piloto.md), ni hereda de él su decisión de lectura. |
+| Allen (1983) · DOI [10.1145/182.358434](https://doi.org/10.1145/182.358434) | Def. 8.1: antecedente de relaciones entre intervalos. No es una cita que atribuya el modelo de roles de la def. 8.2. |
+| Castelfranchi (1998) · DOI [10.1016/S0004-3702(98)00056-3](https://doi.org/10.1016/S0004-3702(98)00056-3) | Párrafo posterior a def. 8.2: antecedente para responsabilidades normativas. No se atribuye a esta llamada la regla de cualificación o sus eventos. |
+
+Son cuatro pares verificados para este corte dirigido, no la totalidad de §8.6 ni del capítulo. No leí de nuevo ni incluí las obras citadas. En los párrafos que introducen `Qᵣ(a)`, `enact` y `deact` no hay llamada directa a una obra; no imputo ese constructo a un antecedente por proximidad. No consulté citas entrantes ni declaré saturación.
