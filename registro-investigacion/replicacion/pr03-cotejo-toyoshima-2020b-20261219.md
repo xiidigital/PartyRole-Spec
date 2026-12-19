@@ -15,7 +15,8 @@ El texto muestra aviso © IOS Press y los autores, todos los derechos reservados
 ## Pasajes cotejados
 
 - **Introducción, p. 61:** distingue la necesidad natural de la necesidad deóntica. Para la comparación con parties y roles, esto advierte que una capacidad natural no debe interpretarse automáticamente como obligación o autoridad normativa.
-- **§2.2, pp. 66–67:** presenta una disposición como propiedad enlazada a una realización, entendida como una conducta posible de su portador. Su realización en un occurrent requiere un desencadenante; la disposición puede existir aunque nunca se desencadene ni se realice. El texto distingue casos particulares y de tipo.
+- **§2.2, p. 65 y continuación en p. 66:** presenta la disposición como una propiedad ligada a una conducta posible de su portador. Para realizarse en un evento necesita otro que la desencadene, pero puede existir sin desencadenarse ni realizarse; el ejemplo del vaso cruza el folio.
+- **§2.2, p. 66:** distingue disposiciones de un individuo y de un tipo; la primera se funda en la segunda dentro de la exposición del autor.
 - **§3.3, pp. 71–72:** contrasta compromisos sobre disposiciones a nivel de tipo y analiza su vínculo con la manifestación/realización en explicaciones disposicionales de la causalidad. Se trata de un argumento de ontología formal y filosofía de la necesidad natural, no de un caso organizacional observado.
 
 ## Aporte y límite para parties y roles
