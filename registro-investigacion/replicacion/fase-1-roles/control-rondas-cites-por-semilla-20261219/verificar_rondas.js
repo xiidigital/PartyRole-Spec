@@ -69,6 +69,13 @@ function requireCrosswalkMember(id, r1Works, r2Works) {
   assert(r1Works.has(id), "crosswalk ID absent in R1");
   assert(r2Works.has(id), "crosswalk ID absent in R2");
 }
+function requireCrosswalkEdge(row, manifestBySrc, r2PairKeys) {
+  const seed = manifestBySrc.get(row.seed_src);
+  assert(seed, "crosswalk source is absent from R2 manifest");
+  assert.equal(row.seed_openalex_id, seed.identity_record.openalex_id, "crosswalk seed ID mismatch");
+  const key = [row.seed_src, row.seed_openalex_id, Number(row.page), Number(row.position), row.citing_openalex_id].join("\u0000");
+  assert(r2PairKeys.has(key), "crosswalk row does not match the fixed per-seed R2 pair");
+}
 function analyze(raw) {
   const r1Pairs = csv(raw.r1Pairs);
   const r1Unique = csv(raw.r1Unique);
@@ -87,6 +94,8 @@ function analyze(raw) {
   const r1Doi = new Set(r1Unique.map(x => normDoi(x.doi_normalizado)).filter(Boolean));
   const r2Doi = new Set(r2Pairs.map(x => normDoi(x.citing_work.doi)).filter(Boolean));
   const r2DoiById = new Map(r2Pairs.map(x => [x.citing_work.openalex_id, normDoi(x.citing_work.doi)]));
+  const manifestBySrc = new Map(manifest.seeds.map(x => [x.src, x]));
+  const r2PairKeys = new Set(r2Pairs.map(x => [x.src, x.seed_id, x.page, x.position, x.citing_work.openalex_id].join("\u0000")));
   const pairsBySeed = countBy(r2Pairs, x => x.src);
   const crossBySeed = {};
   for (const x of crosswalk) {
@@ -96,6 +105,7 @@ function analyze(raw) {
     else if (x.match_basis === "ID_exact_only") crossBySeed[x.seed_src].idOnly++;
     else throw new Error("clasificación de crosswalk inesperada");
     requireCrosswalkMember(x.citing_openalex_id, r1Works, r2Works);
+    requireCrosswalkEdge(x, manifestBySrc, r2PairKeys);
     const doi1 = r1DoiById.get(x.citing_openalex_id) || "";
     const doi2 = r2DoiById.get(x.citing_openalex_id) || "";
     if (x.match_basis === "ID+DOI_exact") assert(doi1 && doi1 === doi2, "DOI exacto no coincide");
@@ -190,7 +200,13 @@ function main() {
   const rows = csv(raw.r2Crosswalk);
   rows[0].citing_openalex_id = "W-FAKE";
   assert.throws(() => requireCrosswalkMember(rows[0].citing_openalex_id, r1Works, r2Works), /crosswalk ID absent/);
+  const manifest = JSON.parse(raw.r2Manifest);
+  const pairs = raw.r2Pairs.trim().split(/\r?\n/).map(JSON.parse);
+  const manifestBySrc = new Map(manifest.seeds.map(x => [x.src, x]));
+  const pairKeys = new Set(pairs.map(x => [x.src, x.seed_id, x.page, x.position, x.citing_work.openalex_id].join("\u0000")));
+  const wrongSeed = { ...csv(raw.r2Crosswalk)[0], seed_openalex_id: "W-FAKE" };
+  assert.throws(() => requireCrosswalkEdge(wrongSeed, manifestBySrc, pairKeys), /crosswalk seed ID mismatch/);
   console.log(JSON.stringify(result, null, 2));
-  console.log("Negativo aprobado: el validador rechaza el ID de crosswalk ajeno a los universos R1 y R2.");
+  console.log("Negativos aprobados: ID ajeno rechazado; seed ID permutado respecto al manifiesto rechazado.");
 }
 main();
