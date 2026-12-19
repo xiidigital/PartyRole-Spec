@@ -10,16 +10,16 @@ En los artefactos integrados se puede respaldar **3/11 cadenas y 6/22 combinacio
 
 La [matriz que hoy está en main](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/registro-investigacion/replicacion/fase-1-roles/cobertura-plan-20261218.md), procedente de #180, aún conserva el corte antiguo 1/11 y 2/22. El [PR #182](https://github.com/xiidigital/PartyRole-Spec/pull/182), head `ec3fa19b2319b03e8eefdda56442f7b10cc95871`, agrega la primera tanda entrante de #181 pero también mantiene esas cifras antiguas. Su base es `12155fd4f7fa385188fa05d01e09eb8a8ab04c5c`; contra el main actual está 2 commits adelante y 1 atrás y modifica esa misma matriz. Antes de integrarlo hay que reconciliarlo con #183 y con el estado entrante real. 
 
-Las otras **16 combinaciones** carecen de artefactos reproducibles en main según la revisión documentada en #131. «Sin evidencia reproducible en main» no significa «nunca ejecutadas» ni autoriza a inferir su parada. El primer paso es comprobar si los manifiestos, exportaciones y trazas de esas ejecuciones se pueden recuperar legítimamente de registros existentes; si no, cumplir E-05 requerirá producir evidencia por combinación, aplicando sus parámetros y parada vigentes. No se deben repetir lotes a partir de un total declarado ni contar reportes históricos como una corrida reproducible.
+Las otras **16 combinaciones** carecen de artefactos reproducibles en main según la revisión documentada en #131. «Sin evidencia reproducible en main» no significa «nunca ejecutadas» ni autoriza a inferir su parada. El primer paso es comprobar si los manifiestos, exportaciones y trazas de esas ejecuciones se pueden recuperar legítimamente de registros existentes; si no se recuperan, se deja la brecha explícita. Este corte no autoriza repetir consultas ni cambiar E-05. No se deben repetir lotes a partir de un total declarado ni contar reportes históricos como una corrida reproducible.
 
 ## 2. Selección, calidad y textos: PRs pendientes no son corpus aprobado
 
 El protocolo separa recuperación, cribado, revisión de texto y decisión. P no es inclusión; E1 requiere motivo; E2 exige revisar si falta estructura conceptual inspeccionable; ante duda se pasa a texto; A/L quedan abiertos hasta resolver el impedimento. La segunda etapa registra motivo, pasaje, versión y pendiente por obra. La selección debe quedar conciliada con duplicados, registros únicos, excluidos, pendientes e incluidos.
 
 - **R1 de citas entrantes:** [#181](https://github.com/xiidigital/PartyRole-Spec/pull/181) está integrado: 167 pares dirigidos/163 obras; D=4, E1=12, P=147. Es una primera tanda por semillas; no contiene decisiones de texto para las 147 P ni prueba una ronda completa.
-- **R2 por semillas:** [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184), head `465404299015010c2c24b6c63ab327fb311614a5`, sigue abierto en borrador. Registra 467 pares/467 IDs de obra en la segunda tanda, 43 obras cruzadas con R1, más las prioridades B1 y el cribado B2–B8. Los estados P/A/E1/D y las lecturas anotadas siguen siendo los estados del paquete; no son selección consolidada.
-- **Conciliación R1/R2:** [#215](https://github.com/xiidigital/PartyRole-Spec/pull/215), head `00c0c82c09b50bec0771e7820d97bdc9dd256ca1`, está en borrador y calcula el agregado 634 pares/587 obras para las fuentes fijadas. Depende del paquete R2 de #184: el orden verificable es revisar/integrar #184 antes de usar el agregado de #215 como base integrada. La conciliación de denominadores no sustituye selección ni nuevas rondas de citas.
-- **Calidad y elegibilidad:** [#217](https://github.com/xiidigital/PartyRole-Spec/pull/217), head `9a8c43f1d5f763a219c01b8f9e38ab73f83d58f9`, evalúa calidad/elegibilidad textual de cinco fichas en un documento nuevo y sigue en borrador. [#218](https://github.com/xiidigital/PartyRole-Spec/pull/218), head `b1f15353b4b7244f946053e5315e99e327803d38`, propone decisiones de etapa 2 para ordinales 269, 324 y 394 y también sigue en borrador. Ninguno cambia por sí solo la selección formal.
+- **R2 por semillas:** [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184), head `64526b7f9e7c8184b2e62b863c2275e33c023704`, sigue abierto en borrador. El pin de datos de origen `465404299015010c2c24b6c63ab327fb311614a5` es distinto del head. Registra 467 pares/467 IDs de obra en la segunda tanda, 43 obras cruzadas con R1, más las prioridades B1 y el cribado B2–B8. Los estados P/A/E1/D y las lecturas anotadas siguen siendo los estados del paquete; no son selección consolidada.
+- **Conciliación R1/R2:** [#215](https://github.com/xiidigital/PartyRole-Spec/pull/215), head `9203c0d9b81c715caf2f22ef21e676f11b60737f`, salió de borrador y reporta 634 pares dirigidos, 587 IDs OpenAlex distintos de citantes y 425 DOI distintos no vacíos. Estos denominadores no son equivalentes entre sí. Depende del paquete R2 de #184: el orden verificable es revisar/integrar #184 antes de usar el agregado de #215 como base integrada. La conciliación de denominadores no sustituye selección ni nuevas rondas de citas.
+- **Calidad y elegibilidad:** [#217](https://github.com/xiidigital/PartyRole-Spec/pull/217), head `43c1a22939957aab8c52c6e04419d750620182b8`, salió de borrador; propone cuatro fichas para comparación y conserva E-CARGO como provisional. [#218](https://github.com/xiidigital/PartyRole-Spec/pull/218), head `b1f15353b4b7244f946053e5315e99e327803d38`, propone decisiones de etapa 2 para ordinales 269, 324 y 394 y también sigue en borrador. Ninguno cambia por sí solo la selección formal.
 - **Acceso de texto:** siguen abiertos [#214](https://github.com/xiidigital/PartyRole-Spec/issues/214) (Grote et al., ordinal 211), [#219](https://github.com/xiidigital/PartyRole-Spec/issues/219) (Wood, 269) y [#220](https://github.com/xiidigital/PartyRole-Spec/issues/220) (Weigand et al., 394). Sus resúmenes o metadatos no reemplazan los pasajes. Si el acceso no se resuelve, se conserva A con el faltante concreto; no se convierte en E1.
 
 Parte de las evaluaciones de texto ya puede avanzar con pasajes y versiones existentes, una vez revisados sus PR; eso no requiere más literatura. Las obras aún ambiguas o con texto inaccesible requieren lectura primaria legítima o una decisión explícita de mantenerlas pendientes, nunca una inferencia de exclusión.
@@ -41,7 +41,7 @@ El inventario saliente de [#3](https://github.com/xiidigital/PartyRole-Spec/issu
 3. Revisar propuestas #217/#218 y tomar por obra decisiones documentadas con evidencia disponible. Mantener pendientes #214/#219/#220 mientras falte el texto exacto; no cambiar estados históricos ni imponer inclusión.
 4. Desde la lista de textos elegibles, ejecutar y registrar las citas entrantes requeridas por el protocolo y continuar las rondas hasta una ronda completa sin nuevas obras elegibles. Esta es la evidencia nueva más clara que no aporta un recuento acumulado de pares.
 5. Cerrar por separado la conciliación saliente de #3: conservar 15/14, los 8 cotejos y 6 pendientes, resolver los localizadores no finos de las dos llamadas repetidas cuando el texto citante lo permita y mantener F-0001 provisional mientras corresponda.
-6. Conciliar las 11 líneas y sus 22 combinaciones, motivos de parada y deduplicación. Para las 16 sin evidencia reproducible en main, primero recuperar trazas existentes; si no existen, una ejecución E-05 individual es necesaria antes de afirmar cobertura. Cerrar el mapa solo cuando cada línea, su cribado, selección, extracción y rastreo de citas tengan estado y denominador explícitos.
+6. Conciliar las 11 líneas y sus 22 combinaciones, motivos de parada y deduplicación. Para las 16 sin evidencia reproducible en main, primero recuperar trazas existentes; si no se recuperan, no afirmar cobertura. Cualquier ejecución futura bajo E-05 queda fuera de este bloque. Cerrar el mapa solo cuando cada línea, su cribado, selección, extracción y rastreo de citas tengan estado y denominador explícitos.
 
 ```mermaid
 flowchart TD
@@ -55,10 +55,18 @@ flowchart TD
   G --> H["Reconciliar #182 con #183"]
   D --> J["R1 #181 integrado; R2 #184 borrador"]
   J --> K["#215 depende de #184 para el agregado R1/R2"]
-  T --> L["#217/#218 borradores; #214/#219/#220 acceso/texto"]
+  T --> L["#217 en revisión y #218 borrador; #214/#219/#220 acceso/texto"]
   O["Referencias salientes de #3: 15 menciones / 14 obras"] -. "carril distinto" .-> C
   X["Análisis de estándares #29"] -. "no sustituye E-05 ni cites" .-> C
 ```
+
+## Corte de integración · 2026-12-19, 11:09 CDMX
+
+El listado de GitHub devolvió 52 PR abiertos (13 borradores) y 22 issues abiertos. De los PR abiertos, 25 se crearon el 19 de diciembre UTC; la búsqueda de fusiones para ese mismo corte devolvió cero. Es una foto de cola, no un conteo de bloqueos de investigación.
+
+1. **Cola principal:** revisar primero el contenido y la navegación de #184, manteniendo explícito el conflicto preexistente de #175 en bitácora y sin presentar el borrador como integrado. Verificar después que #215 use los mismos insumos aceptados de R2. No fusionar por separado los PR dependientes para simular avance.
+2. **Seguimiento compartido:** #206 permanece abierto y se trata por separado. Las adendas PR-03 y PR-12 esperan el estado efectivo de `main`; no multiplicar ediciones a STATUS, índice o bitácora en cada rama.
+3. **Cierre metodológico:** cobertura, decisiones por obra y ronda de citas son tres entregables distintos. No iniciar más búsquedas ni abrir PR adicionales para este corte. Las lecturas, los ensayos sintéticos y la limpieza de cola no sustituyen esos entregables.
 
 ## Límites del mapa
 
