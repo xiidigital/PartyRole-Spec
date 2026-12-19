@@ -184,11 +184,19 @@ def main() -> None:
     for work_id, doi in r2_doi_by_id.items():
         if doi:
             r2_ids_by_doi[doi].add(work_id)
+    doi_cross_id_pairs = {
+        (doi, r1_id, r2_id)
+        for doi in r1_r2_doi_overlap
+        for r1_id in r1_ids_by_doi[doi]
+        for r2_id in r2_ids_by_doi[doi]
+        if r1_id != r2_id
+    }
+    require(not doi_cross_id_pairs, "Un DOI compartido enlaza IDs OpenAlex diferentes")
     doi_only = {
         doi for doi in r1_r2_doi_overlap
         if not (r1_ids_by_doi[doi] & r2_ids_by_doi[doi])
     }
-    require(not doi_only, "Se encontró DOI compartido con IDs OpenAlex diferentes")
+    require(not doi_only, "Se encontró DOI compartido sin el mismo ID OpenAlex")
 
     batch_rows = []
     batch_sizes = []
