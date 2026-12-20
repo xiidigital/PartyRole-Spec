@@ -4,6 +4,17 @@
 
 
 
+
+## Adenda · una referencia directa que el índice no devolvió (20-12-2026, CDMX)
+
+La obra ya incluida de **Calafiore et al. 2017** (`W2760571717`, DOI 10.4230/LIPIcs.COSIT.2017.6) cita efectivamente a **Masolo et al. 2004**, [SRC-0002](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/02-bibliografia/semillas.md#src-0002, `W7250647378`). Verifiqué la [bibliografía editorial de Dagstuhl](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.COSIT.2017.6), entrada **[13]**, y el [PDF oficial, pp. impresas 6:5 y 6:7](https://drops.dagstuhl.de/storage/00lipics/lipics-vol086-cosit2017/LIPIcs.COSIT.2017.6/LIPIcs.COSIT.2017.6.pdf#page=5): en la primera localización se usa para distinguir categorías rígidas de roles antirrígidos y fundados; en la segunda aparece junto a [12] al explicar primitivas utilizadas en la formalización. La referencia [13] está en p. impresa 6:12. Esto documenta una relación de uso conceptual, no identidad total de los modelos.
+
+- **Referencia saliente, sentido documental:** `W2760571717 → W7250647378`.
+- **Si se orienta como el cruce entrante, semilla → citante:** `W7250647378 → W2760571717`. Esta arista **no** viene del índice: el [recibo guardado de R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json) para SRC-0002 registra 0 resultados devueltos, que no se corrige retrospectivamente.
+
+Es una limitación observada de cobertura del recibo, no prueba de por qué faltó la arista ni una obra nueva: **ambas ya estaban incluidas**. No aumenté los 634 pares del índice, no repetí su consulta y no usé esta observación para declarar una ronda sin nuevas elegibles. Esta revisión se limita a una salida de un texto incluido de R1 y no altera el corte #207 de referencias salientes de las tres semillas.
+
+
 ## Adenda · selección registrada y semillas con recibos (20-12-2026, CDMX)
 
 Contrasté el [instrumento de selección en main](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/piloto.csv) con los [recibos R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/consultas-cites-ronda1.json) y el [manifiesto R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json). Son **13 filas históricas: 7 I, 4 A, 1 E1 de etapa 1 y 1 D vinculada a una semilla**. Es el recuento de ese instrumento, no del corpus recuperado. Al seleccionar `etapa2=I`, las siete filas corresponden una a una a las siete semillas históricas ya consultadas:
