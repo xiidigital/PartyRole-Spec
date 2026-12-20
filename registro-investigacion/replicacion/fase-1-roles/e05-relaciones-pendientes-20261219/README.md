@@ -80,10 +80,14 @@ Se añadieron las seis combinaciones integradas en `main` a las 16 de este borra
 | Grupo | Celdas | Filas de proveedor | P por título | D | A |
 |---|---:|---:|---:|---:|---:|
 | Integradas en main | 6 | 900 | 66 | 367 | 467 |
-| En borrador #240 | 16 | 1 341 | 58 | 564 | 719 |
-| Total conciliado | 22 | 2 241 | 124 | 931 | 1 186 |
+| En borrador #240 | 16 | 1 341 | 58 | 645 | 638 |
+| Total conciliado | 22 | 2 241 | 124 | 1 012 | 1 105 |
 
-Las 2 241 filas son apariciones por proveedor, consulta y página; no son 2 241 obras. `cruce-filas-validas-22.csv` conserva cada ocurrencia, su etiqueta, motivo, identificador/DOI, ordinal, fuente y grupo de cruce. La clave primaria es DOI normalizado; si falta DOI se usa título, autor inicial y año normalizados. El cruce produjo 1 915 claves y 326 ocurrencias adicionales en grupos repetidos. Esas claves sirven para cotejar metadatos y no certifican identidad bibliográfica. En las 58 apariciones P nuevas hay 57 claves; la repetición primaria verificada es `10.1007/978-3-642-29764-9_17`, OpenAlex-05 ordinal 5 y Crossref-05 ordinal 38. No se extrapola ese resultado al conjunto global.
+Las cifras P/D/A de `matriz-22-combinaciones.csv` son sumas de los conteos de página de recibos/resúmenes históricos. Las columnas `P_cruce`, `D_cruce` y `A_cruce` muestran el corte recalculado desde las etiquetas de fila; las 22 celdas coinciden en ambos cortes. `auditoria-etiquetas-por-pagina.csv` registra fuente de conteo, archivo con la lectura/clasificación de filas, recibo, cruce y deltas por cada una de las 26 páginas. Todos los deltas son cero. Los enlaces de la matriz apuntan a un archivo individual por campo; no concatenan rutas. Para OpenAlex `"social roles" ontology`, el resumen histórico da p1 22/33/45 y p2 0/10/90 (P/D/A); las etiquetas de filas derivadas de `decisiones.json` en p1 y del CSV clasificado en p2 dan exactamente lo mismo. No hay diferencia histórica de D/A en esa celda.
+
+La cifra anterior del README y del primer comentario de #131 (931 D/1,186 A) no está respaldada por conteos por página ni por el cruce de filas. Subestimaba D y sobrestimaba A en 81 en el agregado de las 16 celdas nuevas. No corresponde a una clasificación histórica distinta ni a una divergencia entre matriz y cruce. Los valores respaldados por los recibos y filas son 645 D/638 A para el lote nuevo y 1,012 D/1,105 A en las 22 celdas. Se añadió un control negativo que intercambia D/A en una página no simétrica (OpenAlex `"social roles"` p1, 22/33/45) y confirma que el verificador detecta el intercambio.
+
+Las 2,241 filas son apariciones por proveedor, consulta y página; no son 2,241 obras. `cruce-filas-validas-22.csv` conserva cada ocurrencia, su etiqueta, motivo, identificador/DOI, ordinal, fuente y grupo de cruce. La clave primaria es DOI normalizado; si falta DOI se usa título, autor inicial y año normalizados. El cruce produce 1,915 claves de agrupación (no 1,915 obras comprobadas) y 326 ocurrencias adicionales en grupos repetidos. En las 58 apariciones P nuevas hay 57 claves; la repetición primaria verificada es `10.1007/978-3-642-29764-9_17`, OpenAlex-05 ordinal 5 y Crossref-05 ordinal 38. No se extrapola ese resultado al conjunto global.
 
 Solo cuentan las filas E-05 válidas. Las páginas excedentes Crossref `02`, `03`, `05` y `07`, el lote preliminar de Crossref-05 y los ocho recibos HTTP 400 de OpenAlex permanecen excluidos. OpenAlex-04 contiene cero filas por respuesta vacía real y no es error. Todas las 22 celdas mantienen su condición de parada; las filas P son candidatas por título, las D siguen pendientes y A describe únicamente el cribado titular. No se cambió ninguna D a exclusión definitiva y no se decide inclusión.
 
@@ -99,7 +103,7 @@ python3 verificar_22.py
 python3 reproducir_22.py
 ```
 
-`conciliar_22.py` vuelve a generar la matriz y el cruce desde los CSV de las 16 celdas y los insumos de filas copiadas del `main` fijado arriba. `verificar_22.py` coteja las 22 celdas, subtotales, recibos, etiquetas y cada fila cruzada; además comprueba que no aparezcan artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, presencia de procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
+`conciliar_22.py` vuelve a generar la matriz, el cruce y la auditoría por página desde los CSV de las 16 celdas y los insumos de filas copiadas del `main` fijado arriba. `verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, las paradas y procedencias; además comprueba que no aparezcan artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
 
 `SHA256SUMS-22` fija el resumen, código, productos y copias de insumos de `main` usados por esta conciliación.
 
@@ -108,7 +112,7 @@ flowchart LR
   M[6 celdas ya integradas en main] --> R[2 241 ocurrencias válidas]
   D[16 celdas del borrador #240] --> R
   R --> L[Etiquetas P / D / A preservadas]
-  L --> K[1 915 claves DOI o respaldo]
+  L --> K[1 915 claves DOI o respaldo; no obras comprobadas]
   K --> X[326 ocurrencias adicionales en grupos repetidos]
   X --> V[Verificador y dos reconstrucciones offline]
   V --> F[Lecturas secundarias y decisiones de corpus pendientes]
