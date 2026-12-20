@@ -23,3 +23,15 @@ flowchart LR
 ```
 
 Comprobación replicable: localizar las cinco claves en la cola, recuperar las rutas del recibo fijado, verificar versión y leer los pasajes arriba. En los registros pendientes, el fallo de acceso no es exclusión temática. Resultado de la tanda: dos contrastes técnicos documentados, tres pendientes de texto, 14 registros aún no atendidos de los 19; ninguna inclusión formal y ninguna declaración de parada de citas.
+
+### Adenda de acceso, 2026-12-20
+
+Conservo la tabla anterior como registro de la primera pasada. Los estados actualizados son:
+
+| Registro | Texto cotejado | Dictamen actualizado |
+| --- | --- | --- |
+| W4319881075 | Blums y Weigand, [versión editorial HTML](https://www.sciencedirect.com/science/article/pii/S0169023X23000083), *Data & Knowledge Engineering* 145, art. 102148; §§5.2–5.3, figs. 5, 7–8. | **P para contraste.** COFRIS distingue la capacidad y el título o licencia para ofrecer una prestación, los roles en el intercambio, la aceptación que constituye compromisos y su cumplimiento posterior. La oferta puede provenir de la party o de un agente suyo; por sí sola no acredita representación válida ni que se haya efectuado el pago. El §6.2 contrasta con ISO/IEC 15944-4:2015 desde COFRIS; es una lectura de los autores, no cotejo de cláusulas ni prueba de conformidad. |
+| W3206217478 | Blums y Weigand, [ficha editorial del capítulo ER 2021, pp. 315–329](https://link.springer.com/chapter/10.1007/978-3-030-89022-3_25). | **Sigue pendiente de texto completo.** El §1 y la referencia [7] del artículo de 2023 identifican inequívocamente este capítulo como el trabajo que extiende. Conservo ambos DOI y una relación de extensión, sin sumar corroboraciones independientes ni atribuir al capítulo los hallazgos del artículo. |
+| W4317615175 | Bogea Gomes et al., [copia íntegra de autor](https://www.researchgate.net/publication/367320061_Towards_a_core_ontology_of_organisational_transformation), §§4.1.1 y 4.1.4, figs. 3 y 6; [edición identificada por DOI](https://journals.sagepub.com/doi/10.3233/AO-230276), *Applied Ontology* 18(1), pp. 31–70. | **P para contraste, con reserva de versión.** Distingue puesto que puede existir vacante, titular, asignación vinculada a la membresía y roles organizacionales del puesto. La participación en la transformación se modela aparte como componente de un evento. No generalizo la cardinalidad de ocupación ni deduzco mandato legal a partir del puesto. La copia tiene paginación provisional; no la atribuyo a la edición final ni afirmo identidad entre archivos. |
+
+**Balance actualizado:** cuatro P para contraste técnico, un texto pendiente de acceso en esta tanda y 14 registros aún sin atender. Ninguna inclusión formal, búsqueda adicional en el índice ni cierre de ronda.
