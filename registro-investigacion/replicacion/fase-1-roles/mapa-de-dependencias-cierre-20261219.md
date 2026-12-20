@@ -23,6 +23,28 @@ flowchart LR
   E --> F
 ```
 
+### Contraste de cuatro mecanismos: qué hecho acredita cada evidencia
+
+Estas son decisiones de **extracción para RQ-03/RQ-04**, no de inclusión definitiva. Uso las [fichas de texto de la primera tanda](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7880522957) y su [cotejo complementario](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7880634946). Las cuatro fuentes se retienen para este contraste porque no responden a la misma pregunta de evidencia.
+
+| Fuente y decisión de extracción | Objeto y alcance que retengo | Contraejemplo a una equivalencia indebida |
+|---|---|---|
+| Hulstijn · `W7138911676` · §§8.1, 8.3–8.4, 8.6, defs. 8.1–8.2 | Condición de cualificación y entrada/salida de un vínculo de rol; relación conceptual y temporal. | Una parte puede reunir las condiciones sin haber adoptado el rol. Una salida documentada acota el vínculo; no prueba que se ejerció antes. |
+| Weigand, Johannesson y Guizzardi · `W4404868183` · §3.3 fig. 3 y §4 fig. 5, pp. 288–292 | Nombramiento de la profesora, asignación de una clase e impartición como hechos distintos en el modelo. | Aunque el horario vincule a una profesora con una clase, el registro de programación no acredita que la clase se impartió. |
+| Oruç y Aßmann · `W7241990778` · [§5.7, P1–P3](https://www.mdpi.com/2674-113X/5/4/55#sec5dot7-software-05-00055) | Vínculo registrado y evento de alta (P1), control de acceso de método (P2), transición tras una llamada exitosa (P3). Evidencia interna de software. | Un evento de alta no es una invocación. Un permiso no acredita una transición; y una transición interna no acredita un acto externo. Lectura del HTML editorial actual, no réplica de bytes ni ejecución del generador. |
+| Grote · `W7134900205` · [§5.2.1, p. 134 impresa](https://digital.ub.uni-paderborn.de/hs/download/pdf/8239121#page=154) | Responsabilidad y realización personal distinguidas por participantes del taller; conocimiento técnico, competencia para decidir y facultad para actuar no se usan como sinónimos. | Una matriz que señala a una persona como responsable no identifica por sí sola quién hizo el trabajo ni con qué facultad. No resuelve la cardinalidad de la figura ni equivale a un mandato. |
+
+**Inferencia de diseño, no afirmación de las fuentes.** Si un modelo general de parties y roles quiere responder *quién podía*, *quién quedó vinculado*, *quién tenía facultad* y *quién actuó*, no debe comprimir las cuatro preguntas en una sola etiqueta o un solo estado. Para el contraste conviene registrar por separado identidad de la parte, tipo de rol, contexto y vigencia del vínculo, facultad con su ámbito, y evidencia del acto. Una misma fuente puede respaldar más de un hecho solo si documenta cada uno. «No consta el acto» no significa «el acto no ocurrió». Tampoco impongo una cardinalidad general ni equiparo permiso técnico con representación jurídica.
+
+```mermaid
+flowchart LR
+  Q["Cualificación documentada"] -. "no acredita por sí sola" .-> V["Vínculo contextual y vigente"]
+  V -. "no acredita por sí solo" .-> F["Facultad con alcance identificado"]
+  F -. "no acredita por sí sola" .-> E["Acto observado o registrado"]
+```
+
+**Tres controles de lectura.** Con un alta de software sin evento de invocación, se admite *vínculo* y se deja *invocación no acreditada*; con horario sin constancia de impartición, se admite *asignación* y se deja *ejercicio no acreditado*; con perfil de responsabilidad sin identificador del ejecutor ni instrumento habilitante, se admite *responsabilidad prescrita* y se dejan *acto y mandato no acreditados*. Son contraejemplos documentales reproducibles leyendo los pasajes, no ensayos de código ni observaciones nuevas.
+
 ## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
