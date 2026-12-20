@@ -18,6 +18,46 @@ Las restantes 15 obras no dieron coincidencia exacta en esas dos columnas. En pa
 
 **Dependencia rescatable para la selección:** el PDF y la ficha de Hulstijn (`SRC-0182`, DOI `10.1007/978-981-96-5290-7_8`) ya están preservados en [el commit de origen](https://github.com/xiidigital/PartyRole-Spec/commit/9dc03c45dc6403172177b4c3faa70227e8faec3e), no en el main `8c9785b` contrastado. Los tres PR individuales [#210](https://github.com/xiidigital/PartyRole-Spec/pull/210), [#211](https://github.com/xiidigital/PartyRole-Spec/pull/211) y [#216](https://github.com/xiidigital/PartyRole-Spec/pull/216) aportan una ficha cada uno. Para no arrastrar todo el bloque de #200, aislar la ficha, el PDF publicado CC BY y las entradas de registro de **ese** SRC, contrastar colisiones de ID/DOI antes de integrar y hacer una sola actualización de navegación para las fichas que queden en main. No tomar el README ajeno a SRC-0182 de aquel commit como dependencia. Esto no resuelve la conservación de #212 ni se apoya en ella.
 
+## Control de duplicados entre tandas R1–R4 · 20-12-2026, CDMX
+
+Recalculé por ID exacto la pertenencia a rondas anteriores, sin repetir consultas ni modificar capturas. Entradas: [167 pares R1](https://github.com/xiidigital/PartyRole-Spec/blob/a92646814cec5771f54a914a29419a5ce852bff9/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/pares-semilla-citante.csv), [467 pares R2](https://github.com/xiidigital/PartyRole-Spec/blob/a92646814cec5771f54a914a29419a5ce852bff9/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl), [2 pares R3](https://github.com/xiidigital/PartyRole-Spec/blob/a92646814cec5771f54a914a29419a5ce852bff9/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r3-20261220/cribado-r3.csv), las siete semillas históricas (`W2121939662, W2099405401, W2760571717, W2804814898, W2038429440, W7250647378, W3135634956`) y [154 pares R4](https://github.com/xiidigital/PartyRole-Spec/blob/a92646814cec5771f54a914a29419a5ce852bff9/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/cribado-r4.csv).
+
+Primero parseé los CSV según delimitador y comillas y el JSONL por registro. Formé un conjunto con `citing_openalex_id` de R1 y R3, `citing_work.openalex_id` de R2 y los siete IDs de semilla. Lo usé contra `citing_openalex_id` de R4; para contar obras por estado tomé IDs distintos, no apariciones. La unidad de procedencia sigue siendo `(seed_id, page, ordinal, citing_openalex_id)`.
+
+- R4 conserva **154 apariciones / 153 IDs distintos**. Las **20** marcas históricas D sí apuntan a IDs previos, pero aparecen **24 coincidencias adicionales que habían quedado P**, para un total de **44** apariciones con ID previo en el conjunto cotejado.
+- Los **109** IDs distintos sin coincidencia previa se dividen en **86** IDs P (**87** apariciones) y **23** E1 titulares. No son 109 obras nuevas verificadas por DOI, 86 inclusiones ni un motivo para abrir nuevas consultas.
+- El control negativo cambió una D realmente previa por una P sin ID previo sin cambiar el total de marcas. El conteo simple no detecta ese intercambio y el cruce por pertenencia sí lo rechaza.
+- Los 24 casos no desaparecen del expediente: su arista desde la semilla R4 se conserva y la eventual decisión pendiente se retoma en el registro existente. No se reemplazan retrospectivamente la P ni el motivo histórico. Las etiquetas de pertenencia y de pertinencia no son la misma decisión.
+
+| Ordinal R4, página 1 de `W2133727307` | ID de obra | Localizador previo, R2 `SRC-0001` |
+|---:|---|---|
+| 1 | `W1495712467` | p1:50 |
+| 12 | `W2059501804` | p2:12 |
+| 13 | `W1555191384` | p2:22 |
+| 14 | `W2076402187` | p2:27 |
+| 15 | `W2790823473` | p2:42 |
+| 16 | `W2272042402` | p2:49 |
+| 19 | `W4250862576` | p2:69 |
+| 21 | `W86882898` | p3:1 |
+| 23 | `W2100180274` | p3:9 |
+| 30 | `W2167427590` | p3:62 |
+| 31 | `W1529717444` | p3:70 |
+| 33 | `W1702147533` | p3:72 |
+| 34 | `W2162152221` | p3:77 |
+| 35 | `W2103912058` | p3:92 |
+| 36 | `W2399729479` | p3:96 |
+| 37 | `W1982283142` | p4:11 |
+| 38 | `W1769989737` | p4:16 |
+| 39 | `W2189000686` | p4:18 |
+| 41 | `W2057509737` | p4:48 |
+| 44 | `W2259473106` | p4:62 |
+| 45 | `W10714571` | p4:85 |
+| 47 | `W1584612305` | p4:90 |
+| 48 | `W15871500` | p4:91 |
+| 53 | `W2740307432` | p5:14 |
+
+La verificación de pertenencia no requiere reconsultar ni volver a cribar estos 24 como obras distintas. Tampoco adjudica su elegibilidad: R4 sigue siendo un lote de candidatas y el cruce **no** cierra una ronda de E-05.
+
 ## Control de integración por cabezas exactas · 20-12-2026, CDMX
 
 Seguí [main `8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) al verificar las dos ramas. No cambié sus estados y no confundí la posibilidad técnica de fusionar con aprobación metodológica.
