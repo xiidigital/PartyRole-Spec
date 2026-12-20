@@ -71,6 +71,31 @@ flowchart TD
 
 **Resultado de síntesis.** Retengo como mínimo seis elementos distinguibles: **party**, **tipo de rol**, **cualificación**, **vínculo contextual/temporal**, **facultad** y **acto con procedencia**. Las ocho familias son distinciones de lectura, no ocho clases obligatorias ni ocho hallazgos empíricos. La vigencia, ausencia de datos y procedencia se deben poder declarar sin rellenarlas por inferencia. Esta comparación no determina cardinalidad universal, representación legal ni cuántas obras serán incluidas. Los vínculos entre fuentes se preservan para no contar una extensión de un modelo como corroboración independiente.
 
+### Cruce de citas ya guardadas sobre los 16 IDs · 20-12-2026, CDMX
+
+Amplié el [cruce de las cinco fichas](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7880688295) a la unidad exacta de esta síntesis: catorce P de texto, un A y una semilla P/I histórica. Método reproducible: filtrar los [167 pares R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/pares-semilla-citante.csv) por `citing_openalex_id` y los [467 pares R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl) por `citing_work.openalex_id`; después comprobar cada uno de los 16 IDs como semilla solicitada en los [recibos R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/consultas-cites-ronda1.json) y el [manifiesto R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json). No se deduplica por parecido de nombre, y se mantienen los pares de semillas diferentes. Página y posición se anotan como `p:posición` donde el archivo R2 las conserva.
+
+| Obra | Estado de texto | Cita a estas semillas en R1 | Cita a estas semillas en R2 | Consulta entrante de la propia obra |
+|---|---|---|---|---|
+| `W2130485792` | P de texto | — | `W2038429440` (1:12) | No consta |
+| `W3161906559` | P de texto | — | `W2038429440` (1:17) | No consta |
+| `W7138911676` | P de texto | — | `W2038429440` (5:42) | No consta |
+| `W2213201536` | P de texto | `W2121939662` | — | No consta |
+| `W4206325157` | P de texto | `W2121939662` | `W3135634956` (1:2) | No consta |
+| `W3204449497` | P de texto | `W2121939662` | `W2038429440` (4:81) | No consta |
+| `W1577370705` | P de texto | — | `W2038429440` (1:87) | No consta |
+| `W2019546779` | P de texto | `W2121939662` | — | No consta |
+| `W4404868183` | P de texto | — | `W3135634956` (1:4) | No consta |
+| `W7134900205` | P de texto | — | `W2038429440` (5:40) | No consta |
+| `W7241990778` | P de texto | — | `W2038429440` (5:53) | No consta |
+| `W2133727307` | P de texto | `W2099405401` | `W2038429440` (1:48) | No consta |
+| `W2998269553` | P de texto | `W2121939662`, `W2099405401` | `W2038429440` (5:18) | No consta |
+| `W2171475148` | P de texto | — | `W2038429440` (1:89) | No consta |
+| `W4213032647` | A por edición | — | `W2038429440` (4:37) | No consta |
+| `W2121939662` | P/I previo | — | `W2038429440` (1:29) | R1, una página |
+
+Los **14 P** aparecen como citantes en al menos un lote y conservan **19 pares** (7 en R1, 12 en R2), pero **0/14** tienen recibo como semilla consultada en estos dos lotes. El único ID de esta tabla con recibo propio es Loebe en R1, una página, lo que no demuestra una ronda completa. No sumo E-CARGO al grupo de textos elegibles. Una obra que cita una semilla histórica no es evidencia de que se recuperaron, a su vez, las obras que la citan. «No consta» tampoco significa cero citas ni una consulta que falló. Por tanto, antes de plantear cualquier ejecución nueva hay que fijar el grupo elegible y localizar otras trazas existentes para esas obras exactas. No se abrieron consultas, no se cambiaron inclusiones y no se declara satisfecha la parada E-05.
+
 ## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
