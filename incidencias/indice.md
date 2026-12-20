@@ -70,3 +70,8 @@ El [avance de las dos variantes de modelado conceptual](https://github.com/xiidi
 ### Adenda PR-12 · recuperación E-05 de las 16 combinaciones (2026-12-19)
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [paquete y recibos](../registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/README.md). Se documentaron ocho celdas Crossref con 900 filas válidas y 38 apariciones P por título; las páginas excedentes se conservan por separado y no cuentan como válidas. Las ocho celdas OpenAlex terminaron en HTTP 400 por incompatibilidad del endpoint con `title_and_abstract.search`; no son ceros. No hay inclusión formal. Próximo paso: resolver esa compatibilidad sin cambiar el alcance, y revisar cada página antes de continuar.
+
+
+### Corrección OpenAlex y cierre de las 16 combinaciones E-05 · PR #240 (2026-12-19)
+
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [paquete y recibos](../registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/README.md). E-05 define title_and_abstract.search como parte de filter; los primeros HTTP 400 se debieron a una forma de solicitud incorrecta del cliente. Las ocho llamadas corregidas devolvieron HTTP 200. Las 16 combinaciones tienen recibo, filas o cero real, cribado y parada E-05. OpenAlex: 441 filas/20 P; Crossref: 900/38 P. P son candidatas por título, sin inclusión formal. Verificador offline aprobado.

@@ -2,12 +2,14 @@
   "id": "openalex-04",
   "proveedor": "OpenAlex",
   "consulta_literal": "\"identidad\" \"modelado conceptual\"",
-  "consulta_parametro": "title_and_abstract.search",
-  "filtro": "to_publication_date:2026-12-12",
-  "limite_por_pagina": 100,
-  "cursor_inicial": "*",
-  "orden": "relevancia del proveedor",
-  "fecha_hora_cdmx_inicio": "2026-12-19T18:33:31-06:00",
+  "consulta_parametro": "title_and_abstract.search dentro de filter",
+  "parametros_saneados": {
+    "per_page": 100,
+    "cursor_inicial": "*",
+    "filter": "to_publication_date:2026-12-12,title_and_abstract.search:\"identidad\" \"modelado conceptual\""
+  },
+  "metodo_de_envio": "GET; autenticación en Authorization: Bearer; clave nunca en URL ni archivo",
+  "fecha_hora_cdmx_inicio": "2026-12-19T18:53:12-06:00",
   "campos_conservados": [
     "ordinal",
     "id_proveedor",
@@ -18,24 +20,31 @@
     "clasificacion",
     "razon"
   ],
-  "paginas": [],
-  "estado": "error",
-  "condicion_parada": "pendiente",
-  "http_status": 400,
-  "error_tipo": "HTTPError",
-  "detalle_sanitizado": "OpenAlex API: `title_and_abstract.search` no está admitido por el endpoint actual; se preserva la consulta exigida sin sustituirla.",
-  "fecha_hora_cdmx_error": "2026-12-19T18:33:32-06:00",
-  "intento_pagina_1": {
-    "pagina": 1,
-    "http_status": 400,
-    "total_declarado": null,
-    "bruto": null,
-    "detalle": "la API rechazó title_and_abstract.search como parámetro no válido; no se obtuvo una respuesta de resultados y no se registra como cero"
-  },
-  "parametros_saneados": {
-    "title_and_abstract.search": "\"identidad\" \"modelado conceptual\"",
-    "filter": "to_publication_date:2026-12-12",
-    "per_page": 100,
-    "cursor_inicial": "*"
-  }
+  "paginas": [
+    {
+      "pagina": 1,
+      "fecha_hora_cdmx": "2026-12-19T18:53:12-06:00",
+      "http_status": 200,
+      "total_declarado": 0,
+      "bruto": 0,
+      "cursor_enviado": "*",
+      "cursor_siguiente_disponible": false,
+      "cribado": "revisión humana por título",
+      "pertinente_titulo": 0,
+      "dudoso_titulo": 0,
+      "ajeno_titulo": 0,
+      "precision": null
+    }
+  ],
+  "estado": "completa",
+  "total_declarado": 0,
+  "bruto_acumulado": 0,
+  "cursor_siguiente_disponible": false,
+  "condicion_parada": "agotamiento real del cursor antes de página completa de 100",
+  "precision_ultima_pagina": null,
+  "error_causa_confirmada": "el cliente envió title_and_abstract.search como parámetro independiente; E-05 exige incluirlo dentro de filter",
+  "estado_intento_400": "histórico, sintaxis corregida; no se cuenta como error de servicio ni como resultado cero",
+  "filas": 0,
+  "filtro_enviado_literal": "to_publication_date:2026-12-12,title_and_abstract.search:\"identidad\" \"modelado conceptual\"",
+  "url_inicial_sin_credencial": "https://api.openalex.org/works?filter=to_publication_date%3A2026-12-12%2Ctitle_and_abstract.search%3A%22identidad%22+%22modelado+conceptual%22&per_page=100&cursor=%2A"
 }

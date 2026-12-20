@@ -2,12 +2,14 @@
   "id": "openalex-02",
   "proveedor": "OpenAlex",
   "consulta_literal": "\"identity\" \"individuation\" ontology",
-  "consulta_parametro": "title_and_abstract.search",
-  "filtro": "to_publication_date:2026-12-12",
-  "limite_por_pagina": 100,
-  "cursor_inicial": "*",
-  "orden": "relevancia del proveedor",
-  "fecha_hora_cdmx_inicio": "2026-12-19T18:33:30-06:00",
+  "consulta_parametro": "title_and_abstract.search dentro de filter",
+  "parametros_saneados": {
+    "per_page": 100,
+    "cursor_inicial": "*",
+    "filter": "to_publication_date:2026-12-12,title_and_abstract.search:\"identity\" \"individuation\" ontology"
+  },
+  "metodo_de_envio": "GET; autenticación en Authorization: Bearer; clave nunca en URL ni archivo",
+  "fecha_hora_cdmx_inicio": "2026-12-19T18:51:13-06:00",
   "campos_conservados": [
     "ordinal",
     "id_proveedor",
@@ -18,24 +20,31 @@
     "clasificacion",
     "razon"
   ],
-  "paginas": [],
-  "estado": "error",
-  "condicion_parada": "pendiente",
-  "http_status": 400,
-  "error_tipo": "HTTPError",
-  "detalle_sanitizado": "OpenAlex API: `title_and_abstract.search` no está admitido por el endpoint actual; se preserva la consulta exigida sin sustituirla.",
-  "fecha_hora_cdmx_error": "2026-12-19T18:33:31-06:00",
-  "intento_pagina_1": {
-    "pagina": 1,
-    "http_status": 400,
-    "total_declarado": null,
-    "bruto": null,
-    "detalle": "la API rechazó title_and_abstract.search como parámetro no válido; no se obtuvo una respuesta de resultados y no se registra como cero"
-  },
-  "parametros_saneados": {
-    "title_and_abstract.search": "\"identity\" \"individuation\" ontology",
-    "filter": "to_publication_date:2026-12-12",
-    "per_page": 100,
-    "cursor_inicial": "*"
-  }
+  "paginas": [
+    {
+      "pagina": 1,
+      "fecha_hora_cdmx": "2026-12-19T18:51:13-06:00",
+      "http_status": 200,
+      "total_declarado": 302,
+      "bruto": 100,
+      "cursor_enviado": "*",
+      "cursor_siguiente_disponible": true,
+      "cribado": "revisión humana por título",
+      "pertinente_titulo": 3,
+      "dudoso_titulo": 82,
+      "ajeno_titulo": 15,
+      "precision": 0.03
+    }
+  ],
+  "estado": "completa",
+  "total_declarado": 302,
+  "bruto_acumulado": 100,
+  "cursor_siguiente_disponible": true,
+  "condicion_parada": "primera página completa con menos de 10 % pertinente",
+  "precision_ultima_pagina": 0.03,
+  "error_causa_confirmada": "el cliente envió title_and_abstract.search como parámetro independiente; E-05 exige incluirlo dentro de filter",
+  "estado_intento_400": "histórico, sintaxis corregida; no se cuenta como error de servicio ni como resultado cero",
+  "filas": 100,
+  "filtro_enviado_literal": "to_publication_date:2026-12-12,title_and_abstract.search:\"identity\" \"individuation\" ontology",
+  "url_inicial_sin_credencial": "https://api.openalex.org/works?filter=to_publication_date%3A2026-12-12%2Ctitle_and_abstract.search%3A%22identity%22+%22individuation%22+ontology&per_page=100&cursor=%2A"
 }
