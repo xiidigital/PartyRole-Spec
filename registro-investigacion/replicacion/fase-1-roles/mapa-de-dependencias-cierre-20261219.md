@@ -5,6 +5,19 @@
 
 
 
+## Cruce de procedencias con las 2.241 filas de cobertura · 20-12-2026, CDMX
+
+Cotejé las 17 obras del bloque (16 ya dictaminadas, más Caetano y Tribolet) contra [las 2.241 filas archivadas de #240](https://github.com/xiidigital/PartyRole-Spec/blob/b51f53f632c2f6e9fe9b85da5e4c4256d57e97dd/registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/cruce-filas-validas-22.csv), usando igualdad exacta de `id_proveedor` o DOI normalizado de la columna `doi`. Interpreté el CSV respetando comillas y saltos de línea internos: 2.241 filas de datos, todas con los 16 campos esperados. No usé similitud de título o autor para declarar identidad. Resultaron **dos obras con tres apariciones**:
+
+| Obra | Procedencias de búsqueda | Cómo se registra |
+|---|---|---|
+| Boella y van der Torre 2006, `W1577370705`, `10.1007/11961536_6` | Crossref-07, p1 ordinal 15 [línea 736](https://github.com/xiidigital/PartyRole-Spec/blob/b51f53f632c2f6e9fe9b85da5e4c4256d57e97dd/registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/cruce-filas-validas-22.csv#L736); Crossref de la cadena histórica, p1 ordinal 40 [línea 1985](https://github.com/xiidigital/PartyRole-Spec/blob/b51f53f632c2f6e9fe9b85da5e4c4256d57e97dd/registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/cruce-filas-validas-22.csv#L1985). Como citante de SRC-0001 aparece también en [R2 p1 posición 87](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl#L87). | Una sola propuesta de selección con tres procedencias. No confundir con el artículo de 2007, que ya tiene I histórica. |
+| Loebe 2007, `W2121939662`, `10.3233/apo-2007-031` | OpenAlex de la cadena histórica, p1 ordinal 10 [línea 2055](https://github.com/xiidigital/PartyRole-Spec/blob/b51f53f632c2f6e9fe9b85da5e4c4256d57e97dd/registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/cruce-filas-validas-22.csv#L2055). | Vincular a la I histórica; no crear otra inclusión por hallazgo en la matriz de cobertura. |
+
+Las restantes 15 obras no dieron coincidencia exacta en esas dos columnas. En particular, el trabajo SoLEE de Toyoshima (`W3003391406`) no sustituye a ICBO (`W3204449497`). Esta comprobación no cambia las etiquetas originales, no genera candidatos ni vuelve entrantes las referencias de bibliografía. Tampoco acredita una ronda E-05.
+
+**Dependencia rescatable para la selección:** el PDF y la ficha de Hulstijn (`SRC-0182`, DOI `10.1007/978-981-96-5290-7_8`) ya están preservados en [el commit de origen](https://github.com/xiidigital/PartyRole-Spec/commit/9dc03c45dc6403172177b4c3faa70227e8faec3e), no en el main `8c9785b` contrastado. Los tres PR individuales [#210](https://github.com/xiidigital/PartyRole-Spec/pull/210), [#211](https://github.com/xiidigital/PartyRole-Spec/pull/211) y [#216](https://github.com/xiidigital/PartyRole-Spec/pull/216) aportan una ficha cada uno. Para no arrastrar todo el bloque de #200, aislar la ficha, el PDF publicado CC BY y las entradas de registro de **ese** SRC, contrastar colisiones de ID/DOI antes de integrar y hacer una sola actualización de navegación para las fichas que queden en main. No tomar el README ajeno a SRC-0182 de aquel commit como dependencia. Esto no resuelve la conservación de #212 ni se apoya en ella.
+
 ## Control de integración por cabezas exactas · 20-12-2026, CDMX
 
 Seguí [main `8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) al verificar las dos ramas. No cambié sus estados y no confundí la posibilidad técnica de fusionar con aprobación metodológica.
