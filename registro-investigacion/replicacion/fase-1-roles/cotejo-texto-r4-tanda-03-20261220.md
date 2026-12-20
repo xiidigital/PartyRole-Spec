@@ -1,0 +1,25 @@
+# R4 · Tercera tanda: calificación, activación y ejercicio
+
+Fecha: 2026-12-20, Ciudad de México. Últimos nueve registros de la primera pasada dirigida sobre los 19 P sin coincidencia previa de la [cola R4](cola-r4-cotejada-20261220.csv). Se usaron rutas directas y consultas de título exacto para localizar esas obras, sin búsquedas temáticas nuevas ni tráfico a OpenAlex, Crossref o Scopus. Los dictámenes siguientes no son inclusiones formales.
+
+| Registro | Fuente primaria y localizador | Dictamen provisional |
+| --- | --- | --- |
+| W33605851 | Baldoni, Baroglio y Capuzzimati, [ficha del capítulo](https://link.springer.com/chapter/10.1007/978-3-319-14484-9_20), pp. 388–405; [copia institucional EMAS](https://iris.unito.it/retrieve/e27ce429-1d0a-2581-e053-d805fe0acbaa/2014_EMAS_4aperto.pdf#page=3), definiciones 2–3. La copia identifica la versión de taller; no se equipara página por página con Springer. | **P técnico.** El tipo del rol recoge compromisos posibles de las acciones y la compatibilidad exige que el agente pueda satisfacerlos. El chequeo se aplica al asumir el rol; compatibilidad no equivale a asignación ni acredita cumplimiento. |
+| W2145906432 | Kamina y Tamai, [texto COP 2009](https://soft.vub.ac.be/cop09/papers/a4-kamina.pdf), §§2.3–2.4, 2.6. DOI 10.1145/1562112.1562116. | **P técnico.** NextEJ separa vínculo persistente, activación en un contexto y desvinculación. Fuera del ámbito la instancia puede conservar su estado sin habilitar invocaciones. El ámbito de ejecución no equivale a la vigencia de un mandato. |
+| W2130311044 | Monpratarnchai y Tamai, [texto del autor ECTICON 2008](https://ttamai.sakura.ne.jp/pub/ECTICON08.pdf), §§II–III, fig. 1. DOI 10.1109/ECTICON.2008.4600367. | **P técnico.** EpsilonJ modela jugador, rol y contexto, y la vinculación habilita operaciones por despacho. Es antecedente de NextEJ según la comparación explícita de Kamina y Tamai §2.3; no son dos confirmaciones independientes del mecanismo de activación de NextEJ. |
+| W2012264922 | Tamai y Monpratarnchai, [referencia del autor](https://ttamai.sakura.ne.jp/publications.html), APSEC 2014, pp. 110–117, DOI 10.1109/APSEC.2014.25. | **Pendiente de texto.** Referencia identificada; no se verificaron pasajes. No importar resultados de EpsilonJ a este trabajo. |
+| W2117520906 | Monpratarnchai y Tamai, [referencia del autor](https://ttamai.sakura.ne.jp/epsilon-publications.html), EASe 2011, pp. 69–78, DOI 10.1109/EASE.2011.12. | **Pendiente de texto.** Referencia identificada; no se verificaron pasajes ni el resultado del caso. |
+| W1967195989 | Boella, Cerisara y Grenna, [texto en actas WOA 2009](https://www.ailab.unipr.it/woa09/papers/Boella.pdf), fig. 6 y descripción de despacho y sesión. Registro DOI 10.1145/1562100.1562106; no se comprobó identidad de archivos con la edición ACM. | **P técnico.** En la aplicación derivada de powerJava, la identidad del usuario y su rol activo en una sesión son datos distintos; el rol activo gobierna el despacho y la instancia puede persistirse. No confundir autenticación, rol activo y registro del acto ejecutado. Es una aplicación de powerJava, no evidencia independiente de sus principios. |
+| W2160536524 | Hu, Mao y Chen, [edición 2013](https://www.jsoftware.us/vol8/jsw0801-20.pdf), §IV, reglas de transición del agente. DOI 10.4304/jsw.8.1.151-159. | **P técnico.** OragentL mantiene roles asumidos con estado y colas de comportamientos activos e inactivos; asumir o activar el rol no constituye ejecución de cada comportamiento. |
+| W2324096654 | Hu, Mao y Chen, [texto editorial depositado por Mao](https://www.researchgate.net/publication/259603929_jiyuzuzhidemianxiang_Agent_chengxushejijiqiyuyan_Oragent), 2012, pp. 2923–2936, §3.2.1. DOI 10.3724/SP.J.1001.2012.04298. | **P técnico.** El rol está ligado a un grupo; la semántica distingue asumir, dejar, activar y desactivar, con precondiciones del modelo. Comparte autores y familia técnica con OragentL; no contar como dos corroboraciones independientes ni afirmar identidad de versiones. |
+| W2325923102 | Tang, Peng, Ren y Cui, [PDF de revista](https://files.sciengine.com/pdfs/1000-9825/273C408D7B16469FA8C56663660123D2.pdf), 2011, pp. 2020–2035, §§3.1.1–3.1.3. DOI 10.3724/SP.J.1001.2011.03846. | **P técnico.** DR separa objeto fuente y objeto rol durante creación y reenvío de mensajes. Su delegación es una operación de software, no mandato jurídico; este caso sirve para que el modelo no los confunda. |
+
+```mermaid
+flowchart LR
+    T["Tipo de rol"] --> C["Cualificación comprobada"]
+    C -. "No implica asignación" .-> V["Vínculo al contexto"]
+    V --> A["Activación"]
+    A -. "No implica que ocurrió" .-> E["Acto observado"]
+```
+
+**Balance de las tres tandas:** 19/19 registros atendidos en esta pasada: 12 P con texto para contraste, un contextual y seis pendientes de evidencia. Los recuentos son por registro revisado, no por mecanismo independiente; las familias con dependencias se conservan explícitas. Esto no resuelve los dudosos de R4, no modifica `piloto.csv` y no equivale a una ronda de citas sin nuevas obras elegibles.
