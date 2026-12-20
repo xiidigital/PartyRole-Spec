@@ -72,3 +72,44 @@ flowchart TD
 ## Excepción y siguiente paso
 
 Las ocho celdas OpenAlex ya tienen una página válida y una condición E-05 comprobada: páginas 1 completas con P menor a 10 % o agotamiento real antes de 100 filas. Crossref conserva sus ocho paradas E-05. El verificador offline pasa sobre las 16 celdas. No se consultaron resúmenes/textos completos ni se adjudicó inclusión formal.
+
+## Conciliación de cobertura: 22 combinaciones
+
+Se añadieron las seis combinaciones integradas en `main` a las 16 de este borrador. La línea base se fijó en `main` `8c9785b2907fdf7841b778afcf1a26d377f60db0`; las cuatro celdas de `role` + modelado conceptual provienen del paquete integrado por [#183](https://github.com/xiidigital/PartyRole-Spec/pull/183) (head verificado `b036e885e5c8d745ba9c9ffb07a5327d31451ca7`). Las otras dos son "social roles" ontology en ambos proveedores, documentadas por [#182](https://github.com/xiidigital/PartyRole-Spec/pull/182), con dos páginas OpenAlex (continuación HTTP 200 de consultas.json) y una Crossref. La matriz incluye consulta, proveedor, total declarado, páginas, bruto, etiquetas P/D/A, condición de parada y recibo o ruta de procedencia por celda.
+
+| Grupo | Celdas | Filas de proveedor | P por título | D | A |
+|---|---:|---:|---:|---:|---:|
+| Integradas en main | 6 | 900 | 66 | 367 | 467 |
+| En borrador #240 | 16 | 1 341 | 58 | 564 | 719 |
+| Total conciliado | 22 | 2 241 | 124 | 931 | 1 186 |
+
+Las 2 241 filas son apariciones por proveedor, consulta y página; no son 2 241 obras. `cruce-filas-validas-22.csv` conserva cada ocurrencia, su etiqueta, motivo, identificador/DOI, ordinal, fuente y grupo de cruce. La clave primaria es DOI normalizado; si falta DOI se usa título, autor inicial y año normalizados. El cruce produjo 1 915 claves y 326 ocurrencias adicionales en grupos repetidos. Esas claves sirven para cotejar metadatos y no certifican identidad bibliográfica. En las 58 apariciones P nuevas hay 57 claves; la repetición primaria verificada es `10.1007/978-3-642-29764-9_17`, OpenAlex-05 ordinal 5 y Crossref-05 ordinal 38. No se extrapola ese resultado al conjunto global.
+
+Solo cuentan las filas E-05 válidas. Las páginas excedentes Crossref `02`, `03`, `05` y `07`, el lote preliminar de Crossref-05 y los ocho recibos HTTP 400 de OpenAlex permanecen excluidos. OpenAlex-04 contiene cero filas por respuesta vacía real y no es error. Todas las 22 celdas mantienen su condición de parada; las filas P son candidatas por título, las D siguen pendientes y A describe únicamente el cribado titular. No se cambió ninguna D a exclusión definitiva y no se decide inclusión.
+
+La revisión de este bloque coteja etiquetas y conteos con los recibos/salidas conservados y prueba integridad de procedencia, parada y deduplicación. No hay segunda clasificación independiente incorporada a estas fuentes. E-06 sigue como propuesta pendiente de ratificación; por ello este entregable no propone ampliar el corpus ni atribuye acuerdo inter-revisor. Antes de cualquier ampliación o decisión formal de corpus se necesita resolver las lecturas secundarias que correspondan, mantener los dudosos abiertos y reportar el alcance de lectura.
+
+### Reproducción offline y controles
+
+Desde esta carpeta, con Python 3:
+
+```sh
+python3 conciliar_22.py
+python3 verificar_22.py
+python3 reproducir_22.py
+```
+
+`conciliar_22.py` vuelve a generar la matriz y el cruce desde los CSV de las 16 celdas y los insumos de filas copiadas del `main` fijado arriba. `verificar_22.py` coteja las 22 celdas, subtotales, recibos, etiquetas y cada fila cruzada; además comprueba que no aparezcan artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, presencia de procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
+
+`SHA256SUMS-22` fija el resumen, código, productos y copias de insumos de `main` usados por esta conciliación.
+
+```mermaid
+flowchart LR
+  M[6 celdas ya integradas en main] --> R[2 241 ocurrencias válidas]
+  D[16 celdas del borrador #240] --> R
+  R --> L[Etiquetas P / D / A preservadas]
+  L --> K[1 915 claves DOI o respaldo]
+  K --> X[326 ocurrencias adicionales en grupos repetidos]
+  X --> V[Verificador y dos reconstrucciones offline]
+  V --> F[Lecturas secundarias y decisiones de corpus pendientes]
+```
