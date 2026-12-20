@@ -439,3 +439,23 @@ El listado de GitHub devolvió 52 PR abiertos (13 borradores) y 22 issues abiert
 ## Límites del mapa
 
 Este documento no afirma agotamiento, saturación, corpus final ni selección ratificada. Los conteos citados mantienen sus unidades originales. Un PR abierto o una observación en comentarios cuenta como borrador o evidencia reportada, no como integración a main. No se reabren búsquedas, no se cambian E-05/E-06/E-08 y no se infiere que las combinaciones sin registro nunca se ejecutaron.
+
+## Cruce de selección con recibos entrantes guardados · 20-12-2026
+
+Comparé el [instrumento integrado](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/piloto.csv), el [instrumento del borrador #240](https://github.com/xiidigital/PartyRole-Spec/blob/72213fb0c0caa43dce04eb1720283ce02670b0f1/registro-investigacion/piloto.csv) y las tablas de recuperación [R3](https://github.com/xiidigital/PartyRole-Spec/blob/72213fb0c0caa43dce04eb1720283ce02670b0f1/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r3-20261220/README.md) y [R4](https://github.com/xiidigital/PartyRole-Spec/blob/72213fb0c0caa43dce04eb1720283ce02670b0f1/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/README.md), por ID exacto de semilla y respuesta 200 al corte E-05. Esta adenda actualiza el diagnóstico anterior limitado a R1/R2; no sobrescribe aquellas lecturas históricas ni promueve filas en el instrumento integrado.
+
+| ID de la fila I adicional en #240 | Recibo exacto ya guardado | Filas de citantes | Tratamiento antes de una nueva ejecución |
+| --- | --- | ---: | --- |
+| W7138911676 | R3, HTTP 200 | 0 | Reusar el recibo y resolver la selección de su descendencia. |
+| W4404868183 | R3, HTTP 200 | 2 | Reusar el recibo y resolver la selección de su descendencia. |
+| W7241990778 | R3, HTTP 200 | 0 | Reusar el recibo y resolver la selección de su descendencia. |
+| W7134900205 | R3, HTTP 200 | 0 | Reusar el recibo y resolver la selección de su descendencia. |
+| W4206325157 | R4, HTTP 200 | 14 | Reusar el recibo y resolver la selección de su descendencia. |
+| W3161906559 | R4, HTTP 200 | 86 | Reusar el recibo y resolver la selección de su descendencia. |
+| W2133727307 | R4, HTTP 200 | 53 | Reusar el recibo y resolver la selección de su descendencia. |
+| W3204449497 | R4, HTTP 200 | 1 | Reusar el recibo y resolver la selección de su descendencia. |
+| W1577370705 | No localizado en estos paquetes | — | Confirmar que no existe en otro paquete; tratar como brecha, no como cero. |
+
+**Resultado:** las siete inclusiones de main conservan su cobertura R1/R2. De las nueve altas anotadas como I solo en el borrador, **ocho ya tienen recibo exacto** en R3/R4 (156 apariciones en ese subconjunto). La única sin recibo localizado en estos paquetes es **Boella y van der Torre 2006, W1577370705, DOI 10.1007/11961536_6**. El artículo de 2007 no cubre esa brecha. R4 también tiene un cero válido para **W2998269553**, sin fila I en el borrador: se podrá reutilizar si su preprint se incorpora, pero no cuenta como una décima inclusión.
+
+Para cerrar esta parte: fijar el conjunto elegible en el instrumento, conservar los recibos ya obtenidos, revisar sus referencias salientes y registrar por separado los citantes elegibles nuevos tras deduplicar. Los cuatro A de la [conciliación de dudosos](conciliacion-dudosos-r4-20261220.md) no equivalen a E1/E2. El alcance de SocialRbSC sigue limitado a la edición editorial cotejada, no a la ejecución histórica. No se hicieron consultas nuevas, no se actualizó el instrumento y **no se declara una ronda completa sin altas**.
