@@ -72,3 +72,25 @@ R --> X["38: cotejo pendiente"]
 | W4313485721 |  | W4206325157:p1:o10 | Pendiente de cotejo |
 
 Control: 4 + 1 + 1 + 2 + 1 + 38 = 47 registros. El original W4390048845 y el expediente principal Fonseca W7135479442 están dentro de los 38; no se añaden al denominador. Esta conciliación no altera etiquetas históricas, no modifica `piloto.csv` y no acredita una ronda de parada.
+
+## Adenda: homónimos, tipos de rol y evidencia
+
+Actualización de cuatro expedientes de la matriz inicial, sin cambiar la etiqueta D de origen:
+
+| ID | Evidencia | Decisión de trabajo |
+| --- | --- | --- |
+| W4400020954 | Guizzardi et al., [texto editorial, DOI 10.1016/j.datak.2024.102325](https://www.sciencedirect.com/science/article/pii/S0169023X24000491), §§3.3–3.4, figs. 3–5. | **P técnico.** Un mismo modelo UML admite interpretar el tratamiento como vínculo de compromisos o como evento ocurrido. El proveedor institucional no es semánticamente idéntico al agente que realizó el acto. La manifestación es un mapeo propuesto, no identidad ni prueba de que todas las relaciones tienen un evento. |
+| W4390048845 | Barcelos et al., [PDF FOIS, DOI 10.3233/FAIA231122](https://journals.sagepub.com/doi/pdf/10.3233/FAIA231122), reglas R09, R11, R13, R15 y R22; §4, preparación del conjunto de prueba. | **P técnico, limitado al esquema.** Distingue tipos de rol, fases y sus mixins; valida categorías a partir de una clasificación inicial y generalizaciones. El conjunto transforma HistoricalRole y HistoricalRoleMixin a Role y RoleMixin: no prueba que distinga ejercicio actual de histórico en instancias. El resumen IJCAI W4401023541 no aporta confirmación independiente. |
+| W4390048733 | Baratella et al., [PDF FOIS, DOI 10.3233/FAIA231115](https://journals.sagepub.com/doi/pdf/10.3233/FAIA231115), §2.3, fig. 1, pp. 20–22. | **P para control negativo.** La entidad depositaria de confianza no tiene que ser un agente cognitivo. La creencia de quien confía sobre la capacidad de esa entidad no acredita la capacidad misma ni su manifestación. No es un modelo de nombramiento, facultad o delegación. |
+| W4385709040 | Sales et al., [texto editorial, DOI 10.1016/j.datak.2023.102210](https://www.sciencedirect.com/science/article/pii/S0169023X23000708), §§1, 4–5 y 8. | **Contextual.** El catálogo describe metamodelo, serialización y estadísticas de modelos, no asignaciones ni actos observados. La referencia [12] identifica al capítulo [ER 2022](https://link.springer.com/chapter/10.1007/978-3-031-17995-2_1), W4312367825, como antecedente que extiende. Distintos DOI, una línea de trabajo; no se transfiere al capítulo el dictamen sin leerlo. |
+
+**Casos de traducción propuestos** (entradas y salidas esperadas; no se afirma ejecución de pruebas):
+
+| Entrada | Salida esperada | Afirmación que se debe rechazar |
+| --- | --- | --- |
+| Reserva confirmada, sin evento de atención | Conservar la reserva como evidencia de programación | Afirmar que la persona recibió atención |
+| Evento con la participación de la persona y del proveedor, sin enlace a una relación contractual | Registrar ambas participaciones en el evento | Inventar un compromiso o identificar el evento con un contrato |
+| Compromiso y evento enlazados por evidencia explícita de cumplimiento | Vincularlos conservando sus identidades y fechas distintas | Hacer equivalentes los tipos por compartir nombre |
+| Creencia de que alguien es capaz, sin evidencia de capacidad o actuación | Registrar la creencia como afirmación atribuida | Dar por demostrada la cualificación o el ejercicio |
+
+Balance de los 47 IDs: 4 a cotejar en expediente anterior, 1 con lectura reusada, 1 alias, 1 resumen derivado, 5 P para contraste, 1 contextual y 34 todavía en la cola dirigida. No se agregaron semillas ni se tomó una decisión final de inclusión.
