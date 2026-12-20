@@ -84,17 +84,21 @@ for i in range(1,9):
 registry_path=R/'registro-segunda-lectura.csv'
 registry_bytes=registry_path.read_bytes()
 lines=registry_bytes.splitlines(keepends=True)
-if len(lines)<227:errors.append(f'registro tiene {max(0,len(lines)-1)} filas, faltan filas del prefijo')
+if len(lines)<660:errors.append(f'registro tiene {max(0,len(lines)-1)} filas, faltan filas del prefijo de 659')
 else:
- prefix=hashlib.sha256(b''.join(lines[:227])).hexdigest()
- if prefix!='02e5adb1b5682bf3c485574417872323e6c232ab3075918438b7ad58ea50a965':errors.append('prefijo de 226 filas original fue alterado')
-review_cells={'Crossref-06','OpenAlex-05','OpenAlex-06','Crossref-05','Crossref-07','OpenAlex-07','Crossref-08','OpenAlex-08','Crossref-01','OpenAlex-03','Crossref-04','OpenAlex-Historico-modeling','OpenAlex-Historico-modelling','Crossref-Historico-modeling','Crossref-Historico-modelling'}
+ prefix_226=hashlib.sha256(b''.join(lines[:227])).hexdigest()
+ prefix_659=hashlib.sha256(b''.join(lines[:660])).hexdigest()
+ if prefix_226!='02e5adb1b5682bf3c485574417872323e6c232ab3075918438b7ad58ea50a965':errors.append('prefijo original de 226 filas fue alterado')
+ if prefix_659!='253e869030f42973b7a5f85308ae68ed6d038e390c1f4799503dd980949c6df5':errors.append('prefijo versionado de 659 filas fue alterado')
+review_cells={'Crossref-06','OpenAlex-05','OpenAlex-06','Crossref-05','Crossref-07','OpenAlex-07','Crossref-08','OpenAlex-08','Crossref-01','OpenAlex-03','Crossref-04','OpenAlex-Historico-modeling','OpenAlex-Historico-modelling','Crossref-Historico-modeling','Crossref-Historico-modelling','Crossref-02','OpenAlex-02','Crossref-03','OpenAlex-Historico-social-roles','Crossref-Historico-social-roles'}
 comment_refs={
  'Crossref-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878426697','OpenAlex-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254','OpenAlex-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254',
  'Crossref-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403','Crossref-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403','OpenAlex-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403',
  **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879036393' for c in ('Crossref-08','OpenAlex-08','Crossref-01')},
  **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879095247' for c in ('OpenAlex-03','OpenAlex-Historico-modeling','OpenAlex-Historico-modelling')},
- **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879231546' for c in ('Crossref-04','Crossref-Historico-modeling','Crossref-Historico-modelling')}}
+ **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879231546' for c in ('Crossref-04','Crossref-Historico-modeling','Crossref-Historico-modelling')},
+ **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879597501' for c in ('Crossref-02','OpenAlex-02','Crossref-03')},
+ **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879356228' for c in ('OpenAlex-Historico-social-roles','Crossref-Historico-social-roles')}}
 proposal_changes={
  'Crossref-06':{n:'AJENO_TITULO' for n in [5,6,8,15,17,18,19,21,23,26,29,31,32,33,37,41,42,43,48,49,51,52,53,55,56,62,68,69,71,74,82,84,86,88,90,91,97,99,100,4,14,50,59,65,94]},
  'OpenAlex-05':{**{n:'AJENO_TITULO' for n in [1,2,3,10,11,12,41,42,44,61,99,28,33,53,55,70,73,74,78,91,93,94,95,98]},20:'DUDOSO_TITULO'},
@@ -103,8 +107,11 @@ proposal_changes={
  'Crossref-08':{53:'AJENO_TITULO'},'OpenAlex-08':{n:'AJENO_TITULO' for n in [1,2,3,7,8,9,11,17,19,38,59,67,75,98,99]},'Crossref-01':{n:'AJENO_TITULO' for n in [21,24,28,60,63,64,66,68,88,92,94,95,96,97,98,100]},'OpenAlex-03':{3:'AJENO_TITULO',8:'AJENO_TITULO',17:'AJENO_TITULO'},
  'OpenAlex-Historico-modeling':{**{n:'AJENO_TITULO' for n in [4,5,11,13,14,17,19,23,25,28,30,35,36,39,43,48,53,55,59,60,61,62,69,70,71,73,75,78,80,84,85,86,89,93,94,100]},**{n:'AJENO_TITULO' for n in [105,109,110,111,116,117,118,120,121,123,126,131,132,139,140,144,148,150,152,154,155,156,157,165,170,172,173,176,178,179,181,183,184,191,193,198,200]},143:'PERTINENTE_TITULO',180:'PERTINENTE_TITULO'},
  'OpenAlex-Historico-modelling':{**{n:'AJENO_TITULO' for n in [4,5,11,13,14,17,19,23,25,28,30,35,36,39,43,48,53,55,59,60,61,62,69,70,71,73,75,78,80,84,85,86,89,93,94,100]},**{n:'AJENO_TITULO' for n in [105,109,110,111,116,117,118,120,121,123,126,131,132,139,140,144,148,150,152,154,155,156,157,165,170,172,173,176,178,179,181,183,184,191,193,198,200]},143:'PERTINENTE_TITULO',180:'PERTINENTE_TITULO'},
- 'Crossref-Historico-modeling':{51:'AJENO_TITULO',56:'AJENO_TITULO',66:'AJENO_TITULO',87:'AJENO_TITULO',88:'AJENO_TITULO'},'Crossref-Historico-modelling':{n:'AJENO_TITULO' for n in [35,69,70,71,72,73,74,75]},'Crossref-04':{n:'AJENO_TITULO' for n in [2,4,12,13,14,20,39,40,54,55,63,67,68,70,71,78,81,84,89,95,100]}}
-expected_cell_counts={'Crossref-06':77,'OpenAlex-05':57,'OpenAlex-06':32,'Crossref-05':28,'Crossref-07':18,'OpenAlex-07':14,'Crossref-08':16,'OpenAlex-08':35,'Crossref-01':26,'OpenAlex-03':9,'Crossref-04':61,'OpenAlex-Historico-modeling':123,'OpenAlex-Historico-modelling':123,'Crossref-Historico-modeling':17,'Crossref-Historico-modelling':23}
+ 'Crossref-Historico-modeling':{51:'AJENO_TITULO',56:'AJENO_TITULO',66:'AJENO_TITULO',87:'AJENO_TITULO',88:'AJENO_TITULO'},'Crossref-Historico-modelling':{n:'AJENO_TITULO' for n in [35,69,70,71,72,73,74,75]},'Crossref-04':{n:'AJENO_TITULO' for n in [2,4,12,13,14,20,39,40,54,55,63,67,68,70,71,78,81,84,89,95,100]},
+ 'Crossref-02':{60:'PERTINENTE_TITULO',**{n:'AJENO_TITULO' for n in [1,8,11,15,20,21,23,27,30,34,37,39,41,52,53,61,65,68,73,87]}},'OpenAlex-02':{88:'PERTINENTE_TITULO',**{n:'AJENO_TITULO' for n in [1,3,6,9,10,11,13,22,26,32,44,47,48,51,55,60,61,62,63,64,69,79,86,89,90,92,97,98]}},
+ 'Crossref-03':{**{n:'PERTINENTE_TITULO' for n in [115,118,126,127,130,190,191,196,199,200]},**{n:'AJENO_TITULO' for n in [3,4,7,18,19,22,23,25,28,42,43,46,47,49,53,56,57,71,72,77,80,82,83,85,86,90,92,93,96,97,98,99,101,102,103,104,105,106,107,112,113,141,142,144,151,152,153,158,160,161,162,163,166,167,171,172,173,174,176,177,181,186]}},
+ 'OpenAlex-Historico-social-roles':{**{n:'AJENO_TITULO' for n in [13,18,34,36,37,53,54,56,60,101,119,136,142,154,178]},17:'PERTINENTE_TITULO',32:'PERTINENTE_TITULO',81:'PERTINENTE_TITULO'},'Crossref-Historico-social-roles':{**{n:'AJENO_TITULO' for n in [19,62,65,89,97]},20:'PERTINENTE_TITULO',98:'PERTINENTE_TITULO'}}
+expected_cell_counts={'Crossref-06':77,'OpenAlex-05':57,'OpenAlex-06':32,'Crossref-05':28,'Crossref-07':18,'OpenAlex-07':14,'Crossref-08':16,'OpenAlex-08':35,'Crossref-01':26,'OpenAlex-03':9,'Crossref-04':61,'OpenAlex-Historico-modeling':123,'OpenAlex-Historico-modelling':123,'Crossref-Historico-modeling':17,'Crossref-Historico-modelling':23,'Crossref-02':98,'OpenAlex-02':84,'Crossref-03':159,'OpenAlex-Historico-social-roles':61,'Crossref-Historico-social-roles':70}
 source_index={}
 for r in rows:
  if not r['origen'].startswith('PR240@'):continue
@@ -123,17 +130,21 @@ for cell,(provider,chain) in history_specs.items():
   comp='DUDOSO_TITULO' if x['decision_titulo_E05']=='DUDOSO_EN_ESPERA' else x['decision_titulo_E05']
   history_index[(cell,str(page),str(ordinal))]={'proveedor':{'openalex':'OpenAlex','crossref':'Crossref'}[provider],'consulta_literal':x['cadena_literal'],'page':str(page),'ordinal':str(ordinal),'id_proveedor':x['id_proveedor'],'doi':x['doi_normalizado'],'titulo':x['titulo'],'anio':x['anio'],'autor_inicial':x['autor_inicial_literal'],'raw_label':x['decision_titulo_E05'],'comparison_label':comp,'source':'datos/main-role-conceptual-decisiones.csv','localizador':x['localizador'],'position':local}
 source_index.update(history_index)
+for r in rows:
+ if not r['origen'].startswith('main@') or r['consulta_literal']!='"social roles" ontology':continue
+ cell=f"{r['proveedor']}-Historico-social-roles"
+ source_index[(cell,r['pagina'],r['ordinal'])]={'proveedor':r['proveedor'],'consulta_literal':r['consulta_literal'],'page':r['pagina'],'ordinal':r['ordinal'],'id_proveedor':r['id_proveedor'],'doi':r['doi'],'titulo':r['titulo'],'anio':r['anio'],'autor_inicial':r['autor_inicial'],'raw_label':r['clasificacion'],'comparison_label':r['clasificacion'],'source':'datos/'+pathlib.Path(r['source']).name}
 expected_keys=set()
 for (cell,page,ordinal),orig in source_index.items():
  if cell in review_cells and (orig['comparison_label']=='DUDOSO_TITULO' or int(ordinal)%10==0):expected_keys.add((cell,page,ordinal))
 registry_keys=[(r['celda'],r['pagina'],r['ordinal']) for r in second]
-if len(second)!=659:errors.append(f'registro tiene {len(second)} apariciones, esperadas 659')
+if len(second)!=1131:errors.append(f'registro tiene {len(second)} apariciones, esperadas 1131')
 if len(registry_keys)!=len(set(registry_keys)):errors.append('registro contiene clave celda/página/ordinal duplicada')
 if len({r['clave_fila'] for r in second})!=len(second):errors.append('registro contiene clave_fila duplicada')
 if set(registry_keys)!=expected_keys:errors.append(f'registro omite/agrega filas: faltan={len(expected_keys-set(registry_keys))}, sobran={len(set(registry_keys)-expected_keys)}')
 registry_counts={c:sum(r['celda']==c for r in second) for c in review_cells}
 if registry_counts!=expected_cell_counts:errors.append(f'conteo por celda segunda lectura incorrecto: {registry_counts}')
-if set(r['celda'] for r in second)!=review_cells:errors.append('celdas con casos no coinciden con las 15 esperadas')
+if set(r['celda'] for r in second)!=review_cells:errors.append('celdas con casos no coinciden con las 20 esperadas')
 for r in second:
  key=(r['celda'],r['pagina'],r['ordinal']); orig=source_index.get(key)
  if not orig:errors.append(f'registro apunta a fila inexistente {key}');continue
@@ -167,8 +178,12 @@ if not case49 or case49['etiqueta_original']!='DUDOSO_TITULO' or case49['propues
 oa01=read(D/'openalex-01.csv');oa04=read(D/'openalex-04.csv')
 if len(oa01)!=2 or any(x['clasificacion']!='AJENO_TITULO' for x in oa01) or any(int(x['ordinal'])%10==0 or x['clasificacion']=='DUDOSO_TITULO' for x in oa01):errors.append('OpenAlex-01 ya no es 2 A sin casos aplicables')
 if oa04:errors.append('OpenAlex-04 debe conservar cero filas reales')
-if any(r['celda'] in {'OpenAlex-01','OpenAlex-04','Crossref-03','Crossref-02','OpenAlex-02','OpenAlex-Historico-social-roles','Crossref-Historico-social-roles'} for r in second):errors.append('celdas sin casos o pendientes se mezclaron al registro')
+if any(r['celda'] in {'OpenAlex-01','OpenAlex-04'} for r in second):errors.append('celdas sin casos se mezclaron al registro')
+# Crossref-03 retains the historical stop: p1 P=20; p2 P=7, while ten D→P proposals make 17/100.
+cr03_p2=next((x for x in page_audit if x['estado']=='borrador #240' and x['proveedor']=='Crossref' and x['consulta_literal']=='\"agent\" \"organizational ontology\"' and x['pagina']=='2'),None)
+cr03_p2_new_p=sum(r['celda']=='Crossref-03' and r['pagina']=='2' and r['etiqueta_original']=='DUDOSO_TITULO' and r['propuesta_segunda_lectura']=='PERTINENTE_TITULO' for r in second)
+if not cr03_p2 or int(cr03_p2['P_fuente'])!=7 or cr03_p2_new_p!=10 or int(cr03_p2['P_fuente'])+cr03_p2_new_p!=17:errors.append('sensibilidad Crossref-03 p2 no queda 7 original/17 propuesta')
 
 if errors:
  print('ERRORES:\n- '+'\n- '.join(errors));sys.exit(1)
-print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=659 en 15 celdas + 2 sin casos aplicables (17/22 cubiertas; 5 pendientes); D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
+print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=1131 en 20 celdas + 2 sin casos aplicables (22/22 cubiertas); Crossref-03 p2 conserva parada histórica P=7/100 frente a 17/100 propuesto; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')

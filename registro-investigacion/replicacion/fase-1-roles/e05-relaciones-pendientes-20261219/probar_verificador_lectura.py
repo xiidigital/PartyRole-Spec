@@ -72,4 +72,4 @@ with tempfile.TemporaryDirectory(prefix='e05-verifier-ro-') as td:
  report['two_clean_rebuilds']={'same_inputs_outputs_and_totals':True,'builds':rebuilds}
 report['overall_pass']=True
 (ROOT/'readonly-test-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print('PRUEBA SOLO LECTURA PASÓ: limpio no muta; etiqueta/cobertura, omisión, duplicado, identidad y propuesta alterada detectados sin mutación; dos reconstrucciones limpias iguales; E-05 2241/124/1012/1105/1915; segunda lectura 659/15 + 2 sin casos.')
+print('PRUEBA SOLO LECTURA PASÓ: limpio no muta; etiqueta/cobertura, omisión, duplicado, identidad y propuesta alterada detectados sin mutación; dos reconstrucciones limpias iguales; E-05 2241/124/1012/1105/1915; segunda lectura 1131/20 + 2 sin casos; sensibilidad Crossref-03 7→17.')

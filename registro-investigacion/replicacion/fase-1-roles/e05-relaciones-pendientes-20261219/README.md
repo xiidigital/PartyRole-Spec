@@ -91,32 +91,34 @@ Las 2,241 filas son apariciones por proveedor, consulta y página; no son 2,241 
 
 Solo cuentan las filas E-05 válidas. Las páginas excedentes Crossref `02`, `03`, `05` y `07`, el lote preliminar de Crossref-05 y los ocho recibos HTTP 400 de OpenAlex permanecen excluidos. OpenAlex-04 contiene cero filas por respuesta vacía real y no es error. Todas las 22 celdas mantienen su condición de parada; las filas P son candidatas por título, las D siguen pendientes y A describe únicamente el cribado titular. No se cambió ninguna D a exclusión definitiva y no se decide inclusión.
 
-La validación de integridad de cobertura no significa que la segunda clasificación esté completa. El [registro aditivo de segunda lectura](registro-segunda-lectura.csv) conserva intactas como prefijo sus 226 filas originales y añade las tres entregas fijadas en los comentarios [7879036393](https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879036393), [7879095247](https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879095247) y [7879231546](https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879231546): 433 apariciones, para 659 acumuladas. Cada fila mantiene clave por proveedor/celda/página/ordinal, identidad y etiqueta de origen, propuesta no final, motivo y comentario fuente. La unión D + cada décimo ordinal conserva ambos indicadores; no reemplaza el cribado E-05 ni decide inclusión o exclusión.
+La validación de integridad de cobertura no significa que se haya adjudicado una segunda clasificación final. El [registro aditivo de segunda lectura](registro-segunda-lectura.csv) conserva las 659 filas anteriores como prefijo byte a byte y añade 472 apariciones remitidas en los comentarios [7879356228](https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879356228) y [7879597501](https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879597501). Total: **1.131 apariciones en 20 celdas con casos**, más las dos celdas sin casos aplicables; **22/22 cubiertas en esta etapa**. Cada fila conserva proveedor/celda/página/ordinal, identidad de origen, etiqueta original, propuesta no final, razón y comentario fijado. La unión D + cada décimo ordinal mantiene ambos indicadores cuando se solapan.
 
-En el bloque OpenAlex histórico de `modeling`/`modelling` se cotejaron los ocho campos por página y posición en las 200 parejas. La unión selecciona 123 posiciones de cada variante: se registran 123 lecturas pareadas como 246 apariciones, con ambos localizadores preservados. No se colapsan pares por DOI. En ese archivo histórico, `DUDOSO_EN_ESPERA` se conserva literalmente como etiqueta original y se interpreta como D solo al calcular la unión/indicador; el archivo de origen no se modifica. Las otras 101 apariciones cubren Crossref histórico modeling/modelling y Crossref-04. El motivo y las propuestas se transcriben de las lecturas coordinadas, no son una clasificación nueva hecha para este corte.
+Las 131 apariciones históricas de "social roles" ontology provienen únicamente del cruce de filas versionado. OpenAlex aporta 61 (41 p1 y 20 p2); Crossref, 70. No se modifican las etiquetas ni los archivos históricos. El comentario de las tres celdas restantes aporta 341: Crossref-02 98, OpenAlex-02 84 y Crossref-03 159. No se hicieron consultas nuevas.
 
-El corte cubre **15 celdas con casos revisados**, más **dos sin casos aplicables** (17/22). OpenAlex-01 tiene dos filas A y ninguna D ni ordinal múltiplo de diez; no aporta filas a lectura secundaria. OpenAlex-04 es cero real; tampoco aporta filas. No se han convertido esos casos en falsos ceros de lectura. Las **cinco celdas pendientes** son Crossref-03, Crossref-02, OpenAlex-02 y las históricas `"social roles" ontology` de OpenAlex y Crossref. La raíz continúa otras lecturas independientes que no forman parte de este corte ni se duplican aquí.
+**Sensibilidad de parada, Crossref-03:** se conserva explícitamente la parada histórica p2 en **7/100 P**. Diez propuestas D→P elevarían el conteo titular propuesto a **17/100**. Esta diferencia queda abierta para adjudicación metodológica; no cambia la condición histórica, no autoriza página 3 y no implica reejecución de la consulta.
+
+Los dos casos sin filas secundarias no se representan como revisiones de cero filas: OpenAlex-01 tiene dos A y ningún D ni décimo ordinal; OpenAlex-04 es un cero real, sin filas. Las 1.131 apariciones no son obras únicas ni decisiones finales de inclusión/exclusión. Se conservan todos los controles y casos no listados con su etiqueta de origen. La raíz mantiene lecturas independientes fuera de este corte; no se duplican en el paquete.
 
 | Estado | Celda y consulta | Filas y orden guardado | P/D/A por página | D / M10 / ∩ / unión |
 |---|---|---|---|---:|
-| Pendiente | OpenAlex · histórico `"social roles" ontology` | p1 #1–100; p2 #1–100 | p1 22/33/45; p2 0/10/90 | 43 / 20 / 2 / 61 |
-| Pendiente | Crossref · histórico `"social roles" ontology` | p1 #1–100 | p1 7/67/26 | 67 / 10 / 7 / 70 |
-| Cubierta | OpenAlex · histórico `"role" "conceptual modelling"` | p1 #1–100; p2 #1–100 | p1 12/60/28; p2 4/58/38 | 118 / 20 / 15 / 123 |
-| Cubierta | Crossref · histórico `"role" "conceptual modelling"` | p1 #1–100 | p1 1/14/85 | 14 / 10 / 1 / 23 |
-| Cubierta | OpenAlex · histórico `"role" "conceptual modeling"` | p1 #1–100; p2 #1–100 | p1 12/60/28; p2 4/58/38 | 118 / 20 / 15 / 123 |
-| Cubierta | Crossref · histórico `"role" "conceptual modeling"` | p1 #1–100 | p1 4/7/89 | 7 / 10 / 0 / 17 |
-| Cubierta | Crossref-01 · `"rol social" ontología` | p1 #1–100 | p1 0/18/82 | 18 / 10 / 2 / 26 |
-| Sin casos aplicables | OpenAlex-01 · `"rol social" ontología` | p1 #1–2 | p1 0/0/2 | 0 / 0 / 0 / 0 |
-| Pendiente | Crossref-02 · `"identity" "individuation" ontology` | p1 #1–100 | p1 1/98/1 | 98 / 10 / 10 / 98 |
-| Pendiente | OpenAlex-02 · `"identity" "individuation" ontology` | p1 #1–100 | p1 3/82/15 | 82 / 10 / 8 / 84 |
-| Pendiente | Crossref-03 · `"agent" "organizational ontology"` | p1 #1–100; p2 #101–200 | p1 20/72/8; p2 7/83/10 | 155 / 20 / 16 / 159 |
-| Cubierta | OpenAlex-03 · `"agent" "organizational ontology"` | p1 #1–18 | p1 8/9/1 | 9 / 1 / 1 / 9 |
-| Cubierta | Crossref-04 · `"identidad" "modelado conceptual"` | p1 #1–100 | p1 0/58/42 | 58 / 10 / 7 / 61 |
-| Sin casos aplicables | OpenAlex-04 · `"identidad" "modelado conceptual"` | cero filas; sin ordinal | vacío real | 0 |
-| Cubierta | Crossref-08 · `"participación" ontología` | p1 #1–100 | p1 0/6/94 | 6 / 10 / 0 / 16 |
-| Cubierta | OpenAlex-08 · `"participación" ontología` | p1 #1–100 | p1 2/26/72 | 26 / 10 / 1 / 35 |
+| Cubierta | OpenAlex · histórico "social roles" ontology | p1 #1–100; p2 #1–100 | p1 22/33/45; p2 0/10/90 | 43 / 20 / 2 / 61 |
+| Cubierta | Crossref · histórico "social roles" ontology | p1 #1–100 | p1 7/67/26 | 67 / 10 / 7 / 70 |
+| Cubierta | OpenAlex · histórico "role" "conceptual modelling" | p1 #1–100; p2 #1–100 | p1 12/60/28; p2 4/58/38 | 118 / 20 / 15 / 123 |
+| Cubierta | Crossref · histórico "role" "conceptual modelling" | p1 #1–100 | p1 1/14/85 | 14 / 10 / 1 / 23 |
+| Cubierta | OpenAlex · histórico "role" "conceptual modeling" | p1 #1–100; p2 #1–100 | p1 12/60/28; p2 4/58/38 | 118 / 20 / 15 / 123 |
+| Cubierta | Crossref · histórico "role" "conceptual modeling" | p1 #1–100 | p1 4/7/89 | 7 / 10 / 0 / 17 |
+| Cubierta | Crossref-01 · "rol social" ontología | p1 #1–100 | p1 0/18/82 | 18 / 10 / 2 / 26 |
+| Sin casos aplicables | OpenAlex-01 · "rol social" ontología | p1 #1–2 | p1 0/0/2 | 0 / 0 / 0 / 0 |
+| Cubierta | Crossref-02 · "identity" "individuation" ontology | p1 #1–100 | p1 1/98/1 | 98 / 10 / 10 / 98 |
+| Cubierta | OpenAlex-02 · "identity" "individuation" ontology | p1 #1–100 | p1 3/82/15 | 82 / 10 / 8 / 84 |
+| Cubierta · parada pendiente de adjudicación | Crossref-03 · "agent" "organizational ontology" | p1 #1–100; p2 #101–200 | p1 20/72/8; p2 7/83/10 | 155 / 20 / 16 / 159 |
+| Cubierta | OpenAlex-03 · "agent" "organizational ontology" | p1 #1–18 | p1 8/9/1 | 9 / 1 / 1 / 9 |
+| Cubierta | Crossref-04 · "identidad" "modelado conceptual" | p1 #1–100 | p1 0/58/42 | 58 / 10 / 7 / 61 |
+| Sin casos aplicables | OpenAlex-04 · "identidad" "modelado conceptual" | cero filas; sin ordinal | vacío real | 0 |
+| Cubierta | Crossref-08 · "participación" ontología | p1 #1–100 | p1 0/6/94 | 6 / 10 / 0 / 16 |
+| Cubierta | OpenAlex-08 · "participación" ontología | p1 #1–100 | p1 2/26/72 | 26 / 10 / 1 / 35 |
 
-Las 659 apariciones se desglosan como el prefijo anterior de 226 y las nuevas 433: Crossref-08 `6+10=16`; OpenAlex-08 `26+10−1=35`; Crossref-01 `18+10−2=26`; OpenAlex-03 `9+1−1=9`; OpenAlex histórico `123+123=246` apariciones pareadas; Crossref histórico modeling `7+10=17`; Crossref histórico modelling `14+10−1=23`; Crossref-04 `58+10−7=61`. Los comentarios fuente se enlazan fila a fila. Las etiquetas originales de las 22 combinaciones permanecen idénticas a **2,241/124/1,012/1,105/1,915**; estas cifras son exclusivamente el corte E-05, no el número de segundas lecturas ni de obras comprobadas.
+Las 472 apariciones nuevas se desglosan en 131 históricas (61 OpenAlex + 70 Crossref) y 341 E-05 (Crossref-02 98 + OpenAlex-02 84 + Crossref-03 159). Las etiquetas originales de las 22 combinaciones permanecen idénticas a **2,241/124/1,012/1,105/1,915**; son cifras del corte E-05, independientes del número de apariciones de segunda lectura. Las propuestas para D→P/D→A se conservan como hipótesis de cribado titular y no reemplazan la decisión original.
 
 ### Reproducción offline y controles
 
@@ -133,7 +135,7 @@ La etiqueta de esta prueba es **integridad de cobertura**, no segunda clasificac
 
 `probar_verificador_lectura.py` lanza el verificador como proceso en copias temporales limpias. Comprueba que pase sin cambiar los hashes de los cuatro CSV; luego altera una etiqueta P→D, exige salida no cero por discrepancia y coteja byte a byte los cuatro CSV contra el estado previo a la verificación, incluido el archivo deliberadamente alterado. También comprueba negativos de omisión y duplicado de filas del registro, identidad de proveedor/obra y propuesta alterada; exige error no cero sin mutación de los cuatro archivos. También hace dos reconstrucciones limpias, coteja hashes de los mismos insumos y productos y exige 2,241/124/1,012/1,105/1,915. El resultado detallado queda en `readonly-test-report.json`. Los subprocesos usan `-B` y no crean `__pycache__`.
 
-`verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, paradas, procedencias y el registro de segunda lectura: 659 filas y 15 celdas exactas, más dos celdas sin casos; prefijo de 226 fijado por hash, claves proveedor/celda/página/ordinal, originales, propuestas, indicadores D/M10, estado no final y cinco celdas pendientes. Verifica además las 123 parejas OpenAlex por igualdad de ocho campos y ambos localizadores. Detecta omisiones y duplicados y confirma que ninguna propuesta alteró los originales. Además excluye artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
+`verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, paradas, procedencias y el registro de segunda lectura: 1.131 filas y 20 celdas exactas, más dos celdas sin casos; prefijos versionados de 226 y 659 filas fijados por hash, claves proveedor/celda/página/ordinal, originales, propuestas, indicadores D/M10 y estado no final. Verifica además las 123 parejas OpenAlex por igualdad de ocho campos, ambos localizadores y la sensibilidad histórica de Crossref-03 p2: 7 P originales frente a 17 P propuestas. Detecta omisiones y duplicados y confirma que ninguna propuesta alteró los originales. Además excluye artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
 
 `SHA256SUMS-22` fija el resumen, código, productos y copias de insumos de `main` usados por esta conciliación.
 
