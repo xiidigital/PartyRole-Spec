@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Offline checks for the 22-cell reconciliation and crosswalk."""
-import csv, hashlib, json, pathlib, sys, tempfile, shutil, subprocess
+import csv, hashlib, json, pathlib, sys
+sys.dont_write_bytecode = True
 from conciliar_22 import norm_doi, key
 
 R=pathlib.Path(__file__).parent; D=R/'datos'; errors=[]

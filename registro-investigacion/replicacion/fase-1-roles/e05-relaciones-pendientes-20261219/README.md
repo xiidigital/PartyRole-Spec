@@ -99,11 +99,16 @@ Desde esta carpeta, con Python 3:
 
 ```sh
 python3 conciliar_22.py
-python3 verificar_22.py
+python3 -B verificar_22.py
 python3 reproducir_22.py
+python3 -B probar_verificador_lectura.py
 ```
 
-`conciliar_22.py` vuelve a generar la matriz, el cruce y la auditoría por página desde los CSV de las 16 celdas y los insumos de filas copiadas del `main` fijado arriba. `verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, las paradas y procedencias; además comprueba que no aparezcan artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
+La etiqueta de esta prueba es **integridad de cobertura**, no segunda clasificación. `conciliar_22.py` solo escribe los tres productos cuando se ejecuta como programa; importar sus helpers puros no produce archivos. `verificar_22.py` solo lee los tres CSV, filas y recibos y fuerza `dont_write_bytecode`, así no altera los artefactos ni deja `.pyc`.
+
+`probar_verificador_lectura.py` lanza el verificador como proceso en copias temporales limpias. Comprueba que pase sin cambiar los hashes de los tres CSV; luego altera una etiqueta P→D, exige salida no cero por discrepancia y coteja byte a byte los tres CSV contra el estado previo a la verificación, incluido el archivo deliberadamente alterado. También hace dos reconstrucciones limpias, coteja hashes de los mismos insumos y productos y exige 2,241/124/1,012/1,105/1,915. El resultado detallado queda en `readonly-test-report.json`. Los subprocesos usan `-B` y no crean `__pycache__`.
+
+`verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, las paradas y procedencias; además comprueba que no aparezcan artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
 
 `SHA256SUMS-22` fija el resumen, código, productos y copias de insumos de `main` usados por esta conciliación.
 
