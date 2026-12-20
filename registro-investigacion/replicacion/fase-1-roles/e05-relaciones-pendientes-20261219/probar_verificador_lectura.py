@@ -3,12 +3,12 @@
 import csv, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT=pathlib.Path(__file__).parent
-ARTIFACTS=('matriz-22-combinaciones.csv','cruce-filas-validas-22.csv','auditoria-etiquetas-por-pagina.csv','registro-segunda-lectura.csv')
+ARTIFACTS=('matriz-22-combinaciones.csv','cruce-filas-validas-22.csv','auditoria-etiquetas-por-pagina.csv','registro-segunda-lectura.csv','sensibilidad-parada-crossref03-p2.csv')
 INPUTS=[f'datos/{provider}-{i:02d}.{ext}' for i in range(1,9) for provider in ('openalex','crossref') for ext in ('json','csv')]
 INPUTS += ['datos/main-role-conceptual-decisiones.csv','datos/main-role-conceptual-summary.json',
            'datos/main-socialroles-crossref-p1.csv','datos/main-socialroles-decisiones.json',
            'datos/main-socialroles-openalex-p1.csv','datos/main-socialroles-openalex-p2.csv',
-           'conciliar_22.py','verificar_22.py','registro-segunda-lectura.csv']
+           'conciliar_22.py','verificar_22.py','generar_sensibilidad_crossref03_p2.py','registro-segunda-lectura.csv']
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def hashes(directory,names):return {name:digest(directory/name) for name in names}
 def copy_package(dst):shutil.copytree(ROOT,dst,ignore=shutil.ignore_patterns('__pycache__','readonly-test-report.json'))
@@ -56,6 +56,27 @@ with tempfile.TemporaryDirectory(prefix='e05-verifier-ro-') as td:
   registry_negative_controls.append({'case':case,'nonzero_exit':True,'detected':True,'four_csv_hashes_unchanged':True})
  report['registry_negative_controls']=registry_negative_controls
 
+ sensitivity_bad=temp/'sensitivity-tampered';copy_package(sensitivity_bad)
+ sp=sensitivity_bad/'sensibilidad-parada-crossref03-p2.csv'
+ sensitivity_rows=list(csv.DictReader(sp.open(encoding='utf-8',newline='')));sensitivity_fields=list(sensitivity_rows[0])
+ sensitivity_rows[0]['propuesta_titular']='AJENO_TITULO'
+ with sp.open('w',encoding='utf-8',newline='') as f:
+  w=csv.DictWriter(f,fieldnames=sensitivity_fields,lineterminator='\n');w.writeheader();w.writerows(sensitivity_rows)
+ before_sensitivity=hashes(sensitivity_bad,ARTIFACTS);result=run_py('verificar_22.py',sensitivity_bad);after_sensitivity=hashes(sensitivity_bad,ARTIFACTS)
+ if result.returncode==0 or before_sensitivity!=after_sensitivity:raise SystemExit('FALLO control negativo sensibilidad: no detecta etiqueta alterada o muta CSV')
+ report['sensitivity_negative_control']={'nonzero_exit':True,'affected_title_label_detected':True,'five_csv_hashes_unchanged':True}
+
+ sensitivity_builds=[]
+ for name in ('sensitivity-a','sensitivity-b'):
+  d=temp/name;copy_package(d)
+  built=run_py('generar_sensibilidad_crossref03_p2.py',d)
+  check=run_py('verificar_22.py',d)
+  generated=(d/'sensibilidad-parada-crossref03-p2.csv').read_bytes()
+  if built.returncode or check.returncode or b'100 filas de origen p2' not in built.stdout.encode() or b'no adjudicada' not in built.stdout.encode():raise SystemExit(f'FALLO {name}: sensibilidad no se regenera/verifica')
+  sensitivity_builds.append({'sha256':hashlib.sha256(generated).hexdigest(),'bytes':len(generated),'rows':17})
+ if sensitivity_builds[0]!=sensitivity_builds[1]:raise SystemExit('FALLO: regeneraciones de sensibilidad no son idénticas')
+ report['sensitivity_rebuilds']={'identical':True,'source_rows_invariant':100,'original_P':7,'candidate_D_to_P':10,'sensitivity_P':17,'results':sensitivity_builds}
+
  rebuilds=[]
  for name in ('build-a','build-b'):
   d=temp/name;copy_package(d);ih=hashes(d,INPUTS)
@@ -72,4 +93,4 @@ with tempfile.TemporaryDirectory(prefix='e05-verifier-ro-') as td:
  report['two_clean_rebuilds']={'same_inputs_outputs_and_totals':True,'builds':rebuilds}
 report['overall_pass']=True
 (ROOT/'readonly-test-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print('PRUEBA SOLO LECTURA PASÓ: limpio no muta; etiqueta/cobertura, omisión, duplicado, identidad y propuesta alterada detectados sin mutación; dos reconstrucciones limpias iguales; E-05 2241/124/1012/1105/1915; segunda lectura 1131/20 + 2 sin casos; sensibilidad Crossref-03 7→17.')
+print('PRUEBA SOLO LECTURA PASÓ: cinco CSV protegidos; negativos de omisión, duplicado, identidad y propuesta titular detectados sin mutación; dos regeneraciones de sensibilidad idénticas (100 p2, 7+10=17, no adjudicado); dos reconstrucciones E-05 iguales; 2241/124/1012/1105/1915; segunda lectura 1131/20 + 2 sin casos.')

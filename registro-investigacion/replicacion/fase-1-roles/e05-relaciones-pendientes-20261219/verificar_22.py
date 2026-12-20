@@ -3,6 +3,7 @@
 import csv, hashlib, json, pathlib, sys
 sys.dont_write_bytecode = True
 from conciliar_22 import norm_doi, key
+from generar_sensibilidad_crossref03_p2 import render as render_sensibilidad
 
 R=pathlib.Path(__file__).parent; D=R/'datos'; errors=[]
 def read(p):
@@ -179,6 +180,18 @@ oa01=read(D/'openalex-01.csv');oa04=read(D/'openalex-04.csv')
 if len(oa01)!=2 or any(x['clasificacion']!='AJENO_TITULO' for x in oa01) or any(int(x['ordinal'])%10==0 or x['clasificacion']=='DUDOSO_TITULO' for x in oa01):errors.append('OpenAlex-01 ya no es 2 A sin casos aplicables')
 if oa04:errors.append('OpenAlex-04 debe conservar cero filas reales')
 if any(r['celda'] in {'OpenAlex-01','OpenAlex-04'} for r in second):errors.append('celdas sin casos se mezclaron al registro')
+# Separate, deterministic title-stop sensitivity; full-text evidence never increases the title numerator.
+sensitivity_path=R/'sensibilidad-parada-crossref03-p2.csv'
+try:
+ expected_sensitivity,_=render_sensibilidad()
+ actual_sensitivity=sensitivity_path.read_text(encoding='utf-8')
+ if actual_sensitivity!=expected_sensitivity:errors.append('propuesta de sensibilidad Crossref-03 p2 difiere de filas/criterios fijados')
+ sensitivity_rows=read(sensitivity_path)
+ if len(sensitivity_rows)!=17:errors.append(f'sensibilidad debe listar 17 decisiones afectadas, halladas {len(sensitivity_rows)}')
+ if sum(r['etiqueta_titular_original']=='PERTINENTE_TITULO' and r['propuesta_titular']=='PERTINENTE_TITULO' for r in sensitivity_rows)!=7:errors.append('sensibilidad no conserva siete P titulares originales')
+ if sum(r['etiqueta_titular_original']=='DUDOSO_TITULO' and r['propuesta_titular']=='PERTINENTE_TITULO' for r in sensitivity_rows)!=10:errors.append('sensibilidad no conserva diez candidatas D→P')
+ if any(r['texto_completo_suma_al_numerador_titular']!='no' for r in sensitivity_rows):errors.append('evidencia de texto completo se sumó al numerador titular')
+except (OSError,ValueError) as exc:errors.append(f'no se pudo reproducir sensibilidad Crossref-03 p2: {exc}')
 # Crossref-03 retains the historical stop: p1 P=20; p2 P=7, while ten D→P proposals make 17/100.
 cr03_p2=next((x for x in page_audit if x['estado']=='borrador #240' and x['proveedor']=='Crossref' and x['consulta_literal']=='\"agent\" \"organizational ontology\"' and x['pagina']=='2'),None)
 cr03_p2_new_p=sum(r['celda']=='Crossref-03' and r['pagina']=='2' and r['etiqueta_original']=='DUDOSO_TITULO' and r['propuesta_segunda_lectura']=='PERTINENTE_TITULO' for r in second)
@@ -186,4 +199,4 @@ if not cr03_p2 or int(cr03_p2['P_fuente'])!=7 or cr03_p2_new_p!=10 or int(cr03_p
 
 if errors:
  print('ERRORES:\n- '+'\n- '.join(errors));sys.exit(1)
-print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=1131 en 20 celdas + 2 sin casos aplicables (22/22 cubiertas); Crossref-03 p2 conserva parada histórica P=7/100 frente a 17/100 propuesto; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
+print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=1131 en 20 celdas + 2 sin casos aplicables (22/22 cubiertas); Crossref-03 p2 conserva parada histórica P=7/100 frente a 17/100 propuesto (no adjudicado); sensibilidad separada 17 decisiones; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
