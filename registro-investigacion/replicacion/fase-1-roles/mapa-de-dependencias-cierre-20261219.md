@@ -39,6 +39,20 @@ Comparé las 11 filas de [#235 fijado](https://github.com/xiidigital/PartyRole-S
 
 Estos registros preservan las procedencias del cribado y **se suman al trabajo ya trazado, no al total de propuestas**: los diez ya estaban entre las catorce del corte original de #222. No promoví P a I, no modifiqué las trece filas históricas y no consulté índices. Queda verificar en main las fichas que respaldan cada motivo antes de incorporar la selección y separar las condiciones de lectura de las condiciones de republicación.
 
+### Lectura de sensibilidad sin SocialRbSC (#212)
+
+El HTML editorial vigente permite leer las reglas, pero la descarga directa del HTML canónico desde el entorno de nube devolvió **HTTP 403 el 20-12-2026 (CDMX)**. No se obtuvo archivo ni huella. No se hicieron reintentos del XML/PDF ni se incorporó una captura distinta como si fuera la del 18 de diciembre. La observación de conservación sigue abierta; no equivale a una exclusión temática.
+
+Separé el resultado que depende de #212 del que puede sostenerse sin ese texto:
+
+| Afirmación para el modelo de parties y roles | Lectura sin #212 |
+|---|---|
+| El vínculo entre jugador y rol, la operación habilitada y la operación efectivamente invocada deben representarse por separado. | **Se conserva como distinción de diseño**, no como resultado empírico. En [Baldoni et al., *Interaction between Objects in powerJava*, §§2–4 y 6](https://www.jot.fm/issues/issue_2007_02/article1/index.html), la instancia de rol depende del jugador y de la institución, y los métodos habilitan operaciones: ni la instancia ni el método demuestran por sí solos una llamada. Este texto sigue siendo un candidato de #235; no se contabiliza como nueva inclusión. |
+| Una condición de simultaneidad de roles, una comprobación de acceso y una transición de estado ya se verificaron para la misma implementación. | **No se generaliza ni se afirma como prueba replicada.** C2/C3/C7 son reglas del lenguaje de SocialRbSC y P1–P3 son verificaciones descritas por el artículo. Una condición estática del modelo no acredita una transición real en el sistema. |
+| La invocación del software acredita representación o ejercicio real de una facultad fuera del sistema. | **No se sostiene en ninguna lectura.** Una llamada o transición interna no es evidencia de una actuación externa autorizada. |
+
+Por tanto, la distinción central no queda supeditada al archivo de #212. Lo que se retiene son las afirmaciones concretas de esa implementación y su replicación, no el análisis de las demás obras. No cambia la selección ni satisface por sí mismo ningún criterio de cierre de E-05.
+
 ### Tres relaciones documentales desde dos candidatos de #217
 
 Contrasté los textos de Weigand et al. y de Grote con los [pares R2 preservados en main](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl). El sentido de cada relación de la tabla es **obra que cita → obra citada**; el archivo R2 registra la misma relación a partir de la semilla, en el sentido inverso de descubrimiento.
