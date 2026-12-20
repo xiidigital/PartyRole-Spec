@@ -1,0 +1,74 @@
+# R4 · Ruta de trabajo para los 47 dudosos
+
+20-12-2026, Ciudad de México. Extraigo los 47 IDs con `cribado_aditivo=D` de [la relectura fijada](https://github.com/xiidigital/PartyRole-Spec/blob/72213fb0c0caa43dce04eb1720283ce02670b0f1/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/cribado-aditivo-resumen-r4.csv), blob `95f4d1d4826a75305b558e4fe5243b882fea7e57`. Los cruzo por `openalex_id=id_openalex` con [la cola conciliada](cola-r4-cotejada-20261220.csv), blob `64076e078373668f78364c2f814bc0c0472c0369`. Los cuatro fuera de esa cola ya tienen aristas de citas previas; retornan al expediente existente pero su decisión no se da por supuesta. PSD2 ya tiene lectura dirigida; los dos IDs Fonseca retienen sus aristas pero comparten un único expediente. Los 47 IDs son distintos; cotejar DOI y relaciones editoriales impide tratarlos como 47 estudios nuevos. No se reconsultaron los índices.
+
+## Cotejos nuevos
+
+- **W4405376743, Core-O.** Calhau et al., [PDF del artículo en Twente](https://ris.utwente.nl/ws/portalfiles/portal/480982690/FAIA-394-FAIA241289.pdf), DOI 10.3233/FAIA241289, §§2, 4–5, fig. 5. **P para contraste**: distingue una competencia exigida por la ocupación, la capacidad personal con evidencia y la tarea en que se manifiesta, incluyendo producto y resultado. Un certificado de competencia no demuestra nombramiento, autoridad ni ejecución de una tarea concreta.
+- **W4417469616, Time and Relations into Focus.** Hooshyar et al., [edición CAiSE 2026](https://link.springer.com/chapter/10.1007/978-3-032-28117-3_20), DOI 10.1007/978-3-032-28117-3_20; [prepublicación de autores](https://arxiv.org/html/2512.14425), §§4–5, fig. 3 y ejemplo de supervisión del §1. **P para contraste** con reserva de manifestación: distingue relaciones persistentes entre objetos y participación como parte del evento. En una compra se pueden distinguir comprador, comerciante y artículo sin declararlos a todos partes jurídicas ni inferir un mandato a partir del evento. No se cotejó cada página de Springer con el preprint.
+- **W4401023541 → W4390048845.** El [PDF oficial de IJCAI 2024](https://ijcai.org/proceedings/2024/0925.pdf), nota inicial y §1, identifica el [trabajo original](https://journals.sagepub.com/doi/10.3233/FAIA231122) de Barcelos et al. El primero tiene DOI propio y es un resumen extendido del estudio, no un segundo aporte independiente. Conservo ambos registros y reviso el mecanismo una sola vez desde el original. No confundir inferencia de la categoría de una clase con asignación de un rol a una persona.
+
+```mermaid
+flowchart LR
+D["47 IDs dudosos"] --> E["4: expediente previo"]
+D --> P["1: reusar lectura PSD2"]
+D --> A["1: alias de Fonseca"]
+D --> R["41: expedientes dirigidos"]
+R --> T["2: P técnico"]
+R --> S["1: resumen que remite al original"]
+R --> X["38: cotejo pendiente"]
+```
+
+## Matriz de rutas
+
+| ID | DOI reportado | Apariciones R4 | Ruta |
+| --- | --- | --- | --- |
+| W2272042402 | 10.1007/978-3-662-45234-9_8 | W2133727307:p1:o16 | Reabrir expediente de citas previo |
+| W1702147533 | 10.1007/978-3-642-02655-3_4 | W2133727307:p1:o33 | Reabrir expediente de citas previo |
+| W15871500 | 10.1007/978-3-642-54092-9_7 | W2133727307:p1:o48 | Reabrir expediente de citas previo |
+| W2740307432 |  | W2133727307:p1:o53 | Reabrir expediente de citas previo |
+| W4400020954 | 10.1016/j.datak.2024.102325 | W3161906559:p1:o2 | Pendiente de cotejo |
+| W4385073874 | 10.1007/s10270-023-01115-3 | W3161906559:p1:o5 | Pendiente de cotejo |
+| W4417469616 | 10.1007/978-3-032-28117-3_20 | W3161906559:p1:o6 | P técnico; cotejo abajo |
+| W4312367825 | 10.1007/978-3-031-17995-2_1 | W3161906559:p1:o9 | Pendiente de cotejo |
+| W4387492937 | 10.1016/j.is.2023.102293 | W3161906559:p1:o10 | Pendiente de cotejo |
+| W4390048758 | 10.3233/faia231131 | W3161906559:p1:o11 | Pendiente de cotejo |
+| W4412097889 | 10.1016/j.datak.2025.102483 | W3161906559:p1:o12 | Pendiente de cotejo |
+| W4385709040 | 10.1016/j.datak.2023.102210 | W3161906559:p1:o15 | Pendiente de cotejo |
+| W4400614535 | 10.1016/j.datak.2024.102342 | W3161906559:p1:o19 | Pendiente de cotejo |
+| W4411292743 | 10.1007/s10270-025-01295-0 | W3161906559:p1:o20 | Pendiente de cotejo |
+| W4285187782 | 10.1007/978-3-031-05760-1_22 | W3161906559:p1:o22 | Pendiente de cotejo |
+| W4405775388 | 10.1016/j.datak.2024.102404 | W3161906559:p1:o23 | Reusar cotejo PSD2 |
+| W7135479442 |  | W3161906559:p1:o25 | Pendiente de cotejo |
+| W4405376743 | 10.3233/faia241289 | W3161906559:p1:o26 | P técnico; cotejo abajo |
+| W4416739650 | 10.1007/978-3-032-12063-2_8 | W3161906559:p1:o28 | Pendiente de cotejo |
+| W4381163589 | 10.1109/access.2023.3287796 | W3161906559:p1:o30 | Pendiente de cotejo |
+| W4390048733 | 10.3233/faia231115 | W3161906559:p1:o33 | Pendiente de cotejo |
+| W4390048845 | 10.3233/faia231122 | W3161906559:p1:o34 | Pendiente de cotejo |
+| W4411096111 | 10.1007/978-3-031-94590-8_17 | W3161906559:p1:o37 | Pendiente de cotejo |
+| W4312659764 | 10.1007/978-3-031-17995-2_4 | W3161906559:p1:o43 | Pendiente de cotejo |
+| W4377249609 | 10.1007/978-3-031-33080-3_4 | W3161906559:p1:o45 | Pendiente de cotejo |
+| W4388201860 | 10.1007/978-3-031-47112-4_19 | W3161906559:p1:o46 | Pendiente de cotejo |
+| W4284964619 | 10.3233/ao-220269 | W3161906559:p1:o47 | Pendiente de cotejo |
+| W3211870718 | 10.1007/978-3-030-91279-6_5 | W3161906559:p1:o48 | Pendiente de cotejo |
+| W4401023541 | 10.24963/ijcai.2024/925 | W3161906559:p1:o49 | Resumen derivado; reusar original W4390048845 para juzgar aporte |
+| W4405376833 | 10.3233/faia241308 | W3161906559:p1:o50 | Pendiente de cotejo |
+| W7135899607 |  | W3161906559:p1:o51 | Pendiente de cotejo |
+| W4396617375 | 10.1007/978-3-031-59468-7_3 | W3161906559:p1:o52 | Pendiente de cotejo |
+| W4311858218 | 10.3389/fcomp.2022.1020168 | W3161906559:p1:o53 | Pendiente de cotejo |
+| W3208680605 |  | W3161906559:p1:o57 | Reusar W7135479442 (misma obra) |
+| W4321371992 | 10.17587/it.29.72-83 | W3161906559:p1:o59 | Pendiente de cotejo |
+| W4390048787 | 10.3233/faia231132 | W3161906559:p1:o60 | Pendiente de cotejo |
+| W7120487231 |  | W3161906559:p1:o61 | Pendiente de cotejo |
+| W4401395332 | 10.33965/is2024_202401l010 | W3161906559:p1:o66 | Pendiente de cotejo |
+| W4415421906 | 10.15439/2025f7149 | W3161906559:p1:o70 | Pendiente de cotejo |
+| W7111630975 |  | W3161906559:p1:o72 | Pendiente de cotejo |
+| W7125630934 | 10.65391/r3311 | W3161906559:p1:o74 | Pendiente de cotejo |
+| W7163814251 | 10.1007/978-3-032-28274-3_19 | W3161906559:p1:o77 | Pendiente de cotejo |
+| W7167409999 | 10.6018/analesdoc.677461 | W3161906559:p1:o78 | Pendiente de cotejo |
+| W7222850024 | 10.1016/j.datak.2026.102657 | W3161906559:p1:o84 | Pendiente de cotejo |
+| W4405931524 |  | W4206325157:p1:o6 | Pendiente de cotejo |
+| W4405931523 |  | W4206325157:p1:o9 | Pendiente de cotejo |
+| W4313485721 |  | W4206325157:p1:o10 | Pendiente de cotejo |
+
+Control: 4 + 1 + 1 + 2 + 1 + 38 = 47 registros. El original W4390048845 y el expediente principal Fonseca W7135479442 están dentro de los 38; no se añaden al denominador. Esta conciliación no altera etiquetas históricas, no modifica `piloto.csv` y no acredita una ronda de parada.
