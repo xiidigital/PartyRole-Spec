@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-18
+Fecha de actualización: 2026-12-19
 
 ## Estado general
 
@@ -67,3 +67,8 @@ flowchart LR
 ## Adenda PR-12 · dos variantes de modelado conceptual (2026-12-18)
 
 El [PR #183](https://github.com/xiidigital/PartyRole-Spec/pull/183), borrador de #131 coordinado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594), registra dos variantes ejecutadas, sin modificar la fila histórica PR-12 ni consultas anteriores. El paquete contiene 600 filas de proveedor, no 600 obras. De ellas, 37 apariciones/filas reciben `PERTINENTE_TITULO` (OpenAlex: 16 por variante; Crossref: 4 para `modeling` y 1 para `modelling`). Sus 18 valores de clave de deduplicación no constituyen un recuento verificado de obras únicas. OpenAlex se detuvo en p. 2 (4/100 por variante); Crossref en p. 1 (1/100 y 4/100). El cribado es por título y no decide inclusión final ni modifica E-05/E-06/E-08.
+
+
+## Adenda PR-12 · recuperación de 16 combinaciones E-05 (2026-12-19)
+
+El [paquete de recuperación del PR borrador #240](registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), registra ocho celdas Crossref con páginas, filas, cribado revisado y parada E-05: 900 filas válidas en conjunto y 38 apariciones P por título, que siguen siendo candidatas para lectura, no inclusión formal. Las páginas obtenidas después de la primera parada corregida se conservan en archivos de excedente y quedan fuera de esos conteos. Las ocho consultas OpenAlex devolvieron HTTP 400 porque el endpoint rechazó `title_and_abstract.search`; son errores de proveedor, no respuestas vacías. El verificador offline pasa. No se cambió E-05 ni se declaró cerrado #131. Siguiente paso: encontrar una ejecución OpenAlex compatible con el parámetro del protocolo o documentar la limitación; continuar cualquier consulta solo después de revisar cada página anterior.

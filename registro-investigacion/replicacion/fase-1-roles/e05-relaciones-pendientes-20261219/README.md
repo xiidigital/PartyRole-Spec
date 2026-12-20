@@ -1,44 +1,72 @@
 # PR-12 · Recuperación E-05 de las 16 combinaciones pendientes
 
-## Alcance y controles
+## Alcance y resultado de este corte
 
-Este paquete documenta únicamente las ocho cadenas pendientes de E-05, cada una en OpenAlex y Crossref. No ejecuta Scopus ni búsquedas de citas, no cambia el protocolo y no convierte resultados de proveedor en elegibilidad o inclusión formal. Las seis combinaciones con respaldo previo quedan fuera.
+Este paquete cubre exclusivamente las ocho cadenas autorizadas en OpenAlex y Crossref. Conserva la consulta literal, los parámetros saneados, la fecha de captura en CDMX, el total declarado, el bruto por página, los campos permitidos y el cribado por título. No ejecuta Scopus, búsquedas de citas ni otras cadenas, y no modifica el protocolo.
 
-Antes de empezar se comprobó que `main` estaba en `8c9785b2907fdf7841b778afcf1a26d377f60db0`, que no existía una rama ni un PR abierto para este bloque, y que la sesión GitHub estaba autenticada como `cesarbenjamindotnet`. La rama se creó desde ese SHA. Se comprobó además un pequeño archivo de prueba de escritura en el espacio de trabajo; no se borraron ni modificaron archivos del checkout. El espacio libre observado continuó en cero, por lo que los artefactos se guardan de forma incremental por GitHub.
+La rama `pr-12-e05-first-relations-page-20261219` continúa el [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). El entorno quedó listo con 30 GB libres; la identidad del conector GitHub se verificó como `cesarbenjamindotnet`. La variable de OpenAlex se verificó solo como presente, sin leer ni registrar el valor.
 
-## Registro de los dos intentos iniciales (no son celdas completas)
+**Resultado por proveedor:** Crossref tiene 8 celdas con filas, recibos, cribado corregido y regla E-05 aplicada; OpenAlex tiene 8 errores HTTP 400 del endpoint actual al rechazar `title_and_abstract.search`. Los errores no se registran como ceros ni se sustituyen por `search` de texto completo. No se adjudicó inclusión formal.
 
-Antes de que existiera un medio persistente, se habían solicitado estas primeras páginas:
+| N.º | Consulta literal | OpenAlex | Crossref: páginas válidas / filas / obras por DOI o clave / candidatas P únicas | Parada Crossref |
+|---:|---|---|---:|---|
+| 1 | `"rol social" ontología` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 0 | página 1: 0/100 P |
+| 2 | `"identity" "individuation" ontology` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 1 | página 1: 1/100 P; páginas 2–3 separadas como sobrelectura |
+| 3 | `"agent" "organizational ontology"` | HTTP 400; sin resultados recuperables | 2 / 200 / 200 / 27 | página 2: 7/100 P; páginas 3–5 separadas como sobrelectura |
+| 4 | `"identidad" "modelado conceptual"` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 0 | página 1: 0/100 P |
+| 5 | `"party relationship" model` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 3 | página 1: 3/100 P; páginas 2–5 preliminares separadas |
+| 6 | `"party role" model` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 0 | página 1: 0/100 P |
+| 7 | `"participation" "foundational ontology"` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 7 | página 1: 7/100 P; página 2 separada como sobrelectura |
+| 8 | `"participación" ontología` | HTTP 400; sin resultados recuperables | 1 / 100 / 100 / 0 | página 1: 0/100 P |
 
-| Corrida | Proveedor | Consulta literal | Parámetros registrados | Resultado comprobable | Estado |
-|---|---|---|---|---|---|
-| `pre-persist-oa-001` | OpenAlex | `"party relationship" model` | `/works`; `title_and_abstract.search`; `to_publication_date:2026-12-12`; `per_page=100`; cursor inicial `*`; comenzó 2026-12-19 17:39:36 America/Mexico_City | HTTP 200; total declarado 141; 100 elementos recibidos; había página siguiente. La presencia de la variable de autenticación se verificó como booleano; no se registra su valor. | Intento previo sin artefacto estructurado persistido; no cribado ni regla de parada verificables. |
-| `pre-persist-cr-001` | Crossref | `"party relationship" model` | `/works`; `query.title`; `until-pub-date:2026-12-12`; `rows=100`; cursor inicial `*`; `sort=score`; `order=desc`; comenzó 2026-12-19 17:39:37 America/Mexico_City | HTTP 200; total declarado 3,752,629; 100 elementos recibidos; había página siguiente. | Intento previo sin artefacto estructurado persistido; no cribado ni regla de parada verificables. |
+Los 38 renglones P de las ocho celdas Crossref son **candidatos por título para evaluación posterior**, no obras incluidas. Las filas y las obras no son unidades equivalentes: cada archivo por celda conserva su ordinal y procedencia; el verificador informa agrupación por DOI o, cuando falta, título, autor inicial y año. Tampoco se suman filas repetidas entre consultas como obras distintas.
 
-**Pérdida documentada:** la conversación conservó el conteo, el total y los títulos, pero no conservó los objetos completos ni sus IDs/DOI/autores/años. No se reconstruyen filas a partir de títulos ni se atribuyen a este recibo. Los cursores opacos, valores de encabezados, claves y credenciales no se incluyen.
+## Protocolo aplicado
 
-El recibo y el PR borrador ya están confirmados en GitHub. La corrida de reemplazo sigue sin ejecutarse: el ejecutor de comandos Cloud falló antes de arrancar por falta de espacio al crear su marcador de sandbox. No se intentó una vía alternativa ni se llamó a los proveedores en este turno. Las respuestas iniciales permanecen como intentos históricos. Si se habilita un ejecutor autorizado, solo se repetirán estas dos páginas como corridas de reemplazo con identificadores distintos; no se repetirá ninguna de las otras seis combinaciones ya respaldadas.
+Para OpenAlex se intentó `/works` con `title_and_abstract.search=<cadena literal>`, `filter=to_publication_date:2026-12-12`, `per_page=100` y cursor inicial `*`. El endpoint devolvió HTTP 400 e indicó que `title_and_abstract.search` no es un parámetro válido. Las ocho celdas conservan el intento y el diagnóstico saneado en su recibo; no hay total ni página de resultados, y no se cambió a búsqueda de texto completo.
 
-## Tabla de avance
+Para Crossref se usó `/works` con `query.title=<cadena literal>`, `filter=until-pub-date:2026-12-12`, `rows=100`, cursor inicial `*`, `sort=score` y `order=desc`. El total se registra por celda/página. Cada CSV conserva solo proveedor, consulta literal, página, ordinal, ID del proveedor, DOI, título, año, autor inicial, clasificación y razón. No se publican cursores opacos.
 
-| Combinación | Páginas persistidas | Cribado por fila | Regla E-05 comprobada | Estado |
-|---|---:|---|---|---|
-| OpenAlex × `"party relationship" model` | 0 (el intento previo no dejó filas) | No | No | Pendiente de corrida de reemplazo |
-| Crossref × `"party relationship" model` | 0 (el intento previo no dejó filas) | No | No | Pendiente de corrida de reemplazo |
-| Las otras 14 celdas autorizadas | 0 | No | No | Pendientes |
+El cribado de página distingue:
 
-**Avance de las 16 combinaciones:** 0 completas, 0 fallidas y 16 pendientes en este paquete. Los dos intentos previos recibieron HTTP 200, pero no cuentan como celdas completas por falta de filas estructuradas persistidas, cribado y prueba del punto de parada. Una respuesta HTTP exitosa tampoco demuestra agotamiento ni pertinencia.
+- `PERTINENTE_TITULO`: el título identifica un artefacto o modelo formal y un concepto del alcance con transferencia plausible a parties, roles o participación.
+- `DUDOSO_TITULO`: menciona un concepto cercano, pero el título no permite confirmar un mecanismo formal transferible. No cuenta como pertinente para la parada.
+- `AJENO_TITULO`: el título no muestra aporte técnico transferible al alcance.
 
-## Siguiente paso
+La etiqueta se asigna al título y los metadatos disponibles; no prueba contenido, inclusión ni equivalencia entre obras. Las expectativas socioculturales o la aparición aislada de “party”, “role”, “relationship”, “model” u “ontology” no bastan por sí solas. Se conserva la incertidumbre como dudosa cuando el título apunta al tema sin exponer mecanismo.
 
-Tras confirmar que este borrador y su archivo están disponibles desde GitHub, repetir las dos primeras páginas como reemplazos separados, guardar de forma incremental CSV estructurados, recibo sanitizado y resumen de clasificación, y continuar con las otras 14 celdas dentro de los límites vigentes de E-05. Para cada página se conservarán la consulta literal, proveedor, fecha CDMX, total del proveedor, número bruto recibido, campos permitidos y conteos de títulos pertinentes/dudosos/ajenos. Se seguirá paginando hasta la primera página completa con menos de 10 % pertinente, el límite de 500 filas o el agotamiento real; se registrará cuál condición ocurrió. El cursor inicial se representa solo como `*`; no se guardan cursores opacos.
+### Revisión de `"party relationship" model`
 
-~~~mermaid
+La corrida de reemplazo Crossref conservaba inicialmente cinco páginas de 100. Su cribado automático inicial produjo falsos positivos y alcanzó el límite de 500 antes de revisión. Al revisar el título de la página 1 se confirmó P=3, D=20 y A=77. P corresponden a los ordinales 21 (“A multi-party contract model”), 38 (“A Systemic Approach to Multi-Party Relationship Modeling”) y 83 (“MET: Multi-party E-Commerce Transaction Model”): cada uno formula en el título un modelo de relaciones/partes o transacciones multipartitas. Se dejan dudosos los ordinales 1, 2, 6, 8, 9, 23, 27, 28, 30, 32, 35, 42, 49, 59, 61, 63, 70, 75, 88 y 93; no se cuentan como P. El ordinal 49, “Affirming the research party reference model”, queda ajeno: no identifica una relación o rol de party en el sentido de esta consulta. La página 1 cumple la parada E-05; las filas de páginas 2–5 se conservan en `datos/crossref-05-preliminar.csv`, con su recibo histórico, pero fuera del conjunto válido.
+
+## Datos y reproducción
+
+- `datos/openalex-NN.json`: intento de página 1, parámetros saneados, respuesta HTTP y estado de error.
+- `datos/crossref-NN.csv` / `.json`: filas y recibo de las páginas que cuentan para E-05.
+- `datos/crossref-NN-excedente.csv` / `.json`: páginas ya descargadas que, tras corregir el cribado, quedaron más allá de la primera parada. Se conservan sin borrado y no entran a los conteos válidos.
+- `datos/crossref-05-preliminar.csv` / `.json`: captura original de 500 filas antes de la revisión. No cuenta para la corrida reemplazo válida.
+- `recuperar.py`: bloqueo intencional de la paginación. No consulta proveedores; exige revisión humana de la página precedente antes de cualquier continuación.
+- Los recibos de excedente de las celdas 2, 3 y 7 conservan total declarado, estado HTTP y bruto por página. Su hora exacta por página no quedó preservada durante la segmentación correctiva y se señala como no conservada; no se inventa. El recibo de la sobrelectura Crossref-05 preserva sus cinco horas de captura.
+- `verificar.py`: verificador offline de estructura, errores, conteos por página, separación de excedentes y parada E-05.
+
+Para repetir solo la comprobación local, desde este directorio:
+
+```sh
+python verificar.py
+```
+
+```mermaid
 flowchart TD
-  A[16 combinaciones pendientes autorizadas] --> B[Dos intentos históricos sin filas persistidas]
-  B --> C[Recibo de limitación versionado]
-  C --> D[PR borrador como prueba de persistencia]
-  D --> E[Dos reemplazos separados]
-  E --> F[14 celdas originales restantes]
-  F --> G[Conteos por fila y regla de parada E-05]
-~~~
+  A[8 cadenas exactas × 2 proveedores] --> B{Proveedor}
+  B -->|OpenAlex| C[HTTP 400: parámetro de título/resumen rechazado]
+  B -->|Crossref| D[Recuperar página y conservar recibo]
+  D --> E[Revisar títulos: P / D / A]
+  E --> F{Página completa con P < 10 %?}
+  F -->|Sí| G[Detener la celda]
+  F -->|No| H[Continuar solo tras revisar esa página]
+  E --> I[Separar obras, filas y candidatos]
+```
+
+## Excepción y siguiente paso
+
+Las ocho celdas OpenAlex siguen bloqueadas por incompatibilidad entre el parámetro obligatorio del protocolo y el endpoint observado. Para cumplir el protocolo hará falta una opción compatible que preserve búsqueda en título/resumen; no se sustituye por texto completo ni se consulta otro proveedor. Crossref está documentado con ocho paradas E-05 corregidas. Ninguna lectura de resumen/texto completo ni inclusión formal se realizó en este corte.

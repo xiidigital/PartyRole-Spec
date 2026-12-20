@@ -22,5 +22,36 @@
   "estado": "error",
   "condicion_parada": "pendiente",
   "error": "HTTPError: HTTP Error 400: Bad Request",
-  "fecha_hora_cdmx_error": "2026-12-19T18:28:06-06:00"
+  "fecha_hora_cdmx_error": "2026-12-19T18:32:18-06:00",
+  "http_status": 400,
+  "error_tipo": "HTTPError",
+  "detalle_sanitizado": "OpenAlex API: `title_and_abstract.search` no está admitido por el endpoint actual; se preserva la consulta exigida sin sustituirla.",
+  "intento_pagina_1": {
+    "pagina": 1,
+    "http_status": 400,
+    "total_declarado": null,
+    "bruto": null,
+    "detalle": "la API rechazó title_and_abstract.search como parámetro no válido; no se obtuvo una respuesta de resultados y no se registra como cero"
+  },
+  "parametros_saneados": {
+    "title_and_abstract.search": "\"party relationship\" model",
+    "filter": "to_publication_date:2026-12-12",
+    "per_page": 100,
+    "cursor_inicial": "*"
+  },
+  "intentos": [
+    {
+      "n": 1,
+      "http_status": 400,
+      "tipo": "validación inicial del parámetro",
+      "fecha_hora_cdmx": "2026-12-19T18:27:49-06:00"
+    },
+    {
+      "n": 2,
+      "http_status": 400,
+      "tipo": "repetición con la configuración del proveedor verificada por presencia booleana",
+      "fecha_hora_cdmx": "2026-12-19T18:32:18-06:00"
+    }
+  ],
+  "nota": "Ambos intentos rechazaron title_and_abstract.search; no se obtuvo un conjunto de resultados."
 }

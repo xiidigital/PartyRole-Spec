@@ -65,3 +65,8 @@ flowchart LR
 ## Adenda de seguimiento PR-12 · PR #183
 
 El [avance de las dos variantes de modelado conceptual](https://github.com/xiidigital/PartyRole-Spec/pull/183) está vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y reclamado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594). Son 600 filas de proveedor y 37 apariciones marcadas `PERTINENTE_TITULO`, no obras únicas. Las 18 claves resultantes son valores de agrupación, no identidad bibliográfica confirmada. No hay inclusión final ni cambio de protocolo.
+
+
+### Adenda PR-12 · recuperación E-05 de las 16 combinaciones (2026-12-19)
+
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [paquete y recibos](../registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/README.md). Se documentaron ocho celdas Crossref con 900 filas válidas y 38 apariciones P por título; las páginas excedentes se conservan por separado y no cuentan como válidas. Las ocho celdas OpenAlex terminaron en HTTP 400 por incompatibilidad del endpoint con `title_and_abstract.search`; no son ceros. No hay inclusión formal. Próximo paso: resolver esa compatibilidad sin cambiar el alcance, y revisar cada página antes de continuar.
