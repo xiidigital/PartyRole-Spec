@@ -103,6 +103,10 @@ La matriz reexamina las siete P de origen: conserva #169 y #183, y deja como D #
 
 Las comprobaciones documentales de comentarios previos se mantienen separadas del numerador: #147 tiene un cotejo textual reportado; #190/#196, pasajes reproducidos; #115, un pasaje localizado que no se reabrió; #118/#126, resúmenes; y las otras candidatas y seis P originales no tienen cotejo textual equivalente reportado. Esto informa la pertinencia a texto completo, pero no altera el dictamen titular.
 
+**Reconstrucción condicional de páginas excedentes:** si se adoptara p2=11/100, las p3–p5 ya archivadas fueron reexaminadas por título con la misma rúbrica, sin reconsulta. Dan **26/100, 22/100 y 31/100 P**; ninguna queda bajo 10 %, así que la secuencia condicional llegaría al máximo de 500 filas al terminar p5. La [adenda condicional](adenda-condicional-crossref03-excedente.md) y la [matriz de 300 excedentes](dictamen-condicional-crossref03-excedente.csv) distinguen los nuevos dictámenes de las etiquetas originales y de las 2.241 filas E-05 operativas. No se ratifica la parada histórica ni se agregan estas filas al corpus válido.
+
+El CSV y recibo de excedentes conservan HTTP 200 y 100 filas por página, pero no la hora exacta ni los cursores originales; no se reconstruyen. El escenario llega al límite de 500, no a agotamiento real, y no existe p6 guardada. No se infiere su numerador ni se extrapola a partir de p3–p5.
+
 Los dos casos sin filas secundarias no se representan como revisiones de cero filas: OpenAlex-01 tiene dos A y ningún D ni décimo ordinal; OpenAlex-04 es un cero real, sin filas. Las 1.131 apariciones no son obras únicas ni decisiones finales de inclusión/exclusión. Se conservan todos los controles y casos no listados con su etiqueta de origen. La raíz mantiene lecturas independientes fuera de este corte; no se duplican en el paquete.
 
 | Estado | Celda y consulta | Filas y orden guardado | P/D/A por página | D / M10 / ∩ / unión |
@@ -117,7 +121,7 @@ Los dos casos sin filas secundarias no se representan como revisiones de cero fi
 | Sin casos aplicables | OpenAlex-01 · "rol social" ontología | p1 #1–2 | p1 0/0/2 | 0 / 0 / 0 / 0 |
 | Cubierta | Crossref-02 · "identity" "individuation" ontology | p1 #1–100 | p1 1/98/1 | 98 / 10 / 10 / 98 |
 | Cubierta | OpenAlex-02 · "identity" "individuation" ontology | p1 #1–100 | p1 3/82/15 | 82 / 10 / 8 / 84 |
-| Cubierta · parada pendiente de adjudicación | Crossref-03 · "agent" "organizational ontology" | p1 #1–100; p2 #101–200 | p1 20/72/8; p2 7/83/10 | 155 / 20 / 16 / 159 |
+| Cubierta · parada histórica p2=7/100; relectura homogénea 11/100 no adjudicada | Crossref-03 · "agent" "organizational ontology" | p1 #1–100; p2 #101–200 | p1 20/72/8; p2 7/83/10 | 155 / 20 / 16 / 159 |
 | Cubierta | OpenAlex-03 · "agent" "organizational ontology" | p1 #1–18 | p1 8/9/1 | 9 / 1 / 1 / 9 |
 | Cubierta | Crossref-04 · "identidad" "modelado conceptual" | p1 #1–100 | p1 0/58/42 | 58 / 10 / 7 / 61 |
 | Sin casos aplicables | OpenAlex-04 · "identidad" "modelado conceptual" | cero filas; sin ordinal | vacío real | 0 |
@@ -134,6 +138,9 @@ Desde esta carpeta, con Python 3:
 python3 conciliar_22.py
 python3 -B verificar_22.py
 python3 -B regenerar_dictamen_crossref03_p2.py
+python3 -B regenerar_condicional_crossref03_excedente.py
+python3 -B verificar_condicional_crossref03.py
+python3 -B probar_condicional_crossref03.py
 python3 reproducir_22.py
 python3 -B probar_verificador_lectura.py
 ```
@@ -143,6 +150,8 @@ La etiqueta de esta prueba es **integridad de cobertura**, no segunda clasificac
 `probar_verificador_lectura.py` lanza el verificador como proceso en copias temporales limpias. Comprueba que pase sin cambiar los hashes de los seis CSV; luego altera una etiqueta P→D, exige salida no cero por discrepancia y coteja byte a byte los seis CSV contra el estado previo a la verificación, incluido el archivo deliberadamente alterado. También comprueba negativos de omisión y duplicado de filas del registro, identidad de proveedor/obra y propuesta alterada; exige error no cero sin mutación de los seis archivos. También regenera dos veces la sensibilidad previa y el dictamen homogéneo de Crossref-03 p2; en la nueva matriz exige 100 filas, identidad p2 y compara bytes, origen y etiqueta. Los controles negativos retiran una fila, duplican otra y alteran una etiqueta titular. También hace dos reconstrucciones limpias, coteja hashes de los mismos insumos y productos y exige 2,241/124/1,012/1,105/1,915. El resultado detallado queda en `readonly-test-report.json`. Los subprocesos usan `-B` y no crean `__pycache__`.
 
 `verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, paradas, procedencias y el registro de segunda lectura: 1.131 filas y 20 celdas exactas, más dos celdas sin casos; prefijos versionados de 226 y 659 filas fijados por hash, claves proveedor/celda/página/ordinal, originales, propuestas, indicadores D/M10 y estado no final. La sensibilidad previa de 17 casos se conserva aparte. El nuevo dictamen recorre las 100 filas p2, compara cada identidad y etiqueta original, conserva el origen 7/83/10, obtiene 11/44/45 con numerador titular 11/100 y marca que no usa texto completo. Verifica además las 123 parejas OpenAlex por igualdad de ocho campos, ambos localizadores y la sensibilidad histórica de Crossref-03 p2: 7 P originales frente a 17 P propuestas. Detecta omisiones y duplicados y confirma que ninguna propuesta alteró los originales. Además excluye artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
+
+`verificar_condicional_crossref03.py` y `probar_condicional_crossref03.py` verifican en forma separada las 300 filas históricas excedentes: identidad/ordinal, fuente fijada, conteos condicionales, separación del conjunto operativo, dos regeneraciones idénticas y negativos de omisión, duplicidad y etiqueta. Su resultado no sustituye el verificador ni el conteo E-05 de 22 celdas.
 
 `SHA256SUMS-22` fija el resumen, código, productos y copias de insumos de `main` usados por esta conciliación.
 
