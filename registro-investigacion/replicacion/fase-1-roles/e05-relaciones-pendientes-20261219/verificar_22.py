@@ -4,6 +4,7 @@ import csv, hashlib, json, pathlib, sys
 sys.dont_write_bytecode = True
 from conciliar_22 import norm_doi, key
 from generar_sensibilidad_crossref03_p2 import render as render_sensibilidad
+from regenerar_dictamen_crossref03_p2 import render as render_dictamen
 
 R=pathlib.Path(__file__).parent; D=R/'datos'; errors=[]
 def read(p):
@@ -192,6 +193,22 @@ try:
  if sum(r['etiqueta_titular_original']=='DUDOSO_TITULO' and r['propuesta_titular']=='PERTINENTE_TITULO' for r in sensitivity_rows)!=10:errors.append('sensibilidad no conserva diez candidatas D→P')
  if any(r['texto_completo_suma_al_numerador_titular']!='no' for r in sensitivity_rows):errors.append('evidencia de texto completo se sumó al numerador titular')
 except (OSError,ValueError) as exc:errors.append(f'no se pudo reproducir sensibilidad Crossref-03 p2: {exc}')
+# Homogeneous title-only re-screen of all 100 saved p2 records, independent of full-text evidence.
+try:
+ expected_dictamen,old_counts,new_counts=render_dictamen()
+ dictamen_path=R/'dictamen-titular-crossref03-p2.csv'
+ actual_dictamen=dictamen_path.read_text(encoding='utf-8')
+ if actual_dictamen!=expected_dictamen:errors.append('dictamen homogéneo titular p2 no coincide con fuente/rúbrica fijada')
+ dictamen_rows=read(dictamen_path)
+ ordinals=[int(r['ordinal']) for r in dictamen_rows]
+ if len(dictamen_rows)!=100 or set(ordinals)!=set(range(101,201)) or len(set(ordinals))!=100:errors.append('dictamen titular no conserva 100 ordinales exactos de p2')
+ if (old_counts,new_counts)!=(
+  {'PERTINENTE_TITULO':7,'DUDOSO_TITULO':83,'AJENO_TITULO':10},
+  {'P':11,'D':44,'A':45}):errors.append('recuentos de origen/dictamen homogéneo no son 7/83/10 y 11/44/45')
+ if sum(r['dictamen_titular']=='PERTINENTE_TITULO' for r in dictamen_rows)!=11:errors.append('numerador titular homogéneo no es 11/100')
+ if any(r['texto_completo_usado']!='no' for r in dictamen_rows):errors.append('matriz homogénea utilizó evidencia de texto completo')
+ if any(r['estado']!='DICTAMEN_UNIFORME_NO_ADJUDICADO' for r in dictamen_rows):errors.append('matriz homogénea se marcó como adjudicación formal')
+except (OSError,ValueError) as exc:errors.append(f'no se pudo reproducir dictamen homogéneo Crossref-03 p2: {exc}')
 # Crossref-03 retains the historical stop: p1 P=20; p2 P=7, while ten D→P proposals make 17/100.
 cr03_p2=next((x for x in page_audit if x['estado']=='borrador #240' and x['proveedor']=='Crossref' and x['consulta_literal']=='\"agent\" \"organizational ontology\"' and x['pagina']=='2'),None)
 cr03_p2_new_p=sum(r['celda']=='Crossref-03' and r['pagina']=='2' and r['etiqueta_original']=='DUDOSO_TITULO' and r['propuesta_segunda_lectura']=='PERTINENTE_TITULO' for r in second)
@@ -199,4 +216,4 @@ if not cr03_p2 or int(cr03_p2['P_fuente'])!=7 or cr03_p2_new_p!=10 or int(cr03_p
 
 if errors:
  print('ERRORES:\n- '+'\n- '.join(errors));sys.exit(1)
-print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=1131 en 20 celdas + 2 sin casos aplicables (22/22 cubiertas); Crossref-03 p2 conserva parada histórica P=7/100 frente a 17/100 propuesto (no adjudicado); sensibilidad separada 17 decisiones; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
+print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=1131 en 20 celdas + 2 sin casos aplicables (22/22 cubiertas); Crossref-03 p2 conserva parada histórica P=7/100 frente a 17/100 propuesto (no adjudicado); sensibilidad previa 17 decisiones; dictamen homogéneo titular 11/100 no formal; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
