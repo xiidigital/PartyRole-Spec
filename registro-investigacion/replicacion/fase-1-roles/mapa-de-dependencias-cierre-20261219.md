@@ -133,6 +133,17 @@ Verifiqué las rutas exactas de las fichas contra [main fijado en `8c9785b`](htt
 
 **Orden de integración que evita pisar archivos:** (1) conservar enlaces a los heads exactos y resolver en su rama los bloqueos materiales (conflicto, versión, licencia); (2) usar una sola adenda acordada de seguimiento para STATUS y bitácora, con enlaces a fichas integradas y marcas para las que aún no lo estén; (3) verificar en main las rutas resultantes antes de promover estas propuestas al registro aceptado. No crear una entrada distinta en STATUS por cada rama ni considerar una discusión resuelta solo porque el texto es legible. Este inventario no fusiona PR, no cierra hilos de revisión y no autoriza ampliar búsquedas.
 
+### Qué cubrieron realmente los siete recibos históricos de citas
+
+Contrasté los [recibos R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/consultas-cites-ronda1.json) y el [manifiesto R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json) para no volver a pedir resultados por el solo hecho de que se guardó una página. Ambos usaron como corte superior el 12-12-2026.
+
+| Lote | Resultados recuperados frente al total declarado, por semilla | Conclusión que sí permite |
+|---|---|---|
+| R1 | Loebe `W2121939662`: 87/87; Boella et al. `W2099405401`: 68/68; Calafiore `W2760571717`: 11/11; Asuquo `W2804814898`: 1/1. | Los cuatro recibos HTTP 200 alcanzaron el total declarado en una página por semilla. No hay indicio de truncamiento por el límite de 100 en esas cuatro solicitudes. |
+| R2 | SRC-0001 `W2038429440`: 459/459; SRC-0002 `W7250647378`: 0/0; SRC-0003 `W3135634956`: 8/8. | El manifiesto marca completitud por semilla y distingue el cero real de SRC-0002 de una consulta fallida o ausente. |
+
+La suma `87 + 68 + 11 + 1 + 459 + 0 + 8 = 634` concilia los pares recuperados. **Alcanzar el total declarado para estas siete semillas no es la parada de E-05:** hay que decidir elegibilidad y comprobar una ronda completa sin nuevas obras elegibles. Para los 14 textos propuestos, este cruce sigue sin mostrar un recibo como semilla. En una futura lista de faltantes, no pedir por segunda vez lo ya recuperado de las siete semillas, ni registrar «solo se guardó una página» como falla cuando los números cuadran. No consulté el índice para esta comprobación.
+
 ## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
