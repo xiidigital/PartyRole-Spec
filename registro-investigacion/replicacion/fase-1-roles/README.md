@@ -95,3 +95,11 @@ flowchart LR
 ## Citas entrantes de cuatro candidatas con P de texto · 2026-12-20
 
 El [paquete de la tanda R3](citas-entrantes-r3-20261220/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y al [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240), consultó una vez cada una de las cuatro candidatas con P de etapa 2 registradas para contraste. OpenAlex devolvió HTTP 200 en las cuatro: tres ceros reales y dos pares citantes para Weigand; la respuesta de esta última consulta quedó agotada en una sola página. De los dos títulos, uno fue E1 de etapa 1 y el otro, tras revisión dirigida del texto completo, E1 por tratar evaluación de políticas organizacionales para chatbots sin mecanismo Party–Role. El lote aporta cero nuevas obras elegibles y no demuestra saturación global; faltan decisiones de la cohorte completa y las rondas correspondientes a cualquier nueva obra elegible.
+
+## Cinco candidatas adicionales de R1/B1 · 2026-12-20
+
+La [revisión aditiva](evaluacion-r1-b1-candidatas-20261220/README.md) contrastó con sus pasajes fijados cinco obras de R1/R2: cuatro P históricos y una prioridad B1. Las cinco quedan P de etapa 2 para comparación, sin inclusión formal; W3161906559 obtuvo además una P nueva de etapa 1 a partir del resumen editorial, manteniendo intacto el estado B1 original. Son **cinco obras y diez pares**, con procedencia preservada. La siguiente ronda `cites` debe consultar cada ID una vez y revisar la página antes de continuar.
+
+## Citas entrantes de cinco candidatas R1/B1 · 2026-12-20
+
+La [ronda R4](citas-entrantes-r4-20261220/README.md) consultó los cinco IDs una vez cada uno con el filtro `cites` y corte E-05. Las cinco respuestas fueron HTTP 200: 154 apariciones, 153 IDs en la tanda y una aparición duplicada entre semillas; 20 aristas corresponden a IDs ya registrados y se preservan sin volver a contar las obras. El cribado de título/metadatos dejó 111 P para la siguiente revisión, 23 E1 y 20 duplicados. Las P siguen pendientes de resumen/texto y no son inclusiones. Esta tanda concluye la recuperación para estas cinco semillas; no demuestra saturación ni termina la selección de fase 1.
