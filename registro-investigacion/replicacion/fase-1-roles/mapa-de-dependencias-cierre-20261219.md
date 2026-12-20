@@ -2,6 +2,18 @@
 
 **Corte de repositorio:** `main` `525fe2c770ea42ffb46386883edc3d9c81fa900b`. **Protocolo vigente:** E-05; [protocolo fijado](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/01-protocolo-investigacion/protocolo-investigacion.md#L71-L126), blob `152454ac78484f237d5093e6f7428b61649fdbc6`. **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29). Este mapa ordena trabajo ya registrado; no ejecuta consultas, decide inclusión formal, ratifica enmiendas ni cierra fase.
 
+
+## Adenda · prioridad adicional de R2 y efecto sobre el cierre (20-12-2026, CDMX)
+
+La [decisión textual de #218](https://github.com/xiidigital/PartyRole-Spec/pull/218#issuecomment-7884139312) recomienda incorporar a **Caetano y Tribolet, W123169093, ordinal R2 324, DOI 10.1007/978-3-642-27260-8_13** como contraste: la entrada al rol al comenzar el comportamiento no equivale a una asignación administrativa anterior; el modelo no acredita ni autoridad jurídica ni un acto real. La copia IFIP cotejada corresponde a la obra, no necesariamente a los mismos bytes que la edición Springer.
+
+Comprobación de citas guardadas: filtré los [167 pares R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/pares-semilla-citante.csv) en `citing_openalex_id` y los [467 pares R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl) en `citing_work.openalex_id` por el ID exacto y corroboré el DOI. Resultado: **0 pares en R1; 1 en R2**: `W2038429440 → W123169093`, `SRC-0001`, página 4, posición 86. Los [recibos R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/consultas-cites-ronda1.json) y el [manifiesto R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json) no lo registran como semilla solicitada. Aparece como citante de otra obra; esto no permite afirmar que no recibió citas. No modifica el corte anterior de 16 IDs: son **14 recomendaciones de aquel corte más una de esta adenda**, no 15 inclusiones aceptadas ni una nueva ronda.
+
+Por separado, la [relectura de los 100 títulos de Crossref-03 p. 2](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7884642484) da **11 P** frente a los **7 P históricos**, con razones por fila y prueba offline en [#240, commit 50e8fd3](https://github.com/xiidigital/PartyRole-Spec/commit/50e8fd3487ee2caf4d199351ca1fd676119d9d70). La discrepancia requiere adjudicación antes de corregir la parada: 11/100 no cumple el umbral inferior al 10 %. No convierte títulos en seleccionados y no se consultó otra página.
+
+Conservo el orden de trabajo: verificar/integrar los dictámenes elegibles antes de congelar la lista de semillas, reutilizar recibos completos y distinguir las semillas con ejecución sin resultados de las que aún no tienen recibo. La fase 1 permanece abierta. No cambio el protocolo ni el inventario histórico.
+
+
 ## Ruta vigente · 19-12-2026, 22:32 CDMX
 
 El plan anterior se conserva abajo como corte histórico. Esta es la secuencia operativa; no abre nuevas búsquedas ni cambia el protocolo.
