@@ -17,7 +17,7 @@ Antes de que existiera un medio persistente, se habían solicitado estas primera
 
 **Pérdida documentada:** la conversación conservó el conteo, el total y los títulos, pero no conservó los objetos completos ni sus IDs/DOI/autores/años. No se reconstruyen filas a partir de títulos ni se atribuyen a este recibo. Los cursores opacos, valores de encabezados, claves y credenciales no se incluyen.
 
-Una vez creado este recibo y abierto el PR borrador, se repetirán solo estas dos páginas como corridas de reemplazo con identificadores distintos. Las respuestas iniciales permanecerán como intentos históricos y no se mezclarán con las nuevas páginas. No se repetirá ninguna de las otras seis combinaciones ya respaldadas.
+El recibo y el PR borrador ya están confirmados en GitHub. La corrida de reemplazo sigue sin ejecutarse: el ejecutor de comandos Cloud falló antes de arrancar por falta de espacio al crear su marcador de sandbox. No se intentó una vía alternativa ni se llamó a los proveedores en este turno. Las respuestas iniciales permanecen como intentos históricos. Si se habilita un ejecutor autorizado, solo se repetirán estas dos páginas como corridas de reemplazo con identificadores distintos; no se repetirá ninguna de las otras seis combinaciones ya respaldadas.
 
 ## Tabla de avance
 
