@@ -121,6 +121,18 @@ Formulo la recomendación de inclusión por obra para que la selección no quede
 
 **Conciliación:** 16 IDs únicos = **14 I propuestas** + **1 A** + **1 P/I histórico**. No hay exclusiones temáticas nuevas en este subconjunto, que ya estaba preseleccionado. Antes de incorporar estas decisiones al registro principal, comprobar sus referencias integradas sin duplicar ninguna ficha. Para la ronda de citas, conservar la cohorte propuesta como lista de comprobación, no como consulta autorizada. Si se integra más evidencia, dejar trazable cualquier cambio de decisión, sin sobreescribir su motivo anterior.
 
+### Qué respaldo está en main y qué falta integrar · 20-12-2026, CDMX
+
+Verifiqué las rutas exactas de las fichas contra [main fijado en `8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) y cotejé los destinos de fusión y los hilos de revisión. «No está en la ruta comprobada» no significa que una obra no aparezca mencionada en otro lugar.
+
+| Grupo | Evidencia en main | Referencias aún en otras ramas y acción |
+|---|---|---|
+| Primera tanda: cuatro I propuestas y E-CARGO A | La [matriz conjunta de #217](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/evaluacion-conjunta-etapa2-calidad-20261219.md) sí está publicada en main (blob `b50e3f03491859c9ff50008566a7eb6afda21218`). Resume localizadores y límites para los cinco IDs; no integra las fichas completas ni cambia el estado final. | Las cinco rutas individuales de #210, #211, #212, #213 y #216 no están en ese main. #210 y #211 requieren conciliación de rama. #211 y #212 tienen observaciones de seguimiento; #212 también sobre conservación de la versión HTML histórica. #213 sigue A: no se usa el texto inacreditado para apoyar una inclusión. |
+| Diez I propuestas de la segunda tanda | No encontré en ese main las rutas exactas de las notas detalladas de #229, #230, #234 y de la matriz #235. | #229, #230 y #234 siguen sin fusionarse, con observaciones activas de seguimiento; #229 también de conservación y licencia de la copia exacta. #235 es el borrador que los reúne y no sustituye sus localizadores. No resolver esos puntos copiando PDFs sin permiso confirmado. |
+| Reuso de Boella 2006 dentro de esas diez | La ruta `02-bibliografia/roles-contexto-fase-1.md` no está en el main fijado. | [#134](https://github.com/xiidigital/PartyRole-Spec/pull/134) figura fusionado **a `pr-12-recuperacion-roles`**, no a main. Mantengo el enlace fijo al cotejo como respaldo y no lo cuento como segunda obra ni como ficha ya integrada. |
+
+**Orden de integración que evita pisar archivos:** (1) conservar enlaces a los heads exactos y resolver en su rama los bloqueos materiales (conflicto, versión, licencia); (2) usar una sola adenda acordada de seguimiento para STATUS y bitácora, con enlaces a fichas integradas y marcas para las que aún no lo estén; (3) verificar en main las rutas resultantes antes de promover estas propuestas al registro aceptado. No crear una entrada distinta en STATUS por cada rama ni considerar una discusión resuelta solo porque el texto es legible. Este inventario no fusiona PR, no cierra hilos de revisión y no autoriza ampliar búsquedas.
+
 ## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
