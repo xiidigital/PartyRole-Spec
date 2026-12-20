@@ -34,6 +34,12 @@ for r in additive:
  assert ('título y resumen' if receipt['abstract_available'] else 'título/metadatos; resumen ausente')==r['base_evidencia']
  if r['cribado_aditivo']=='P': assert r['estado']=='pendiente de texto completo'
 assert occ==111, occ
+access=json.loads((ROOT/'acceso-texto-completo-p.json').read_text(encoding='utf-8'))
+p_ids={r['openalex_id'] for r in additive if r['cribado_aditivo']=='P'}
+assert access['http_status']==200 and access['returned_rows']==access['declared_total']==40
+assert set(access['requested_ids'])==set(access['requested_ids'])&p_ids
+assert {r['openalex_id'] for r in access['results']}==p_ids
+assert sum(bool((r.get('open_access') or {}).get('is_oa')) for r in access['results'])==26
 # Negative checks operate only in memory and must reject omissions, duplicates, or altered labels.
 def validate(rows):
  got=[x['openalex_id'] for x in rows]
@@ -47,4 +53,4 @@ bad=[dict(x) for x in additive];bad[0]['cribado_aditivo']='E1' if bad[0]['cribad
 try: validate(bad)
 except AssertionError: pass
 else: raise AssertionError('control negativo de etiqueta no detectado')
-print(f'OK: {len(ids)} IDs; 111 apariciones; P/D/E1={counts["P"]}/{counts["D"]}/{counts["E1"]}; 79 con resumen, 31 sin resumen; negativos omisión/duplicidad/etiqueta detectados; solo lectura.')
+print(f'OK: {len(ids)} IDs; 111 apariciones; P/D/E1={counts["P"]}/{counts["D"]}/{counts["E1"]}; 79 con resumen, 31 sin resumen; metadatos de acceso para 40 P (26 OA); negativos omisión/duplicidad/etiqueta detectados; solo lectura.')

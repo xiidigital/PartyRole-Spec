@@ -58,6 +58,8 @@ Como siguiente paso de las 110 obras únicas con P histórico, se consultó Open
 
 El [cribado aditivo por obra](cribado-aditivo-resumen-r4.csv) aplica el orden E-05 a título, resumen disponible y metadatos, sin modificar `cribado-r4.csv`: **40 P** pasan a lectura de texto completo; **47 D** quedan dudosos sin exclusión definitiva; **23 E1** se excluyen en etapa 1 por el objeto explícito que describen. Las 110 obras representan 111 apariciones y cada fila conserva las localizaciones `semilla:página:ordinal`. La P no significa inclusión ni pertinencia ya adjudicada. Los 40 textos completos siguen por revisar; los 47 D requieren resolver ambigüedad antes de cerrar selección. No se afirma completitud ni saturación de la fase 1.
 
+Para orientar esa lectura sin abrir búsquedas de citas, se consultaron los 40 IDs P exactos una vez más, solicitando únicamente metadatos OpenAlex de acceso y ubicaciones. El recibo [acceso-texto-completo-p.json](acceso-texto-completo-p.json) muestra 40/40 IDs, con 26 marcados `is_oa=true` y ubicación abierta, y 14 sin ubicación abierta registrada. Esto no equivale a haber descargado ni leído esos textos y no prueba que los otros 14 sean inaccesibles por toda vía; solo permite priorizar la siguiente lectura y cotejar la versión.
+
 La decisión aditiva se reproduce y verifica en modo solo lectura desde la raíz:
 
 ```sh

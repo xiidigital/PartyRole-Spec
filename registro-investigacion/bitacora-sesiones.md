@@ -683,3 +683,8 @@ Los 267 registros residuales y las 33 filas S-0268 conservan estados de la propu
 ### 2026-12-20 · PR-12 · relectura aditiva de citas entrantes R4
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [paquete, recibos y verificador](replicacion/fase-1-roles/citas-entrantes-r4-20261220/README.md). Se enriquecieron por ID las 110 obras únicas que tenían P en el cribado histórico, con tres lotes OpenAlex HTTP 200 de 40, 40 y 30 IDs; se conservaron únicamente metadatos bibliográficos, presencia/longitud/huella de resumen y recibos saneados. No hubo nueva consulta de citas. Había resumen para 79 obras y faltaba para 31. El cribado aditivo por título/resumen dio 40 P que requieren texto completo, 47 D sin exclusión definitiva y 23 E1; las 111 apariciones R4 originales preservan sus procedencias y no se reetiquetan. El verificador confirma 110 IDs, 111 apariciones, 40/47/23, referencias a recibos y controles negativos. No hay inclusión formal de estas citas; 40 textos completos y 47 dudosas aún requieren revisión, así que la fase 1 permanece abierta.
+
+
+### 2026-12-20 · PR-12 · localización de textos R4
+
+Para los 40 IDs P se consultó OpenAlex por ID exacto y solo para campos `open_access`, ubicaciones y versión. El recibo [acceso-texto-completo-p.json](replicacion/fase-1-roles/citas-entrantes-r4-20261220/acceso-texto-completo-p.json) devuelve 40/40; 26 están marcados como Open Access con ubicación y 14 no tienen ubicación OA registrada. La clasificación no implica que el PDF se haya abierto o que su versión sea la pertinente; la revisión textual permanece pendiente.
