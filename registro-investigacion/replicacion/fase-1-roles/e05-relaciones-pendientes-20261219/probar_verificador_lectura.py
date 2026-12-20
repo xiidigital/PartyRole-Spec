@@ -41,6 +41,21 @@ with tempfile.TemporaryDirectory(prefix='e05-verifier-ro-') as td:
   raise SystemExit('FALLO tamper: no reportó discrepancia o tocó algún CSV al verificar')
  report['read_only_corrupt']={'exit_code':failed.returncode,'reported_error':'ERRORES:' in failed.stdout,'csv_sha256_unchanged_including_tampered_file':pre_bad==post_bad,'changed_occurrence':{'proveedor':target['proveedor'],'consulta':target['consulta_literal'],'pagina':target['pagina'],'ordinal':target['ordinal'],'from':'PERTINENTE_TITULO','to':'DUDOSO_TITULO'}}
 
+ registry_negative_controls=[]
+ for case in ('omission','duplicate','identity','affected_label'):
+  d=temp/(f'registry-{case}');copy_package(d);rp=d/'registro-segunda-lectura.csv'
+  records=list(csv.DictReader(rp.open(encoding='utf-8',newline='')));fields=list(records[0])
+  if case=='omission':records.pop(226)
+  elif case=='duplicate':records.append(dict(records[226]))
+  elif case=='identity':records[226]['id_proveedor']='tampered-provider-id'
+  else:records[226]['propuesta_segunda_lectura']='PERTINENTE_TITULO' if records[226]['propuesta_segunda_lectura']!='PERTINENTE_TITULO' else 'AJENO_TITULO'
+  with rp.open('w',encoding='utf-8',newline='') as f:
+   w=csv.DictWriter(f,fieldnames=fields,lineterminator='\\n');w.writeheader();w.writerows(records)
+  before_case=hashes(d,ARTIFACTS);result=run_py('verificar_22.py',d);after_case=hashes(d,ARTIFACTS)
+  if result.returncode==0 or 'ERRORES:' not in result.stdout or before_case!=after_case:raise SystemExit(f'FALLO control negativo de registro {case}: no detecta o muta CSV')
+  registry_negative_controls.append({'case':case,'nonzero_exit':True,'detected':True,'four_csv_hashes_unchanged':True})
+ report['registry_negative_controls']=registry_negative_controls
+
  rebuilds=[]
  for name in ('build-a','build-b'):
   d=temp/name;copy_package(d);ih=hashes(d,INPUTS)
@@ -57,4 +72,4 @@ with tempfile.TemporaryDirectory(prefix='e05-verifier-ro-') as td:
  report['two_clean_rebuilds']={'same_inputs_outputs_and_totals':True,'builds':rebuilds}
 report['overall_pass']=True
 (ROOT/'readonly-test-report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-print('PRUEBA SOLO LECTURA PASÓ: limpio no muta; corrupcion reportada sin cambiar ningún CSV; dos reconstrucciones limpias iguales; 2241/124/1012/1105/1915.')
+print('PRUEBA SOLO LECTURA PASÓ: limpio no muta; etiqueta/cobertura, omisión, duplicado, identidad y propuesta alterada detectados sin mutación; dos reconstrucciones limpias iguales; E-05 2241/124/1012/1105/1915; segunda lectura 659/15 + 2 sin casos.')

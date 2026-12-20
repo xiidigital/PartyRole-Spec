@@ -80,55 +80,95 @@ for i in range(1,9):
  for p in ('openalex','crossref'):
   src=read(D/f'{p}-{i:02d}.csv'); n=sum(r['source']==f'datos/{p}-{i:02d}.csv' for r in rows)
   if len(src)!=n:errors.append(f'{p}-{i:02d}: fuente CSV != ocurrencias cruzadas')
-# Aditive, non-final secondary-read registry; original rows remain untouched.
-review_cells={'Crossref-06','OpenAlex-05','OpenAlex-06','Crossref-05','Crossref-07','OpenAlex-07'}
+# Additive, non-final second-read registry: keep the original 226-row prefix byte-for-byte.
+registry_path=R/'registro-segunda-lectura.csv'
+registry_bytes=registry_path.read_bytes()
+lines=registry_bytes.splitlines(keepends=True)
+if len(lines)<227:errors.append(f'registro tiene {max(0,len(lines)-1)} filas, faltan filas del prefijo')
+else:
+ prefix=hashlib.sha256(b''.join(lines[:227])).hexdigest()
+ if prefix!='02e5adb1b5682bf3c485574417872323e6c232ab3075918438b7ad58ea50a965':errors.append('prefijo de 226 filas original fue alterado')
+review_cells={'Crossref-06','OpenAlex-05','OpenAlex-06','Crossref-05','Crossref-07','OpenAlex-07','Crossref-08','OpenAlex-08','Crossref-01','OpenAlex-03','Crossref-04','OpenAlex-Historico-modeling','OpenAlex-Historico-modelling','Crossref-Historico-modeling','Crossref-Historico-modelling'}
 comment_refs={
- 'Crossref-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878426697',
- 'OpenAlex-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254',
- 'OpenAlex-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254',
- 'Crossref-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403',
- 'Crossref-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403',
- 'OpenAlex-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403'}
+ 'Crossref-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878426697','OpenAlex-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254','OpenAlex-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254',
+ 'Crossref-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403','Crossref-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403','OpenAlex-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403',
+ **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879036393' for c in ('Crossref-08','OpenAlex-08','Crossref-01')},
+ **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879095247' for c in ('OpenAlex-03','OpenAlex-Historico-modeling','OpenAlex-Historico-modelling')},
+ **{c:'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879231546' for c in ('Crossref-04','Crossref-Historico-modeling','Crossref-Historico-modelling')}}
 proposal_changes={
  'Crossref-06':{n:'AJENO_TITULO' for n in [5,6,8,15,17,18,19,21,23,26,29,31,32,33,37,41,42,43,48,49,51,52,53,55,56,62,68,69,71,74,82,84,86,88,90,91,97,99,100,4,14,50,59,65,94]},
  'OpenAlex-05':{**{n:'AJENO_TITULO' for n in [1,2,3,10,11,12,41,42,44,61,99,28,33,53,55,70,73,74,78,91,93,94,95,98]},20:'DUDOSO_TITULO'},
  'OpenAlex-06':{**{n:'AJENO_TITULO' for n in [6,8,11,21,61,70,81,89,97]},86:'PERTINENTE_TITULO'},
- 'Crossref-05':{8:'AJENO_TITULO',70:'AJENO_TITULO'},
- 'Crossref-07':{60:'AJENO_TITULO',63:'AJENO_TITULO',69:'AJENO_TITULO',75:'PERTINENTE_TITULO'},
- 'OpenAlex-07':{n:'AJENO_TITULO' for n in [2,5,6,8,14,20]}}
-expected_cell_counts={'Crossref-06':77,'OpenAlex-05':57,'OpenAlex-06':32,'Crossref-05':28,'Crossref-07':18,'OpenAlex-07':14}
+ 'Crossref-05':{8:'AJENO_TITULO',70:'AJENO_TITULO'},'Crossref-07':{60:'AJENO_TITULO',63:'AJENO_TITULO',69:'AJENO_TITULO',75:'PERTINENTE_TITULO'},'OpenAlex-07':{n:'AJENO_TITULO' for n in [2,5,6,8,14,20]},
+ 'Crossref-08':{53:'AJENO_TITULO'},'OpenAlex-08':{n:'AJENO_TITULO' for n in [1,2,3,7,8,9,11,17,19,38,59,67,75,98,99]},'Crossref-01':{n:'AJENO_TITULO' for n in [21,24,28,60,63,64,66,68,88,92,94,95,96,97,98,100]},'OpenAlex-03':{3:'AJENO_TITULO',8:'AJENO_TITULO',17:'AJENO_TITULO'},
+ 'OpenAlex-Historico-modeling':{**{n:'AJENO_TITULO' for n in [4,5,11,13,14,17,19,23,25,28,30,35,36,39,43,48,53,55,59,60,61,62,69,70,71,73,75,78,80,84,85,86,89,93,94,100]},**{n:'AJENO_TITULO' for n in [105,109,110,111,116,117,118,120,121,123,126,131,132,139,140,144,148,150,152,154,155,156,157,165,170,172,173,176,178,179,181,183,184,191,193,198,200]},143:'PERTINENTE_TITULO',180:'PERTINENTE_TITULO'},
+ 'OpenAlex-Historico-modelling':{**{n:'AJENO_TITULO' for n in [4,5,11,13,14,17,19,23,25,28,30,35,36,39,43,48,53,55,59,60,61,62,69,70,71,73,75,78,80,84,85,86,89,93,94,100]},**{n:'AJENO_TITULO' for n in [105,109,110,111,116,117,118,120,121,123,126,131,132,139,140,144,148,150,152,154,155,156,157,165,170,172,173,176,178,179,181,183,184,191,193,198,200]},143:'PERTINENTE_TITULO',180:'PERTINENTE_TITULO'},
+ 'Crossref-Historico-modeling':{51:'AJENO_TITULO',56:'AJENO_TITULO',66:'AJENO_TITULO',87:'AJENO_TITULO',88:'AJENO_TITULO'},'Crossref-Historico-modelling':{n:'AJENO_TITULO' for n in [35,69,70,71,72,73,74,75]},'Crossref-04':{n:'AJENO_TITULO' for n in [2,4,12,13,14,20,39,40,54,55,63,67,68,70,71,78,81,84,89,95,100]}}
+expected_cell_counts={'Crossref-06':77,'OpenAlex-05':57,'OpenAlex-06':32,'Crossref-05':28,'Crossref-07':18,'OpenAlex-07':14,'Crossref-08':16,'OpenAlex-08':35,'Crossref-01':26,'OpenAlex-03':9,'Crossref-04':61,'OpenAlex-Historico-modeling':123,'OpenAlex-Historico-modelling':123,'Crossref-Historico-modeling':17,'Crossref-Historico-modelling':23}
 source_index={}
 for r in rows:
  if not r['origen'].startswith('PR240@'):continue
  cell=f"{r['proveedor']}-{pathlib.Path(r['source']).stem.split('-')[1]}"
- source_index[(cell,r['pagina'],r['ordinal'])]=r
-expected_keys={(cell,r['pagina'],r['ordinal']) for (cell,_,_),r in source_index.items() if cell in review_cells and (r['clasificacion']=='DUDOSO_TITULO' or int(r['ordinal'])%10==0)}
+ source_index[(cell,r['pagina'],r['ordinal'])]={'proveedor':r['proveedor'],'consulta_literal':r['consulta_literal'],'page':r['pagina'],'ordinal':r['ordinal'],'id_proveedor':r['id_proveedor'],'doi':r['doi'],'titulo':r['titulo'],'anio':r['anio'],'autor_inicial':r['autor_inicial'],'raw_label':r['clasificacion'],'comparison_label':r['clasificacion'],'source':r['source']}
+# The historic archive keeps DUDOSO_EN_ESPERA unchanged; map it to D only in this comparison.
+historical=read(D/'main-role-conceptual-decisiones.csv')
+history_specs={
+ 'OpenAlex-Historico-modeling':('openalex','role_conceptual_modeling'),'OpenAlex-Historico-modelling':('openalex','role_conceptual_modelling'),
+ 'Crossref-Historico-modeling':('crossref','role_conceptual_modeling'),'Crossref-Historico-modelling':('crossref','role_conceptual_modelling')}
+history_index={}
+for cell,(provider,chain) in history_specs.items():
+ for x in historical:
+  if x['proveedor']!=provider or x['cadena_id']!=chain:continue
+  local=int(x['posicion']); page=int(x['pagina']); ordinal=(page-1)*100+local
+  comp='DUDOSO_TITULO' if x['decision_titulo_E05']=='DUDOSO_EN_ESPERA' else x['decision_titulo_E05']
+  history_index[(cell,str(page),str(ordinal))]={'proveedor':{'openalex':'OpenAlex','crossref':'Crossref'}[provider],'consulta_literal':x['cadena_literal'],'page':str(page),'ordinal':str(ordinal),'id_proveedor':x['id_proveedor'],'doi':x['doi_normalizado'],'titulo':x['titulo'],'anio':x['anio'],'autor_inicial':x['autor_inicial_literal'],'raw_label':x['decision_titulo_E05'],'comparison_label':comp,'source':'datos/main-role-conceptual-decisiones.csv','localizador':x['localizador'],'position':local}
+source_index.update(history_index)
+expected_keys=set()
+for (cell,page,ordinal),orig in source_index.items():
+ if cell in review_cells and (orig['comparison_label']=='DUDOSO_TITULO' or int(ordinal)%10==0):expected_keys.add((cell,page,ordinal))
 registry_keys=[(r['celda'],r['pagina'],r['ordinal']) for r in second]
-if len(second)!=226:errors.append(f'registro segunda lectura tiene {len(second)} apariciones, esperadas 226')
-if len(registry_keys)!=len(set(registry_keys)):errors.append('registro segunda lectura contiene clave fila duplicada')
-if set(registry_keys)!=expected_keys:errors.append(f'registro segunda lectura omite/agrega claves: faltan={len(expected_keys-set(registry_keys))}, sobran={len(set(registry_keys)-expected_keys)}')
+if len(second)!=659:errors.append(f'registro tiene {len(second)} apariciones, esperadas 659')
+if len(registry_keys)!=len(set(registry_keys)):errors.append('registro contiene clave celda/página/ordinal duplicada')
+if len({r['clave_fila'] for r in second})!=len(second):errors.append('registro contiene clave_fila duplicada')
+if set(registry_keys)!=expected_keys:errors.append(f'registro omite/agrega filas: faltan={len(expected_keys-set(registry_keys))}, sobran={len(set(registry_keys)-expected_keys)}')
 registry_counts={c:sum(r['celda']==c for r in second) for c in review_cells}
 if registry_counts!=expected_cell_counts:errors.append(f'conteo por celda segunda lectura incorrecto: {registry_counts}')
+if set(r['celda'] for r in second)!=review_cells:errors.append('celdas con casos no coinciden con las 15 esperadas')
 for r in second:
  key=(r['celda'],r['pagina'],r['ordinal']); orig=source_index.get(key)
  if not orig:errors.append(f'registro apunta a fila inexistente {key}');continue
- dflag=orig['clasificacion']=='DUDOSO_TITULO'; tenth=int(orig['ordinal'])%10==0
- if r['etiqueta_original']!=orig['clasificacion']:errors.append(f'original cambiado en {key}')
- if r['revision_D_original']!=('sí' if dflag else 'no') or r['muestra_ordinal_10']!=('sí' if tenth else 'no'):errors.append(f'indicadores D/muestra perdidos o incorrectos en {key}')
- expected_proposal=proposal_changes[r['celda']].get(int(r['ordinal']),orig['clasificacion'])
- if r['propuesta_segunda_lectura']!=expected_proposal:errors.append(f'propuesta no coincide con comentario fijado en {key}')
+ if r['proveedor']!=orig['proveedor'] or r['consulta_literal']!=orig['consulta_literal']:errors.append(f'identidad proveedor/consulta incorrecta en {key}')
+ if r['etiqueta_original']!=orig['raw_label']:errors.append(f'etiqueta original alterada en {key}')
+ dflag=orig['comparison_label']=='DUDOSO_TITULO'; tenth=int(r['ordinal'])%10==0
+ if r['revision_D_original']!=('sí' if dflag else 'no') or r['muestra_ordinal_10']!=('sí' if tenth else 'no'):errors.append(f'indicadores D/muestra incorrectos en {key}')
+ expected_proposal=proposal_changes[r['celda']].get(int(r['ordinal']),orig['comparison_label'])
+ if r['propuesta_segunda_lectura']!=expected_proposal:errors.append(f'etiqueta afectada/propuesta incorrecta en {key}')
  if r['estado']!='PROPUESTA_NO_FINAL':errors.append(f'estado final indebido en {key}')
  if r['referencia_comentario']!=comment_refs[r['celda']]:errors.append(f'comentario fuente incorrecto en {key}')
- for field in ('consulta_literal','id_proveedor','doi','titulo','anio','autor_inicial','filas_fuente'):
-  expected=orig['source'] if field=='filas_fuente' else orig[field]
-  if r[field]!=expected:errors.append(f'metadata/procedencia difiere de fila fijada ({field}) en {key}')
+ fields={'id_proveedor':'id_proveedor','doi':'doi','titulo':'titulo','anio':'anio','autor_inicial':'autor_inicial'}
+ for field,source_field in fields.items():
+  if r[field]!=orig[source_field]:errors.append(f'identidad/procedencia difiere ({field}) en {key}')
+ if r['filas_fuente']!=orig['source']:errors.append(f'archivo de origen incorrecto en {key}')
+ if orig.get('localizador') and orig['localizador'] not in r['motivo_resumen']:errors.append(f'localizador histórico omitido en {key}')
 for c,n in expected_cell_counts.items():
- ds=[r for r in second if r['celda']==c and r['revision_D_original']=='sí']
- ts=[r for r in second if r['celda']==c and r['muestra_ordinal_10']=='sí']
- overlap=sum(r['revision_D_original']=='sí' and r['muestra_ordinal_10']=='sí' for r in second if r['celda']==c)
+ ds=[r for r in second if r['celda']==c and r['revision_D_original']=='sí'];ts=[r for r in second if r['celda']==c and r['muestra_ordinal_10']=='sí'];overlap=sum(r['revision_D_original']=='sí' and r['muestra_ordinal_10']=='sí' for r in second if r['celda']==c)
  if len(ds)+len(ts)-overlap!=n:errors.append(f'unión D∪décimo ordinal no cuadra en {c}')
+# Eight-field equivalence applies to both complete OpenAlex variants, not to DOI-only matches.
+def pairing_signature(x):return tuple(x[k] for k in ('pagina','posicion','id_proveedor','doi_normalizado','titulo','autor_inicial_literal','anio','decision_titulo_E05'))
+paired_variants={chain:[x for x in historical if x['proveedor']=='openalex' and x['cadena_id']==chain] for chain in ('role_conceptual_modeling','role_conceptual_modelling')}
+a,b=paired_variants.values()
+if len(a)!=200 or len(b)!=200 or any(pairing_signature(x)!=pairing_signature(y) for x,y in zip(a,b)):errors.append('variantes OpenAlex históricas dejaron de coincidir en los ocho campos')
+paired_rows=[(r['pagina'],r['ordinal']) for r in second if r['celda']=='OpenAlex-Historico-modeling']
+paired_rows_b=[(r['pagina'],r['ordinal']) for r in second if r['celda']=='OpenAlex-Historico-modelling']
+if len(paired_rows)!=123 or paired_rows!=paired_rows_b:errors.append('lecturas OpenAlex históricas no conservan 123 pares y sus dos localizadores')
 case49=next((r for r in second if r['celda']=='Crossref-05' and r['ordinal']=='49'),None)
 if not case49 or case49['etiqueta_original']!='DUDOSO_TITULO' or case49['propuesta_segunda_lectura']!='DUDOSO_TITULO':errors.append('Crossref-05 #49 debe preservar D original y propuesta D')
+# Two no-case cells count toward coverage, never as read rows or artificial zeros.
+oa01=read(D/'openalex-01.csv');oa04=read(D/'openalex-04.csv')
+if len(oa01)!=2 or any(x['clasificacion']!='AJENO_TITULO' for x in oa01) or any(int(x['ordinal'])%10==0 or x['clasificacion']=='DUDOSO_TITULO' for x in oa01):errors.append('OpenAlex-01 ya no es 2 A sin casos aplicables')
+if oa04:errors.append('OpenAlex-04 debe conservar cero filas reales')
+if any(r['celda'] in {'OpenAlex-01','OpenAlex-04','Crossref-03','Crossref-02','OpenAlex-02','OpenAlex-Historico-social-roles','Crossref-Historico-social-roles'} for r in second):errors.append('celdas sin casos o pendientes se mezclaron al registro')
+
 if errors:
  print('ERRORES:\n- '+'\n- '.join(errors));sys.exit(1)
-print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=226 en 6 celdas; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
+print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=659 en 15 celdas + 2 sin casos aplicables (17/22 cubiertas; 5 pendientes); D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')
