@@ -3,6 +3,26 @@
 **Corte de repositorio:** `main` `525fe2c770ea42ffb46386883edc3d9c81fa900b`. **Protocolo vigente:** E-05; [protocolo fijado](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/01-protocolo-investigacion/protocolo-investigacion.md#L71-L126), blob `152454ac78484f237d5093e6f7428b61649fdbc6`. **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29). Este mapa ordena trabajo ya registrado; no ejecuta consultas, decide inclusión formal, ratifica enmiendas ni cierra fase.
 
 
+
+## Adenda · selección registrada y semillas con recibos (20-12-2026, CDMX)
+
+Contrasté el [instrumento de selección en main](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/piloto.csv) con los [recibos R1](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/consultas-cites-ronda1.json) y el [manifiesto R2](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json). Son **13 filas históricas: 7 I, 4 A, 1 E1 de etapa 1 y 1 D vinculada a una semilla**. Es el recuento de ese instrumento, no del corpus recuperado. Al seleccionar `etapa2=I`, las siete filas corresponden una a una a las siete semillas históricas ya consultadas:
+
+| ID del instrumento | ID OpenAlex pedido | Lote | Recibidos / declarados |
+|---|---|---|---:|
+| SRC-0001 | W2038429440 | R2 | 459 / 459 |
+| SRC-0002 | W7250647378 | R2 | 0 / 0 |
+| SRC-0003 | W3135634956 | R2 | 8 / 8 |
+| W2121939662 | W2121939662 | R1 | 87 / 87 |
+| W2099405401 | W2099405401 | R1 | 68 / 68 |
+| W2760571717 | W2760571717 | R1 | 11 / 11 |
+| W2804814898 | W2804814898 | R1 | 1 / 1 |
+
+La fila D `W7250647378` apunta a `SRC-0002`; al expandir los ID locales, **no se agrega una octava semilla**. El 0/0 de dicha semilla es resultado con recibo, no falta de consulta. Las A históricas son W2013175759, W4405285128, W2198544034 y W4381888725: conservar el impedimento de cada una, sin convertirlo en exclusión ni promoverla a semilla por este cruce.
+
+Los dictámenes nuevos de [#235](https://github.com/xiidigital/PartyRole-Spec/pull/235), [#218](https://github.com/xiidigital/PartyRole-Spec/pull/218) y este mapa no son filas I del instrumento. El siguiente grupo de semillas se obtiene al cruzar por ID y procedencia **solo las incorporaciones con decisión documentada** contra estos siete recibos. No repetir los siete ni declarar una ronda sin nuevas elegibles a partir de los 634 pares ya guardados. No se modifica el instrumento en esta adenda.
+
+
 ## Adenda · prioridad adicional de R2 y efecto sobre el cierre (20-12-2026, CDMX)
 
 La [decisión textual de #218](https://github.com/xiidigital/PartyRole-Spec/pull/218#issuecomment-7884139312) recomienda incorporar a **Caetano y Tribolet, W123169093, ordinal R2 324, DOI 10.1007/978-3-642-27260-8_13** como contraste: la entrada al rol al comenzar el comportamiento no equivale a una asignación administrativa anterior; el modelo no acredita ni autoridad jurídica ni un acto real. La copia IFIP cotejada corresponde a la obra, no necesariamente a los mismos bytes que la edición Springer.
