@@ -132,3 +132,29 @@ No toda publicación de OntoUML responde a la pregunta sobre roles. Distingo las
 **Regla comprobable para la traducción:** con una persona que figura como bibliotecaria y sin relación de cliente acreditada, una vista abreviada no puede devolver `Cliente=true` por el solo tipo de identidad, por tener empleo en la biblioteca ni por omitir el vínculo de cliente. Si la vista eliminó la relación que permitía verificarlo, el resultado es desconocido, no falso ni confirmado. Este es un caso propuesto a partir de los textos, no una prueba ejecutada.
 
 Control acumulado de 47 IDs: 4 expedientes previos, 1 lectura reusada, 1 alias, 1 resumen dependiente, 11 P técnicos o de control, 11 contextuales, 18 pendientes dirigidos. Conservé el corte R4 y no marqué inclusiones formales.
+
+## Adenda: capacidad, papel adquirido y realización; seis expedientes
+
+Cotejo del 20-12-2026 (Ciudad de México) sobre los identificadores ya capturados. Los dictámenes son propuestas de trabajo: no sustituyen el cribado histórico ni crean inclusiones. No repetí consultas a proveedores ni incorporé nuevas obras.
+
+| ID | Texto primario y localizador | Dictamen propuesto |
+| --- | --- | --- |
+| W4405931524 | [Toyoshima et al., FOUST 2024, §§2 y 3.3–3.4](https://ceur-ws.org/Vol-3882/foust-2.pdf) | **P para contraste.** Distingue una disposición interna preexistente del papel adquirido por una circunstancia externa. El papel puede existir sin manifestación. La piedra elegida como pisapapeles es un control de alcance: tener un rol en BFO no hace al portador una party. |
+| W4405931523 | [Toyoshima, Barton y Koslicki, FOUST 2024, §§2 y 3.1–3.2](https://www.utwente.nl/en/eemcs/fois2024/resources/papers/toyoshima-koslicki-artifactual-functions.pdf) | **Contextual.** Trabajo distinto, pero declara su dependencia del marco anterior. Separa la disposición de diseño del uso alternativo realizado; no tomar ambos artículos como confirmaciones independientes ni trasladar la función del artefacto a un mandato de una party. |
+| W4313485721 | [Toyoshima, Barton y Ethier, FOUST 2022, §§5–6](https://ceur-ws.org/Vol-3249/paper5-FOUST.pdf) | **Contextual.** Contrasta función de uso ligada a intención y función de uso más amplia ligada al uso; la opcionalidad del rol se discute como hipótesis. Antecedente de la misma línea, no modelo independiente de asignación institucional. |
+| W4390048787 | [Borges et al., DOI 10.3233/FAIA231132, §§5–6 y fig. 4](https://journals.sagepub.com/doi/pdf/10.3233/FAIA231132) | **Contextual.** Su modelo separa descriptor, versión y distribuciones de un conjunto de datos; permite documentar procedencia, pero su relación de caracterización no asigna un rol a una party. |
+| W4284964619 | [Reginato et al., DOI 10.3233/AO-220269, §§4.1–4.2 y §6/fig. 6](https://nemo.inf.ufes.br/wp-content/papercite-data/pdf/a_goal_oriented_framework_for_ontology_reuse_2022.pdf) | **Contextual.** GO-FOR relaciona actores, metas y fragmentos ontológicos reutilizables. Sirve para escoger fragmentos según el propósito, no para acreditar quién recibió o ejerció un rol. |
+| W7135899607 | [Calhau et al., ER Forum 2023, §§3–4 y figs. 2–3](https://ceur-ws.org/Vol-3618/forum_paper_20.pdf) | **Contextual.** Distingue capacidades de componentes y el evento en que se manifiestan. En su ejemplo, la capacidad de la cerradura no prueba que alguien la haya usado ni que tuviera autoridad para hacerlo; el objeto de estudio es comportamiento del sistema. |
+
+**Caso de contraste derivado (no ejecutado):** con una misma persona capaz de inspeccionar, una designación activa en expediente A, ninguna en B y ninguna acta en ambos, el modelo conserva la capacidad, registra solo la asignación de A y no infiere inspección en ninguno. Separadamente, un objeto usado como instrumento no adquiere identidad de party por participar en el evento.
+
+```mermaid
+flowchart LR
+    P["Misma party"] --> C["Capacidad acreditada"]
+    P --> A["Asignación vigente en A"]
+    C -. "no prueba" .-> E["Ejercicio documentado"]
+    A -. "no prueba" .-> E
+    B["Expediente B"] --> N["Sin asignación acreditada"]
+```
+
+Balance de 47 identificadores: 4 ya trazados, 1 reutilizado, 1 alias, 1 derivado, 12 P para contraste, 16 contextuales y **12 cotejos dirigidos pendientes**. No cambia la ronda de citas ni se afirma el cierre E-05.
