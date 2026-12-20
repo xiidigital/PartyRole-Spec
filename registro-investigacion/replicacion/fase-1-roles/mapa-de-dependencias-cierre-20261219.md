@@ -19,6 +19,26 @@ Corte reproducible: [instrumento `piloto.csv` en main](https://github.com/xiidig
 
 **Balance del bloque:** 5 entradas nuevas por ID frente al instrumento fijado; 3 con motivo de inclusión listo para conciliación, 1 técnicamente pertinente con conservación pendiente y 1 pendiente de edición. Se conservan sin modificación las 13 filas previas (7 I, 4 A, 1 E1 y 1 D). Las cuatro A históricas no se resuelven con los textos de #217. La única D sigue apuntando directamente a SRC-0002. Antes de una eventual integración, conciliar DOI normalizados y alias contra el inventario vigente, conservar en `motivo` el cribado de etapa 1 y registrar fecha y responsable reales de la decisión, separados de la revisión de esta propuesta. No convertir los tres motivos listos en semillas E-05 antes de su incorporación al instrumento.
 
+### Segunda tanda: conciliación de las 11 fichas de #235
+
+Comparé las 11 filas de [#235 fijado](https://github.com/xiidigital/PartyRole-Spec/blob/c17a34dc84be5ee603740a1f5ba45c9e85263902/registro-investigacion/replicacion/fase-1-roles/evaluacion-calidad-e05-r1-b1-229-230-234-20261219.md) con los IDs del [instrumento histórico](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/piloto.csv) y los DOI publicados en [las fichas de semillas](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/02-bibliografia/semillas.md) y [los pases del piloto](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/02-bibliografia/pases-piloto.md). Hice el cruce por ID exacto y DOI sin prefijo, en minúsculas. Resultado: 11 IDs únicos, 10 DOI distintos declarados en #235 y una ficha sin DOI. Hay **una sola coincidencia** con el piloto tanto por ID como por DOI: Loebe. Las otras 10 no generan altas todavía. El cruce cubre los DOI documentados en esas fichas, no supuestos DOI de filas que no los consignan ni todo el registro bibliográfico.
+
+| ID | DOI normalizado o identificador alternativo | Tratamiento antes de llevar al instrumento |
+|---|---|---|
+| `W2121939662` | `10.3233/apo-2007-031` | Conservar la I histórica de Loebe; enlazar nueva procedencia, no abrir otra fila de obra. |
+| `W1577370705` | `10.1007/11961536_6` | Reusar el cotejo de #134. Distinto de Boella y van der Torre 2007 `10.1007/s10506-007-9030-8`; ni duplicado del piloto ni lectura independiente nueva. |
+| `W2213201536` | `10.1007/978-3-642-33876-2_21` | Citar la copia atribuida y sus secciones, no adjudicar versión Springer cotejada. |
+| `W2019546779` | `10.1109/edocw.2010.23` | Mantener copia atribuida y DOI bibliográfico por separado; no trasladar al modelo temporalidad que no contempla. |
+| `W4206325157` | `10.3233/faia210371` | Un trabajo FOIS con varias procedencias; no confundir con su propio trabajo ICBO ni con la semilla de 2021. Separar licencia editorial y conservación de la copia efectivamente leída. |
+| `W2130485792` | `10.1007/978-3-540-25975-6_10` | Mantener como formulación de 2004 y localizar la copia leída, sin afirmar igualdad binaria con el capítulo editorial. |
+| `W3161906559` | `10.1016/j.datak.2021.101891` | Distinto del trabajo de 2004. Versión publicada identificada; la vía Taverne no cambia las condiciones de conservación. |
+| `W2171475148` | `10.1007/11926078_58` | Contraste técnico de rol de tarea y recomendación; no registrar eficacia o ejecución como hallazgo comprobado. |
+| `W2998269553` | `10.48550/arxiv.1912.11599` | Fijar `arXiv:1912.11599v1` y conservar la lectura corregida de los axiomas 21 y 23; una asociación existencial no es un acto observado. |
+| `W2133727307` | `10.5381/jot.2007.6.2.a1` | Citar HTML editorial §§2–4; distinguir facultad en software de representación legal. |
+| `W3204449497` | CEUR-WS 2931, ICBO 2019, pp. D.1–D.9 | Cotejo por título/autor/evento y páginas; no inventar DOI. No unirlo al trabajo de FOIS ni al de facetas (SRC-0003). |
+
+Estos registros preservan las procedencias del cribado y **se suman al trabajo ya trazado, no al total de propuestas**: los diez ya estaban entre las catorce del corte original de #222. No promoví P a I, no modifiqué las trece filas históricas y no consulté índices. Queda verificar en main las fichas que respaldan cada motivo antes de incorporar la selección y separar las condiciones de lectura de las condiciones de republicación.
+
 ### Tres relaciones documentales desde dos candidatos de #217
 
 Contrasté los textos de Weigand et al. y de Grote con los [pares R2 preservados en main](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl). El sentido de cada relación de la tabla es **obra que cita → obra citada**; el archivo R2 registra la misma relación a partir de la semilla, en el sentido inverso de descubrimiento.
