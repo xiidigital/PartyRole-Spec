@@ -2,7 +2,28 @@
 
 **Corte de repositorio:** `main` `525fe2c770ea42ffb46386883edc3d9c81fa900b`. **Protocolo vigente:** E-05; [protocolo fijado](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/01-protocolo-investigacion/protocolo-investigacion.md#L71-L126), blob `152454ac78484f237d5093e6f7428b61649fdbc6`. **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29). Este mapa ordena trabajo ya registrado; no ejecuta consultas, decide inclusión formal, ratifica enmiendas ni cierra fase.
 
-## Ejecución vigente · 19-12-2026, Ciudad de México
+## Ruta vigente · 19-12-2026, 22:32 CDMX
+
+El plan anterior se conserva abajo como corte histórico. Esta es la secuencia operativa; no abre nuevas búsquedas ni cambia el protocolo.
+
+| Entregable | Estado verificable | Qué falta |
+|---|---|---|
+| Recuperación de las 11 cadenas | **6/22 integradas**; las otras **16/22 documentadas** en el [borrador #240, `b6c6bff`](https://github.com/xiidigital/PartyRole-Spec/commit/b6c6bff3ac4ad7b26257c2ecfa57f822ccd1d218). Se comprobó la reconstrucción doble de 2.241 filas y 1.915 claves de cotejo, no obras únicas. La segunda lectura cubre 1.131 apariciones y dos celdas sin casos aplicables. | Mantener la distinción entre evidencia del borrador e integración. Resolver el [desacuerdo de Crossref-03 p2](https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7879964662): 7 P/100 históricas y 17 P/100 si se aceptaran diez propuestas; los cotejos documentales no se suman a un recuento titular. No pedir página 3 por esa sensibilidad. |
+| Selección de la primera tanda | [#217 está integrado](https://github.com/xiidigital/PartyRole-Spec/pull/217). Los pasajes de Hulstijn y Weigand et al. permiten sostener **P de texto para contraste**, no inclusión definitiva. | **Prioridad 1:** llevar esas dos decisiones al registro por obra con ID, edición, etapa, fecha, responsable, pasaje y motivo, sin perder procedencia. **Prioridad 2:** SocialRbSC y Grote permanecen propuestas: fijar qué versión editorial cotejé en el primero (sin atribuirle los bytes históricos) y qué cardinalidad queda sin resolver en la segunda. **Prioridad 3:** E-CARGO queda A por edición exacta, no E1 ni E2. No ampliar la tanda antes de registrar estas cinco decisiones o impedimentos. |
+| Referencias y citas | [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184) y [#215](https://github.com/xiidigital/PartyRole-Spec/pull/215) están integrados; hay 634 pares dirigidos, 587 IDs de OpenAlex y 425 DOI distintos no vacíos. Son tandas de semillas diferentes, no rondas sucesivas de la misma cohorte elegible. | Después de la selección, cruzar la lista elegible con los pares ya guardados. Separar sin archivo, fallo, cero citas y cero elegibles nuevos. No contar el inventario saliente de [#3/#207](https://github.com/xiidigital/PartyRole-Spec/pull/207) como cobertura entrante. Sin una ronda completa y trazable con cero elegibles nuevos no hay cierre de fase. |
+
+Para la generalización, las decisiones de texto se sostienen en dos contrastes: **cualificación ≠ entrada/salida del rol** (Hulstijn, §§8.1, 8.3–8.4 y 8.6) y **nombramiento ≠ asignación de una tarea ≠ su ejecución** (Weigand et al., §§3.3–4, figs. 3 y 5). Son mecanismos para comparar, no prueba de autoridad legal ni de hechos ejecutados.
+
+```mermaid
+flowchart LR
+  A["6 integradas + 16 documentadas en #240"] --> B["Adjudicar parada sin alterar historial"]
+  C["#217: dos P de texto, dos propuestas, una A"] --> D["Registrar selección por obra y pasaje"]
+  D --> E["Cruzar con citas ya guardadas"]
+  B --> F["Verificar requisitos de cierre E-05"]
+  E --> F
+```
+
+## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
 
