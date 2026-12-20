@@ -96,6 +96,31 @@ Amplié el [cruce de las cinco fichas](https://github.com/xiidigital/PartyRole-S
 
 Los **14 P** aparecen como citantes en al menos un lote y conservan **19 pares** (7 en R1, 12 en R2), pero **0/14** tienen recibo como semilla consultada en estos dos lotes. El único ID de esta tabla con recibo propio es Loebe en R1, una página, lo que no demuestra una ronda completa. No sumo E-CARGO al grupo de textos elegibles. Una obra que cita una semilla histórica no es evidencia de que se recuperaron, a su vez, las obras que la citan. «No consta» tampoco significa cero citas ni una consulta que falló. Por tanto, antes de plantear cualquier ejecución nueva hay que fijar el grupo elegible y localizar otras trazas existentes para esas obras exactas. No se abrieron consultas, no se cambiaron inclusiones y no se declara satisfecha la parada E-05.
 
+### Dictamen de inclusión para el corte acotado · 20-12-2026, CDMX
+
+Formulo la recomendación de inclusión por obra para que la selección no quede como una lista de P. Apliqué los [criterios vigentes de elegibilidad](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/01-protocolo-investigacion/protocolo-investigacion.md#L31-L43) a los pasajes ya citados en la síntesis. **I propuesta** significa que el mecanismo satisface pertinencia y estructura inspeccionable para el uso delimitado. Es un dictamen trazable en este borrador, no una actualización de los CSV históricos, un alta en main ni una lista final del corpus. «Conceptual», «implementación» y «testimonio» indican qué tipo de afirmación puede sostener la obra; no son un filtro nuevo.
+
+| ID | Dictamen | Uso que justifica seleccionar y límite que hay que conservar |
+|---|---|---|
+| `W2130485792` | I propuesta · conceptual | Restricciones de tipos de rol frente a clases que aportan identidad (§3.4 y §4). Usar como formulación histórica; no trasladar mecánicamente la nomenclatura de 2021. |
+| `W3161906559` | I propuesta · conceptual | Restricciones de identidad en role/roleMixin (§§3–4). Complementa la formulación de 2004; no cuenta como corroboración empírica independiente. |
+| `W7138911676` | I propuesta · conceptual | Condiciones de entrada, salida y cualificación (§§8.1, 8.3–8.4, 8.6). No atribuir acto ni titularidad jurídica. |
+| `W2213201536` | I propuesta · conceptual, copia atribuida | Dependencia contextual y temporal del rol derivado (§§2–3.1, 4.4). Citar la copia leída y su localizador; no igualarla en bytes con la versión de Springer. |
+| `W4206325157` | I propuesta · fundacional | Relación entre realizables, circunstancias y procesos (pp. 64–65 y 74–76). No convertir disposición en acto; conservar las dos procedencias de cita de la misma obra. |
+| `W3204449497` | I propuesta · fundacional | Especificación, posición, potencial y realización (§§II–IV). Distinta del otro texto de Toyoshima; no inferir DOI ni uso biomédico probado. |
+| `W1577370705` | I propuesta · organizacional | Definición institucional del rol y alcance del poder (§§4.2–4.4; SRC-0172). Reusar el cotejo, sin duplicar la obra ni confundirla con Boella 2007. |
+| `W2019546779` | I propuesta · modelo empresarial, copia identificada | Jugador potencial/actual, relación y contexto (§§II y III.C). No atribuir al modelo un intervalo que declara fuera de alcance ni presentar la copia como final. |
+| `W4404868183` | I propuesta · conceptual | Distingue nombramiento, asignación de clase e impartición (§3.3 fig. 3, §4 fig. 5). Es un ejemplo modelado, no un registro de una clase real. |
+| `W7134900205` | I propuesta · caso organizacional y testimonio | Responsabilidad, ejecución personal y facultad distinguidas en taller (§5.2.1 p. 134). No decide cardinalidad universal ni atribuye una autorización observada. |
+| `W7241990778` | I propuesta · implementación | Alta, control de acceso y transición de estado (§5.7 P1–P3). Conservar el alcance limitado al HTML actual; no se ejecutó el código ni se comprobaron actos externos. |
+| `W2133727307` | I propuesta · implementación | Institución de software, requisitos, jugador y métodos (§§2–4). El poder de programa no es representación legal. |
+| `W2998269553` | I propuesta · formal, preprint v1 | Vincula jugador, contexto, intervalo y evento (axiomas 21 y 23). Condición existencial del modelo, no acto observado ni verificación de identidad entre sistemas. |
+| `W2171475148` | I propuesta · implementación, transferencia acotada | Rol, tareas y servicios (§3.4, fig. 6, tabla 1). Útil como contraste de interacciones registradas; excluir del argumento de eficacia o de servicio realmente ejecutado. |
+| `W4213032647` | A · queda pendiente | Falta cotejar la edición exacta de E-CARGO. No uso su ecuación 4.36 ni la convierto en E1/E2. |
+| `W2121939662` | P/I histórico · sin nueva alta | Loebe sigue como semilla del piloto. Reusar sus procedencias sin contarlo como incorporación de este corte. |
+
+**Conciliación:** 16 IDs únicos = **14 I propuestas** + **1 A** + **1 P/I histórico**. No hay exclusiones temáticas nuevas en este subconjunto, que ya estaba preseleccionado. Antes de incorporar estas decisiones al registro principal, comprobar sus referencias integradas sin duplicar ninguna ficha. Para la ronda de citas, conservar la cohorte propuesta como lista de comprobación, no como consulta autorizada. Si se integra más evidencia, dejar trazable cualquier cambio de decisión, sin sobreescribir su motivo anterior.
+
 ## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
