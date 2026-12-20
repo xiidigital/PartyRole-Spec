@@ -1,0 +1,50 @@
+# Adjudicación de la cola de selección de #131
+
+**Corte:** 2026-12-20 (America/Mexico_City). **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240). Este registro aplica el instrumento de dos etapas vigente de `protocolo-investigacion.md` a la cola de 15 IDs que #131 enumeró el 20 de diciembre. Conserva los recibos y las P históricas. No ratifica E-06 ni la propuesta E-08.
+
+## Decisiones que ya pueden cerrarse
+
+Nueve obras pasan como **I** en el instrumento [piloto.csv](../../../piloto.csv): cuatro P textuales evaluadas en la matriz de calidad, cuatro de las cinco candidatas R1/B1 y una lectura dirigida anterior reutilizada sin repetirla. En cada caso la inclusión es conceptual/comparativa, no evidencia de una asignación o acto real. Los localizadores y límites están en las fichas ya existentes, enlazadas abajo.
+
+| ID OpenAlex | Obra | Decisión | Evidencia que la sostiene | Límite |
+|---|---|---|---|---|
+| W7138911676 | Hulstijn, *Roles and Relationships* (2026) | I | §8.6, defs. 8.1–8.2 y §§8.1, 8.3–8.4; [ficha conjunta](evaluacion-conjunta-etapa2-calidad-20261219.md#matriz-comparativa) | Distingue cualificación, entrada, ejercicio y cese; no identifica una asignación empresarial observada. |
+| W4404868183 | Weigand et al., *The Dual Nature of Organizational Policies* (2024/2025) | I | §§3.3 y 4, figs. 3 y 5, proposiciones 1–3; [ficha conjunta](evaluacion-conjunta-etapa2-calidad-20261219.md#matriz-comparativa) | Separa nombramiento, asignación y acción; ejemplo conceptual, no traza real. |
+| W7241990778 | Oruç y Aßmann, SocialRbSC (2026) | I | HTML editorial, §§5.1–5.3, §7 y §7.8; [ficha conjunta](evaluacion-conjunta-etapa2-calidad-20261219.md#matriz-comparativa) | Comparador técnico de agentes de software; no acredita rol organizacional o acto externo. |
+| W7134900205 | Grote, tesis ASE (2026) | I | Lecturas dirigidas de §4.2.2, §4.4.2, §1.3, §5.1, §§5.3.1–5.3.2 y §5.4; [ficha conjunta](evaluacion-conjunta-etapa2-calidad-20261219.md#matriz-comparativa) | Modelo y evaluación organizacional; no es registro longitudinal de asignación y ejercicio. |
+| W4206325157 | Toyoshima et al., marco disposicional (2021) | I | FOIS 2021, pp. 64–65 y 74–76; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Contraste formal de realizables, procesos y contexto; no demuestra práctica real. |
+| W3161906559 | Guizzardi et al., tipos y taxonomías (2021) | I | Resumen editorial; §§3, 4.1–4.2, figs. 6–8; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Contraste de role/roleMixin y restricciones, no una asignación de una party. La prioridad B1 histórica sigue separada. |
+| W2133727307 | Baldoni et al., *Interaction between Objects in powerJava* (2007) | I | JOT 6(2), §§2–4; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Contrasta rol, jugador, poder y llamada; poder de software no equivale a mandato jurídico. |
+| W3204449497 | Toyoshima, *Roles and Their Siblings in BFO* (2019) | I | CEUR-WS 2931, D.1–D.9, §II, §III.C–D pp. 2–4 y §IV/C p. 6; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Distingue potencial y realización; DOI ausente y no inferido. |
+| W1577370705 | Boella y van der Torre, *A Foundational Ontology of Organizations and Roles* (2006) | I | Lectura ya registrada de §§4.2–4.4 en [PR-13/#134](https://github.com/xiidigital/PartyRole-Spec/pull/134) y su [ficha fijada](https://github.com/xiidigital/PartyRole-Spec/blob/8c68f12d61e36f36652166d8a58359a99868fa6c/02-bibliografia/roles-contexto-fase-1.md#L11); se reutiliza sin releer ni duplicar la fuente. | Ontología formal de roles y organizaciones; no prueba asignaciones observadas. |
+
+## Casos que siguen abiertos por evidencia insuficiente
+
+| ID OpenAlex | Estado | Evidencia disponible | Dato preciso que falta |
+|---|---|---|---|
+| W2998269553 | Comparador contextual; no I directa | La lectura fijada formaliza acciones, contexto, intervalo y eventos. | El material no documenta un mecanismo de identidad de party o asignación de rol. Se conserva como contraste de participación/realización temporal, sin promoverlo al corpus directo. |
+| W4213032647 (E-CARGO) | A por versión | Wiley confirma identidad bibliográfica ([registro editorial](https://onlinelibrary.wiley.com/doi/10.1002/9781119693123.ch4)); la ficha de #213 cita texto atribuido al autor, §§4.3.1–4.3.2 y defs. 4.30–4.38. El DOI resolvió a Wiley con HTTP 403 en el acceso actual. | Identificar la versión exacta del texto leído y resolver la discrepancia entre §§4.3.1–4.3.2. No usar la ecuación 4.36 mientras no se verifique visualmente en esa versión. |
+| W2213201536 | Ambigua, etapa 2 pendiente | [Springer](https://link.springer.com/chapter/10.1007/978-3-642-33876-2_21) confirma publicación, páginas, título y resumen: roles derivados según eventos/procesos pasados o futuros, con un modelo temporal. El texto completo se ofrece bajo suscripción/compra. | Texto completo editorial o copia autorizada y localizadores comprobables. El resumen no basta para inclusión ni exclusión. |
+| W2019546779 | A/ambigua, etapa 2 pendiente | El DOI `10.1109/edocw.2010.23` redirige a IEEE Xplore; el acceso actual devuelve HTTP 202. DBLP confirma metadatos, pero no se consultó el texto del enlace de autor. | Acceso legítimo a texto completo y verificación de versión/localizadores. |
+| W2130485792 | Ambigua, etapa 2 pendiente | [Repositorio institucional de Twente](https://research.utwente.nl/en/publications/an-ontologically-well-founded-profile-for-uml-conceptual-models/) y [Springer](https://link.springer.com/chapter/10.1007/978-3-540-25975-6_10) confirman el trabajo y su resumen; propone un perfil UML y un patrón para un problema recurrente de modelado de roles. | Texto completo editorial o copia de autor identificable; el resumen solo mantiene la candidatura. |
+| W2171475148 | Ambigua, etapa 2 pendiente | [Springer](https://link.springer.com/chapter/10.1007/11926078_58) confirma la edición 2006 y un resumen sobre una role-ontology que vincula tareas con conceptos de rol para navegación de servicios. El capítulo completo requiere suscripción/compra. | Texto completo editorial o copia autorizada y pasajes sobre tipo, contexto y asignación. |
+
+Por tanto, la subcola de 15 IDs queda contabilizada como **9 I, 1 comparador contextual y 5 pendientes** (una cuestión de versión y cuatro de evidencia textual). “Pendiente” aquí no significa E1, y “contextual” no se convierte en inclusión directa. Las etiquetas de título y las filas R1/R2 no se reescriben.
+
+## Revisión de citas y cobertura
+
+La tanda R3 de citas entrantes para Hulstijn, Weigand, Oruç–Aßmann y Grote está cerrada: HTTP 200 en cuatro semillas, tres ceros reales y dos resultados para Weigand; el cribado y la lectura dirigida dejaron cero nuevas obras elegibles en ese lote. Véase [R3](citas-entrantes-r3-20261220/README.md).
+
+La tanda R4 de los cinco candidatos R1/B1 también terminó su recuperación. Sus 154 apariciones se mantienen separadas de las obras; 20 son IDs ya registrados. De las restantes, quedan 111 apariciones P que corresponden a 110 IDs únicos, aún sin decisión de texto. La fase 1 no puede declararse completa hasta resolver esas 110 obras, las cinco pendientes de esta cola, la discrepancia Crossref-03 p2 y cualquier ronda de citas que produzca nueva obra elegible. Véase [R4 y sus verificadores](citas-entrantes-r4-20261220/README.md).
+
+~~~mermaid
+flowchart TD
+  A[15 IDs de la cola de #131] --> I[9 I registradas]
+  A --> C[1 comparador contextual]
+  A --> P[5 pendientes por versión/texto]
+  I --> R3[R3 cerrada: 0 nuevas elegibles]
+  I --> R4[R4 capturada: 111 P titulares por resolver]
+  P --> F[Fase 1 sigue abierta]
+  C --> F
+  R4 --> F
+~~~

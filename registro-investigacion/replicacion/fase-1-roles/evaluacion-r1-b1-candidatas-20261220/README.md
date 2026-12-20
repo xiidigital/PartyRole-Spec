@@ -37,3 +37,7 @@ p=registro-investigacion/replicacion/fase-1-roles/evaluacion-r1-b1-candidatas-20
 (cd "$p" && sha256sum -c SHA256SUMS)
 python3 -B "$p/verificar.py"
 ```
+
+## Adjudicación posterior
+
+La [adjudicación acotada de la cola de #131](../adjudicacion-cohorte-15-20261220/README.md) registra después cuatro de estas cinco obras como `I` para contraste formal en `piloto.csv`: W4206325157, W3161906559, W2133727307 y W3204449497. W2998269553 permanece comparador contextual y fuera de inclusión directa. Esta nota posterior no altera las procedencias R1/R2, la P de etapa 2 ni la prioridad B1 histórica; la separación de cortes queda preservada.
