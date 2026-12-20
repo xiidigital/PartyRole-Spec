@@ -45,6 +45,32 @@ flowchart LR
 
 **Tres controles de lectura.** Con un alta de software sin evento de invocación, se admite *vínculo* y se deja *invocación no acreditada*; con horario sin constancia de impartición, se admite *asignación* y se deja *ejercicio no acreditado*; con perfil de responsabilidad sin identificador del ejecutor ni instrumento habilitante, se admite *responsabilidad prescrita* y se dejan *acto y mandato no acreditados*. Son contraejemplos documentales reproducibles leyendo los pasajes, no ensayos de código ni observaciones nuevas.
 
+### Síntesis transversal de 14 textos · 20-12-2026, CDMX
+
+Consolido los [cuatro dictámenes de la primera tanda](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7880634946), [cinco dictámenes de pasajes fijados](https://github.com/xiidigital/PartyRole-Spec/pull/235#issuecomment-7881392827) y [cinco de copias identificadas](https://github.com/xiidigital/PartyRole-Spec/pull/235#issuecomment-7881758647). Esta síntesis deduplica **aportes** por mecanismo, no fusiona obras ni suma votos a favor de una definición. Cada ID se asigna a su aporte principal para que ninguna fuente aumente dos veces el conteo. Loebe es antecedente P/I y E-CARGO sigue A por edición; ambos quedan fuera de estos **14**. La columna «transferencia» es inferencia de diseño, no afirmación de las fuentes.
+
+| Mecanismo | Textos y diferencias de alcance | Transferencia al modelo común |
+|---|---|---|
+| **1. Identidad del portador frente a clasificación del rol** | Guizzardi et al. 2004 `W2130485792`, §3.4 y §4: restricciones GOL/UML sobre role y roleMixin; Guizzardi et al. 2021 `W3161906559`, §§3 y 4: taxonomía OntoUML 2. Son desarrollos del mismo eje, no dos mecanismos independientes ni una equivalencia de todas sus reglas. | La identidad de una party no se obtiene del tipo de rol. Si cambia el rol, no se infiere que cambió la identidad de la parte. |
+| **2. Cualificación y dependencia contextual o temporal** | Hulstijn `W7138911676`, §§8.1, 8.3–8.4 y 8.6: condiciones para entrar o salir; Kozaki et al. `W2213201536`, §§2–3.1 y 4.4: jugador potencial y roles derivados del contexto, incluidos eventos. Cualificación y derivación contextual son complementarias, no una designación efectiva. | Separar regla de elegibilidad, vínculo y su intervalo. Que desaparezca una condición no demuestra por sí solo cómo una institución termina un vínculo. |
+| **3. Potencial y realización** | Toyoshima et al. `W4206325157`, pp. 64–65 y 74–76: realizables, circunstancias y procesos; Toyoshima `W3204449497`, §§II–IV: distingue especificación, posición, potencial y realización. Los pasajes convergen en no identificar lo realizable con lo realizado, sin igualar sus taxonomías. | No fabricar un evento a partir de una capacidad, expectativa o puesto previsto. |
+| **4. Vínculo organizacional y alcance de una facultad** | Boella y van der Torre `W1577370705`, §§4.2–4.4: la organización define el rol y los comportamientos con capacidad de afectar su estado; Meertens et al. `W2019546779`, §§II y III.C: jugador, contexto, servicios, derechos y responsabilidades de negocio, sin restricciones temporales explícitas. | Vincular tipo y contexto, dejando aparte la facultad y su ámbito. Un perfil que describe derechos o responsabilidades no sustituye el instrumento habilitante. |
+| **5. Programación, responsabilidad y ejecución efectiva** | Weigand et al. `W4404868183`, §§3.3–4: ejemplo formal que distingue nombramiento, asignación de una clase e impartición. Grote `W7134900205`, §5.2.1: participantes de un taller distinguen responsabilidad y ejecución personal. Un ejemplo y un testimonio no son registros del mismo nivel. | Registrar quién debe hacerlo y quién lo hizo como datos distintos. Si falta evidencia del actor efectivo, conservarlo como desconocido. |
+| **6. Estado y control en software** | Oruç y Aßmann `W7241990778`, §5.7: alta, acceso y transición tienen comprobaciones diferentes; Baldoni et al. `W2133727307`, §§2–4: jugador, instancia institucional y métodos habilitados por el rol. Las dos propuestas operacionalizan permisos de programa, no mandatos externos. | Conservar por separado evidencia del vínculo, permiso e invocación o transición. La prueba solo se extiende al sistema e instancia observados. |
+| **7. Asociación formal a un evento** | Gu et al. `W2998269553`, arXiv v1, axiomas 21 y 23: condición del modelo que relaciona desempeño, contexto, intervalo y evento; no es un evento observado. | Distinguir «el modelo obliga a representar algún evento» de «esta fuente acredita este acto de esta parte». |
+| **8. Interacción registrada frente a servicio ejecutado** | Fukazawa et al. `W2171475148`, §3.4, fig. 6 y tabla 1: roles de software vinculan tareas y servicios, y los clics sirven para ordenar recomendaciones. No acredita que el servicio se ejecutó. | Guardar qué tipo de acción se observó y no convertir la selección de una opción en ejecución, autorización o nueva asignación. |
+
+```mermaid
+flowchart TD
+  P["Identidad de la party"] --> V["Vínculo: tipo de rol, contexto y vigencia"]
+  C["Cualificación o potencial"] -. "no crea vínculo" .-> V
+  V -. "no acredita facultad por sí solo" .-> A["Facultad: alcance y fundamento"]
+  A -. "no acredita ejercicio" .-> E["Acto: actor, fecha y evidencia"]
+  S["Registro de software"] -. "solo acredita su alcance observado" .-> E
+```
+
+**Resultado de síntesis.** Retengo como mínimo seis elementos distinguibles: **party**, **tipo de rol**, **cualificación**, **vínculo contextual/temporal**, **facultad** y **acto con procedencia**. Las ocho familias son distinciones de lectura, no ocho clases obligatorias ni ocho hallazgos empíricos. La vigencia, ausencia de datos y procedencia se deben poder declarar sin rellenarlas por inferencia. Esta comparación no determina cardinalidad universal, representación legal ni cuántas obras serán incluidas. Los vínculos entre fuentes se preservan para no contar una extensión de un modelo como corroboración independiente.
+
 ## Corte de ejecución anterior · 19-12-2026, Ciudad de México
 
 Este plan sustituye las indicaciones de trabajo de los cortes históricos de abajo, que se conservan como antecedentes. En `main` [`8c9785b`](https://github.com/xiidigital/PartyRole-Spec/commit/8c9785b2907fdf7841b778afcf1a26d377f60db0) ya están integrados #182 (matriz), #184 y #215 (R2 y conciliación reproducida desde `main`) y #217 (cinco fichas). La cola de PR no define el cierre metodológico.
