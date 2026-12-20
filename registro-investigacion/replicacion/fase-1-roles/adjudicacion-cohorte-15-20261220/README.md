@@ -16,7 +16,7 @@ Nueve obras pasan como **I** en el instrumento [piloto.csv](../../../piloto.csv)
 | W3161906559 | Guizzardi et al., tipos y taxonomías (2021) | I | Resumen editorial; §§3, 4.1–4.2, figs. 6–8; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Contraste de role/roleMixin y restricciones, no una asignación de una party. La prioridad B1 histórica sigue separada. |
 | W2133727307 | Baldoni et al., *Interaction between Objects in powerJava* (2007) | I | JOT 6(2), §§2–4; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Contrasta rol, jugador, poder y llamada; poder de software no equivale a mandato jurídico. |
 | W3204449497 | Toyoshima, *Roles and Their Siblings in BFO* (2019) | I | CEUR-WS 2931, D.1–D.9, §II, §III.C–D pp. 2–4 y §IV/C p. 6; [cotejo R1/B1](evaluacion-r1-b1-candidatas-20261220/README.md) | Distingue potencial y realización; DOI ausente y no inferido. |
-| W1577370705 | Boella y van der Torre, *A Foundational Ontology of Organizations and Roles* (2006) | I | Lectura ya registrada de §§4.2–4.4 en [PR-13/#134](https://github.com/xiidigital/PartyRole-Spec/pull/134) y su [ficha fijada](https://github.com/xiidigital/PartyRole-Spec/blob/8c68f12d61e36f36652166d8a58359a99868fa6c/02-bibliografia/roles-contexto-fase-1.md#L11); se reutiliza sin releer ni duplicar la fuente. | Ontología formal de roles y organizaciones; no prueba asignaciones observadas. |
+| W1577370705 | Boella y van der Torre, *A Foundational Ontology of Organizations and Roles* (2006) | I | §4 editorial, defs. 1–2, C1–C2 y fig. 1, pp. 83–87. Los poderes se formalizan solo en las notas de taller. | Ontología formal de roles y organizaciones; no prueba asignaciones observadas. |
 
 ## Casos que siguen abiertos por evidencia insuficiente
 
@@ -48,3 +48,16 @@ flowchart TD
   C --> F
   R4 --> F
 ~~~
+
+## Segunda adjudicación: cuatro textos cotejados
+
+20-12-2026, Ciudad de México. Este corte actualiza cuatro estados por falta de texto sin reescribir el registro histórico. Apliqué etapa 2 a las copias identificadas, sin trasladar evidencias entre manifestaciones.
+
+| ID | Texto y DOI | Dictamen de etapa 2 |
+| --- | --- | --- |
+| W2213201536 | [Kozaki et al., roles derivados](https://www.academia.edu/23747735/A_Model_of_Derived_Roles) · [10.1007/978-3-642-33876-2_21](https://doi.org/10.1007/978-3-642-33876-2_21) | **I de contraste.** Copia atribuida a Mizoguchi, §§2, 3.1 y 4.4/fig. 4. Jugador potencial, portador y dependencia de un evento pasado o futuro se distinguen. No acredita un evento real ni se supone igualdad binaria con Springer. |
+| W2019546779 | [Meertens et al., metamodelo empresarial](https://ris.utwente.nl/ws/portalfiles/portal/5529644/towards.pdf) · [10.1109/EDOCW.2010.23](https://doi.org/10.1109/EDOCW.2010.23) | **I de contraste.** Copia institucional Twente, §I.B, §II, §III.C y figs. 2–3. Separa tipo de jugador permitido, jugador efectivo, rol y contexto. No acredita mandato; las restricciones de tiempo y lugar quedan fuera de alcance. |
+| W2130485792 | [Guizzardi et al., perfil UML](https://www-docs.b-tu.de/fg-internet-technologie/public/publications/wagner/CAiSE2004-LNCS3084.pdf) · [10.1007/978-3-540-25975-6_10](https://doi.org/10.1007/978-3-540-25975-6_10) | **I de contraste.** Copia maquetada LNCS 3084 pp. 112–126, tabla 1 y §4 figs. 5–6. Customer abarca tipos de portador disjuntos sin aportarles identidad; se separa la dependencia contextual. Es distinto de OntoUML 2 de 2021. |
+| W2171475148 | [Fukazawa et al., navegación de servicios](https://files.ifi.uzh.ch/ddis/iswc_archive/iswc/pps/web/2006/lsdis.cs.uga.edu/iswc06/items/Fukazawa2006qy.pdf) · [10.1007/11926078_58](https://doi.org/10.1007/11926078_58) | **I de contraste.** Copia del archivo de ISWC, §§2.5 y 3.4, tabla 1 y fig. 6. El rol de tarea orienta recomendaciones; se registra clic o selección, no prestación de servicio. Contraste técnico, no selección de categorías sociales ni prueba de eficacia. |
+
+El [instrumento de esta rama](../../../piloto.csv) queda con **13 I, 1 comparador contextual (Gu et al.) y 1 A por versión (E-CARGO)** para la cola de 15. No se promueve a Gu et al. por tener un cero del índice. Los ocho recibos previos se reutilizan; en los paquetes R1–R4 no consta recibo entrante para Boella 2006 ni para estos cuatro IDs. La ausencia de recibo no equivale a una respuesta cero. Estas decisiones no están en main y no constituyen cierre E-05. No hubo nuevas consultas a los índices.
