@@ -7,7 +7,7 @@ from conciliar_22 import norm_doi, key
 R=pathlib.Path(__file__).parent; D=R/'datos'; errors=[]
 def read(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
-matrix=read(R/'matriz-22-combinaciones.csv'); rows=read(R/'cruce-filas-validas-22.csv'); page_audit=read(R/'auditoria-etiquetas-por-pagina.csv')
+matrix=read(R/'matriz-22-combinaciones.csv'); rows=read(R/'cruce-filas-validas-22.csv'); page_audit=read(R/'auditoria-etiquetas-por-pagina.csv'); second=read(R/'registro-segunda-lectura.csv')
 if len(matrix)!=22:errors.append(f'matriz tiene {len(matrix)} celdas, esperadas 22')
 expected={(status,provider,literal) for status,queries in [('integrada en main',['"social roles" ontology','"role" "conceptual modelling"','"role" "conceptual modeling"']),('borrador #240',['"rol social" ontología','"identity" "individuation" ontology','"agent" "organizational ontology"','"identidad" "modelado conceptual"','"party relationship" model','"party role" model','"participation" "foundational ontology"','"participación" ontología'])] for provider in ('OpenAlex','Crossref') for literal in queries}
 actual={(x['estado'],x['proveedor'],x['consulta_literal']) for x in matrix}
@@ -80,6 +80,55 @@ for i in range(1,9):
  for p in ('openalex','crossref'):
   src=read(D/f'{p}-{i:02d}.csv'); n=sum(r['source']==f'datos/{p}-{i:02d}.csv' for r in rows)
   if len(src)!=n:errors.append(f'{p}-{i:02d}: fuente CSV != ocurrencias cruzadas')
+# Aditive, non-final secondary-read registry; original rows remain untouched.
+review_cells={'Crossref-06','OpenAlex-05','OpenAlex-06','Crossref-05','Crossref-07','OpenAlex-07'}
+comment_refs={
+ 'Crossref-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878426697',
+ 'OpenAlex-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254',
+ 'OpenAlex-06':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878490254',
+ 'Crossref-05':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403',
+ 'Crossref-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403',
+ 'OpenAlex-07':'https://github.com/xiidigital/PartyRole-Spec/pull/240#issuecomment-7878864403'}
+proposal_changes={
+ 'Crossref-06':{n:'AJENO_TITULO' for n in [5,6,8,15,17,18,19,21,23,26,29,31,32,33,37,41,42,43,48,49,51,52,53,55,56,62,68,69,71,74,82,84,86,88,90,91,97,99,100,4,14,50,59,65,94]},
+ 'OpenAlex-05':{**{n:'AJENO_TITULO' for n in [1,2,3,10,11,12,41,42,44,61,99,28,33,53,55,70,73,74,78,91,93,94,95,98]},20:'DUDOSO_TITULO'},
+ 'OpenAlex-06':{**{n:'AJENO_TITULO' for n in [6,8,11,21,61,70,81,89,97]},86:'PERTINENTE_TITULO'},
+ 'Crossref-05':{8:'AJENO_TITULO',70:'AJENO_TITULO'},
+ 'Crossref-07':{60:'AJENO_TITULO',63:'AJENO_TITULO',69:'AJENO_TITULO',75:'PERTINENTE_TITULO'},
+ 'OpenAlex-07':{n:'AJENO_TITULO' for n in [2,5,6,8,14,20]}}
+expected_cell_counts={'Crossref-06':77,'OpenAlex-05':57,'OpenAlex-06':32,'Crossref-05':28,'Crossref-07':18,'OpenAlex-07':14}
+source_index={}
+for r in rows:
+ if not r['origen'].startswith('PR240@'):continue
+ cell=f"{r['proveedor']}-{pathlib.Path(r['source']).stem.split('-')[1]}"
+ source_index[(cell,r['pagina'],r['ordinal'])]=r
+expected_keys={(cell,r['pagina'],r['ordinal']) for (cell,_,_),r in source_index.items() if cell in review_cells and (r['clasificacion']=='DUDOSO_TITULO' or int(r['ordinal'])%10==0)}
+registry_keys=[(r['celda'],r['pagina'],r['ordinal']) for r in second]
+if len(second)!=226:errors.append(f'registro segunda lectura tiene {len(second)} apariciones, esperadas 226')
+if len(registry_keys)!=len(set(registry_keys)):errors.append('registro segunda lectura contiene clave fila duplicada')
+if set(registry_keys)!=expected_keys:errors.append(f'registro segunda lectura omite/agrega claves: faltan={len(expected_keys-set(registry_keys))}, sobran={len(set(registry_keys)-expected_keys)}')
+registry_counts={c:sum(r['celda']==c for r in second) for c in review_cells}
+if registry_counts!=expected_cell_counts:errors.append(f'conteo por celda segunda lectura incorrecto: {registry_counts}')
+for r in second:
+ key=(r['celda'],r['pagina'],r['ordinal']); orig=source_index.get(key)
+ if not orig:errors.append(f'registro apunta a fila inexistente {key}');continue
+ dflag=orig['clasificacion']=='DUDOSO_TITULO'; tenth=int(orig['ordinal'])%10==0
+ if r['etiqueta_original']!=orig['clasificacion']:errors.append(f'original cambiado en {key}')
+ if r['revision_D_original']!=('sí' if dflag else 'no') or r['muestra_ordinal_10']!=('sí' if tenth else 'no'):errors.append(f'indicadores D/muestra perdidos o incorrectos en {key}')
+ expected_proposal=proposal_changes[r['celda']].get(int(r['ordinal']),orig['clasificacion'])
+ if r['propuesta_segunda_lectura']!=expected_proposal:errors.append(f'propuesta no coincide con comentario fijado en {key}')
+ if r['estado']!='PROPUESTA_NO_FINAL':errors.append(f'estado final indebido en {key}')
+ if r['referencia_comentario']!=comment_refs[r['celda']]:errors.append(f'comentario fuente incorrecto en {key}')
+ for field in ('consulta_literal','id_proveedor','doi','titulo','anio','autor_inicial','filas_fuente'):
+  expected=orig['source'] if field=='filas_fuente' else orig[field]
+  if r[field]!=expected:errors.append(f'metadata/procedencia difiere de fila fijada ({field}) en {key}')
+for c,n in expected_cell_counts.items():
+ ds=[r for r in second if r['celda']==c and r['revision_D_original']=='sí']
+ ts=[r for r in second if r['celda']==c and r['muestra_ordinal_10']=='sí']
+ overlap=sum(r['revision_D_original']=='sí' and r['muestra_ordinal_10']=='sí' for r in second if r['celda']==c)
+ if len(ds)+len(ts)-overlap!=n:errors.append(f'unión D∪décimo ordinal no cuadra en {c}')
+case49=next((r for r in second if r['celda']=='Crossref-05' and r['ordinal']=='49'),None)
+if not case49 or case49['etiqueta_original']!='DUDOSO_TITULO' or case49['propuesta_segunda_lectura']!='DUDOSO_TITULO':errors.append('Crossref-05 #49 debe preservar D original y propuesta D')
 if errors:
  print('ERRORES:\n- '+'\n- '.join(errors));sys.exit(1)
-print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); etiquetas P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; dos cortes y delta por página coinciden; intercambio D/A detectado; 1915 claves (no obras), 326 ocurrencias adicionales; sin sobrelecturas/400.')
+print(f'VERIFICADO: 22 celdas; 2241 filas (1341 borrador + 900 main); P/D/A={sum(int(x["P"]) for x in matrix)}/{sum(int(x["D"]) for x in matrix)}/{sum(int(x["A"]) for x in matrix)}; deltas por página 0; propuestas secundarias no finales=226 en 6 celdas; D∪muestra ordinal 10 y ordinales únicos verificados; 1915 claves (no obras); sin sobrelecturas/400.')

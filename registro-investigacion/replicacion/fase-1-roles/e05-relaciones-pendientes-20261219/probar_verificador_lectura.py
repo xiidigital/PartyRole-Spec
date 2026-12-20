@@ -3,12 +3,12 @@
 import csv, hashlib, json, os, pathlib, shutil, subprocess, sys, tempfile
 
 ROOT=pathlib.Path(__file__).parent
-ARTIFACTS=('matriz-22-combinaciones.csv','cruce-filas-validas-22.csv','auditoria-etiquetas-por-pagina.csv')
+ARTIFACTS=('matriz-22-combinaciones.csv','cruce-filas-validas-22.csv','auditoria-etiquetas-por-pagina.csv','registro-segunda-lectura.csv')
 INPUTS=[f'datos/{provider}-{i:02d}.{ext}' for i in range(1,9) for provider in ('openalex','crossref') for ext in ('json','csv')]
 INPUTS += ['datos/main-role-conceptual-decisiones.csv','datos/main-role-conceptual-summary.json',
            'datos/main-socialroles-crossref-p1.csv','datos/main-socialroles-decisiones.json',
            'datos/main-socialroles-openalex-p1.csv','datos/main-socialroles-openalex-p2.csv',
-           'conciliar_22.py','verificar_22.py']
+           'conciliar_22.py','verificar_22.py','registro-segunda-lectura.csv']
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def hashes(directory,names):return {name:digest(directory/name) for name in names}
 def copy_package(dst):shutil.copytree(ROOT,dst,ignore=shutil.ignore_patterns('__pycache__','readonly-test-report.json'))
@@ -23,7 +23,7 @@ with tempfile.TemporaryDirectory(prefix='e05-verifier-ro-') as td:
  good=run_py('verificar_22.py',clean)
  after=hashes(clean,ARTIFACTS)
  if good.returncode!=0 or before!=after or '__pycache__' in {p.name for p in clean.iterdir()}:
-  raise SystemExit('FALLO clean read-only: verifier no pasa, muta los CSV o crea __pycache__')
+  raise SystemExit('FALLO clean read-only: verifier no pasa, muta un CSV o crea __pycache__')
  report['read_only_clean']={'exit_code':good.returncode,'csv_sha256_before_after_equal':before==after,'no_pycache':True,'summary':good.stdout.strip().splitlines()[-1]}
 
  bad=temp/'tampered';copy_package(bad)

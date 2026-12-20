@@ -37,7 +37,7 @@ La etiqueta se asigna al título y los metadatos disponibles; no prueba contenid
 
 ### Revisión de `"party relationship" model`
 
-La corrida de reemplazo Crossref conservaba inicialmente cinco páginas de 100. Su cribado automático inicial produjo falsos positivos y alcanzó el límite de 500 antes de revisión. Al revisar el título de la página 1 se confirmó P=3, D=20 y A=77. P corresponden a los ordinales 21 (“A multi-party contract model”), 38 (“A Systemic Approach to Multi-Party Relationship Modeling”) y 83 (“MET: Multi-party E-Commerce Transaction Model”): cada uno formula en el título un modelo de relaciones/partes o transacciones multipartitas. Se dejan dudosos los ordinales 1, 2, 6, 8, 9, 23, 27, 28, 30, 32, 35, 42, 59, 61, 63, 70, 75, 88 y 93; no se cuentan como P. El ordinal 49, “Affirming the research party reference model”, queda ajeno: no identifica una relación o rol de party en el sentido de esta consulta. La página 1 cumple la parada E-05; las filas de páginas 2–5 se conservan en `datos/crossref-05-preliminar.csv`, con su recibo histórico, pero fuera del conjunto válido.
+La corrida de reemplazo Crossref conservaba inicialmente cinco páginas de 100. Su cribado automático inicial produjo falsos positivos y alcanzó el límite de 500 antes de revisión. Al revisar el título de la página 1 se confirmó P=3, D=20 y A=77. P corresponden a los ordinales 21 (“A multi-party contract model”), 38 (“A Systemic Approach to Multi-Party Relationship Modeling”) y 83 (“MET: Multi-party E-Commerce Transaction Model”): cada uno formula en el título un modelo de relaciones/partes o transacciones multipartitas. Se dejan dudosos los ordinales 1, 2, 6, 8, 9, 23, 27, 28, 30, 32, 35, 42, 49, 59, 61, 63, 70, 75, 88 y 93; no se cuentan como P. El ordinal 49, “Affirming the research party reference model”, permanece dudoso: el título menciona un modelo de referencia, pero no permite determinar qué significa “party” ni qué relación representa. La segunda lectura también lo mantiene D, como el CSV, recibo y cruce originales. La página 1 cumple la parada E-05; las filas de páginas 2–5 se conservan en `datos/crossref-05-preliminar.csv`, con su recibo histórico, pero fuera del conjunto válido.
 
 ## Datos y reproducción
 
@@ -91,7 +91,30 @@ Las 2,241 filas son apariciones por proveedor, consulta y página; no son 2,241 
 
 Solo cuentan las filas E-05 válidas. Las páginas excedentes Crossref `02`, `03`, `05` y `07`, el lote preliminar de Crossref-05 y los ocho recibos HTTP 400 de OpenAlex permanecen excluidos. OpenAlex-04 contiene cero filas por respuesta vacía real y no es error. Todas las 22 celdas mantienen su condición de parada; las filas P son candidatas por título, las D siguen pendientes y A describe únicamente el cribado titular. No se cambió ninguna D a exclusión definitiva y no se decide inclusión.
 
-La revisión de este bloque coteja etiquetas y conteos con los recibos/salidas conservados y prueba integridad de procedencia, parada y deduplicación. No hay segunda clasificación independiente incorporada a estas fuentes. E-06 sigue como propuesta pendiente de ratificación; por ello este entregable no propone ampliar el corpus ni atribuye acuerdo inter-revisor. Antes de cualquier ampliación o decisión formal de corpus se necesita resolver las lecturas secundarias que correspondan, mantener los dudosos abiertos y reportar el alcance de lectura.
+La validación de integridad de cobertura no significa que la segunda clasificación esté completa. El [registro aditivo de segunda lectura](registro-segunda-lectura.csv) transcribe las tres revisiones reportadas en #240 para seis celdas: 226 apariciones únicas bajo la unión de todos los D y cada décimo ordinal. Conserva los dos indicadores cuando una fila pertenece a ambas selecciones, enlaza el comentario de motivo y mantiene original/propuesta por separado con estado `PROPUESTA_NO_FINAL`. No modifica el cribado original, no adjudica discrepancias ni decisiones de inclusión/exclusión.
+
+Las otras 16 celdas siguen pendientes. Esta tabla conserva sus denominadores de primera lectura y orden exportado, además de la carga potencial de lectura `D / M10 / solapamiento / unión`, donde M10 son las posiciones múltiplos de diez en la secuencia guardada de cada página. Las cantidades son denominadores calculados sobre filas fijadas; no son lecturas secundarias realizadas.
+
+| Estado | Celda y consulta | Filas y orden guardado | P/D/A por página | D / M10 / ∩ / unión |
+|---|---|---|---|---:|
+| Pendiente | OpenAlex · `"social roles" ontology` | p1 #1–100; p2 #1–100 | p1 22/33/45; p2 0/10/90 | 43 / 20 / 2 / 61 |
+| Pendiente | Crossref · `"social roles" ontology` | p1 #1–100 | p1 7/67/26 | 67 / 10 / 7 / 70 |
+| Pendiente | OpenAlex · `"role" "conceptual modelling"` | p1 #1–100; p2 #1–100 | p1 12/60/28; p2 4/58/38 | 118 / 20 / 15 / 123 |
+| Pendiente | Crossref · `"role" "conceptual modelling"` | p1 #1–100 | p1 1/14/85 | 14 / 10 / 1 / 23 |
+| Pendiente | OpenAlex · `"role" "conceptual modeling"` | p1 #1–100; p2 #1–100 | p1 12/60/28; p2 4/58/38 | 118 / 20 / 15 / 123 |
+| Pendiente | Crossref · `"role" "conceptual modeling"` | p1 #1–100 | p1 4/7/89 | 7 / 10 / 0 / 17 |
+| Pendiente | Crossref-01 · `"rol social" ontología` | p1 #1–100 | p1 0/18/82 | 18 / 10 / 2 / 26 |
+| Pendiente | OpenAlex-01 · `"rol social" ontología` | p1 #1–2 | p1 0/0/2 | 0 / 0 / 0 / 0 |
+| Pendiente | Crossref-02 · `"identity" "individuation" ontology` | p1 #1–100 | p1 1/98/1 | 98 / 10 / 10 / 98 |
+| Pendiente | OpenAlex-02 · `"identity" "individuation" ontology` | p1 #1–100 | p1 3/82/15 | 82 / 10 / 8 / 84 |
+| Pendiente | Crossref-03 · `"agent" "organizational ontology"` | p1 #1–100; p2 #101–200 | p1 20/72/8; p2 7/83/10 | 155 / 20 / 16 / 159 |
+| Pendiente | OpenAlex-03 · `"agent" "organizational ontology"` | p1 #1–18 | p1 8/9/1 | 9 / 1 / 1 / 9 |
+| Pendiente | Crossref-04 · `"identidad" "modelado conceptual"` | p1 #1–100 | p1 0/58/42 | 58 / 10 / 7 / 61 |
+| Pendiente | OpenAlex-04 · `"identidad" "modelado conceptual"` | cero filas; sin ordinal | p1 0/0/0 (vacío real) | 0 / 0 / 0 / 0 |
+| Pendiente | Crossref-08 · `"participación" ontología` | p1 #1–100 | p1 0/6/94 | 6 / 10 / 0 / 16 |
+| Pendiente | OpenAlex-08 · `"participación" ontología` | p1 #1–100 | p1 2/26/72 | 26 / 10 / 1 / 35 |
+
+Las 226 filas del registro documentan las seis celdas ya leídas: Crossref-06 `73+10−6=77`, OpenAlex-05 `53+10−6=57`, OpenAlex-06 `25+10−3=32`, Crossref-05 `20+10−2=28`, Crossref-07 `9+10−1=18` y OpenAlex-07 `13+2−1=14` (D + M10 − intersección = unión). Los comentarios fuente están enlazados fila a fila y las marcas `revision_D_original` / `muestra_ordinal_10` conservan el solapamiento sin doble conteo. E-06 sigue pendiente de ratificación; no se afirma acuerdo inter-revisor ni ampliación del corpus.
 
 ### Reproducción offline y controles
 
@@ -104,11 +127,11 @@ python3 reproducir_22.py
 python3 -B probar_verificador_lectura.py
 ```
 
-La etiqueta de esta prueba es **integridad de cobertura**, no segunda clasificación. `conciliar_22.py` solo escribe los tres productos cuando se ejecuta como programa; importar sus helpers puros no produce archivos. `verificar_22.py` solo lee los tres CSV, filas y recibos y fuerza `dont_write_bytecode`, así no altera los artefactos ni deja `.pyc`.
+La etiqueta de esta prueba es **integridad de cobertura**, no segunda clasificación. `conciliar_22.py` solo escribe los tres productos cuando se ejecuta como programa; importar sus helpers puros no produce archivos. `verificar_22.py` solo lee los cuatro CSV, filas y recibos y fuerza `dont_write_bytecode`, así no altera los artefactos ni deja `.pyc`.
 
-`probar_verificador_lectura.py` lanza el verificador como proceso en copias temporales limpias. Comprueba que pase sin cambiar los hashes de los tres CSV; luego altera una etiqueta P→D, exige salida no cero por discrepancia y coteja byte a byte los tres CSV contra el estado previo a la verificación, incluido el archivo deliberadamente alterado. También hace dos reconstrucciones limpias, coteja hashes de los mismos insumos y productos y exige 2,241/124/1,012/1,105/1,915. El resultado detallado queda en `readonly-test-report.json`. Los subprocesos usan `-B` y no crean `__pycache__`.
+`probar_verificador_lectura.py` lanza el verificador como proceso en copias temporales limpias. Comprueba que pase sin cambiar los hashes de los cuatro CSV; luego altera una etiqueta P→D, exige salida no cero por discrepancia y coteja byte a byte los cuatro CSV contra el estado previo a la verificación, incluido el archivo deliberadamente alterado. También hace dos reconstrucciones limpias, coteja hashes de los mismos insumos y productos y exige 2,241/124/1,012/1,105/1,915. El resultado detallado queda en `readonly-test-report.json`. Los subprocesos usan `-B` y no crean `__pycache__`.
 
-`verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, las paradas y procedencias; además comprueba que no aparezcan artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
+`verificar_22.py` coteja los dos cortes por página y celda, cada fila cruzada, paradas, procedencias y el registro de segunda lectura: 226 filas, seis celdas exactas, claves proveedor/celda/página/ordinal, originales, propuestas, indicadores D/M10 y estado no final. Detecta omisiones y duplicados y confirma que ninguna propuesta alteró los originales. Además excluye artefactos excedentes/HTTP 400. Los controles negativos prueban normalización de DOI con URL/mayúsculas, no colisión entre DOI distintos, detección del intercambio D/A, procedencia por ocurrencia y el duplicado conocido de las dos P nuevas. `reproducir_22.py` ejecuta dos reconstrucciones en copias temporales limpias y compara todos los CSV byte a byte; no accede a la red. Ver `reproduction_22.json` para los hashes de ambas corridas.
 
 `SHA256SUMS-22` fija el resumen, código, productos y copias de insumos de `main` usados por esta conciliación.
 
