@@ -91,3 +91,7 @@ flowchart LR
   CR --> D
   D --> E["Cotejar fuentes primarias; sin inclusión automática"]
 ```
+
+## Citas entrantes de cuatro candidatas con P de texto · 2026-12-20
+
+El [paquete de la tanda R3](citas-entrantes-r3-20261220/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y al [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240), consultó una vez cada una de las cuatro candidatas con P de etapa 2 registradas para contraste. OpenAlex devolvió HTTP 200 en las cuatro: tres ceros reales y dos pares citantes para Weigand; la respuesta de esta última consulta quedó agotada en una sola página. De los dos títulos, uno fue E1 de etapa 1 y el otro, tras revisión dirigida del texto completo, E1 por tratar evaluación de políticas organizacionales para chatbots sin mecanismo Party–Role. El lote aporta cero nuevas obras elegibles y no demuestra saturación global; faltan decisiones de la cohorte completa y las rondas correspondientes a cualquier nueva obra elegible.
