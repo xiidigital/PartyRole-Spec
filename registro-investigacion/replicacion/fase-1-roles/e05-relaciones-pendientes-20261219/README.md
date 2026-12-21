@@ -165,3 +165,38 @@ flowchart LR
   X --> V[Verificador y dos reconstrucciones offline]
   V --> F[Lecturas secundarias y decisiones de corpus pendientes]
 ```
+
+## Decisión de cobertura para la integración de #240
+
+20-12-2026, Ciudad de México. **El conjunto operativo conserva las 22 combinaciones y 2.241 apariciones, y la discrepancia Crossref-03 se publica como sensibilidad separada.** Es una decisión sobre qué se puede auditar e integrar como trayectoria histórica, no una afirmación de que 7/100 sea el mejor dictamen titular ni de que el índice se agotó. Las actas históricas tienen prioridad para reconstruir lo ejecutado; la revisión uniforme tiene prioridad para describir la sensibilidad de ese corte.
+
+| Vista | Crossref-03 | Total de las 22 celdas · apariciones/P/D/A | Uso |
+| --- | --- | --- | --- |
+| Histórica operativa | p1 20/72/8, p2 7/83/10; 200 apariciones. | **2.241 / 124 / 1.012 / 1.105** | Recuperación efectivamente contabilizada. |
+| Sensibilidad reproducida | p1 intacta; p2 11/44/45; p3–p5, 79/30/191 en total; tope de 500 apariciones. | **2.541 / 207 / 1.003 / 1.331** | Solo impacto aritmético de sustituir el dictamen de p2 y agregar los 300 excedentes con la misma rúbrica. No es un corpus alternativo validado, no estima obras únicas y no entra a selección. |
+| Propuesta preliminar 17/100 | Propuesta parcial D→P, sin releer las 100 filas. | No se agrega a ninguna vista. | Rastro histórico de discusión; no es un tercer resultado de cribado ni define una parada. |
+
+En p2, el cruce fila a fila arroja 39 D→D, 35 D→A, 9 D→P, 10 A→A, 5 P→D y 2 P→P. El saldo es +4 P, no diez altas. Con 11/100 y hasta con 10/100, la regla estricta de **menos de 10 %** no detendría en p2. La captura excedente conserva las tres páginas y HTTP 200, pero no hora exacta ni cursores. Por ello el resultado se conserva para reportar el sesgo del corte, no se atribuye retrospectivamente al conjunto que pasó E-05. En ambos casos no se pide una p6: en el operativo hubo parada en p2 y en el escenario se alcanza el tope en p5.
+
+**Comprobación de esta decisión.** Leí los tres CSV sin modificarlos. Verifiqué 22 celdas, 100 ordinales consecutivos de p2 y 300 de p3–p5. Dos cómputos dieron el mismo resultado; quitar una fila de p2 y duplicar una excedente fallaron como se esperaba. El operador puede repetir la comprobación desde esta carpeta en la [revisión de los insumos](https://github.com/xiidigital/PartyRole-Spec/commit/53fe75d0ea55723878f6cd2378618021049c9b5a) con el siguiente bloque Node.js (archivo temporal, sin red):
+
+```js
+import {readFileSync} from "node:fs";
+function parse(s){let rows=[],r=[],f="",q=false;for(let i=0;i<s.length;i++){const c=s[i];if(c==='"'){if(q&&s[i+1]==='"'){f+='"';i++}else q=!q}else if(c===","&&!q){r.push(f);f=""}else if(c==="\n"&&!q){r.push(f);rows.push(r);r=[];f=""}else if(c!=="\r")f+=c}if(q)throw Error("comillas");if(r.length||f)rows.push([...r,f]);return rows}
+function audit(p2,ex,m){const a=parse(p2),b=parse(ex),base=parse(m).slice(1);const sum=base.reduce((t,r)=>t.map((n,j)=>n+Number(r[5+j])),[0,0,0,0]);const tri={PERTINENTE_TITULO:0,DUDOSO_TITULO:1,AJENO_TITULO:2},old=[0,0,0],p=[0,0,0],extra=[0,0,0],moves={};const ord=(ar,col,n,from)=>ar.length===n&&ar.every((r,i)=>r.length===20&&Number(r[col])===from+i);if(base.length!==22||!ord(a,2,100,101)||!ord(b,4,300,201))throw Error("corte"); a.forEach(r=>{old[tri[r[10]]]++;p[tri[r[11]]]++;let k=r[10][0]+r[11][0];moves[k]=(moves[k]||0)+1});b.forEach(r=>extra[tri[r[11]]]++);if([...old,...p,...extra].some(n=>!Number.isFinite(n))||String(old)!=="7,83,10"||String(p)!=="11,44,45"||String(extra)!=="79,30,191"||String(sum)!=="2241,124,1012,1105")throw Error("conteos");return {sum,old,p,extra,moves,p2Stops:p[0]<10,exactTenStops:10<10,conditional:[sum[0]+300,...sum.slice(1).map((n,i)=>n-old[i]+p[i]+extra[i])]}}
+const read=p=>readFileSync(p,"utf8").trimEnd();
+const args=[read("dictamen-titular-crossref03-p2.csv").split("\n").slice(1).join("\n"),
+  read("dictamen-condicional-crossref03-excedente.csv").split("\n").slice(1).join("\n"),
+  read("matriz-22-combinaciones.csv")];
+const out=JSON.stringify(audit(...args));
+if(out!==JSON.stringify(audit(...args)))throw Error("réplica");
+for(const inputs of [[args[0].split("\n").slice(0,-1).join("\n"),args[1],args[2]],
+    [args[0],args[1]+"\n"+args[1].split("\n").at(-1),args[2]]]){
+  let detected=false;
+  try{audit(...inputs)}catch{detected=true}
+  if(!detected)throw Error("control negativo no detectado");
+}
+console.log(out);
+```
+
+Esto permite revisar la **cobertura operativa** sin esperar una nueva campaña o ratificar 17/100. La incorporación a main y las decisiones de selección/ronda de citas conservan sus comprobaciones separadas; esta adenda no declara que la fase 1 cerró.
