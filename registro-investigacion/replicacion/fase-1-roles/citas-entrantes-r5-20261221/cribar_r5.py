@@ -8,25 +8,10 @@ CUES=re.compile(r'\b(role|roles|party|parties|organization|organizational|organi
 PRIOR=ROOT.parent
 
 def prior_ids():
-    out=set()
-    for pkg in PRIOR.glob('citas-entrantes-r[1-4]-*'):
-        for f in pkg.rglob('*'):
-            if not f.is_file(): continue
-            if f.suffix=='.jsonl':
-                for line in f.read_text(encoding='utf-8').splitlines():
-                    try: d=json.loads(line)
-                    except: continue
-                    for key in ('citing_work','seed_id','openalex_id'):
-                        v=d.get(key)
-                        if isinstance(v,dict): v=v.get('openalex_id')
-                        if isinstance(v,str) and re.fullmatch(r'W\d+',v): out.add(v)
-            elif f.suffix=='.csv':
-                try:
-                    for row in csv.DictReader(f.open(encoding='utf-8-sig')):
-                        for k,v in row.items():
-                            if k and ('id' in k.lower()) and v and re.fullmatch(r'W\d+',v.strip()): out.add(v.strip())
-                except Exception: pass
-    return out
+    cross=ROOT/'cruce-r5-r1-r4.csv'
+    if not cross.exists(): return set()
+    with cross.open(encoding='utf-8') as f:
+        return {r['citante_id'] for r in csv.DictReader(f) if r.get('id_match_previos')}
 
 def main():
     prior=prior_ids(); rows=[]
