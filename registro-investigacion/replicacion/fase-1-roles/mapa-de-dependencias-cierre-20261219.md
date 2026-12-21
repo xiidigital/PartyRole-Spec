@@ -500,3 +500,34 @@ La revisión focal contrasta las dos obras citadas ya incluidas y un citante con
 La [fila W1577370705 del borrador #240](https://github.com/xiidigital/PartyRole-Spec/blob/5bf5ad4e78f5d485adde3a0467110bbed7ed2420/registro-investigacion/piloto.csv) se sostiene por §4 de Springer (defs. 1–2, C1–C2 y fig. 1, pp. 83–87): distingue pertenencia institucional, clasificación del jugador, afiliación y representación. C2 no explicita un intervalo como el antecedente B1; no usarlo como modelo completo de vigencia. **Control propuesto:** si se conoce una afiliación por clasificación y pertenencia, pero no se acredita representación ni acto, no llenar esos dos campos por inferencia.
 
 Para cotejar referencias de la semilla DOI, mantener **22 entradas editoriales** aparte de las **26 de las notas**. Masolo 2004 y Steimann conservan los anclajes dobles indicados arriba; las dos obras de Masolo no se fusionan. No duplicar la semilla por versión. Se preservaron decisiones y cifras históricas; sigue sin recibo la consulta entrante de esta semilla.
+
+## Estado reconciliado tras integrar #240 en main · corte b5f3f04
+
+Verifiqué el corte `main` `b5f3f048e0d9d897051d672a03a24b7db1b2d933`. La conciliación reproducible [`verificar_conciliacion_r4_main.py`](verificar_conciliacion_r4_main.py) lee la cola R4 fijada, las apariciones R4 y `piloto.csv` de este corte; su salida [`cola-r4-resuelta-main-20261221.csv`](cola-r4-resuelta-main-20261221.csv) conserva un renglón por ID y los localizadores originales, y el JSON registra hashes y balances. No cambia recibos ni E-05. La cola cotejada tiene **86 IDs y 87 apariciones**; el cribado aditivo queda en **20 P, 43 D y 23 E1**. P/D/E1 son estados de cribado por título/resumen, no inclusión.
+
+Diez I ya registradas en `main` son reutilizables para este cruce porque cada fila del instrumento contiene manifestación y pasaje exacto. No añado decisiones: cinco proceden de P aditivo y cinco de D aditivo. W4417469616 conserva A por versión; la ficha editorial no sustituye la comprobación del pasaje en el capítulo. Quedan **15 P** sin decisión de texto en el instrumento (manifestación exacta, lectura y pasaje localizable), **37 D** sin resolver (lectura suficiente para decidir pertinencia o documentar por qué persiste la duda) y **23 E1** como exclusiones de etapa 1 basadas en título/resumen. E1 no son inclusiones; el motivo de etapa 1 permanece en el paquete R4. La A requiere cotejo del capítulo editorial pp. 348–365.
+
+| ID OpenAlex | Pasaje reutilizable ya registrado en `main` |
+|---|---|
+| W4387492937 | `§5.1`, figs. 5–7 · [piloto.csv, fila 28](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L28) |
+| W4400020954 | `§§3.3–3.4`, figs. 3–5 · [fila 29](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L29) |
+| W4385073874 | figs. 8–9 · [fila 30](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L30) |
+| W4311858218 | `§§3.1.1, 4.3.2`, MC1–MC2, listado 2 · [fila 31](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L31) |
+| W4405376743 | `§§2, 4–5`, figs. 2–3, 5 · [fila 32](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L32) |
+| W7140189198 | `§§4.2.3–4.3`, listados 11–13, 16 · [fila 34](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L34) |
+| W4319881075 | `§§5.2–5.3`, figs. 5, 7–8 · [fila 35](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L35) |
+| W3199651620 | `§§4.6–4.7`, ejemplo de alquiler; nota 6 editorial · [fila 36](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L36) |
+| W2145906432 | `§§2.3–2.4, 2.6` · [fila 37](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L37) |
+| W2160536524 | `§IV` · [fila 38](https://github.com/xiidigital/PartyRole-Spec/blob/b5f3f048e0d9d897051d672a03a24b7db1b2d933/registro-investigacion/piloto.csv#L38) |
+
+```mermaid
+flowchart LR
+  Q[86 IDs / 87 aristas R4] --> S[20 P · 43 D · 23 E1 aditivos]
+  S --> I[10 I ya verificadas en main; no se añaden]
+  S --> P[15 P requieren lectura y pasaje]
+  S --> D[37 D requieren resolver duda]
+  S --> E[23 E1 conservan motivo de etapa 1]
+  S --> A[1 A por versión: W4417469616]
+```
+
+El balance de citas tampoco acredita cierre: R4 conserva cinco semillas y 154 apariciones; R1/R2 tienen sus tandas previas registradas. Debo resolver elegibilidad de texto, ejecutar las citas de cada obra elegible y continuar hasta una ronda completa sin nuevas obras elegibles. Las referencias salientes de #3 son otro carril. No abrí consultas, no modifiqué #207 ni alteré la selección formal.

@@ -95,6 +95,14 @@ Actualización de cuatro expedientes de la matriz inicial, sin cambiar la etique
 
 Balance de los 47 IDs: 4 a cotejar en expediente anterior, 1 con lectura reusada, 1 alias, 1 resumen derivado, 5 P para contraste, 1 contextual y 34 todavía en la cola dirigida. No se agregaron semillas ni se tomó una decisión final de inclusión.
 
+## Conciliación con selección formal de main tras #240 · 2026-12-21
+
+Verifiqué `main` en `b5f3f048e0d9d897051d672a03a24b7db1b2d933`. La [traza reproducible](verificar_conciliacion_r4_main.py) fija SHA-256 de las tres entradas, comprueba los localizadores contra `cribado-r4.csv`, normaliza DOI y cruza por ID OpenAlex/DOI contra `registro-investigacion/piloto.csv`. La salida conserva 86 IDs, 87 apariciones y las procedencias; no actualiza el instrumento ni la clasificación histórica. Los negativos de omisión y duplicación deben fallar en memoria.
+
+En esta cola de 86, el cribado aditivo por título/resumen es P=20, D=43, E1=23. En `main` ya hay diez I reutilizables, con pasaje localizado en el instrumento (cinco filas que antes eran P aditivo y cinco D); esas I ya forman parte del total del piloto y aquí no suman otra inclusión. Hay 15 P sin una decisión textual registrada y 37 D cuya duda no se resuelve por la etiqueta: necesitan lectura localizada suficiente o documentar el impedimento. Los 23 E1 mantienen el motivo de etapa 1 en la salida R4; no se convierten en I. W4417469616 sigue A: hace falta cotejar el pasaje de la edición editorial del capítulo, pp. 348–365; el preprint no sustituye esa manifestación.
+
+Las diez I reutilizables y pasajes exactos se enlazan desde [el balance del mapa](mapa-de-dependencias-cierre-20261219.md#estado-reconciliado-tras-integrar-240-en-main--corte-b5f3f04) y las filas 28–38 del `piloto.csv` fijado en `main`. La ruta de citas sigue abierta: R4 no constituye una ronda completa de citas sobre la cohorte elegible. Se requiere resolver selección textual, revisar las salientes en su registro separado y continuar citas entrantes sobre obras elegibles hasta una ronda completa sin nuevas obras elegibles. No lancé consultas a índices ni alteré E-05.
+
 ## Adenda: seis expedientes de plataformas, implementación y artefactos
 
 Se cotejaron pasajes de seis textos de la cola ya fijada. Clasifico como P solo cuando el texto aporta una distinción técnica sobre identidad, asignación, facultad o ejercicio. El soporte metodológico, sin un mecanismo nuevo para el núcleo, se registra como contextual. Las etiquetas siguen siendo propuestas de etapa 2.
