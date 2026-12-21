@@ -32,6 +32,24 @@ def must_fail(rows, expected_count, label):
     raise AssertionError(f"el control negativo no detectó {label}")
 
 
+def canonical_pairs(rows, canonical):
+    return [(canonical(r["origen_id"]), canonical(r["destino_id"])) for r in rows]
+
+
+def require_edge_set(rows, expected_pairs, canonical, label):
+    actual = canonical_pairs(rows, canonical)
+    if len(actual) != len(expected_pairs) or len(set(actual)) != len(actual) or set(actual) != expected_pairs:
+        raise ValueError(f"{label}: conjuntos de pares canónicos distintos")
+
+
+def must_fail_edge_set(rows, expected_pairs, canonical, label):
+    try:
+        require_edge_set(rows, expected_pairs, canonical, label)
+    except ValueError:
+        return
+    raise AssertionError(f"el control negativo no detectó {label}")
+
+
 def main(repo: Path):
     commit = subprocess.check_output(["git", "-C", str(repo), "show", "-s", "--format=%H %P", REV], text=True).strip().split()
     if commit != [REV, BASE, PR222]:
@@ -94,6 +112,10 @@ def main(repo: Path):
             raise ValueError(f"relación R4 no hallada: {source} -> {target}")
     if len(map_pairs) != 7 or len(r4_pairs) != 6:
         raise ValueError("subtotal de relaciones del mapa/R4 cambió")
+    expected_pairs = {(canonical(source), canonical(target)) for source, target in map_pairs + r4_pairs}
+    if len(expected_pairs) != 13:
+        raise ValueError("fuentes map+R4 no producen 13 pares canónicos distintos")
+    require_edge_set(edges, expected_pairs, canonical, "pares CSV frente a mapa+R4")
 
     inventory = list(csv.DictReader(io.StringIO(show(repo, "registro-investigacion/replicacion/fase-1-roles/salientes-inventario-20261221.csv").decode("utf-8"))))
     exact = sum(r["tipo_coincidencia"] == "exacta" for r in inventory)
@@ -104,6 +126,16 @@ def main(repo: Path):
 
     must_fail(edges[:-1], 13, "omisión")
     must_fail(edges + edges[:1], 13, "duplicación")
+    substituted = [dict(row) for row in edges]
+    for row in substituted:
+        if row["origen_id"] == "W4404868183" and row["destino_id"] == "W7250647378":
+            row["destino_id"] = "W2038429440"
+            break
+    else:
+        raise ValueError("no existe el par para el negativo de sustitución")
+    if len(substituted) != 13 or len(set((r["origen_id"], r["destino_id"]) for r in substituted)) != 13:
+        raise AssertionError("negativo de sustitución alteró la cardinalidad/identidad de pares")
+    must_fail_edge_set(substituted, expected_pairs, canonical, "sustitución de igual tamaño")
     output = {
         "commit": REV,
         "base_main": BASE,
@@ -111,11 +143,13 @@ def main(repo: Path):
         "I_unicas": len(included),
         "balance_origenes": counts,
         "pares_adicionales_exactos": len(edges),
+        "pares_csv_canonicos": len(set(canonical_pairs(edges, canonical))),
+        "pares_fuente_canonicos_map_mas_r4": len(expected_pairs),
         "pares_mapa_dependencias": len(map_pairs),
         "pares_cinco_altas_r4": len(r4_pairs),
         "rastreo_207": {"menciones": 15, "obras": 14, "alias_destinos": aliases},
         "inventario_seis_fuentes_fuera_de_las_30_I": {"filas": len(inventory), "exactas": exact, "familia": family},
-        "controles_negativos": ["omisión detectada", "duplicación detectada"],
+        "controles_negativos": ["omisión detectada", "duplicación detectada", "sustitución de igual tamaño detectada"],
         "red": "no usada",
         "escrituras_en_checkout": False,
     }
