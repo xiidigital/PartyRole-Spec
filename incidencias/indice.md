@@ -84,7 +84,7 @@ El [avance de las dos variantes de modelado conceptual](https://github.com/xiidi
 
 **Ronda entrante de las cinco candidatas · 2026-12-20.** El [paquete R4](../registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/README.md) completa las cinco consultas OpenAlex, con una página revisada por semilla. Registra 154 apariciones (153 IDs en R4), 20 aristas a IDs anteriores, 111 P para revisión siguiente, 23 E1 y 20 duplicados. La ronda queda recuperada; el cribado de etapa 2 de las P y la decisión global de inclusión permanecen pendientes.
 
-**Adjudicación de la cola de 15 IDs · 2026-12-20.** La [matriz de selección](../registro-investigacion/replicacion/fase-1-roles/adjudicacion-cohorte-15-20261220/README.md) registra nueve I en `piloto.csv`, un comparador contextual y cinco pendientes acotados. Conserva la propuesta E-08 sin ratificar. La fase 1 sigue abierta mientras no se revise etapa 2 para las 111 apariciones P de R4 (110 IDs únicos) y no se resuelvan los pendientes señalados.
+**Estado vigente de selección · corte #240 ad44347.** La [matriz de selección](../registro-investigacion/replicacion/fase-1-roles/adjudicacion-cohorte-15-20261220/README.md) deja 13 I en la cola inicial de 15, W2998269553 como contextual fuera de inclusión directa y E-CARGO en A por versión. El total del piloto es 30 I únicas: siete previas de `main` preservadas y 23 nuevas (13 de la cola inicial y diez comparadores posteriores R4). La cobertura E-05 no tiene adjudicación pendiente: conserva el 7/100 histórico de Crossref-03 p2, el 11/100 como sensibilidad y separa 300 excedentes. Siguen pendientes selección, cotejos salientes y una ronda de citas completa; la fase 1 sigue abierta.
 
 
 ### Relectura aditiva de R4 · 2026-12-20
