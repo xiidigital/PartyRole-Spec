@@ -1,5 +1,9 @@
 # PR-12: primer lote de roles bajo E-05
 
+### Referencias salientes de cuatro comparadores · 2026-12-21
+
+Las notas conservan mecanismos y paginación del cuerpo de Tinnemeier, Balzer/Rumer, Baldoni/JADE y Pradel/Scala, pero el checkout no guarda sus cuatro copias completas ni sus bibliografías. No se pueden atribuir aristas ni concluir que no haya citas. El [informe y matriz por origen](salientes-cuatro-comparadores-20261221.md), [CSV](salientes-cuatro-comparadores-20261221.csv), [JSON](salientes-cuatro-comparadores-20261221.json) y [verificador](verificar_salientes_cuatro_comparadores.py) registran el límite, el alias JADE W1529717444/W2399729479 y controles negativos. #3 y #207 aparecen solo como contexto. La prueba no cuenta como ronda E-05 ni cambia selección/protocolo.
+
 ### Solicitudes documentales R4 · resultado del cotejo · 2026-12-21
 
 Para los 14 expedientes de recuperación prioritaria se cotejaron issues abiertos y cerrados por DOI/título y las variantes de autor/título ya registradas. No se encontró issue por obra. La primera creación intentada (W2167427590) fue rechazada por la revisión automática; no se volvió a intentar ni se usó una vía alternativa. Balance: cero creados/reutilizados, un rechazo, 11 casos no intentados tras el rechazo y dos retenidos por metadatos editoriales incompletos o en conflicto. Véanse la [adenda por ID](solicitudes-documentales-prioridad-r4-20261221.md), [matriz](solicitudes-documentales-prioridad-r4-20261221.csv), [verificador](verificar_solicitudes_documentales_r4.py) y [salida reproducible](solicitudes-documentales-prioridad-r4-20261221.json). La pasada no altera selección, etiquetas ni E-05. Puede continuar independientemente la extracción/cotejo de citas salientes desde los cuatro textos completos ya revisados.
