@@ -105,3 +105,16 @@ En §2.1, p. 281, cotejé también los dos Griffo que utiliza el capítulo. [10]
 En §3.4 y ref. [24], SocialRbSC cita a Steimann 2000 al distinguir tres representaciones técnicas del rol. Identidad y dirección verificadas por ID y DOI en [R2, p5:53, línea 453](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl#L453). Es un par saliente de SocialRbSC; no cambia su respuesta entrante cero de R3.
 
 Cotejé tres referencias próximas para evitar un cruce falso en el corpus: [2] es **powerJava SAC 2006**, no el artículo de 2007 W2133727307 usado como semilla R4; [7] remite al libro de Zhu, no individualiza su capítulo 4 W4213032647; [9] corresponde al metamodelo de Kühn et al. ya localizado en #229 (W1895539387), sin resolver su acceso a texto. Ninguna de estas referencias autoriza cambiar recuentos o decisiones previas.
+
+## OntoUML 2: identidad del portador y categoría contextual
+
+20-12-2026, Ciudad de México. Cotejé [la edición publicada de Guizzardi et al. (2021) depositada en Twente](https://ris.utwente.nl/ws/portalfiles/portal/359289440/1-s2.0-S0169023X21000185-main.pdf), W3161906559, DOI `10.1016/j.datak.2021.101891`, §4.1, pp. 10–11, figs. 7–8. Un `roleMixin` reúne portadores que no tienen por qué compartir criterio de identidad. En la fig. 7, la clasificación *Party* se aplica a participantes de un acuerdo que asumen un compromiso. En la fig. 8, `restrictedTo` acota la naturaleza de los portadores de otra categoría, *Involved Part*; no identifica portadores ni prueba asignación, representación o ejercicio. No convierto el significado local de *Party* en definición universal ni trato un activo asegurado como parte con facultades.
+
+**Traslado propuesto a la matriz, no ensayo ejecutado:** si una persona y una organización aparecen como *cliente* en acuerdos diferentes, normalizo el tipo «cliente» sin fusionar las identidades ni borrar el acuerdo de cada registro. Una fuente que solo marque «cliente» no basta para poblar identificador, vigencia ni autoridad. Este control conceptual conserva una diferencia observable al comparar modelos: compartir la categoría no implica compartir identidad ni compromiso.
+
+| Referencia saliente de W3161906559 | Alcance y evidencia |
+| --- | --- |
+| Steimann 2000, ref. [7] | Misma identidad y dirección que [R2 p1:17, línea 17](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl#L17). |
+| Guizzardi et al. 2004, ref. [11] | Autorías, volumen, páginas y DOI `10.1007/978-3-540-25975-6_10` coinciden con W2130485792, el perfil UML previo ya cotejado en esta cola. Es arista documental hacia 2004; no individualiza un recibo de entrantes para esa obra. El trabajo ER 2002 de la ref. [14] es distinto. |
+
+Mantengo I de contraste en la rama. No sumo obras ni cambio las 86 entradas ya archivadas para la semilla 2021 de R4: esas son citas **hacia** la obra, no las referencias registradas aquí.
