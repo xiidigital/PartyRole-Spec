@@ -1,5 +1,23 @@
 # Dependencias verificables para la salida de fase 1
 
+## Estado vigente: cobertura lista para integrar y recibos por semilla
+
+Corte 20-12-2026, Ciudad de México. En [#240](https://github.com/xiidigital/PartyRole-Spec/pull/240), la cobertura ya se concilió: **22 celdas, 2.241 apariciones operativas y 300 filas excedentes fuera del total**. La decisión [preserva 7/100 como corte registrado y 11/100 como sensibilidad](https://github.com/xiidigital/PartyRole-Spec/commit/a751aed194b8df0ca2160b0c538bfe45f63cd27f), sin nuevas consultas ni páginas. Aún está en borrador, no en main. Este estado actualiza las dependencias históricas que se conservan abajo.
+
+**Citas entrantes:** el [instrumento fijado](https://github.com/xiidigital/PartyRole-Spec/blob/713212b611fc384c513651df70b2ad5a292cd392/registro-investigacion/piloto.csv) tiene **30 I distintas** (siete históricas y 23 del borrador). **15 tienen recibo válido como semilla en R1–R4 y 15 no**. Los recibos no constituyen por sí mismos una ronda completa con cero obras elegibles nuevas; no cubren el requisito de referencias salientes.
+
+| Recibo | Semillas incluidas con cobertura vigente |
+| --- | --- |
+| [R1: consultas por semilla](https://github.com/xiidigital/PartyRole-Spec/blob/713212b611fc384c513651df70b2ad5a292cd392/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/consultas-cites-ronda1.json) | `W2121939662`, `W2099405401`, `W2760571717`, `W2804814898` |
+| [R2: manifiesto de semillas](https://github.com/xiidigital/PartyRole-Spec/blob/713212b611fc384c513651df70b2ad5a292cd392/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/seed_cites_manifest.json) | `W2038429440`, `W7250647378`, `W3135634956` |
+| [R3: cuatro recibos](https://github.com/xiidigital/PartyRole-Spec/blob/713212b611fc384c513651df70b2ad5a292cd392/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r3-20261220/datos) | `W7138911676`, `W4404868183`, `W7241990778`, `W7134900205` |
+| [R4: recibos](https://github.com/xiidigital/PartyRole-Spec/blob/713212b611fc384c513651df70b2ad5a292cd392/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/datos) | `W4206325157`, `W3161906559`, `W2133727307`, `W3204449497`; W2998269553 tiene recibo, pero no I. |
+
+**Sin recibo:** `W1577370705`, `W2213201536`, `W2019546779`, `W2130485792`, `W2171475148`, `W4387492937`, `W4400020954`, `W4385073874`, `W4311858218`, `W4405376743`, `W7140189198`, `W4319881075`, `W3199651620`, `W2145906432`, `W2160536524`. No se incluyen expedientes A, controles ni propuestas sin fila I. No tomar este corte como autorización para consultar.
+
+**Cómo se replicó:** parsear `piloto.csv` respetando comillas; filtrar `etapa2=I` y traducir SRC-0001/2/3 por `identity_record.openalex_id` del manifiesto R2. Para R1 usar `seed_id`, HTTP 200 y total igual a filas recibidas. Para R2 exigir identidad verificada, páginas consecutivas, HTTP 200, total constante y suma de filas igual a lo declarado. Para R3/R4 tomar `seed_id` del recibo, no una fila citante; exigir HTTP 200, filas iguales al total y `has_more=false`. Intersectar con las I únicas y restar la intersección. Control negativo ejecutado: al retirar el cero válido de Masolo (W7250647378), el cruce baja de 15 a 14; el cero del caso contextual W2998269553 no lo repone. No se ejecutaron llamadas al índice ni se modificó la captura.
+
+
 **Corte de repositorio:** `main` `525fe2c770ea42ffb46386883edc3d9c81fa900b`. **Protocolo vigente:** E-05; [protocolo fijado](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/01-protocolo-investigacion/protocolo-investigacion.md#L71-L126), blob `152454ac78484f237d5093e6f7428b61649fdbc6`. **Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29). Este mapa ordena trabajo ya registrado; no ejecuta consultas, decide inclusión formal, ratifica enmiendas ni cierra fase.
 
 
