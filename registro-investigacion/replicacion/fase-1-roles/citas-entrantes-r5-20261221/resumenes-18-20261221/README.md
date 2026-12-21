@@ -21,14 +21,14 @@ En los cuatro casos con resumen, el título y autoría coinciden con el registro
 - Schwengber: Advances in Relational Economics, pp. 47–62. La ficha Springer registra primera publicación en línea el 5-ene-2025, frente a 2024 en el registro R5. La diferencia queda abierta; no se modifica el original.
 - Tulinayo, van Bommel y Proper: Journal of Digital Information Management 10(3), junio de 2012. La ficha editorial usa “stepwise” en el título, con diferencia solo de capitalización frente al registro.
 
-Los resúmenes sugieren mecanismos comparables; no prueban que una party real tenga una identidad, tipo, rol, autoridad o facultad determinados. En particular, el mecanismo ROP de Aslam pertenece al control de acceso de software y no acredita autoridad jurídica. No se afirma texto completo, pasaje interno, elegibilidad E-05 ni inclusión. La selección oficial, las etiquetas históricas y el protocolo permanecen intactos. La huella global fallida de fase 1 se mantiene como asunto separado.
+Los resúmenes sugieren mecanismos comparables; no prueban que una party real tenga una identidad, tipo, rol, autoridad o facultad determinados. En particular, el mecanismo ROP de Aslam pertenece al control de acceso de software y no acredita autoridad jurídica. No se afirma texto completo, pasaje interno, elegibilidad E-05 ni inclusión. La selección oficial, las etiquetas históricas y el protocolo permanecen intactos. La huella global de fase 1 se verificó en esta revisión; se corrigieron únicamente las cuatro entradas vigentes del manifiesto, sin editar los documentos.
 
 ## Fuentes primarias accesibles
 
-- [Springer, Baldoni et al., resumen y metadatos de KSEM 2006](https://link.springer.com/chapter/10.1007/11811220_5), especialmente ficha editorial y resumen.
-- [Springer, Aslam et al., resumen y metadatos de OBAC](https://link.springer.com/article/10.1007/s11042-020-08764-2).
-- [Springer, Schwengber, resumen y edición](https://link.springer.com/chapter/10.1007/978-3-031-75725-9_3).
-- [JDIM, volumen 10, número 3, ficha y resumen de Tulinayo et al.](https://www.dline.info/jdim/pages/previous-issue/v10i32012/v10i32012.php).
+- [Springer, Baldoni et al., resumen y metadatos de KSEM 2006](https://link.springer.com/chapter/10.1007/11811220_5), ficha editorial en líneas 21–38 y resumen en líneas 42–45.
+- [Springer, Aslam et al., resumen en líneas 39–42 y metadatos de OBAC en líneas 11–32](https://link.springer.com/article/10.1007/s11042-020-08764-2).
+- [Springer, Schwengber, edición en líneas 11–23 y resumen en líneas 28–31](https://link.springer.com/chapter/10.1007/978-3-031-75725-9_3).
+- [JDIM, volumen 10, número 3, ficha y resumen de Tulinayo et al., líneas 38–46](https://www.dline.info/jdim/pages/previous-issue/v10i32012/v10i32012.php).
 
 ## Reproducción
 
