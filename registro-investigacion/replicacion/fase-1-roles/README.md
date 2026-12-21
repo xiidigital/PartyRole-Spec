@@ -129,3 +129,7 @@ La [adenda de contraste y prioridad](pasada-textual-r4-p-d-pendientes-20261221.m
 ### Cotejo saliente frente al inventario · 2026-12-21
 
 La adenda [de seis fuentes](salientes-inventario-20261221.md) amplía y actualiza el bloque previo. Se verificaron 37 filas: 36 destinos exactos en el inventario y una relación por familia no contada como arista exacta. SRC-0178 no tiene coincidencias exactas en el inventario fijado; esto no significa que no tenga citas. La [matriz](salientes-inventario-20261221.csv), [manifiesto](salientes-inventario-20261221.json) y [verificador read-only](verificar_salientes_inventario.py) incluyen huellas de las versiones y negativos. No se subieron las cuatro copias públicas temporales; tampoco se cambiaron selección, E-05, protocolo ni #3/#207. No es una ronda completa de citas.
+
+### Revisión preintegración E-05 · 2026-12-21
+
+La [matriz de puertas y reproducción aislada](revision-preintegracion-20261221.md) fija el diff contra main, los estados actuales y el siguiente bloque mínimo de citas entrantes. #240 dejó las 22 celdas en main. Los 15 recibos faltantes de 30 I siguen listados; el cotejo saliente de seis fuentes ya está hecho y no se repite. La diferencia E-08 de SHA256SUMS ya está en main desde `a9cdf333`; el verificador de esa capa falla por esa razón heredada y no se ha retocado. No se declara completa la ronda de citas ni la fase 1.
