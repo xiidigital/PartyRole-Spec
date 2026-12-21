@@ -65,3 +65,21 @@ El corte histórico de #180 documentaba **2/22** combinaciones. #183 añadió **
 ## Qué sigue pendiente
 
 La cobertura es **parcial**: falta conciliar, con artefactos existentes si aparecen, las 16 combinaciones sin respaldo y la fila histórica de continuación OpenAlex p. 2. También faltan las decisiones finales por obra y la verificación de una ronda completa de citas sin nuevas obras elegibles. Los cruces y las propuestas textuales no cierran #131, no deciden inclusión y no cambian E-05, E-06 ni E-08.
+
+## Actualización de cobertura PR-12 · 2026-12-20
+
+La conciliación posterior quedó documentada en el [paquete del PR borrador #240](e05-relaciones-pendientes-20261219/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Las **22 combinaciones** de las 11 cadenas planificadas tienen ahora recibo, filas (o cero real), cribado titular y condición de parada en sus respectivos cortes: seis combinaciones ya integradas por #182/#183 y 16 en #240. El corte operativo suma **26 páginas y 2.241 apariciones** (P=124, D=1.012, A=1.105); las 1.915 claves de cruce son grupos de deduplicación, no obras verificadas. Las sobrelecturas y los intentos HTTP 400 no se cuentan.
+
+La cobertura documentada no cierra el cribado de fase 1. Crossref-03 página 2 mantiene **7/100 P** en el registro histórico; la relectura titular homogénea propone **11/100**, sin reemplazar el valor original. La [decisión de cobertura](https://github.com/xiidigital/PartyRole-Spec/commit/a751aed194b8df0ca2160b0c538bfe45f63cd27f) conserva las 300 filas excedentes fuera del corte operativo y no requiere nuevas páginas. Solo bajo la hipótesis de aceptar esa relectura, las páginas 3–5 archivadas alcanzarían el límite de 500 filas; no demostrarían agotamiento del proveedor. El paquete conserva por separado el escenario, las filas excedentes y los conteos válidos.
+
+La selección por texto y la ronda de citas siguen abiertas. Las decisiones registradas para la primera tanda de cinco fuentes son cuatro P de etapa 2 para contraste y una A por versión, con **cero inclusiones formales**; son un corte de candidatos, no una cohorte exhaustiva. Las dos rondas entrantes archivadas suman 634 pares dirigidos, pero no acreditan una ronda completa sin nuevas obras elegibles; que una obra no figure como semilla consultada en esos recibos no prueba cero citas. Por tanto, #131 y la fase 1 permanecen abiertos, y no se cambian E-05, E-06 ni E-08.
+
+~~~mermaid
+flowchart LR
+  C[22/22 combinaciones documentadas] --> P[2.241 apariciones · 26 páginas]
+  P --> R[Paradas E-05 históricas preservadas]
+  R --> X[Crossref-03 p2: 7 P históricas / 11 propuestas]
+  X --> S[Selección formal pendiente]
+  S --> I[Una ronda entrante sin nuevas elegibles pendiente]
+  I --> F[Fase 1 aún abierta]
+~~~
