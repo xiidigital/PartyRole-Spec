@@ -103,6 +103,12 @@ En la cola completa el cribado aditivo por título/resumen es P=40, D=47, E1=23.
 
 Las diez I reutilizables y pasajes exactos se enlazan desde [el balance del mapa](mapa-de-dependencias-cierre-20261219.md#estado-reconciliado-tras-integrar-240-en-main--corte-b5f3f04) y las filas 28–38 del `piloto.csv` fijado en `main`. La ruta de citas sigue abierta: R4 no constituye una ronda completa de citas sobre la cohorte elegible. Se requiere resolver selección textual, revisar las salientes en su registro separado y continuar citas entrantes sobre obras elegibles hasta una ronda completa sin nuevas obras elegibles. No lancé consultas a índices ni alteré E-05.
 
+## Cotejo de evidencia ya disponible para los 35 P pendientes · 2026-12-21
+
+Leí las fichas y pasajes ya versionados en las tres tandas de cotejo; no repetí sus lecturas. El [registro por ID/DOI/procedencia](evaluacion-textual-r4-p-pendientes-20261221.csv) deja **9 controles/comparaciones** con sección/página, mecanismo y límite y **2 contextuales** que no aportan asignación, facultad ni ejercicio al núcleo. No hay entre ellos una I nueva justificada; no altero `piloto.csv`.
+
+Los otros **24** mantienen P. El registro especifica su DOI cuando existe, título, arista R4 y evidencia anterior (título/resumen y recibo). Falta un texto completo o pasaje verificable de la manifestación exacta; en varios casos el resumen no resuelve el mecanismo. No se infiere exclusión temática de esa falta. La siguiente acción por caso es obtener/cotejar la versión primaria y registrar un pasaje o conservar el impedimento de acceso con evidencia. El verificador `dictaminar_p_r4_disponibles.py` fija SHA-256 de sus entradas, concilia exactamente el conjunto de 35 y prueba omisión/duplicación.
+
 ## Adenda: seis expedientes de plataformas, implementación y artefactos
 
 Se cotejaron pasajes de seis textos de la cola ya fijada. Clasifico como P solo cuando el texto aporta una distinción técnica sobre identidad, asignación, facultad o ejercicio. El soporte metodológico, sin un mecanismo nuevo para el núcleo, se registra como contextual. Las etiquetas siguen siendo propuestas de etapa 2.

@@ -531,3 +531,9 @@ flowchart LR
 ```
 
 El balance de citas tampoco acredita cierre: R4 conserva cinco semillas y 154 apariciones; R1/R2 tienen sus tandas previas registradas. Debo resolver elegibilidad de texto, ejecutar las citas de cada obra elegible y continuar hasta una ronda completa sin nuevas obras elegibles. Las referencias salientes de #3 son otro carril. No abrí consultas, no modifiqué #207 ni alteré la selección formal.
+
+## Revisión de texto disponible entre los 35 P pendientes · 2026-12-21
+
+Crucé los 35 P pendientes del inventario con las tres tandas de cotejo ya presentes y el material bibliográfico local. La [evaluación por obra](evaluacion-textual-r4-p-pendientes-20261221.csv) conserva DOI/ID, arista R4, nivel previo de evidencia, versión/pasaje cuando existe, mecanismo, dictamen y límite/faltante. El [generador/verificador](dictaminar_p_r4_disponibles.py) fija los hashes del inventario y de los recibos de cribado, y detecta omisión y duplicación.
+
+Hay **11** con texto o artefacto de alcance identificable: **9 controles/comparaciones y 2 contextuales**. Sus mecanismos ayudan a separar rol, contexto, calificación, activación, delegación y ejercicio, pero las lecturas de control/contexto no justifican añadirlas al núcleo. No propongo una I adicional. Los **24** restantes no tienen texto completo ni pasaje verificable en los artefactos revisados; el CSV da para cada uno ID, DOI si consta, título, arista de origen y nivel de título/resumen. Permanecen P: la falta de texto no es E1. No se requiere una consulta nueva; falta conseguir/cotejar la manifestación exacta y registrar pasaje para decidir etapa 2.
