@@ -22,9 +22,7 @@ def main():
             for n,x in enumerate(d.get('results',[]),1):
                 title=x.get('title','').strip(); ident=x.get('citing_openalex_id',''); doi=(x.get('doi') or '').lower().removeprefix('https://doi.org/').removeprefix('http://doi.org/').strip()
                 if ident in prior: decision='D'; reason='ID OpenAlex exacto ya aparece en R1–R4; se conserva esta arista sin sumar obra nueva.'
-                elif re.search(r'\brole of (ontolog\w*|interoperability|abstractions)\b',title,re.I) and not re.search(r'party|organization|agent|social role|business role',title,re.I): decision='E1'; reason='El objeto del título es la función de un artefacto/concepto; no hace visible un mecanismo transferible de party, identidad, rol o relación organizacional.'
-                elif CUES.search(title): decision='P'; reason='El título deja visible un mecanismo potencialmente comparable de parties/roles/organización/identidad/relación o modelado; candidato titular, pendiente de resumen/texto y no inclusión.'
-                else: decision='E1'; reason='El título nombra otro objeto y no hace visible mecanismo transferible de party, identidad, rol, relación organizacional o participación; decisión titular, revisable con evidencia adicional.'
+                else: decision='P'; reason='Se conserva como candidata provisional en el rastreo de citas; el título por sí solo no sustenta exclusión ni confirma elegibilidad. Requiere revisión editorial de título/resumen/texto.'
                 rows.append([seed,d['page'],n,ident,doi,title,x.get('publication_year') or '',(x.get('authors') or [''])[0],decision,reason])
     out=ROOT/'cribado-r5.csv'
     with out.open('w',newline='',encoding='utf-8') as f:

@@ -21,7 +21,7 @@ rows=list(csv.DictReader((R/'cribado-r5.csv').open(encoding='utf-8')))
 keys=[(x['semilla_id'],int(x['pagina']),int(x['ordinal'])) for x in rows]
 assert len(rows)==total==464 and len(keys)==len(set(keys))
 assert all(x['decision_titular'] in {'D','P','E1'} and x['motivo'] for x in rows)
-assert {k:sum(x['decision_titular']==k for x in rows) for k in ('D','P','E1')}=={'D':67,'P':94,'E1':303}
-assert hashlib.sha256((R/'cribado-r5.csv').read_bytes()).hexdigest()=='470af74a2709e53a268330231acb49563c7d0b4b59c65d6e1b6f0d97cd19ccc5'
+assert {k:sum(x['decision_titular']==k for x in rows) for k in ('D','P','E1')}=={'D':67,'P':397,'E1':0}
+assert hashlib.sha256((R/'cribado-r5.csv').read_bytes()).hexdigest()=='aedf46ef52a40a52c26960ce5dfac5a5a00082dab8a5c1cc2c59624a88e65b54'
 s=json.loads((R/'resumen-r5.json').read_text());assert s['appearances']==464 and s['pages']==17 and s['seed_count']==15
 print(json.dumps({'status':'OK','pages':len(files),'appearances':len(rows),'seeds':len(pages),'checks':['HTTP/error','page identity','declared totals exhausted','locator uniqueness','decision/motive','summary consistency']},ensure_ascii=False))

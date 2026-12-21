@@ -28,15 +28,15 @@ La etapa de citas entrantes de E-05 exige completar la consulta por cada semilla
 
 ## Cribado y deduplicación
 
-`cribado-r5.csv` conserva una fila por arista semilla→citante, incluida página y ordinal. El cribado es solo por título/metadatos. D indica ID OpenAlex exacto presente en R1–R4 y conserva la nueva arista sin volver a sumar la obra. P indica mecanismo potencial a contrastar; E1 indica que el título no hace visible una conexión técnica transferible. La aplicación de D/P/E1 no concede inclusión. No se revisó texto completo en este bloque.
+`cribado-r5.csv` conserva una fila por arista semilla→citante, incluida página y ordinal. D indica ID OpenAlex exacto presente en R1–R4 y conserva la nueva arista sin volver a sumar la obra. Las otras filas se mantienen P provisional porque el rastreo de citas no hereda la regla de parada de una búsqueda temática y el título por sí solo no basta para excluir ni confirmar elegibilidad. No se adjudicaron E1 por un cribado automático de palabras. P no concede inclusión; resúmenes y textos siguen pendientes de lectura editorial. No se revisó texto completo en este bloque.
 
 | Unidad | Conteo |
 |---|---:|
 | Apariciones / pares dirigidos | 464 |
 | IDs citantes únicos | 445 |
 | D: IDs citantes exactos ya presentes en R1–R4 | 67 apariciones |
-| P: candidatos titulares | 94 apariciones / 88 IDs |
-| E1: ajenos por título | 303 |
+| P provisional: restantes apariciones sin exclusión por título adjudicada | 397 / 383 IDs |
+| E1 formal por título | 0 |
 | Elegibles confirmados por texto | 0 |
 
 Las 19 apariciones que exceden los 445 IDs únicos conservan su procedencia por semilla. El [cruce por ID y DOI](cruce-r5-r1-r4.csv) compara cada arista con R1–R4 y mantiene las procedencias; registra 67 apariciones con ID previo, 57 con DOI previo (algunas coinciden con el match por ID) y 395 sin match por esos campos. Ninguna coincidencia por DOI con ID diferente se fusiona; queda como variante a revisar. El CSV mantiene pares repetidos entre semillas. El verificador exige 17 páginas, 464 filas, 15 IDs de semilla, suma de páginas igual al total declarado por semilla y claves semilla/página/ordinal únicas. Controles negativos en copias temporales detectaron omisión de fila, duplicación de una fila y alteración de etiqueta; el manifiesto de huellas también fija la clasificación reproducida. Los P quedan pendientes de evidencia de resumen/texto; el corte no modifica la selección oficial.
