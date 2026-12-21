@@ -4,7 +4,7 @@
 
 ## Alcance y recuperación
 
-Consulté únicamente las quince semillas autorizadas, por separado, con OpenAlex `/works`, `filter=cites:<ID>,to_publication_date:2026-12-12`, `per_page=100`, cursor inicial `*`. Los recibos registran parámetros saneados, hora CDMX, total declarado, página, estado HTTP, campos guardados y hash del contenido saneado. La clave se envió solo en el encabezado Bearer; no se conserva en el paquete. Las 15 primeras páginas respondieron HTTP 200. Catorce consultas se agotaron en la primera página; W2130485792 y W4400020954 requirieron la segunda, ambas HTTP 200, y se agotaron allí. No se guardan cursores opacos. El corte terminó en **17 páginas, 464 apariciones** (464 totales declarados sumados); no hubo error confundido con cero.
+Consulté únicamente las quince semillas autorizadas, por separado, con OpenAlex `/works`, `filter=cites:<ID>,to_publication_date:2026-12-12`, `per_page=100`, cursor inicial `*`. Los recibos registran parámetros saneados, hora CDMX, total declarado, página, estado HTTP, campos guardados y hash del contenido saneado. La clave se envió solo en el encabezado Bearer; no se conserva en el paquete. Las 15 primeras páginas respondieron HTTP 200. Trece consultas se agotaron en la primera página; W2130485792 y W4400020954 requirieron la segunda, ambas HTTP 200, y se agotaron allí. No se guardan cursores opacos. El corte terminó en **17 páginas, 464 apariciones** (464 totales declarados sumados); no hubo error confundido con cero.
 
 | Semilla | Total declarado | Apariciones | Páginas | Estado y parada |
 |---|---:|---:|---:|---|
@@ -54,3 +54,8 @@ python3 -B "$p/verificar_r5.py"
 ```
 
 Las capturas contienen solo ID, DOI, título, año y autorías; la clave y el cursor de continuación no se versionan.
+
+
+## Disposición editorial por obra citante
+
+`disposicion-editorial-r5.csv` deduplica las 397 apariciones P provisionales a **383 IDs** conservando todas las semillas y locators. Distingue ocho prioridades de contraste técnico entre los IDs nuevos por el mecanismo explícito de su título, variantes de DOI por cotejar sin fusión y casos cuyo título no permite decidir y requieren resumen/texto. No formaliza exclusiones ni inclusiones. Los títulos de roles sociales/socioculturales sin mecanismo formal transferible permanecen fuera de cualquier propuesta de inclusión; cuando el título no lo permite, se exige texto antes de disponer. No se realizaron nuevas consultas.
