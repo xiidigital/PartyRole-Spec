@@ -133,3 +133,7 @@ La adenda [de seis fuentes](salientes-inventario-20261221.md) amplía y actualiz
 ### Revisión preintegración E-05 · 2026-12-21
 
 La [matriz de puertas y reproducción aislada](revision-preintegracion-20261221.md) fija el diff contra main, los estados actuales y el siguiente bloque mínimo de citas entrantes. #240 dejó las 22 celdas en main. Los 15 recibos faltantes de 30 I siguen listados; el cotejo saliente de seis fuentes ya está hecho y no se repite. La diferencia E-08 de SHA256SUMS ya está en main desde `a9cdf333`; el verificador de esa capa falla por esa razón heredada y no se ha retocado. No se declara completa la ronda de citas ni la fase 1.
+
+### Rectificación de huella E-08 · 2026-12-21
+
+Se verificó el cambio de ocho líneas de `a9cdf333`: el SHA anterior corresponde exactamente al blob padre y el SHA actualizado al blob integrado idéntico en `main`. Se corrigió solo la línea del manifiesto. El verificador y la prueba de E-08 vuelven a pasar; se añadió un control negativo con bytes alterados en copia temporal. Véase [detalle y reproducción](revision-preintegracion-20261221.md).
