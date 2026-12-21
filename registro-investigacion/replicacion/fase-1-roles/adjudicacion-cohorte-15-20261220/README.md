@@ -164,3 +164,67 @@ El contraste no introduce una obligación de instrumentación ni un nuevo criter
 **Control propuesto, no ejecutado:** conservar tres entradas distintas: portador, contexto e instancia. Si se retira el rol en el contexto X pero se mantiene en Y, la referencia histórica en X no prueba autorización actual ni acto posterior. El vínculo distinto en Y no subsana esa ausencia. La prueba debe distinguir consulta del registro, verificación de vigencia e invocación documentada. No generalizo un mecanismo de implementación de Java como requisito universal.
 
 En §5, Steimann 2000 [40] coincide por título, revista, volumen y año con [R2 p1:48, línea 48](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl#L48); la paginación final del listado JOT difiere de la ficha, y [41] es otro texto de Steimann y Mayer. Masolo 2004 [29] es una cita documental, no una modificación del cero entrante histórico para Masolo. No sustituyo la referencia [28] a otra obra de Loebe por el Loebe 2007 de R1. El [artículo SAC 2006](https://icr.uni.lu/leonvandertorre/papers/sac06.pdf) de los mismos autores es otro registro; su cita [18] a Steimann no se transfiere al JOT como otra arista. Mantengo las 53 filas de la semilla JOT en R4 y el dictamen de contraste; no son nuevas consultas.
+
+## Conciliación reproducible de entrantes para las 13 I del borrador
+
+20-12-2026, Ciudad de México · [revisión de entrada `75aabd5`](https://github.com/xiidigital/PartyRole-Spec/commit/75aabd5da9f6c8b9eab9928c91e7d23b2a82e27f). Crucé las 13 filas I agregadas el 20-12 de `piloto.csv`, los 634 pares históricos R1/R2 (anclados en main `8c9785b2`) y los nueve recibos R3/R4 de esta rama. La unidad de trabajo es el ID de la obra exacta; la presencia como **citante** no reemplaza una consulta como **semilla**. Masolo tiene recibo cero de R2; por eso las siete semillas históricas generan pares para solo seis.
+
+| Obra I en la rama | Recibo como semilla | Apariciones como citante en R1/R2 |
+| --- | --- | ---: |
+| W7138911676 | [R3: 0](../citas-entrantes-r3-20261220/datos/W7138911676-p1.json) | 1 |
+| W4404868183 | [R3: 2](../citas-entrantes-r3-20261220/datos/W4404868183-p1.json) | 1 |
+| W7241990778 | [R3: 0](../citas-entrantes-r3-20261220/datos/W7241990778-p1.json) | 1 |
+| W7134900205 | [R3: 0](../citas-entrantes-r3-20261220/datos/W7134900205-p1.json) | 1 |
+| W4206325157 | [R4: 14](../citas-entrantes-r4-20261220/datos/W4206325157-p1.json) | 2 |
+| W3161906559 | [R4: 86](../citas-entrantes-r4-20261220/datos/W3161906559-p1.json) | 1 |
+| W2133727307 | [R4: 53](../citas-entrantes-r4-20261220/datos/W2133727307-p1.json) | 2 |
+| W3204449497 | [R4: 1](../citas-entrantes-r4-20261220/datos/W3204449497-p1.json) | 2 |
+| W1577370705 | No consta en R1–R4 | 1 |
+| W2213201536 | No consta en R1–R4 | 1 |
+| W2019546779 | No consta en R1–R4 | 1 |
+| W2130485792 | No consta en R1–R4 | 1 |
+| W2171475148 | No consta en R1–R4 | 1 |
+
+**Resultado.** Ocho I tienen recibo (tres ceros confirmados) y cinco no. Los ocho recibos reúnen 156 pares y 155 IDs de citantes; 44 pares (44 IDs) coinciden con citantes históricos de R1/R2. Son 112 pares y 111 IDs sin coincidencia histórica por ID, **no** 111 nuevas inclusiones. Ninguno de esos 156 pares tiene como citante otro de los 13 I de esta cohorte. La novena respuesta HTTP 200, de Gu et al., corresponde a un comparador contextual y no subsana un faltante. El corte histórico de citas y las decisiones se conservan. Falta completar selección general, cotejo saliente y la ronda E-05; las cinco consultas faltantes de esta cohorte no representan por sí solas todo el trabajo pendiente.
+
+**Reproducción.** Ejecuté dos veces la función de abajo con los mismos archivos obtenidos del repositorio y obtuve el mismo JSON. Tres controles de una copia en memoria (omitir un recibo, marcar continuación en una página agotada, duplicar una fila) fueron rechazados. No ejecuté consultas ni escribí resultados sobre los recibos. Para reproducir en Node.js, desde la raíz de la revisión indicada, guarda el bloque como `/tmp/verificar-citas-cohorte.mjs` y ejecuta `node /tmp/verificar-citas-cohorte.mjs`. Si usas la rama posterior, los insumos no cambian al incorporar esta adenda.
+
+```js
+import {readFileSync} from "node:fs";
+const root="registro-investigacion/replicacion/fase-1-roles/";
+const read=path=>readFileSync(path,"utf8");
+function verify(csv,r1,r2,receipts){
+ const ids=csv.trimEnd().split("\n").filter(l=>/^2026-12-20,[^,]*,W\d+,P,(?:"(?:[^"]|"")*"|[^,]*),I,/.test(l)).map(l=>l.split(",")[2]);
+ if(ids.length!==13||new Set(ids).size!==13)throw Error("cohorte");
+ const historical=r1.trimEnd().split("\n").slice(1).map(l=>l.split(",").slice(0,2));
+ historical.push(...r2.trimEnd().split("\n").map(l=>{let x=JSON.parse(l);return [x.seed_id,x.citing_work.openalex_id]}));
+ if(historical.length!==634||new Set(historical.map(z=>z.join(":"))).size!==634||new Set(historical.map(z=>z[0])).size!==6||ids.some(id=>historical.some(z=>z[0]===id)))throw Error("R1/R2");
+ const pairs=[],pools=new Set(historical.map(z=>z[1])),coverage=new Map();
+ for(const x of receipts){
+  if(coverage.has(x.seed_id)||x.http_status!==200||x.error!==null||x.page!==1||x.has_more!==false||x.filter!==`cites:${x.seed_id},to_publication_date:2026-12-12`||x.returned_rows!==x.results.length||x.declared_total!==x.results.length)throw Error("recibo "+x.seed_id);
+  coverage.set(x.seed_id,x.results.length);
+  if(ids.includes(x.seed_id))for(const v of x.results)pairs.push([x.seed_id,v.citing_openalex_id]);
+ }
+ if(coverage.size!==9||coverage.get("W2998269553")!==0||ids.includes("W2998269553")||pairs.some(z=>!/^W\d+$/.test(z[1]))||new Set(pairs.map(z=>z.join(":"))).size!==pairs.length)throw Error("pares");
+ const missing=ids.filter(id=>!coverage.has(id)), hits=pairs.filter(z=>pools.has(z[1]));
+ return {coverage:ids.map(id=>[id,coverage.get(id)??null,historical.filter(z=>z[1]===id).length]),missing,pairs:pairs.length,unique:new Set(pairs.map(z=>z[1])).size,overlapHistoricalPairs:hits.length,overlapHistoricalIDs:new Set(hits.map(z=>z[1])).size,inCohortPairs:pairs.filter(z=>ids.includes(z[1])).length};
+}
+const seeds=[["r3","W7138911676"],["r3","W4404868183"],["r3","W7241990778"],["r3","W7134900205"],["r4","W4206325157"],["r4","W3161906559"],["r4","W2133727307"],["r4","W3204449497"],["r4","W2998269553"]];
+const files=[
+  read("registro-investigacion/piloto.csv"),
+  read(root+"citas-entrantes-r1-20261218/pares-semilla-citante.csv"),
+  read(root+"citas-entrantes-r2-20261218/citing_pairs.jsonl"),
+  seeds.map(([r,id])=>JSON.parse(read(root+"citas-entrantes-"+r+"-20261220/datos/"+id+"-p1.json")))
+];
+const result=JSON.stringify(verify(...files));
+if(result!==JSON.stringify(verify(...files)))throw Error("réplica");
+const defects=[r=>r.pop(),r=>r[0].has_more=true,r=>r[1].results.push(r[1].results[0])];
+for(const defect of defects){
+  const copy=JSON.parse(JSON.stringify(files[3]));
+  defect(copy);
+  let rejected=false;
+  try{verify(...files.slice(0,3),copy)}catch{rejected=true}
+  if(!rejected)throw Error("control negativo aceptado");
+}
+console.log(result);
+```
