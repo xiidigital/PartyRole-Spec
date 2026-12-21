@@ -503,9 +503,9 @@ Para cotejar referencias de la semilla DOI, mantener **22 entradas editoriales**
 
 ## Estado reconciliado tras integrar #240 en main · corte b5f3f04
 
-Verifiqué el corte `main` `b5f3f048e0d9d897051d672a03a24b7db1b2d933`. La conciliación reproducible [`verificar_conciliacion_r4_main.py`](verificar_conciliacion_r4_main.py) lee la cola R4 fijada, las apariciones R4 y `piloto.csv` de este corte; su salida [`cola-r4-resuelta-main-20261221.csv`](cola-r4-resuelta-main-20261221.csv) conserva un renglón por ID y los localizadores originales, y el JSON registra hashes y balances. No cambia recibos ni E-05. La cola cotejada tiene **86 IDs y 87 apariciones**; el cribado aditivo queda en **20 P, 43 D y 23 E1**. P/D/E1 son estados de cribado por título/resumen, no inclusión.
+Verifiqué el corte `main` `b5f3f048e0d9d897051d672a03a24b7db1b2d933`. La conciliación reproducible [`verificar_conciliacion_r4_main.py`](verificar_conciliacion_r4_main.py) lee la cola aditiva completa, las apariciones R4, el subconjunto cotejado de la rama y `piloto.csv`; su salida [`cola-r4-resuelta-main-20261221.csv`](cola-r4-resuelta-main-20261221.csv) conserva un renglón por ID y los localizadores originales, y el JSON registra hashes y balances. No cambia recibos ni E-05. La cola completa tiene **110 IDs y 111 apariciones**; el cribado aditivo queda en **40 P, 47 D y 23 E1**. El archivo `cola-r4-cotejada` de la rama es un subconjunto trazado de 86 IDs, no el denominador completo. P/D/E1 son estados de cribado por título/resumen, no inclusión.
 
-Diez I ya registradas en `main` son reutilizables para este cruce porque cada fila del instrumento contiene manifestación y pasaje exacto. No añado decisiones: cinco proceden de P aditivo y cinco de D aditivo. W4417469616 conserva A por versión; la ficha editorial no sustituye la comprobación del pasaje en el capítulo. Quedan **15 P** sin decisión de texto en el instrumento (manifestación exacta, lectura y pasaje localizable), **37 D** sin resolver (lectura suficiente para decidir pertinencia o documentar por qué persiste la duda) y **23 E1** como exclusiones de etapa 1 basadas en título/resumen. E1 no son inclusiones; el motivo de etapa 1 permanece en el paquete R4. La A requiere cotejo del capítulo editorial pp. 348–365.
+Diez I ya registradas en `main` son reutilizables para este cruce porque cada fila del instrumento contiene manifestación y pasaje exacto. No añado decisiones: cinco proceden de P aditivo y cinco de D aditivo. W4417469616 conserva A por versión; la ficha editorial no sustituye la comprobación del pasaje en el capítulo. Quedan **35 P** sin decisión de texto en el instrumento (manifestación exacta, lectura y pasaje localizable), **41 D** sin resolver (lectura suficiente para decidir pertinencia o documentar por qué persiste la duda) y **23 E1** como exclusiones de etapa 1 basadas en título/resumen. E1 no son inclusiones; el motivo de etapa 1 permanece en el paquete R4. La A requiere cotejo del capítulo editorial pp. 348–365.
 
 | ID OpenAlex | Pasaje reutilizable ya registrado en `main` |
 |---|---|
@@ -522,10 +522,10 @@ Diez I ya registradas en `main` son reutilizables para este cruce porque cada fi
 
 ```mermaid
 flowchart LR
-  Q[86 IDs / 87 aristas R4] --> S[20 P · 43 D · 23 E1 aditivos]
+  Q[110 IDs / 111 aristas R4] --> S[40 P · 47 D · 23 E1 aditivos]
   S --> I[10 I ya verificadas en main; no se añaden]
-  S --> P[15 P requieren lectura y pasaje]
-  S --> D[37 D requieren resolver duda]
+  S --> P[35 P requieren lectura y pasaje]
+  S --> D[41 D requieren resolver duda]
   S --> E[23 E1 conservan motivo de etapa 1]
   S --> A[1 A por versión: W4417469616]
 ```
