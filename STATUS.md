@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-19
+Fecha de actualización: 2026-12-21
 
 ## Estado general
 
@@ -118,3 +118,6 @@ La [revisión preintegración de #222](registro-investigacion/replicacion/fase-1
 **Cotejo titular R5 · 2026-12-21.** En #222, revisé offline los 373 IDs que estaban agrupados como pendientes de resumen/texto. La [matriz por obra](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/evaluacion-titular-integral-r5.csv) registra 16 coincidencias de identidad contra archivos versionados, 66 propuestas E1 por objeto titular inequívocamente ajeno, una E1 reutilizada de R4, 29 pases con mecanismo potencial y 277 ambigüedades conservadas. No cambió la selección oficial, E-05 ni ninguna etiqueta original; no se consultaron índices ni se leyeron textos nuevos. Faltan resúmenes/textos para las 277 obras ambiguas y para verificar los 29 mecanismos potenciales; la parada de citas global sigue abierta.
 
 **Cruce R5 corregido contra citas entrantes previas · 2026-12-21.** En #222 corregí de forma aditiva el enlace R1–R4: cada ronda ahora usa sus campos explícitos de semilla y citante, y R2 toma `citing_work.openalex_id`; no se cuenta el objeto semilla. Los 790 pares previos cubren 698 IDs citantes. En R5 hay 464 aristas/445 IDs; 70 apariciones/65 IDs tienen citante exacto previo, 57 apariciones/53 IDs comparten DOI (todas también ID exacto) y no hay alias DOI a otro ID ni coincidencias solo por semilla. R4 aporta 29 apariciones/25 IDs con etiquetas históricas por ID P18/D4/E1=3; tres E1 exactas (incluido el caso sin DOI) se documentan con locator, sin cambiar las etiquetas R5. La matriz titular de 373 IDs queda como insumo separado. Reconstrucción doble idéntica y verificadores offline pasan. No cambia selección/E-05 ni se declara una ronda completa; 380 IDs R5 siguen sin citante exacto anterior y el cruce de identidad no decide su elegibilidad. [Paquete y método](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/README.md#cruce-corregido-de-citantes-contra-r1r4--2026-12-21).
+
+
+**Disponibilidad documental local R5 · 2026-12-21.** El inventario offline de #222 examinó los archivos versionados por ID/DOI confirmado y separó los 3 E1 exactos reutilizados de R4 de 380 candidatos únicos (29 P, 8 mecanismos, 277 ambiguos, 66 propuestas E1); no encontró resumen textual ni texto completo identificable. Los 62 IDs D fuera de la matriz titular, en 67 apariciones, se documentan aparte y preservan su etiqueta histórica. La captura concilia 464 apariciones/445 IDs; 397 apariciones están en los 383 candidatos editoriales. La [adenda y el verificador](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/README.md#disponibilidad-de-resúmenes-y-textos-archivados--2026-12-21) dejan el faltante documental y la condición para continuar. No se modificó selección ni E-05; fase 1/ronda de citas siguen abiertas.

@@ -138,3 +138,26 @@ python3 -B "$p/verificar_cruce_r5_corregido.py"
 ```
 
 La reconstrucción se ejecutó dos veces; CSV, inventario y JSON dieron bytes idénticos. El verificador es de solo lectura y detecta omisión, duplicidad y alteración de clase; incluye un negativo donde el candidato solo coincide con una semilla, prueba el esquema R2, verifica las 464 aristas y los tres casos R4, sin DOI para W7130622159. También pasan `verificar_r5.py` y `verificar_titular_integral_r5.py`. Las entradas `cribado-r5.csv`, `disposicion-editorial-r5.csv` y `evaluacion-titular-integral-r5.csv` conservan sus SHA-256 originales.
+
+
+## Disponibilidad de resúmenes y textos archivados · 2026-12-21
+
+Inventarié en modo offline los recibos y decisiones R5, el enriquecimiento R4, exportaciones de metadatos versionadas y referencias locales. El [inventario por ID](inventario-evidencia-textual-r5.csv) mantiene la identidad OpenAlex como clave y usa DOI normalizado como corroboración; una coincidencia DOI no fusiona versiones. Cada fila enlaza sus apariciones R5 reales por semilla/página/ordinal, antecedentes R1–R4, metadatos exactos y el dato concreto que falta.
+
+El denominador editorial es de **383 IDs**. Tres obras son exactas y reutilizables desde R4 (W7130622159, W7138059259, W7155166244; las tres tienen E1 titular histórico, W7130622159 sin DOI). Una vez separadas quedan **380 IDs únicas**: 29 `P_TITULAR_A_RESUMEN`, 8 `MECANISMO_TECNICO_POTENCIAL`, 277 ambiguas y 66 propuestas E1. El cribado R5 de origen contiene además 464 apariciones/445 IDs: **62 IDs en 67 apariciones están etiquetados D titular y fuera de la matriz editorial de 383**. [D-fuera-universo-editorial-r5.csv](D-fuera-universo-editorial-r5.csv) conserva sus IDs, razones originales y localizadores; no los suma al saldo ni vuelve a evaluar títulos. Así, 397 apariciones dentro de los 383 candidatos más 67 D externos reconcilian las 464 apariciones.
+
+En los archivos locales no se identificó por ID un resumen textual para ninguno de los 383 IDs ni texto completo candidato. Los recibos R5 guardan metadatos, no resúmenes. Los lotes de enriquecimiento R4 registran disponibilidad, número de palabras y hash de 110 resúmenes, pero no el contenido; ninguno de sus IDs coincide con estos candidatos. Ocho registros primarios locales son solo metadatos; una mención bibliográfica (W2252710622, `SRC-0007_gufo.ttl`) tampoco proporciona texto. Las 16 coincidencias del cruce de cobertura/identidad no son resúmenes. Por tanto, este corte no permite confirmar mecanismo ni tomar decisiones de inclusión: conserva propuestas, etiquetas históricas y límites.
+
+El siguiente avance editorial requiere incorporar un resumen textual identificable por versión para los 29 P y los 8 mecanismos potenciales; cuando no baste para distinguir mecanismo formal de mención contextual, se necesita texto de esa edición con página/sección. Los 277 ambiguos requieren al menos resumen; los 66 E1 propuestas requieren adjudicación conforme a E-05 y la selección oficial, con evidencia textual si el resumen contradice el título. Aparte, una ronda de citas entrantes completa sigue condicionada a sus recibos/cribados faltantes; este inventario offline no satisface la parada E-05 ni acredita saturación.
+
+La captura tiene 464 apariciones: 13 semillas se agotaron en una página y 2 en dos (17 páginas). La reproducción del inventario no hace llamadas de red:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221
+python3 -B "$p/inventariar_evidencia_textual_r5.py"
+python3 -B "$p/verificar_evidencia_textual_r5.py"
+```
+
+El generador se ejecutó dos veces y los tres productos fueron byte por byte idénticos. El verificador read-only comprueba los 383 IDs/397 locators editoriales, 62 IDs D/67 locators externos, 464 apariciones/445 IDs de captura, los tres exactos previos, denominadores, etiquetas, locators contra los recibos y hashes de insumos. Los negativos detectan omisión, duplicación y evidencia textual alterada.
+
+**Discrepancia heredada R2:** el `SHA256SUMS` histórico nombra para su README `f2854bb9cba8a6874e2471288d6b3c6b202f2bc77f0ae7a05611bc310d0a1601`, mientras el README archivado en este checkout calcula `b80f38843a99415d04b9cff4982689cd3d681b4dc5e818ba8fbba11f440b8f93`. No afecta las comprobaciones de identidad/texto de este bloque; queda reportada sin cambiar ese manifiesto.

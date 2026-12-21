@@ -145,3 +145,8 @@ La [adenda titular integral](citas-entrantes-r5-20261221/README.md#revisión-tit
 ## Cruce corregido R5 contra R1–R4 · 2026-12-21
 
 Se añadió un cruce reproducible que corrige la inferencia de campo ID de la versión histórica sin sustituir sus archivos: R1 usa `seed_openalex_id`/`citing_openalex_id`, R2 `seed_id`/`citing_work.openalex_id` y R3/R4 el par del recibo de página. Resultado: 790 aristas previas/698 IDs; 464 aristas R5/445 IDs; 70/65 con match exacto por ID; 57/53 DOI coincidentes, todas con el mismo ID; cero alias DOI a otro ID y cero match solo por semilla. R4 directo: 29 apariciones/25 IDs (etiqueta histórica por ID P=18, D=4, E1=3). La matriz titular de 373 IDs y la disposición editorial de 383 quedan como campos separados, no se integran con etiquetas históricas. [Método, resultados y límites](citas-entrantes-r5-20261221/README.md#cruce-corregido-de-citantes-contra-r1r4--2026-12-21).
+
+
+## Disponibilidad documental local de R5 · 2026-12-21
+
+El [inventario reproducible de evidencia textual](citas-entrantes-r5-20261221/README.md#disponibilidad-de-resúmenes-y-textos-archivados--2026-12-21) coteja los 383 IDs de la matriz editorial contra resúmenes, textos y metadatos versionados: 3 E1 exactos reutilizados de R4 y 380 únicos pendientes (29 P, 8 mecanismos, 277 ambiguos, 66 propuestas E1). No se encontró resumen textual ni texto completo local identificable para esos IDs. Los 62 IDs D titulares externos a la matriz (67 apariciones) quedan listados aparte para reconciliar captura, no sumados al saldo. Este inventario offline no decide elegibilidad, no cambia selección/E-05 y no cierra la ronda.
