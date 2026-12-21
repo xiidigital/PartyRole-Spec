@@ -1,6 +1,6 @@
 # Cotejo de resúmenes públicos · 18 IDs R5
 
-**Fecha de cotejo:** 21-12-2026, Ciudad de México.  
+**Fecha de cotejo:** 21-12-2026, Ciudad de México.
 **Alcance cerrado:** los 18 IDs enumerados en la autorización de #222; no se incorporó otro caso. Se revisaron solo resúmenes HTML de páginas primarias accesibles (Springer y JDIM), y se registraron sin rodeos los accesos sin resumen. No se descargó ni abrió ningún PDF, y no se consultó OpenAlex, Scopus ni índices de citas.
 
 La matriz resumenes-18.csv mantiene el título, DOI, autor inicial, año y procedencia de R5; enlaza la URL o el locator directo intentado; conserva el resultado del acceso; y separa la comprobación editorial, la paráfrasis del resumen, la pertinencia técnica y el límite interpretativo. Para las obras sin resumen accesible, la clasificación es sin_acceso: no se asignó pertinencia ni exclusión a partir del título.
