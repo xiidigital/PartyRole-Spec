@@ -228,3 +228,20 @@ for(const defect of defects){
 }
 console.log(result);
 ```
+
+## Registro aditivo de seis expedientes R4
+
+20-12-2026, Ciudad de México. Apliqué las [razones de segunda etapa de #222](https://github.com/xiidigital/PartyRole-Spec/blob/13f64331ee7a175826d56d1c96aa3e0cd6133464/registro-investigacion/replicacion/fase-1-roles/conciliacion-dudosos-r4-20261220.md) al [instrumento de esta rama](https://github.com/xiidigital/PartyRole-Spec/commit/50e65b0d8f34062376859e2d8905cf8bf2c6b692). Los seis IDs y DOI coincidieron entre el cribado histórico R4 y la relectura aditiva; no constaban en `piloto.csv` de main, #222 o #240 antes de escribir. Cotejé los 634 pares R1/R2 y la lista de semillas R3/R4: no consta recibo entrante para estas seis obras. Todas sí constan como **citantes** de W3161906559 (Guizzardi et al. 2021) en R4. Ese vínculo se mantiene como arista indexada; no cuento una búsqueda para la obra citante ni infiero que su bibliografía fue revisada por haberse recuperado el par.
+
+| ID | DOI normalizado | R4: posición en p1 de W3161906559 | Decisión de etapa 2 |
+| --- | --- | ---: | --- |
+| W4387492937 | `10.1016/j.is.2023.102293` | 10 | I de contraste en el borrador |
+| W4400020954 | `10.1016/j.datak.2024.102325` | 2 | I de contraste en el borrador |
+| W4385073874 | `10.1007/s10270-023-01115-3` | 5 | I de contraste en el borrador |
+| W4311858218 | `10.3389/fcomp.2022.1020168` | 53 | I de contraste en el borrador |
+| W4405376743 | `10.3233/faia241289` | 26 | I de contraste en el borrador |
+| W4417469616 | `10.1007/978-3-032-28117-3_20` | 6 | A: cotejo del capítulo publicado pendiente |
+
+Las cinco I tienen texto publicado y un pasaje que permite extraer un mecanismo técnico acotado. Para Hooshyar mantengo el contraste provisional basado en la prepublicación y no extiendo su pasaje al capítulo editorial sin cotejo; no sumo una segunda obra por el DOI de arXiv. Las ocho fuentes de control de esa tanda no se transforman en I por esta operación.
+
+El subgrupo original de 15 y su verificador se refieren **solo** a la revisión fijada en la sección anterior: se deben reproducir allí, no usar su salida como recuento de toda la rama posterior. Considerando ambos subgrupos sin duplicarlos, ahora hay **18 I de contraste en #240; ocho con recibo guardado y diez sin recibo**, además de las dos reservas A (E-CARGO y Hooshyar) de estos subgrupos. No son cifras del corpus final ni de main. Conservo histórico R4, no consulté proveedores y la parada E-05 no se ha demostrado.
