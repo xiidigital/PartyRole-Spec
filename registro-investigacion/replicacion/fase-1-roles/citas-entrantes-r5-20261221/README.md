@@ -59,3 +59,21 @@ Las capturas contienen solo ID, DOI, título, año y autorías; la clave y el cu
 ## Disposición editorial por obra citante
 
 `disposicion-editorial-r5.csv` deduplica las 397 apariciones P provisionales a **383 IDs** conservando todas las semillas y locators. Distingue ocho prioridades de contraste técnico entre los IDs nuevos por el mecanismo explícito de su título, variantes de DOI por cotejar sin fusión y casos cuyo título no permite decidir y requieren resumen/texto. No formaliza exclusiones ni inclusiones. Los títulos de roles sociales/socioculturales sin mecanismo formal transferible permanecen fuera de cualquier propuesta de inclusión; cuando el título no lo permite, se exige texto antes de disponer. No se realizaron nuevas consultas.
+
+## Cotejo dirigido de diez IDs · bloque siguiente
+
+`cotejo-prioridades-r5.csv` registra los ocho títulos priorizados y las dos coincidencias de DOI. Solo reutilicé material local y páginas primarias exactas ya identificables; no hice búsquedas de índices ni abrí rutas alternativas tras respuestas bloqueadas. Springer confirmó en sus páginas primarias metadatos y descripción de W1835068889, W3011860000 y W4406052262, pero los enlaces PDF entregaron HTML y no se pudo leer el texto. IEEE devolvió 202 para W2110775909 y W7155166244. W115226266 y W2066516484 no dieron ficha legible; W2181673868 carece de DOI/enlace local. No se acreditan páginas/secciones del cuerpo donde no hubo texto.
+
+W3011860000 ofrece un **contraste de software**: la página Springer describe acceso y permisos asociados a roles/objetos, pero no acredita que esas posiciones correspondan a parties reales, autoridad jurídica o ejercicio. W4406052262 plantea una **candidata de contraste** sobre identidad relacional de organizaciones, sin pasaje que resuelva membresía o asignación de roles. W2008588182 conserva el dictamen de título ya fijado en la matriz E-05 (fila DOI en `cruce-filas-validas-22.csv`); el mecanismo exacto sigue pendiente de texto. Los otros cinco casos de prioridad no permiten acreditar mecanismo por texto.
+
+Las coincidencias de R4/R5 para **W7138059259** (DOI `10.1177/15705838261421489`, Nardi, 2026) y **W7155166244** (DOI `10.1109/access.2026.3683445`, Bilal, 2026) concuerdan en DOI, título, autor y año en los dos recibos. Reutilizo la exclusión histórica de etapa 1 por el tema explícito en el título; cada relación R5 permanece como procedencia adicional, sin fusionar los archivos. No son obras nuevas ni candidatas para otra ronda.
+
+**Resultado de elegibilidad:** este lote no aporta una elegibilidad nueva confirmada por texto completo. W3011860000 y W4406052262 pueden discutirse como comparadores solo si se obtiene y coteja su texto; ninguna de las dos propuestas es inclusión oficial. El resto queda como contraste de alcance, ambiguo o pendiente de texto según la fila.
+
+Verificación específica:
+
+```sh
+python3 -B "$p/verificar_cotejo_prioridades_r5.py"
+```
+
+El verificador exige exactamente los diez IDs, una fila por ID, locator/procedencia no vacíos y estado permitido; negativos temporales de omisión, duplicación y cambio de disposición deben fallar.
