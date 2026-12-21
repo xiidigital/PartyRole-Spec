@@ -254,3 +254,18 @@ No convertí una prueba conceptual en ejecución. En este intento, el acceso exa
 | W7120487231 | **Control de inferencia de dominio.** | [Tesis UFPE](https://repositorio.ufpe.br/bitstream/123456789/50033/1/TESE%20Tim%C3%B3teo%20Gomes%20da%20Silva.pdf#page=196), Quadro 19, p. 139 y Quadro 31, pp. 176–177. La clase Stakeholder impone que exista un requisito definido; eso no proporciona un identificador de requisito, un acto observado ni un mandato. Distingo roles de persona frente a organización y dejo la identificación local de fabricante en el modelo Onto4Elev, sin generalizarla. |
 
 **Cierre de esta tanda de lectura:** 14 de 14 con dictamen de trabajo (6 propuestas centrales y 8 controles), no 14 inclusiones. Entre las seis, una mantiene reserva de edición. Los cuatro A de la cola siguen abiertos y el histórico R4 no cambia. La siguiente integración debe registrar las decisiones definitivas en el instrumento por ID y sus órdenes de cita, sin duplicar los recibos recuperados. No se ejecutaron los controles conceptuales ni se declaró cerrada la fase.
+
+## Conciliación reproducible de los 47 D frente a dictámenes existentes · 2026-12-22
+
+El corte previo contra el instrumento de `main` contaba 41 D sin decisión formal reutilizable; eso no equivalía a 41 expedientes sin dictamen. Esta [matriz por ID, DOI y procedencia](evaluacion-disposiciones-r4-d-20261222.csv) conserva las etiquetas de origen y conecta cada fila con su rastro individual en este documento. La genera [reconciliar_d_r4.py](reconciliar_d_r4.py), que valida la cola fijada y sus negativos.
+
+| Estado conciliado | Filas | Alcance |
+| --- | ---: | --- |
+| I formal reutilizable de `main` | 5 | Ya integradas en `piloto.csv`; no se añaden de nuevo. |
+| Dictamen aditivo documentado | 36 | Evidencia textual/contextual ya registrada; propuestas y controles, no inclusiones oficiales. |
+| Pendiente real | 6 | Falta de versión, texto o cuerpo suficiente para dictaminar. |
+| **Total** | **47** | 47 IDs únicos; disjuntos de las 35 P pendientes. |
+
+Pendientes reales: W4417469616 requiere cotejar el capítulo editorial Springer, pp. 348–365; W4401395332, texto completo IADIS; W7111630975, el texto portugués de autor único; W7125630934, el PDF de la pieza r3311; W7163814251, el capítulo pp. 296–311; W15871500, el cuerpo de la edición exacta, pues el expediente solo tiene resumen y bibliografía. Los cinco primeros tienen una brecha de acceso o cotejo identificada; el último carece de lectura del cuerpo. No se tratan como exclusiones.
+
+El recuento **41** del cruce anterior permanece como cifra histórica de D que entonces no tenían I formal en `main`: 36 cuentan ahora con disposición de etapa 2 ya documentada y 5 siguen realmente pendientes. Junto con las cinco I preexistentes, la partición de 47 queda 5 + 36 + 6, ya que W4417469616 era A formal en `main` y permanece en pendiente por versión. No cambié el R4, `piloto.csv`, las etiquetas ni la selección oficial. Este corte no crea dictámenes nuevos: reconcilia disposiciones ya registradas. Los dos negativos (omisión y duplicación) fallan como se espera; no se han hecho búsquedas nuevas.

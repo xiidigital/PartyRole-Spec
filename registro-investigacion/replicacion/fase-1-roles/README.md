@@ -107,3 +107,7 @@ La [ronda R4](citas-entrantes-r4-20261220/README.md) consultó los cinco IDs una
 ## Adjudicación de la cola de #131 · 2026-12-20
 
 La [adjudicación de 15 IDs](adjudicacion-cohorte-15-20261220/README.md) aplica el instrumento vigente y conserva E-08 como propuesta pendiente. Nueve IDs quedan `I` en `piloto.csv` con pasajes y límites; uno permanece como comparador contextual; cinco siguen pendientes por versión o falta de texto completo. La ronda R3 de las cuatro inclusiones textuales no produjo nuevas obras elegibles. En R4, la etapa aditiva deja 40 obras a texto completo y 47 dudosas; la selección sigue abierta. No se cierra fase 1.
+
+### Conciliación de los 47 D de R4 · 2026-12-22
+
+El expediente por ID/DOI/procedencia está en [`evaluacion-disposiciones-r4-d-20261222.csv`](evaluacion-disposiciones-r4-d-20261222.csv); el resumen reproducible, en el JSON adyacente. Ejecutar `python3 -B registro-investigacion/replicacion/fase-1-roles/reconciliar_d_r4.py` desde la raíz del repositorio. Reproduce 47 IDs únicos: 5 I formales ya reutilizables, 36 disposiciones preexistentes con evidencia versionada y 6 pendientes reales. Los negativos de omisión y duplicación se comprueban en memoria. No cambia las etiquetas R4 ni añade inclusiones formales.

@@ -537,3 +537,19 @@ El balance de citas tampoco acredita cierre: R4 conserva cinco semillas y 154 ap
 Crucé los 35 P pendientes del inventario con las tres tandas de cotejo ya presentes y el material bibliográfico local. La [evaluación por obra](evaluacion-textual-r4-p-pendientes-20261221.csv) conserva DOI/ID, arista R4, nivel previo de evidencia, versión/pasaje cuando existe, mecanismo, dictamen y límite/faltante. El [generador/verificador](dictaminar_p_r4_disponibles.py) fija los hashes del inventario y de los recibos de cribado, y detecta omisión y duplicación.
 
 Hay **11** con texto o artefacto de alcance identificable: **9 controles/comparaciones y 2 contextuales**. Sus mecanismos ayudan a separar rol, contexto, calificación, activación, delegación y ejercicio, pero las lecturas de control/contexto no justifican añadirlas al núcleo. No propongo una I adicional. Los **24** restantes no tienen texto completo ni pasaje verificable en los artefactos revisados; el CSV da para cada uno ID, DOI si consta, título, arista de origen y nivel de título/resumen. Permanecen P: la falta de texto no es E1. No se requiere una consulta nueva; falta conseguir/cotejar la manifestación exacta y registrar pasaje para decidir etapa 2.
+
+## Conciliación de los 47 D aditivos de R4 · 2026-12-22
+
+La cifra **41 D sin decisión** del primer cruce era el saldo contra el instrumento de `main`, no la cola que aún carecía de evidencia. La matriz reproducible [`evaluacion-disposiciones-r4-d-20261222.csv`](evaluacion-disposiciones-r4-d-20261222.csv), producida por [`reconciliar_d_r4.py`](reconciliar_d_r4.py), une los 47 IDs y sus localizadores con los dictámenes ya registrados en `conciliacion-dudosos-r4-20261220.md`. El recuento es: **5** I formales reutilizables de `main` (sin altas nuevas), **36** disposiciones aditivas sustentadas por el expediente existente y **6** pendientes reales. La etiqueta R4 `D` y `piloto.csv` no cambian; las 36 son propuestas de segunda lectura, no nuevas inclusiones oficiales.
+
+Los seis pendientes son W4417469616 (cotejo de la edición Springer, pp. 348–365), W4401395332 (texto completo IADIS para preservar etiquetas heredadas en instancias), W7111630975 (texto portugués de autor único), W7125630934 (PDF de la pieza r3311), W7163814251 (capítulo, pp. 296–311) y W15871500 (cuerpo de la edición exacta; el resumen no basta). Para los cinco primeros falta el texto o la manifestación indicada; W15871500 tiene solo resumen/bibliografía y no admite dictamen del cuerpo.
+
+```mermaid
+flowchart LR
+  D[47 filas D aditivas] --> I[5 I ya formalizadas en main]
+  D --> R[36 disposiciones preexistentes con evidencia ya registrada]
+  D --> P[6 pendientes reales]
+  R -. sin cambio .-> H[etiquetas históricas y selección formal]
+```
+
+El verificador concilia los 47 IDs contra la cola fijada, comprueba disjunción exacta con las 35 P, valida las cinco I de `main`, y ejecuta controles negativos de omisión y duplicación en memoria. No lee ni altera fuentes externas; las referencias por ID apuntan a las entradas individualizadas del expediente. Resultado: 47/47, 47 IDs únicos, 36/5/6 por grupo, 0 cambios históricos y 0 inclusiones añadidas. La cifra 41 se conserva como el saldo histórico del cruce previo, no como pendientes actuales.
