@@ -91,3 +91,19 @@ flowchart LR
   CR --> D
   D --> E["Cotejar fuentes primarias; sin inclusión automática"]
 ```
+
+## Citas entrantes de cuatro candidatas con P de texto · 2026-12-20
+
+El [paquete de la tanda R3](citas-entrantes-r3-20261220/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y al [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240), consultó una vez cada una de las cuatro candidatas con P de etapa 2 registradas para contraste. OpenAlex devolvió HTTP 200 en las cuatro: tres ceros reales y dos pares citantes para Weigand; la respuesta de esta última consulta quedó agotada en una sola página. De los dos títulos, uno fue E1 de etapa 1 y el otro, tras revisión dirigida del texto completo, E1 por tratar evaluación de políticas organizacionales para chatbots sin mecanismo Party–Role. El lote aporta cero nuevas obras elegibles y no demuestra saturación global; faltan decisiones de la cohorte completa y las rondas correspondientes a cualquier nueva obra elegible.
+
+## Cinco candidatas adicionales de R1/B1 · 2026-12-20
+
+La [revisión aditiva](evaluacion-r1-b1-candidatas-20261220/README.md) contrastó con sus pasajes fijados cinco obras de R1/R2: cuatro P históricos y una prioridad B1. El instrumento histórico conserva cinco P de etapa 2 y diez pares; W3161906559 obtuvo una P nueva de etapa 1 a partir del resumen editorial, manteniendo intacto el estado B1 original. La [adjudicación posterior](adjudicacion-cohorte-15-20261220/README.md) registra cuatro como I en el instrumento y deja W2998269553 como comparador contextual, sin inclusión directa. La ronda de citas está en el paquete R4; sus P por título aún esperan revisión de texto.
+
+## Citas entrantes de cinco candidatas R1/B1 · 2026-12-20
+
+La [ronda R4](citas-entrantes-r4-20261220/README.md) consultó los cinco IDs una vez cada uno con el filtro `cites` y corte E-05. Las cinco respuestas fueron HTTP 200: 154 apariciones, 153 IDs en la tanda y una aparición duplicada entre semillas; 20 aristas corresponden a IDs ya registrados y se preservan sin volver a contar las obras. El cribado original de título/metadatos dejó 111 P para la siguiente revisión, 23 E1 y 20 duplicados. La relectura aditiva por título/resumen conserva intacto ese histórico y clasifica las 110 obras únicas como 40 P a texto completo, 47 D sin exclusión definitiva y 23 E1; los recibos y verificador están en el paquete R4. Ninguna P es inclusión formal. Los textos completos y los dudosos siguen abiertos; esta tanda no demuestra saturación ni termina la selección de fase 1.
+
+## Adjudicación de la cola de #131 · 2026-12-20
+
+La [adjudicación de 15 IDs](adjudicacion-cohorte-15-20261220/README.md) aplica el instrumento vigente y conserva E-08 como propuesta pendiente. Nueve IDs quedan `I` en `piloto.csv` con pasajes y límites; uno permanece como comparador contextual; cinco siguen pendientes por versión o falta de texto completo. La ronda R3 de las cuatro inclusiones textuales no produjo nuevas obras elegibles. En R4, la etapa aditiva deja 40 obras a texto completo y 47 dudosas; la selección sigue abierta. No se cierra fase 1.
