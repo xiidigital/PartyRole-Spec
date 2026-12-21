@@ -106,3 +106,35 @@ p=registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221
 ```
 
 El verificador es de solo lectura y comprueba 373 IDs únicos, los cuatro balances, 16 cruces archivados con rutas existentes y la huella de la matriz previa `disposicion-editorial-r5.csv`. Sus controles en memoria detectan omisión, duplicidad y cambio de decisión sin escribir evidencia. Se regeneró la matriz dos veces en este corte y se compararon sus bytes/hash; los originales permanecieron iguales.
+
+## Cruce corregido de citantes contra R1–R4 · 2026-12-21
+
+La lectura amplia que produjo `cruce-r5-r1-r4.csv` no distinguía el papel de cada campo: elegía el primer encabezado que contuviera `id` y trataba el objeto `seed` de R2 como citante. Ese CSV, sus huellas y las fuentes originales se conservan sin cambios como historial; sus conteos de coincidencia por ID no deben usarse como resultado corregido. El cruce aditivo `cruce-r5-r1-r4-corregido.csv` sustituye esa inferencia únicamente para este cotejo, no las etiquetas originales.
+
+El método usa solo fuentes canónicas de pares dirigidos con esquemas fijados: R1 `seed_openalex_id → citing_openalex_id`; R2 `seed_id → citing_work.openalex_id`; R3/R4, `seed_id → results[].citing_openalex_id` en los recibos por página. La semilla nunca se selecciona como citante. El [inventario de esquemas](inventario-esquemas-r1-r4.csv) separa estos archivos de agregados por obra, manifiestos de semillas y cribados derivados; esos últimos no se vuelven a sumar como aristas. No hubo un esquema canónico ilegible en las cuatro rondas. Los archivos agregados que no contienen un par dirigido se registran como tales, no se reinterpretan como aristas. DOI normalizado es corroboración/alias aparte; un DOI común no fusiona IDs ni prueba por sí solo identidad editorial.
+
+| Medida del cruce | Resultado |
+|---|---:|
+| Aristas canónicas R1–R4 | 790 (R1 167, R2 467, R3 2, R4 154) |
+| IDs citantes distintos R1–R4 | 698 |
+| Apariciones R5 / IDs citantes distintos | 464 / 445 |
+| ID citante exacto previo en R5 | 70 apariciones / 65 IDs |
+| Coincidencia DOI previo | 57 apariciones / 53 IDs; todas coinciden también por el mismo ID citante |
+| Alias DOI a un ID citante diferente | 0 |
+| Coincidencia solo con ID de semilla | 0 en R5; el control sintético verifica que no cuenta como cita previa |
+| Sin match por ID citante ni DOI | 394 apariciones |
+| Correspondencia directa R4 | 29 apariciones / 25 IDs |
+
+Entre esos 25 IDs de R4, la etiqueta histórica por obra es P=18, D=4 y E1=3. En apariciones R5 que vuelven a tocar R4 hay P=21, D=5 y E1=3, porque algunas procedencias se repiten. Los tres E1 exactos son W7155166244, W7138059259 y W7130622159; el tercero no tiene DOI. Sus locators R4 y decisión histórica quedan en la matriz nueva. En R5 permanecen las etiquetas P originales: este cruce no reescribe clasificación. Las 67 apariciones D de R5 siguen siendo coincidencias exactas por ID; el total correcto sube a 70 al incluir los tres P históricos E1, no por una ampliación de alcance.
+
+La [matriz titular de 373 IDs](evaluacion-titular-integral-r5.csv) se adjunta como campo separado: 387 apariciones por repetición de procedencia corresponden a 373 IDs. La disposición editorial de 383 IDs aparece en 397 aristas. Ninguna se fusiona con la decisión histórica R5 ni con el match de identidad. La comparación reduce trabajo de deduplicación: 65 IDs de R5 ya tienen al menos un antecedente exacto por ID y tres coincidencias E1 de R4 pueden reutilizarse con sus locators. Quedan 380 IDs R5 sin citante-ID exacto previo; el cruce no decide su elegibilidad. Dentro del bloque titular de 373, 66 son propuestas E1 aún no oficiales, una E1 es reutilizada, 29 requieren resumen por posible mecanismo y 277 siguen ambiguas. Las propuestas P/ambiguas precisan evidencia de resumen o texto; las propuestas E1 requieren la adjudicación prevista por E-05. No se declara saturación ni cierre de la ronda de citas.
+
+Reproducción desde la raíz:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221
+python3 -B "$p/reconstruir_cruce_r5_corregido.py"
+python3 -B "$p/verificar_cruce_r5_corregido.py"
+```
+
+La reconstrucción se ejecutó dos veces; CSV, inventario y JSON dieron bytes idénticos. El verificador es de solo lectura y detecta omisión, duplicidad y alteración de clase; incluye un negativo donde el candidato solo coincide con una semilla, prueba el esquema R2, verifica las 464 aristas y los tres casos R4, sin DOI para W7130622159. También pasan `verificar_r5.py` y `verificar_titular_integral_r5.py`. Las entradas `cribado-r5.csv`, `disposicion-editorial-r5.csv` y `evaluacion-titular-integral-r5.csv` conservan sus SHA-256 originales.

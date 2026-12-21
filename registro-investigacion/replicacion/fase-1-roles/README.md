@@ -141,3 +141,7 @@ Se verificó el cambio de ocho líneas de `a9cdf333`: el SHA anterior correspond
 ## Revisión titular R5 · 2026-12-21
 
 La [adenda titular integral](citas-entrantes-r5-20261221/README.md#revisión-titular-integral-de-los-373-restantes) documenta por obra los 373 IDs R5 sin alterar el cribado por arista. Cruza 16 identidades con archivos locales y separa 66 propuestas E1, una E1 reutilizada, 29 pases a resumen y 277 casos ambiguos. No cambia selección, E-05 ni el corpus oficial. El bloque de citas entrantes sigue sin completar la ronda de cierre.
+
+## Cruce corregido R5 contra R1–R4 · 2026-12-21
+
+Se añadió un cruce reproducible que corrige la inferencia de campo ID de la versión histórica sin sustituir sus archivos: R1 usa `seed_openalex_id`/`citing_openalex_id`, R2 `seed_id`/`citing_work.openalex_id` y R3/R4 el par del recibo de página. Resultado: 790 aristas previas/698 IDs; 464 aristas R5/445 IDs; 70/65 con match exacto por ID; 57/53 DOI coincidentes, todas con el mismo ID; cero alias DOI a otro ID y cero match solo por semilla. R4 directo: 29 apariciones/25 IDs (etiqueta histórica por ID P=18, D=4, E1=3). La matriz titular de 373 IDs y la disposición editorial de 383 quedan como campos separados, no se integran con etiquetas históricas. [Método, resultados y límites](citas-entrantes-r5-20261221/README.md#cruce-corregido-de-citantes-contra-r1r4--2026-12-21).
