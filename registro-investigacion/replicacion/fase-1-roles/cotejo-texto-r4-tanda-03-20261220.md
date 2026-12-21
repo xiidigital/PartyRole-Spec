@@ -23,3 +23,31 @@ flowchart LR
 ```
 
 **Balance de las tres tandas:** 19/19 registros atendidos en esta pasada: 12 P con texto para contraste, un contextual y seis pendientes de evidencia. Los recuentos son por registro revisado, no por mecanismo independiente; las familias con dependencias se conservan explícitas. Esto no resuelve los dudosos de R4, no modifica `piloto.csv` y no equivale a una ronda de citas sin nuevas obras elegibles.
+
+## Dictamen de segunda etapa · 2026-12-20 (Ciudad de México)
+
+Responsable: cuenta del repositorio. Alcance: los **19 P adicionales** de esta cola, distintos de los 14 derivados de la conciliación de dudosos. Se toman los pasajes y reservas de las [tandas 1](cotejo-texto-r4-tanda-01-20261220.md), [2](cotejo-texto-r4-tanda-02-20261220.md) y 3. La primera tanda se lee con su adenda de acceso. La siguiente tabla separa aptitud de inclusión: una propuesta al núcleo no es I asentada ni semilla de una ronda cerrada; usar una obra como control tampoco significa excluirla por tema.
+
+| ID | Dictamen | Regla que aporta o límite que prueba |
+| --- | --- | --- |
+| W7140189198 | Propuesta al núcleo | gUFO §§4.2.3–4.3: representar vínculo con intervalo y participación en evento como hechos distintos. Un contrato vigente sin entrega es un caso negativo de inferencia del acto. |
+| W4319881075 | Propuesta al núcleo | COFRIS §§5.2–5.3, figs. 5, 7–8: licencia o capacidad, rol transaccional, compromiso por aceptación y cumplimiento admiten evidencia diferente. Aceptar una oferta no prueba cobro ni poder de quien la presentó. Su capítulo previo no se cuenta como confirmación independiente. |
+| W3199651620 | Propuesta al núcleo | §§4.6–4.7: la relación selecciona roles, pero el proveedor de identidad sigue siendo un tipo distinto. El alquiler incluye cliente y vehículo sin convertir a ambos en parties. Es un resultado de extracción del modelo, no evidencia de una asignación individual. Comparte familia conceptual con gUFO; cumple una función distinta y no se suma como réplica independiente. |
+| W2145906432 | Propuesta al núcleo | NextEJ §§2.3–2.4 y 2.6: se puede conservar el estado del vínculo y cambiar su activación contextual. Un rol inactivo puede seguir asignado. Es semántica de software, no estado jurídico. |
+| W2160536524 | Propuesta al núcleo | OragentL §IV: las transiciones sobre rol y colas separan asumir o activar de ejecutar un comportamiento. No se exige que un modelo de parties reproduzca las colas del lenguaje. |
+| W4417539639 | Control de portador | Neuhaus §§2.1–2.3 y 4: conservar la distinción portador/realización; prueba la frontera de roles que no tienen una party por portadora. No generalizar una propuesta de BFO como si fuera la versión vigente. |
+| W4317615175 | Control de puesto vacante, reserva de manifestación | §§4.1.1 y 4.1.4 de la copia de autor: puesto ≠ titular ≠ rol desempeñado; conservar el contraste sin convertir la paginación provisional en referencia editorial. |
+| W33605851 | Control de calificación, reserva de manifestación | EMAS, defs. 2–3: que las capacidades permitan asumir un rol no prueba que se asignó ni que se cumplieron sus compromisos. No atribuir al capítulo paginación de la copia de taller. |
+| W2130311044 | Control genealógico | EpsilonJ §§II–III: jugador/rol/contexto para despacho. Antecedente explícito de NextEJ; no duplicar peso ni atribuirle sus reglas de activación. |
+| W1967195989 | Control de sesión | WOA fig. 6: distinguir identidad autenticada, rol activo y acto; aplicación de powerJava, no corroboración independiente. No trasladar la fig. 6 a otra manifestación sin cotejo. |
+| W2324096654 | Control genealógico | Oragent §3.2.1: pertenencia, asunción y desactivación en la familia de OragentL; conservar ambos DOI y no contar dos corroboraciones independientes. |
+| W2325923102 | Control de delegación técnica | DR §§3.1.1–3.1.3: reenviar un mensaje a un objeto rol no constituye representación legal ni certifica que ocurrió el acto de negocio. |
+| W7214353445 | Contextual | Prepublicación §§1–2: metatipo y tipo no se confunden; no aporta regla de asignación, facultad ni ejercicio para el núcleo. |
+| W3206217478 | A · acceso | Falta el capítulo de ER 2021, pp. 315–329; el artículo de 2023 resuelve la genealogía, no la lectura del capítulo. |
+| W3102588535 | A · acceso | Falta el texto PoEM 2020, pp. 211–227; no heredar automáticamente los resultados del artículo de 2022. |
+| W1515209525 | A · acceso | Falta el adjunto de ORBilu o texto exacto del DOI; el resumen no basta para determinar cuándo JADE habilita poderes. |
+| W4390098418 | A · alcance documental | Solo se cotejó una página. Verificar si es el artefacto completo de la edición o si existe otro texto atribuible al mismo DOI antes de dictaminar; no se presume exclusión. |
+| W2012264922 | A · acceso | Falta el capítulo APSEC 2014, pp. 110–117; no reproducir como suyo el mecanismo de EpsilonJ. |
+| W2117520906 | A · acceso | Falta el texto EASe 2011, pp. 69–78; verificar el caso y su relación con el resto de la familia. |
+
+**Balance:** 5 propuestas al núcleo + 7 controles técnicos = 12 P con texto; 1 contextual + 6 expedientes A = 19 ID. Para reproducir, cotejar cada ID exacto contra la cola y los DOI/manifestaciones de las tres tandas, aplicar la adenda de la tanda 1 y verificar que ningún ID se cuenta dos veces. Los casos negativos son de lectura, no pruebas de software ejecutadas. No se consultaron de nuevo índices, no se modificó `piloto.csv` y no se afirma una ronda de citas sin nuevos elegibles. Después de conciliar e integrar #240, verificar los cinco IDs contra el registro de selección y los recibos por semilla antes de añadir filas o repetir consultas.
