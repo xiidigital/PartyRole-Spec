@@ -150,3 +150,8 @@ Se añadió un cruce reproducible que corrige la inferencia de campo ID de la ve
 ## Disponibilidad documental local de R5 · 2026-12-21
 
 El [inventario reproducible de evidencia textual](citas-entrantes-r5-20261221/README.md#disponibilidad-de-resúmenes-y-textos-archivados--2026-12-21) coteja los 383 IDs de la matriz editorial contra resúmenes, textos y metadatos versionados: 3 E1 exactos reutilizados de R4 y 380 únicos pendientes (29 P, 8 mecanismos, 277 ambiguos, 66 propuestas E1). No se encontró resumen textual ni texto completo local identificable para esos IDs. Los 62 IDs D titulares externos a la matriz (67 apariciones) quedan listados aparte para reconciliar captura, no sumados al saldo. Este inventario offline no decide elegibilidad, no cambia selección/E-05 y no cierra la ronda.
+
+
+## Adjudicación E-05 y rutas de cierre de R5 · 2026-12-21
+
+La capa aditiva [adjudica 60 de 66 propuestas E1 por título/metadatos y deja seis como P ante duda](citas-entrantes-r5-20261221/README.md#adjudicación-e1-de-etapa-1-y-priorización-de-mecanismos--2026-12-21); no otorga E2 ni inclusión. La [prioridad de 37 mecanismos](citas-entrantes-r5-20261221/prioridad-37-mecanismos-r5.csv) separa 18 comparadores directos del modelo y 19 contextuales/posiblemente redundantes. El cruce de los recibos muestra que R5 cubre las 15 I que antes faltaban: la cobertura de recibo de semilla pasa de 15/30 a 30/30 I, sin acreditar todavía la ronda completa de citas que E-05 exige. La recuperación de cobertura sigue en 22/22 celdas.
