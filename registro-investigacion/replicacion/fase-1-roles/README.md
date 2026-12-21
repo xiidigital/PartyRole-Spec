@@ -137,3 +137,7 @@ La [matriz de puertas y reproducción aislada](revision-preintegracion-20261221.
 ### Rectificación de huella E-08 · 2026-12-21
 
 Se verificó el cambio de ocho líneas de `a9cdf333`: el SHA anterior corresponde exactamente al blob padre y el SHA actualizado al blob integrado idéntico en `main`. Se corrigió solo la línea del manifiesto. El verificador y la prueba de E-08 vuelven a pasar; se añadió un control negativo con bytes alterados en copia temporal. Véase [detalle y reproducción](revision-preintegracion-20261221.md).
+
+## Revisión titular R5 · 2026-12-21
+
+La [adenda titular integral](citas-entrantes-r5-20261221/README.md#revisión-titular-integral-de-los-373-restantes) documenta por obra los 373 IDs R5 sin alterar el cribado por arista. Cruza 16 identidades con archivos locales y separa 66 propuestas E1, una E1 reutilizada, 29 pases a resumen y 277 casos ambiguos. No cambia selección, E-05 ni el corpus oficial. El bloque de citas entrantes sigue sin completar la ronda de cierre.

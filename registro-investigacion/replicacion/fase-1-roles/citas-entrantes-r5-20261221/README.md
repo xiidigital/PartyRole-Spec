@@ -1,6 +1,6 @@
 # Citas entrantes R5 · quince IDs autorizados
 
-**Seguimiento:** [#76, reclamo 7913585701](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7913585701) · [mapa #222](../mapa-dependencias-cierre-20261219.md) · corte de publicación `2026-12-12`.
+**Seguimiento:** [#76, reclamo 7913585701](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7913585701) · [#76, revisión titular 7914295798](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7914295798) · [PR borrador #222](https://github.com/xiidigital/PartyRole-Spec/pull/222) · [mapa #222](../mapa-dependencias-cierre-20261219.md) · corte de publicación `2026-12-12`.
 
 ## Alcance y recuperación
 
@@ -77,3 +77,32 @@ python3 -B "$p/verificar_cotejo_prioridades_r5.py"
 ```
 
 El verificador exige exactamente los diez IDs, una fila por ID, locator/procedencia no vacíos y estado permitido; negativos temporales de omisión, duplicación y cambio de disposición deben fallar.
+
+## Revisión titular integral de los 373 restantes
+
+La [matriz titular integral](evaluacion-titular-integral-r5.csv) cubre, por ID, título, DOI, autor inicial, año, semilla y página/ordinal, los 373 registros que antes estaban agrupados como `RESUMEN_TEXTO_NECESARIO`. El generador [evalua_titular_integral_r5.py](evaluar_titular_integral_r5.py) cruzó cada identidad con los archivos versionados de inventarios y decisiones fuera de este paquete, usando ID, DOI normalizado y, cuando coincidió literalmente, título + autor inicial + año. No se fusionaron identidades ni se heredó una decisión solo por título aproximado.
+
+El cruce encontró 16 IDs ya presentes en búsquedas temáticas o en la tanda R4. `W2154107215` conserva `DUDOSO_EN_ESPERA` en `consultas-modelado-conceptual-20261218/decisiones_titulo.csv`; `W2016310468` conserva `DUDOSO_TITULO` y una propuesta D→P no final en `e05-relaciones-pendientes-20261219/registro-segunda-lectura.csv`; `W7130622159` conserva la E1 por título de R4, reutilizada aquí sin repetir la lectura. Para los otros 13, las coincidencias archivadas son de identidad/cobertura y no se halló un dictamen de selección reutilizable. El registro cruzado incluye rutas exactas para los 16 casos. Las coincidencias de búsqueda no cuentan como elegibilidad ni nueva obra.
+
+Resultado titular aditivo, siempre separado del cribado `cribado-r5.csv` y de la selección oficial:
+
+| Propuesta editorial titular | IDs | Consecuencia |
+|---|---:|---|
+| E1 titular propuesta | 66 | El título identifica un objeto específico ajeno a parties/roles y no expone un mecanismo formal transferible. Es propuesta de etapa 1, todavía no incorporada a la selección oficial. |
+| E1 titular reutilizada de R4 | 1 | Se preserva el dictamen previo exacto para W7130622159; no se crea una segunda decisión. |
+| P titular hacia resumen | 29 | El título apunta a una posible relación, asignación, organización, identidad o participante; se requiere resumen/texto para confirmar unidad y mecanismo. |
+| Ambigua hacia resumen/texto | 277 | El título por sí solo no resuelve alcance; se conserva abierta con su título y acción individualizados. |
+
+Las bases de las E1 propuestas nombran el objeto concreto de cada título. Los pases incluyen comprobaciones que impiden equiparar *role* con PartyRole: por ejemplo, minería de roles para recomendación debe mostrar si asigna un rol a una party o solo crea un segmento de usuarios; `W4388555827` se propone E1 porque sus “roles” son funciones de ontologías en IA explicable. Se conservan como ambiguas las fuentes de fundamentos ontológicos, tipos, modelado conceptual, relaciones jurídicas, organizaciones y agentes aunque el título no diga “role”. La capa no declara elegibilidad, inclusión ni exclusión formal y no cambia E-05, la captura ni la selección.
+
+**Impacto conceptual pendiente:** las 29 propuestas P podrían afectar, si el texto confirma mecanismos, las distinciones de identidad, tipo de party, rol tipado, asignación, responsabilidad, relación jurídica y participación. No se trasladan aún al modelo. Las 66 E1 propuestas no sostienen por título una diferencia Party–Role; las 277 ambiguas no permiten anticipar si añadirían una distinción. Este corte no adjudica ningún candidato de inclusión formal.
+
+Reproducción y controles de la capa:
+
+```sh
+p=registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221
+(cd "$p" && python3 -B evaluar_titular_integral_r5.py && sha256sum evaluacion-titular-integral-r5.csv)
+(cd "$p" && python3 -B verificar_titular_integral_r5.py)
+```
+
+El verificador es de solo lectura y comprueba 373 IDs únicos, los cuatro balances, 16 cruces archivados con rutas existentes y la huella de la matriz previa `disposicion-editorial-r5.csv`. Sus controles en memoria detectan omisión, duplicidad y cambio de decisión sin escribir evidencia. Se regeneró la matriz dos veces en este corte y se compararon sus bytes/hash; los originales permanecieron iguales.
