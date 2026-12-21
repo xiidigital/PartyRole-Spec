@@ -118,3 +118,30 @@ Cotejé tres referencias próximas para evitar un cruce falso en el corpus: [2] 
 | Guizzardi et al. 2004, ref. [11] | Autorías, volumen, páginas y DOI `10.1007/978-3-540-25975-6_10` coinciden con W2130485792, el perfil UML previo ya cotejado en esta cola. Es arista documental hacia 2004; no individualiza un recibo de entrantes para esa obra. El trabajo ER 2002 de la ref. [14] es distinto. |
 
 Mantengo I de contraste en la rama. No sumo obras ni cambio las 86 entradas ya archivadas para la semilla 2021 de R4: esas son citas **hacia** la obra, no las referencias registradas aquí.
+
+## Grote: un perfil describe responsabilidades, no acredita un acto
+
+20-12-2026, Ciudad de México. Cotejé [la tesis del repositorio de Paderborn](https://digital.ub.uni-paderborn.de/hs/download/pdf/8239121), W7134900205, DOI `10.17619/unipb/1-2520`. §4.2.2 (pp. 92–94 y fig. 4-2) usa el rol para vincular actor y tarea organizacional. El texto admite que una persona asuma varios roles y que varias personas desempeñen un rol; no convierto las marcas locales de la figura en una cardinalidad universal. En §5.2.1 (p. 134), el taller de la empresa A distingue responsabilidad de ejecución operativa y registra que sus perfiles no separaban con claridad pericia, potestad de decidir y autorización de actuar. El hallazgo es del taller, no una traza que identifique al ejecutor de un acto concreto. El par saliente Grote → Steimann, ya registrado en #222, se verifica en p. 68, clave `Ste00`, y en [R2 p5:40, línea 440](https://github.com/xiidigital/PartyRole-Spec/blob/8c9785b2907fdf7841b778afcf1a26d377f60db0/registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/citing_pairs.jsonl#L440). No se vuelve a contar.
+
+### Criterio propuesto para comparar evidencia de parties y roles
+
+Combino los cotejos anteriores en un control conceptual, **no ejecutado**. Para una misma tarea, cada fuente llena solo lo que demuestra; los campos no acreditados quedan sin valor.
+
+| Fuente disponible | Conservar | No inferir |
+| --- | --- | --- |
+| Perfil de responsabilidad, como en Grote | Tipo, tareas previstas y facultades definidas por el perfil | Quién ocupó el rol, quién actuó, o qué facultad estaba vigente en el momento del acto |
+| Registro de vinculación con ámbito, como en SocialRbSC o la relación temporal de Hulstijn | Portador, rol, contexto y vigencia cuando estén expresos en el registro | Que se invocó un método, se llevó a cabo una tarea o existe un mandato fuera del sistema |
+| Traza de transición enlazada a un registro | Evento observado, estado anterior/posterior y actor si la traza lo identifica | Facultad jurídica: necesita su propia fuente, alcance y vigencia |
+
+~~~mermaid
+flowchart LR
+  P[Perfil del rol] --> T[Tipo y responsabilidad esperada]
+  V[Registro de vinculación] --> A[Asignación y contexto acreditados]
+  E[Traza de transición] --> X[Ejercicio observado]
+  M[Instrumento de autoridad] --> F[Facultad acreditada]
+  T -. no demuestra .-> X
+  A -. no demuestra .-> X
+  X -. no acredita por sí solo .-> F
+~~~
+
+El contraste no introduce una obligación de instrumentación ni un nuevo criterio de inclusión. Mantengo la I de contraste de Grote y las cero entrantes de su respuesta R3.
