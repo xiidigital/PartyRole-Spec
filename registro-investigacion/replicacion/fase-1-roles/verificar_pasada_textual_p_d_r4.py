@@ -42,6 +42,41 @@ A={
 'W7125630934':('A','Paul Hampton et al., 2025; SCSC 33(3), DOI 10.65391/r3311; páginas no verificadas','https://scsc.uk/resources/citation_r3311.html; https://scsc.uk/r3311.pdf','Ficha del boletín confirmada; el PDF de la pieza no entregó texto en el cotejo previo. No se reintentó.','¿“Mixin” expresa una restricción de rol/identidad heredable o solo divulgación de un metamodelo?','ACCESO_PENDIENTE','Puede informar la semántica de tipos/roles, pero la ficha no permite clasificar el contenido.'),
 'W7163814251':('A','Hans Weigand et al., 2026; Springer, DOI 10.1007/978-3-032-28274-3_19; pp. 296–311','https://research.tilburguniversity.edu/en/publications/separation-of-concerns-in-ontology-driven-conceptual-modeling/; https://link.springer.com/chapter/10.1007/978-3-032-28274-3_19','Ficha y resumen localizados; capítulo no disponible en el cotejo anterior. No se reintentó.','¿Qué distinciones de roles, relaciones y dependencias sobreviven al separar vistas?','ACCESO_PENDIENTE','El cuerpo podría cambiar la evaluación de preservación semántica; el resumen no muestra las reglas.'),
 }
+# Ordena solo la prioridad de recuperación. Las categorías diferencian pedido documental
+# potencial, redundancia de prioridad y normalización bibliográfica; ninguna cierra el caso.
+PRIORITY={
+'W2167427590':(1,'SOLICITAR_AHORA','Interacción explícita de relación, rol y objeto puede cambiar la unidad e identidad del vínculo.'),
+'W4250862576':(2,'SOLICITAR_AHORA','Puede precisar si la relación que posee roles conserva participantes y su identidad.'),
+'W2103912058':(3,'CONFIRMAR_METADATOS_PRIMERO','Título central, pero autoría, edición y DOI no están fijados; confirmar la obra exacta antes de pedirla.'),
+'W1769989737':(4,'SOLICITAR_AHORA','Añadir roles a patrones de relación puede precisar si rol y relación son entidades separadas.'),
+'W2100180274':(5,'SOLICITAR_AHORA','Refactorización a objetos rol puede aportar reglas de identidad y asignación contextual.'),
+'W86882898':(6,'SOLICITAR_AHORA','JavaStage puede determinar si el rol tiene identidad propia y vinculación contextual.'),
+'W15871500':(7,'SOLICITAR_AHORA','La comparación exacta de composición de clases puede separar rol semántico de reutilización.'),
+'W4401395332':(8,'SOLICITAR_AHORA','La instanciación OntoUML puede cambiar si etiquetas/roles sobreviven al paso tipo–instancia.'),
+'W7163814251':(9,'SOLICITAR_AHORA','La separación de vistas puede afectar la preservación de dependencias de rol/relación.'),
+'W4417469616':(10,'SOLICITAR_AHORA','El cotejo editorial puede cambiar la separación entre vínculo persistente y evento/participación.'),
+'W2012264922':(11,'SOLICITAR_AHORA','Marco contexto–rol adaptativo: el cuerpo fija si hay asignación/contexto formal y transición.'),
+'W4200230695':(12,'SOLICITAR_AHORA','La fuente fundacional puede cambiar distinciones entre entidad, relación y categoría.'),
+'W3206217478':(13,'SOLICITAR_AHORA','La edición 2021 puede precisar capacidad, compromiso, rol y liquidación en intercambio económico.'),
+'W1584612305':(14,'SOLICITAR_AHORA','El formalismo de roles genéricos puede distinguir semántica de rol de reducción de código.'),
+'W2059501804':(15,'SOLICITAR_AHORA','Delegación por composición puede aclarar identidad del objeto base y el componente delegado.'),
+'W1555191384':(16,'REDUNDANTE_PARA_PRIORIDAD','Mismo marco JADE ya contrastado en W2399729479; conserva el expediente porque esta publicación/versión podría diferir.'),
+'W2117520906':(17,'REDUNDANTE_PARA_PRIORIDAD','Caso adaptativo relacionado con el marco de W2012264922; no se cierra ni se excluye.'),
+'W2076402187':(18,'REDUNDANTE_PARA_PRIORIDAD','Ensembles y composición de componentes se solapan con el bloque de composición priorizado.'),
+'W2162152221':(19,'REDUNDANTE_PARA_PRIORIDAD','Roles para concerns transversales se solapan con los comparadores de objetos rol ya integrados.'),
+'W1982283142':(20,'REDUNDANTE_PARA_PRIORIDAD','Acoplamiento rol/componente en dominio médico es próximo al patrón de modularización; queda abierto.'),
+'W10714571':(21,'REDUNDANTE_PARA_PRIORIDAD','Unidades de composición se solapan con W1584612305 y W2259473106; no se asume equivalencia.'),
+'W7111630975':(22,'CONFIRMAR_METADATOS_PRIMERO','Falta DOI, edición y paginación del trabajo portugués exacto; no sustituir por otro artículo.'),
+'W2057509737':(23,'CONFIRMAR_METADATOS_PRIMERO','Año R4 y DOI/editor requieren cotejo antes de recuperar o interpretar la edición.'),
+'W2259473106':(24,'CONFIRMAR_METADATOS_PRIMERO','La ficha conserva fechas editoriales discordantes; resolver fecha/edición y mantener páginas 13–22 como dato del registro.'),
+'W7125630934':(25,'CONFIRMAR_METADATOS_PRIMERO','Confirmar paginación y referencia de la pieza antes de pedir el texto.'),
+}
+COMPARISONS={
+'W1495712467':('§2.5; §§5.1–5.1.3, pp. 49–58 y 120–125: rol, posición y jugador en una organización; enactment y semántica operacional.','W1577370705 (afiliación/representación organizacional), W7134900205 (actor, rol y tarea) y W2133727307 (jugador, institución, rol y poder).','CONTRASTE','Corrobora separación organizacional y añade el enlace computacional entre posición, jugador y operación; no fija identidad de party ni asignación jurídica temporal.'),
+'W2790823473':('§3.2.1, pp. 42–44 (dentro de pp. 39–50): instancias explícitas de relaciones, participantes tipados e invariantes mult objeto.','W3199651620 (vínculo, roles y tipos que aportan identidad) y W4400020954 (vínculo de compromisos frente a ocurrencia).','PROPUESTA_DE_INCLUSION_COMO_COMPARADOR','Aporta formalmente la relación como unidad que agrupa participantes tipados y restricciones conjuntas; no modela por ello una party institucional ni transfiere autoridad.'),
+'W2399729479':('§§3–4, pp. 3–14: organización, rol y jugador como agentes JADE; enactment liga AID/tipo/jugador; estados y poderes/requisitos.','W2133727307 (institución, jugador, rol, poderes e invocación), W2160536524 (asumir/activar/ejecutar) y W2145906432 (vínculo persistente y activación).','CONTRASTE_Y_CORROBORACION','Corrobora asignación y ciclo de estado en software; no añade una distinción única frente a esos comparadores y no acredita mandato jurídico ni acto externo.'),
+'W2189000686':('§§3.1–3.3, pp. 21–31; pp. 39–46: rol como vista contextual de un objeto; binding/transferencia; colaboración como relación entre roles.','W2145906432 (vínculo persistente, activación y desvinculación), W2160536524 (transiciones de asumir/activar/ejecutar) y W7138911676 (entrada/enactment/desactivación).','PROPUESTA_DE_INCLUSION_COMO_COMPARADOR','La colaboración explícita entre objetos rol y su vinculación dinámica amplían el contraste de relación y asignación; es evidencia de software, no de parties legales, poder real ni ejercicio externo.'),
+}
 def read(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def validate(rows, p_ids, d_ids):
@@ -56,6 +91,12 @@ def validate(rows, p_ids, d_ids):
  if any(r['cambio_a_etiqueta_o_seleccion_historica']!='ninguno' for r in rows):raise ValueError('se alteraría etiqueta o selección histórica')
  if any(r['dictamen_etapa2'] not in ('PASA_A_CONTRASTE','D_DUPLICADO','ACCESO_PENDIENTE') for r in rows):raise ValueError('dictamen desconocido')
  if any(not r['ruta_directa_registrada'] or not r['limite_o_pregunta_abierta'] for r in rows):raise ValueError('falta localizador o motivo/pregunta')
+ if {r['id_openalex'] for r in rows if r['dictamen_etapa2']=='ACCESO_PENDIENTE'}!=set(PRIORITY):raise ValueError('priorización no cubre exactamente los 25 pendientes')
+ if sorted(x[0] for x in PRIORITY.values())!=list(range(1,26)):raise ValueError('rango de prioridades incompleto o duplicado')
+ if {r['id_openalex'] for r in rows if r['propuesta_inclusion']!=''}!=set(COMPARISONS):raise ValueError('comparación de texto completo incompleta o extra')
+ if sum(r['prioridad_documental']=='SOLICITAR_AHORA' for r in rows)!=14:raise ValueError('conteo de solicitudes prioritarias incorrecto')
+ if sum(r['prioridad_documental']=='REDUNDANTE_PARA_PRIORIDAD' for r in rows)!=6:raise ValueError('conteo de prioridad diferida incorrecto')
+ if sum(r['prioridad_documental']=='CONFIRMAR_METADATOS_PRIMERO' for r in rows)!=5:raise ValueError('conteo de metadatos pendiente incorrecto')
  if sum(r['cohorte']=='P' and r['dictamen_etapa2']=='ACCESO_PENDIENTE' for r in rows)!=19:raise ValueError('faltantes P distintos de 19')
  if sum(r['cohorte']=='D' and r['dictamen_etapa2']=='ACCESO_PENDIENTE' for r in rows)!=6:raise ValueError('faltantes D distintos de 6')
  return counts
@@ -76,20 +117,25 @@ def main():
    result,edition,route,access,evidence,decision,limit=A[ident]
    r=meta.get(ident,{})
    doi=x.get('doi_normalizado') or x.get('doi_reportado') or r.get('doi','')
-   rows.append({'cohorte':cohort,'id_openalex':ident,'doi_normalizado':doi,'titulo':x.get('titulo') or x.get('title') or r.get('title',''),'autor_inicial_registrado':r.get('author_initial',''),'anio_registrado':r.get('publication_year',''),'edicion_paginas_verificadas_o_estado':edition,'ruta_directa_registrada':route,'resultado_de_acceso_en_esta_pasada':access,'localizador_y_mecanismo':evidence,'dictamen_etapa2':decision,'limite_o_pregunta_abierta':limit,'inclusion_formal':'no','cambio_a_etiqueta_o_seleccion_historica':'ninguno','issue_documental':'#76 coordinación / PR #222; no se identificó issue documental separado en este corte'})
+   pri=PRIORITY.get(ident)
+   comp=COMPARISONS.get(ident)
+   rows.append({'cohorte':cohort,'id_openalex':ident,'doi_normalizado':doi,'titulo':x.get('titulo') or x.get('title') or r.get('title',''),'autor_inicial_registrado':r.get('author_initial',''),'anio_registrado':r.get('publication_year',''),'edicion_paginas_verificadas_o_estado':edition,'ruta_directa_registrada':route,'resultado_de_acceso_en_esta_pasada':access,'localizador_y_mecanismo':evidence,'dictamen_etapa2':decision,'limite_o_pregunta_abierta':limit,'prioridad_recuperacion':pri[0] if pri else '','prioridad_documental':pri[1] if pri else ('TEXTO_COTEJADO' if comp else 'DUPLICADO_PRESERVADO'),'motivo_prioridad':pri[2] if pri else '', 'eje_y_pasaje_comparativo':comp[0] if comp else '', 'I_integrada_de_contraste':comp[1] if comp else '', 'propuesta_inclusion':comp[2] if comp else '', 'motivo_de_inclusion_o_contraste':comp[3] if comp else '', 'inclusion_formal':'no','cambio_a_etiqueta_o_seleccion_historica':'ninguno','issue_documental':'#76 coordinación / PR #222; no se identificó issue documental separado en este corte'})
  counts=validate(rows,p_ids,d_ids)
  fields=list(rows[0])
  with OUT.open('w',encoding='utf8',newline='') as f:
   w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
  neg=[]
- for kind in ('omision','duplicacion','cambio_dictamen'):
+ for kind in ('omision','duplicacion','cambio_dictamen','prioridad'):
   altered=[dict(r) for r in rows]
   if kind=='omision':altered.pop()
   elif kind=='duplicacion':altered.append(dict(altered[0]))
-  else:altered[0]['dictamen_etapa2']='INCLUSION_FORMAL'
+  elif kind=='cambio_dictamen':altered[0]['dictamen_etapa2']='INCLUSION_FORMAL'
+  else:
+   candidate=next(r for r in altered if r['prioridad_documental']=='CONFIRMAR_METADATOS_PRIMERO')
+   candidate['prioridad_documental']='SOLICITAR_AHORA'
   try:validate(altered,p_ids,d_ids)
   except ValueError:neg.append(kind+' detectado')
   else:raise ValueError('control negativo no detectado: '+kind)
- report={'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (P,D,RAW)},'cohort_sizes':{'P':len(p_ids),'D':len(d_ids),'total':len(rows)},'stage2_counts':dict(counts),'four_fulltexts_pass_to_contrast':['W1495712467','W2790823473','W2399729479','W2189000686'],'duplicate_record':'W1529717444 -> W2399729479','remaining_texts_required':{'P':19,'D':6,'total':25},'formal_inclusions_added':0,'historical_labels_changed':0,'known_response_capture_limitation':['W1555191384','W2167427590','W1769989737','W2057509737'], 'negative_controls':neg,'date_cdmx':'2026-12-21','historical_artifact_filenames_20261222_preserved':True}
+ report={'source_sha256':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in (P,D,RAW)},'cohort_sizes':{'P':len(p_ids),'D':len(d_ids),'total':len(rows)},'stage2_counts':dict(counts),'four_fulltexts_pass_to_contrast':['W1495712467','W2790823473','W2399729479','W2189000686'],'duplicate_record':'W1529717444 -> W2399729479','remaining_texts_required':{'P':19,'D':6,'total':25},'priority_counts':dict(Counter(v[1] for v in PRIORITY.values())),'proposed_comparator_inclusions':{k:v[2] for k,v in COMPARISONS.items()},'formal_inclusions_added':0,'historical_labels_changed':0,'known_response_capture_limitation':['W1555191384','W2167427590','W1769989737','W2057509737'], 'negative_controls':neg,'date_cdmx':'2026-12-21','historical_artifact_filenames_20261222_preserved':True}
  REPORT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps(report,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

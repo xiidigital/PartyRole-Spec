@@ -50,7 +50,63 @@ La tabla CSV es la lista mínima de recuperación: por cada una de las 19 P y se
 | W7125630934 | Paul Hampton et al., 2025, *Mixin Things Up!*, SCSC 33(3), DOI `10.65391/r3311`; páginas no verificadas | Texto para separar restricciones de identidad/rol de divulgación de un metamodelo. |
 | W7163814251 | Hans Weigand et al., 2026, capítulo Springer, DOI `10.1007/978-3-032-28274-3_19`, pp. 296–311 | Cuerpo para comprobar qué semántica de rol/relación sobrevive a separar vistas. |
 
-Las rutas y respuestas negativas ya registradas no se reintentaron. Para W1555191384, W2167427590, W1769989737 y W2057509737 la captura de esta pasada no conservó código HTTP ni cuerpo; se registra expresamente esa limitación y no se transforma en una afirmación de 403/404. Otros bloqueos confirmados (W2076402187, W2100180274, W2162152221, W1982283142 y W4200230695) tampoco se reintentaron. No se identificó un issue documental separado para estas obras en los artefactos consultados; el seguimiento permanece en #76/#222, sin abrir solicitudes nuevas.
+Las rutas y respuestas negativas ya registradas no se reintentaron. Para W1555191384, W2167427590, W1769989737 y W2057509737 la captura de esta pasada no conservó código HTTP ni cuerpo; se registra expresamente esa limitación y no se transforma en una afirmación de 403/404. Otros bloqueos confirmados (W2076402187, W2100180274, W2162152221, W1982283142 y W4200230695) tampoco se reintentaron. No se identificó un issue documental separado para estas obras en los artefactos consultados; el seguimiento permanece en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76)/[#222](https://github.com/xiidigital/PartyRole-Spec/pull/222), sin abrir solicitudes nuevas.
+
+## Comparación de los cuatro textos completos con el contraste integrado
+
+El modelo de trabajo que guía la comparación conserva separadas (a) identidad del portador, (b) tipo/clasificación de rol, (c) relación de asignación o participación y su contexto/intervalo, (d) poder o habilitación, y (e) ejercicio/acto observado. Estas dimensiones corresponden a los ejes RQ-03–RQ-06 de [`semillas.md`](../../../02-bibliografia/semillas.md#matriz-de-ejes-analíticos-relacionados-con-rq-03-rq-06); no se declaran como una ontología final ni como un modelo PartyRole adoptado.
+
+| Obra y pasaje cotejado | Distinción que aporta o corrobora | Contraste con I ya registrada en `piloto.csv` | Propuesta en esta rama y límite |
+|---|---|---|---|
+| Tinnemeier, §§2.5 y 5.1–5.1.3, tesis, pp. 49–58 y 120–125 (W1495712467) | Distingue rol, posición, jugador/agente y organización; el enactment y la semántica operacional conectan la estructura con operación. Es principalmente asignación/enactment de software, no prueba de identidad legal ni de acto. | Corrobora [W1577370705](../../piloto.csv#L23) (afiliación, jugador y organización), [W7134900205](../../piloto.csv#L18) (§4.2.2: actor/rol/tarea) y [W2133727307](../../piloto.csv#L21) (§§2–4: jugador, institución y rol). La separación entre definición/posición y ocupante también es compatible con [W4404868183](../../piloto.csv#L16) (nombramiento/asignación/acto). | **Contraste**, sin propuesta de inclusión adicional: añade semántica operacional, pero la distinción organizacional ya está representada por las I citadas; no agrega autoridad ni ejercicio externo. |
+| Balzer, §3.2.1, tesis, pp. 42–44 (W2790823473) | Hace explícita la relación como instancia, tipa sus participantes y encapsula invariantes entre objetos. Aporta identidad/estructura de vínculo y restricciones conjuntas, no solo un atributo de rol en el objeto. | Extiende [W3199651620](../../piloto.csv#L36) (relación y roles en el ejemplo de alquiler) y [W4400020954](../../piloto.csv#L29) (§§3.3–3.4: vínculo de compromisos separado de su ocurrencia). No afirma que un modelo de software establezca quién es una party jurídica. | **Propuesta de inclusión como comparador técnico**: la relación reificada con participantes tipados e invariantes es una distinción formal útil que no queda sustituida por el ejemplo de alquiler. La propuesta no crea una I oficial. |
+| Baldoni et al., §§3–4, Dagstuhl, pp. 3–14 (W2399729479) | Organización, rol y jugador son agentes diferenciados; enactment asocia AID de organización, tipo de rol y jugador. Distingue estados (enacted/active/deactivated/deacted), requisitos pedidos y poderes invocados/ejecutados. | Corrobora directamente [W2133727307](../../piloto.csv#L21) (§§2–4: jugador/institución/rol/poder/llamada), [W2160536524](../../piloto.csv#L38) (§IV: asumir, activar y ejecutar) y [W2145906432](../../piloto.csv#L37) (§§2.3–2.6: enlace persistente, activación y desvinculación). W1529717444 se preserva como alias bibliográfico de esta misma obra, no como segunda corroboración. | **Contraste y corroboración**, no nueva propuesta: separa asignación, estado y habilitación, pero no ofrece una distinción nueva frente a las I técnicas señaladas. Poder programado no es mandato legal; invocar no prueba un acto real. |
+| Pradel, §§3.1–3.3, tesis, pp. 21–31 y 39–46 (W2189000686) | Presenta roles como vistas/contextos de objetos; trata binding/transferencia y modela colaboraciones como relaciones entre objetos rol. Añade la multiplicidad entre roles participantes y su enlace dinámico. | Complementa [W2145906432](../../piloto.csv#L37) (vínculo/activación/desvinculación), [W2160536524](../../piloto.csv#L38) (transiciones de rol) y [W7138911676](../../piloto.csv#L15) (§§8.1, 8.3–8.4, 8.6: cualificación, entrada/enactment y relaciones temporales). Es más explícito sobre colaboración entre objetos rol, no sobre intervalos legales. | **Propuesta de inclusión como comparador técnico**: las relaciones entre objetos rol y el binding contextual justifican conservar este contraste separado. No se extrapola identidad de party, poder real, mandato o ejercicio externo. |
+
+En los cuatro casos, “poder”, “ejercicio” y “enactment” describen semántica de agentes, programas o modelos. No documentan por sí solos nombramiento jurídico, autoridad vigente ni realización de un acto fuera del software. Las dos propuestas de inclusión son recomendaciones de esta lectura, no cambios a `piloto.csv`, no decisiones formales de selección y no evidencia de ejercicio.
+
+```mermaid
+flowchart LR
+  P[Identidad del portador] --> R[Relación de asignación/participación]
+  T[Tipo o definición del rol] --> R
+  R --> C[Contexto e intervalo]
+  H[Poder o habilitación] -. no implica .-> X[Ejercicio / acto observado]
+  R -. enactment de software no prueba .-> X
+```
+
+## Prioridad de la lista de 25 expedientes
+
+El orden se basa en qué distinción técnica podría cambiar el contraste: identidad/reificación del vínculo, participantes tipados, asignación/contexto, separación tipo–instancia y relación temporal; después, casos de implementación próximos a comparadores ya leídos. “Solicitar ahora” significa que el documento sería el siguiente objeto útil para una futura solicitud; **no se envió ninguna solicitud en este bloque**. “Redundante para prioridad” solo difiere la recuperación por solapamiento temático con otro expediente; no cierra, excluye ni adjudica el trabajo. “Confirmar metadatos primero” requiere fijar la obra/edición antes de pedir un archivo.
+
+| Orden | ID | Prioridad | Razón de orden |
+|---:|---|---|---|
+| 1 | W2167427590 | Solicitar ahora | La interacción de relaciones, roles y objetos puede cambiar qué unidad tiene identidad propia. |
+| 2 | W4250862576 | Solicitar ahora | Puede formalizar cómo una relación con roles conserva a sus participantes. |
+| 3 | W2103912058 | Confirmar metadatos primero | El título es central, pero falta confirmar autoría, edición y DOI antes de pedir el documento exacto. |
+| 4 | W1769989737 | Solicitar ahora | Puede definir qué añade el rol a un patrón relacional y si es separable de este. |
+| 5 | W2100180274 | Solicitar ahora | Puede aportar reglas de identidad del objeto al refactorizar a objetos rol. |
+| 6 | W86882898 | Solicitar ahora | JavaStage puede aclarar si el rol es entidad identificable o interfaz dependiente de contexto. |
+| 7 | W15871500 | Solicitar ahora | La comparación de composición puede distinguir rol semántico de reutilización de implementación. |
+| 8 | W4401395332 | Solicitar ahora | Puede mostrar si etiquetas/roles sobreviven a instanciar modelos OntoUML. |
+| 9 | W7163814251 | Solicitar ahora | Puede resolver qué relaciones y dependencias de rol sobreviven a separar vistas. |
+| 10 | W4417469616 | Solicitar ahora | El capítulo editorial debe precisar relación persistente frente a participación/evento. |
+| 11 | W2012264922 | Solicitar ahora | El marco contexto–rol adaptativo puede precisar asignación y transición formales. |
+| 12 | W4200230695 | Solicitar ahora | El texto puede cambiar distinciones fundacionales entre entidad, relación y categoría. |
+| 13 | W3206217478 | Solicitar ahora | El cuerpo de la edición 2021 puede precisar capacidad, compromiso, rol y liquidación. |
+| 14 | W1584612305 | Solicitar ahora | Puede distinguir semántica de rol genérico de la mera reducción de código. |
+| 15 | W2059501804 | Solicitar ahora | Puede aclarar identidad y delegación bajo composición de objetos. |
+| 16 | W1555191384 | Redundante para prioridad | JADE ya tiene un texto leído (W2399729479); esta publicación distinta sigue abierta porque puede diferir. |
+| 17 | W2117520906 | Redundante para prioridad | El caso adaptativo se solapa con W2012264922; no se descarta el expediente. |
+| 18 | W2076402187 | Redundante para prioridad | Ensembles y composición se solapan con el bloque de composición priorizado. |
+| 19 | W2162152221 | Redundante para prioridad | Roles transversales se solapan con comparadores técnicos ya integrados. |
+| 20 | W1982283142 | Redundante para prioridad | El patrón rol/componente en software médico es próximo al cotejo de modularización. |
+| 21 | W10714571 | Redundante para prioridad | Roles como unidades de composición se solapa con W1584612305 y W2259473106; no se declara duplicado. |
+| 22 | W7111630975 | Confirmar metadatos primero | Falta fijar DOI, edición y páginas del texto portugués exacto. |
+| 23 | W2057509737 | Confirmar metadatos primero | El año del inventario y la edición indicada por DOI/editor deben reconciliarse. |
+| 24 | W2259473106 | Confirmar metadatos primero | La ficha tiene fechas de publicación discordantes; confirmar edición y fecha antes de solicitar. |
+| 25 | W7125630934 | Confirmar metadatos primero | La paginación y referencia editorial de la pieza no están confirmadas. |
+
+Las citas, autores, DOI, edición, páginas conocidas, rutas ya cotejadas y preguntas técnicas por fila están en el CSV de esta adenda. No se identificó un issue documental específico para estos 25 casos en los artefactos revisados; #76 y #222 son los seguimientos existentes. La prioridad se puede reproducir con el mismo verificador offline; no cambia los 25 estados `ACCESO_PENDIENTE`.
 
 ## Reproducción
 
@@ -61,6 +117,8 @@ python3 -B registro-investigacion/replicacion/fase-1-roles/verificar_pasada_text
 ```
 
 El script no accede a red. Verifica exactamente las cohortes de entrada (24 P y 6 D), 30 IDs únicos y sin intersección, cuatro pases, un duplicado, 19 P y seis D pendientes, cero inclusiones formales, y ausencia de cambios a etiquetas/selección. Comprueba en memoria negativos de omisión, duplicación y alteración del dictamen. El JSON incluye SHA-256 de los tres insumos, balance, fecha CDMX y la limitación de captura.
+
+Las ocho entradas de `SHA256SUMS` añadidas/actualizadas para este corte pasan. El manifiesto completo conserva una discrepancia anterior en `registro-investigacion/replicacion/fase-1-roles/auditoria-alcance-E08.md`: el hash listado `241c1c75…d2bf07` no coincide con el archivo `25bdd5ce…7292145`; el archivo es byte-idéntico al del head previo `ccae9d8`. No se tocó esa evidencia E-08 ni se ocultó el fallo histórico del manifiesto.
 
 ```mermaid
 flowchart LR
