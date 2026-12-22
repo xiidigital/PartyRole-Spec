@@ -125,3 +125,7 @@ La adenda [referencias salientes frente al inventario](../registro-investigacion
 
 
 **Adjudicación E-05 y recibos entrantes · 2026-12-21 · #222/#131.** Revisé aditivamente las 66 propuestas E1 de R5: 60 cumplen E1 titular por objeto ajeno explícito y seis quedan P ante duda conforme a E-05; no se asignó E2 ni I ni se tocó la selección oficial. La lista de [37 mecanismos](../registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/prioridad-37-mecanismos-r5.csv) separa los 18 que podrían afectar directamente identidad/tipo/relación/asignación/responsabilidad de 19 comparadores/contextos. Los 15 recibos R5 cubren exactamente las 15 I antes sin recibo, y el balance de semillas queda 30/30; falta la ronda completa hasta cero nuevas obras elegibles. La [ruta con condiciones literales, IDs y pruebas](../registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/README.md#adjudicación-e1-de-etapa-1-y-priorización-de-mecanismos--2026-12-21) no convierte títulos dudosos en exclusiones ni ordena obtener 339 PDFs.
+
+### PR-12 · selección R4-D (22-12-2026)
+
+[Expediente y prueba](../registro-investigacion/replicacion/fase-1-roles/seleccion-formal-r4-d-20261222.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Responsable: César Benjamín. Selección propuesta en rama, cinco I nuevas con rastreo pendiente y W2740307432 sin dictamen final; sin declarar cierre de fase.

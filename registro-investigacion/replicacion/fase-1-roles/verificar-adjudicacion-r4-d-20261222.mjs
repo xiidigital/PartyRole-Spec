@@ -1,9 +1,11 @@
-// Ejecutar: node verificar-adjudicacion-r4-d-20261222.mjs
-// Entradas: matriz y piloto fijados en main a7fdf6257aa3410bf8c3217aab93740993736a50; propuestas de #131.
+// Ejecutar desde una copia git que contenga las bases fijadas: node registro-investigacion/replicacion/fase-1-roles/verificar-adjudicacion-r4-d-20261222.mjs
 import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {dirname,resolve} from "node:path";
 const here=dirname(fileURLToPath(import.meta.url));
+const root=resolve(here,"../../..");
+function archived(ref,path){return execFileSync("git",["show",ref+":"+path],{cwd:root,encoding:"utf8",maxBuffer:10*1024*1024});}
 const expected={
   "W4312367825": {
     "status": "E1",
@@ -151,7 +153,7 @@ const expected={
   }
 };
 function parse(csv){const lines=csv.trimEnd().split("\n");return lines.map(l=>{const fields=[];let v="",q=false;for(let i=0;i<l.length;i++){const c=l[i];if(c==='"'){if(q&&l[i+1]==='"'){v+='"';i++}else q=!q;}else if(c===","&&!q){fields.push(v);v=""}else v+=c;}if(q)throw Error("CSV multilínea/quotes");fields.push(v);return fields;});}
-function verify(d,p,a){
+function verify(d,p,a,doc,cola){
   const src=parse(d), ph=parse(p), out=parse(a);
   const cols=src.shift(), pi=ph.shift(), hi=out.shift();
   const id=cols.indexOf("id_openalex"), st=cols.indexOf("grupo_reconciliacion"), l=cols.indexOf("referencia_evidencia");
@@ -161,6 +163,12 @@ function verify(d,p,a){
   const counts={}; for(const row of out){
     const [key,decision,ref,link,duplicate]=row,s=srcMap.get(key);if(!s)throw Error("ID ajeno");
     if(ref!==s[l])throw Error("localizador alterado");
+    const m=ref.match(/:L(\d+)(?:;|$)/); if(!m)throw Error("localizador inválido "+key);
+    const evidence=doc.split("\n")[Number(m[1])-1]||"";
+    if(decision==="A"){if(!evidence.includes(key))throw Error("A no localizada "+key);}
+    else if(key==="W4401023541"){if(!evidence.startsWith("| W4390048845 |")||!evidence.includes("resumen IJCAI W4401023541"))throw Error("derivación no localizada");}
+    else if(!new RegExp("^\\|\\s*"+key+"(?:\\s*\\||\\s*·)").test(evidence))throw Error("identidad de evidencia "+key);
+    if(key==="W4405775388"&&(!ref.endsWith("cola-r4-cotejada-20261220.csv:L87")||!cola.split("\n")[86].startsWith('"W4405775388",')||!cola.split("\n")[86].includes("PSD2")))throw Error("evidencia PSD2");
     if(s[st]==="I_FORMAL_MAIN_REUTILIZABLE"){if(decision!=="I_MAIN"||form.get(key)!=="I")throw Error("I previa");}
     else if(s[st]==="PENDIENTE_REAL"){if(decision!=="A")throw Error("A previo");}
     else{const e=expected[key];if(!e||decision!==e.status||link!=="https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-"+e.src||form.has(key))throw Error("dictamen incorrecto "+key);}
@@ -170,6 +178,229 @@ function verify(d,p,a){
   if(Object.keys(target).some(k=>counts[k]!==target[k])||Object.keys(counts).length!==6)throw Error("balance");
   return counts;
 }
-const d=readFileSync(resolve(here,"evaluacion-disposiciones-r4-d-20261222.csv"),"utf8"),p=readFileSync(resolve(here,"../../piloto.csv"),"utf8"),a=readFileSync(resolve(here,"adjudicacion-r4-d-20261222.csv"),"utf8");
-const result=verify(d,p,a),repeat=verify(d,p,a);if(JSON.stringify(result)!==JSON.stringify(repeat))throw Error("repetición");
-let rejected=false;try{verify(d,p,a.replace('"W2272042402"','"W9999999999"'))}catch{rejected=true;}if(!rejected)throw Error("sustitución no detectada");console.log(JSON.stringify({result,repeticion:true,negativo_id:rejected}));
+const formalExpected={
+  "W2272042402": [
+    "P",
+    "I",
+    ""
+  ],
+  "W1702147533": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W2740307432": [
+    "P",
+    "",
+    ""
+  ],
+  "W4312367825": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4390048758": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4412097889": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4385709040": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4400614535": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4411292743": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4285187782": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4405775388": [
+    "P",
+    "I",
+    ""
+  ],
+  "W7135479442": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4416739650": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4381163589": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4390048733": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4390048845": [
+    "P",
+    "I",
+    ""
+  ],
+  "W4411096111": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4312659764": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4377249609": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4388201860": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4284964619": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W3211870718": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4401023541": [
+    "P",
+    "E2",
+    ""
+  ],
+  "W4405376833": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W7135899607": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4396617375": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W3208680605": [
+    "D",
+    "",
+    "W7135479442"
+  ],
+  "W4321371992": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4390048787": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W7120487231": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4415421906": [
+    "P",
+    "I",
+    ""
+  ],
+  "W7167409999": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W7222850024": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4405931524": [
+    "P",
+    "I",
+    ""
+  ],
+  "W4405931523": [
+    "P",
+    "E1",
+    ""
+  ],
+  "W4313485721": [
+    "P",
+    "E1",
+    ""
+  ]
+};
+function formal(base,current){
+ const b=parse(base), c=parse(current), header=b[0];
+ if(JSON.stringify(c[0])!==JSON.stringify(header))throw Error("cabecera");
+ const rows=new Map(c.slice(1).map(r=>[r[2],r]));
+ if(rows.size!==c.length-1)throw Error("ID repetido");
+ for(const r of b.slice(1))if(JSON.stringify(r)!==JSON.stringify(rows.get(r[2])))throw Error("fila anterior alterada "+r[2]);
+ const missing=Object.keys(formalExpected).filter(k=>!rows.has(k));if(missing.length)throw Error("faltantes "+missing);
+ const additions=c.slice(1).filter(r=>!b.slice(1).some(v=>v[2]===r[2]));
+ if(additions.length!==36)throw Error("adiciones");
+ let counts={};
+ for(const r of additions){const [id,stage1,stage2,dup]=[r[2],r[3],r[5],r[7]];
+ const e=formalExpected[id];
+ if(!e||JSON.stringify([stage1,stage2,dup])!==JSON.stringify(e)||!r[8].includes("issuecomment-")||!r[8].includes("#L"))throw Error("dictamen "+id);
+ if(dup&&!rows.has(dup))throw Error("duplicado sin registro");
+ if(id==="W2740307432"&&(!r[6]||stage2))throw Error("P sin pendiente");
+ if(id==="W2272042402"&&(!r[8].includes("W2076402187")||!r[8].includes("no corroboración independiente")||!rows.has("W2076402187")))throw Error("genealogía Helena");
+ const label=stage1==="D"?"D":stage2||"P";counts[label]=(counts[label]||0)+1;
+ }
+ if(c.filter(r=>r[5]==="I").length!==56)throw Error("saldo I");
+ return {filas_previas:b.length-1,filas_totales:c.length-1,I:c.filter(r=>r[5]==="I").length,counts};
+}
+function tests(d,p,a,doc,cola,base,current){
+ const h=verify(d,p,a,doc,cola), t=formal(base,current);
+ const again=JSON.stringify([verify(d,p,a,doc,cola),formal(base,current)])===JSON.stringify([h,t]);
+ if(!again)throw Error("repetición");
+ const neg={};
+ for(const [key,fn] of Object.entries({
+  id:()=>verify(d,p,a,doc.split("\n").map((line,i)=>i===183?line.replace("| W7222850024 |","| W9999999999 |"):line).join("\n"),cola),
+  linea:()=>verify(d.replace("W7222850024:L184","W7222850024:L185"),p,a.replace("W7222850024:L184","W7222850024:L185"),doc,cola),
+  decision:()=>formal(base,current.replace('"W2740307432","P"','"W2740307432","D"')),
+  perdida:()=>formal(base,current.replace(/\n[^\n]*W2272042402[^\n]*/,"")),
+  historial:()=>formal(base,current.replace("Representación conceptual del rol","ALTERADO"))
+ })) {try{fn();neg[key]=false}catch{neg[key]=true}}
+ if(!Object.values(neg).every(Boolean))throw Error("negativo no detectado "+JSON.stringify(neg));
+ return {historico:h,formal:t,repeticion:again,negativos:neg}
+}
+const d=readFileSync(resolve(here,"evaluacion-disposiciones-r4-d-20261222.csv"),"utf8");
+const a=readFileSync(resolve(here,"adjudicacion-r4-d-20261222.csv"),"utf8");
+const doc=archived("a7fdf6257aa3410bf8c3217aab93740993736a50","registro-investigacion/replicacion/fase-1-roles/conciliacion-dudosos-r4-20261220.md");
+const cola=archived("3e1fbc91048a1f6a9b46e561f8b97c43aa4fff80","registro-investigacion/replicacion/fase-1-roles/cola-r4-cotejada-20261220.csv");
+const p=archived("a7fdf6257aa3410bf8c3217aab93740993736a50","registro-investigacion/piloto.csv");
+const base=archived("3e1fbc91048a1f6a9b46e561f8b97c43aa4fff80","registro-investigacion/piloto.csv");
+const current=readFileSync(resolve(here,"../../piloto.csv"),"utf8");
+console.log(JSON.stringify(tests(d,p,a,doc,cola,base,current)));
