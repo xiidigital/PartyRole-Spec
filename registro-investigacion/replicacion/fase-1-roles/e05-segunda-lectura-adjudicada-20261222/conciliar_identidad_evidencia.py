@@ -49,7 +49,8 @@ def build():
  groups=defaultdict(list)
  for r in survivors:groups[r['grupo_identidad_exacta']].append(r)
  files=sorted(set(ROOT.glob('registro-investigacion/**/*.csv'))|set(ROOT.glob('02-bibliografia/**/*.csv')))
- files=[p for p in files if p.resolve()!= (OUT/'adjudicacion-segunda-lectura.csv').resolve() and p.resolve()!= (OUT.parent/'e05-relaciones-pendientes-20261219/registro-segunda-lectura.csv').resolve() and OUT not in p.parents]
+ DERIVED=OUT.parent/'resumenes-json-exactos-e05-20261222'
+ files=[p for p in files if p.resolve()!= (OUT/'adjudicacion-segunda-lectura.csv').resolve() and p.resolve()!= (OUT.parent/'e05-relaciones-pendientes-20261219/registro-segunda-lectura.csv').resolve() and OUT not in p.parents and DERIVED not in p.parents]
  evidence=[]
  raw=[]
  for p in files:
