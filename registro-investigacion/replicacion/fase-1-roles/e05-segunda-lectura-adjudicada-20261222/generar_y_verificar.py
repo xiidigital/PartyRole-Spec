@@ -67,7 +67,7 @@ def matches(a: dict[str, str], b: dict[str, str]) -> list[str]:
     if da and da == db:
         out.append("DOI")
     ta, tb = title_key(a), title_key(b)
-    if all(ta) and ta == tb:
+    if all(ta) and ta == tb and (not da or not db or da == db):
         out.append("TITULO_AUTOR_ANIO")
     return out
 
@@ -86,20 +86,13 @@ def ufind_groups(rows: list[dict[str, str]]) -> list[list[int]]:
         if a != b:
             parent[b] = a
 
-    by_key: dict[tuple, int] = {}
-    for i, r in enumerate(rows):
-        keys = [("id", x) for x in ids_of(r)]
-        d = norm_doi(r.get("doi", ""))
-        if d:
-            keys.append(("doi", d))
-        tk = title_key(r)
-        if all(tk):
-            keys.append(("title-author-year",) + tk)
-        for k in keys:
-            if k in by_key:
-                union(i, by_key[k])
-            else:
-                by_key[k] = i
+    # Pairwise exact comparison prevents merging different DOI records merely
+    # because their titles happen to match. A title/author/year fallback is
+    # valid only when at least one side lacks a DOI.
+    for i, a in enumerate(rows):
+        for j in range(i):
+            if matches(a, rows[j]):
+                union(i, j)
     groups: dict[int, list[int]] = defaultdict(list)
     for i in range(len(rows)):
         groups[find(i)].append(i)

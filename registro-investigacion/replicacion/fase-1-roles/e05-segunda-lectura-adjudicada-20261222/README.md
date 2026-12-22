@@ -1,39 +1,44 @@
 # Adjudicación conservadora de segunda lectura E-05 · 2026-12-22
 
-**Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#245](https://github.com/xiidigital/PartyRole-Spec/pull/245). Este control aditivo usa solo los títulos, etiquetas, notas/localizadores y decisiones ya versionados. No amplía las 22 combinaciones E-05, no consulta índices ni textos y no modifica `piloto.csv`, #244, el protocolo ni las matrices históricas.
+**Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR #245](https://github.com/xiidigital/PartyRole-Spec/pull/245). Esta revisión finita procesa las 1.131 apariciones del registro fijado de #240, sin consultar índices ni textos nuevos y sin modificar protocolo, selección, `piloto.csv` o #244. La matriz original y sus localizadores permanecen intactos. Una aparición no equivale a una obra: las identidades exactas solo agrupan procedencias para deduplicar la cola, que sigue reteniendo cada fila.
 
-## Resultado de la adjudicación
+## Resultado completo
 
-El CSV histórico conserva 1.131 apariciones, no 1.131 obras: 1.012 filas marcadas D más 223 ordinales décimos, con 104 filas compartidas. La matriz original, las 20 celdas con datos y sus claves permanecen intactas; dos celdas sin casos no se inventan. El resultado derivado conserva una fila por `clave_fila` y añade disposición y fundamento.
-
-| Disposición derivada | Filas | Tratamiento |
+| Estado derivado | Apariciones | Lectura operativa |
 |---|---:|---|
-| `E1_FINAL_TITULO` | 36 | Exclusión temática inequívoca por título, con motivo individual. Son 18 claves OpenAlex únicas reproducidas en las dos variantes históricas `modeling`/`modelling`; se preservan sus 36 apariciones. |
-| `D_SIGUE_PENDIENTE` | 560 | La propuesta sigue dudosa; para convertirla en decisión hace falta el nivel textual previsto por E-05 o evidencia ya admitida que despeje cada caso. |
-| `AJENO_NO_RATIFICADO` | 501 | La etiqueta `AJENO_TITULO` no se ratifica automáticamente. Queda como saldo de cotejo de títulos/razones; no se declara que las 501 requieran texto completo. |
-| `P_SIGUE_PENDIENTE` | 34 | Se conservan como P. Ninguna pasa a I. |
+| `E1_FINAL_TITULO` | 48 | 36 decisiones anteriores preservadas byte por byte y 12 nuevas exclusiones inequívocas por el objeto explícito del título. |
+| `P_REEVALUADO_TITULO` | 931 | 405 AJENO y 526 D pasan al cotejo textual/segundo nivel; no son inclusiones. |
+| `P_DUPLICADO_PILOTO_EXISTENTE` | 2 | W4405285128 y W4381888725 ya constan P/A. Se conserva ese estado y ambas procedencias. |
+| `P_SIGUE_PENDIENTE` | 34 | Propuestas P históricas conservadas. |
+| `D_PENDIENTE_TEXTO` | 116 | 83 AJENO con duda de título y 33 D que el título no resuelve. |
 
-Las 36 E1 son títulos de mecanismos microbiológicos, biomédicos, fisiológicos, ecológicos, climáticos, hidrológicos, geomorfológicos o mecánicos cuyo «papel» recae expresamente en procesos/variables naturales. En cada fila se comprueba el título completo y se explica por qué el objeto no representa actor, party, identidad, asignación, facultad o participación. No se usa la disciplina por sí sola ni se excluyen mecanismos de software transferibles: los títulos de agentes, ontologías, algoritmos y sistemas técnicos no entran en esta lista. Tampoco se excluyen títulos por género o por falta de acceso.
+Las 501 filas `AJENO_TITULO` se revisaron todas: 12 E1, 405 P, 83 D y una coincidencia exacta P/A. Las 560 D se revisaron todas: 526 P, 33 D y una coincidencia exacta P/A. Las propuestas P reflejan que el título señala un objeto, relación, identidad, rol, participación, ontología o mecanismo transferible que necesita comprobación; no prueban que una obra cumpla el criterio formal ni que haya que obtener un documento por fila. Los 116 D no se excluyen por vaguedad o falta de acceso.
 
-Las restantes propuestas AJENO quedan sin ratificar cuando el título nombra partidos, relaciones, identidad, organización, sociedad, comunidades, profesión, política, ontología o mecanismos potencialmente transferibles; incluyen homónimos partidistas y usos sociales que no pueden resolverse por una palabra aislada. El corte no convierte DUDOSO en E1 ni P en I. Las filas y notas originales se pueden seguir en cada `referencia_comentario` conservada en `adjudicacion-segunda-lectura.csv`.
+Las 12 nuevas E1 se sostienen por el objeto completo expresado en el título: tres modelos de artefactos físicos/urbanos (reactores, normativa urbana y vasijas); dos usos de “Party Game” en replicación biológica; una demografía del sector minorista; dos apariciones del mismo modelo conceptual de histéresis; dos apariciones del modelo de congruencia de roles de género y sesgo de recursos; y dos del modelo de carga de roles sociales de mujeres como riesgo cardíaco. En los dos últimos casos, la exclusión se basa en el fenómeno social/sanitario explícito sin mecanismo técnico de parties, facultad, asignación o participación; no en la palabra género. Las apariciones repetidas conservan proveedor, celda, página, ordinal e ID.
 
-## Cruces e identidades
+## Cruces, identidades y saldo documental
 
-La prueba compara cada aparición contra `piloto.csv` del commit base, las 35 disposiciones R4-P de #244 y las 83 E1 de #245, con ID normalizado, DOI normalizado y título+autor inicial+año exactos. Hay tres filas con ID de piloto: W2121939662 ya es I, W4381888725 y W4405285128 conservan P/acceso pendiente. No coinciden con las 36 E1 finales. No hay coincidencia exacta con las 35 R4-P ni con las 83 E1 de #245. No se transforma ninguna colisión en decisión por semejanza.
+Los 501 AJENO contienen 67 grupos de identidad exacta (135 apariciones agrupadas, 68 excedentes) y 433 unidades de identidad. Hay un cruce exacto, W4405285128, con el piloto base P/A; ninguno con las 35 decisiones R4-P de #244 ni las 83 E1 R4/R5 de #245. Las 560 D contienen 50 grupos exactos (100 filas, 50 excedentes), equivalentes a 510 unidades: un cruce con W4381888725 P/A y cero con R4-P, E1 previas, E1 del lote AJENO o E1 R4/R5. No se equiparan títulos similares ni DOIs distintos. Para agrupación se usa ID exacto, DOI normalizado, o título+autor inicial+año completos si los DOI no entran en conflicto.
 
-Las apariciones internas se vinculan en componentes de identidad exacta (ID, DOI o título+autor+año completo) solo para señalar duplicación de procedencia: 141 componentes abarcan 285 filas (144 apariciones excedentes). Se conservan las 1.131 filas; no se presenta ese cálculo como obras únicas ni se suman las distintas claves como denominadores independientes. La duplicación conocida de ambas variantes históricas explica 18 de esos componentes; las otras repeticiones siguen con su proveedor/localizador original.
+En toda la fuente hay 138 componentes con duplicación, 277 apariciones en esos componentes y 139 apariciones excedentes. Es una medida de identidad exacta, no un número de documentos a descargar ni una reducción de las 1.131 filas. La matriz original sigue marcando 1.012 registros D y 223 ordinales décimos, con 104 compartidos; se conserva cada clave y localizador. Los estados nuevos no cambian las propuestas originales. No se declara completa la fase 1: aún falta resolver los 116 D con evidencia de nivel suficiente, cotejar los P en la siguiente etapa y demostrar una ronda completa sin nuevas obras elegibles.
 
-## Bibliografías archivadas de las 30 I
+## Conciliación bibliográfica previamente archivada
 
-Sin repetir los cotejos ni hacer consultas nuevas, reutilicé el corte de salientes archivado: #207 mantiene 15 menciones/14 destinos en secciones delimitadas; #241 mantiene 38 pares/12 destinos y una traza para los 16 orígenes que antes no tenían arista. Ningún dato declara bibliografías completas. El paquete de salientes de 30 I conserva además 13 pares dirigidos adicionales, las discrepancias identificadas y las adendas de fichas #210/#211. No hay un match exacto por ID o DOI entre sus destinos registrados y las 36 filas E1 adjudicadas aquí; por tanto, esas aristas no originan nuevas decisiones ni candidatos.
+Se conserva el cotejo anterior sin volver a consultar referencias: #207 contiene 15 menciones/14 destinos en un corte delimitado; #241 contiene 38 pares/12 destinos y una arista para cada uno de los 16 orígenes antes sin traza. Ninguno representa bibliografías completas. El paquete saliente previo conserva además 13 pares dirigidos adicionales, discrepancias y adendas de #210/#211. Ese corte había fijado 12 referencias delimitadas: un registro recuperado, tres menciones anidadas en respuestas bibliográficas y ocho sin coincidencia literal en el corte consultado. Las cinco listas declaradas completas conservan 84 entradas visibles; las entradas no se interpretan como 84 obras elegibles. La página anunciada con 75 referencias está parcialmente visible y no se trata como lista completa. Los tres DOI que ese cotejo identificó como ausentes no se repiten. Este bloque de segunda lectura no añade destinos ni cambia esas clasificaciones.
 
-La conciliación archivada de #210/#211 ya había fijado 12 referencias delimitadas: una con registro recuperado, tres menciones solo anidadas en respuestas bibliográficas y ocho sin coincidencia literal en el corte entonces cotejado. Se respetan esos estados y los tres DOI que esa conciliación ya identificó como ausentes no se vuelven a consultar ni se recirculan. Las cinco bibliografías enumeradas como completas en las adendas conservan 84 entradas visibles en total; son entradas, no 84 obras elegibles, y la página parcialmente visible anunciada con 75 referencias no se declara completa. El siguiente cotejo independiente debe comenzar por referencias con ID/DOI exacto ya presente en esos archivos, guardar el localizador de edición/página y distinguir la referencia puntual de la cobertura integral de una lista. Para las entradas de #210/#211 sin coincidencia literal previa, el artefacto solo conserva claves de título, así que requieren edición/localizador exactos antes de un cotejo por identidad; no las presento como candidatas elegibles.
+## Recuento completo por celda
 
-## Reproducción
+El CSV `recuento-por-celda.csv` tiene el detalle exacto de las 20 celdas con registros; cada fila conserva su procedencia en `adjudicacion-segunda-lectura.csv`. Las dos celdas vacías de la cobertura E-05 no reciben filas inventadas. `resultado-501.json` y `resultado-d.json` desglosan los lotes finitos AJENO y D.
+
+## Reproducción y controles
+
+Desde la raíz del repositorio:
 
 ```sh
-python3 -B registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222/generar_y_verificar.py
-sha256sum registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222/{decisiones-e1-titulo.csv,adjudicacion-segunda-lectura.csv,recuento-por-celda.csv,resultado.json}
+python3 -B registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222/revaluar_ajeno.py
+python3 -B registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222/revaluar_d.py
+python3 -B registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222/verificar_lote_completo.py
+(cd registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222 && sha256sum -c SHA256SUMS)
 ```
 
-El verificador reconstruye insumos desde blobs fijados: segunda lectura y piloto en `972e4dc55ff833672e90890c32ce9b83bddc5788`, R4-P en `a08523be8bcb391db372c4a42a1079d923d974b9` y E1 R4/R5 en `026decc497e68957a71c7f2d77ff2ea326647be0`. Controla cardinalidad y claves, título/ID/razón exactos de cada E1, etiquetas no promocionadas, conservación del cruce D/décimos, saldos por celda y no coincidencia exacta de las E1 nuevas. Los negativos alteran ID, título y razón, omiten fila e intentan promocionar P; la ejecución falla ante inconsistencia. Es una prueba offline; no acredita saturación, una ronda completa ni cierre de fase 1.
+Las entradas se reconstruyen desde blobs Git fijados: el registro y `piloto.csv` en `972e4dc55ff833672e90890c32ce9b83bddc5788`, R4-P en `a08523be8bcb391db372c4a42a1079d923d974b9`, las 83 E1 y las 36 decisiones anteriores en `d1a169a27a49b57583e4c54ac70acd9ff99e1fdf`. El control integrado compara el conjunto exacto de claves, valida 501/560 filas, conserva las 36 E1 anteriores idénticas, verifica las 1.012/223/104 apariciones históricas, limita los estados al vocabulario registrado y rechaza omisiones, filas duplicadas, E1 sin motivo o promoción a I. Los dos verificadores de lote comprueban los cruces exactos e identidades. `SHA256SUMS` cubre la matriz, los resúmenes, verificadores y este README. Es una adjudicación de título/metadatos, no una ronda de textos ni prueba de saturación.
