@@ -51,7 +51,7 @@ El proyecto cuenta con preguntas de investigación, un protocolo metodológico 1
 ## Limitaciones
 
 - La búsqueda bibliográfica inicial fue exploratoria y no exhaustiva. No se consultaron Scopus ni Web of Science.
-- El contenido de algunas fuentes se verificó mediante página editorial o repositorio institucional; la ficha indica el nivel de lectura.
+- El contenido de algunas fuentes se verificó mediante página editorial o repositorio institucional; la ficha indica el nivel de lectura. En PR-03, las lecturas de O03/O14 de [#225](https://github.com/xiidigital/PartyRole-Spec/pull/225) quedan exploratorias para reproducción local: los hashes identifican copias servidas el 19-dic, no archivos preservados; O03 conserva derechos reservados y el permiso O14 no está verificado. O05 tiene resumen editorial en #225 y una manifestación HTML no verificable reportada en [#239](https://github.com/xiidigital/PartyRole-Spec/pull/239); no se equiparan.
 - Faltan términos de búsqueda validados, cribado reproducible, segunda persona revisora y registro de exclusiones.
 - Los antecedentes de marzo–noviembre se reconstruyen a partir de una nota retrospectiva del 2026-12-12; la especificación Django del 12 de julio corrobora solo los puntos delimitados en el cotejo. Las discusiones del 11 y del 14 de noviembre respaldan las afirmaciones fechadas en su cotejo. Los cuatro pasajes de marzo–mayo respaldan las propuestas fechadas en su tabla. Las atribuciones restantes conservan su carácter retrospectivo.
 
@@ -70,6 +70,10 @@ flowchart LR
   It01[I-01] --> A[4 incidencias]
   It02[I-02] --> B[7 incidencias]
 ```
+
+## Adenda PR-03 · lectura dirigida de O12 Toyoshima (2020b) · #228
+
+La rama de [#228](https://github.com/xiidigital/PartyRole-Spec/pull/228) documenta la edición por DOI 10.3233/AO-190219 y el localizador corregido: §2.2, pp. 65–66; mantiene diferenciados potencial/disposición, realización, asignación y acto. El texto se leyó en una carga pública de autor; el propio registro no acredita igualdad de bytes con la edición editorial, licencia ni conservación de la copia. El pendiente de #227 —las dos llamadas finas de SRC-0003— permanece separado. No añade obras o menciones y no cambia el corte histórico 15/14 de #207 ni decide inclusión.
 
 ## Adenda PR-12 · dos variantes de modelado conceptual (2026-12-18)
 
