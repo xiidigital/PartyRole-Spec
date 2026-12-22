@@ -141,3 +141,7 @@ La [conciliación reproducible](../registro-investigacion/replicacion/fase-1-rol
 ### PR-12 · formalización adjudicada E-05 de #247 · 2026-12-22
 
 La rama `codex/e05-247-formalizacion-20261222` parte de `bc05cc6923ed158e99926b29ee9fcccab87487d9` y formaliza 210 dictámenes ya adjudicados (188 E1, 6 E2, 16 I) en [el paquete reproducible](../registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20261222/README.md). Añade filas al piloto conservando byte por byte las 108 anteriores; las 656 P y 41 D permanecen pendientes. Verificador offline, conciliación de identidades exactas y seis negativos incluidos. Sin nuevas búsquedas; no declarar saturación/cierre de fase 1. PR pendiente de revisión exacta, sin autorización de fusión.
+
+### Adenda de consolidación E-05 · #131 · 2026-12-22
+
+La rama de consolidación reutiliza `27ed3efc` sobre el `main` `8143925a40c3157b96a46313f1eb6dd7de0d78a2`. Corrige atribución de recibos propios, preserva 30 históricos, identifica 43 I sin recibo propio, documenta 35 aristas incidentales #244 y la matriz verdadera de seis #246 + 16 #248. Añade 19 adjudicaciones locales (8 E1, 7 P, 4 I retenidas) y mantiene el cruce 364 sin inferir nuevas inclusiones. [Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/consolidado-cierre-e05-20261222/README.md). Vínculo remoto: [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131); un solo PR de avance pendiente de revisión; no fusionar ni cerrar fase 1.
