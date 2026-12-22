@@ -810,6 +810,14 @@ Corregí `enumerate(rows, 2)` en `conciliar_identidad_evidencia.py`: el contador
 El ID exacto SRC-001 “Farewell to the Party Model?” queda en líneas físicas 865 y 1069 del cruce de 22 archivos válidos (antes 863 y 1067). Se regeneraron cola, evidencia CSV, resultados JSON y manifiesto. Conteos de dictamen sin cambio: 842 P y 65 D; conciliación: 965 identidades, 1.083 apariciones. Pendiente reproducir dos copias limpias con `--check-manifest` y solicitar revisión de este head exacto.
 
 
-### 2026-12-22 · PR-12 · integrar seguimiento R1/R2 de #233 sobre main vigente
+### 2026-12-22 · Integración secuencial #185 / #245 y actualización #206
 
-Sincronicé #233 con el `main` que ya integra #185 y #245. Conservé el aporte de 43 obras compartidas, 46 aristas R1 y 43 R2, sin inferir elegibilidad a partir de las aristas. El cotejo de registros ya versionados distingue tres I formales posteriores (W2133727307, W3204449497 y W4206325157), cinco P con texto de etapa 2 y 30 P solo en etapa 1; W2998269553 sigue P tras seguimiento textual. Las tres filas omitidas en el head previo quedaron reflejadas en la matriz y en los controles fijados a blobs de README B1/piloto. No moví los hilos de revisión. La copia exacta de W4206325157 permanece bloqueada en #229. El nuevo head requiere revisión exacta.
+Tras revisar los heads exactos y comprobar que la integración no pierde cambios, integré #185 (`7b1bc3b4516a14a41a9a0bc23600ec685182ae03`) en `0eab2d664b0b7129bf1abefe2a8364dcf5ab6356` y #245 (`5eeba6df2af81611807ba1ca5f97efe17abcbb73`) en `3bd3c1db9d0e8aa0b1db272117dc304ae91cdecd`. La conciliación de #245 conserva 842 P/65 D; la ronda completa sin nuevas obras elegibles sigue sin demostrarse.
+
+Conservo el seguimiento de #204–#205: los materiales de #204 permanecen bloqueados para redistribución sin permiso versionado; #205 distingue 263 y 349 DOI, cero comunes y unión de 612, con 101 filas sin DOI fuera del cálculo. El lanzador #205 corrió dos veces en una copia limpia con los cuatro blobs fijados (Node v24.24.0), salida igual a traza y SHA-256 `c778284425cc87414c6d5b36d6329af55e54f37412bb71c958d59f80e63bccb3`; constan los negativos de ID compartido y bytes alterados. #201/#202 siguen como contrastes propuestos, no actos reales.
+
+Actualicé aditivamente STATUS y bitácora sobre el main que ya incluye #185/#245, preservando ambos aportes y los históricos. #206 tiene ahora un candidato de integración actualizado; se verificará su contenido y se solicitará revisión del head exacto antes de integrarlo. No alteré el protocolo ni `piloto.csv`.
+
+### 2026-12-22 · Sincronización de #233 tras integrar #206 y #205
+
+Actualicé la rama existente de #233 sobre el `main` que ya incluye #206 y #205. El paquete R1/R2 conserva 43 IDs, 46 aristas R1, 43 aristas R2, sus identidades por DOI/OpenAlex y la conciliación de tres seguimientos textuales; no se deduce elegibilidad de una arista ni se cambia `piloto.csv`. Los conflictos quedaron limitados a las adendas finales de STATUS y bitácora y se resolvieron conservando el main y reanexando el resultado de #233. Esta integración documental crea un head nuevo y requiere revisión exacta; no alteré hilos de revisión.
