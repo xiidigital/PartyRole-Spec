@@ -132,5 +132,7 @@ flowchart LR
 
 [SRC-0138–0141 · DDEX ERN y guías de créditos musicales](ddex.md#edición-y-evidencia).
 
+[SRC-0176 · OCS](SRC-0176.md) y [SRC-0177 · Miyata](SRC-0177.md) son contrastes dirigidos de S-0269; la ficha de trabajo original se registró en #140 y su reemplazo limpio está en [#155](https://github.com/xiidigital/PartyRole-Spec/pull/155). Se conservan licencias, versiones, pasajes y límites en las fichas y la [traza](../registro-investigacion/replicacion/S-0269-lectura-dirigida/README.md). No son altas del corpus ni evidencia de asignación concreta.
+
 [SRC-0178 · Concepción y ejercicio del rol en teoría internacional](SRC-0178.md) · [S-0270 · #142](https://github.com/xiidigital/PartyRole-Spec/issues/142). Lectura dirigida de la versión publicada en LSE Research Online, CC BY 4.0. El texto diferencia expectativas/concepción, cambios en el conjunto de roles y enactment; no constituye una asignación Party–Role.
 [SRC-0179 · Modeling Healthcare Processes Using Commitments: An Empirical Evaluation](SRC-0179.md) · [S-0275 · #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154). JATS PMC4634947.1; licencia CC BY 4.0; lectura dirigida de “Commitments” y figuras 1, 3–4. El contraste sintético no acredita asignación Party–Role, autoridad ni ejercicio.
