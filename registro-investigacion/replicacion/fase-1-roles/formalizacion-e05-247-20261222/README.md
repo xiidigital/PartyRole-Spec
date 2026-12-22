@@ -26,8 +26,9 @@ Desde la raíz del repositorio, con Python 3 y sin llamadas de red:
 ```sh
 python3 registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20261222/formalizar.py
 python3 registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20261222/verificar_formalizacion.py --controles-negativos
+(cd registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20261222 && sha256sum -c SHA256SUMS)
 ```
 
-El primer comando reconstruye el registro y el apéndice de piloto desde la adjudicación fijada; el segundo comprueba fuente, identidad, conteos, etapas, evidencia, derechos, conservación del prefijo del piloto y congruencia de altas. Los negativos deben rechazar: cambio de categoría que simula inclusión injustificada, sustitución de ID, duplicación, omisión, DOI sustituido y apariciones incorrectas. Para repetición limpia se crea otro worktree en el mismo commit base y se ejecutan ambos comandos allí; el CSV formal y el piloto resultante deben coincidir por bytes.
+El primer comando reconstruye el registro y el apéndice de piloto desde la adjudicación fijada; el segundo comprueba fuente, identidad, conteos, etapas, evidencia, derechos, conservación del prefijo del piloto y congruencia de altas. Los negativos deben rechazar: cambio de categoría que simula inclusión injustificada, sustitución de ID, duplicación, omisión, DOI sustituido, apariciones incorrectas y sustitución de `sha256_resumen_utf8` por un hash hexadecimal plausible. Para repetición limpia se crea otro worktree en el mismo commit base y se ejecutan los tres comandos allí; el CSV formal y el piloto resultante deben coincidir por bytes.
 
 La validación está acotada a la adjudicación ya versionada. No reabre búsquedas, no valida por título, no adjudica de nuevo P/D y no declara completa la selección, saturación ni el cierre de fase 1. El nuevo PR requiere revisión del head exacto. No autoriza fusión.

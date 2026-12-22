@@ -33,7 +33,7 @@ def validate(formal, source_rows, pilot_raw):
     require(counts=={'E1':188,'E2':6,'I':16},f'saldos incorrectos: {counts}')
     for row in formal:
         src=bygroup[row['grupo']]
-        for a,b in [('id_proveedor','id_proveedor'),('doi','doi'),('titulo','titulo'),('cohorte','cohorte'),('apariciones','apariciones'),('decision_final','decision_final'),('nivel_evidencia','nivel_evidencia'),('fuente_localizador','fuente_localizador'),('motivo_fuente','motivo_fuente'),('motivo_revision','motivo_revision'),('regla_aplicada','regla_aplicada'),('tipo_huella','tipo_huella'),('bytes_archivo','bytes_archivo'),('sha256_archivo','sha256_archivo'),('copia_publicada','copia_publicada'),('copia_privada_conservada','copia_privada_conservada'),('limite_derechos','limite_derechos'),('coincidencia_piloto_id','coincidencia_piloto_id'),('coincidencia_piloto_doi','coincidencia_piloto_doi')]:
+        for a,b in [('id_proveedor','id_proveedor'),('doi','doi'),('titulo','titulo'),('cohorte','cohorte'),('apariciones','apariciones'),('decision_final','decision_final'),('nivel_evidencia','nivel_evidencia'),('fuente_localizador','fuente_localizador'),('motivo_fuente','motivo_fuente'),('motivo_revision','motivo_revision'),('regla_aplicada','regla_aplicada'),('tipo_huella','tipo_huella'),('bytes_archivo','bytes_archivo'),('sha256_archivo','sha256_archivo'),('sha256_resumen_utf8','sha256_resumen_utf8'),('copia_publicada','copia_publicada'),('copia_privada_conservada','copia_privada_conservada'),('limite_derechos','limite_derechos'),('coincidencia_piloto_id','coincidencia_piloto_id'),('coincidencia_piloto_doi','coincidencia_piloto_doi')]:
             require(row[a]==src[b],f'{row["grupo"]}: {a} difiere de adjudicación')
         d=row['decision_final']; expected=('E1','') if d=='E1' else ('P',d)
         require((row['etapa1'],row['etapa2'])==expected,f'{row["grupo"]}: etapa incorrecta')
@@ -79,6 +79,7 @@ def negatives(formal,src):
     rejected('omisión/conteo',lambda x:x.pop())
     rejected('DOI sustituido',lambda x:x[0].update(doi='10.9999/incorrecto'))
     rejected('apariciones alteradas',lambda x:x[0].update(apariciones='999'))
+    rejected('sha256_resumen_utf8 sustituido',lambda x:x[0].update(sha256_resumen_utf8='a'*64))
     return tests
 
 def main():
