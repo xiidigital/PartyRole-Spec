@@ -77,3 +77,8 @@ flowchart LR
 ## Convenciones de registro
 
 Cada entrada debe describir cambios ya realizados y, cuando exista, enlazar el issue. Evitar registrar tareas futuras como si estuvieran completadas.
+
+
+## 2026-12-21
+
+- PR-12/#222: se agregó adjudicación E-05 por título de 66 propuestas E1 (60 E1 de etapa 1, seis P ante duda), priorización técnica de 37 mecanismos y cierre del balance de recibos entrantes (30/30 I con recibo; la ronda completa sigue abierta). Ver [`citas-entrantes-r5-20261221`](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/README.md).
