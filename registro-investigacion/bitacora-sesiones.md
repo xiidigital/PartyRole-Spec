@@ -825,3 +825,7 @@ Actualicé la rama existente de #233 sobre el `main` que ya incluye #206 y #205.
 ### 2026-12-22 · Sincronización final de #234 después de nuevas integraciones
 
 Actualicé la rama existente de #234 sobre `main` `3fab650a55bddf725ff4db7a5cf835f003a919ad`, preservando sus cinco rutas materiales. Confirmé de nuevo la huella SHA-256 del PDF editorial W3204449497 (`fed44c8c45c7ff435bd5c4ce10bec8b2a3eb850dd85626ac9595f0fde2c88eed`) y el límite de los pasajes sobre axiomas 21/23: distinguen asociación y existencia de evento, pero no identifican por sí solos acto observado ni autoridad. No cambia la decisión de comparador de etapa 2, la selección formal o el protocolo. Solicitar revisión sobre el nuevo head antes de integrar.
+
+### 2026-12-22 · Resincronización final de #237 tras #234
+
+Actualicé #237 sobre `main` `0cf9925e6dbc5f4417b1ee090ba73da559849ea6`, preservando las seis rutas del PR. El verificador mantiene 120 ordinales/1.680 comparaciones y su salida coincide con la traza SHA-256 `84beaa8052a3ac1d07abec72ae817ce3e01b2ee7c03e1808220ddcefce97c3b9`. No aporta decisiones de selección, textos, inclusión formal ni saturación. El nuevo head debe revisarse antes de integrar.
