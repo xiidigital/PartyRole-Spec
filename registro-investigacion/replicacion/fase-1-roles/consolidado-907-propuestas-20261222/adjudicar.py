@@ -6,7 +6,7 @@ from pathlib import Path
 HERE=Path(__file__).resolve().parent
 SOURCE_FILES=['P001-071.csv','P072-142.csv','P143-242.csv','P243-342.csv','P343-442.csv','P443-542.csv','P543-642.csv','P643-742.csv','P743-842.csv','D065.csv']
 OUT=HERE/'adjudicacion-final.csv'
-FIELDS=['grupo','id_proveedor','doi','titulo','cohorte','capa_lote','apariciones','decision_propuesta','estado_base','dictamen_revision','decision_final','estado_adjudicacion','fuente_localizador','nivel_evidencia','motivo_fuente','motivo_revision','regla_aplicada','tipo_huella','bytes_archivo','sha256_archivo','sha256_resumen_utf8','estado_binario','coincidencia_piloto_id','coincidencia_piloto_doi']
+FIELDS=['grupo','id_proveedor','doi','titulo','cohorte','capa_lote','apariciones','decision_propuesta','estado_base','dictamen_revision','decision_final','estado_adjudicacion','fuente_localizador','nivel_evidencia','motivo_fuente','motivo_revision','regla_aplicada','tipo_huella','bytes_archivo','sha256_archivo','sha256_resumen_utf8','estado_binario','copia_publicada','copia_privada_conservada','ruta_copia_privada','limite_derechos','coincidencia_piloto_id','coincidencia_piloto_doi']
 
 def read(path):
     with path.open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
@@ -20,6 +20,7 @@ def main():
     ex={r['grupo']:r for r in read(HERE/'revision-exclusiones.csv')}
     inc={r['grupo']:r for r in read(HERE/'revision-inclusiones.csv')}
     irows={r['grupo']:r for r in read(HERE/'i-propuestas-localizadas.csv')}
+    source_checks={r['grupo']:r for r in read(HERE/'verificaciones-fuentes.csv')}
     if len(source)!=907 or len(ex)!=246 or len(inc)!=20: raise ValueError('Tamaños de entrada inesperados')
     if set(ex)&set(inc): raise ValueError('Una identidad aparece en exclusiones e inclusiones')
     pilot=read(HERE.parents[3]/'registro-investigacion'/'piloto.csv')
@@ -56,21 +57,15 @@ def main():
                 final='I'; status='I_confirmada'
                 rule='Texto y pasaje inspeccionables; la fila conserva edición y huella de la copia cotejada.'
             elif review=='I_ELEGIBLE_DOCUMENTO_PEND':
-                if g=='SRC-S-0217':
-                    final='I'; status='I_confirmada_CC_BY'
-                    rule='PDF editorial exacto preservado; título/autores/DOI coinciden y el propio PDF concede CC-BY.'
-                else:
-                    final='P'; status='P_elegible_con_documento_pendiente'
-                    rule='Mecanismo pertinente en pasaje ya localizado, pero no se conserva copia abierta y verificable; queda P hasta resolver copia/registro/licencia.'
+                if g not in source_checks: raise ValueError(f'{g}: falta fila de fuente/hash/edición/pasaje cotejados')
+                final='I'; status='I_cientificamente_elegible'
+                rule='Texto exacto, edición y pasaje verificables acreditan estructura conceptual elegible. La publicación de la copia y los derechos se registran por separado y no alteran esta decisión científica.'
             elif review=='P_RECTIFICAR_EVIDENCIA':
                 final='P'; status='P_rectificar_evidencia'
                 rule='La evidencia/pasaje necesita rectificación; no se eleva a I.'
             else: raise ValueError(f'{g}: dictamen de inclusión desconocido {review}')
             if (q['localizador'],q['grupo'])!=(q['localizador'],g): raise ValueError(f'{g}: fila de inclusión inconsistente')
             if not q['localizador'].strip(): raise ValueError(f'{g}: falta localizador de inclusión')
-            if g=='SRC-S-0909':
-                final='P'; status='P_copia_autor_no_redistribuible'
-                rule='La copia autor exacta fue cotejada y su huella registrada, pero el PDF dice “Not for redistribution”; por límite verificable de conservación, queda P.'
         else:
             if final not in {'P','D'}: raise ValueError(f'{g}: fila de propuesta sin revisión requerida: {final}')
             status='P_conservada' if final=='P' else 'D_conservada'
@@ -88,7 +83,12 @@ def main():
             'fuente_localizador':loc,'nivel_evidencia':level,'motivo_fuente':source_reason,'motivo_revision':review_reason,
             'regla_aplicada':rule,'tipo_huella':aux.get('tipo_huella',''),'bytes_archivo':aux.get('bytes_archivo',''),
             'sha256_archivo':aux.get('sha256_archivo',''),'sha256_resumen_utf8':aux.get('sha256_resumen_utf8',''),
-            'estado_binario':aux.get('estado_binario',''),'coincidencia_piloto_id':'si' if id_hit else 'no',
+            'estado_binario':aux.get('estado_binario',''),
+            'copia_publicada':source_checks.get(g,{}).get('copia_publicada','no aplica'),
+            'copia_privada_conservada':source_checks.get(g,{}).get('copia_privada_conservada','no aplica'),
+            'ruta_copia_privada':source_checks.get(g,{}).get('ruta_copia_privada',''),
+            'limite_derechos':source_checks.get(g,{}).get('limite_derechos',''),
+            'coincidencia_piloto_id':'si' if id_hit else 'no',
             'coincidencia_piloto_doi':'si' if doi_hit else 'no'})
     if len({r['grupo'] for r in output})!=907: raise ValueError('La salida no tiene 907 claves únicas')
     with OUT.open('w',encoding='utf-8',newline='') as f:

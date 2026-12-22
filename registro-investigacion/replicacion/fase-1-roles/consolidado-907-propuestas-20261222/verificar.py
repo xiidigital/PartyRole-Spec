@@ -21,6 +21,15 @@ EXPECTED_FILE_HASHES={
 'SRC-S-0996':'1cbe7577c5bf9f3f2c0cf67cb14543f806a810ebc87e4d6a9e520664c3143807',}
 EXPECTED_ARCHIVED_HASHES={**EXPECTED_FILE_HASHES,'SRC-S-0217':'d4896e73ecece522cbd0bf5c67dbecb809019fc68f1b05a11d8c5a18a3e8cc78'}
 EXPECTED_RESTRICTED_HASHES={'SRC-S-0909':('3e2f9f1b2bf84ef7a6abcc710178e56703c1e203f82f85175fb09ae1a790c587','800229')}
+EXPECTED_CONSULTED_HASHES={
+'SRC-S-0023':('24d3864377d232a3c65e5aa5a99468d192624927db17f483cdbd87de9f1acb49','261613'),
+'SRC-S-0200':('51dba1c971b508c4467d496f3aec1ded563094e8b4c6bb0a1e0d89d18a048fdf','526573'),
+'SRC-S-0219':('7c838a3d2cb8a91e2eb1ae7261d16174ce6e6cb54ba498fef2eb2e152362aa3f','771860'),
+'SRC-S-0223':('3c9fb545fc44f47c8b24ebec949a4b03f5734a73a2aaf4f1e4f6659174a81724','475771'),
+'SRC-S-0305':('753d3ae6255508b0481d8259a82f97c494e61e40dacdbdb65a96ff15883e0d65','1527696'),
+'SRC-S-0887':('731ef149e58038875f132ab115d82619abb743ff0d62bb5ec4661f720a3fb37a','306296'),
+'SRC-S-1017':('c90340133dfaf1b1d6edd074c9040f412acb033ddbf5506ca31273fec8417fd5','552706'),
+'SRC-S-1119':('d9f0d15f5e15322324e9dc45bc623fbd37b26da135e33ea22a0f2a54cb2714c3','189007')}
 CATEGORIES={'E1','E2','I','P','D'}
 
 def read_csv(path):
@@ -104,7 +113,11 @@ def validate(rows_by_file, base_rows, i_rows, check_manifest=True):
         elif g in EXPECTED_RESTRICTED_HASHES:
             digest,size=EXPECTED_RESTRICTED_HASHES[g]
             fail((x['sha256_archivo'],x['bytes_archivo'])==(digest,size), f'{g}: huella/bytes de la copia autoral cotejada incorrectos')
-            fail(x['tipo_huella']=='archivo_autor_restringido' and 'no redistribución' in x['estado_binario'].casefold(), f'{g}: restricción de copia autoral no documentada')
+            fail(x['tipo_huella']=='archivo_autor_personal_restringido' and ('no se redistribuya' in x['estado_binario'].casefold() or 'no redistribución' in x['estado_binario'].casefold()), f'{g}: restricción de copia autoral no documentada')
+        elif g in EXPECTED_CONSULTED_HASHES:
+            digest,size=EXPECTED_CONSULTED_HASHES[g]
+            fail((x['sha256_archivo'],x['bytes_archivo'])==(digest,size), f'{g}: huella/bytes del archivo consultado incorrectos')
+            fail(x['tipo_huella']=='archivo_consultado_no_publicado', f'{g}: tipo de huella no distingue archivo consultado y copia publicada')
         else:
             fail(not x['sha256_archivo'], f'{g}: huella de archivo no consignada en fuente')
         fail(not x['sha256_resumen_utf8'], f'{g}: no hay huella de resumen sustentada para esta fila')
@@ -115,24 +128,33 @@ def validate(rows_by_file, base_rows, i_rows, check_manifest=True):
     fail(hashlib.sha256(source_pdf.read_bytes()).hexdigest()==EXPECTED_ARCHIVED_HASHES['SRC-S-0217'], '0217: SHA de PDF preservado incorrecto')
     fail(source_pdf.stat().st_size==584149, '0217: tamaño de copia preservada incorrecto')
     fail('CC-BY' in (HERE/'fuentes'/'README.md').read_text(encoding='utf-8'), '0217: licencia abierta/atribución no documentada')
-    fail(len([x for x in i_rows if x['sha256_archivo']])==len(EXPECTED_ARCHIVED_HASHES)+len(EXPECTED_RESTRICTED_HASHES), 'Número de huellas de archivo inesperado')
+    fail(len([x for x in i_rows if x['sha256_archivo']])==len(EXPECTED_ARCHIVED_HASHES)+len(EXPECTED_RESTRICTED_HASHES)+len(EXPECTED_CONSULTED_HASHES), 'Número de huellas de archivo consultado/preservado inesperado')
 
     checked=read_csv(HERE/'verificaciones-fuentes.csv')
     checked_by={r['grupo']:r for r in checked}
     expected_checked={'SRC-S-0023','SRC-S-0200','SRC-S-0217','SRC-S-0219','SRC-S-0223','SRC-S-0305','SRC-S-0887','SRC-S-0909','SRC-S-1017','SRC-S-1119'}
     fail(len(checked)==10 and set(checked_by)==expected_checked, 'verificaciones-fuentes.csv no tiene exactamente las diez identidades revisadas')
     for g,r in checked_by.items():
-        fail(r['respuesta']=='HTTP 200' and r['content_type']=='application/pdf', f'{g}: respuesta/tipo de fuente no comprobado')
-        fail(int(r['bytes_consulta'])>0 and len(r['sha256_consulta'])==64, f'{g}: bytes/SHA de consulta incompletos')
+        fail(r['respuesta']=='HTTP 200' and r['tipo_mime']=='application/pdf', f'{g}: respuesta/tipo de fuente no comprobado')
+        fail(int(r['bytes_cotejados'])>0 and len(r['sha256_archivo'])==64, f'{g}: bytes/SHA de consulta incompletos')
         fail(r['url_exacta'].startswith('https://'), f'{g}: URL exacta no documentada')
+        fail(r['fecha_cotejo']=='2026-12-22' and r['pasaje_verificado'], f'{g}: fecha/pasaje de cotejo ausente')
         source_i=i_by_group.get(g)
         fail(source_i is not None, f'{g}: fuente cotejada no enlaza fila I original')
-        if source_i['sha256_archivo']:
-            fail(source_i['sha256_archivo']==r['sha256_consulta'] and source_i['bytes_archivo']==r['bytes_consulta'], f'{g}: hash/bytes no concilian entre tabla de fuentes e I')
-        expected_decision='I' if g in {'SRC-S-0217','SRC-S-0624','SRC-S-0901','SRC-S-0931','SRC-S-0990','SRC-S-0995','SRC-S-0996'} else 'P'
-        fail(r['decision_final']==expected_decision, f'{g}: decisión de fuente contradice adjudicación esperada')
-        if g=='SRC-S-0217': fail(r['copia_preservada']=='sí' and 'CC-BY' in r['derechos_verificados'], '0217: licencia/copia preservada no documentadas')
-        else: fail(r['copia_preservada']=='no', f'{g}: copia restringida/no licenciada no debe preservarse')
+        fail(source_i['sha256_archivo']==r['sha256_archivo'] and source_i['bytes_archivo']==r['bytes_cotejados'], f'{g}: hash/bytes no concilian entre tabla de fuentes e I')
+        fail(r['decision_cientifica']=='I', f'{g}: cotejo científico no marcado como elegible')
+        if g=='SRC-S-0217': fail(r['copia_publicada']=='sí' and 'CC BY' in r['derechos'], '0217: licencia/copia publicada no documentadas')
+        else: fail(r['copia_publicada']=='no', f'{g}: no afirmar copia publicada sin permiso')
+        expected_private='sí' if g in {'SRC-S-0305','SRC-S-0909'} else 'no'
+        fail(r['copia_privada_conservada']==expected_private, f'{g}: estado de copia privada no concilia con ref/priv')
+        expected_path=f'ref/priv/{g}.pdf' if expected_private=='sí' else ''
+        fail(r['ruta_copia_privada']==expected_path, f'{g}: ruta de copia privada no documentada correctamente')
+        fail(r['derechos'] and r['limite_derechos'], f'{g}: falta explicación de derechos/límite en español')
+        if expected_private=='sí':
+            local=HERE.parents[3]/r['ruta_copia_privada']
+            if local.exists():
+                fail(hashlib.sha256(local.read_bytes()).hexdigest()==r['sha256_archivo'], f'{g}: archivo privado local no coincide con SHA')
+                fail(str(local.stat().st_size)==r['bytes_cotejados'], f'{g}: archivo privado local no coincide con bytes')
 
     if check_manifest:
         lines=MANIFEST.read_text(encoding='utf-8').splitlines()
@@ -163,7 +185,7 @@ def validate(rows_by_file, base_rows, i_rows, check_manifest=True):
     total_cells=table_values[10]
     totals=[sum(int(s[k]) for s in summary) for k in ['filas','apariciones','E1','E1_etapa2','E2','I','P','D']]
     fail(total_cells==['**Total**','**P/D**',*[f'**{x}**' for x in totals]], 'Fila total README no coincide con cohortes.csv')
-    return {'cohortes':cohort_stats,'total':totals,'capa_P_D':{'P':layer_p,'D':layer_d},'claves_sha256':keys_sha,'ids_I':sorted(observed_i),'I_conciliadas':len(i_by_group),'E1_etapa2':len(stage2_e1),'huellas_archivo':len(EXPECTED_ARCHIVED_HASHES)+len(EXPECTED_RESTRICTED_HASHES),'huellas_archivo_preservado':len(EXPECTED_ARCHIVED_HASHES),'huellas_resumen_utf8':sum(bool(x['sha256_resumen_utf8']) for x in i_rows),'base_exacta':True}
+    return {'cohortes':cohort_stats,'total':totals,'capa_P_D':{'P':layer_p,'D':layer_d},'claves_sha256':keys_sha,'ids_I':sorted(observed_i),'I_conciliadas':len(i_by_group),'E1_etapa2':len(stage2_e1),'huellas_archivo_cotejado':len(EXPECTED_ARCHIVED_HASHES)+len(EXPECTED_RESTRICTED_HASHES)+len(EXPECTED_CONSULTED_HASHES),'huellas_archivo_publicado':1,'copias_privadas_gitignored':2,'huellas_resumen_utf8':sum(bool(x['sha256_resumen_utf8']) for x in i_rows),'base_exacta':True}
 
 def validate_final_adjudication(rows_by_file, base_rows, i_rows, final_rows=None):
     final=final_rows if final_rows is not None else read_csv(HERE/'adjudicacion-final.csv')
@@ -173,10 +195,11 @@ def validate_final_adjudication(rows_by_file, base_rows, i_rows, final_rows=None
     fail(set(final_by)==set(source), 'Conjunto de adjudicación final difiere de la capa propuesta')
     exclusions={r['grupo']:r for r in read_csv(HERE/'revision-exclusiones.csv')}
     inclusions={r['grupo']:r for r in read_csv(HERE/'revision-inclusiones.csv')}
+    checked={r['grupo']:r for r in read_csv(HERE/'verificaciones-fuentes.csv')}
     fail(len(exclusions)==246 and len(inclusions)==20 and not(set(exclusions)&set(inclusions)), 'Tamaño/solapamiento de revisiones incorrecto')
     ex_counts={k:sum(r['adjudicacion']==k for r in exclusions.values()) for k in ['confirmable E1','confirmable E2','retener']}
     fail(ex_counts=={'confirmable E1':188,'confirmable E2':6,'retener':52}, f'Saldo de revisión de exclusiones inesperado: {ex_counts}')
-    expected_final_counts={'E1':188,'E2':6,'I':7,'P':665,'D':41}
+    expected_final_counts={'E1':188,'E2':6,'I':16,'P':656,'D':41}
     observed_final={k:sum(r['decision_final']==k for r in final) for k in expected_final_counts}
     fail(observed_final==expected_final_counts, f'Saldo final inesperado: {observed_final}')
     retained={g:r for g,r in exclusions.items() if r['adjudicacion']=='retener'}
@@ -201,13 +224,19 @@ def validate_final_adjudication(rows_by_file, base_rows, i_rows, final_rows=None
         elif g in inclusions:
             q=inclusions[g]
             fail(a['dictamen_revision']==q['dictamen'] and a['motivo_revision']==q['motivo_limite'], f'{g}: revisión I no preservada')
-            expect='I' if q['dictamen']=='I_CONFIRMABLE' or g=='SRC-S-0217' else 'P'
+            expect='I' if q['dictamen'] in {'I_CONFIRMABLE','I_ELEGIBLE_DOCUMENTO_PEND'} else 'P'
             fail(a['decision_final']==expect, f'{g}: I/P final no coincide con evidencia documental')
-            if g=='SRC-S-0909': fail(a['decision_final']=='P' and 'Not for redistribution' in a['regla_aplicada'], '0909: debe quedar P por restricción verificable de copia')
+            if g in {'SRC-S-0023','SRC-S-0200','SRC-S-0219','SRC-S-0223','SRC-S-0305','SRC-S-0887','SRC-S-0909','SRC-S-1017','SRC-S-1119'}:
+                fail(a['decision_final']=='I' and a['copia_publicada']=='no' and a['limite_derechos'], f'{g}: límite de derechos debe estar separado de I científica')
         else:
             fail(a['decision_final']==s['propuesta'] and a['decision_final'] in {'P','D'}, f'{g}: P/D original no preservado')
+        if g in checked:
+            q=checked[g]
+            fail(a['decision_final']=='I' and q['decision_cientifica']=='I', f'{g}: derechos no deben rebajar elegibilidad científica')
+            fail(a['copia_publicada']==q['copia_publicada'] and a['copia_privada_conservada']==q['copia_privada_conservada'] and a['ruta_copia_privada']==q['ruta_copia_privada'] and a['limite_derechos']==q['limite_derechos'], f'{g}: estado de copia/derechos no se conserva por separado')
+            fail(a['sha256_archivo']==q['sha256_archivo'] and a['bytes_archivo']==q['bytes_cotejados'] and a['fuente_localizador']==s['fuente'], f'{g}: hash/bytes/localizador no concilian')
     final_i={r['grupo'] for r in final if r['decision_final']=='I'}
-    fail(final_i=={'SRC-S-0217','SRC-S-0624','SRC-S-0901','SRC-S-0931','SRC-S-0990','SRC-S-0995','SRC-S-0996'}, f'Conjunto I final inesperado: {sorted(final_i)}')
+    fail(final_i=={'SRC-S-0023','SRC-S-0200','SRC-S-0217','SRC-S-0219','SRC-S-0223','SRC-S-0305','SRC-S-0624','SRC-S-0887','SRC-S-0901','SRC-S-0909','SRC-S-0931','SRC-S-0990','SRC-S-0995','SRC-S-0996','SRC-S-1017','SRC-S-1119'}, f'Conjunto I final inesperado: {sorted(final_i)}')
     pilot=read_csv(HERE.parents[3]/'registro-investigacion'/'piloto.csv')
     pilot_ids={r['id'].strip().casefold() for r in pilot if r.get('id','').strip()}
     pilot_text='\n'.join('\t'.join(r.values()) for r in pilot).casefold()
@@ -217,8 +246,8 @@ def validate_final_adjudication(rows_by_file, base_rows, i_rows, final_rows=None
         if a['id_proveedor'].strip().casefold() in pilot_ids or (a['doi'].strip() and a['doi'].strip().casefold() in pilot_text): collisions.append(g)
         fail(a['coincidencia_piloto_id']=='no' and a['coincidencia_piloto_doi']=='no', f'{g}: marca de duplicado del piloto divergente')
     fail(not collisions, f'Inclusiones I duplican registros exactos del piloto: {collisions}')
-    fail(sum(r['decision_final']=='I' and r['coincidencia_piloto_id']=='no' and r['coincidencia_piloto_doi']=='no' for r in final)==7, 'No se conciliaron siete I finales sin duplicado exacto en piloto/activos')
-    return {'filas':len(final),'final':observed_final,'retenciones_P_D':retained_final,'I_final':sorted(final_i),'exclusiones_revisadas':ex_counts,'duplicados_exactos_piloto_activos':0,'I_0217_CC_BY':True,'0909_copia_restringida_P':True}
+    fail(sum(r['decision_final']=='I' and r['coincidencia_piloto_id']=='no' and r['coincidencia_piloto_doi']=='no' for r in final)==16, 'No se conciliaron 16 I finales sin duplicado exacto en piloto/activos')
+    return {'filas':len(final),'final':observed_final,'retenciones_P_D':retained_final,'I_final':sorted(final_i),'exclusiones_revisadas':ex_counts,'duplicados_exactos_piloto_activos':0,'elegibilidad_independiente_de_derechos':True,'copias_publicadas':1,'copias_privadas_gitignored':2}
 
 def load_inputs():
     return ({name:read_csv(DIR/name) for name in EXPECTED_FILES},read_csv(BASE),read_csv(HERE/'i-propuestas-localizadas.csv'))
@@ -249,7 +278,7 @@ def negative_tests(rows_by_file,base_rows,i_rows):
     final_expect_fail('omision',lambda data:data.pop())
     final_expect_fail('id_sustituido',lambda data:data[0].__setitem__('id_proveedor','ID-SUSTITUIDO'))
     final_expect_fail('categoria_confirmable',lambda data:next(r for r in data if r['grupo']=='SRC-069').__setitem__('decision_final','P'))
-    final_expect_fail('0909_promocion_sin_derecho',lambda data:next(r for r in data if r['grupo']=='SRC-S-0909').__setitem__('decision_final','I'))
+    final_expect_fail('0909_exclusion_por_derechos',lambda data:next(r for r in data if r['grupo']=='SRC-S-0909').__setitem__('decision_final','P'))
     return tests
 
 if __name__=='__main__':
