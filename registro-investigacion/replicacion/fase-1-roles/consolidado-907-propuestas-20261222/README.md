@@ -1,6 +1,6 @@
 # Consolidado de propuestas E-05, 907 identidades — avance 2026-12-22
 
-Seguimiento de #131. Este paquete concilia los totales que se entregaron en diez cohortes y conserva 18 filas de I propuestas con identificador/DOI, motivo y locator textual explícitos. No convierte propuestas en altas formales ni cambia `piloto.csv`, E-05, E-06 o el protocolo.
+Seguimiento de #131. Este paquete concilia los totales que se entregaron en diez cohortes y conserva 18 filas de propuestas I con identificador/DOI. Dieciséis incluyen un pasaje o localizador textual descrito; SRC-S-0624 y SRC-S-0704 siguen como propuestas con sustento textual pendiente. No convierte propuestas en altas formales ni cambia `piloto.csv`, E-05, E-06 o el protocolo.
 
 ## Recuento conciliado
 
@@ -20,10 +20,10 @@ El verificador reproduce los recuentos de cohortes y valida la coincidencia 1:1 
 
 ## Alcance y límites actuales
 
-- De las 20 I propuestas, 18 tienen aquí fila de ID/DOI y locator textual explícitos. Las otras dos pertenecen al saldo de I del bloque 743–842; la entrega disponible en este hilo aportó los totales, pero no sus filas identificadoras. Se contabilizan en el total y no se inventan.
+- De las 20 I propuestas, 18 tienen aquí fila de ID/DOI. Dieciséis incluyen pasaje/localizador textual descrito. Para SRC-S-0624 y SRC-S-0704, la tabla de cohorte afirma una propuesta basada en texto, pero el material conservado en este paquete no incluye el pasaje; #245 conserva P para ambos y el cruce exacto valida identidad, no sustento. Quedan señaladas como propuestas con sustento pendiente. Las otras dos I pertenecen al bloque 743–842; la entrega disponible aporta el saldo, pero no sus filas identificadoras. Se contabilizan y no se inventan.
 - Los totales de las 907 identidades están conciliados, pero la proyección fila por fila de los dictámenes E1/E2/P/D de las cohortes recibidas aún no está copiada a un CSV de este paquete. La matriz #245 conserva identidad, fuentes y dictamen anterior; no sustituye los dictámenes nuevos de los revisores.
 - Parte de la evidencia es resumen editorial, parte texto completo, parte metadato o falta de acceso. Las tablas originales dejan esos niveles por fila; las categorías aquí no suben el nivel de evidencia.
-- Propuestas I especialmente técnicas: modelo multiparte de contratos, UFO/legal, participación hidrológica, participación de agente en tareas, membresía relacional, contrato What/When/Who, organización multiagente, reparación de alineación dinámica, roles organizacionales AOPOA y encuestas de paradigmas. Cada fila tiene un límite de transferencia en `i-propuestas-localizadas.csv`.
+- Propuestas I especialmente técnicas: modelo multiparte de contratos, UFO/legal, participación hidrológica, participación de agente en tareas, membresía relacional, contrato What/When/Who, organización multiagente, reparación de alineación dinámica, roles organizacionales AOPOA y encuestas de paradigmas. Cada fila tiene un límite de transferencia y un estado de sustento en `i-propuestas-localizadas.csv`.
 - Los PDF/HTML leídos por web no reciben hash de publicación si no se obtuvo el binario exacto; se conserva la limitación de versiones. No se infiere equivalencia por título ni se fusionan versiones editoriales sin cotejo.
 
 Por estos límites, este PR es un avance trazable, no una selección final ni una solicitud de cierre de fase. Requiere revisión; no fusionar sin autorización específica posterior.
