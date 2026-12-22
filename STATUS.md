@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-22
 
 ## Estado general
 
@@ -134,3 +134,7 @@ El [PR #241](https://github.com/xiidigital/PartyRole-Spec/pull/241), integrado e
 - **Total de R4:** 110 IDs = 10 I preexistentes + 23 E1 de etapa 1 + 63 adjudicaciones propuestas (26 I, 34 E1, 2 D, 1 E2) + 14 A. No quedan IDs de este corte sin propuesta o impedimento localizado. Las 26 I propuestas no son 26 nuevas altas ni están acreditadas como semillas en los recibos de R1–R5: [cotejo](https://github.com/xiidigital/PartyRole-Spec/pull/243#issuecomment-7939585242). No hay autorización para repetir o ampliar la búsqueda por esa sola razón.
 
 Próxima acción: revisar la pertinencia de las propuestas por mecanismo y genealogía, distinguir evidencia de control de contribuciones independientes, adjudicar en el instrumento las decisiones definitivas y conciliar las referencias restantes de las I de `main`. Los 14 accesos siguen separados, sin excluir por falta de texto. R5 conserva sus propios pendientes de selección. No se altera `piloto.csv`, E-05, E-06 ni se declara cerrada fase 1. [Seguimiento #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [reclamos #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7940205877).
+
+## Adenda PR-12 · documentación del cotejo R1 en #234 · 2026-12-22
+
+La rama de [PR #234](https://github.com/xiidigital/PartyRole-Spec/pull/234), `pr-12-textos-p-r1-20261219`, se concilió con `main` `972e4dc55ff833672e90890c32ce9b83bddc5788` y conserva su aporte sobre tres P de R1: W2998269553, W2133727307 y W3204449497. La corrección ya registrada de los axiomas 21/23 distingue existencia lógica de alguna asociación de evento de identificación de un acto observado o de autoridad real. La copia editorial de W3204449497 permanece versionada con atribución CC BY 4.0; el SHA-256 local coincide con el manifiesto de atribución. Esta adenda actualiza el seguimiento de #234 sin cambiar selección, `piloto.csv` ni protocolo, y no reemplaza el estado ni los artefactos de #244 o #245. PR #234 sigue abierto; falta la revisión del head actualizado.
