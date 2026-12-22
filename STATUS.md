@@ -71,6 +71,10 @@ flowchart LR
   It02[I-02] --> B[7 incidencias]
 ```
 
+## Adenda PR-03 · lectura dirigida de O12 Toyoshima (2020b) · #228
+
+La rama de [#228](https://github.com/xiidigital/PartyRole-Spec/pull/228) documenta la edición por DOI 10.3233/AO-190219 y el localizador corregido: §2.2, pp. 65–66; mantiene diferenciados potencial/disposición, realización, asignación y acto. El texto se leyó en una carga pública de autor; el propio registro no acredita igualdad de bytes con la edición editorial, licencia ni conservación de la copia. El pendiente de #227 —las dos llamadas finas de SRC-0003— permanece separado. No añade obras o menciones y no cambia el corte histórico 15/14 de #207 ni decide inclusión.
+
 ## Adenda PR-12 · dos variantes de modelado conceptual (2026-12-18)
 
 El [PR #183](https://github.com/xiidigital/PartyRole-Spec/pull/183), borrador de #131 coordinado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594), registra dos variantes ejecutadas, sin modificar la fila histórica PR-12 ni consultas anteriores. El paquete contiene 600 filas de proveedor, no 600 obras. De ellas, 37 apariciones/filas reciben `PERTINENTE_TITULO` (OpenAlex: 16 por variante; Crossref: 4 para `modeling` y 1 para `modelling`). Sus 18 valores de clave de deduplicación no constituyen un recuento verificado de obras únicas. OpenAlex se detuvo en p. 2 (4/100 por variante); Crossref en p. 1 (1/100 y 4/100). El cribado es por título y no decide inclusión final ni modifica E-05/E-06/E-08.
