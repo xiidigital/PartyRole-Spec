@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 BASE = "972e4dc55ff833672e90890c32ce9b83bddc5788"
-R4P = "a08523be8bcb391db372c4a42a1079d923d974b9"
+R4P = BASE
 E1 = "026decc497e68957a71c7f2d77ff2ea326647be0"
 SRC = "registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/registro-segunda-lectura.csv"
 PILOT = "registro-investigacion/piloto.csv"

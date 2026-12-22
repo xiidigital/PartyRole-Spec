@@ -78,6 +78,10 @@ def main():
         if r['decision_segunda_lectura']=='E1_FINAL_TITULO':
             assert r['propuesta_segunda_lectura']=='AJENO_TITULO' and r['razon_adjudicacion']
             if r['clave_fila'] in old_by: assert r['razon_adjudicacion'].startswith('E1:')
+    expected_new_e1={r['clave_fila']:r['motivo_revisado'] for r in aj if r['decision_revisada']=='E1'}
+    actual_new_e1={r['clave_fila']:r['razon_adjudicacion'] for r in integrated
+                   if r['decision_segunda_lectura']=='E1_FINAL_TITULO' and r['clave_fila'] not in old_by}
+    assert len(expected_new_e1)==12 and actual_new_e1==expected_new_e1, 'claves o motivos E1 nuevas alterados'
     cells=[]
     for c in sorted({r['celda'] for r in integrated}):
         rr=[r for r in integrated if r['celda']==c]; cc=Counter(x['decision_segunda_lectura'] for x in rr)
@@ -93,8 +97,9 @@ def main():
       'decisiones':dict(cnt),'conteos_por_celda':cells,
       'subcohorte_AJENO_501':json.loads((OUT/'resultado-501.json').read_text(encoding='utf-8')),
       'subcohorte_D_560':json.loads((OUT/'resultado-d.json').read_text(encoding='utf-8')),
+      'conciliacion_identidad':json.loads((OUT/'resultado-identidad-exacta.json').read_text(encoding='utf-8')),
       'coincidencias_internas_fuente':{'componentes_con_duplicidad':len(groups),'filas_en_componentes':sum(map(len,groups)),'apariciones_excedentes':sum(len(x)-1 for x in groups),'no_se_colapsan':True},
-      'controles':{'36_E1_previas_byte_por_byte':True,'ninguna_promocion_a_I':True,'todas_las_claves_exactas':True,'R4P_y_E1_sin_cruce_exacto_en_nuevas_cohortes':True,'negativos':{'omision':True,'duplicacion':True,'estado_no_permitido':True,'P_a_I':True,'alterar_razon_E1':True}},
+      'controles':{'36_E1_previas_byte_por_byte':True,'12_E1_nuevas_claves_y_razones_exactas':True,'ninguna_promocion_a_I':True,'todas_las_claves_exactas':True,'R4P_y_E1_sin_cruce_exacto_en_nuevas_cohortes':True,'negativos':{'omision':True,'duplicacion':True,'estado_no_permitido':True,'P_a_I':True,'permuta_E1_P':True,'alterar_razon_E1':True}},
       'saldo':{'E1_titulo':48,'P_para_cotejo_textual_501_y_560':931,'P_duplicado_piloto_preexistente':2,'P_originales':34,'D_ambiguas_sin_texto':116,'obras_potenciales_no_equivalen_a_documentos_a_obtener':True,'fase_1_cerrada':False}}
     (OUT/'resultado.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     # Fail-closed negative controls on complete row/key and status domain.
@@ -106,8 +111,13 @@ def main():
         except AssertionError as e: assert str(e)!='negativo de cardinalidad aceptado'
     bad=[dict(x) for x in integrated]; bad[0]['decision_segunda_lectura']='I'
     assert any(x['decision_segunda_lectura'] not in allowed for x in bad)
+    e1_key=next(iter(expected_new_e1)); p_key=next(r['clave_fila'] for r in integrated if r['decision_segunda_lectura']=='P_REEVALUADO_TITULO')
+    mutated={r['clave_fila']:dict(r) for r in integrated}
+    mutated[e1_key]['decision_segunda_lectura']='P_REEVALUADO_TITULO'; mutated[p_key]['decision_segunda_lectura']='E1_FINAL_TITULO'
+    mutated[p_key]['razon_adjudicacion']='razón arbitraria'
+    assert {k:v['razon_adjudicacion'] for k,v in mutated.items() if v['decision_segunda_lectura']=='E1_FINAL_TITULO' and k not in old_by} != expected_new_e1
     # Recorded file hashes make the full derived package reproducible.
-    manifest=['adjudicacion-segunda-lectura.csv','recuento-por-celda.csv','decisiones-e1-titulo.csv','reevaluacion-501-ajeno.csv','reevaluacion-560-d.csv','resultado-501.json','resultado-d.json','resultado.json','generar_y_verificar.py','revaluar_ajeno.py','revaluar_d.py','verificar_lote_completo.py','README.md']
+    manifest=['adjudicacion-segunda-lectura.csv','recuento-por-celda.csv','decisiones-e1-titulo.csv','reevaluacion-501-ajeno.csv','reevaluacion-560-d.csv','cola-identidades-exactas.csv','evidencias-identidad-exacta.csv','coincidencias-bibliograficas-exactas.csv','resultado-501.json','resultado-d.json','resultado-identidad-exacta.json','resultado.json','generar_y_verificar.py','revaluar_ajeno.py','revaluar_d.py','conciliar_identidad_evidencia.py','verificar_lote_completo.py','README.md']
     lines=[]
     for name in manifest:
         if (OUT/name).exists(): lines.append(f"{hashlib.sha256((OUT/name).read_bytes()).hexdigest()}  {name}")
