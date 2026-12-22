@@ -39,11 +39,37 @@ def method(a,b):
  return ''
 def read_csv(path):
  with path.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+def read_csv_with_physical_starts(path):
+ # DictReader.line_num counts physical lines, including embedded newlines in
+ # quoted fields. All scanned repository CSVs have no blank physical records;
+ # assert this invariant separately below so start=end-of-prior-record+1 is exact.
+ with path.open(encoding='utf-8-sig',newline='') as f:
+  reader=csv.DictReader(f)
+  _=reader.fieldnames
+  prior_end=reader.line_num
+  for row in reader:
+   start_line=prior_end+1
+   prior_end=reader.line_num
+   yield start_line,row
+
+def verify_physical_line_reader():
+ # The first record spans physical lines 2-3; the second starts at line 4.
+ sample='id,title\nSRC-001,\"Farewell to the\nParty Model?\"\nSRC-002,Other\n'
+ reader=csv.DictReader(sample.splitlines(keepends=True))
+ _=reader.fieldnames; prior_end=reader.line_num; starts=[]
+ for row in reader:
+  starts.append(prior_end+1); prior_end=reader.line_num
+ assert starts==[2,4] and starts!=[2,3], starts
+ # A blank physical record is absent from all repository CSVs scanned by build;
+ # when one appears, fail rather than publish an imprecise physical locator.
+ assert not any(not line.strip() for p in sorted(set(ROOT.glob('registro-investigacion/**/*.csv'))|set(ROOT.glob('02-bibliografia/**/*.csv'))) for line in p.read_text(encoding='utf-8-sig').splitlines()), 'CSV con línea física vacía: la regla de localizador requiere adaptar el lector'
+
 def save(path, rows, fields):
  with path.open('w',encoding='utf-8',newline='') as f:
   w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
 
 def build():
+ verify_physical_line_reader()
  source=read_csv(OUT/'adjudicacion-segunda-lectura.csv')
  survivors=[r for r in source if r['decision_segunda_lectura']!='E1_FINAL_TITULO']
  groups=defaultdict(list)
@@ -56,7 +82,7 @@ def build():
  for p in files:
   try: rows=read_csv(p)
   except (UnicodeDecodeError,csv.Error):continue
-  for n,e in enumerate(rows,2):
+  for n,e in read_csv_with_physical_starts(p):
    if any(e.values()):raw.append((p,n,e))
  # Index all versioned CSV rows once. Following only exact ID/DOI/title keys
  # permits transitive joins through a metadata row that preserves both IDs.
@@ -127,6 +153,8 @@ def build():
   if reconciled=='E1_TEXTO_EXISTENTE': actionable='E1_TEXTO_EXISTENTE'
   queue.append({'grupo_identidad_exacta':gid,'id_proveedor':rep['id_proveedor'],'doi':rep['doi'],'titulo':rep['titulo'],'anio':rep['anio'],'autor_inicial':rep['autor_inicial'],'apariciones':str(len(occ)),'claves_fila_y_localizador':loc,'estados_e05':json.dumps(dict(states),ensure_ascii=False,sort_keys=True),'decision_reconciliada':reconciled,'motivo_reconciliacion':why,'evidencia_decision':cite,'estado_cola':actionable,'proxima_accion':nxt,'evidencias_exactas':str(len(hits))})
  assert len(survivors)==1083 and len(groups)==965
+ farewells=[e for e in evidence if e['grupo_identidad_exacta']=='SRC-001' and e['titulo_evidencia']=='Farewell to the Party Model?' and e['archivo_evidencia']=='registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/cruce-filas-validas-22.csv']
+ assert sorted(int(e['fila_csv']) for e in farewells)==[865,1069], farewells
  exact_e1={r['id_proveedor'] for r in queue if r['decision_reconciliada']=='E1_TEXTO_EXISTENTE'}
  assert exact_e1=={'W4405824083','W4405883415'}
  assert all(r['evidencia_decision'] and r['motivo_reconciliacion'] for r in queue if r['decision_reconciliada']=='E1_TEXTO_EXISTENTE')
