@@ -133,3 +133,7 @@ La adenda [referencias salientes frente al inventario](../registro-investigacion
 ## PR-12 · conciliación R1/R2 de 43 IDs · #233
 
 La [conciliación reproducible](../registro-investigacion/replicacion/fase-1-roles/cruce-43-compartidas-r1-r2-20261219/README.md) y [PR #233](https://github.com/xiidigital/PartyRole-Spec/pull/233) cubren 43 obras, 46 aristas R1 y 43 R2, sin dictaminar por las aristas. De las 38 P históricas: tres tienen I formal posterior, cinco tienen seguimiento textual P y 30 siguen solo en etapa 1. W2998269553 sigue P; W4206325157 conserva el bloqueo de copia exacta en [#229](https://github.com/xiidigital/PartyRole-Spec/pull/229). El head sincronizado con main está pendiente de revisión exacta.
+
+### PR-12 · selección R4-D (22-12-2026)
+
+[Expediente y prueba](../registro-investigacion/replicacion/fase-1-roles/seleccion-formal-r4-d-20261222.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Responsable: César Benjamín. Selección propuesta en rama, seis I nuevas con rastreo pendiente; W2740307432 pasó de P a I técnica por [dictamen complementario](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7956948925). [Control sintético](../registro-investigacion/replicacion/fase-1-roles/resultado-woa-compatibilidad-contextual-20261222.json). Sin declarar cierre de fase.

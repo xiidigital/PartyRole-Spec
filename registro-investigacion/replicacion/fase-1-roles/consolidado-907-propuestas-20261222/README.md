@@ -50,3 +50,7 @@ python3 registro-investigacion/replicacion/fase-1-roles/consolidado-907-propuest
 El verificador compara las 907 claves con #245 por grupo exacto, ID, DOI, apariciones y estado base; valida saldos por cohorte, revisiones y la adjudicación final. Rechaza sustitución de ID/DOI, duplicación, omisión, cambio de categoría y apariciones incorrectas tanto en la capa propuesta como en la adjudicada. Las revisiones y archivos quedan fijados en `SHA256SUMS`. Dos snapshots limpios del commit de revisión reprodujeron byte por byte `adjudicacion-final.csv` (SHA-256 `1cb1f89aa14b3ea89b7f3ec1680f5aa150034b02c272469c4673129385790c70`) y pasaron los diez controles negativos.
 
 No hubo nuevas búsquedas temáticas, citas ni consultas Scopus. #247 queda abierto a revisión del head actualizado; no se fusiona sin autorización específica posterior.
+
+### Integración documental posterior
+
+Al sincronizar #247 con la selección R4-D de #246 se conservaron los aportes de ambos PR en `STATUS.md` y `registro-investigacion/bitacora-sesiones.md`. `SHA256SUMS` registra los bytes resultantes de esos documentos junto con los archivos del paquete. La renovación del manifiesto no altera las filas, decisiones ni evidencia de adjudicación; permite repetir el verificador después de esa integración.
