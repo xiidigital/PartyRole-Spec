@@ -1,7 +1,7 @@
 # Conciliación por obra de las 43 coincidencias R1/R2
 
-**Fecha:** 2026-12-19 (CDMX).  
-**Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · reclamo [#76, comentario 7863782581](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863782581).  
+**Fecha:** 2026-12-19 (CDMX).\
+**Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · reclamo [#76, comentario 7863782581](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7863782581).\
 **Estado:** auditoría aditiva por OpenAlex ID; no cambia cribado histórico, E-05, E-06, E-08 ni selección formal.
 
 ## Qué aporta
