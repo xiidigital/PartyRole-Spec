@@ -44,6 +44,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 - [PR-01 — Consolidar antecedentes](borradores/PR-01-antecedentes.md)
 - [PR-02 — Refinar protocolo](borradores/PR-02-protocolo.md)
+- [Cotejo O09 Merrell et al. (2019), #224](../registro-investigacion/replicacion/pr03-cotejo-merrell-2019-20261219.md): CEUR Vol. 2931, paper 25; licencia CC BY 4.0 declarada en la primera página; cotejo no añade la copia.
 - [PR-03 — Analizar teoría de roles](borradores/PR-03-teoria-de-roles.md)
 
 El registro maestro enlaza las discusiones vigentes.
