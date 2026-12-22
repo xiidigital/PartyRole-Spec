@@ -73,7 +73,11 @@ def main():
     hist_raw = git_bytes(P249, hist_path)
     (OUT / "historicos-30.csv").write_bytes(hist_raw)
     historical_rows = csv_rows_bytes(hist_raw)
-    historical_ids = {r.get("id_openalex", "") for r in historical_rows if r.get("id_openalex")}
+    if len(historical_rows) != 30 or "openalex_id" not in historical_rows[0]:
+        raise ValueError("el corte histórico debe contener exactamente 30 claves openalex_id")
+    historical_ids = {r["openalex_id"] for r in historical_rows if r.get("openalex_id")}
+    if len(historical_ids) != 30:
+        raise ValueError("las 30 claves históricas deben ser únicas y no vacías")
     historical_dois = {normalize_doi(r.get("doi_exact", "")) for r in historical_rows if r.get("doi_exact")}
 
     receipt_evidence = receipt_target_rows()
@@ -162,7 +166,9 @@ def main():
         assert sid in source_ids
         key = (sid, tid)
         edges.setdefault(key, {"origin_id": sid, "destination_id": tid, "destination_alias_ids": tid,
-                               "destination_doi": e.get("doi", ""), "destination_title": "",
+                               # Receipt rows carry the citing work's DOI, not the cited destination's DOI.
+                               # Leave it blank until exact destination bibliography evidence supplies one.
+                               "destination_doi": "", "destination_title": "",
                                "cohort": next(x["cohort"] for x in source if x.get("id_openalex") == sid),
                                "evidence": [], "target_status": ""})
         edges[key]["evidence"].append({"kind": "recibo_cita_saliente", "source_locator": e["source_locator"],
@@ -270,7 +276,10 @@ def main():
                         "La ausencia de traza o bibliografía solo describe artefactos locales; no significa cero citas globales.",
                         "No hubo consultas de proveedores, nuevas búsquedas, descargas, cambios a selección ni cambios a #249."],
         "verification": {"origin_to_target_direction_checked_against_raw_receipts": True, "pilot_exact_identity_and_I_status_checked": True,
-                         "history_30_disjoint_from_new_43": True, "no_source_duplicates": True, "inventory_receipt_overlap_deduplicated": True}
+                         "history_30_keys_read_from_openalex_id": True, "history_30_keys_unique": len(historical_ids) == 30,
+                         "historical_destination_ids": len({e["destination_id"] for e in edge_out if e["destination_id"] in historical_ids}),
+                         "history_30_disjoint_from_new_43": True, "no_source_duplicates": True, "inventory_receipt_overlap_deduplicated": True,
+                         "receipt_source_doi_not_copied_to_destination": True}
     }
     (OUT / "saldo.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(summary["directed_pairs"] | {"bibliography_coverage_by_seed": dict(sorted(bib_counts.items())), "sources": len(source)}, ensure_ascii=False))
