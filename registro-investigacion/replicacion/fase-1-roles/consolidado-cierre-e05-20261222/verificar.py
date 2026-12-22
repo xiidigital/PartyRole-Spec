@@ -30,8 +30,12 @@ def exact_source_record(locator,group,doi,source_id):
  return path,start,end,record
 # Frozen source rows and adjudication sets.
 with (ROOT/'registro-investigacion/piloto.csv').open(encoding='utf-8-sig',newline='') as f: pilot=list(csv.DictReader(f))
+historical_path=HERE.parent/'salientes-43-nuevas-20261222'/'piloto-historico-318.csv'
+with historical_path.open(encoding='utf-8-sig',newline='') as f: historical=list(csv.DictReader(f))
 with (BASE/'consolidado-907-propuestas-20261222/adjudicacion-final.csv').open(encoding='utf-8-sig',newline='') as f: final=list(csv.DictReader(f))
-need(len(pilot)==318,'piloto histórico no tiene 318 filas')
+need(len(historical)==318,'snapshot histórico no tiene 318 filas')
+need(pilot[:318]==historical,'prefijo histórico de piloto.csv cambió respecto al snapshot')
+need(len(pilot)==326,'piloto propuesto actual no tiene 326 filas')
 pi={r['id']:r for r in pilot if r['etapa2']=='I'}
 need(len(pi)==73,'piloto histórico no tiene 73 I únicas')
 I248=[r for r in final if r['decision_final']=='I']
@@ -144,4 +148,4 @@ neg={
  'E1_no_sustentado': rejects(sum(r['decision_formal_o_estado']=='E1' for r in a)==9),
 }
 need(all(neg.values()),'un negativo no rechazó la mutación')
-print(json.dumps({'ok':True,'pilot_rows':318,'pilot_I':73,'historic_receipts':30,'no_own_receipt':43,'edges_244':35,'matrix_22':22,'incidentals_22':9,'dossier_19':{'E1_stage2':8,'P':7,'I_proposals':4},'multiline_csv_records_tested':len(multiline),'locator_negative_controls':{'sustitucion_id_rechazada':negative_locator_id,'off_by_one_rechazado':negative_locator_offbyone},'negative_controls':neg},ensure_ascii=False))
+print(json.dumps({'ok':True,'pilot_historical_rows':318,'pilot_proposed_rows':326,'pilot_I':73,'historic_receipts':30,'no_own_receipt':43,'edges_244':35,'matrix_22':22,'incidentals_22':9,'dossier_19':{'E1_stage2':8,'P':7,'I_proposals':4},'multiline_csv_records_tested':len(multiline),'locator_negative_controls':{'sustitucion_id_rechazada':negative_locator_id,'off_by_one_rechazado':negative_locator_offbyone},'negative_controls':neg},ensure_ascii=False))

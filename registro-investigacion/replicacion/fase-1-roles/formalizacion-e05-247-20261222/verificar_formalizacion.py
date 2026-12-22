@@ -52,10 +52,13 @@ def validate(formal, source_rows, pilot_raw):
     require(not(set(ids)&oldids),'colisión ID piloto')
     require(not(set(dois)&olddois),'colisión DOI piloto')
     live=parse(PILOT.read_bytes())
-    require(len(live)==318,'piloto total debe ser 108+210 filas')
+    require(len(live)==326,'piloto propuesto tras #250 debe tener 326 filas')
     require(PILOT.read_bytes().startswith(base_raw),'prefijo histórico piloto alterado')
-    added=live[len(base):]
-    require(len(added)==210,'filas añadidas del piloto no son 210')
+    added=live[len(base):len(base)+210]
+    require(len(added)==210,'filas formalizadas de #247 no son 210')
+    suffix=live[len(base)+210:]
+    require(len(suffix)==8,'el sufijo de #250 debe conservar ocho propuestas')
+    require(all(r.get('etapa2')=='E1' for r in suffix),'el sufijo posterior a #247 no conserva las ocho E1 de etapa 2 de #250')
     formal_byid={r['id_piloto']:r for r in formal}
     require(len({r['id'] for r in added})==210,'ID duplicado en filas piloto añadidas')
     require({r['id'] for r in added}==set(formal_byid),'conjunto piloto añadido distinto')
@@ -64,7 +67,7 @@ def validate(formal, source_rows, pilot_raw):
         require(p['etapa1']==f['etapa1'] and p['etapa2']==f['etapa2'],f'{f["grupo"]}: etapa piloto divergente')
         require(f['grupo'] in p['motivo'] and f['fuente_localizador'] in p['motivo'],f'{f["grupo"]}: piloto omite trazabilidad')
     require(sum(r['decision_final']=='E1' for r in formal)==188 and sum(r['decision_final']=='E2' for r in formal)==6 and sum(r['decision_final']=='I' for r in formal)==16,'saldos cambiaron')
-    return {'formal':len(formal),'E1':counts['E1'],'E2':counts['E2'],'I':counts['I'],'apariciones':sum(int(r['apariciones']) for r in formal),'piloto_total':len(live),'historicas_preservadas':len(base),'P_D_fuera_de_adjudicacion':697}
+    return {'formal':len(formal),'E1':counts['E1'],'E2':counts['E2'],'I':counts['I'],'apariciones':sum(int(r['apariciones']) for r in formal),'piloto_total':len(live),'historicas_preservadas':len(base),'formalizadas_247':len(added),'propuestas_posteriores_250':len(suffix),'P_D_fuera_de_adjudicacion':697}
 
 def negatives(formal,src):
     tests=[]
