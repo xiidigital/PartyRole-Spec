@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Integra y verifica de forma offline las 1.131 filas del segundo corte E-05."""
-import csv, io, json, hashlib, subprocess
+import argparse, csv, io, json, hashlib, re, subprocess
 from collections import Counter
 from pathlib import Path
 import generar_y_verificar as g
@@ -11,6 +11,26 @@ BASE=g.BASE
 OLD="d1a169a27a49b57583e4c54ac70acd9ff99e1fdf"
 SRC=g.SRC
 OLDCSV="registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-adjudicada-20261222/decisiones-e1-titulo.csv"
+MANIFEST=['adjudicacion-segunda-lectura.csv','recuento-por-celda.csv','decisiones-e1-titulo.csv','reevaluacion-501-ajeno.csv','reevaluacion-560-d.csv','cola-identidades-exactas.csv','evidencias-identidad-exacta.csv','coincidencias-bibliograficas-exactas.csv','resultado-501.json','resultado-d.json','resultado-identidad-exacta.json','resultado.json','generar_y_verificar.py','revaluar_ajeno.py','revaluar_d.py','conciliar_identidad_evidencia.py','verificar_lote_completo.py','README.md']
+
+def check_versioned_manifest():
+    path=OUT/'SHA256SUMS'
+    assert path.is_file(), 'falta SHA256SUMS versionado'
+    parsed=[]
+    for n,line in enumerate(path.read_text(encoding='utf-8').splitlines(),1):
+        assert line, f'linea vacia en SHA256SUMS:{n}'
+        match=re.fullmatch(r'([0-9a-f]{64})  (.+)',line)
+        assert match, f'formato invalido en SHA256SUMS:{n}'
+        digest,name=match.groups(); parsed.append((name,digest))
+    names=[name for name,_ in parsed]
+    assert len(names)==len(set(names)), 'ruta duplicada en SHA256SUMS'
+    assert set(names)==set(MANIFEST), f'manifiesto incompleto o con extras: faltan={sorted(set(MANIFEST)-set(names))}, sobran={sorted(set(names)-set(MANIFEST))}'
+    for name,expected in parsed:
+        target=OUT/name
+        assert target.is_file(), f'falta archivo documentado: {name}'
+        actual=hashlib.sha256(target.read_bytes()).hexdigest()
+        assert actual==expected, f'huella distinta para {name}: esperada={expected}, actual={actual}'
+    return len(parsed)
 
 def from_git(rev,path):
     return list(csv.DictReader(io.StringIO(subprocess.check_output(["git","show",f"{rev}:{path}"],cwd=ROOT,text=True,encoding="utf-8"))))
@@ -91,13 +111,16 @@ def main():
     write('recuento-por-celda.csv',cells,list(cells[0]))
     # Source-level exact duplicate groups use the same conservative ID/DOI/title key.
     groups=g.ufind_groups(source)
+    identidad=json.loads((OUT/'resultado-identidad-exacta.json').read_text(encoding='utf-8'))
+    assert identidad['identidades_con_evidencia_csv_exacta']==965
+    assert identidad['apariciones_en_identidades_con_evidencia_csv_exacta']==1083
     summary={
       'fuentes':{'segunda_lectura':BASE,'decisiones_36_preexistentes':OLD,'R4P':g.R4P,'E1_83':g.E1},
       'integridad':{'apariciones':1131,'claves_unicas':1131,'D_originales':1012,'decimos':223,'interseccion_D_decimo':104,'AJENO_restantes_revisadas':501,'D_revisadas':560},
       'decisiones':dict(cnt),'conteos_por_celda':cells,
       'subcohorte_AJENO_501':json.loads((OUT/'resultado-501.json').read_text(encoding='utf-8')),
       'subcohorte_D_560':json.loads((OUT/'resultado-d.json').read_text(encoding='utf-8')),
-      'conciliacion_identidad':json.loads((OUT/'resultado-identidad-exacta.json').read_text(encoding='utf-8')),
+      'conciliacion_identidad':identidad,
       'coincidencias_internas_fuente':{'componentes_con_duplicidad':len(groups),'filas_en_componentes':sum(map(len,groups)),'apariciones_excedentes':sum(len(x)-1 for x in groups),'no_se_colapsan':True},
       'controles':{'36_E1_previas_byte_por_byte':True,'12_E1_nuevas_claves_y_razones_exactas':True,'ninguna_promocion_a_I':True,'todas_las_claves_exactas':True,'R4P_y_E1_sin_cruce_exacto_en_nuevas_cohortes':True,'negativos':{'omision':True,'duplicacion':True,'estado_no_permitido':True,'P_a_I':True,'permuta_E1_P':True,'alterar_razon_E1':True}},
       'saldo':{'E1_titulo':48,'P_para_cotejo_textual_501_y_560':931,'P_duplicado_piloto_preexistente':2,'P_originales':34,'D_ambiguas_sin_texto':116,'obras_potenciales_no_equivalen_a_documentos_a_obtener':True,'fase_1_cerrada':False}}
@@ -116,11 +139,17 @@ def main():
     mutated[e1_key]['decision_segunda_lectura']='P_REEVALUADO_TITULO'; mutated[p_key]['decision_segunda_lectura']='E1_FINAL_TITULO'
     mutated[p_key]['razon_adjudicacion']='razón arbitraria'
     assert {k:v['razon_adjudicacion'] for k,v in mutated.items() if v['decision_segunda_lectura']=='E1_FINAL_TITULO' and k not in old_by} != expected_new_e1
-    # Recorded file hashes make the full derived package reproducible.
-    manifest=['adjudicacion-segunda-lectura.csv','recuento-por-celda.csv','decisiones-e1-titulo.csv','reevaluacion-501-ajeno.csv','reevaluacion-560-d.csv','cola-identidades-exactas.csv','evidencias-identidad-exacta.csv','coincidencias-bibliograficas-exactas.csv','resultado-501.json','resultado-d.json','resultado-identidad-exacta.json','resultado.json','generar_y_verificar.py','revaluar_ajeno.py','revaluar_d.py','conciliar_identidad_evidencia.py','verificar_lote_completo.py','README.md']
-    lines=[]
-    for name in manifest:
-        if (OUT/name).exists(): lines.append(f"{hashlib.sha256((OUT/name).read_bytes()).hexdigest()}  {name}")
+    # Verify the committed manifest without rewriting it, or regenerate it only
+    # in the explicit update mode after requiring every documented file.
+    missing=[name for name in MANIFEST if not (OUT/name).is_file()]
+    assert not missing, f'faltan archivos documentados: {missing}'
+    lines=[f"{hashlib.sha256((OUT/name).read_bytes()).hexdigest()}  {name}" for name in MANIFEST]
     (OUT/'SHA256SUMS').write_text('\n'.join(lines)+'\n',encoding='utf-8')
-    print(json.dumps({'conteos':dict(cnt),'celdas':len(cells),'duplicados_fuente':summary['coincidencias_internas_fuente'],'veredicto':'OK'},ensure_ascii=False))
-if __name__=='__main__': main()
+    print(json.dumps({'conteos':dict(cnt),'celdas':len(cells),'duplicados_fuente':summary['coincidencias_internas_fuente'],'manifiesto':'regenerado','archivos_manifiesto':len(lines),'veredicto':'OK'},ensure_ascii=False))
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description='Verifica el lote E-05 y las huellas versionadas.')
+    parser.add_argument('--check-manifest',action='store_true',help='comparar todos los archivos y hashes con SHA256SUMS sin reescribirlo')
+    if parser.parse_args().check_manifest:
+        print(json.dumps({'manifiesto':'versionado_verificado_sin_reescritura','archivos_manifiesto':check_versioned_manifest(),'veredicto':'OK'},ensure_ascii=False))
+    else:
+        main()
