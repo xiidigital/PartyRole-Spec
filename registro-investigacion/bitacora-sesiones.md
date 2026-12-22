@@ -822,6 +822,10 @@ Actualicé aditivamente STATUS y bitácora sobre el main que ya incluye #185/#24
 
 Actualicé la rama existente de #233 sobre el `main` que ya incluye #206 y #205. El paquete R1/R2 conserva 43 IDs, 46 aristas R1, 43 aristas R2, sus identidades por DOI/OpenAlex y la conciliación de tres seguimientos textuales; no se deduce elegibilidad de una arista ni se cambia `piloto.csv`. Los conflictos quedaron limitados a las adendas finales de STATUS y bitácora y se resolvieron conservando el main y reanexando el resultado de #233. Esta integración documental crea un head nuevo y requiere revisión exacta; no alteré hilos de revisión.
 
-### 2026-12-22 · Sincronización final de #237 tras #233
+### 2026-12-22 · Sincronización final de #234 después de nuevas integraciones
 
-Actualicé #237 sobre `main` `3fab650a55bddf725ff4db7a5cf835f003a919ad`, preservando `incidencias/indice.md` y las tres rutas del paquete. Volví a ejecutar `verificar.py`; mantiene 120 registros, 1.680 comparaciones y SHA-256 `84beaa8052a3ac1d07abec72ae817ce3e01b2ee7c03e1808220ddcefce97c3b9`. El alcance sigue siendo procedencia de exportación, sin decisión de selección o saturación. El nuevo head debe recibir revisión exacta.
+Actualicé la rama existente de #234 sobre `main` `3fab650a55bddf725ff4db7a5cf835f003a919ad`, preservando sus cinco rutas materiales. Confirmé de nuevo la huella SHA-256 del PDF editorial W3204449497 (`fed44c8c45c7ff435bd5c4ce10bec8b2a3eb850dd85626ac9595f0fde2c88eed`) y el límite de los pasajes sobre axiomas 21/23: distinguen asociación y existencia de evento, pero no identifican por sí solos acto observado ni autoridad. No cambia la decisión de comparador de etapa 2, la selección formal o el protocolo. Solicitar revisión sobre el nuevo head antes de integrar.
+
+### 2026-12-22 · Resincronización final de #237 tras #234
+
+Actualicé #237 sobre `main` `0cf9925e6dbc5f4417b1ee090ba73da559849ea6`, preservando las seis rutas del PR. El verificador mantiene 120 ordinales/1.680 comparaciones y su salida coincide con la traza SHA-256 `84beaa8052a3ac1d07abec72ae817ce3e01b2ee7c03e1808220ddcefce97c3b9`. No aporta decisiones de selección, textos, inclusión formal ni saturación. El nuevo head debe revisarse antes de integrar.
