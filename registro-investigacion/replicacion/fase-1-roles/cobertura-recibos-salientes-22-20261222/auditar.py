@@ -8,6 +8,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUT = Path(__file__).resolve().parent
 R5 = ROOT / 'citas-entrantes-r5-20261221'
+EXPECTED_246_ORDER = (
+    'W2272042402', 'W2740307432', 'W4405775388',
+    'W4390048845', 'W4415421906', 'W4405931524',
+)
+EXPECTED_246 = set(EXPECTED_246_ORDER)
 
 def read_csv(path):
     with path.open(encoding='utf-8-sig', newline='') as f:
@@ -22,23 +27,34 @@ def add_target(targets, row, group, ident, doi, title, origin):
 
 def targets_load():
     targets=[]
-    p=ROOT/'formalizacion-e05-247-20261222/adjudicacion-formal-210.csv'
-    for r in read_csv(p):
-        if r['decision_final']=='I':
-            ident=r['id_proveedor']
-            if ident.startswith('https://openalex.org/'):
-                ident=ident.rsplit('/',1)[-1]
-            add_target(targets,r,r['grupo'],ident,r['doi'],r['titulo'],'#248 formalización adjudicada')
-    p=ROOT/'evaluacion-disposiciones-r4-d-20261222.csv'
-    for r in read_csv(p):
-        if r['decision_formal_main']=='I':
-            add_target(targets,r,r['id_openalex'],r['id_openalex'],r['doi_normalizado'],r['titulo'],'#246 formalización adjudicada')
+    # #246 is an additive adjudication over the pilot. Its old
+    # decision_formal_main field contains five pre-existing I rows, not the
+    # six additions. Select the additions by their exact, reviewed IDs.
     p=ROOT/'../..'/'piloto.csv'
+    pilot={}
     for r in read_csv(p):
-        if r['id']=='W2740307432' and r['etapa2']=='I':
-            candidates=read_csv(ROOT/'citas-entrantes-r4-20261220/cribado-r4.csv')
-            title=next((x['title'] for x in candidates if x['citing_openalex_id']==r['id']),'')
-            add_target(targets,r,r['id'],r['id'],'',title,'#246 formalización adjudicada; DOI vacío en piloto')
+        if r['id'] in EXPECTED_246 and r['etapa2']=='I':
+            pilot[r['id']]=r
+    if set(pilot)!=EXPECTED_246:
+        raise ValueError(f'las altas exactas de #246 no concilian: {sorted(pilot)}')
+    p=ROOT/'evaluacion-disposiciones-r4-d-20261222.csv'
+    eval_rows={r['id_openalex']:r for r in read_csv(p)}
+    if not EXPECTED_246 <= set(eval_rows):
+        raise ValueError('faltan identidades #246 en la evaluación versionada')
+    for ident in sorted(EXPECTED_246):
+        r=eval_rows[ident]
+        add_target(targets,r,ident,ident,r['doi_normalizado'],r['titulo'],'#246')
+
+    p=ROOT/'formalizacion-e05-247-20261222/adjudicacion-formal-210.csv'
+    rows=[r for r in read_csv(p) if r['decision_final']=='I']
+    if len(rows)!=16:
+        raise ValueError(f'#248 debe aportar exactamente 16 I, no {len(rows)}')
+    for r in rows:
+        provider=r['id_proveedor']
+        ident=provider.rsplit('/',1)[-1] if provider.startswith('https://openalex.org/') else provider
+        openalex=ident if ident.startswith('W') else ''
+        key=openalex or r['doi']
+        add_target(targets,r,key,ident,r['doi'],r['titulo'],'#248')
     return targets
 
 def incidences_load():
@@ -50,14 +66,18 @@ def incidences_load():
     for round_id,rel,seed_key,cite_key,doi_key,title_key in specs:
         p=ROOT/rel
         for line,r in enumerate(read_csv(p),2):
+            page=r.get('page') or r.get('pagina') or ''
+            occurrence=r.get('ordinal') or r.get('position') or ''
             result.append({'round':round_id,'locator':loc(p,line),'seed':r[seed_key],
-                           'citing':r[cite_key],'doi':r[doi_key],'title':r[title_key]})
+                           'citing':r[cite_key],'doi':r[doi_key],'title':r[title_key],
+                           'page':str(page),'occurrence':str(occurrence)})
     p=ROOT/'citas-entrantes-r2-20261218/citing_pairs.jsonl'
     with p.open(encoding='utf8') as f:
         for line,s in enumerate(f,1):
             r=json.loads(s); w=r.get('citing_work',{})
             result.append({'round':'R2','locator':loc(p,line),'seed':r.get('seed_id',''),
-                           'citing':w.get('openalex_id',''),'doi':w.get('doi',''),'title':w.get('title','')})
+                           'citing':w.get('openalex_id',''),'doi':w.get('doi',''),'title':w.get('title',''),
+                           'page':str(r.get('page','')),'occurrence':str(r.get('position',''))})
     return result
 
 def seeds_load():
@@ -125,26 +145,45 @@ def generate():
         else: ownstate='SIN_RECIBO_PROPIO_EN_R1_R5'
         if len(out): outstate='TRAZA_SALIENTE_LOCALIZADA'
         else: outstate='SIN_ARISTA_SALIENTE_LOCALIZADA_EN_ARCHIVOS_VERSIONADOS'
-        output.append({'grupo':t['grupo'],'origen_formalizacion':t['origen'],'id_openalex_o_proveedor':t['id'],'doi_exacto':t['doi'],'titulo':t['titulo'],
-          'recibo_propio':ownstate,'localizador_recibo_propio':own['locator'] if own else '',
-          'estado_integridad_recibo':own['complete'] if own else 'No se consultó como semilla en los cinco paquetes versionados; no equivale a cero citas.',
-          'apariciones_incidentales':str(len(hits)),
-          'locators_incidentales':' | '.join(f"{h['round']} {h['locator']} (semilla {h['seed']}; citante {h['citing']}; DOI {h['doi']})" for h in hits),
-          'traza_saliente':outstate,
-          'evaluacion_del_corte_saliente': f"{assessment['status']} — {assessment['locator']} — {assessment['limit']}" if assessment else 'No está entre las fuentes evaluadas en cohorte-30i.',
-          'localizador_o_limite_saliente':' | '.join(f"{x['locator']} ({x['status']}; {x['evidence']}; {x['limit']})" for x in out) if out else 'Sin match exacto en aristas de referencias-dirigidas, salientes-inventario ni salientes-cuatro-comparadores; alcance limitado a esos archivos/corte.'})
-    output.sort(key=lambda r:r['grupo'])
+        if own:
+            raise ValueError(f"una de las 22 nuevas aparece como semilla propia: {t['id']}")
+        if t['origen'] not in {'#246','#248'}:
+            raise ValueError(f"procedencia no autorizada para matriz 22: {t['origen']}")
+        incidentals=[]
+        round_order={'R5':0,'R4':1,'R3':2,'R2':3,'R1':4}
+        for h in sorted(hits,key=lambda item: (round_order[item['round']],item['locator'])):
+            if not h['page'] or not h['occurrence']:
+                raise ValueError(f"falta localizador físico de incidente: {h}")
+            incidentals.append(f"{h['round']}:{h['seed']}:p{h['page']}/o{h['occurrence']}")
+        identity=t['id'] if t['id'].startswith('W') else t['doi']
+        output.append({'id_openalex':t['id'] if t['id'].startswith('W') else '',
+          'clave_identidad':identity,'doi_exact':t['doi'],'origin':t['origen'],
+          'own_receipt':'no','own_receipt_scope':'R1–R5 versionados',
+          'incidental_edge_count':str(len(hits)),'incidental_locators':'; '.join(incidentals),
+          'outgoing_trace':'sin traza propia demostrada en esta matriz',
+          'decision_link':'adjudicación versionada; referencia preservada',
+          'notes':'Una aparición incidental no equivale a recibo de citas propias.'})
+    if len(output)!=22 or len({r['clave_identidad'] for r in output})!=22:
+        raise ValueError(f'conjunto 22 duplicado/omitido: {len(output)}')
+    if {r['clave_identidad'] for r in output if r['origin']=='#246'}!=EXPECTED_246:
+        raise ValueError('el subconjunto #246 no contiene exactamente sus seis altas')
+    output.sort(key=lambda r: (0 if r['origin']=='#246' else 1,
+                               EXPECTED_246_ORDER.index(r['clave_identidad']) if r['origin']=='#246' else r['clave_identidad']))
     dest=OUT/'cotejo-22-recibos-y-salientes.csv'
     with dest.open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(output[0]),lineterminator='\n');w.writeheader();w.writerows(output)
-    counts=Counter(r['recibo_propio'] for r in output)
+    corrected=ROOT/'consolidado-cierre-e05-20261222/matriz-22-corregida.csv'
+    corrected.write_bytes(dest.read_bytes())
+    counts=Counter(r['own_receipt'] for r in output)
+    historical={r['id'] for r in read_csv(ROOT/'salientes-30i-20261221/cohorte-30i.csv')}
+    newids={r['id_openalex'] for r in output if r['id_openalex']}
     report={'head_base':'3eadbb7225b0825cee9a43dbd916c45a14be4518','universe_distinct_works':22,'own_receipt_status':dict(counts),
-      'historical_30_exact_identity_overlap':sorted(historical & {t['id'] for t in targets}),
+      'historical_30_exact_identity_overlap':sorted(historical & newids),
       'historical_30_count':len(historical),'current_22_count':len(targets),'union_30_and_22_count':len(historical | {t['id'] for t in targets}),
       'net_new_identities_beyond_historical_30':len({t['id'] for t in targets}-historical),
-      'works_with_incidental_occurrence':sum(int(r['apariciones_incidentales'])>0 for r in output),
-      'incidental_occurrences':sum(int(r['apariciones_incidentales']) for r in output),
-      'works_with_located_outgoing_trace':sum(r['traza_saliente']=='TRAZA_SALIENTE_LOCALIZADA' for r in output),
+      'works_with_incidental_occurrence':sum(int(r['incidental_edge_count'])>0 for r in output),
+      'incidental_occurrences':sum(int(r['incidental_edge_count']) for r in output),
+      'works_with_located_outgoing_trace':sum(r['outgoing_trace']=='TRAZA_SALIENTE_LOCALIZADA' for r in output),
       'coverage_limits':'Sólo recibos R1–R5 y trazas salientes locales versionadas al corte 2026-12-21; la ausencia de recibo/arista en estos archivos no prueba ausencia bibliográfica global. No se hicieron consultas ni búsquedas nuevas.'}
     (OUT/'resumen.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
