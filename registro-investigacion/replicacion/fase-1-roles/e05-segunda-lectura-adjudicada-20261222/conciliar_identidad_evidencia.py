@@ -17,7 +17,7 @@ DOIKEY={'doi','doi_normalizado','doi_confirmado_en_registro','doi_openalex_actua
 TITLEKEY={'titulo','title','titulo_exacto','titulo_registro','display_name'}
 AUTHORKEY={'autor_inicial','author_initial','first_author','primer_autor','autor_inicial_registrado','autor_inicial_registro','primer_autor_exportacion_previa'}
 YEARKEY={'anio','year','publication_year','anio_registrado','anio_r5','anio_registro'}
-QFIELDS=['grupo_identidad_exacta','id_proveedor','doi','titulo','anio','autor_inicial','apariciones','claves_fila_y_localizador','estados_e05','estado_cola','proxima_accion','evidencias_exactas']
+QFIELDS=['grupo_identidad_exacta','id_proveedor','doi','titulo','anio','autor_inicial','apariciones','claves_fila_y_localizador','estados_e05','decision_reconciliada','motivo_reconciliacion','evidencia_decision','estado_cola','proxima_accion','evidencias_exactas']
 EFIELDS=['grupo_identidad_exacta','clave_representante','archivo_evidencia','fila_csv','metodo_coincidencia','id_evidencia','doi_evidencia','titulo_evidencia','campos_estado','campos_localizador']
 BIBFIELDS=['archivo_corte','fila_corte','origen','destino_titulo','destino_id_o_doi','metodo','localizador_bibliografico','localizador_cuerpo','clave_e05','estado_e05','estado_piloto','alcance']
 
@@ -95,17 +95,23 @@ def build():
  for gid, occ in sorted(groups.items()):
   rep=occ[0]; states=Counter(x['decision_segunda_lectura'] for x in occ);hits=evid_by[gid]
   pilot=[x for x in hits if x['archivo_evidencia']=='registro-investigacion/piloto.csv']
+  if normid(rep.get('id_proveedor',''))=='w4405883415':
+   reconciled='E1_TEXTO_EXISTENTE'; why='El texto completo estudia concepciones/expectativas institucionales de rol de la UE, no asignaciones técnicas; los autores dejan el ejercicio como cuestión futura. Se excluye por objeto y ausencia de mecanismo transferible, no por «rol» ni por disciplina.'; cite='02-bibliografia/SRC-0178.md: lectura dirigida pp. 6–10 y 16–20; alcance PartyRole. DOI 10.1177/13540661241304533; versión publicada, SHA-256 265d2b50da3675d6e30d43597f55db8effe6582f69a5837bbe8fe5bb34476994.'; actionable='E1_TEXTO_EXISTENTE'; nxt='Conservar la exclusión aditiva y el texto fuente; no alterar la propuesta E-05 histórica ni el estado E-08.'
+  elif normid(rep.get('id_proveedor',''))=='w4405824083':
+   reconciled='E1_TEXTO_EXISTENTE'; why='El registro versionado del examen de texto completo identifica diseño, estereotipos e identidades/expectativas socioculturales y afirma que no formula asignación Party–Role ni mecanismo transferible. Se excluye por ese objeto explícito y la ausencia del mecanismo, no por género aislado.'; cite='registro-investigacion/replicacion/fase-1-roles/corte-propuesto/fuentes-corte.csv: fila CSV 8, campos categoria_propuesta/nivel_evidencia_registrado/mecanismo_y_RQ_registrados/limite_de_uso_en_el_corte; disposiciones-E08.json#/fuentes_s0268/21/e08/reason. La copia textual no está en el repositorio.'; actionable='E1_TEXTO_EXISTENTE'; nxt='Conservar como E1 derivada de evidencia textual ya registrada; no ratificar E-08 ni alterar la fila histórica.'
+  else:
+   reconciled=states.most_common(1)[0][0]; why=''; cite=''
   if pilot:
    # Preserve the exact pilot disposition; it is not a new E-05 promotion.
    states_text=' | '.join(x['campos_estado'] for x in pilot)
    if 'etapa2=I' in states_text:
-    actionable='I_EXISTENTE_EN_PILOTO'
+    actionable='I_EXISTENTE_EN_PILOTO'; reconciled='I_EXISTENTE_EN_PILOTO'; why=states_text; cite='registro-investigacion/piloto.csv, fila '+pilot[0]['fila_csv']
     nxt='Reconciliar el P histórico de esta aparición con la I formal ya existente; no crear una inclusión adicional.'
    elif 'etapa2=A' in states_text:
-    actionable='P_A_EXISTENTE_EN_PILOTO'
+    actionable='P_A_EXISTENTE_EN_PILOTO'; reconciled='P_A_EXISTENTE_EN_PILOTO'; why=states_text; cite='registro-investigacion/piloto.csv, fila '+pilot[0]['fila_csv']
     nxt='Conservar el acceso pendiente del piloto; no pedir ni inferir disponibilidad documental.'
    else:
-    actionable='RECONCILIAR_CON_PILOTO_EXISTENTE'
+    actionable='RECONCILIAR_CON_PILOTO_EXISTENTE'; reconciled='RECONCILIAR_CON_PILOTO_EXISTENTE'; why=states_text; cite='registro-investigacion/piloto.csv, fila '+pilot[0]['fila_csv']
     nxt='Conservar el dictamen exacto del piloto y no añadir una obra duplicada.'
   elif states.get('D_PENDIENTE_TEXTO'):
    actionable='D_INSUFICIENCIA_PENDIENTE'
@@ -117,8 +123,12 @@ def build():
    actionable='PENDIENTE'
    nxt='Conciliar la procedencia conservada antes de cualquier dictamen.'
   loc=' || '.join(f"{x['clave_fila']} [{x['proveedor']}:{x['celda']} p{x['pagina']}#{x['ordinal']}]" for x in occ)
-  queue.append({'grupo_identidad_exacta':gid,'id_proveedor':rep['id_proveedor'],'doi':rep['doi'],'titulo':rep['titulo'],'anio':rep['anio'],'autor_inicial':rep['autor_inicial'],'apariciones':str(len(occ)),'claves_fila_y_localizador':loc,'estados_e05':json.dumps(dict(states),ensure_ascii=False,sort_keys=True),'estado_cola':actionable,'proxima_accion':nxt,'evidencias_exactas':str(len(hits))})
+  if reconciled=='E1_TEXTO_EXISTENTE': actionable='E1_TEXTO_EXISTENTE'
+  queue.append({'grupo_identidad_exacta':gid,'id_proveedor':rep['id_proveedor'],'doi':rep['doi'],'titulo':rep['titulo'],'anio':rep['anio'],'autor_inicial':rep['autor_inicial'],'apariciones':str(len(occ)),'claves_fila_y_localizador':loc,'estados_e05':json.dumps(dict(states),ensure_ascii=False,sort_keys=True),'decision_reconciliada':reconciled,'motivo_reconciliacion':why,'evidencia_decision':cite,'estado_cola':actionable,'proxima_accion':nxt,'evidencias_exactas':str(len(hits))})
  assert len(survivors)==1083 and len(groups)==965
+ exact_e1={r['id_proveedor'] for r in queue if r['decision_reconciliada']=='E1_TEXTO_EXISTENTE'}
+ assert exact_e1=={'W4405824083','W4405883415'}
+ assert all(r['evidencia_decision'] and r['motivo_reconciliacion'] for r in queue if r['decision_reconciliada']=='E1_TEXTO_EXISTENTE')
  assert sum(int(r['apariciones']) for r in queue)==1083
  assert len({r['grupo_identidad_exacta'] for r in queue})==965
  # Fail closed on identity negatives: conflicting DOI is not a title fallback;
@@ -170,7 +180,7 @@ def build():
  four=read_csv(ROOT/'registro-investigacion/replicacion/fase-1-roles/salientes-cuatro-comparadores-20261221.csv')
  direct4=sum(1 for r in four if normid(r.get('destino_id','')) in byid or normdoi(r.get('destino_doi','')) in bydoi)
  assert len(r241)==13 and direct241==0 and direct4==0
- summary={'apariciones_supervivientes':len(survivors),'identidades_exactas_unicas':len(groups),'apariciones_con_evidencia_csv_exacta':sum(1 for r in queue if int(r['evidencias_exactas'])>0),'filas_evidencia_exacta':len(evidence),'estados_por_aparicion':dict(Counter(r['decision_segunda_lectura'] for r in survivors)),'estados_cola_por_identidad':dict(Counter(r['estado_cola'] for r in queue)),'conteos_apariciones_por_estado_cola':dict(Counter({k:sum(int(x['apariciones']) for x in queue if x['estado_cola']==k) for k in sorted({x['estado_cola'] for x in queue})})),'bibliografia':{'inventario_37_filas':37,'coincidencias_destino_exactas':len(bib),'coincidencias_por_id_y_doi':sum('DOI+ID'==r['metodo'] for r in bib),'referencias_dirigidas_241_filas':len(r241),'adendas_pares_241':len(pairs),'pares_241_totales':len(r241)+len(pairs),'cruces_exactos_241_csv':direct241,'cruces_exactos_241_total':len(matches241),'comparadores_cuatro_filas':len(four),'cruces_exactos_comparadores':direct4},'negativos':{'doi_conflictivo_no_fusiona':True,'fallback_titulo_autor_anio_sin_doi':True,'sin_omision_ni_colapso':True},'fase_1_cerrada':False}
+ summary={'apariciones_supervivientes':len(survivors),'identidades_exactas_unicas':len(groups),'apariciones_con_evidencia_csv_exacta':sum(1 for r in queue if int(r['evidencias_exactas'])>0),'filas_evidencia_exacta':len(evidence),'estados_por_aparicion':dict(Counter(r['decision_segunda_lectura'] for r in survivors)),'estados_cola_por_identidad':dict(Counter(r['estado_cola'] for r in queue)),'conteos_apariciones_por_estado_cola':dict(Counter({k:sum(int(x['apariciones']) for x in queue if x['estado_cola']==k) for k in sorted({x['estado_cola'] for x in queue})})),'bibliografia':{'inventario_37_filas':37,'coincidencias_destino_exactas':len(bib),'coincidencias_por_id_y_doi':sum('DOI+ID'==r['metodo'] for r in bib),'referencias_dirigidas_241_filas':len(r241),'adendas_pares_241':len(pairs),'pares_241_totales':len(r241)+len(pairs),'cruces_exactos_241_csv':direct241,'cruces_exactos_241_total':len(matches241),'comparadores_cuatro_filas':len(four),'cruces_exactos_comparadores':direct4},'negativos':{'doi_conflictivo_no_fusiona':True,'fallback_titulo_autor_anio_sin_doi':True,'sin_omision_ni_colapso':True},'decisiones_texto_reutilizadas':2,'E1_aditivas_fuera_de_matriz_original':2,'fase_1_cerrada':False}
  (OUT/'resultado-identidad-exacta.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  return summary
 if __name__=='__main__': print(json.dumps(build(),ensure_ascii=False,sort_keys=True))
