@@ -77,7 +77,7 @@ Fuentes de línea para esta tabla: [cribado R1](https://github.com/xiidigital/Pa
 
 ## Límite y siguiente paso
 
-Este cruce evita revisión duplicada por obra, pero no cierra E-05: 33 P necesitan selección por evidencia textual, W2652434462 requiere el cuerpo legítimo para decidir su aporte, y los seguimientos propuestos aún requieren integración/revisión según su estado. Para cualquier lectura futura, usar primero el ID aquí y añadir una relación de semilla nueva sin copiar la decisión de selección. Referencias y pasajes no leídos en este bloque no se presentan como nuevas lecturas.
+Este cruce evita revisión duplicada por obra, pero no cierra E-05: 30 P históricas siguen solo en cribado de etapa 1 y necesitan selección por evidencia textual; otras cinco tienen seguimiento textual posterior y requieren integración o revisión según su estado, sin repetir el cribado. Entre estas cinco, W2652434462 requiere el cuerpo legítimo para decidir su aporte. Las tres I formales posteriores ya registradas no se vuelven a contar como nuevas inclusiones. Para cualquier lectura futura, usar primero el ID aquí y añadir una relación de semilla nueva sin copiar la decisión de selección. Referencias y pasajes no leídos en este bloque no se presentan como nuevas lecturas.
 
 ~~~mermaid
 flowchart LR
