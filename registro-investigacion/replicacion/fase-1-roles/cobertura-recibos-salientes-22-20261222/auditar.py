@@ -94,10 +94,22 @@ def outgoing_load():
         for line,r in enumerate(read_csv(p),2):
             if key in r:
                 rows.append({'origin':r[key],'locator':loc(p,line),'status':r.get('estado','arista dirigida'),'evidence':r.get('evidencia_localizador') or r.get('localizador_cita_cuerpo',''),'limit':r.get('nota') or r.get('limite','')})
+    # #241's later documentary addenda are Markdown tables, not in references-dirigidas.csv.
+    import re
+    for name in ['adenda-12-pares-documentales.md','adenda-seis-origenes.md','adenda-dos-origenes-finales.md']:
+        p=ROOT/'salientes-30i-20261221'/name
+        for line,text in enumerate(p.read_text(encoding='utf8').splitlines(),1):
+            m=re.match(r'^\|\s*`(W\d+|SRC-\d+)`\s*\|\s*`(W\d+|SRC-\d+)`\s*\|\s*(.*?)\s*\|\s*$',text)
+            if m:
+                origin,dest,locator=m.groups()
+                rows.append({'origin':origin,'locator':loc(p,line),'status':'arista saliente documentada en adenda de #241',
+                             'evidence':f'destino exacto {dest}; {locator}','limit':'La tabla identifica una relación bibliográfica dirigida; no afirma revisión exhaustiva de bibliografía ni mención en cuerpo si no se localiza.'})
     return rows, assessments
 
 def generate():
     targets=targets_load(); seeds=seeds_load(); incidences=incidences_load(); outgoing, assessments=outgoing_load()
+    historical_path=ROOT/'salientes-30i-20261221/cohorte-30i.csv'
+    historical={r['id'] for r in read_csv(historical_path)}
     if len(targets)!=22 or len({t['id'] for t in targets})!=22: raise ValueError(f'conjunto objetivo no es 22: {len(targets)}')
     output=[]
     for t in targets:
@@ -120,13 +132,16 @@ def generate():
           'locators_incidentales':' | '.join(f"{h['round']} {h['locator']} (semilla {h['seed']}; citante {h['citing']}; DOI {h['doi']})" for h in hits),
           'traza_saliente':outstate,
           'evaluacion_del_corte_saliente': f"{assessment['status']} — {assessment['locator']} — {assessment['limit']}" if assessment else 'No está entre las fuentes evaluadas en cohorte-30i.',
-          'localizador_o_limite_saliente':' | '.join(f"{x['locator']} ({x['status']}; {x['limit']})" for x in out) if out else 'Sin match exacto en aristas de referencias-dirigidas, salientes-inventario ni salientes-cuatro-comparadores; alcance limitado a esos archivos/corte.'})
+          'localizador_o_limite_saliente':' | '.join(f"{x['locator']} ({x['status']}; {x['evidence']}; {x['limit']})" for x in out) if out else 'Sin match exacto en aristas de referencias-dirigidas, salientes-inventario ni salientes-cuatro-comparadores; alcance limitado a esos archivos/corte.'})
     output.sort(key=lambda r:r['grupo'])
     dest=OUT/'cotejo-22-recibos-y-salientes.csv'
     with dest.open('w',encoding='utf8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(output[0]),lineterminator='\n');w.writeheader();w.writerows(output)
     counts=Counter(r['recibo_propio'] for r in output)
     report={'head_base':'3eadbb7225b0825cee9a43dbd916c45a14be4518','universe_distinct_works':22,'own_receipt_status':dict(counts),
+      'historical_30_exact_identity_overlap':sorted(historical & {t['id'] for t in targets}),
+      'historical_30_count':len(historical),'current_22_count':len(targets),'union_30_and_22_count':len(historical | {t['id'] for t in targets}),
+      'net_new_identities_beyond_historical_30':len({t['id'] for t in targets}-historical),
       'works_with_incidental_occurrence':sum(int(r['apariciones_incidentales'])>0 for r in output),
       'incidental_occurrences':sum(int(r['apariciones_incidentales']) for r in output),
       'works_with_located_outgoing_trace':sum(r['traza_saliente']=='TRAZA_SALIENTE_LOCALIZADA' for r in output),
