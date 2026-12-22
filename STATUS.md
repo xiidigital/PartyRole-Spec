@@ -71,7 +71,7 @@ El [PR #183](https://github.com/xiidigital/PartyRole-Spec/pull/183), borrador de
 
 ## Adenda PR-03 · lectura dirigida de O09 Merrell et al. (2019) · #224
 
-El cotejo primario de [#224](https://github.com/xiidigital/PartyRole-Spec/pull/224) aporta pasajes del artículo CEUR Vol. 2931, paper 25, sobre capacidad/disposición, rol de fundamento externo y realización. La primera página de la manifestación del editor declara CC BY 4.0 para el artículo; el cotejo no incluye el PDF. No asigna DOI, no vuelve a inspeccionar la llamada conjunta de SRC-0003 y no decide inclusión. No es una arista de la cohorte E-05 de 30 I (#241) ni añade una obra o mención al corte histórico #207.
+El cotejo primario de [#224](https://github.com/xiidigital/PartyRole-Spec/pull/224) aporta pasajes del artículo CEUR Vol. 2931, paper 25, sobre capacidad/disposición y realización; el apartado del rol de fundamento externo está en p. 4. La primera página de la manifestación del editor declara CC BY 4.0 para el artículo; el cotejo no incluye el PDF. No asigna DOI, no vuelve a inspeccionar la llamada conjunta de SRC-0003 y no decide inclusión. No es una arista de la cohorte E-05 de 30 I (#241) ni añade una obra o mención al corte histórico #207.
 
 ## Adenda PR-12 · recuperación de 16 combinaciones E-05 (2026-12-19)
 

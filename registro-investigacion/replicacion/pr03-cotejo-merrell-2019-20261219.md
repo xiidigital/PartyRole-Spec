@@ -13,7 +13,7 @@ La referencia aparece junto con Miranda et al. en el inventario fijo como apoyo 
 ## Pasajes y aporte delimitado
 
 - **Resumen e introducción, pp. 1–2 del PDF:** propone *capability* como disposición cuyo tipo de realización puede evaluarse. Distingue *function* por la razón de existencia del portador. El trabajo enfoca capacidades humanas y su relación con estructuras cerebrales. El pasaje permite precisar el uso técnico de capacidad/disposición que ayuda a contextualizar la cita de SRC-0003.
-- **“Do these Structures bear Roles?”, p. 3 del PDF:** presenta el rol BFO como realizable de fundamento externo y contrasta la capacidad adquirida, cuyo fundamento es interno. El ejemplo administrativo de estudiante enlaza la toma del rol con formularios y validación de autoridades; la participación en procesos se explica por el reconocimiento institucional del estado de estudiante.
+- **“Do these Structures bear Roles?”, p. 4 del PDF:** presenta el rol BFO como realizable de fundamento externo y contrasta la capacidad adquirida, cuyo fundamento es interno. El ejemplo administrativo de estudiante enlaza la toma del rol con formularios y validación de autoridades; la participación en procesos se explica por el reconocimiento institucional del estado de estudiante.
 - **“Results”, p. 4 del PDF:** define *capability* como disposición con realización beneficiosa en un contexto normal para el grupo pertinente, y *ability* como una capacidad cuya realización pretende el portador.
 
 La paginación citada es la del PDF consultado; no traslado números de página a otra manifestación. El artículo usa una distinción formal/conceptual para capacidades, roles y realizaciones; el ejemplo de estudiante es ilustrativo. No constituye observación de un nombramiento real.
