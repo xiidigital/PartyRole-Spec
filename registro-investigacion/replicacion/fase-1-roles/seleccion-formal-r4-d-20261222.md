@@ -38,3 +38,34 @@ El cotejo de revisión detectó que el primer verificador comprobaba la presenci
 ~~~json
 {"historico":{"I_PROPUESTA":5,"E1":29,"A":6,"I_MAIN":5,"E2":1,"D":1},"formal":{"filas_previas":72,"filas_totales":108,"I":56,"counts":{"I":5,"E1":28,"P":1,"E2":1,"D":1}},"repeticion":true,"negativos":{"id":true,"linea":true,"decision":true,"localizador_formal":true,"comentario_formal":true,"psd2_formal":true,"perdida":true,"historial":true}}
 ~~~
+
+## Adenda · dictamen final WOA y control de precondición posterior
+
+El [dictamen complementario #131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7956948925) resuelve la P descrita en las secciones anteriores, sin nueva consulta. El [expediente WOA L213](https://github.com/xiidigital/PartyRole-Spec/blob/a7fdf6257aa3410bf8c3217aab93740993736a50/registro-investigacion/replicacion/fase-1-roles/conciliacion-dudosos-r4-20261220.md#L213) recoge §II.B–C ej.2 y §III def.1/ej.4, pp. 28–36: una vinculación de servicio compatible de manera local no garantiza la precondición posterior de la interacción. [L210](https://github.com/xiidigital/PartyRole-Spec/blob/a7fdf6257aa3410bf8c3217aab93740993736a50/registro-investigacion/replicacion/fase-1-roles/conciliacion-dudosos-r4-20261220.md#L210) distingue en Helena tipo admisible, instancia adoptada y conducta; WOA añade la dependencia relacional posterior del funcionamiento de la interacción. [L215](https://github.com/xiidigital/PartyRole-Spec/blob/a7fdf6257aa3410bf8c3217aab93740993736a50/registro-investigacion/replicacion/fase-1-roles/conciliacion-dudosos-r4-20261220.md#L215) anticipó el control. Se incorpora W2740307432 como I de contraste técnico para RQ-04/05/06/08, no como modelo de identidad de unidad, autoridad, ni ejercicio observado. Las aristas históricas R2/R4 no fueron corroboradas por el texto o bibliografía de WOA; EUMAS es edición distinta. No se modifica la matriz de propuestas históricas ni el instrumento anterior a este corte.
+
+### Prueba sintética de transferencia
+
+~~~mermaid
+flowchart LR
+ A[Tipo y plaza] --> B{Compatible local}
+ B -->|Sí| C{Precondición posterior}
+ B -->|No| D[No aplicable]
+ C -->|Sí| E[Traza derivada compatible]
+ C -->|No| F[Traza incompatible]
+ E -. No acredita .-> G[Ejercicio o autoridad]
+~~~
+
+El [script](verificar-woa-compatibilidad-contextual-20261222.mjs) y la [salida íntegra](resultado-woa-compatibilidad-contextual-20261222.json) definen una plaza `review/C1` y tres candidatos. P1 satisface tipo y salida validada; P2 satisface tipo local pero no la precondición posterior; P3 no es compatible y la precondición no aplica (null). Los dos últimos campos, ejercicio y autoridad acreditados, son falsos para todos. Este control es una transferencia sintética del mecanismo, no una reproducción literal de los ejemplos del artículo, ni prueba de que se haya realizado una acción.
+
+~~~sh
+node registro-investigacion/replicacion/fase-1-roles/verificar-woa-compatibilidad-contextual-20261222.mjs
+node registro-investigacion/replicacion/fase-1-roles/verificar-adjudicacion-r4-d-20261222.mjs
+~~~
+
+Salida del núcleo del ejemplo sintético: `[[true,true,true,false,false],[true,false,false,false,false],[false,null,false,false,false]]`. Resultado del núcleo del verificador integral, con nueve negativos y dos ejecuciones idénticas sobre entradas archivadas y la selección propuesta:
+
+~~~json
+{"historico":{"I_PROPUESTA":5,"E1":29,"A":6,"I_MAIN":5,"E2":1,"D":1},"formal":{"filas_previas":72,"filas_totales":108,"I":57,"counts":{"I":6,"E1":28,"E2":1,"D":1}},"repeticion":true,"negativos":{"id":true,"linea":true,"decision":true,"localizador_formal":true,"comentario_formal":true,"psd2_formal":true,"comentario_woa":true,"perdida":true,"historial":true}}
+~~~
+
+Se preservan 72 filas anteriores y las 36 nuevas quedan en 6 I, 28 E1, 1 E2 y 1 D. Total propuesto 108 filas y 57 I. El saldo histórico del expediente se conserva (29 E1 propuestas, 5 I propuestas), sin convertir la P anterior en un dato histórico diferente. Las seis I nuevas necesitan rastreo conforme E-05. El núcleo JavaScript y la prueba sintética se ejecutaron en el mismo intérprete alojado; la ejecución del wrapper Git/Node con este nuevo head queda para la sesión de nube con acceso vigente. No se reintentó el acceso de red cancelado. No se amplió el corpus de candidatos ni se declara cierre de fase 1.

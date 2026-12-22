@@ -191,7 +191,7 @@ const formalExpected={
   ],
   "W2740307432": [
     "P",
-    "",
+    "I",
     ""
   ],
   "W4312367825": [
@@ -379,15 +379,16 @@ function formal(base,current,a){
  const evidence=evidenceRows.get(id), history=expected[id];
  const location=evidence?.[2].match(/^conciliacion-dudosos-r4-20261220\.md:ID (W\d+):L(\d+)(?:;|$)/);
  if(!history||!location||location[1]!==id||evidence[3]!==commentRoot+history.src)throw Error("identidad de fuente formal "+id);
- const suffix=" ["+commentRoot+history.src+"] ["+evidenceRoot+"#L"+location[2]+"]";
+ const formalComment=id==="W2740307432"?"7956948925":history.src;
+ const suffix=" ["+commentRoot+formalComment+"] ["+evidenceRoot+"#L"+location[2]+"]";
  if(!r[8].endsWith(suffix))throw Error("localizador/comentario formal exacto "+id);
  if(id==="W4405775388"&&(!evidence[2].endsWith("cola-r4-cotejada-20261220.csv:L87")||!r[8].includes("https://github.com/xiidigital/PartyRole-Spec/blob/3e1fbc91048a1f6a9b46e561f8b97c43aa4fff80/registro-investigacion/replicacion/fase-1-roles/cola-r4-cotejada-20261220.csv#L87")))throw Error("localizador formal PSD2");
  if(dup&&!rows.has(dup))throw Error("duplicado sin registro");
- if(id==="W2740307432"&&(!r[6]||stage2))throw Error("P sin pendiente");
+ if(id==="W2740307432"&&(stage2!=="I"||r[6]!==""||!r[8].includes("RQ-04/05/06/08")||!r[8].includes("no acredita ejercicio, autoridad ni identidad de unidad")||!r[8].includes("aristas R2/R4 no corroboradas")||!r[8].includes("EUMAS otra edición")))throw Error("límites del comparador WOA");
  if(id==="W2272042402"&&(!r[8].includes("W2076402187")||!r[8].includes("no corroboración independiente")||!rows.has("W2076402187")))throw Error("genealogía Helena");
  const label=stage1==="D"?"D":stage2||"P";counts[label]=(counts[label]||0)+1;
  }
- if(c.filter(r=>r[5]==="I").length!==56)throw Error("saldo I");
+ if(c.filter(r=>r[5]==="I").length!==57)throw Error("saldo I");
  return {filas_previas:b.length-1,filas_totales:c.length-1,I:c.filter(r=>r[5]==="I").length,counts};
 }
 function tests(d,p,a,doc,cola,base,current){
@@ -403,6 +404,7 @@ function tests(d,p,a,doc,cola,base,current){
   localizador_formal:()=>formal(base,mutate("W7222850024",line=>line.replace("#L184]","#L185]")),a),
   comentario_formal:()=>formal(base,mutate("W7222850024",line=>line.replace("issuecomment-7939327392]","issuecomment-7939348047]")),a),
   psd2_formal:()=>formal(base,mutate("W4405775388",line=>line.replace("cola-r4-cotejada-20261220.csv#L87","cola-r4-cotejada-20261220.csv#L88")),a),
+  comentario_woa:()=>formal(base,mutate("W2740307432",line=>line.replace("issuecomment-7956948925]","issuecomment-7939348047]")),a),
   perdida:()=>formal(base,current.replace(/\n[^\n]*W2272042402[^\n]*/,""),a),
   historial:()=>formal(base,current.replace("Representación conceptual del rol","ALTERADO"),a)
  })) {try{fn();neg[key]=false}catch{neg[key]=true}}

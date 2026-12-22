@@ -128,4 +128,4 @@ La adenda [referencias salientes frente al inventario](../registro-investigacion
 
 ### PR-12 · selección R4-D (22-12-2026)
 
-[Expediente y prueba](../registro-investigacion/replicacion/fase-1-roles/seleccion-formal-r4-d-20261222.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Responsable: César Benjamín. Selección propuesta en rama, cinco I nuevas con rastreo pendiente y W2740307432 sin dictamen final; sin declarar cierre de fase.
+[Expediente y prueba](../registro-investigacion/replicacion/fase-1-roles/seleccion-formal-r4-d-20261222.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Responsable: César Benjamín. Selección propuesta en rama, seis I nuevas con rastreo pendiente; W2740307432 pasó de P a I técnica por [dictamen complementario](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7956948925). [Control sintético](../registro-investigacion/replicacion/fase-1-roles/resultado-woa-compatibilidad-contextual-20261222.json). Sin declarar cierre de fase.
