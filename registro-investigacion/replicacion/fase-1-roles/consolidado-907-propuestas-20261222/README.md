@@ -1,37 +1,45 @@
-# Consolidado de propuestas E-05, 907 identidades — avance 2026-12-22
+# Dictámenes E-05 por cohorte: 907 identidades — avance, 2026-12-22
 
-Seguimiento de #131. Este paquete concilia los totales que se entregaron en diez cohortes y conserva 18 filas de propuestas I con identificador/DOI. Dieciséis incluyen un pasaje o localizador textual descrito; SRC-S-0624 y SRC-S-0704 siguen como propuestas con sustento textual pendiente. No convierte propuestas en altas formales ni cambia `piloto.csv`, E-05, E-06 o el protocolo.
+Seguimiento de [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [PR #247](https://github.com/xiidigital/PartyRole-Spec/pull/247). Este paquete reúne las diez tablas de dictamen individuales entregadas para las cohortes P001–P842 y D065. Conserva 907 claves exactas y 975 apariciones; no convierte las propuestas en decisiones formales ni modifica `piloto.csv`, E-05, E-06 o el protocolo.
 
-## Recuento conciliado
+## Saldo por capa de revisión
 
-| Universo | Identidades | Apariciones | E1 propuesta | E2 propuesta | I propuesta | P | D conservada |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| Cohortes de revisores 143–842 y bloque D | 765 | 772 | 209 | 8 | 19 | 492 | 37 |
-| Cohortes 1–142 | 142 | 203 | 29 | 0 | 1 | 112 | 0 |
-| **Total** | **907** | **975** | **238** | **8** | **20** | **604** | **37** |
+| Cohorte | Capa | Identidades | Apariciones | E1 | E1 etapa 2 | E2 | I | P | D |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `P001-071.csv` | P | 71 | 132 | 13 | 0 | 0 | 58 | 0 |
+| `P072-142.csv` | P | 71 | 71 | 16 | 0 | 1 | 54 | 0 |
+| `P143-242.csv` | P | 100 | 100 | 8 | 0 | 0 | 92 | 0 |
+| `P243-342.csv` | P | 100 | 100 | 26 | 1 | 5 | 68 | 0 |
+| `P343-442.csv` | P | 100 | 100 | 27 | 6 | 2 | 65 | 0 |
+| `P443-542.csv` | P | 100 | 100 | 30 | 0 | 2 | 68 | 0 |
+| `P543-642.csv` | P | 100 | 100 | 33 | 0 | 4 | 63 | 0 |
+| `P643-742.csv` | P | 100 | 100 | 39 | 0 | 4 | 57 | 0 |
+| `P743-842.csv` | P | 100 | 100 | 27 | 1 | 2 | 70 | 0 |
+| `D065.csv` | D | 65 | 72 | 19 | 0 | 0 | 9 | 37 |
+| **Total** | **P/D** | **907** | **975** | **238** | **2** | **8** | **20** | **604** | **37** |
 
-E1 incluye dos propuestas de etapa 2 (cohorte 643–742). El bloque D incluye 19 propuestas E1, nueve P y 37 D retenidas. El estado D se preserva: no se deduce una exclusión definitiva por identidad de título o por ausencia de fuente.
+Las diez tablas están en [`dictamenes/`](dictamenes/): siete cohortes P de 100, dos cohortes iniciales P de 71 y la capa D de 65. Las proporciones son propuestas del corte. El lote de P suma 842 identidades y el lote D 65; las dos propuestas E1 de etapa 2 están en P643–742 (SRC-S-0922 y SRC-S-0987). `estado_base` conserva el estado de #245 y se coteja literalmente con `estado_cola`; `cohorte` indica la pertenencia al lote de revisión recibido. Por ello el estado base puede diferir del rótulo de capa; por ejemplo, SRC-S-0128 queda en la capa P con `estado_base=D_INSUFICIENCIA_PENDIENTE` y propuesta P. La diferencia se conserva.
 
-## Identidad y evidencia de base
+## Identidad con #245 y validación
 
-El paquete base de #245 en el `main` usado como base del PR es `e9c4c538c67379905de6a39568e5e1746ea3163f`; la matriz de identidad/DOI es `e05-segunda-lectura-adjudicada-20261222/cola-identidades-exactas.csv` (SHA-256 `97bfe03525a02d176d1c25fba0e57d3937bb58e4c2d5b43d7e188dfd3750b80f`). La evidencia fila por fila de esa base está en `evidencias-identidad-exacta.csv` (SHA-256 `0919cc60ffc2a9c09bb2bf33a53732571374a49b1672eed1eed61f666c762e82`). `i-propuestas-localizadas.csv` se une a esa base por `grupo` exacto y confirma DOI; no une por título.
+[`verificar.py`](verificar.py) lee las diez tablas y la cola exacta de #245 fijada por SHA-256 `97bfe03525a02d176d1c25fba0e57d3937bb58e4c2d5b43d7e188dfd3750b80f`. Exige las 907 claves exactas únicas y el digest congelado del conjunto; verifica pertenencia de cada clave a P/D en #245 y compara, por `grupo` exacto, `id_proveedor`, DOI, apariciones y estado base. No usa títulos como clave de unión. Comprueba conteos y apariciones por cohorte, capa P/D 842/65, saldos globales y el enlace 1:1 de las 20 propuestas I a sus filas completas.
 
-El verificador reproduce los recuentos de cohortes y valida la coincidencia 1:1 de las 18 filas I con la matriz exacta de #245. No calcula huellas de fuentes externas ni afirma que una respuesta de Crossref/OpenAlex equivalga a texto editorial.
+El verificador también distingue huella de archivo y huella UTF-8 de resumen. Las filas recibidas consignan seis SHA de archivos (PDF de autor, editorial o prepublicación); no hay hash UTF-8 de resumen sustentado entre estas 20 filas. Para SRC-S-0704 se conserva el locator web y el GET binario 403; no se afirma una huella de archivo. `i-propuestas-localizadas.csv` se regenera directamente de las veinte filas fuente, incluye SRC-S-1017 y SRC-S-1119, y separa `sha256_archivo` de `sha256_resumen_utf8`. Las seis huellas de archivo citadas son valores consignados en las filas de fuente, no se vuelven a presentar como huellas calculadas durante esta consolidación.
 
-## Alcance y límites actuales
+`cohortes.csv` conserva saldo, apariciones y SHA-256 del CSV fuente por cohorte. `SHA256SUMS` cubre los artefactos de este paquete y las diez tablas entregadas. El hash del archivo fuente se distingue de cualquier huella de publicación citada dentro de una fila.
 
-- De las 20 I propuestas, 18 tienen aquí fila de ID/DOI. Dieciséis incluyen pasaje/localizador textual descrito. Para SRC-S-0624 y SRC-S-0704, la tabla de cohorte afirma una propuesta basada en texto, pero el material conservado en este paquete no incluye el pasaje; #245 conserva P para ambos y el cruce exacto valida identidad, no sustento. Quedan señaladas como propuestas con sustento pendiente. Las otras dos I pertenecen al bloque 743–842; la entrega disponible aporta el saldo, pero no sus filas identificadoras. Se contabilizan y no se inventan.
-- Los totales de las 907 identidades están conciliados, pero la proyección fila por fila de los dictámenes E1/E2/P/D de las cohortes recibidas aún no está copiada a un CSV de este paquete. La matriz #245 conserva identidad, fuentes y dictamen anterior; no sustituye los dictámenes nuevos de los revisores.
-- Parte de la evidencia es resumen editorial, parte texto completo, parte metadato o falta de acceso. Las tablas originales dejan esos niveles por fila; las categorías aquí no suben el nivel de evidencia.
-- Propuestas I especialmente técnicas: modelo multiparte de contratos, UFO/legal, participación hidrológica, participación de agente en tareas, membresía relacional, contrato What/When/Who, organización multiagente, reparación de alineación dinámica, roles organizacionales AOPOA y encuestas de paradigmas. Cada fila tiene un límite de transferencia y un estado de sustento en `i-propuestas-localizadas.csv`.
-- Los PDF/HTML leídos por web no reciben hash de publicación si no se obtuvo el binario exacto; se conserva la limitación de versiones. No se infiere equivalencia por título ni se fusionan versiones editoriales sin cotejo.
-
-Por estos límites, este PR es un avance trazable, no una selección final ni una solicitud de cierre de fase. Requiere revisión; no fusionar sin autorización específica posterior.
-
-## Reproducción
+## Ejecución y controles negativos
 
 Desde la raíz del repositorio:
 
 ```sh
 python3 registro-investigacion/replicacion/fase-1-roles/consolidado-907-propuestas-20261222/verificar.py
+python3 registro-investigacion/replicacion/fase-1-roles/consolidado-907-propuestas-20261222/verificar.py --controles-negativos
+(cd registro-investigacion/replicacion/fase-1-roles/consolidado-907-propuestas-20261222 && sha256sum -c SHA256SUMS)
 ```
+
+Los controles negativos exigen rechazo de sustitución de ID, sustitución de DOI, duplicación, omisión, cambio de categoría y apariciones incorrectas. También se reproduce en dos copias limpias y se comparan byte a byte las salidas.
+
+## Alcance
+
+Este PR documenta propuestas y evidencia por fila. No adjudica automáticamente 20 I ni 238 E1/8 E2, no declara saturación o cierre de fase 1 y no se fusiona sin revisión del head y autorización específica posterior.
