@@ -74,7 +74,7 @@ def build():
   if rid.startswith('w'):candidates.update(id_index.get(rid,()))
   if rd:candidates.update(doi_index.get(rd,()))
   if rt and ra and ry:candidates.update(title_index.get((rt,ra,ry),()))
-  for j in candidates:
+  for j in sorted(candidates):
    m=method(rep,raw[j][2])
    if m:frontier.append((j,m,'DIRECTO'))
   while frontier:
@@ -87,7 +87,7 @@ def build():
    if eid.startswith('w'):nxt.update(id_index.get(eid,()))
    if ed:nxt.update(doi_index.get(ed,()))
    if et and ea and ey:nxt.update(title_index.get((et,ea,ey),()))
-   for k in nxt-seen:
+   for k in sorted(nxt-seen):
     mm=method(e,raw[k][2])
     if mm:frontier.append((k,mm,'ALIAS'))
  evid_by=defaultdict(list)
@@ -137,6 +137,7 @@ def build():
  # changing an ID must remove an ID-only join.
  assert not method({'id_proveedor':'W111','doi':'10.1/a','titulo':'A','autor_inicial':'X','anio':'2020'},{'id':'W222','doi':'10.1/b','title':'A','first_author':'X','year':'2020'})
  assert method({'id_proveedor':'W111','doi':'','titulo':'A','autor_inicial':'X','anio':'2020'},{'id':'W222','doi':'','title':'A','first_author':'X','year':'2020'})=='TITULO_AUTOR_ANIO'
+ evidence.sort(key=lambda e:(e['grupo_identidad_exacta'],e['clave_representante'],e['archivo_evidencia'],int(e['fila_csv']),e['metodo_coincidencia'],e['id_evidencia'],e['doi_evidencia']))
  save(OUT/'cola-identidades-exactas.csv',queue,QFIELDS)
  save(OUT/'evidencias-identidad-exacta.csv',evidence,EFIELDS)
  bydoi={normdoi(r['doi']):r for r in queue if normdoi(r['doi'])}
