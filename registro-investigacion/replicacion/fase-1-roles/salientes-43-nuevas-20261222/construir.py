@@ -63,6 +63,10 @@ def normalize_doi(value):
     return (value or "").strip().lower().removeprefix("https://doi.org/").removeprefix("http://doi.org/")
 
 
+def explicit_dois(text):
+    return {normalize_doi(x.rstrip(".,;:)]}")) for x in re.findall(r"10\.\d{4,9}/[^\s<>]+", text or "")}
+
+
 def main():
     source_path = P249DIR + "43-sin-recibo-propio.csv"
     source_raw = git_bytes(P249, source_path)
@@ -103,6 +107,13 @@ def main():
     (OUT / "bibliografias-4.json").write_text(json.dumps({"source_file": P + "salientes-inventario-20261221.json", "manifest": bib_sources}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     pilot = csv_rows_bytes(git_bytes(MAIN, "registro-investigacion/piloto.csv"))
+    pilot_dois_by_id = {}
+    for row in pilot:
+        ident = row.get("id", "")
+        if ident.startswith("W"):
+            found = set().union(*(explicit_dois(value) for value in row.values()))
+            if len(found) == 1:
+                pilot_dois_by_id[ident] = next(iter(found))
     pilot_by_id = defaultdict(list)
     for row in pilot:
         pilot_by_id[row.get("id", "")].append(row)
@@ -166,9 +177,9 @@ def main():
         assert sid in source_ids
         key = (sid, tid)
         edges.setdefault(key, {"origin_id": sid, "destination_id": tid, "destination_alias_ids": tid,
-                               # Receipt rows carry the citing work's DOI, not the cited destination's DOI.
-                               # Leave it blank until exact destination bibliography evidence supplies one.
-                               "destination_doi": "", "destination_title": "",
+                               # Receipt rows carry the citing work's DOI, never the cited destination's.
+                               # An exact cited-ID pilot record or exact bibliography may establish the destination DOI.
+                               "destination_doi": pilot_dois_by_id.get(tid, ""), "destination_title": "",
                                "cohort": next(x["cohort"] for x in source if x.get("id_openalex") == sid),
                                "evidence": [], "target_status": ""})
         edges[key]["evidence"].append({"kind": "recibo_cita_saliente", "source_locator": e["source_locator"],
@@ -278,6 +289,7 @@ def main():
         "verification": {"origin_to_target_direction_checked_against_raw_receipts": True, "pilot_exact_identity_and_I_status_checked": True,
                          "history_30_keys_read_from_openalex_id": True, "history_30_keys_unique": len(historical_ids) == 30,
                          "historical_destination_ids": len({e["destination_id"] for e in edge_out if e["destination_id"] in historical_ids}),
+                         "historical_destination_edges": sum(e["destination_id"] in historical_ids for e in edge_out),
                          "history_30_disjoint_from_new_43": True, "no_source_duplicates": True, "inventory_receipt_overlap_deduplicated": True,
                          "receipt_source_doi_not_copied_to_destination": True}
     }

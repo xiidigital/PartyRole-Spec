@@ -12,6 +12,7 @@ def rows(data):return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'),n
 def alias(x):return {'W2038429440':'SRC-0001','W7250647378':'SRC-0002','W3135634956':'SRC-0003'}.get(x,x)
 def key(a,b):return alias(a)+'>'+alias(b)
 def normdoi(x):return (x or '').strip().lower().removeprefix('https://doi.org/').removeprefix('http://doi.org/')
+def explicit_dois(text):return {normdoi(x.rstrip('.,;:)]}')) for x in re.findall(r'10\.\d{4,9}/[^\s<>]+',text or '')}
 def historical_id_set(history_rows):
  assert len(history_rows)==30, f'corte histórico esperado: 30 filas, recibido {len(history_rows)}'
  assert history_rows and 'openalex_id' in history_rows[0], 'historicos-30.csv debe usar la columna openalex_id'
@@ -19,7 +20,7 @@ def historical_id_set(history_rows):
  assert all(ids) and len(set(ids))==30, 'las 30 claves históricas deben ser únicas y no vacías'
  return set(ids)
 
-def validate_doi_and_history(edges,bibs,seed_ids,historical_ids,source_dois,pilot_i_ids):
+def validate_doi_and_history(edges,bibs,seed_ids,historical_ids,source_dois,pilot_i_ids,pilot_dois_by_id):
  bib_by_line={str(r['source_csv_line']):r for r in bibs}
  for edge in edges:
   doi_candidates=set(); ev=json.loads(edge['evidence_json'])
@@ -28,6 +29,7 @@ def validate_doi_and_history(edges,bibs,seed_ids,historical_ids,source_dois,pilo
     bib=bib_by_line[str(item['source_csv_line'])]
     doi=normdoi(bib.get('destino_doi',''))
     if doi: doi_candidates.add(doi)
+  if pilot_dois_by_id.get(edge['destination_id']): doi_candidates.add(pilot_dois_by_id[edge['destination_id']])
   assert len(doi_candidates)<=1, f'DOIs de destino incompatibles: {edge["destination_id"]}'
   doi=normdoi(edge.get('destination_doi',''))
   assert (doi in doi_candidates) if doi_candidates else not doi, f'DOI del destino no verificado: {edge["origin_id"]}>{edge["destination_id"]}: {doi}'
@@ -40,6 +42,7 @@ def validate_doi_and_history(edges,bibs,seed_ids,historical_ids,source_dois,pilo
             'destino fuera de los conjuntos I conciliados')
   assert edge.get('target_status')==expected, f'etiqueta histórica incorrecta para {target}'
  assert len({e['destination_id'] for e in edges if e['destination_id'] in historical_ids})==6
+ assert sum(e['destination_id'] in historical_ids for e in edges)==31
 def verify_edge_evidence(edges,bibs,seed_ids):
  bib_by_line={str(r['source_csv_line']):r for r in bibs}
  supported=set();receipt_support=set();bibliography_support=set()
@@ -157,13 +160,17 @@ def negatives(old,new,cross,formal,keep,historical,proposed,original,bib,seed_id
  source_rows=readcsv(OUT/'fuentes-43.csv');source_dois={r['id_openalex']:normdoi(r.get('doi_exact','')) for r in source_rows if r.get('id_openalex')}
  hids=historical_id_set(readcsv(OUT/'historicos-30.csv'))
  prows=rows(historical);pilot_i_ids={r.get('id','') for r in prows if r.get('etapa2')=='I'}
+ pilot_dois_by_id={}
+ for row in prows:
+  ident=row.get('id','');found=set().union(*(explicit_dois(v) for v in row.values()))
+  if ident.startswith('W') and len(found)==1:pilot_dois_by_id[ident]=next(iter(found))
  bad=copy.deepcopy(new);idx=next(i for i,r in enumerate(bad) if r['origin_id']=='W4200230695' and r['destination_id']=='W2130485792')
  bad[idx]['destination_doi']=source_dois['W4200230695']
- try:validate_doi_and_history(bad,bib,seed_ids,hids,source_dois,pilot_i_ids)
+ try:validate_doi_and_history(bad,bib,seed_ids,hids,source_dois,pilot_i_ids,pilot_dois_by_id)
  except AssertionError:results.append('sustitución de DOI origen/destino detectada')
  else:raise AssertionError('aceptó DOI del citante como DOI del destino')
  bad=copy.deepcopy(new);idx=next(i for i,r in enumerate(bad) if r['destination_id'] in hids);bad[idx]['target_status']='destino fuera de los conjuntos I conciliados'
- try:validate_doi_and_history(bad,bib,seed_ids,hids,source_dois,pilot_i_ids)
+ try:validate_doi_and_history(bad,bib,seed_ids,hids,source_dois,pilot_i_ids,pilot_dois_by_id)
  except AssertionError:results.append('etiqueta histórica incorrecta detectada')
  else:raise AssertionError('aceptó etiqueta histórica incorrecta')
  try:historical_id_set([{k:v for k,v in r.items() if k!='openalex_id'} for r in readcsv(OUT/'historicos-30.csv')])
@@ -180,10 +187,15 @@ def main():
  hist_rows=readcsv(OUT/'historicos-30.csv'); historical_ids=historical_id_set(hist_rows)
  source_rows=readcsv(OUT/'fuentes-43.csv'); source_dois={r['id_openalex']:normdoi(r.get('doi_exact','')) for r in source_rows if r.get('id_openalex')}
  pilot_i_ids={r.get('id','') for r in rows(historical) if r.get('etapa2')=='I'}
- validate_doi_and_history(new,bib,seed_ids,historical_ids,source_dois,pilot_i_ids)
+ pilot_dois_by_id={}
+ for row in rows(historical):
+  ident=row.get('id','');found=set().union(*(explicit_dois(v) for v in row.values()))
+  if ident.startswith('W') and len(found)==1:pilot_dois_by_id[ident]=next(iter(found))
+ validate_doi_and_history(new,bib,seed_ids,historical_ids,source_dois,pilot_i_ids,pilot_dois_by_id)
  source=blob(P249,P249DIR+'adjudicacion-19.csv');assert (OUT/'adjudicacion-19-fuente.csv').read_bytes()==source
  result=validate(old,new,cross,formal,keep,historical,proposed,historical,bib,seed_ids)
  result['negativos']=negatives(old,new,cross,formal,keep,historical,proposed,historical,bib,seed_ids)
  result['destinos_historicos_exactos']=len({r['destination_id'] for r in new if r['destination_id'] in historical_ids})
+ result['aristas_hacia_destinos_historicos']=sum(r['destination_id'] in historical_ids for r in new)
  print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()
