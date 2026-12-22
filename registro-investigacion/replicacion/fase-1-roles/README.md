@@ -1,5 +1,13 @@
 # PR-12: primer lote de roles bajo E-05
 
+### Referencias salientes de cuatro comparadores · 2026-12-21
+
+Las notas conservan mecanismos y paginación del cuerpo de Tinnemeier, Balzer/Rumer, Baldoni/JADE y Pradel/Scala, pero el checkout no guarda sus cuatro copias completas ni sus bibliografías. No se pueden atribuir aristas ni concluir que no haya citas. El [informe y matriz por origen](salientes-cuatro-comparadores-20261221.md), [CSV](salientes-cuatro-comparadores-20261221.csv), [JSON](salientes-cuatro-comparadores-20261221.json) y [verificador](verificar_salientes_cuatro_comparadores.py) registran el límite, el alias JADE W1529717444/W2399729479 y controles negativos. #3 y #207 aparecen solo como contexto. La prueba no cuenta como ronda E-05 ni cambia selección/protocolo.
+
+### Solicitudes documentales R4 · resultado del cotejo · 2026-12-21
+
+Para los 14 expedientes de recuperación prioritaria se cotejaron issues abiertos y cerrados por DOI/título y las variantes de autor/título ya registradas. No se encontró issue por obra. La primera creación intentada (W2167427590) fue rechazada por la revisión automática; no se volvió a intentar ni se usó una vía alternativa. Balance: cero creados/reutilizados, un rechazo, 11 casos no intentados tras el rechazo y dos retenidos por metadatos editoriales incompletos o en conflicto. Véanse la [adenda por ID](solicitudes-documentales-prioridad-r4-20261221.md), [matriz](solicitudes-documentales-prioridad-r4-20261221.csv), [verificador](verificar_solicitudes_documentales_r4.py) y [salida reproducible](solicitudes-documentales-prioridad-r4-20261221.json). La pasada no altera selección, etiquetas ni E-05. Puede continuar independientemente la extracción/cotejo de citas salientes desde los cuatro textos completos ya revisados.
+
 [Criterios E-05](../../../01-protocolo-investigacion/enmiendas.md#e-05--recuperación-para-la-fase-1) · [Issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Índice](../../../incidencias/indice.md#pr-12) · [Bitácora de consultas](../../bitacora-busquedas.csv)
 
 ## Alcance temático E-08 (propuesta pendiente de revisión)
@@ -91,3 +99,59 @@ flowchart LR
   CR --> D
   D --> E["Cotejar fuentes primarias; sin inclusión automática"]
 ```
+
+## Citas entrantes de cuatro candidatas con P de texto · 2026-12-20
+
+El [paquete de la tanda R3](citas-entrantes-r3-20261220/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y al [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240), consultó una vez cada una de las cuatro candidatas con P de etapa 2 registradas para contraste. OpenAlex devolvió HTTP 200 en las cuatro: tres ceros reales y dos pares citantes para Weigand; la respuesta de esta última consulta quedó agotada en una sola página. De los dos títulos, uno fue E1 de etapa 1 y el otro, tras revisión dirigida del texto completo, E1 por tratar evaluación de políticas organizacionales para chatbots sin mecanismo Party–Role. El lote aporta cero nuevas obras elegibles y no demuestra saturación global; faltan decisiones de la cohorte completa y las rondas correspondientes a cualquier nueva obra elegible.
+
+## Cinco candidatas adicionales de R1/B1 · 2026-12-20
+
+La [revisión aditiva](evaluacion-r1-b1-candidatas-20261220/README.md) contrastó con sus pasajes fijados cinco obras de R1/R2: cuatro P históricos y una prioridad B1. El instrumento histórico conserva cinco P de etapa 2 y diez pares; W3161906559 obtuvo una P nueva de etapa 1 a partir del resumen editorial, manteniendo intacto el estado B1 original. La [adjudicación posterior](adjudicacion-cohorte-15-20261220/README.md) registra cuatro como I en el instrumento y deja W2998269553 como comparador contextual, sin inclusión directa. La ronda de citas está en el paquete R4; sus P por título aún esperan revisión de texto.
+
+## Citas entrantes de cinco candidatas R1/B1 · 2026-12-20
+
+La [ronda R4](citas-entrantes-r4-20261220/README.md) consultó los cinco IDs una vez cada uno con el filtro `cites` y corte E-05. Las cinco respuestas fueron HTTP 200: 154 apariciones, 153 IDs en la tanda y una aparición duplicada entre semillas; 20 aristas corresponden a IDs ya registrados y se preservan sin volver a contar las obras. El cribado original de título/metadatos dejó 111 P para la siguiente revisión, 23 E1 y 20 duplicados. La relectura aditiva por título/resumen conserva intacto ese histórico y clasifica las 110 obras únicas como 40 P a texto completo, 47 D sin exclusión definitiva y 23 E1; los recibos y verificador están en el paquete R4. Ninguna P es inclusión formal. Los textos completos y los dudosos siguen abiertos; esta tanda no demuestra saturación ni termina la selección de fase 1.
+
+## Adjudicación de la cola de #131 · 2026-12-20
+
+La [adjudicación de 15 IDs](adjudicacion-cohorte-15-20261220/README.md) aplica el instrumento vigente y conserva E-08 como propuesta pendiente. Nueve IDs quedan `I` en `piloto.csv` con pasajes y límites; uno permanece como comparador contextual; cinco siguen pendientes por versión o falta de texto completo. La ronda R3 de las cuatro inclusiones textuales no produjo nuevas obras elegibles. En R4, la etapa aditiva deja 40 obras a texto completo y 47 dudosas; la selección sigue abierta. No se cierra fase 1.
+
+### Conciliación de los 47 D de R4 · 2026-12-22
+
+El expediente por ID/DOI/procedencia está en [`evaluacion-disposiciones-r4-d-20261222.csv`](evaluacion-disposiciones-r4-d-20261222.csv); el resumen reproducible, en el JSON adyacente. Ejecutar `python3 -B registro-investigacion/replicacion/fase-1-roles/reconciliar_d_r4.py` desde la raíz del repositorio. Reproduce 47 IDs únicos: 5 I formales ya reutilizables, 36 disposiciones preexistentes con evidencia versionada y 6 pendientes reales. Los negativos de omisión y duplicación se comprueban en memoria. No cambia las etiquetas R4 ni añade inclusiones formales.
+
+### Pasada de texto de las P y D pendientes de R4 · 2026-12-21
+
+La [adenda y lista mínima de textos pendientes](pasada-textual-r4-p-d-pendientes-20261221.md) registra una revisión directa, sin nuevas consultas a índices, de las 24 P con texto pendiente y seis D reales. Cuatro P leyeron texto íntegro y pasan a contraste; una P es duplicado de obra ya leída; permanecen 19 P y seis D sin texto exacto suficiente. No hubo inclusiones formales ni cambios a selección o etiquetas históricas. El [CSV por obra/procedencia](pasada-textual-r4-p-d-pendientes-20261221.csv), [resumen JSON](pasada-textual-r4-p-d-pendientes-20261221.json) y [verificador offline](verificar_pasada_textual_p_d_r4.py) reproducen el balance y detectan omisión, duplicación y cambio de dictamen. La fecha de ejecución fue 21 dic. CDMX; los nombres terminados en `20261222` de artefactos previos no se alteraron.
+
+La [adenda de contraste y prioridad](pasada-textual-r4-p-d-pendientes-20261221.md#comparación-de-los-cuatro-textos-completos-con-el-contraste-integrado) compara los cuatro textos completos con las I de la rama y ordena los 25 pendientes. Recomienda dos inclusiones solo como comparadores técnicos (Balzer/Rumer y Pradel/Scala); Tinnemeier y Baldoni/JADE quedan como contraste/corroboración. Las 14 prioridades de solicitud no se enviaron; seis expedientes se difieren por solapamiento de prioridad y cinco esperan confirmación de metadatos. El CSV ampliado y el verificador reproducen categorías y controles; `piloto.csv` no cambia.
+
+### Cotejo saliente frente al inventario · 2026-12-21
+
+La adenda [de seis fuentes](salientes-inventario-20261221.md) amplía y actualiza el bloque previo. Se verificaron 37 filas: 36 destinos exactos en el inventario y una relación por familia no contada como arista exacta. SRC-0178 no tiene coincidencias exactas en el inventario fijado; esto no significa que no tenga citas. La [matriz](salientes-inventario-20261221.csv), [manifiesto](salientes-inventario-20261221.json) y [verificador read-only](verificar_salientes_inventario.py) incluyen huellas de las versiones y negativos. No se subieron las cuatro copias públicas temporales; tampoco se cambiaron selección, E-05, protocolo ni #3/#207. No es una ronda completa de citas.
+
+### Revisión preintegración E-05 · 2026-12-21
+
+La [matriz de puertas y reproducción aislada](revision-preintegracion-20261221.md) fija el diff contra main, los estados actuales y el siguiente bloque mínimo de citas entrantes. #240 dejó las 22 celdas en main. Los 15 recibos faltantes de 30 I siguen listados; el cotejo saliente de seis fuentes ya está hecho y no se repite. La diferencia E-08 de SHA256SUMS ya está en main desde `a9cdf333`; el verificador de esa capa falla por esa razón heredada y no se ha retocado. No se declara completa la ronda de citas ni la fase 1.
+
+### Rectificación de huella E-08 · 2026-12-21
+
+Se verificó el cambio de ocho líneas de `a9cdf333`: el SHA anterior corresponde exactamente al blob padre y el SHA actualizado al blob integrado idéntico en `main`. Se corrigió solo la línea del manifiesto. El verificador y la prueba de E-08 vuelven a pasar; se añadió un control negativo con bytes alterados en copia temporal. Véase [detalle y reproducción](revision-preintegracion-20261221.md).
+
+## Revisión titular R5 · 2026-12-21
+
+La [adenda titular integral](citas-entrantes-r5-20261221/README.md#revisión-titular-integral-de-los-373-restantes) documenta por obra los 373 IDs R5 sin alterar el cribado por arista. Cruza 16 identidades con archivos locales y separa 66 propuestas E1, una E1 reutilizada, 29 pases a resumen y 277 casos ambiguos. No cambia selección, E-05 ni el corpus oficial. El bloque de citas entrantes sigue sin completar la ronda de cierre.
+
+## Cruce corregido R5 contra R1–R4 · 2026-12-21
+
+Se añadió un cruce reproducible que corrige la inferencia de campo ID de la versión histórica sin sustituir sus archivos: R1 usa `seed_openalex_id`/`citing_openalex_id`, R2 `seed_id`/`citing_work.openalex_id` y R3/R4 el par del recibo de página. Resultado: 790 aristas previas/698 IDs; 464 aristas R5/445 IDs; 70/65 con match exacto por ID; 57/53 DOI coincidentes, todas con el mismo ID; cero alias DOI a otro ID y cero match solo por semilla. R4 directo: 29 apariciones/25 IDs (etiqueta histórica por ID P=18, D=4, E1=3). La matriz titular de 373 IDs y la disposición editorial de 383 quedan como campos separados, no se integran con etiquetas históricas. [Método, resultados y límites](citas-entrantes-r5-20261221/README.md#cruce-corregido-de-citantes-contra-r1r4--2026-12-21).
+
+
+## Disponibilidad documental local de R5 · 2026-12-21
+
+El [inventario reproducible de evidencia textual](citas-entrantes-r5-20261221/README.md#disponibilidad-de-resúmenes-y-textos-archivados--2026-12-21) coteja los 383 IDs de la matriz editorial contra resúmenes, textos y metadatos versionados: 3 E1 exactos reutilizados de R4 y 380 únicos pendientes (29 P, 8 mecanismos, 277 ambiguos, 66 propuestas E1). No se encontró resumen textual ni texto completo local identificable para esos IDs. Los 62 IDs D titulares externos a la matriz (67 apariciones) quedan listados aparte para reconciliar captura, no sumados al saldo. Este inventario offline no decide elegibilidad, no cambia selección/E-05 y no cierra la ronda.
+
+
+## Adjudicación E-05 y rutas de cierre de R5 · 2026-12-21
+
+La capa aditiva [adjudica 60 de 66 propuestas E1 por título/metadatos y deja seis como P ante duda](citas-entrantes-r5-20261221/README.md#adjudicación-e1-de-etapa-1-y-priorización-de-mecanismos--2026-12-21); no otorga E2 ni inclusión. La [prioridad de 37 mecanismos](citas-entrantes-r5-20261221/prioridad-37-mecanismos-r5.csv) separa 18 comparadores directos del modelo y 19 contextuales/posiblemente redundantes. El cruce de los recibos muestra que R5 cubre las 15 I que antes faltaban: la cobertura de recibo de semilla pasa de 15/30 a 30/30 I, sin acreditar todavía la ronda completa de citas que E-05 exige. La recuperación de cobertura sigue en 22/22 celdas.
