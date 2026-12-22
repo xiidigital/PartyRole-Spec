@@ -151,6 +151,12 @@ Se añadió un cruce reproducible que corrige la inferencia de campo ID de la ve
 
 El [inventario reproducible de evidencia textual](citas-entrantes-r5-20261221/README.md#disponibilidad-de-resúmenes-y-textos-archivados--2026-12-21) coteja los 383 IDs de la matriz editorial contra resúmenes, textos y metadatos versionados: 3 E1 exactos reutilizados de R4 y 380 únicos pendientes (29 P, 8 mecanismos, 277 ambiguos, 66 propuestas E1). No se encontró resumen textual ni texto completo local identificable para esos IDs. Los 62 IDs D titulares externos a la matriz (67 apariciones) quedan listados aparte para reconciliar captura, no sumados al saldo. Este inventario offline no decide elegibilidad, no cambia selección/E-05 y no cierra la ronda.
 
+## Resúmenes JSON locales exactos · 2026-12-22
+
+La pasada sobre 213 respuestas JSON/JSONL/JSON-LD versionadas recuperó 156 campos de resumen con coincidencia exacta por ID/DOI para 80 identidades de la cola. La capa aditiva decide 54 E1 por el objeto descrito en el resumen (104 apariciones), conserva 26 P para cotejo (52 apariciones) y mantiene P a W2536062772 porque su descripción es solo de una sesión. La cola pasa a 840 P (901 apariciones) y 65 D (72), aparte de las E1, I y P/A existentes. No se promueve ninguna inclusión. [Matriz, localizadores JSON, razones individuales y huellas](resumenes-json-exactos-e05-20261222/README.md).
+
+La pasada de resúmenes encuentra mecanismo RBAC, ontologías estructurales, roles profesionales/institucionales y participación de stakeholders en un subconjunto que permanece P; esos resúmenes no prueban por sí solos transferencia formal. Los 18 resúmenes R5 no coinciden con esta cola. El cruce por identidad y título normalizado de los 20 PDF versionados solo repite fuentes ya adjudicadas y las referencias exactas del inventario SRC-0012; las cinco listas completas de #241 no están preservadas íntegramente como listas locales nuevas. No se repiten búsquedas ni destinos anteriores. La fase 1 permanece abierta.
+
 
 ## Adjudicación E-05 y rutas de cierre de R5 · 2026-12-21
 
