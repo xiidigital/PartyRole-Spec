@@ -55,7 +55,7 @@ def build():
  for p in files:
   try: rows=read_csv(p)
   except (UnicodeDecodeError,csv.Error):continue
-  for n,e in enumerate(rows,1):
+  for n,e in enumerate(rows,2):
    if any(e.values()):raw.append((p,n,e))
  # Index all versioned CSV rows once. Following only exact ID/DOI/title keys
  # permits transitive joins through a metadata row that preserves both IDs.
@@ -98,7 +98,7 @@ def build():
   if normid(rep.get('id_proveedor',''))=='w4405883415':
    reconciled='E1_TEXTO_EXISTENTE'; why='El texto completo estudia concepciones/expectativas institucionales de rol de la UE, no asignaciones técnicas; los autores dejan el ejercicio como cuestión futura. Se excluye por objeto y ausencia de mecanismo transferible, no por «rol» ni por disciplina.'; cite='02-bibliografia/SRC-0178.md: lectura dirigida pp. 6–10 y 16–20; alcance PartyRole. DOI 10.1177/13540661241304533; versión publicada, SHA-256 265d2b50da3675d6e30d43597f55db8effe6582f69a5837bbe8fe5bb34476994.'; actionable='E1_TEXTO_EXISTENTE'; nxt='Conservar la exclusión aditiva y el texto fuente; no alterar la propuesta E-05 histórica ni el estado E-08.'
   elif normid(rep.get('id_proveedor',''))=='w4405824083':
-   reconciled='E1_TEXTO_EXISTENTE'; why='El registro versionado del examen de texto completo identifica diseño, estereotipos e identidades/expectativas socioculturales y afirma que no formula asignación Party–Role ni mecanismo transferible. Se excluye por ese objeto explícito y la ausencia del mecanismo, no por género aislado.'; cite='registro-investigacion/replicacion/fase-1-roles/corte-propuesto/fuentes-corte.csv: fila CSV 8, campos categoria_propuesta/nivel_evidencia_registrado/mecanismo_y_RQ_registrados/limite_de_uso_en_el_corte; disposiciones-E08.json#/fuentes_s0268/21/e08/reason. La copia textual no está en el repositorio.'; actionable='E1_TEXTO_EXISTENTE'; nxt='Conservar como E1 derivada de evidencia textual ya registrada; no ratificar E-08 ni alterar la fila histórica.'
+   reconciled='E1_TEXTO_EXISTENTE'; why='El registro versionado del examen de texto completo identifica diseño, estereotipos e identidades/expectativas socioculturales y afirma que no formula asignación Party–Role ni mecanismo transferible. Se excluye por ese objeto explícito y la ausencia del mecanismo, no por género aislado.'; cite='registro-investigacion/replicacion/fase-1-roles/corte-propuesto/fuentes-corte.csv: fila física 9, campos categoria_propuesta/nivel_evidencia_registrado/mecanismo_y_RQ_registrados/limite_de_uso_en_el_corte; disposiciones-E08.json#/fuentes_s0268/10/e08/reason. La copia textual no está en el repositorio.'; actionable='E1_TEXTO_EXISTENTE'; nxt='Conservar como E1 derivada de evidencia textual ya registrada; no ratificar E-08 ni alterar la fila histórica.'
   else:
    reconciled=states.most_common(1)[0][0]; why=''; cite=''
   if pilot:
@@ -131,6 +131,7 @@ def build():
  assert all(r['evidencia_decision'] and r['motivo_reconciliacion'] for r in queue if r['decision_reconciliada']=='E1_TEXTO_EXISTENTE')
  assert sum(int(r['apariciones']) for r in queue)==1083
  assert len({r['grupo_identidad_exacta'] for r in queue})==965
+ assert all(int(e['fila_csv'])>=2 for e in evidence), 'fila_csv debe incluir la cabecera en la numeración física'
  # Fail closed on identity negatives: conflicting DOI is not a title fallback;
  # changing an ID must remove an ID-only join.
  assert not method({'id_proveedor':'W111','doi':'10.1/a','titulo':'A','autor_inicial':'X','anio':'2020'},{'id':'W222','doi':'10.1/b','title':'A','first_author':'X','year':'2020'})
