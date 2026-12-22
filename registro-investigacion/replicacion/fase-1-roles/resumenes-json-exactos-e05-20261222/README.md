@@ -10,13 +10,15 @@ La capa de decisión aplica E-05 a cada identidad con evidencia textual de resum
 
 | Estado de origen de la cola | Identidades | Apariciones | E1 por objeto descrito en el resumen | P que se conserva para cotejo textual |
 |---|---:|---:|---:|---:|
-| P de cotejo del mecanismo | 58 | 112 | 33 / 62 | 25 / 50 |
+| P de cotejo del mecanismo | 58 | 112 | 31 / 60 | 27 / 52 |
 | D por insuficiencia | 22 | 44 | 21 / 42 | 1 / 2 |
-| **Total** | **80** | **156** | **54 / 104** | **26 / 52** |
+| **Total** | **80** | **156** | **52 / 102** | **28 / 54** |
 
-W3185748721 permanece P porque el resumen incluye a stakeholders y su participación en un proceso de medición, aunque todavía no demuestra una estructura transferible de parties y roles. W2536062772 mantiene el P histórico: el campo disponible describe una sesión y no permite resolver el objeto. Las 25 P restantes conservan posibilidades de comparación explícitas en los resúmenes: RBAC y asignación; ontologías fundacionales y modelado; identidad/rol; roles institucionales o profesionales; y participación contextual de organizaciones o stakeholders. Cada motivo individual y cada cita JSON exacta están en [`resumenes-json-exactos.csv`](resumenes-json-exactos.csv). P significa que la obra pasa a cotejo posterior; no equivale a inclusión.
+W3185748721 permanece P porque el resumen incluye a stakeholders y su participación en un proceso de medición, aunque todavía no demuestra una estructura transferible de parties y roles. W2536062772 mantiene el P histórico: el campo disponible describe una sesión y no permite resolver el objeto. Las 27 P del origen conservan posibilidades de comparación explícitas en los resúmenes; las otras dos se preservan por insuficiencia del resumen para excluir mecanismos técnicos transferibles. Cada motivo individual y cada cita JSON exacta están en [`resumenes-json-exactos.csv`](resumenes-json-exactos.csv). P significa que la obra pasa a cotejo posterior; no equivale a inclusión.
 
-El saldo aditivo para las 965 identidades es ahora **840 P (901 apariciones)**, **65 D (72 apariciones)**, **54 E1 nuevas (104 apariciones)**, dos E1 derivadas de texto ya registradas, dos I preexistentes y dos P/A. No se promueve ninguna obra a I. Las 840 P y 65 D restantes requieren el nivel de evidencia que indica E-05; para la mayoría no apareció resumen exacto local.
+La revisión del head `4a019ae1` señaló que el motivo generado asignaba por defecto E1 a todo lo que no estaba en una lista P, aunque dos resúmenes técnicos no bastaban para excluir transferencia. W/SRC-S-0640 (*Conceptual Modelling and Ontology*) describe el uso de teorías ontológicas para fundamentar prácticas y predicciones del modelado; W/SRC-S-0643 (*Pattern-Based Conceptual Data Modelling*) describe soluciones de estructuras de bases de datos que reaparecen en aplicaciones. Ambos quedan P para cotejo textual, sin inclusión formal. El generador ahora fija las 52 identidades E1 por conjunto explícito, conserva 28 P por identidad y falla ante cualquier identidad sin disposición explícita; los motivos E1 incluyen título y frase exacta del resumen y declaran el límite de completitud.
+
+El saldo aditivo para las 965 identidades es ahora **842 P (903 apariciones)**, **65 D (72 apariciones)**, **52 E1 nuevas (102 apariciones)**, dos E1 derivadas de texto ya registradas, dos I preexistentes y dos P/A. No se promueve ninguna obra a I. Las 842 P y 65 D restantes requieren el nivel de evidencia que indica E-05; para la mayoría no apareció resumen exacto local.
 
 ## Textos y bibliografías locales
 

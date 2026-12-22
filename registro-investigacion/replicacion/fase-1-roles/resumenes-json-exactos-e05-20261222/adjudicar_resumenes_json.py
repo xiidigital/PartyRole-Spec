@@ -14,7 +14,7 @@ P_KEEP={x.casefold() for x in {
  'W1990571397','W2028070292','W1972567977','W2159474558','W2165545799','W2191853063',
  'W2268823953','W2998579681','W3113325714','W3185748721','W3202553733','W4280628613',
  'W4402265972','W4409780312','W631929349','W7171771963','W2243521276','W4402239892',
- 'W1967690521','W2536062772'
+ 'W1967690521','W2536062772','jdm.2003070101','978-1-61499-472-5-1'
 }}
 P_REASONS={
 'W1571904739':'El resumen explicita diseño formal de RBAC, relaciones usuario–rol y rol–permiso, jerarquía, revocación y algoritmos de consistencia; pasa a cotejo textual como mecanismo técnico, sin inclusión formal.',
@@ -42,7 +42,12 @@ P_REASONS={
 'W2243521276':'El resumen modela el vínculo entre competencias de empleados de marketing y desempeño; conserva P porque explicita una categoría de actor y una relación de función/desempeño, pendiente de cotejo de mecanismo.',
 'W4402239892':'El resumen construye un modelo del papel del instructor y su influencia en estudiantes; conserva P para cotejar la relación actor–función/contexto, sin considerarlo inclusión formal.',
 'W1967690521':'El resumen enlaza identidad de ciudadanía de empleados, comportamientos extra-rol y resultados; conserva P para cotejar la distinción rol/identidad y su mecanismo, sin asumir transferencia técnica.',
-'W2536062772':'El campo recuperado solo describe una sesión/simposio sobre diferencias individuales en negociación; no contiene resumen sustantivo. Se mantiene el P histórico por título y queda pendiente evidencia suficiente.'
+'W2536062772':'El campo recuperado solo describe una sesión/simposio sobre diferencias individuales en negociación; no contiene resumen sustantivo. Se mantiene el P histórico por título y queda pendiente evidencia suficiente.',
+'jdm.2003070101':'El resumen describe el uso de teorías ontológicas para fundamentar investigación y prácticas de modelado conceptual, con ejemplos y predicciones contrastadas. El resumen no permite decidir si hay un mecanismo transferible para parties/roles; conservar P y cotejar texto, sin incluir formalmente.',
+'978-1-61499-472-5-1':'El resumen describe patrones de estructuras de bases de datos que se repiten en aplicaciones, incluidos modelos de referencia y estereotipos. No demuestra por sí solo un mecanismo de parties/roles ni su irrelevancia transferible; conservar P para cotejo textual, sin inclusión formal.'
+}
+E1_ALLOW={
+ 'SRC-010','SRC-011','SRC-016','SRC-017','SRC-018','SRC-020','SRC-021','SRC-024','SRC-028','SRC-030','SRC-032','SRC-034','SRC-040','SRC-044','SRC-047','SRC-051','SRC-056','SRC-060','SRC-062','SRC-063','SRC-065','SRC-070','SRC-074','SRC-075','SRC-076','SRC-077','SRC-082','SRC-085','SRC-089','SRC-090','SRC-091','SRC-094','SRC-102','SRC-103','SRC-105','SRC-106','SRC-107','SRC-109','SRC-113','SRC-115','SRC-116','SRC-118','SRC-119','SRC-121','SRC-123','SRC-125','SRC-127','SRC-131','SRC-133','SRC-135','SRC-S-0642','SRC-S-0654'
 }
 
 def normid(v):
@@ -62,8 +67,9 @@ def abstract_text(k,v):
 def read_csv(p):
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
 def write_csv(p,rows,fields):
+ clean=({k:(re.sub(r'\s+',' ',v).strip() if isinstance(v,str) else v) for k,v in row.items()} for row in rows)
  with p.open('w',encoding='utf-8',newline='') as f:
-  w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
+  w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(clean)
 def sha(s):return hashlib.sha256(s.encode()).hexdigest()
 def exact_match(ident,doi,byid,bydoi):
  hits=[]
@@ -73,7 +79,7 @@ def exact_match(ident,doi,byid,bydoi):
  return (hits[0] if len(groups)==1 else None) if hits and len(groups)<=1 else None
 def first_sentence(s):
  m=re.search(r'(?<=[.!?])\s+',s)
- return s[:m.start()+1] if m else s[:260]
+ return s[:m.start()+1].strip() if m else s[:260].strip()
 
 def build():
  queue=read_csv(QUEUE); byid={normid(x['id_proveedor']):x for x in queue if x.get('id_proveedor')};bydoi={normdoi(x['doi']):x for x in queue if x.get('doi')}
@@ -128,10 +134,12 @@ def build():
   wid=normid(best['id'])
   if wid in P_KEEP:
    decision='P_RESUMEN_O_TITULO_PARA_TEXTO'; reason=next(v for k,v in P_REASONS.items() if k.casefold()==wid)
-  else:
+  elif gid in E1_ALLOW:
    decision='E1_FINAL_RESUMEN';
    opening=first_sentence(best['texto'])
-   reason=('El campo abstract/description caracteriza de forma explícita el objeto como «'+opening[:260]+'». En ese resumen «role»/«identity» es una función, variable causal o constructo del fenómeno indicado, y no un modelo transferible de parties y roles, asignación/contexto, autoridad, participación o ejercicio. E1 se apoya en el contenido exacto del resumen, no en disciplina ni palabra aislada.')
+   reason=('El resumen exacto de «'+best['titulo']+'» caracteriza su objeto así: «'+opening[:260]+'». El objeto descrito en el resumen no presenta un mecanismo transferible de parties/roles, identidad, asignación/contexto, facultad, participación o ejercicio; se propone E1 por el contenido del resumen, no por una palabra aislada ni por disciplina. La decisión sigue limitada por la completitud no verificada del campo frente a la publicación.')
+  else:
+   raise AssertionError(f'Identidad sin disposición explícita: {gid} ({best["titulo"]})')
   all_locs=' || '.join(f"{x['archivo']}::{x['json_path']} [{x['campo']}; sha256={x['hash']}]" for x in versions)
   lengths={len(x['texto']) for x in versions}
   completeness='campo de resumen sustantivo; completitud frente a la publicación no verificada' if len(best['texto'])>=180 else 'descripción breve/no sustantiva; no alcanza para adjudicar el objeto'
@@ -151,7 +159,11 @@ def build():
  assert exact_match(idrow['id_proveedor'],doiref['doi'],byid,bydoi) is None
  assert len(chosen)==80 and len(evidence)==156
  assert P_KEEP=={k.casefold() for k in P_REASONS}
- assert Counter(x['decision_resumen'] for x in chosen)==Counter({'E1_FINAL_RESUMEN':54,'P_RESUMEN_O_TITULO_PARA_TEXTO':26})
+ assert len(E1_ALLOW)==52 and not any(x['grupo_identidad_exacta'] in E1_ALLOW for x in chosen if x['decision_resumen']=='P_RESUMEN_O_TITULO_PARA_TEXTO')
+ assert {x['grupo_identidad_exacta'] for x in chosen if x['decision_resumen']=='E1_FINAL_RESUMEN'}==E1_ALLOW
+ assert Counter(x['decision_resumen'] for x in chosen)==Counter({'E1_FINAL_RESUMEN':52,'P_RESUMEN_O_TITULO_PARA_TEXTO':28})
+ technical_kept={x['id_proveedor']:x['decision_resumen'] for x in chosen if x['grupo_identidad_exacta'] in {'SRC-S-0640','SRC-S-0643'}}
+ assert technical_kept=={'10.4018/jdm.2003070101':'P_RESUMEN_O_TITULO_PARA_TEXTO','10.3233/978-1-61499-472-5-1':'P_RESUMEN_O_TITULO_PARA_TEXTO'}
  assert sum(len(x['resumen_textual'])>=180 for x in chosen)==79
  write_csv(OUT/'resumenes-json-exactos.csv',chosen,list(chosen[0]))
  counts=Counter(x['decision_resumen'] for x in chosen);base=Counter(x['estado_base'] for x in chosen)
