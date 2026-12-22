@@ -105,9 +105,19 @@ def main():
     if hashlib.sha256(original).hexdigest()!='fb942b2d36b1a078a9d2ba85a10047f328525f99ff97789bfe2ae1b5ae10099f':
         raise ValueError('El piloto base no es el corte exacto de 108 filas de #246/#155')
     if not original.endswith(b'\n'): raise ValueError('El piloto base carece de salto final esperado')
-    (ROOT/PILOT_PATH).write_bytes(original+csv_bytes(additions,PILOT_FIELDS).split(b'\n',1)[1])
+    formalized=original+csv_bytes(additions,PILOT_FIELDS).split(b'\n',1)[1]
+    later_path=ROOT/'registro-investigacion/replicacion/fase-1-roles/salientes-43-nuevas-20261222/piloto-propuesto-326.csv'
+    later=later_path.read_bytes()
+    expected_prefix=read_csv_bytes(formalized)
+    proposed=read_csv_bytes(later)
+    if len(expected_prefix)!=318 or proposed[:318]!=expected_prefix or len(proposed)!=326:
+        raise ValueError('El snapshot posterior #250 no preserva exactamente el piloto generado por #247')
+    suffix=proposed[318:]
+    if len(suffix)!=8 or any(r.get('etapa2')!='E1' for r in suffix):
+        raise ValueError('El sufijo posterior #250 no contiene exactamente ocho propuestas E1 de etapa 2')
+    (ROOT/PILOT_PATH).write_bytes(later)
     (PKG/'adjudicacion-formal-210.csv').write_bytes(csv_bytes(rows,FORMAL_FIELDS))
     print(f'formal={len(rows)} E1={sum(r["decision_final"]=="E1" for r in rows)} E2={sum(r["decision_final"]=="E2" for r in rows)} I={sum(r["decision_final"]=="I" for r in rows)}')
-    print(f'piloto={len(base)+len(additions)} filas; preservadas={len(base)}; añadidas={len(additions)}')
+    print(f'piloto={len(proposed)} filas; preservadas={len(base)}; formalizadas_247={len(additions)}; propuestas_etapa2_250={len(suffix)}')
 
 if __name__=='__main__': main()
