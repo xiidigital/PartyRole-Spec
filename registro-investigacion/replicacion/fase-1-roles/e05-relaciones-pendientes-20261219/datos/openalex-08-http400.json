@@ -1,0 +1,42 @@
+{
+  "id": "openalex-08",
+  "proveedor": "OpenAlex",
+  "consulta_literal": "\"participación\" ontología",
+  "consulta_parametro": "title_and_abstract.search",
+  "filtro": "to_publication_date:2026-12-12",
+  "limite_por_pagina": 100,
+  "cursor_inicial": "*",
+  "orden": "relevancia del proveedor",
+  "fecha_hora_cdmx_inicio": "2026-12-19T18:33:32-06:00",
+  "campos_conservados": [
+    "ordinal",
+    "id_proveedor",
+    "doi",
+    "titulo",
+    "anio",
+    "autor_inicial",
+    "clasificacion",
+    "razon"
+  ],
+  "paginas": [],
+  "estado": "error",
+  "condicion_parada": "pendiente",
+  "http_status": 400,
+  "error_tipo": "HTTPError",
+  "detalle_sanitizado": "HTTP 400 por forma de consulta incorrecta en la solicitud del cliente; no acredita incompatibilidad del servicio.",
+  "fecha_hora_cdmx_error": "2026-12-19T18:33:33-06:00",
+  "intento_pagina_1": {
+    "pagina": 1,
+    "http_status": 400,
+    "total_declarado": null,
+    "bruto": null,
+    "detalle": "la API rechazó title_and_abstract.search como parámetro no válido; no se obtuvo una respuesta de resultados y no se registra como cero"
+  },
+  "parametros_saneados": {
+    "title_and_abstract.search": "\"participación\" ontología",
+    "filter": "to_publication_date:2026-12-12",
+    "per_page": 100,
+    "cursor_inicial": "*"
+  },
+  "error_causa_confirmada": "el cliente envió title_and_abstract.search como parámetro independiente; E-05 requiere integrarlo en el parámetro filter"
+}
