@@ -137,3 +137,7 @@ La [conciliación reproducible](../registro-investigacion/replicacion/fase-1-rol
 ### PR-12 · selección R4-D (22-12-2026)
 
 [Expediente y prueba](../registro-investigacion/replicacion/fase-1-roles/seleccion-formal-r4-d-20261222.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Responsable: César Benjamín. Selección propuesta en rama, seis I nuevas con rastreo pendiente; W2740307432 pasó de P a I técnica por [dictamen complementario](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7956948925). [Control sintético](../registro-investigacion/replicacion/fase-1-roles/resultado-woa-compatibilidad-contextual-20261222.json). Sin declarar cierre de fase.
+
+### PR-12 · formalización adjudicada E-05 de #247 · 2026-12-22
+
+La rama `codex/e05-247-formalizacion-20261222` parte de `bc05cc6923ed158e99926b29ee9fcccab87487d9` y formaliza 210 dictámenes ya adjudicados (188 E1, 6 E2, 16 I) en [el paquete reproducible](../registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20261222/README.md). Añade filas al piloto conservando byte por byte las 108 anteriores; las 656 P y 41 D permanecen pendientes. Verificador offline, conciliación de identidades exactas y seis negativos incluidos. Sin nuevas búsquedas; no declarar saturación/cierre de fase 1. PR pendiente de revisión exacta, sin autorización de fusión.
