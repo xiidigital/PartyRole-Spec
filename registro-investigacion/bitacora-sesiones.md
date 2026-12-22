@@ -817,3 +817,7 @@ Tras revisar los heads exactos y comprobar que la integración no pierde cambios
 Conservo el seguimiento de #204–#205: los materiales de #204 permanecen bloqueados para redistribución sin permiso versionado; #205 distingue 263 y 349 DOI, cero comunes y unión de 612, con 101 filas sin DOI fuera del cálculo. El lanzador #205 corrió dos veces en una copia limpia con los cuatro blobs fijados (Node v24.24.0), salida igual a traza y SHA-256 `c778284425cc87414c6d5b36d6329af55e54f37412bb71c958d59f80e63bccb3`; constan los negativos de ID compartido y bytes alterados. #201/#202 siguen como contrastes propuestos, no actos reales.
 
 Actualicé aditivamente STATUS y bitácora sobre el main que ya incluye #185/#245, preservando ambos aportes y los históricos. #206 tiene ahora un candidato de integración actualizado; se verificará su contenido y se solicitará revisión del head exacto antes de integrarlo. No alteré el protocolo ni `piloto.csv`.
+
+### 2026-12-22 · Sincronización de #233 tras integrar #206 y #205
+
+Actualicé la rama existente de #233 sobre el `main` que ya incluye #206 y #205. El paquete R1/R2 conserva 43 IDs, 46 aristas R1, 43 aristas R2, sus identidades por DOI/OpenAlex y la conciliación de tres seguimientos textuales; no se deduce elegibilidad de una arista ni se cambia `piloto.csv`. Los conflictos quedaron limitados a las adendas finales de STATUS y bitácora y se resolvieron conservando el main y reanexando el resultado de #233. Esta integración documental crea un head nuevo y requiere revisión exacta; no alteré hilos de revisión.
