@@ -11,6 +11,46 @@ def readcsv(path):return list(csv.DictReader(open(path,encoding='utf-8-sig',newl
 def rows(data):return list(csv.DictReader(io.StringIO(data.decode('utf-8-sig'),newline='')))
 def alias(x):return {'W2038429440':'SRC-0001','W7250647378':'SRC-0002','W3135634956':'SRC-0003'}.get(x,x)
 def key(a,b):return alias(a)+'>'+alias(b)
+def normdoi(x):return (x or '').strip().lower().removeprefix('https://doi.org/').removeprefix('http://doi.org/')
+def verify_edge_evidence(edges,bibs,seed_ids):
+ bib_by_line={str(r['source_csv_line']):r for r in bibs}
+ supported=set();receipt_support=set();bibliography_support=set()
+ for edge in edges:
+  origin,destination=edge['origin_id'],edge['destination_id']
+  assert origin in seed_ids, f'origen no corresponde a una semilla exacta: {origin}'
+  aliases={alias(x.strip()) for x in edge['destination_alias_ids'].split(';') if x.strip()}
+  assert alias(destination) in aliases, f'destino no está en alias explícitos: {origin}>{destination}'
+  ev=json.loads(edge['evidence_json']);assert ev, f'arista sin evidencia: {origin}>{destination}'
+  for item in ev:
+   if item['kind']=='bibliografia_exacta':
+    bib=bib_by_line.get(str(item.get('source_csv_line','')))
+    assert bib is not None, f'fila bibliográfica ausente: {item}'
+    assert item.get('source_file')=='registro-investigacion/replicacion/fase-1-roles/salientes-inventario-20261221.csv'
+    assert bib['origen_id']==origin, f'origen bibliográfico no coincide: {origin}>{destination}'
+    assert item.get('destination_title')==bib['destino_titulo'] and normdoi(item.get('destination_doi'))==normdoi(bib['destino_doi']), f'DOI/título bibliográfico no coincide: {item}'
+    assert item.get('bibliography_locator')==bib['localizador_bibliografia'] and item.get('body_locator')==bib['localizador_cuerpo'], f'localizador bibliográfico no coincide: {item}'
+    bib_destinations={alias(x.strip()) for x in bib['destino_ids'].split(';') if x.strip()}
+    assert alias(destination) in bib_destinations, f'destino no está en IDs de bibliografía: {origin}>{destination}'
+    bibliography_support.add((alias(origin),alias(destination)))
+   elif item['kind']=='recibo_cita_saliente':
+    loc=item['artifact_locator']
+    if ':L' in loc and re.search(r':L\d+$',loc):
+     path,line=loc.rsplit(':L',1);lines=blob(MAIN,path).decode('utf-8-sig').splitlines();obj=json.loads(lines[int(line)-1])
+     cited=obj.get('seed_id','');citing=obj.get('citing_work',{}).get('openalex_id','');page=obj.get('page');ordinal=obj.get('position')
+    else:
+     match=re.fullmatch(r'(.+\.json):results\[(\d+)\]',loc);assert match, f'localizador de recibo inválido: {loc}'
+     obj=json.loads(blob(MAIN,match.group(1)));result=obj['results'][int(match.group(2))]
+     cited=obj.get('seed_id','');citing=result.get('citing_openalex_id','')
+     pos=re.search(r':p(\d+)/o(\d+)$',item.get('source_locator',''));assert pos, f'localizador lógico inválido: {item}'
+     page,ordinal=map(int,pos.groups())
+    assert citing==origin and alias(cited)==alias(destination), f'recibo no respalda par exacto {origin}>{destination}: {loc}'
+    assert item.get('source_locator')==f"{item.get('round')}:{cited}:p{page}/o{ordinal}", f'localizador no coincide con recibo: {loc}'
+    receipt_support.add((alias(origin),alias(destination)))
+   else: raise AssertionError(f'tipo de evidencia inesperado: {item.get("kind")}')
+  supported.add((alias(origin),alias(destination)))
+ edge_set={(alias(r['origin_id']),alias(r['destination_id'])) for r in edges}
+ assert edge_set==supported,'pares publicados no son exactamente los reconstruidos de evidencia'
+ return edge_set,receipt_support,bibliography_support
 def reconstruct_old():
  out=[]
  for r in rows(blob(MAIN,BASE+'referencias-dirigidas.csv')):out.append((r['origen_id'],r['destino_id']))
@@ -20,9 +60,11 @@ def reconstruct_old():
    if m:out.append((m.group(1),m.group(2)))
  return out
 
-def validate(old, new, cross, formal, keep, historical, proposed, original):
+def validate(old, new, cross, formal, keep, historical, proposed, original, bib, seed_ids):
  assert len(old)==38 and len({key(*x) for x in old})==38
  assert len(new)==58 and len({key(r['origin_id'],r['destination_id']) for r in new})==58
+ edge_set,receipt_support,bibliography_support=verify_edge_evidence(new,bib,seed_ids)
+ assert len(edge_set)==58 and len(receipt_support)==44 and len(bibliography_support)==22
  overlap={key(*x) for x in old}&{key(r['origin_id'],r['destination_id']) for r in new}
  assert not overlap
  assert len({key(*x) for x in old}|{key(r['origin_id'],r['destination_id']) for r in new})==96
@@ -48,33 +90,41 @@ def validate(old, new, cross, formal, keep, historical, proposed, original):
  assert all(r['coincide_con_38_pr241']=='no' for r in cross)
  return {'pares_241':38,'pares_nuevos':58,'interseccion':0,'union':96,'formalizadas_E1':8,'retenidas_P':7,'retenidas_I_propuesta':4,'piloto':{'318_historicas_byte_iguales':True,'326_propuesto':True,'I':73,'E1_etapa2':41}}
 
-def negatives(old,new,cross,formal,keep,historical,proposed,original):
+def negatives(old,new,cross,formal,keep,historical,proposed,original,bib,seed_ids):
  results=[]
  f=copy.deepcopy(formal);f[0]['id_piloto']='W0000000000'
- try:validate(old,new,cross,f,keep,historical,proposed,original)
+ try:validate(old,new,cross,f,keep,historical,proposed,original,bib,seed_ids)
  except AssertionError:results.append('sustitución de ID detectada')
  else:raise AssertionError('no detectó sustitución de ID E1')
  f=copy.deepcopy(formal);f.append(copy.deepcopy(f[0]))
- try:validate(old,new,cross,f,keep,historical,proposed,original)
+ try:validate(old,new,cross,f,keep,historical,proposed,original,bib,seed_ids)
  except AssertionError:results.append('duplicación E1 detectada')
  else:raise AssertionError('no detectó duplicación E1')
  e=copy.deepcopy(new);e.pop()
- try:validate(old,e,cross,formal,keep,historical,proposed,original)
+ try:validate(old,e,cross,formal,keep,historical,proposed,original,bib,seed_ids)
  except AssertionError:results.append('omisión de par saliente detectada')
  else:raise AssertionError('no detectó omisión de par')
  e=copy.deepcopy(cross);e[0]['coincide_con_38_pr241']='sí'
- try:validate(old,new,e,formal,keep,historical,proposed,original)
+ try:validate(old,new,e,formal,keep,historical,proposed,original,bib,seed_ids)
  except AssertionError:results.append('solapamiento falso detectado')
  else:raise AssertionError('no detectó solapamiento falso')
  e=copy.deepcopy(new);e.append(copy.deepcopy(e[0]))
- try:validate(old,e,cross,formal,keep,historical,proposed,original)
+ try:validate(old,e,cross,formal,keep,historical,proposed,original,bib,seed_ids)
  except AssertionError:results.append('arista duplicada detectada')
  else:raise AssertionError('no detectó duplicado')
  keep2=copy.deepcopy(keep);keep2[0]['decision_propuesta']='E1'
- try:validate(old,new,cross,formal,keep2,historical,proposed,original)
+ try:validate(old,new,cross,formal,keep2,historical,proposed,original,bib,seed_ids)
  except AssertionError:results.append('reclasificación indebida de P/I detectada')
  else:raise AssertionError('no detectó reclasificación')
  assert len(proposed[0:len(original)])==len(original)
+ e=copy.deepcopy(new);e[0]['destination_id']='W0000000000'
+ try:validate(old,e,cross,formal,keep,historical,proposed,original,bib,seed_ids)
+ except AssertionError:results.append('sustitución de destino detectada por evidencia exacta')
+ else:raise AssertionError('no detectó sustitución de destino')
+ e=copy.deepcopy(new);e[0]['origin_id']='W0000000000'
+ try:validate(old,e,cross,formal,keep,historical,proposed,original,bib,seed_ids)
+ except AssertionError:results.append('sustitución de origen/semilla detectada')
+ else:raise AssertionError('no detectó sustitución de origen/semilla')
  return results
 
 def main():
@@ -82,8 +132,9 @@ def main():
  assert {(r['origen_id'],r['destino_id']) for r in oldcsv}==set(old)
  new=readcsv(OUT/'pares-salientes-unicos.csv');cross=readcsv(OUT/'cruce-58-vs-38-pr241.csv');formal=readcsv(OUT/'formalizacion-8-e1.csv');keep=readcsv(OUT/'retenciones-7p-4i.csv')
  historical=blob(MAIN,'registro-investigacion/piloto.csv'); proposed=(OUT/'piloto-propuesto-326.csv').read_bytes()
+ bib=readcsv(OUT/'bibliografia-exacta-22.csv');seed_ids={r['openalex_id'] for r in readcsv(OUT/'cobertura-entrante-43.csv')}
  source=blob(P249,P249DIR+'adjudicacion-19.csv');assert (OUT/'adjudicacion-19-fuente.csv').read_bytes()==source
- result=validate(old,new,cross,formal,keep,historical,proposed,historical)
- result['negativos']=negatives(old,new,cross,formal,keep,historical,proposed,historical)
+ result=validate(old,new,cross,formal,keep,historical,proposed,historical,bib,seed_ids)
+ result['negativos']=negatives(old,new,cross,formal,keep,historical,proposed,historical,bib,seed_ids)
  print(json.dumps(result,ensure_ascii=False,indent=2))
 if __name__=='__main__':main()

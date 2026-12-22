@@ -58,6 +58,10 @@ Las 43 consultas de citas terminaron completas: 53 páginas HTTP 200 y 1.497 par
 
 La comparación local por ID exacto encontró 37 IDs citantes que ya figuran en el piloto de 318 filas y 122 que aparecen en artefactos de citas R1–R5; estas categorías se solapan. Quedan 1.345 IDs citantes sin coincidencia exacta en esas tablas. `cruce-identidades-entrantes.csv` registra los 1.467 con su procedencia exacta. Cada uno queda pendiente de cribado o conserva la disposición previa; una cita entrante no prueba elegibilidad ni inclusión. No se usó título ni DOI para deduplicar.
 
+El 1.345 anterior es un subtotal limitado al piloto y R1–R5. Un cruce local posterior amplió la comparación a #247, histórico 364, E-05 y el corte piloto/R1–R5: encontró 136 coincidencias exactas (14 I, 19 E1 de etapa 1, 19 E1 de etapa 2, 1 E2, 1 D y 82 P/históricos, con todas las fuentes solapables) y 1.331 IDs sin coincidencia exacta en esos artefactos. No se cambió ninguna decisión ni se cribó elegibilidad. El expediente completo está en el checkpoint local `036e55dad39c5370912df7b406820b949c4509ae`, fuera de este PR.
+
+Los recibos verifican 43/43 terminales HTTP 200, `has_more=false` y totales concordantes, incluidos los seis resultados cero. Hay diez enlaces a página siguiente (dos semillas multipágina). Los objetos conservados no incluyen el cursor opaco ni una huella de continuidad que lo vincule; por tanto, las páginas sucesivas están ordenadas y completas según el contenido archivado, pero no se afirma verificación criptográfica del cursor.
+
 `cobertura-entrante-43.csv`, `pares-entrantes-43.csv`, `saldo-entrante-43.json`, `consolidar_entrantes_43.py` y `verificar_entrantes_43.py` conservan y verifican el lote. Su ejecución es offline y no repite consultas.
 
 ## Lote local posterior a #249
@@ -68,7 +72,7 @@ La adjudicación de #249 tiene 19 registros. Ocho contienen decisión E1 de etap
 
 `piloto-historico-318.csv` fija el piloto de main. `piloto-propuesto-326.csv` añade las ocho filas al final; su prefijo es byte por byte igual al archivo histórico. La tabla `formalizacion-8-e1.csv` enlaza cada decisión con DOI/ID, localizador, motivo y dictamen de etapa anterior. La propuesta de piloto no se escribió sobre el checkout de main.
 
-`verificar_post249.py` reconstruye las 38 relaciones antiguas desde sus fuentes y confirma el cruce, el saldo 318→326, las 73 I conservadas, las 41 E1 de etapa 2 y los 7 P/4 I retenidos. Sus negativos rechazan sustitución de ID, duplicación de E1, omisión de arista, solapamiento falso, arista duplicada y cambio de las propuestas retenidas.
+`verificar_post249.py` reconstruye las 38 relaciones antiguas desde sus fuentes y confirma el cruce, el saldo 318→326, las 73 I conservadas, las 41 E1 de etapa 2 y los 7 P/4 I retenidos. Además reconstruye los pares exactos desde cada recibo localizado y cada fila de bibliografía, coteja origen y destino, y aplica solo los tres alias explícitos heredados de #241. Verifica 44 pares respaldados por recibo, 22 por bibliografía, 8 presentes en ambas capas y 58 en la unión. Sus negativos rechazan sustitución de ID/origen/destino, duplicación de E1, omisión de arista, solapamiento falso, arista duplicada y cambio de las propuestas retenidas.
 
 ## Lote local posterior a #249
 
