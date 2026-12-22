@@ -818,6 +818,10 @@ Conservo el seguimiento de #204–#205: los materiales de #204 permanecen bloque
 
 Actualicé aditivamente STATUS y bitácora sobre el main que ya incluye #185/#245, preservando ambos aportes y los históricos. #206 tiene ahora un candidato de integración actualizado; se verificará su contenido y se solicitará revisión del head exacto antes de integrarlo. No alteré el protocolo ni `piloto.csv`.
 
-### 2026-12-22 · Sincronización de #237 sobre main vigente
+### 2026-12-22 · Sincronización de #233 tras integrar #206 y #205
 
-Actualicé la rama de #237 sobre el `main` que ya incluye #206 y #205. Conservo el control de 120 registros y 1.680 comparaciones con su traza y los negativos documentados; la huella observada indicada es `84beaa8052a3ac1d07abec72ae817ce3e01b2ee7c03e1808220ddcefce97c3b9`. Los conflictos se limitaron a las adendas finales de STATUS/bitácora; preservé el main y reanexé el seguimiento del control. Se mantiene separado de selección, corpus y permiso de copia. La sincronización cambia el head y exige una revisión exacta nueva.
+Actualicé la rama existente de #233 sobre el `main` que ya incluye #206 y #205. El paquete R1/R2 conserva 43 IDs, 46 aristas R1, 43 aristas R2, sus identidades por DOI/OpenAlex y la conciliación de tres seguimientos textuales; no se deduce elegibilidad de una arista ni se cambia `piloto.csv`. Los conflictos quedaron limitados a las adendas finales de STATUS y bitácora y se resolvieron conservando el main y reanexando el resultado de #233. Esta integración documental crea un head nuevo y requiere revisión exacta; no alteré hilos de revisión.
+
+### 2026-12-22 · Sincronización final de #237 tras #233
+
+Actualicé #237 sobre `main` `3fab650a55bddf725ff4db7a5cf835f003a919ad`, preservando `incidencias/indice.md` y las tres rutas del paquete. Volví a ejecutar `verificar.py`; mantiene 120 registros, 1.680 comparaciones y SHA-256 `84beaa8052a3ac1d07abec72ae817ce3e01b2ee7c03e1808220ddcefce97c3b9`. El alcance sigue siendo procedencia de exportación, sin decisión de selección o saturación. El nuevo head debe recibir revisión exacta.
