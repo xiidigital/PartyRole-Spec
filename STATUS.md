@@ -152,3 +152,14 @@ El [PR #244](https://github.com/xiidigital/PartyRole-Spec/pull/244) se integró 
 
 
 **Localizadores CSV corregidos en #245 · 2026-12-22.** Para el P2 de la revisión del head `ddf4e0b6a140a692e9d950d8cb15e6135f0b72ca`, el cruce usa líneas físicas de `DictReader.line_num`, no ordinales de registros. `SRC-001` / “Farewell to the Party Model?” en `cruce-filas-validas-22.csv` se ubica en 865 y 1069; el control sintético multilinea rechaza el desplazamiento por ordinal. El corpus CSV recorrido no contiene líneas físicas vacías. Las salidas/huellas se regeneraron y el saldo de selección sigue 842 P/65 D. #245 permanece pendiente de revisión del nuevo head.
+
+
+## Integración secuencial PR-12 · #185 y #245 (2026-12-22)
+
+Se integró [#185](https://github.com/xiidigital/PartyRole-Spec/pull/185) en `0eab2d664b0b7129bf1abefe2a8364dcf5ab6356` y después [#245](https://github.com/xiidigital/PartyRole-Spec/pull/245) en `3bd3c1db9d0e8aa0b1db272117dc304ae91cdecd`. Ambos heads pasaron revisión exacta; la cola de #245 conserva 842 P y 65 D y no declara cerrada la fase 1. La integración de #206 se prepara sobre ese `main`, conservando las adendas de seguimiento #204–#205 y #201–#202; el head actualizado requerirá revisión propia antes de integrar #206.
+
+## Adenda PR-12/PR-10 · conciliación de seguimientos #204–#206 (2026-12-22)
+
+La ficha de [#204](https://github.com/xiidigital/PartyRole-Spec/pull/204) conserva cotejos localizados de tres textos y lectura parcial de Bera; son propuestas de segunda etapa. Las copias exactas no están archivadas y no hay permiso versionado suficiente para redistribuirlas, por lo que su conservación queda pendiente. El cruce reproducible de [#205](https://github.com/xiidigital/PartyRole-Spec/pull/205) fija cuatro blobs: 263 y 349 DOI distintos, cero coincidentes y 612 en la unión; 101 filas sin DOI no entran en esa operación. El lanzador Node v24.24.0 se ejecutó dos veces en copia limpia y produjo la traza registrada (SHA-256 `c778284425cc87414c6d5b36d6329af55e54f37412bb71c958d59f80e63bccb3`); el control de ID y negativo de bytes alterados también constan. No es conteo de obras, corpus ni saturación.
+
+Los contrastes sintético y documental de [#201](https://github.com/xiidigital/PartyRole-Spec/pull/201) y [#202](https://github.com/xiidigital/PartyRole-Spec/pull/202) siguen separados y propuestos. El resultado 16/16 se reproduce en memoria; no se afirma ejecución de sus lanzadores en checkout ni observación de actos reales.
