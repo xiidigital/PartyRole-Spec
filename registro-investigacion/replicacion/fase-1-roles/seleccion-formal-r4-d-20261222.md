@@ -30,3 +30,11 @@ Salida del núcleo comprobada:
 ~~~
 
 El negativo de localizador cambia ambas matrices a L185 donde se menciona la obra equivocada; se rechaza por identidad de la primera celda. Otros negativos prueban sustitución de ID, cambio de decisión P, pérdida de fila e historia alterada. Los seis A y las cinco I ya registradas no se añaden. El saldo de 108 filas y 56 I corresponde a la rama propuesta: no es una ronda de citas ni cierre de fase. Las cinco nuevas I necesitan sus propios recibos entrantes y referencias; W2740307432 sigue P. No se desplaza el corte E-05.
+
+## Adenda · enlace exacto de la selección formal
+
+El cotejo de revisión detectó que el primer verificador comprobaba la presencia de un comentario y un localizador, pero no su identidad en la fila formal. El guardia ahora exige el comentario exacto de #131 y el localizador de la matriz por ID, con ambos localizadores para PSD2 (L41 y L87). Tres negativos adicionales modifican únicamente la fila del piloto (W722 L184→L185; W722 comentario de otro bloque; PSD2 L87→L88); las matrices de entrada siguen intactas. No se alteran decisiones ni datos. Resultado del núcleo:
+
+~~~json
+{"historico":{"I_PROPUESTA":5,"E1":29,"A":6,"I_MAIN":5,"E2":1,"D":1},"formal":{"filas_previas":72,"filas_totales":108,"I":56,"counts":{"I":5,"E1":28,"P":1,"E2":1,"D":1}},"repeticion":true,"negativos":{"id":true,"linea":true,"decision":true,"localizador_formal":true,"comentario_formal":true,"psd2_formal":true,"perdida":true,"historial":true}}
+~~~

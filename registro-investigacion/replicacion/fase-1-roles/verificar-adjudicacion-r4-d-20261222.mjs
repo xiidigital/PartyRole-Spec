@@ -360,10 +360,13 @@ const formalExpected={
     ""
   ]
 };
-function formal(base,current){
+function formal(base,current,a){
  const b=parse(base), c=parse(current), header=b[0];
  if(JSON.stringify(c[0])!==JSON.stringify(header))throw Error("cabecera");
  const rows=new Map(c.slice(1).map(r=>[r[2],r]));
+ const evidenceRows=new Map(parse(a).slice(1).map(row=>[row[0],row]));
+ const evidenceRoot="https://github.com/xiidigital/PartyRole-Spec/blob/a7fdf6257aa3410bf8c3217aab93740993736a50/registro-investigacion/replicacion/fase-1-roles/conciliacion-dudosos-r4-20261220.md";
+ const commentRoot="https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-";
  if(rows.size!==c.length-1)throw Error("ID repetido");
  for(const r of b.slice(1))if(JSON.stringify(r)!==JSON.stringify(rows.get(r[2])))throw Error("fila anterior alterada "+r[2]);
  const missing=Object.keys(formalExpected).filter(k=>!rows.has(k));if(missing.length)throw Error("faltantes "+missing);
@@ -372,7 +375,13 @@ function formal(base,current){
  let counts={};
  for(const r of additions){const [id,stage1,stage2,dup]=[r[2],r[3],r[5],r[7]];
  const e=formalExpected[id];
- if(!e||JSON.stringify([stage1,stage2,dup])!==JSON.stringify(e)||!r[8].includes("issuecomment-")||!r[8].includes("#L"))throw Error("dictamen "+id);
+ if(!e||JSON.stringify([stage1,stage2,dup])!==JSON.stringify(e))throw Error("dictamen "+id);
+ const evidence=evidenceRows.get(id), history=expected[id];
+ const location=evidence?.[2].match(/^conciliacion-dudosos-r4-20261220\.md:ID (W\d+):L(\d+)(?:;|$)/);
+ if(!history||!location||location[1]!==id||evidence[3]!==commentRoot+history.src)throw Error("identidad de fuente formal "+id);
+ const suffix=" ["+commentRoot+history.src+"] ["+evidenceRoot+"#L"+location[2]+"]";
+ if(!r[8].endsWith(suffix))throw Error("localizador/comentario formal exacto "+id);
+ if(id==="W4405775388"&&(!evidence[2].endsWith("cola-r4-cotejada-20261220.csv:L87")||!r[8].includes("https://github.com/xiidigital/PartyRole-Spec/blob/3e1fbc91048a1f6a9b46e561f8b97c43aa4fff80/registro-investigacion/replicacion/fase-1-roles/cola-r4-cotejada-20261220.csv#L87")))throw Error("localizador formal PSD2");
  if(dup&&!rows.has(dup))throw Error("duplicado sin registro");
  if(id==="W2740307432"&&(!r[6]||stage2))throw Error("P sin pendiente");
  if(id==="W2272042402"&&(!r[8].includes("W2076402187")||!r[8].includes("no corroboración independiente")||!rows.has("W2076402187")))throw Error("genealogía Helena");
@@ -382,16 +391,20 @@ function formal(base,current){
  return {filas_previas:b.length-1,filas_totales:c.length-1,I:c.filter(r=>r[5]==="I").length,counts};
 }
 function tests(d,p,a,doc,cola,base,current){
- const h=verify(d,p,a,doc,cola), t=formal(base,current);
- const again=JSON.stringify([verify(d,p,a,doc,cola),formal(base,current)])===JSON.stringify([h,t]);
+ const h=verify(d,p,a,doc,cola), t=formal(base,current,a);
+ const again=JSON.stringify([verify(d,p,a,doc,cola),formal(base,current,a)])===JSON.stringify([h,t]);
  if(!again)throw Error("repetición");
  const neg={};
+ const mutate=(id,fn)=>current.split("\n").map(line=>line.includes(',"'+id+'",')?fn(line):line).join("\n");
  for(const [key,fn] of Object.entries({
   id:()=>verify(d,p,a,doc.split("\n").map((line,i)=>i===183?line.replace("| W7222850024 |","| W9999999999 |"):line).join("\n"),cola),
   linea:()=>verify(d.replace("W7222850024:L184","W7222850024:L185"),p,a.replace("W7222850024:L184","W7222850024:L185"),doc,cola),
-  decision:()=>formal(base,current.replace('"W2740307432","P"','"W2740307432","D"')),
-  perdida:()=>formal(base,current.replace(/\n[^\n]*W2272042402[^\n]*/,"")),
-  historial:()=>formal(base,current.replace("Representación conceptual del rol","ALTERADO"))
+  decision:()=>formal(base,current.replace('"W2740307432","P"','"W2740307432","D"'),a),
+  localizador_formal:()=>formal(base,mutate("W7222850024",line=>line.replace("#L184]","#L185]")),a),
+  comentario_formal:()=>formal(base,mutate("W7222850024",line=>line.replace("issuecomment-7939327392]","issuecomment-7939348047]")),a),
+  psd2_formal:()=>formal(base,mutate("W4405775388",line=>line.replace("cola-r4-cotejada-20261220.csv#L87","cola-r4-cotejada-20261220.csv#L88")),a),
+  perdida:()=>formal(base,current.replace(/\n[^\n]*W2272042402[^\n]*/,""),a),
+  historial:()=>formal(base,current.replace("Representación conceptual del rol","ALTERADO"),a)
  })) {try{fn();neg[key]=false}catch{neg[key]=true}}
  if(!Object.values(neg).every(Boolean))throw Error("negativo no detectado "+JSON.stringify(neg));
  return {historico:h,formal:t,repeticion:again,negativos:neg}
