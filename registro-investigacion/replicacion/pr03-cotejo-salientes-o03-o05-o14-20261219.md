@@ -71,3 +71,10 @@ Estas huellas identifican los archivos servidos por las URL en la comprobación 
 | O14 · Guarino, edición publicada 2017 | [PDF de *Cosmos + Taxis*](https://cosmosandtaxis.org/wp-content/uploads/2017/06/guarino_vol4_iss4.pdf), pp. 10–18; no pude verificar permiso de redistribución para esta edición. Se conserva 2016 como año de la referencia citante. | 9 · 138 261 · `730825e4544dd076418095948a4758412e32d422328c2b3ec3899e76d1eff023` |
 
 Cuando la URL permita el acceso, recuperar una copia temporal y comprobarla con `pdfinfo` y `sha256sum`. Si la huella difiere, no se trata como reproducción exacta de la descarga de esta fecha. Las huellas sirven para verificar identidad de archivo, no sustituyen la lectura ni conceden permiso de difusión.
+
+
+### Reproducibilidad y nivel de evidencia
+
+Las lecturas de O03 y O14 se basan en archivos servidos por las URL indicadas; no se versionan sus copias ni se ha demostrado igualdad de bytes con las manifestaciones vistas en la primera lectura. Las huellas de la tabla anterior identifican las copias recuperadas el 19 de diciembre de 2026; no sustituyen una copia reproducible del texto leído. El PDF O03 conserva aviso de derechos reservados y no hay permiso de redistribución verificado para O14. Por ello, los pasajes y la interpretación textual de ambas obras se mantienen **exploratorios respecto de una reproducción local verificable**; no se presentan como control reproducible offline. La identidad bibliográfica/O14-2017 y la discrepancia de año de la referencia se conservan por separado.
+
+Para O05, esta ficha registra solo la ficha/resumen editorial y no verifica el cuerpo del artículo. La adenda independiente [#239](https://github.com/xiidigital/PartyRole-Spec/pull/239) describe pasajes de una vista HTML de tercero, sin validar cargador, procedencia, licencia o bytes; mantengo esa afirmación distinguida y no la empleo aquí para sustituir el estado de resumen solamente. No se ha resuelto esa diferencia de manifestación. La limitación de acceso no se convierte en exclusión ni inclusión.
