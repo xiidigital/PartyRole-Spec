@@ -9,8 +9,11 @@ const assert = require("node:assert/strict");
 
 const R1 = "12155fd4f7fa385188fa05d01e09eb8a8ab04c5c";
 const R2 = "465404299015010c2c24b6c63ab327fb311614a5";
+const MAIN = "972e4dc55ff833672e90890c32ce9b83bddc5788";
 const P1 = "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/";
 const P2 = "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/";
+const PILOT = "registro-investigacion/piloto.csv";
+const B1_README = "registro-investigacion/replicacion/fase-1-roles/evaluacion-r1-b1-candidatas-20261220/README.md";
 const PINNED = {
   r1Unique: [R1, P1 + "obras-citantes-unicas.csv", "bd9857fd3bd5982139e0fce1cce32973b531ee01"],
   r1Pairs: [R1, P1 + "pares-semilla-citante.csv", "56891540a6363417d72965901e9e8146c31ee3ca"],
@@ -31,6 +34,8 @@ const BATCH_BLOBS = [
 const TEXT_COMMENT = new Set(["W1949805628", "W2793643377", "W1895539387"]);
 const TEXT_PR = new Set(["W4206325157"]);
 const PARTIAL = new Set(["W2652434462"]);
+const LATER_STAGE2 = new Set(["W2998269553", "W2133727307", "W3204449497"]);
+const PILOT_I = new Set(["W2133727307", "W3204449497", "W4206325157"]);
 const DUPLICATE = new Set(["W2195035250", "W3135634956", "W3208105654"]);
 const E1 = new Set(["W2207711637", "W1467069366"]);
 
@@ -65,6 +70,8 @@ const r1Pairs = parseCsv(blob(...PINNED.r1Pairs));
 const r1Screen = parseCsv(blob(...PINNED.r1Screen));
 const r2Pairs = blob(...PINNED.r2Pairs).trim().split("\n").map(line => JSON.parse(line));
 const crosswalk = parseCsv(blob(...PINNED.r2Crosswalk));
+const mainPilot = parseCsv(blob(MAIN, PILOT, "547e1628706e6a5a21453d0bd40fca32cf3e2f65"));
+const b1Text = blob(MAIN, B1_README, "f27a618e14de1a025d6aad369356481a22d21552");
 const batches = BATCH_BLOBS.flatMap(([name, sha]) =>
   parseCsv(blob(R2, P2 + name, sha))
 );
@@ -138,6 +145,20 @@ assert.equal([...TEXT_PR].length, 1);
 assert.equal([...PARTIAL].length, 1);
 assert.equal([...DUPLICATE].length, 3);
 assert.equal([...E1].length, 2);
+assert.equal(LATER_STAGE2.size, 3);
+for (const id of LATER_STAGE2) {
+  assert(matches.has(id), `later text-stage-2 work absent from crosswalk: ${id}`);
+  assert(b1Text.includes(`| ${id} ·`) && b1Text.includes("**P etapa 2.**"), `versioned stage-2 follow-up missing: ${id}`);
+}
+const pilotById = new Map(mainPilot.map(row => [row.id, row]));
+for (const id of PILOT_I) {
+  const row = pilotById.get(id);
+  assert(row, `formal pilot identity missing from pinned main: ${id}`);
+  assert.equal(row.etapa1, "P", `historical stage-1 label changed for ${id}`);
+  assert.equal(row.etapa2, "I", `later formal pilot state changed for ${id}`);
+  assert(matches.has(id), `formal pilot identity absent from crosswalk: ${id}`);
+}
+assert.equal([...PILOT_I].length, 3);
 assert.equal([...new Set(crosswalk.map(x => x.citing_doi).filter(Boolean))].length, 28);
 assert.equal(crosswalk.filter(x => !x.citing_doi).length, 15);
 
@@ -146,5 +167,6 @@ console.log([
   "PASS: 46 R1 edges and 43 exact R2 edges preserved; 3 shared IDs have two R1 edges.",
   "PASS: 40 SRC-0001 + 3 SRC-0003 crosswalk rows; none enters the 424 new R2 screening rows.",
   "PASS: R1 stage-1 labels for the shared works: P=38, D=3, E1=2.",
+  "PASS: 3 later stage-2 follow-ups and 3 separate formal I states match the pinned main/B1 records; historical R1 labels remain P.",
   "NOTE: textual-evidence categories are manually cross-referenced in README; this script does not decide eligibility or formal inclusion."
 ].join("\n"));
