@@ -1,0 +1,54 @@
+{
+  "main_cut": "8143925a40c3157b96a46313f1eb6dd7de0d78a2",
+  "pr249_evidence_head": "98d86b54fd9ea936cbdb37fbde5b14e67faad0df",
+  "scope": "43 I nuevas (#244 21, #246 6, #248 16), 30 I históricas solo como destinos/anti-duplicado",
+  "identity_coverage": {
+    "sources": 43,
+    "cohorts": {
+      "#244": 21,
+      "#246": 6,
+      "#248": 16
+    },
+    "distinct_openalex_ids": 32,
+    "doi_only_no_openalex_id": 11,
+    "pilot_exact_I_matches": 43,
+    "duplicates_within_43": 0,
+    "overlap_with_historical_30": 0
+  },
+  "bibliography_coverage_by_seed": {
+    "ausente": 16,
+    "completa": 4,
+    "parcial": 23
+  },
+  "directed_pairs": {
+    "receipt_evidence_occurrences": 44,
+    "receipt_evidence_by_source_cohort": {
+      "#244": 35,
+      "#246": 9,
+      "#248": 0
+    },
+    "bibliography_exact_entries": 22,
+    "duplicate_pairs_supported_by_both_layers": 8,
+    "unique_directed_pairs_after_identity_reconciliation": 58,
+    "origins_with_at_least_one_pair": 27,
+    "origins_without_pair": 16,
+    "unique_pairs_by_origin_cohort": {
+      "#244": 49,
+      "#246": 9
+    }
+  },
+  "limitations": [
+    "Los pares de recibo codifican dirección citante → semilla citada; son apariciones exactas de recibo, no lectura completa de bibliografía ni prueba de cada mención en el cuerpo.",
+    "Las cuatro bibliografías completas están documentadas en el inventario local por edición, rango y SHA, pero sus PDFs no se copian ni se vuelven a abrir en este corte.",
+    "Las 30 I históricas no son orígenes del expediente; algunos destinos pertenecen a ese corte y se marcan sin recontarlos.",
+    "La ausencia de traza o bibliografía solo describe artefactos locales; no significa cero citas globales.",
+    "No hubo consultas de proveedores, nuevas búsquedas, descargas, cambios a selección ni cambios a #249."
+  ],
+  "verification": {
+    "origin_to_target_direction_checked_against_raw_receipts": true,
+    "pilot_exact_identity_and_I_status_checked": true,
+    "history_30_disjoint_from_new_43": true,
+    "no_source_duplicates": true,
+    "inventory_receipt_overlap_deduplicated": true
+  }
+}
