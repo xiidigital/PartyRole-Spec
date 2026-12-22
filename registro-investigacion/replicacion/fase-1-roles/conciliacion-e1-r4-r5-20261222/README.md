@@ -1,6 +1,6 @@
 # Conciliación finita de E1 de etapa 1 · R4 y R5
 
-**Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#241](https://github.com/xiidigital/PartyRole-Spec/pull/241) · [#243](https://github.com/xiidigital/PartyRole-Spec/pull/243) · [#244](https://github.com/xiidigital/PartyRole-Spec/pull/244). **Base documental:** `main` `972e4dc55ff833672e90890c32ce9b83bddc5788`. La matriz no modifica `piloto.csv`, cribados ni decisiones históricas y no toca el head de #244.
+**Seguimiento:** [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#241](https://github.com/xiidigital/PartyRole-Spec/pull/241) · [#243](https://github.com/xiidigital/PartyRole-Spec/pull/243) · [#244](https://github.com/xiidigital/PartyRole-Spec/pull/244). **Base documental:** blobs Git de `main` `972e4dc55ff833672e90890c32ce9b83bddc5788` (el verificador usa `git show` con ese SHA para cada CSV de entrada; no depende del checkout actual). La matriz no modifica `piloto.csv`, cribados ni decisiones históricas y no toca el head de #244.
 
 ## Alcance cerrado
 
@@ -42,7 +42,7 @@ python3 -B registro-investigacion/replicacion/fase-1-roles/conciliacion-e1-r4-r5
 sha256sum registro-investigacion/replicacion/fase-1-roles/conciliacion-e1-r4-r5-20261222/matriz-e1-r4-r5.csv
 ```
 
-El verificador reconstruye las 83 filas de los archivos fuente fijados y exige igualdad exacta del CSV, razones, orden, unicidad de ID y ausencia de cruce exacto con el `piloto.csv` de base o las 35 filas de R4-P. Incluye controles negativos de ID sustituido, razón alterada y omisión. No realiza consultas de red. La salida esperada es:
+El verificador reconstruye las 83 filas desde blobs Git fijados por SHA (`git show 972e4dc55ff833672e90890c32ce9b83bddc5788:<ruta>`) y exige igualdad exacta del CSV, razones, orden, unicidad de ID y ausencia de cruce exacto con el `piloto.csv` de base o las 35 filas de R4-P. Los cambios posteriores en la rama que ejecuta el control no alteran sus insumos históricos. Incluye controles negativos de ID sustituido, razón alterada y omisión. No realiza consultas de red. La salida esperada es:
 
 ```json
 {"resultado":{"filas":83,"R4_E1_historico":23,"R5_E1_propuesto":60,"interseccion_ids_R4_R5":0,"interseccion_con_piloto_main":0,"interseccion_con_35_R4P":0,"duplicados_DOI_o_fallback":0},"repeticion":true,"negativo_id":true,"negativo_razon":true,"negativo_omision":true}

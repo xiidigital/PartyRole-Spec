@@ -1,10 +1,12 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-21
+Fecha de actualización: 2026-12-22
 
 ## Estado general
 
 **Fase 0 — completada; fase 1 — estado del arte.** Se verificaron en `main` los instrumentos, el piloto, el registro de fuentes y los contrastes dirigidos. Véase la [verificación final](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). No se ha cerrado el mapeo ni se ha evaluado exhaustivamente el corpus.
+
+**PR-12 · #245 (abierto):** control independiente de 83 E1 ya cribadas (23 R4 históricas, 60 R5 propuestas), con 0 solapamientos exactos R4↔R5, `piloto.csv` de la base y las 35 decisiones de R4-P; no modifica el maestro ni #244. El manifiesto previo de 17 destinos / 21 apariciones no se localizó en los artefactos identificados de #207/#241: #207 conserva 15 menciones / 14 obras y #241 38 pares / 12 destinos, denominadores distintos. Véanse la [matriz reproducible](registro-investigacion/replicacion/fase-1-roles/conciliacion-e1-r4-r5-20261222/README.md), el [seguimiento #131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-7942498068) y la [bitácora](registro-investigacion/bitacora-sesiones.md).
 
 La trazabilidad se mantiene en el [índice de incidencias](incidencias/indice.md). Cada línea de trabajo remite a una discusión externa o, mientras esta no esté abierta, a su borrador local.
 

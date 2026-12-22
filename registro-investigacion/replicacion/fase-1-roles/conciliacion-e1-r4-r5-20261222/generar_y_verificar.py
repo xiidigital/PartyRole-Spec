@@ -6,16 +6,17 @@ import csv
 import io
 import json
 import re
+import subprocess
 import unicodedata
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[4]
+BASE_SHA = "972e4dc55ff833672e90890c32ce9b83bddc5788"
 OUT = Path(__file__).with_name("matriz-e1-r4-r5.csv")
-R4 = ROOT / "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/cribado-aditivo-resumen-r4.csv"
-R5 = ROOT / "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/adjudicacion-e1-titular-e05-r5.csv"
-PILOTO = ROOT / "registro-investigacion/piloto.csv"
-R4P = ROOT / "registro-investigacion/replicacion/fase-1-roles/adjudicacion-r4-p-20261222.csv"
+R4 = "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/cribado-aditivo-resumen-r4.csv"
+R5 = "registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/adjudicacion-e1-titular-e05-r5.csv"
+PILOTO = "registro-investigacion/piloto.csv"
+R4P = "registro-investigacion/replicacion/fase-1-roles/adjudicacion-r4-p-20261222.csv"
 
 FIELDS = [
     "cohorte", "id_openalex", "doi", "titulo", "autor_inicial", "anio",
@@ -25,9 +26,13 @@ FIELDS = [
 ]
 
 
-def read(path: Path) -> list[dict[str, str]]:
-    with path.open(encoding="utf-8", newline="") as f:
-        return list(csv.DictReader(f))
+def read(path: str) -> list[dict[str, str]]:
+    """Read the source blob from the immutable main base, never the checkout."""
+    result = subprocess.run(
+        ["git", "show", f"{BASE_SHA}:{path}"],
+        check=True, capture_output=True, text=True, encoding="utf-8",
+    )
+    return list(csv.DictReader(io.StringIO(result.stdout)))
 
 
 def build() -> list[dict[str, str]]:
