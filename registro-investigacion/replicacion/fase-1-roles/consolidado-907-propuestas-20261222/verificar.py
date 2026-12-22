@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Valida el corte íntegro de 907 dictámenes contra la cola exacta de #245."""
-import csv, hashlib, json, sys
+import csv, hashlib, json, sys, subprocess
 from pathlib import Path
 
 HERE=Path(__file__).resolve().parent
@@ -66,6 +66,8 @@ def validate(rows_by_file, base_rows, i_rows, check_manifest=True):
     fail(sum(1 for x in key_to_row if x.startswith('SRC-'))==907, 'Claves fuera de la convención de identidad esperada')
 
     # Capa declarada: 842 filas P y 65 D. Estado de base conservado por separado.
+    # La auditoría de colisiones de adjudicación usa el corte preformalización fijado en main;
+    # el paquete aditivo posterior valida sus altas contra ese mismo prefijo.
     layer_p=sum(r['cohorte']!='D065' for r in all_rows)
     layer_d=sum(r['cohorte']=='D065' for r in all_rows)
     fail((layer_p,layer_d)==(842,65), f'Capa P/D {layer_p}/{layer_d} != 842/65')
@@ -237,7 +239,8 @@ def validate_final_adjudication(rows_by_file, base_rows, i_rows, final_rows=None
             fail(a['sha256_archivo']==q['sha256_archivo'] and a['bytes_archivo']==q['bytes_cotejados'] and a['fuente_localizador']==s['fuente'], f'{g}: hash/bytes/localizador no concilian')
     final_i={r['grupo'] for r in final if r['decision_final']=='I'}
     fail(final_i=={'SRC-S-0023','SRC-S-0200','SRC-S-0217','SRC-S-0219','SRC-S-0223','SRC-S-0305','SRC-S-0624','SRC-S-0887','SRC-S-0901','SRC-S-0909','SRC-S-0931','SRC-S-0990','SRC-S-0995','SRC-S-0996','SRC-S-1017','SRC-S-1119'}, f'Conjunto I final inesperado: {sorted(final_i)}')
-    pilot=read_csv(HERE.parents[3]/'registro-investigacion'/'piloto.csv')
+    pilot_raw=subprocess.check_output(['git','show','bc05cc6923ed158e99926b29ee9fcccab87487d9:registro-investigacion/piloto.csv'],cwd=HERE.parents[3])
+    pilot=list(csv.DictReader(pilot_raw.decode('utf-8-sig').splitlines()))
     pilot_ids={r['id'].strip().casefold() for r in pilot if r.get('id','').strip()}
     pilot_text='\n'.join('\t'.join(r.values()) for r in pilot).casefold()
     collisions=[]
