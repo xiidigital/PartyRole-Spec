@@ -4,15 +4,15 @@ Estado: campaña exacta autorizada y ejecutada el 2026-12-23; la adjudicación c
 
 La autorización expresa se conserva en [`authorization.json`](authorization.json) y está ligada al SHA-256 del manifiesto de transporte. Se ejecutaron una sola vez las 19 llamadas agrupadas previstas (15 lotes de IDs + 4 lotes de DOI), sin reintentos. Todas devolvieron HTTP 200. Las 1.708 filas se conciliaron por ID/DOI exactos: 1.170 resúmenes asignables, 522 registros sin resumen, 13 coincidencias solo en DOI de `locations[]` y 3 faltantes. La reconstrucción íntegra y los 19 cuerpos de respuesta tienen hashes en sus respectivos manifiestos y ledgers. Ningún registro se excluyó por tener un resumen ni por una coincidencia solo en `locations[]`.
 
-La propuesta sustantiva de primera etapa conserva 1.690 P y propone 18 E1 con resumen asignable a edición, hash, DOI/ID y motivo específico. Son propuestas, no decisiones formalizadas; la salida no modifica el instrumento ni el piloto. Los resultados se regeneran y cotejan con controles negativos de identidad/DOI sustituidos, duplicación, omisión, promoción E1 sin resumen asignable y cambio de categoría.
+La propuesta inicial conserva 1.690 P y 18 E1. La adjudicación semántica posterior, siempre como propuesta, añade 24 E1 con razón concreta: 16 a partir de resúmenes asignables y 8 por títulos inequívocos. El resultado semántico es 42 E1/1.666 P; no formaliza decisiones ni modifica el instrumento o el piloto. Cada P conserva el motivo específico y los mecanismos plausibles que requieren texto.
 
 | Lotes lógicos | Filas | E1 propuestas | P conservados | Resumen asignable |
 |---|---:|---:|---:|---:|
-| L01–L05 | 500 | 10 | 490 | 248 |
-| L06–L10 | 500 | 0 | 500 | 375 |
+| L01–L05 | 500 | 16 | 484 | 248 |
+| L06–L10 | 500 | 18 | 482 | 375 |
 | L11–L14 | 400 | 8 | 392 | 287 |
 | L15–L18 | 308 | 0 | 308 | 260 |
-| **Total** | **1.708** | **18** | **1.690** | **1.170** |
+| **Total semántico** | **1.708** | **42** | **1.666** | **1.170** |
 
 ## Corte y denominadores
 
@@ -81,7 +81,7 @@ El runner guardó cada cuerpo de respuesta en `responses/raw/<call_id>.json` y s
 
 Fixtures offline comprobados: dos IDs fusionados en un superviviente; DOI primario discordante; DOI solo en `locations`; dos DOI que convergen en una obra; un DOI no devuelto dentro de un lote OR; DOI ausente; resultado faltante; respuesta sin abstract; 403; límites de 100; codificación URL sensible; `select=locations`; y barrera de autorización. `network_calls: 0`. También se comprobó `--execute` sin autorización: termina antes de abrir conexión.
 
-`ledger-cohortes.json` preserva cortes distintos: denominador fijo 2.346; 364 dictámenes actuales y 366 si #253 se integra; 13 A separadas; residual 93 = 7+6+24+41+2+13. El residual distingue 41 D, un 403 sin reintento y un impedimento de fecha; no son 93 casos bloqueados y no se suman a las 1.708 solicitudes.
+`ledger-cohortes.json` preserva cortes distintos: denominador fijo 2.346; 366 dictámenes formales en `main` tras #253; 13 A separadas; residual 93 = 7+6+24+41+2+13. El residual distingue 41 D, un 403 sin reintento y un impedimento de fecha; no son 93 casos bloqueados y no se suman a las 1.708 solicitudes.
 
 ### Reproducir preparación completa
 
@@ -92,10 +92,23 @@ python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/plan_transporte.py verify
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/openalex_transport_runner.py --self-test
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/reconstruir_respuestas.py verify
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_reconstruccion_limpia.py
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicar_respuestas.py --verify
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_adjudicacion_limpia.py
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_inventario_limpio.py
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/consolidar_adjudicacion_semantica.py
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_adjudicacion_semantica.py
 (cd registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223 && sha256sum -c SHA256SUMS)
 ```
 
-Ninguno de esos comandos hace consultas de red.
+Ninguno de esos comandos hace consultas de red. `reconstruir_respuestas.py verify` reconstruye los bytes esperados en memoria y los compara con el CSV y el manifiesto congelados; no modifica los originales. `verificar_reconstruccion_limpia.py` comprueba el caso limpio y controles negativos para CSV y manifiesto corruptos; cada alteración se rechaza sin reparación ni reescritura.
+
+## Lectura semántica ampliada de las respuestas
+
+Sobre el snapshot original `adjudicacion-propuesta-1708.csv` (1.708 filas, 18 E1 propuestas y 1.690 P) se añadieron cuatro tablas disjuntas, una por rango de lotes. Cada fila conserva el ID/DOI, la asignación de resumen, su hash UTF-8 y una razón semántica basada en el texto capturado o, cuando no hay resumen asignable, solo en el título y estado registrados. Se distingue mecanismo central plausible, aplicación de agentes/roles funcionales, duda concreta y objeto ajeno inequívoco; las categorías describen la justificación, no son una regla automática. No se infiere inclusión I o E2 de un abstract.
+
+La capa semántica combinada tiene 1.708 identidades exactas únicas: 42 propuestas E1 y 1.666 P. Preserva las 18 E1 del snapshot y propone 24 E1 nuevas por objeto inequívocamente ajeno en resumen (16) o título/metadata (8). Entre las 1.170 respuestas con abstract asignable quedan 34 E1 y 1.136 P; entre las 538 sin resumen asignable, 8 E1 por título inequívoco y 530 P por duda/insuficiencia. No se cambió el snapshot, el piloto ni los 366 dictámenes formales del `main`; estas son propuestas nuevas de etapa 1.
+
+`adjudicacion-semantica-1708.csv` une las cuatro tablas con el snapshot por `(cohorte, identidad)` y vuelve a comparar ID OpenAlex, DOI, título, hash de resumen, asignabilidad de edición y decisión fuente. `consolidar_adjudicacion_semantica.py` construye esa salida y el manifest; `verificar_adjudicacion_semantica.py` rechaza sustitución de ID/DOI, duplicación, omisión, pérdida de E1 original y razón ausente. El manifest conserva hashes de cada fragmento. Todo el análisis es offline. La salida no formaliza decisiones en el piloto ni declara cerrada fase 1.
+
+Para inspeccionar primero el texto completo ya capturado, los candidatos de mayor potencial incluyen la asignación dinámica de roles en sistemas multi-robot (W45942704; sin DOI en el registro), la extensión de matrimonio estable a coaliciones de agentes (W49619584; DOI `10.1007/978-3-642-03251-6_1`), la reorganización dinámica de estructuras organizacionales multiagente (W2056265290; DOI `10.3724/sp.j.1001.2009.00041`), los vínculos organizacionales y roles sociales en MAS (SRC-S-1035; DOI `10.1109/kimas.2003.1245051`), y los protocolos de interacción/compromisos sociales entre agentes (W7155966901; DOI `10.1007/978-3-032-22940-3_4`). Son prioridades de lectura basadas en abstract; siguen P y no se hicieron nuevas consultas ni descargas.

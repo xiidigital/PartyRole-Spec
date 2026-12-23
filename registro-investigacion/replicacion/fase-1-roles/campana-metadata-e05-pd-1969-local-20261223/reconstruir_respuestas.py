@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
 """Offline response reconciliation and abstract reconstruction; never calls HTTP."""
-import csv, hashlib, json
+import csv, hashlib, io, json, sys
 from pathlib import Path
 
 PKG=Path(__file__).resolve().parent
 def read(name):
     with (PKG/name).open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
-def write(name,rows,fields):
-    with (PKG/name).open('w',encoding='utf-8',newline='') as f:
-        w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
+def csv_bytes(rows,fields):
+    out=io.StringIO(newline='')
+    w=csv.DictWriter(out,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(rows)
+    return out.getvalue().encode('utf-8')
 def sha(data):return hashlib.sha256(data).hexdigest()
 def abstract_text(index):
     if not isinstance(index,dict) or not index:return ''
@@ -25,7 +26,7 @@ def author_text(work):
         name=author.get('display_name','') if isinstance(author,dict) else ''
         if name:names.append(name)
     return '; '.join(names)
-def main():
+def main(verify=False):
     src=read('consultas-planificadas-si-autorizacion.csv')
     membership=read('transport-membership.csv')
     ledger=read('response-ledger.csv')
@@ -73,7 +74,7 @@ def main():
             'inicio_cdmx':receipt['inicio_cdmx'],'fin_cdmx':receipt['fin_cdmx']})
     rows.sort(key=lambda r:(r['lote'],r['clave_consulta']))
     fields=list(rows[0])
-    write('respuestas-reconstruidas-1708.csv',rows,fields)
+    csv_content=csv_bytes(rows,fields)
     manifest={'mode':'OFFLINE_RECONSTRUCTION_ONLY','source_requests':len(src),'ledger_rows':len(ledger),
               'unique_raw_call_bodies':len(rawhash_by_call),'http_200_rows':sum(r['http']=='200' for r in ledger),
               'summary_present_rows':sum(r['resumen_presente']=='si' for r in rows),
@@ -82,7 +83,18 @@ def main():
               'missing_rows':sum(r['estado_respuesta']=='MISSING' for r in rows),
               'logical_lots':len({r['lote'] for r in rows}),
               'raw_call_hashes':dict(sorted(rawhash_by_call.items())),
-              'output_sha256':sha((PKG/'respuestas-reconstruidas-1708.csv').read_bytes())}
-    (PKG/'respuestas-reconstruidas-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+              'output_sha256':sha(csv_content)}
+    manifest_content=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode('utf-8')
+    csv_path=PKG/'respuestas-reconstruidas-1708.csv'
+    manifest_path=PKG/'respuestas-reconstruidas-manifest.json'
+    if verify:
+        assert csv_path.read_bytes()==csv_content,'reconstructed CSV differs from frozen artifact'
+        assert manifest_path.read_bytes()==manifest_content,'reconstruction manifest differs from frozen artifact'
+    else:
+        csv_path.write_bytes(csv_content)
+        manifest_path.write_bytes(manifest_content)
     print(json.dumps(manifest,ensure_ascii=False,indent=2))
-if __name__=='__main__':main()
+if __name__=='__main__':
+    args=sys.argv[1:]
+    if args not in ([],['verify']):raise SystemExit('usage: reconstruir_respuestas.py [verify]')
+    main(verify=bool(args))
