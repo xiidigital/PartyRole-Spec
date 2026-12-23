@@ -983,3 +983,8 @@ El verificador específico pasó 12 negativos, incluida sustitución del instrum
 ### 2026-12-23 · cotejo textual de W2130863642 · #258
 
 Se cotejó la versión editorial Springer de Grossi, Royakkers y Dignum (2007), DOI 10.1007/s10506-007-9054-0, recuperada desde la página exacta del editor y registrada como SRC-0182. El PDF tiene 377445 bytes y SHA-256 `84b1252fe177842f04ec3e02da1d2f96f5abf76f1499e5881281fb637c0e4ff7`; la ficha registra CC BY-NC 2.0. §§2.1, 3.1–3.2 y 5.3 distinguen relaciones entre roles, agentes, enactment, asignación de tareas y deberes ligados a responsabilidad. Se añadió una fila al piloto: etapa 1 P y propuesta etapa 2 I. El piloto queda en 505 filas; 76 I, 406 E1, 7 E2, 3 D y 13 A. Hay 492 decisiones definitivas más 13 A, con 1.854 pendientes sobre 2.346. Sin extrapolar a mandato jurídico general. #258 aún abierto hasta integrar el registro; los otros siete textos no se aportaron y quedan pendientes sin nueva consulta.
+
+
+### 2026-12-23 · cotejo de cuatro obras prioritarias (#256, #257, #259, #260)
+
+Se cotejaron los textos completos de tres comparadores técnicos propuestos I (W2130256646, W2131480331, W7165746909) y un comparador contractual que permanece P (W2519125769). Las fuentes, sus localizadores y los límites constan en el [paquete reproducible](replicacion/fase-1-roles/cotejo-cuatro-textos-20261223/README.md). La verificación offline preserva las 505 filas históricas y reconstruye una adenda de tres inclusiones propuestas, 508 filas proyectadas. No se modificó el piloto maestro ni se redistribuyeron los textos. Los tres restantes (#255, #261, #262) aún no tienen texto cotejable; no se declara saturación.
