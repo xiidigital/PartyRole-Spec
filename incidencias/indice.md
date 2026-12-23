@@ -148,3 +148,7 @@ La rama de consolidación reutiliza `27ed3efc` sobre el `main` `8143925a40c3157b
 
 
 **Adjudicación textual de dos tesis R6 · #131 · 2026-12-22.** El cotejo de los textos institucionales exactos W1485087672 y W1677686081 propone dos I de etapa 2 con localizadores y límites. La revisión de Lekeas diferencia rol solicitado, competencia/protocolo, admisión y provisión; reconoce la asignación posterior, sin formalizarla en general; ROMAS diferencia contrato de rol, contrato entre roles y autoridad basada en legislación en el caso mWater. Ninguna conclusión se extiende a mandato jurídico universal. No se almacenan PDFs. El piloto suma dos filas a 379/75 I y mantiene las 377 anteriores; la selección y la fase 1 siguen abiertas. Evidencia, hashes, versión y controles: [expediente](../registro-investigacion/replicacion/fase-1-roles/adjudicacion-textual-dos-tesis-20261222/README.md).
+
+### E-05 · cotejo textual de W2130863642 · #258 · 2026-12-23
+
+El texto editorial exacto de Grossi, Royakkers y Dignum (2007), DOI 10.1007/s10506-007-9054-0, quedó cotejado en §§2.1, 3.1–3.2 y 5.3. Formaliza estructura entre roles, agentes, enactment y deberes ligados a responsabilidad. La propuesta de etapa 2 es I, sin extenderla a mandato jurídico general. Ficha y copia pública atribuida: [SRC-0182](../02-bibliografia/SRC-0182.md). La fila del piloto conserva etapa 1 P y registra la propuesta de etapa 2. #258 queda pendiente de integrar esta evidencia a `main`; no hay cambios en los otros siete issues.

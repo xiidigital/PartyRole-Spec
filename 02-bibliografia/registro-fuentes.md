@@ -138,3 +138,5 @@ flowchart LR
 [SRC-0179 · Modeling Healthcare Processes Using Commitments: An Empirical Evaluation](SRC-0179.md) · [S-0275 · #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154). JATS PMC4634947.1; licencia CC BY 4.0; lectura dirigida de “Commitments” y figuras 1, 3–4. El contraste sintético no acredita asignación Party–Role, autoridad ni ejercicio.
 
 [SRC-0180 · Lekeas, acceso basado en competencia](SRC-0180.md) y [SRC-0181 · García Marqués, sistemas multiagente regulados](SRC-0181.md). Lectura textual dirigida de versiones institucionales para E-05; los PDFs no se incorporan al repositorio.
+
+[SRC-0182 · Grossi, Royakkers y Dignum, estructura organizativa y responsabilidad](SRC-0182.md) · #258. Texto completo editorial cotejado por DOI exacto; separa agentes, roles, enactment y responsabilidad (§§2.1, 3.1–3.2, 5.3). Propuesta de inclusión como comparador técnico E-05, con versión, pasajes, licencia y huella en su ficha.

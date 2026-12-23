@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-22
+Fecha de actualización: 2026-12-23
 
 ## Estado general
 
@@ -261,3 +261,8 @@ Actualización local posterior: la lista exacta de las 61 claves ya está versio
 Por confirmación directa, la rama `codex/e05-campana-1708-20261223` incorpora las 125 E1 semánticas vigentes en `piloto.csv`. El prefijo histórico de 379 filas conserva SHA-256 `4a145c3fb0b5ac1f2c62968d3ea8748e3e196cd32e3adaa5fac5a85e6f968fdf`; el instrumento de la rama queda en 504 filas y SHA-256 `bc29f7d63580aa1fb4ad4814b2b765827ccac29b1651837af053c4b5ccf89e37`. Sus categorías son 75 I, 406 E1, 7 E2, 3 D y 13 A. I+E1+E2+D = 491 decisiones definitivas propuestas; 1.855 permanecen pendientes del universo fijo de 2.346. Las 13 A se mantienen aparte. `main` sigue en 379 filas/366 decisiones hasta integrar #254.
 
 La prueba específica pasó 12 controles negativos, incluida la comparación del instrumento formal con la propuesta de 504 filas. El verificador semántico general también pasó en un temporal aislado de `/dev/shm`; el fixture medido fue 12 MiB y el temporal propio se retiró al concluir. No se tocaron archivos ajenos. No se amplió el corpus, no hubo nuevas consultas y no se declara fase 1 cerrada.
+
+
+## Actualización E-05 · 2026-12-23
+
+#254 ya está integrado en `main` mediante `c5086d6a4635fcf50f6e780cea61606a7fb533f0`; el piloto preserva las 379 filas previas y contiene 504 registros. Se cotejó además W2130863642 (Grossi, Royakkers y Dignum, 2007) contra la versión editorial exacta: §§2.1, 3.1–3.2 y 5.3 formalizan roles, agentes, enactment y deberes de responsabilidad. `SRC-0182.md` registra versión, licencia CC BY-NC 2.0, pasajes y SHA-256. En la rama de avance se propone I de etapa 2 y se preserva P de etapa 1; el piloto propuesto queda en 505 filas, con 76 I, 406 E1, 7 E2, 3 D y 13 A (492 decisiones definitivas, 1.854 pendientes de 2.346). #258 queda pendiente de integración; no hay respuesta ni texto aportado para #255–257 y #259–262. La fase 1 sigue abierta.
