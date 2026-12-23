@@ -21,7 +21,7 @@ FRAGMENTS = (
     "adjudicacion-semantica-L15-L18.csv",
 )
 REVIEW = "revision-propuestas-e1-259.csv"
-BASE_PILOT = ROOT / "registro-investigacion" / "piloto.csv"
+BASE_PILOT = PKG / "piloto-base-379-snapshot.csv"
 PROPOSED_PILOT = "piloto-propuesto-438.csv"
 SNAPSHOT = "adjudicacion-semantica-1708-antes-259.csv"
 MANIFEST = "revision-propuestas-e1-259-manifest.json"
@@ -216,8 +216,8 @@ def main():
         "prefijo_historico_preservado": pilot_bytes.startswith(base_bytes),
         "consultas_red": 0,
         "limites": [
-            "Son decisiones propuestas de etapa 1; no se cambió registro-investigacion/piloto.csv.",
-            "La membresía de 61 identidades previamente revisadas dentro del total informado de 320 aún requiere un cruce exacto separado; 259 nuevas claves se verifican aquí.",
+            "Este snapshot de subbloque agrega sus 59 E1 al prefijo histórico fijo de 379; el instrumento vigente de la rama se reconstruye por separado en piloto-propuesto-504.csv.",
+            "La membresía exacta de 61 claves se concilia en propuestas-e1-320-reconciliacion.csv; no se deduplica por título.",
             "Los 27 registros de un cruce previo que el usuario identificó como ajenos al conjunto de 320 se conservan fuera de este denominador.",
             "La ausencia de resumen no se usa como motivo de E1.",
         ],

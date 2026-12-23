@@ -6,7 +6,7 @@ PKG=Path(__file__).resolve().parent
 ROOT=PKG.parents[3]
 def read(p):
  with open(p,encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
-def check(k61,k259,cross88,rev259,sem,prev,pilotbase,pilot,rec320,extras,e1list):
+def check(k61,k259,cross88,rev259,sem,prev,pilotbase,pilot,formal,rec320,extras,e1list):
  a61={(r['lote'],r['identidad']):r for r in k61}; a259={(r['lote'],r['identidad']):r for r in k259}
  assert len(k61)==len(a61)==61 and len(k259)==len(a259)==259
  assert not set(a61)&set(a259)
@@ -53,11 +53,16 @@ def check(k61,k259,cross88,rev259,sem,prev,pilotbase,pilot,rec320,extras,e1list)
  assert pilot[:len(pilotbase)]==pilotbase
  assert {r['id'] for r in pilot[-125:]}==current_e1
  assert all(r['etapa1']=='E1' for r in pilot[-125:])
+ assert formal==pilot, 'formal piloto.csv differs from the validated 504-row proposal'
+ counts={'I':sum(r['etapa2']=='I' for r in formal),'E1':sum(r['etapa1']=='E1' for r in formal)+sum(r['etapa2']=='E1' for r in formal),'E2':sum(r['etapa2']=='E2' for r in formal),'D':sum(bool(r['duplicado_de']) or r['etapa1']=='D' for r in formal),'A':sum(r['etapa2']=='A' for r in formal)}
+ assert counts=={'I':75,'E1':406,'E2':7,'D':3,'A':13},counts
+ assert sum(counts[k] for k in ('I','E1','E2','D'))==491
+ assert 2346-491==1855
  return True
 
 def main():
  p=lambda n:PKG/n
- a=[read(p('propuestas-e1-61-historicas-entrada.csv')),read(p('propuestas-e1-259-entrada.csv')),read(p('validacion-subconjunto-propuestas-e1.csv')),read(p('revision-propuestas-e1-259.csv')),read(p('adjudicacion-semantica-1708.csv')),read(p('adjudicacion-semantica-1708-antes-259.csv')),read(ROOT/'registro-investigacion/piloto.csv'),read(p('piloto-propuesto-504.csv')),read(p('propuestas-e1-320-reconciliacion.csv')),read(p('propuestas-e1-88-extra-27.csv')),read(p('e1-semanticas-validas-125.csv'))]
+ a=[read(p('propuestas-e1-61-historicas-entrada.csv')),read(p('propuestas-e1-259-entrada.csv')),read(p('validacion-subconjunto-propuestas-e1.csv')),read(p('revision-propuestas-e1-259.csv')),read(p('adjudicacion-semantica-1708.csv')),read(p('adjudicacion-semantica-1708-antes-259.csv')),read(p('piloto-base-379-snapshot.csv')),read(p('piloto-propuesto-504.csv')),read(ROOT/'registro-investigacion/piloto.csv'),read(p('propuestas-e1-320-reconciliacion.csv')),read(p('propuestas-e1-88-extra-27.csv')),read(p('e1-semanticas-validas-125.csv'))]
  check(*a)
  def reject(label,mut):
   b=copy.deepcopy(a); mut(*b)
@@ -76,7 +81,9 @@ def main():
  tests.append(reject('candidate decision changed',lambda x,y,z,w,*_:w[0].__setitem__('decision_revisada','E2')))
  tests.append(reject('prior E1 omitted from pilot',lambda x,y,z,w,s,prev,pb,p,*_:p.pop()))
  tests.append(reject('pilot prefix mutation',lambda x,y,z,w,s,prev,pb,*_:pb[0].__setitem__('id','SRC-BAD')))
- tests.append(reject('duplicate DOI/edition',lambda x,y,z,w,s,prev,pb,p,rec,ex,e1:e1[1].__setitem__('doi_esperado',e1[0]['doi_esperado'])))
+ tests.append(reject('formal pilot differs',lambda x,y,z,w,s,prev,pb,p,formal,*_:formal[0].__setitem__('id','SRC-BAD')))
+ tests.append(reject('formal category changed',lambda x,y,z,w,s,prev,pb,p,formal,*_:formal[-1].__setitem__('etapa1','P')))
+ tests.append(reject('duplicate DOI/edition',lambda x,y,z,w,s,prev,pb,p,formal,rec,ex,e1:e1[1].__setitem__('doi_esperado',e1[0]['doi_esperado'])))
  tests.append(reject('old E1 correction lost',drop_old_e1))
  m=json.loads((p('piloto-propuesto-504-manifest.json')).read_text())
  print(json.dumps({'result':'PASS','historical_61':{'E1':30,'P':31},'new_259':{'E1':59,'P':200},'combined_320':{'E1':89,'P':231},'outside_27':{'E1':21,'P':6},'all_semantic_E1':125,'other_E1_outside_320':36,'pilot_base':379,'pilot_proposed':504,'negative_controls_rejected':tests,'manifest':m['pilot']['proposed_sha256']},ensure_ascii=False,indent=2))

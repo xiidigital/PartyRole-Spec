@@ -46,7 +46,7 @@ def main():
     p=lambda n:PKG/n
     candidates=read(p('propuestas-e1-259-entrada.csv')); confirmed=read(p('propuestas-e1-259-confirmadas.csv'))
     base=read(p('adjudicacion-semantica-1708-antes-259.csv')); review=read(p('revision-propuestas-e1-259.csv'))
-    pilot_base=read(ROOT/'registro-investigacion/piloto.csv'); pilot=read(p('piloto-propuesto-438.csv'))
+    pilot_base=read(p('piloto-base-379-snapshot.csv')); pilot=read(p('piloto-propuesto-438.csv'))
     priorities=read(p('prioridades-tecnicas-274-revision.csv')); priority_input=read(p('prioridades-tecnicas-274-entrada.csv')); old_top20=read(p('prioridades-tecnicas-top20.csv'))
     check(candidates,confirmed,base,review,pilot_base,pilot,priorities,priority_input,old_top20)
     # Reproducible negative controls, all must reject.
