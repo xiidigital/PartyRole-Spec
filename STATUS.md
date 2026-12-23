@@ -266,3 +266,6 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 ## Actualización E-05 · 2026-12-23
 
 #254 ya está integrado en `main` mediante `c5086d6a4635fcf50f6e780cea61606a7fb533f0`; el piloto preserva las 379 filas previas y contiene 504 registros. Se cotejó además W2130863642 (Grossi, Royakkers y Dignum, 2007) contra la versión editorial exacta: §§2.1, 3.1–3.2 y 5.3 formalizan roles, agentes, enactment y deberes de responsabilidad. `SRC-0182.md` registra versión, licencia CC BY-NC 2.0, pasajes y SHA-256. En la rama de avance se propone I de etapa 2 y se preserva P de etapa 1; el piloto propuesto queda en 505 filas, con 76 I, 406 E1, 7 E2, 3 D y 13 A (492 decisiones definitivas, 1.854 pendientes de 2.346). #258 queda pendiente de integración; no hay respuesta ni texto aportado para #255–257 y #259–262. La fase 1 sigue abierta.
+
+
+**Cotejo documental 23 de diciembre · #264 (en revisión):** [cuatro obras prioritarias de #131](registro-investigacion/replicacion/fase-1-roles/cotejo-cuatro-textos-20261223/README.md) cotejadas con copias locales verificadas; cuatro I de etapa 2 (#256, #257, #259 y #260), con distinción de la versión aceptada de #259 y justificación revisada de #260. La rama agrega cuatro filas a las 505 previas (509; 496 definitivas proyectadas de 2.346). Main no cambia hasta fusión. #255, #261 y #262 sin texto exacto.
