@@ -9,6 +9,7 @@ SRC=ROOT/'registro-investigacion/replicacion/fase-1-roles/consolidado-907-propue
 BASE_COMMIT='bc05cc6923ed158e99926b29ee9fcccab87487d9'
 SOURCE_SHA='1cb1f89aa14b3ea89b7f3ec1680f5aa150034b02c272469c4673129385790c70'
 PILOT_PATH='registro-investigacion/piloto.csv'
+SNAPSHOT_PATH=PKG/'piloto-propuesto-326.csv'
 FORMAL_FIELDS=['grupo','id_proveedor','id_piloto','doi','titulo','cohorte','apariciones','decision_final','etapa1','etapa2','nivel_evidencia','fuente_localizador','motivo_fuente','motivo_revision','regla_aplicada','tipo_huella','bytes_archivo','sha256_archivo','sha256_resumen_utf8','copia_publicada','copia_privada_conservada','limite_derechos','coincidencia_piloto_id','coincidencia_piloto_doi','mecanismo_independiente','cita_semilla']
 PILOT_FIELDS=['fecha','responsable','id','etapa1','motivo','etapa2','pendiente','duplicado_de','motivo_etapa2']
 
@@ -115,7 +116,11 @@ def main():
     suffix=proposed[318:]
     if len(suffix)!=8 or any(r.get('etapa2')!='E1' for r in suffix):
         raise ValueError('El sufijo posterior #250 no contiene exactamente ocho propuestas E1 de etapa 2')
-    (ROOT/PILOT_PATH).write_bytes(later)
+    if not later.startswith(formalized):
+        raise ValueError('El snapshot de 326 no conserva por bytes el prefijo histórico + formalización #247')
+    # Reproduce el resultado histórico en su propio paquete; nunca sobrescribe
+    # el instrumento compartido, que puede incluir lotes posteriores a #250.
+    SNAPSHOT_PATH.write_bytes(later)
     (PKG/'adjudicacion-formal-210.csv').write_bytes(csv_bytes(rows,FORMAL_FIELDS))
     print(f'formal={len(rows)} E1={sum(r["decision_final"]=="E1" for r in rows)} E2={sum(r["decision_final"]=="E2" for r in rows)} I={sum(r["decision_final"]=="I" for r in rows)}')
     print(f'piloto={len(proposed)} filas; preservadas={len(base)}; formalizadas_247={len(additions)}; propuestas_etapa2_250={len(suffix)}')
