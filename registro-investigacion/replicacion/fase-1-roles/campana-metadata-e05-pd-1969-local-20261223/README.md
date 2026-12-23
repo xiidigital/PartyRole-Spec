@@ -94,7 +94,8 @@ python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/reconstruir_respuestas.py verify
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicar_respuestas.py --verify
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_adjudicacion_limpia.py
-sha256sum -c registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/SHA256SUMS
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_inventario_limpio.py
+(cd registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223 && sha256sum -c SHA256SUMS)
 ```
 
 Ninguno de esos comandos hace consultas de red.

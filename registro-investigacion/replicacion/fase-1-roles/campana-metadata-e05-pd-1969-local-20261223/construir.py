@@ -6,7 +6,7 @@ from pathlib import Path
 
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[0]
-REPO = PKG.parents[4]
+REPO = PKG.parents[3]
 R6 = ROOT / 'cribado-r6-local-20261222' / 'cribado-1467.csv'
 ADJ = ROOT / 'consolidado-907-propuestas-20261222' / 'adjudicacion-final.csv'
 FORM8 = ROOT / 'salientes-43-nuevas-20261222' / 'formalizacion-8-e1.csv'

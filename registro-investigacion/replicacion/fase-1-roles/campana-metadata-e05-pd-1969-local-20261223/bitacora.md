@@ -21,3 +21,9 @@ La salida `adjudicacion-propuesta-1708.csv` conserva la respuesta fuente complet
 El inventario fijo es de 1.969 filas pendientes en su corte (1.280 P R6 y 689 P/D de #247) y 13 A separadas. La campaña consultó 1.708 identidades exactas; los restantes 261 no se añadieron ni se reinterpretaron. El universo de cohorte de 2.346 se conserva como denominador del proyecto; #253 eleva las decisiones formales indicadas de 364 a 366, con su piloto de 379 filas y 75 I. Estos cortes no se suman entre sí y no se presenta porcentaje global de cierre.
 
 Próximo paso: revisión del paquete y sus pruebas en copia limpia, luego una única rama/PR de avance desde `main` vigente. La propuesta no debe fusionarse sin revisión limpia y autorización específica. Fase 1 no se declara cerrada ni saturada.
+
+## Correcciones de revisión de #254
+
+La revisión del head `879dff88d20afc3c5b1f175e9eaa9bcd4f8c153a` detectó P1 `discussion_r5031152351`: `REPO=PKG.parents[4]` hacía depender las claves del manifiesto del nombre del checkout. Se cambió a la raíz del repositorio (`PKG.parents[3]`) y se regeneró `manifest.json`; las entradas conservan sus hashes y ahora son rutas relativas a la raíz real. `verificar_inventario_limpio.py` crea un checkout temporal llamado `PartyRole-Spec-renamed-clean`, pasa `verify → build → verify` y compara byte por byte las salidas del inventario con las versionadas.
+
+También se corrigió P2 `discussion_r5031152364`: la verificación de `SHA256SUMS` se ejecuta dentro del paquete (`cd .../campana... && sha256sum -c SHA256SUMS`), porque las rutas son relativas al paquete. Se renovó el manifiesto de 56 archivos y la suite completa pasó: inventario, transporte, fixtures sin red, reconstrucción de las 19 respuestas, adjudicación, reproducción limpia y SHA256SUMS. Ambas observaciones están corregidas en la misma rama; se solicitará revisión exacta del nuevo head.
