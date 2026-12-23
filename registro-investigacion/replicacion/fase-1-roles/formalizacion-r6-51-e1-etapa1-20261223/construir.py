@@ -9,6 +9,7 @@ PHASE = ROOT / 'registro-investigacion/replicacion/fase-1-roles'
 R6 = PHASE / 'cribado-r6-local-20261222'
 CROSS = PHASE / 'salientes-43-nuevas-20261222'
 PILOT = ROOT / 'registro-investigacion/piloto.csv'
+SNAPSHOT = PKG / 'piloto-propuesto-377.csv'
 
 def readcsv(path):
     with path.open(encoding='utf-8-sig', newline='') as f: return list(csv.DictReader(f))
@@ -67,10 +68,14 @@ def main():
     for row in newrows:
         s=io.StringIO(newline=''); w=csv.writer(s,lineterminator='\n'); w.writerow([row[k] for k in ['fecha','responsable','id','etapa1','motivo','etapa2','pendiente','duplicado_de','motivo_etapa2']]); suffix.extend(s.getvalue().encode('utf-8'))
     expected_pilot=source_bytes+bytes(suffix)
-    current=PILOT.read_bytes()
-    if current not in (source_bytes,expected_pilot): raise SystemExit('piloto.csv difiere del snapshot y del resultado reproducido; no se sobreescribe')
-    PILOT.write_bytes(expected_pilot)
-    (PKG/'PILOTO_SHA256.txt').write_text(sha(PILOT)+'  registro-investigacion/piloto.csv\n',encoding='utf-8')
+    # #252 owns a fixed historical snapshot. Never write the shared pilot: later
+    # reviewed batches may extend it while this package remains reproducible.
+    if SNAPSHOT.exists() and SNAPSHOT.read_bytes()!=expected_pilot:
+        raise SystemExit('snapshot local de #252 difiere de la reconstrucción; no se sobrescribe')
+    SNAPSHOT.write_bytes(expected_pilot)
+    (PKG/'PILOTO_SHA256.txt').write_text(sha(SNAPSHOT)+'  piloto-propuesto-377.csv\n',encoding='utf-8')
+    shared=PILOT.read_bytes()
+    if not shared.startswith(expected_pilot): raise SystemExit('piloto compartido no conserva el prefijo exacto de #252')
     priorities=readcsv(PKG/'prioridades-20.csv')
     if len(priorities)!=20: raise SystemExit('prioridades debe conservar exactamente 20 filas')
     priority_by={x['grupo_o_id']:x for x in priorities}
@@ -125,7 +130,7 @@ def main():
         row=candidates[0]
         expected=ids({'id':f['id_piloto'],'doi':f['doi']},['id'],['doi'])
         if not (expected & ids(row,['id_proveedor'],['doi'])): raise SystemExit('formalización #250 no coteja ID/DOI: '+f['grupo'])
-    pilot_new=readcsv(PILOT)
+    pilot_new=list(csv.DictReader(expected_pilot.decode('utf-8-sig').splitlines()))
     if len(pilot_new)!=377: raise SystemExit('piloto nuevo no tiene 377 filas')
     qdir=PKG/'consultas-dirigidas-openalex-13-20261223'
     qdec=readcsv(qdir/'dictamenes-e05-13.csv') if (qdir/'dictamenes-e05-13.csv').exists() else []

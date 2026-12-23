@@ -15,7 +15,7 @@ La primera fila de etapa 1 queda `P` y su etapa 2 `I`; se preserva la distinció
 
 ## Archivos, versiones y reproducibilidad
 
-`adjudicacion.csv` conserva autor, año, DOI/ID, enlaces institucionales, versión, bytes, SHA-256, localizadores, derechos y motivo. Los hashes corresponden a los PDFs temporales verificados el 22-12-2026, hora America/Mexico_City; los PDFs se quedaron fuera del repositorio. Para Lekeas, el aviso del repositorio permite investigación/estudio personal con atribución; no se republica. Para UPV no se verificó licencia de redistribución; tampoco se republica.
+`adjudicacion.csv` conserva autor, año, DOI/ID, enlaces institucionales, versión, bytes, SHA-256, localizadores, derechos y motivo. Los hashes corresponden a los PDFs verificados el 22-12-2026, hora America/Mexico_City; ninguno se añade a Git ni se redistribuye. La copia local de investigación de Lekeas se conserva en `ref/pub/SRC-0180_lekeas-2011.pdf` (1788517 bytes, SHA-256 `a802f7cb2157d1d0964e6e26d9c62f05ac4f023c6d7bea9b45b856870bb0bfea`). La regla específica en `.gitignore` confirma que esa ruta se mantiene fuera del repositorio público. El aviso del repositorio permite investigación/estudio personal con atribución. Para UPV no se verificó licencia de redistribución; la tesis no se publica.
 
 `verificar.py` comprueba las dos filas, la conciliación con `piloto.csv` y la preservación byte a byte de las 377 filas anteriores desde el SHA fijado de `origin/main`. Sus negativos prueban omisión, duplicación, sustitución de identidad y dictamen indebido. `SHA256SUMS` fija los artefactos de texto del paquete.
 

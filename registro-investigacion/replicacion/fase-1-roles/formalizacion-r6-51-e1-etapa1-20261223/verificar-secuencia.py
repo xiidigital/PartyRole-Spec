@@ -36,14 +36,15 @@ def sequence(items: list[tuple[pathlib.Path,tuple[str,...],str]], expected: byte
 
 def main() -> None:
     expected=PILOT.read_bytes()
-    if digest(expected)!=(PKG/'PILOTO_SHA256.txt').read_text(encoding='utf-8').split()[0]:
-        raise SystemExit('FALLO: el instrumento inicial no coincide con la huella de 377 filas')
-    if sum(1 for _ in expected.splitlines())<378:
-        raise SystemExit('FALLO: piloto inicial truncado')
+    snapshot=(PKG/'piloto-propuesto-377.csv').read_bytes()
+    if digest(snapshot)!=(PKG/'PILOTO_SHA256.txt').read_text(encoding='utf-8').split()[0]:
+        raise SystemExit('FALLO: snapshot histórico local no coincide con su huella')
+    if not expected.startswith(snapshot):
+        raise SystemExit('FALLO: piloto compartido no conserva el prefijo snapshot exacto de 377 filas')
     historical=(FORMALIZE,(), 'reproducción histórica #247')
     current=(BUILD,(), 'reconstrucción aditiva #252')
     sequence([historical,current,historical,current],expected)
     sequence([current,historical,current,historical],expected)
-    print(f'OK: 2 ciclos en orden #247→#252 y 2 inversos #252→#247; piloto.csv invariable ({digest(expected)})')
+    print(f'OK: 2 ciclos en orden #247→#252 y 2 inversos #252→#247; piloto.csv invariable ({digest(expected)}); snapshot #252 fijo ({digest(snapshot)})')
 
 if __name__=='__main__': main()
