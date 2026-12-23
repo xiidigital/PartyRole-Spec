@@ -36,7 +36,7 @@ sha256sum -c SHA256SUMS
 
 La reproducción antigua de #247 escribe su propio `formalizacion-e05-247-20261222/piloto-propuesto-326.csv`, no `registro-investigacion/piloto.csv`; conserva 108 + 210 + 8 filas. Este paquete #252 escribe su snapshot propio de 377. El instrumento compartido vigente debe conservar ambos segmentos como prefijo, pero puede incluir lotes revisados posteriores; hoy contiene 379 filas. Ejecutar los generadores en cualquier orden no modifica el instrumento compartido.
 
-En un worktree sparse limpio que incluya los paquetes #247 y R6, la fuente de adjudicación #247, `salientes-43-nuevas-20261222/piloto-propuesto-326.csv`, `piloto.csv`, `STATUS.md` y la bitácora, ejecutar:
+En un worktree sparse limpio, incluya los paquetes #247, #252 y #253; `consolidado-907-propuestas-20261222/`, `cribado-r6-local-20261222/`, `salientes-43-nuevas-20261222/`, `02-bibliografia/`, `incidencias/indice.md`, `piloto.csv`, `STATUS.md` y `registro-investigacion/bitacora-sesiones.md`. Ejecute desde la raíz:
 
 ```sh
 python3 registro-investigacion/replicacion/fase-1-roles/formalizacion-r6-51-e1-etapa1-20261223/verificar-secuencia.py
