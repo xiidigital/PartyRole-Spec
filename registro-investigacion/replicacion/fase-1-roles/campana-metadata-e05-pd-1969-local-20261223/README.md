@@ -1,0 +1,100 @@
+# Inventario offline para campaña E-05 de metadata/resúmenes
+
+Estado: campaña exacta autorizada y ejecutada el 2026-12-23; la adjudicación conservadora está preparada como propuesta local para revisión. No se amplió semillas, bibliografía ni corpus y no se modificó `piloto.csv`.
+
+La autorización expresa se conserva en [`authorization.json`](authorization.json) y está ligada al SHA-256 del manifiesto de transporte. Se ejecutaron una sola vez las 19 llamadas agrupadas previstas (15 lotes de IDs + 4 lotes de DOI), sin reintentos. Todas devolvieron HTTP 200. Las 1.708 filas se conciliaron por ID/DOI exactos: 1.170 resúmenes asignables, 522 registros sin resumen, 13 coincidencias solo en DOI de `locations[]` y 3 faltantes. La reconstrucción íntegra y los 19 cuerpos de respuesta tienen hashes en sus respectivos manifiestos y ledgers. Ningún registro se excluyó por tener un resumen ni por una coincidencia solo en `locations[]`.
+
+La propuesta sustantiva de primera etapa conserva 1.690 P y propone 18 E1 con resumen asignable a edición, hash, DOI/ID y motivo específico. Son propuestas, no decisiones formalizadas; la salida no modifica el instrumento ni el piloto. Los resultados se regeneran y cotejan con controles negativos de identidad/DOI sustituidos, duplicación, omisión, promoción E1 sin resumen asignable y cambio de categoría.
+
+| Lotes lógicos | Filas | E1 propuestas | P conservados | Resumen asignable |
+|---|---:|---:|---:|---:|
+| L01–L05 | 500 | 10 | 490 | 248 |
+| L06–L10 | 500 | 0 | 500 | 375 |
+| L11–L14 | 400 | 8 | 392 | 287 |
+| L15–L18 | 308 | 0 | 308 | 260 |
+| **Total** | **1.708** | **18** | **1.690** | **1.170** |
+
+## Corte y denominadores
+
+Se inventariaron 1.969 filas pendientes antes de integrar las dos propuestas I asociadas con #253: 1.280 P de R6 y 689 de #247 (648 P y 41 D). Las 13 A del piloto se mantienen fuera de estos saldos. El saldo prospectivo comunicado para cuando esas dos I se formalicen es 1.967; el inventario conserva su corte de 1.969. Las dos obras identificadas entre las 13 consultas previas ya están excluidas del plan de consultas, por lo que el volumen planificado no vuelve a contarlas.
+
+| Estado en el inventario | Filas | Acción prevista |
+|---|---:|---|
+| Consulta exacta pendiente | 1.708 | Una consulta por identidad, únicamente tras autorización |
+| R6 ya consultado con resumen evaluado | 7 | No repetir |
+| R6 ya consultado sin resumen | 6 | No repetir automáticamente |
+| Resumen exacto ya cotejado en la tabla de resúmenes | 24 | No repetir |
+| Resumen o pasaje ya registrado en la evidencia de #247 | 181 | No repetir; conservar P/D actuales |
+| D preservado de #247 | 41 | No reabrir |
+| Impedimento explícito sin reintento | 2 | No consultar |
+| **Total** | **1.969** | |
+
+Las 24 filas del CSV de resúmenes y las 181 filas con resumen/pasaje registrado son conjuntos no solapados en esta salida. El script comprueba estos saldos.
+
+Los dos impedimentos son distintos: SRC-S-0704 conserva un GET 403 y está marcado `GET_403_NO_REINTENTAR`; SRC-S-0894 sigue P por fecha de publicación sin resolver y está marcado `FECHA_PUBLICACION_PENDIENTE`. Solo el primero es una denegación de acceso. Ninguno entra a los lotes.
+
+Las 1.708 solicitudes se separaron por ruta: 1.407 con OpenAlex ID verificado y 301 con DOI exacto, sin OpenAlex ID consignado. Los 1.407 incluyen filas con y sin DOI; la respuesta comprueba el DOI cuando la fuente base lo tiene. Los 18 lotes lógicos son disjuntos y deterministas: 17 de 100 filas y uno de 8.
+
+R6 y la cola residual de #247 no comparten ID OpenAlex ni DOI exacto en este corte. Las filas solo se cotejan por ID/DOI normalizados explícitos; no se unen por título.
+
+## Qué representa el inventario
+
+- R6 ya tuvo revisión individual de título en cuatro cohortes. Este paquete no repite ese cribado.
+- Las 13 respuestas OpenAlex fijadas quedan fuera de consultas futuras: 7 contenían resumen y 6 no. No hay reintento.
+- Los 24 resúmenes exactos previamente cotejados de #247 quedan fuera. Además, 181 filas registran un resumen/pasaje en el campo versionado de evidencia; tampoco se vuelven a consultar.
+- Los 41 D no son candidatos a consulta. Las dos filas de impedimentos sin reintento se conservan como tales; no se infiere que otras menciones de “sin acceso” equivalgan a un 403.
+- “Consulta pendiente” significa solamente que una llamada exacta a OpenAlex podría añadir metadata/resumen. Una respuesta, incluso con resumen, **no cambia por sí sola** P a E1/E2/I. La adjudicación exige la lectura y el criterio E-05 ya vigentes.
+- El inventario no declara saturación, completitud de cobertura ni cierre de fase.
+
+## Reproducir sin red
+
+Desde la raíz del checkout local que contiene estos insumos:
+
+```bash
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/construir.py build
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/construir.py verify
+```
+
+`build` solo lee CSV versionados/locales y escribe el inventario, el CSV de solicitudes condicionales, lotes y `manifest.json`. No importa cliente HTTP ni acepta una opción de ejecución. `verify` controla cantidades, rutas, manifiesto, fuentes, IDs/DOI y negativos de sustitución, duplicación, omisión e intento de promover una fila solo por tener resumen.
+
+## Ejecución autorizada y resultado
+
+La ejecución procesó exactamente `consultas-planificadas-si-autorizacion.csv`: 1.407 IDs y 301 DOI mediante 19 respuestas raw conservadas en `responses/raw/`. `attempts.jsonl` registra un inicio y una finalización por llamada; `response-ledger.csv` mantiene una fila por identidad y timestamps America/Mexico_City. No hubo reintentos ni fallos HTTP.
+
+`registro-respuestas.schema.json` describe las filas de `response-ledger.csv`, que se generó para esta campaña. No se guardó el secreto de OpenAlex ni una URL con credenciales; las respuestas son registros de metadata de las 1.708 identidades fijadas.
+
+## Entradas fijadas
+
+`entradas/resumenes-json-exactos.csv` es una copia local de la tabla versionada de resúmenes ya evaluados. Su procedencia y SHA-256 están en `manifest.json`. Los demás insumos se leen en sus rutas actuales y sus hashes se fijan en ese mismo manifiesto. Si cambia cualquier entrada, la verificación falla hasta regenerar conscientemente el paquete.
+
+## Transporte por lotes, aún offline
+
+La documentación primaria de OpenAlex ([merged entities](https://help.openalex.org/api/get-single-entities/#merged-entities)) indica filtro de lista `ids.openalex` con hasta 100 IDs y documenta `meta.merged_ids` (`id` → `merge_into_id`). La documentación [Finding a work by any of its DOIs](https://help.openalex.org/data/works/dois/) y [Batch-fetching by ID](https://help.openalex.org/how-to/api-recipes/) confirma filtros DOI OR con `|` y hasta 100 valores. El transporte agrupa exactamente los 1.407 IDs en 15 GET (14×100 y uno de 7), y los 301 DOI en cuatro GET (3×100 y uno de 1): 19 transportes para 1.708 identidades, manteniendo intactos los 18 lotes de adjudicación. El campo `select` incluye `locations`. Las URL codificadas se validan offline con un límite conservador de 8.192 caracteres; la mayor del corte actual es 5.802.
+
+Cada respuesta se reconcilia por separado contra el DOI solicitado, el DOI primario (`work.doi`) y todos los DOI de `locations[].doi`; se registra cualquier convergencia de varios DOI en una obra. Una coincidencia solo en `locations[].doi` queda como `DOI_LOCATION_ONLY_NOT_EQUIVALENT`: conserva el DOI y resumen del registro OpenAlex, pero `resumen_asignable_a_edicion=no`. Una discrepancia, ausencia o resultado ambiguo tampoco recibe un abstract como si fuera de la edición solicitada. Los IDs fusionados conservan una fila por identidad y se registran superviviente y convergencia explícita. No se une por orden, título ni conteo.
+
+`transport-calls.csv` y `transport-membership.csv` fijan el filtro, los miembros y el campo `select` antes de cualquier red. El filtro DOI solo se construye a partir de valores individuales validados (sin `|` dentro de un DOI, sin duplicados y máximo 100); la codificación URL se prueba con caracteres sensibles. Los registros de ledger previstos separan `doi_respuesta`, `dois_locations_respuesta`, `doi_match_kind`, DOI/IDs convergentes y `resumen_asignable_a_edicion`.
+
+`openalex_transport_runner.py --plan` solo lee el plan. `--self-test` solo ejecuta fixtures sintéticos. La ruta `--execute` exige un archivo JSON con `authorized: true`, scope `OPENALEX_E05_1708_EXACT_REQUESTS` y `plan_sha256` igual al SHA-256 del `transport-manifest.json` congelado. La autorización usada para esta ejecución consta en `authorization.json`; los fixtures siguen siendo offline.
+
+El runner guardó cada cuerpo de respuesta en `responses/raw/<call_id>.json` y su SHA-256 en `response-ledger.csv`, con hora CDMX por identidad original. Diferencia ID directo, alias a superviviente, superviviente no devuelto, missing, ausencia de resumen, DOI/edición discrepante, error HTTP y HTTP 403. No reintenta. No transforma respuestas en dictámenes ni actualiza el piloto. En esta campaña no hubo 403 ni errores de red. Nunca imprimió cabeceras ni secretos.
+
+Fixtures offline comprobados: dos IDs fusionados en un superviviente; DOI primario discordante; DOI solo en `locations`; dos DOI que convergen en una obra; un DOI no devuelto dentro de un lote OR; DOI ausente; resultado faltante; respuesta sin abstract; 403; límites de 100; codificación URL sensible; `select=locations`; y barrera de autorización. `network_calls: 0`. También se comprobó `--execute` sin autorización: termina antes de abrir conexión.
+
+`ledger-cohortes.json` preserva cortes distintos: denominador fijo 2.346; 364 dictámenes actuales y 366 si #253 se integra; 13 A separadas; residual 93 = 7+6+24+41+2+13. El residual distingue 41 D, un 403 sin reintento y un impedimento de fecha; no son 93 casos bloqueados y no se suman a las 1.708 solicitudes.
+
+### Reproducir preparación completa
+
+```bash
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/construir.py build
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/construir.py verify
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/plan_transporte.py build
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/plan_transporte.py verify
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/openalex_transport_runner.py --self-test
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/reconstruir_respuestas.py verify
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicar_respuestas.py --verify
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_adjudicacion_limpia.py
+sha256sum -c registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/SHA256SUMS
+```
+
+Ninguno de esos comandos hace consultas de red.
