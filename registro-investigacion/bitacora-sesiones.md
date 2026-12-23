@@ -965,3 +965,10 @@ En la auditoría de 274 prioridades exactas, 14 repiten el top20 previo, se elig
 El dueño corrigió el cruce anterior: 61 de 88 filas validadas pertenecen al bloque de 320 y 27 están fuera; las 259 nuevas completan el total informado de 320. Aunque el CSV de 88 tiene 51 E1/37 P, el checkout no guarda la lista original de 320 ni la marca de membresía que identifica las 61. No se adivinaron claves ni se formalizaron las 51 anteriores en este lote. El artefacto y verificador declaran el límite.
 
 Reproducción offline dos veces, byte idéntica, y nueve negativos rechazados (sustitución, duplicación, omisión, categoría, hash, prefijo, sufijo y prioridades). Sin consultas nuevas. #254 sigue bajo revisión, sin fusionar; el próximo insumo requerido para completar conciliación del bloque histórico es la lista exacta de 61 claves.
+
+
+### 2026-12-23 · conciliación 61+259 y piloto local propuesto de 504 filas · #254
+
+Se recibió la lista exacta de las 61 claves históricas y se cruzó con las 88 filas revisadas: 61 en el bloque (30 E1/31 P), 27 fuera (21 E1/6 P). Con las 259 filas nuevas se obtiene unión de 320 claves por lote/identidad, 89 E1/231 P. Las 30 E1 de las 61 ya son parte del snapshot semántico de 66 E1, de modo que no se contaron dos veces. Se conservan las 66 E1 previas y se añaden las 59 nuevas, total semántico 125 E1/1.583 P en 1.708 filas.
+
+La propuesta local completa añade las 125 E1 vigentes a las 379 filas históricas del piloto, para 504 filas; 36 de las E1 semánticas pertenecen a otras entradas fuera de las 320, pero cuentan como válidas en la misma capa semántica. Se verificaron cero colisiones de ID contra el piloto, cero DOI esperado duplicado entre las 125 y cero alias OpenAlex sin resolver. No hay unión por título. El piloto compartido y las 366 decisiones formales permanecen intactos; 13 A y el denominador fijo 2.346 permanecen separados. Diez controles negativos pasaron. Se preparó commit local, sin subirlo ni publicar comentario/revisión/fusión mientras se resuelve la autorización explícita para publicar a GitHub.

@@ -4,7 +4,7 @@ Estado: campaña exacta autorizada y ejecutada el 2026-12-23; la adjudicación c
 
 La autorización expresa se conserva en [`authorization.json`](authorization.json) y está ligada al SHA-256 del manifiesto de transporte. Se ejecutaron una sola vez las 19 llamadas agrupadas previstas (15 lotes de IDs + 4 lotes de DOI), sin reintentos. Todas devolvieron HTTP 200. Las 1.708 filas se conciliaron por ID/DOI exactos: 1.170 resúmenes asignables, 522 registros sin resumen, 13 coincidencias solo en DOI de `locations[]` y 3 faltantes. La reconstrucción íntegra y los 19 cuerpos de respuesta tienen hashes en sus respectivos manifiestos y ledgers. Ningún registro se excluyó por tener un resumen ni por una coincidencia solo en `locations[]`.
 
-La propuesta semántica inicial conservó 18 E1 y 1.690 P. Tras el cotejo individual de 259 claves entregadas para el saldo de propuestas, el paquete contiene 125 E1/1.583 P en total: 59 E1 nuevas (55 respaldadas por abstract atribuible a la edición y 4 por título inequívoco) y 200 P conservadas dentro del bloque de 259. Las 59 nuevas son propuestas de etapa 1, no decisiones formales. El piloto propuesto agrega únicamente esas 59 filas al prefijo vigente de 379, con 438 filas; `piloto.csv` no cambia. Cada P conserva motivo específico y mecanismo plausible que requiere texto.
+La propuesta semántica inicial conservó 18 E1 y 1.690 P. Tras el cotejo individual de 259 claves entregadas para el saldo de propuestas, el paquete contiene 125 E1/1.583 P en total: 59 E1 nuevas (55 respaldadas por abstract atribuible a la edición y 4 por título inequívoco) y 200 P conservadas dentro del bloque de 259. Las 59 nuevas son propuestas de etapa 1, no decisiones formales. El snapshot intermedio `piloto-propuesto-438.csv` conserva el prefijo de 379 y agrega las 59 E1 nuevas; fue supersedido por `piloto-propuesto-504.csv`, que formaliza localmente las 125 E1 semánticas vigentes y conserva el mismo prefijo histórico. `piloto.csv` no cambia. Cada P conserva motivo específico y mecanismo plausible que requiere texto.
 
 | Lotes lógicos | Filas | E1 propuestas | P conservados | Resumen asignable |
 |---|---:|---:|---:|---:|
@@ -116,9 +116,9 @@ Para inspeccionar primero el texto completo ya capturado, los candidatos de mayo
 
 ### Cotejo completo de las 259 claves restantes y auditoría de prioridades
 
-Se cotejaron las 259 claves exactas entregadas, todas únicas y presentes una vez en la campaña por identidad y lote. Se propusieron 59 E1 y se conservaron 200 P; 55 E1 se apoyan en abstract reconstruido asignable a la edición, con SHA-256 y puntero guardados, y 4 en títulos inequívocos. Los dos DOI distintos que comparten el título *E-Commerce Taxation Issues* permanecen separados. No se hicieron consultas ni descargas. `revision-propuestas-e1-259.csv` conserva fila por fila identidad, DOI, ID OpenAlex, título, SHA, motivo y localizador; `adjudicar_propuestas_e1_259.py` reproduce las decisiones. `piloto-propuesto-438.csv` contiene solo las 59 nuevas E1 sobre el prefijo de 379 filas; no modifica el piloto compartido.
+Se cotejaron las 259 claves exactas entregadas, todas únicas y presentes una vez en la campaña por identidad y lote. Se propusieron 59 E1 y se conservaron 200 P; 55 E1 se apoyan en abstract reconstruido asignable a la edición, con SHA-256 y puntero guardados, y 4 en títulos inequívocos. Los dos DOI distintos que comparten el título *E-Commerce Taxation Issues* permanecen separados. No se hicieron consultas ni descargas. `revision-propuestas-e1-259.csv` conserva fila por fila identidad, DOI, ID OpenAlex, título, SHA, motivo y localizador; `adjudicar_propuestas_e1_259.py` reproduce las decisiones. `piloto-propuesto-504.csv` contiene las 125 E1 semánticas vigentes sobre el prefijo de 379 filas; el snapshot intermedio de 438 se conserva como historial. El piloto compartido no cambia.
 
-El usuario corrigió el subconjunto anterior: 61 de las 88 filas validadas corresponden al bloque histórico de 320 y las otras 27 quedan fuera; las 259 claves exactas entregadas completan el resto nominal (61+259=320). El checkout tiene el archivo de 88 filas con decisiones (51 E1 y 37 P), pero no conserva la lista original de 320 claves ni una marca de membresía para distinguir cuáles 61 de las 88 pertenecen a esa lista. Por eso se deja registrada la corrección de cantidades sin inferir las 61 identidades ni formalizar automáticamente las 51 E1 históricas. La conciliación formal de ese subbloque requiere el conjunto exacto de 61 claves o su procedencia versionada. Las 27 fuera de la lista no se cuentan dentro de 320.
+El usuario entregó las 61 claves históricas, ya conciliadas con las 88 filas revisadas: 30 E1 y 31 P; las otras 27 filas son ajenas al bloque (21 E1 y 6 P) y se conservan aparte. Junto con las 259 claves nuevas, se verifican 320 identidades únicas: 89 E1 y 231 P. Las 30 E1 de las 61 están ya en la capa semántica anterior; no se suman otra vez. Entre los 125 E1 vigentes de toda la capa semántica, 89 pertenecen a las 320 y 36 quedan fuera de ese bloque, también se incluyen en el piloto propuesto porque están sustentadas por la capa semántica vigente. La revisión anterior de 88 conserva sus decisiones y se etiqueta la membresía exacta en archivos separados.
 
 Las 274 prioridades fueron cotejadas por clave exacta: 14 ya estaban en la shortlist anterior, 20 nuevas se seleccionan para lectura dirigida y 240 no quedan como prioridad inmediata. Las 274 permanecen P; no priorizar no equivale a excluir. Seis filas de la shortlist previa están fuera del conjunto de 274 y se documentan en el manifest, no se suman.
 
@@ -133,4 +133,20 @@ python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1
 python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_propuestas_259_y_prioridades_274.py
 ```
 
-La segunda orden verifica claves exactas, título/ID/DOI/SHA contra snapshot, decisiones, piloto propuesto, y los 274 estados de prioridad. Rechaza sustitución, duplicación, omisión, cambio de categoría, hash falso, prefijo alterado, sufijo truncado y prioridad sustituida. La primera orden no usa red y es repetible byte por byte. El límite del subbloque histórico de 61 se declara en el manifiesto; no se infiere la membresía faltante.
+La segunda orden verifica claves exactas, título/ID/DOI/SHA contra snapshot, decisiones, piloto propuesto, y los 274 estados de prioridad. Rechaza sustitución, duplicación, omisión, cambio de categoría, hash falso, prefijo alterado, sufijo truncado y prioridad sustituida. La primera orden no usa red y es repetible byte por byte. La membresía de las 61 claves históricas queda explícita en `propuestas-e1-61-historicas-entrada.csv` y se verifica frente a las 88 filas por identidad exacta.
+
+
+## Conciliación local final de E1 y piloto propuesto
+
+La entrada exacta de 61 claves y la lista de 259 se verifican por `(lote, identidad)`, con unión de 320 claves únicas. El bloque de 61 aporta 30 E1/31 P; el de 259, 59 E1/200 P; por tanto, las 320 suman 89 E1/231 P. Las otras 27 filas de la tabla de 88 están fuera de ese universo (21 E1/6 P). No se usa título como clave ni se une por nombre parecido.
+
+La capa semántica vigente conserva 66 E1 anteriores y añade 59, para 125 E1/1.583 P de 1.708. Las 30 E1 históricas de las 61 ya pertenecen a esas 66; no se duplican. De las 125 E1 vigentes, 89 pertenecen al bloque de 320 y 36 a otros registros válidos de la misma capa. Se propone incorporarlas todas una sola vez al piloto local: 379 filas históricas más 125 E1 = 504. Las 379 filas iniciales son byte idénticas. Se encontraron cero DOI esperados duplicados entre las 125, cero alias de identidad sin resolver y cero ID de esas E1 ya presentes en el piloto; no se deduplicó por título. Las P siguen pendientes, no exclusiones.
+
+Ejecutar el generador y verificador:
+
+```bash
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/construir_piloto_propuesto_504.py
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_piloto_propuesto_504.py
+```
+
+El verificador rechaza sustitución, duplicación y omisión de claves en ambos bloques, cambio de decisión, E1 previa omitida del piloto, prefijo alterado, DOI duplicado y pérdida de E1 histórica. Esta es una propuesta local; las 366 decisiones formales de `main`, las 13 A y el denominador de 2.346 se mantienen separados. No se declara cierre ni saturación.
