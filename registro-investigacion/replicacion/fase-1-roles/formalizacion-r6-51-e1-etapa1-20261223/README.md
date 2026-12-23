@@ -31,3 +31,15 @@ sha256sum -c SHA256SUMS
 ```
 
 `construir.py` reconstruye el apéndice del piloto desde el snapshot histórico y el lote de 51, y calcula el saldo de las 13 consultas ya conservadas sin volver a contactar servicios. `verificar.py` exige el conjunto exacto de 51 E1 y 13 respuestas; coteja identidad, DOI, título, HTTP, resúmenes, hashes, etapas, líneas físicas, conteos, piloto y no duplicados. Incluye controles negativos para sustitución de IDs/DOI/hash de resumen, promoción E1 de una respuesta-resumen, cambio de etapa, omisión/duplicación, línea desplazada y mutación del prefijo histórico. `SHA256SUMS` incluye archivos raíz del paquete y artefactos de las 13 consultas.
+
+### Secuencia histórica no destructiva
+
+La reproducción antigua de #247 ahora escribe `formalizacion-e05-247-20261222/piloto-propuesto-326.csv`, no `registro-investigacion/piloto.csv`. Ese snapshot histórico conserva 108 + 210 + 8 filas. El instrumento compartido vigente contiene el prefijo de 326 y el sufijo exacto de 51 E1 de etapa 1: 377 filas y 73 I. Ejecutar el formalizador histórico antes o después de `construir.py` no modifica ese instrumento.
+
+En un worktree sparse limpio que incluya los paquetes #247 y R6, la fuente de adjudicación #247, `salientes-43-nuevas-20261222/piloto-propuesto-326.csv`, `piloto.csv`, `STATUS.md` y la bitácora, ejecutar:
+
+```sh
+python3 registro-investigacion/replicacion/fase-1-roles/formalizacion-r6-51-e1-etapa1-20261223/verificar-secuencia.py
+```
+
+El verificador corre dos ciclos en orden histórico #247→#252 y dos en orden inverso #252→#247; tras cada generador ejecuta su verificador y comprueba que los bytes del instrumento compartido no cambien. Incluye negativos de pérdida del prefijo de 326, truncado del sufijo de 51, sustitución de ID y etapa indebida. Los verificadores individuales también rechazan truncado/sustitución de las 210 formalizaciones o las ocho filas históricas. Los snapshots distintos quedan en sus carpetas y sus respectivos manifiestos.

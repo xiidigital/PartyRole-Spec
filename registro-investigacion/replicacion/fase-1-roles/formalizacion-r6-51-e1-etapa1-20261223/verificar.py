@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verificador offline y controles negativos del lote local de 51 E1."""
 from __future__ import annotations
-import csv, hashlib, pathlib, json, sys
+import csv, hashlib, pathlib, json, sys, io
 PKG=pathlib.Path(__file__).resolve().parent
 ROOT=PKG.parents[3]
 PHASE=ROOT/'registro-investigacion/replicacion/fase-1-roles'
@@ -58,12 +58,18 @@ def check(form, pilot_bytes, check_source_line=True):
         if 'sin resumen ni texto' not in y['evidencia'].lower():return 'límite de evidencia perdido '+ident
     base=(PKG/'piloto-historico-326.csv').read_bytes()
     if not pilot_bytes.startswith(base):return 'prefijo histórico del piloto alterado'
-    rows=list(csv.DictReader(pilot_bytes.decode('utf-8-sig').splitlines()))
+    rows=list(csv.DictReader(io.StringIO(pilot_bytes.decode('utf-8-sig'),newline='')))
     if len(rows)!=377:return 'piloto no contiene 326 históricas + 51 nuevas'
-    old=list(csv.DictReader(base.decode('utf-8-sig').splitlines()))
+    old=list(csv.DictReader(io.StringIO(base.decode('utf-8-sig'),newline='')))
     if len(old)!=326:return 'snapshot histórico no contiene 326 filas'
     appended=rows[326:]
     if len(appended)!=51 or any(r['etapa1']!='E1' or r['etapa2'] or r['pendiente'] or r['duplicado_de'] for r in appended):return 'anexo piloto no es 51 E1 de etapa 1'
+    expected_ids={x['id_piloto'] for x in form}
+    if {r['id'] for r in appended}!=expected_ids:return 'sufijo E1 no conserva el conjunto exacto de 51 IDs formalizados'
+    for row in appended:
+        f=next((x for x in form if x['id_piloto']==row['id']),None)
+        if f is None or f['titulo'] not in row['motivo'] or f"cruce-identidades-entrantes.csv:L{f['linea_fisica_cruce']}" not in row['motivo']:
+            return 'sufijo E1 sustituido o sin procedencia exacta: '+row['id']
     all_ids=[r['id'] for r in rows]
     if len(all_ids)!=len(set(all_ids)):return 'ID duplicado en piloto'
     oldkeys={normdoi(r['id']) for r in old if normdoi(r['id']).startswith('10.')}
@@ -120,6 +126,17 @@ def main():
     z=[dict(x) for x in form];z[0]['titulo']='título de otra fila';reject('sustitución de título',z)
     z=[dict(x) for x in form];z[0]['linea_fisica_cruce']=str(int(z[0]['linea_fisica_cruce'])+1);reject('desplazamiento físico',z)
     reject('mutación del prefijo histórico',mut_pilot=b'X'+pilot[1:])
+    base=(PKG/'piloto-historico-326.csv').read_bytes()
+    def encode_pilot(rows):
+        import io
+        out=io.StringIO(newline=''); w=csv.DictWriter(out,fieldnames=list(rows[0]),lineterminator='\n');w.writeheader();w.writerows(rows)
+        return out.getvalue().encode('utf-8')
+    original_rows=list(csv.DictReader(io.StringIO(pilot.decode('utf-8-sig'),newline='')))
+    reject('pérdida del prefijo histórico de 326',mut_pilot=pilot[len(base):])
+    reject('truncado del sufijo de 51 E1',mut_pilot=base)
+    z=[dict(x) for x in original_rows];z[-1]['id']='W0000000000';reject('sustitución de ID en sufijo de 51',mut_pilot=encode_pilot(z))
+    z=[dict(x) for x in original_rows];z[-1]['etapa1']='P';reject('sufijo indebido/no E1',mut_pilot=encode_pilot(z))
+    z=[dict(x) for x in original_rows];z[0]['motivo']='registro histórico sustituido';reject('sustitución en prefijo de 326',mut_pilot=encode_pilot(z))
     # Exact query package negatives: replace an ID, DOI, or a valid-looking digest.
     def reject_query(label,idx,field,value):
         bad=[dict(x) for x in decisions];bad[idx][field]=value

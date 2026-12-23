@@ -8,7 +8,8 @@ PKG=Path(__file__).resolve().parent
 SRC=ROOT/'registro-investigacion/replicacion/fase-1-roles/consolidado-907-propuestas-20261222/adjudicacion-final.csv'
 BASE='bc05cc6923ed158e99926b29ee9fcccab87487d9'
 SOURCE_SHA='1cb1f89aa14b3ea89b7f3ec1680f5aa150034b02c272469c4673129385790c70'
-PILOT=ROOT/'registro-investigacion/piloto.csv'
+PILOT=PKG/'piloto-propuesto-326.csv'
+SOURCE_PILOT=ROOT/'registro-investigacion/replicacion/fase-1-roles/salientes-43-nuevas-20261222/piloto-propuesto-326.csv'
 FORMAL=PKG/'adjudicacion-formal-210.csv'
 FIELDS=['grupo','id_proveedor','id_piloto','doi','titulo','cohorte','apariciones','decision_final','etapa1','etapa2','nivel_evidencia','fuente_localizador','motivo_fuente','motivo_revision','regla_aplicada','tipo_huella','bytes_archivo','sha256_archivo','sha256_resumen_utf8','copia_publicada','copia_privada_conservada','limite_derechos','coincidencia_piloto_id','coincidencia_piloto_doi','mecanismo_independiente','cita_semilla']
 
@@ -51,14 +52,17 @@ def validate(formal, source_rows, pilot_raw):
         for m in re.finditer(r'(?i)(?:doi\s*[: ]\s*|doi\.org/)(10\.\d{4,9}/[^\s\]]+)',(r.get('motivo','')+' '+r.get('motivo_etapa2',''))):olddois.add(doi(m.group(1).rstrip('.,;:)')))
     require(not(set(ids)&oldids),'colisión ID piloto')
     require(not(set(dois)&olddois),'colisión DOI piloto')
-    live=parse(PILOT.read_bytes())
-    require(len(live)==326,'piloto propuesto tras #250 debe tener 326 filas')
-    require(PILOT.read_bytes().startswith(base_raw),'prefijo histórico piloto alterado')
+    # `pilot_raw` es el snapshot histórico propio de este paquete, no el
+    # instrumento compartido que puede contener formalizaciones posteriores.
+    live=parse(pilot_raw)
+    require(len(live)==326,'snapshot histórico propio debe tener 326 filas')
+    require(pilot_raw.startswith(base_raw),'prefijo histórico de 108 filas alterado')
+    require(pilot_raw==SOURCE_PILOT.read_bytes(),'snapshot propio distinto del artefacto fuente de #250')
     added=live[len(base):len(base)+210]
     require(len(added)==210,'filas formalizadas de #247 no son 210')
     suffix=live[len(base)+210:]
     require(len(suffix)==8,'el sufijo de #250 debe conservar ocho propuestas')
-    require(all(r.get('etapa2')=='E1' for r in suffix),'el sufijo posterior a #247 no conserva las ocho E1 de etapa 2 de #250')
+    require(all(r.get('etapa1')=='P' and r.get('etapa2')=='E1' for r in suffix),'el sufijo posterior a #247 no conserva las ocho E1 de etapa 2 de #250')
     formal_byid={r['id_piloto']:r for r in formal}
     require(len({r['id'] for r in added})==210,'ID duplicado en filas piloto añadidas')
     require({r['id'] for r in added}==set(formal_byid),'conjunto piloto añadido distinto')
@@ -67,13 +71,13 @@ def validate(formal, source_rows, pilot_raw):
         require(p['etapa1']==f['etapa1'] and p['etapa2']==f['etapa2'],f'{f["grupo"]}: etapa piloto divergente')
         require(f['grupo'] in p['motivo'] and f['fuente_localizador'] in p['motivo'],f'{f["grupo"]}: piloto omite trazabilidad')
     require(sum(r['decision_final']=='E1' for r in formal)==188 and sum(r['decision_final']=='E2' for r in formal)==6 and sum(r['decision_final']=='I' for r in formal)==16,'saldos cambiaron')
-    return {'formal':len(formal),'E1':counts['E1'],'E2':counts['E2'],'I':counts['I'],'apariciones':sum(int(r['apariciones']) for r in formal),'piloto_total':len(live),'historicas_preservadas':len(base),'formalizadas_247':len(added),'propuestas_posteriores_250':len(suffix),'P_D_fuera_de_adjudicacion':697}
+    return {'formal':len(formal),'E1':counts['E1'],'E2':counts['E2'],'I':counts['I'],'apariciones':sum(int(r['apariciones']) for r in formal),'snapshot_historico_total':len(live),'historicas_preservadas':len(base),'formalizadas_247':len(added),'propuestas_posteriores_250':len(suffix),'P_D_fuera_de_adjudicacion':697}
 
 def negatives(formal,src):
     tests=[]
     def rejected(name,mut):
         x=[dict(r) for r in formal];mut(x)
-        try:validate(x,src,getbase())
+        try:validate(x,src,PILOT.read_bytes())
         except (ValueError,KeyError):tests.append(name);return
         raise AssertionError('control negativo no rechazado: '+name)
     rejected('inclusión injustificada/cambio categoría',lambda x:x[0].update(decision_final='I'))
@@ -83,9 +87,24 @@ def negatives(formal,src):
     rejected('DOI sustituido',lambda x:x[0].update(doi='10.9999/incorrecto'))
     rejected('apariciones alteradas',lambda x:x[0].update(apariciones='999'))
     rejected('sha256_resumen_utf8 sustituido',lambda x:x[0].update(sha256_resumen_utf8='a'*64))
+    original=PILOT.read_bytes()
+    parsed=parse(original)
+    fields=list(parsed[0])
+    def encode(rows):
+        out=io.StringIO(newline=''); w=csv.DictWriter(out,fieldnames=fields,lineterminator='\n'); w.writeheader(); w.writerows(rows)
+        return out.getvalue().encode('utf-8')
+    for label,bad in [
+        ('truncado de ocho E1 #250',b'\n'.join(original.splitlines()[:-8])+b'\n'),
+        ('pérdida de una fila formal #247',encode(parsed[:108]+parsed[109:])),
+        ('sustitución de ID en sufijo #250',encode(parsed[:-1]+[{**parsed[-1],'id':'W0000000000'}])),
+        ('sufijo indebido de etapa #250',encode(parsed[:-1]+[{**parsed[-1],'etapa2':'I'}])),
+    ]:
+        try:validate(formal,src,bad)
+        except (ValueError,KeyError):tests.append(label);continue
+        raise AssertionError('control negativo no rechazado: '+label)
     return tests
 
 def main():
-    fr=rows(FORMAL); sr=source(); result=validate(fr,sr,getbase()); print('OK',result)
+    fr=rows(FORMAL); sr=source(); result=validate(fr,sr,PILOT.read_bytes()); print('OK',result)
     if '--controles-negativos' in sys.argv:print('NEGATIVOS rechazados:',', '.join(negatives(fr,sr)))
 if __name__=='__main__':main()

@@ -1,6 +1,6 @@
-# Formalización del lote adjudicado E-05 de #247
+# Formalización histórica del lote adjudicado E-05 de #247
 
-Fecha: 2026-12-22. Rama de trabajo creada desde `main` en `bc05cc6923ed158e99926b29ee9fcccab87487d9`. Este paquete incorpora al instrumento `piloto.csv` únicamente las 210 identidades con dictamen adjudicado para formalización en la segunda lectura de #247. Las otras 697 identidades del corte —656 P y 41 D— permanecen fuera de esta alta y siguen pendientes; no se convierten en exclusiones definitivas por falta de texto.
+Fecha: 2026-12-22, reproducción histórica actualizada en #252. Rama original creada desde `main` en `bc05cc6923ed158e99926b29ee9fcccab87487d9`. Este paquete conserva y reproduce las 210 identidades adjudicadas en #247. Las otras 697 identidades del corte —656 P y 41 D— permanecen fuera de esta alta y siguen pendientes; no se convierten en exclusiones definitivas por falta de texto.
 
 ## Saldo y alcance
 
@@ -17,7 +17,7 @@ Las 210 filas representan 221 apariciones en la matriz de identidad; las aparici
 
 La validación usa grupo de identidad exacta del corte fuente y compara ID de proveedor, DOI (cuando existe), título, cohorte, apariciones, decisión, localizador y metadatos de evidencia con `consolidado-907-propuestas-20261222/adjudicacion-final.csv`. No une por título. Se encontraron cero colisiones exactas de ID o DOI con las 108 filas del piloto base y cero duplicados exactos dentro de las 210 nuevas. Los seis registros sin DOI se mantienen identificados por su ID exacto de proveedor.
 
-`piloto.csv` se genera partiendo del blob fijado en `main` (`bc05cc6…`), SHA-256 `fb942b2d36b1a078a9d2ba85a10047f328525f99ff97789bfe2ae1b5ae10099f`; el prefijo de 108 filas se preserva byte por byte y se añaden 210 registros. El prefijo formalizado de #247 suma 318 filas. Tras la integración posterior de #250, el archivo propuesto tiene 326: el prefijo de 318 se conserva byte por byte y se anexan ocho E1 de etapa 2 verificadas por el expediente de #250. No se reescriben las 108 decisiones históricas de #244, #246 y bloques previos.
+La reproducción de #247 escribe su resultado en `piloto-propuesto-326.csv`, dentro de este paquete; nunca escribe ni trunca el instrumento compartido `registro-investigacion/piloto.csv`. El snapshot se deriva del blob fijado en `main` (`bc05cc6…`), preserva byte por byte el prefijo histórico de 108 filas y añade las 210 filas adjudicadas en #247 más el sufijo de ocho E1 de etapa 2 de #250. El total histórico propio es 326. El snapshot se compara byte por byte con la salida de #250 incluida como fuente; no contiene las 51 E1 posteriores de #252.
 
 ## Reproducción
 
@@ -29,6 +29,8 @@ python3 registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20
 (cd registro-investigacion/replicacion/fase-1-roles/formalizacion-e05-247-20261222 && sha256sum -c SHA256SUMS)
 ```
 
-El primer comando reconstruye las 210 filas de #247 desde la adjudicación fijada, coteja el prefijo de 318 con el snapshot de #250 y conserva el sufijo posterior de ocho E1 etapa 2 para producir el piloto propuesto de 326 filas; el segundo comprueba fuente, identidad, conteos, etapas, evidencia, derechos, conservación del prefijo del piloto y congruencia de altas. Los negativos deben rechazar: cambio de categoría que simula inclusión injustificada, sustitución de ID, duplicación, omisión, DOI sustituido, apariciones incorrectas y sustitución de `sha256_resumen_utf8` por un hash hexadecimal plausible. Para repetición limpia se crea otro worktree en el mismo commit base y se ejecutan los tres comandos allí; el CSV formal y el piloto resultante deben coincidir por bytes.
+El primer comando reconstruye las 210 filas formales y el snapshot histórico propio de 326, sin tocar el instrumento compartido. El verificador coteja fuente, identidad, conteos, etapas, evidencia, derechos, prefijo de 108, 210 filas formales, sufijo de ocho y el snapshot fuente de #250. Sus negativos rechazan cambio de categoría, ID, duplicación, omisión, DOI, apariciones, huella, pérdida/truncado/sustitución del sufijo y sufijo indebido. En #252, `construir.py` restaura/reproduce el piloto vigente de 377 filas desde el snapshot 326 más el conjunto exacto de 51 E1; `verificar.py` exige el prefijo y sufijo exactos, no solo el conteo.
+
+El paquete #252 incluye `verificar-secuencia.py`, que ejecuta dos ciclos #247→#252 y dos ciclos en orden inverso, corriendo ambos verificadores después de cada paso y comparando bytes del `piloto.csv` al inicio y al final de cada operación. La prueba se documenta para una copia sparse limpia; los snapshots de #247 y #252 viven en sus paquetes y no se sustituyen entre sí. Así se conserva reproducible la salida histórica 326 mientras el instrumento vigente permanece 377/73 I.
 
 La validación está acotada a la adjudicación ya versionada. No reabre búsquedas, no valida por título, no adjudica de nuevo P/D y no declara completa la selección, saturación ni el cierre de fase 1. El nuevo PR requiere revisión del head exacto. No autoriza fusión.
