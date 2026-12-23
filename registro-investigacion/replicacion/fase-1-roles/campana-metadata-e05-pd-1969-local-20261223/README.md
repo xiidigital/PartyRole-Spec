@@ -4,15 +4,15 @@ Estado: campaña exacta autorizada y ejecutada el 2026-12-23; la adjudicación c
 
 La autorización expresa se conserva en [`authorization.json`](authorization.json) y está ligada al SHA-256 del manifiesto de transporte. Se ejecutaron una sola vez las 19 llamadas agrupadas previstas (15 lotes de IDs + 4 lotes de DOI), sin reintentos. Todas devolvieron HTTP 200. Las 1.708 filas se conciliaron por ID/DOI exactos: 1.170 resúmenes asignables, 522 registros sin resumen, 13 coincidencias solo en DOI de `locations[]` y 3 faltantes. La reconstrucción íntegra y los 19 cuerpos de respuesta tienen hashes en sus respectivos manifiestos y ledgers. Ningún registro se excluyó por tener un resumen ni por una coincidencia solo en `locations[]`.
 
-La propuesta inicial conserva 1.690 P y 18 E1. La adjudicación semántica posterior, siempre como propuesta, añade 49 E1 con razón concreta: 36 a partir de resúmenes asignables y 13 por títulos inequívocos. El resultado semántico es 66 E1/1.642 P; no formaliza decisiones ni modifica el instrumento o el piloto. Cada P conserva el motivo específico y los mecanismos plausibles que requieren texto.
+La propuesta semántica inicial conservó 18 E1 y 1.690 P. Tras el cotejo individual de 259 claves entregadas para el saldo de propuestas, el paquete contiene 125 E1/1.583 P en total: 59 E1 nuevas (55 respaldadas por abstract atribuible a la edición y 4 por título inequívoco) y 200 P conservadas dentro del bloque de 259. Las 59 nuevas son propuestas de etapa 1, no decisiones formales. El piloto propuesto agrega únicamente esas 59 filas al prefijo vigente de 379, con 438 filas; `piloto.csv` no cambia. Cada P conserva motivo específico y mecanismo plausible que requiere texto.
 
 | Lotes lógicos | Filas | E1 propuestas | P conservados | Resumen asignable |
 |---|---:|---:|---:|---:|
-| L01–L05 | 500 | 46 | 454 | 248 |
-| L06–L10 | 500 | 13 | 487 | 375 |
-| L11–L14 | 400 | 7 | 393 | 287 |
-| L15–L18 | 308 | 0 | 308 | 260 |
-| **Total semántico** | **1.708** | **66** | **1.642** | **1.170** |
+| L01–L05 | 500 | 51 | 449 | 248 |
+| L06–L10 | 500 | 31 | 469 | 375 |
+| L11–L14 | 400 | 12 | 388 | 287 |
+| L15–L18 | 308 | 31 | 277 | 260 |
+| **Total semántico** | **1.708** | **125** | **1.583** | **1.170** |
 
 ## Corte y denominadores
 
@@ -107,17 +107,30 @@ Ninguno de esos comandos hace consultas de red. `reconstruir_respuestas.py verif
 
 Sobre el snapshot original `adjudicacion-propuesta-1708.csv` (1.708 filas, 18 E1 propuestas y 1.690 P) se añadieron cuatro tablas disjuntas, una por rango de lotes. Cada fila conserva el ID/DOI, la asignación de resumen, su hash UTF-8 y una razón semántica basada en el texto capturado o, cuando no hay resumen asignable, solo en el título y estado registrados. Se distingue mecanismo central plausible, aplicación de agentes/roles funcionales, duda concreta y objeto ajeno inequívoco; las categorías describen la justificación, no son una regla automática. No se infiere inclusión I o E2 de un abstract.
 
-La capa semántica combinada tiene 1.708 identidades exactas únicas: 66 propuestas E1 y 1.642 P. Conserva el snapshot histórico de 18 E1; 17 siguen E1 y una vuelve a P mediante override explícito y hash-ligado. Propone 49 E1 nuevas por objeto inequívocamente ajeno en resumen (36) o título/metadata (13). Entre las 1.170 respuestas con abstract asignable quedan 53 E1 y 1.117 P; entre las 538 sin resumen asignable, 13 E1 por título inequívoco y 525 P por duda/insuficiencia. No se cambió el snapshot, el piloto ni los 366 dictámenes formales del `main`; estas son propuestas nuevas de etapa 1.
+La capa semántica combinada tiene 1.708 identidades exactas únicas: 125 propuestas E1 y 1.583 P. Conserva el snapshot histórico de 18 E1; 17 siguen E1 y una vuelve a P mediante override explícito y hash-ligado. Las 108 propuestas E1 adicionales comprenden 49 del cotejo semántico anterior y 59 de la revisión de 259 claves (55 por abstracts atribuibles y 4 por títulos inequívocos). Entre 1.170 respuestas con abstract asignable quedan 108 E1 y 1.062 P; entre las 538 sin resumen asignable, 17 E1 y 521 P. No se modificaron las 366 decisiones formales; las E1 son propuestas de etapa 1.
 
 `adjudicacion-semantica-1708.csv` une las cuatro tablas con el snapshot por `(cohorte, identidad)` y vuelve a comparar ID OpenAlex, DOI, título, hash de resumen, asignabilidad de edición y decisión fuente. `consolidar_adjudicacion_semantica.py` construye esa salida y el manifest; `verificar_adjudicacion_semantica.py` rechaza sustitución de ID/DOI, duplicación, omisión, sustitución E1 sin revisión, regresión E1 de W2647408970, excepción E1→P no válida y razón ausente. El manifest conserva hashes de cada fragmento. Todo el análisis es offline. La salida no formaliza decisiones en el piloto ni declara cerrada fase 1.
 
 Para inspeccionar primero el texto completo ya capturado, los candidatos de mayor potencial incluyen la asignación dinámica de roles en sistemas multi-robot (W45942704; sin DOI en el registro), la extensión de matrimonio estable a coaliciones de agentes (W49619584; DOI `10.1007/978-3-642-03251-6_1`), la reorganización dinámica de estructuras organizacionales multiagente (W2056265290; DOI `10.3724/sp.j.1001.2009.00041`), los vínculos organizacionales y roles sociales en MAS (SRC-S-1035; DOI `10.1109/kimas.2003.1245051`), y los protocolos de interacción/compromisos sociales entre agentes (W7155966901; DOI `10.1007/978-3-032-22940-3_4`). Son prioridades de lectura basadas en abstract; siguen P y no se hicieron nuevas consultas ni descargas.
 
 
-### Revisión de propuestas de exclusión adicionales (subconjunto)
+### Cotejo completo de las 259 claves restantes y auditoría de prioridades
 
-Los seis cribados informaron 320 propuestas E1 adicionales. Este checkout pudo cotejar contra filas exactas 88 identidades explicitadas en el bloque de propuestas disponible: 88/88 enlazan por identidad exacta, 51 conservan E1 y 37 vuelven a P por duda sobre identidad/participación/rol, falta de resumen o mecanismo potencialmente pertinente. El archivo `validacion-subconjunto-propuestas-e1.csv` conserva motivo, DOI/ID, localizador y hash. `prioridades-tecnicas-top20.csv` valida por identidad exacta que sus 20 filas siguen P. Quedan 232 propuestas por cotejar ID a ID; este subconjunto no se presenta como consolidación completa de las 320. No se agregó evidencia externa ni se modificó el piloto.
+Se cotejaron las 259 claves exactas entregadas, todas únicas y presentes una vez en la campaña por identidad y lote. Se propusieron 59 E1 y se conservaron 200 P; 55 E1 se apoyan en abstract reconstruido asignable a la edición, con SHA-256 y puntero guardados, y 4 en títulos inequívocos. Los dos DOI distintos que comparten el título *E-Commerce Taxation Issues* permanecen separados. No se hicieron consultas ni descargas. `revision-propuestas-e1-259.csv` conserva fila por fila identidad, DOI, ID OpenAlex, título, SHA, motivo y localizador; `adjudicar_propuestas_e1_259.py` reproduce las decisiones. `piloto-propuesto-438.csv` contiene solo las 59 nuevas E1 sobre el prefijo de 379 filas; no modifica el piloto compartido.
 
-De las 274 prioridades técnicas informadas se ordenaron 20 mecanismos explícitos en `prioridades-tecnicas-top20.csv`. Todas siguen P; la tabla identifica pregunta técnica, resumen/hash existente y paso mínimo. No es una solicitud de 20 PDFs ni se hicieron consultas. Las otras 254 prioridades no se detallan aquí.
+El usuario corrigió el subconjunto anterior: 61 de las 88 filas validadas corresponden al bloque histórico de 320 y las otras 27 quedan fuera; las 259 claves exactas entregadas completan el resto nominal (61+259=320). El checkout tiene el archivo de 88 filas con decisiones (51 E1 y 37 P), pero no conserva la lista original de 320 claves ni una marca de membresía para distinguir cuáles 61 de las 88 pertenecen a esa lista. Por eso se deja registrada la corrección de cantidades sin inferir las 61 identidades ni formalizar automáticamente las 51 E1 históricas. La conciliación formal de ese subbloque requiere el conjunto exacto de 61 claves o su procedencia versionada. Las 27 fuera de la lista no se cuentan dentro de 320.
+
+Las 274 prioridades fueron cotejadas por clave exacta: 14 ya estaban en la shortlist anterior, 20 nuevas se seleccionan para lectura dirigida y 240 no quedan como prioridad inmediata. Las 274 permanecen P; no priorizar no equivale a excluir. Seis filas de la shortlist previa están fuera del conjunto de 274 y se documentan en el manifest, no se suman.
 
 La revisión devolvió a P, entre otros, W2647408970 (agentes que representan instalaciones en plantas virtuales dinámicas), W4411095839 (recomendador que asigna expertos a revisión), W2912402120 (ontología parte-todo), y los comparadores de coaliciones/asignación W1480865297 y W1506480526. Se conserva una revisión explícita y hash-ligada de W4411095839 a P; la decisión E1 original y el snapshot fuente permanecen intactos.
+
+## Reproducir la revisión de 259 claves y 274 prioridades
+
+Desde la raíz del checkout:
+
+```bash
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicar_propuestas_e1_259.py
+python registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/verificar_propuestas_259_y_prioridades_274.py
+```
+
+La segunda orden verifica claves exactas, título/ID/DOI/SHA contra snapshot, decisiones, piloto propuesto, y los 274 estados de prioridad. Rechaza sustitución, duplicación, omisión, cambio de categoría, hash falso, prefijo alterado, sufijo truncado y prioridad sustituida. La primera orden no usa red y es repetible byte por byte. El límite del subbloque histórico de 61 se declara en el manifiesto; no se infiere la membresía faltante.
