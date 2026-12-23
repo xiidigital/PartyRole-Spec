@@ -161,3 +161,8 @@ La pasada de resúmenes encuentra mecanismo RBAC, ontologías estructurales, rol
 ## Adjudicación E-05 y rutas de cierre de R5 · 2026-12-21
 
 La capa aditiva [adjudica 60 de 66 propuestas E1 por título/metadatos y deja seis como P ante duda](citas-entrantes-r5-20261221/README.md#adjudicación-e1-de-etapa-1-y-priorización-de-mecanismos--2026-12-21); no otorga E2 ni inclusión. La [prioridad de 37 mecanismos](citas-entrantes-r5-20261221/prioridad-37-mecanismos-r5.csv) separa 18 comparadores directos del modelo y 19 contextuales/posiblemente redundantes. El cruce de los recibos muestra que R5 cubre las 15 I que antes faltaban: la cobertura de recibo de semilla pasa de 15/30 a 30/30 I, sin acreditar todavía la ronda completa de citas que E-05 exige. La recuperación de cobertura sigue en 22/22 celdas.
+
+
+### Adjudicación textual de dos tesis R6 · 2026-12-22
+
+El cotejo dirigido de W1485087672 y W1677686081 propone dos I de etapa 2 sustentadas en pasajes de texto completo: admisión basada en competencias y provisión posterior en Lekeas, que no se extiende a una regla general de asignación contextual; roles, contratos, derechos/deberes y autoridad legislativa en García Marqués. La identidad está fijada por captura y DOI cuando existe; se mantienen separados el artículo homónimo de 2014, la versión no especificada de Lekeas y los límites de licencia. El piloto pasa a 379 filas/75 I, sin cambiar las 377 anteriores. Véase [el expediente reproducible](adjudicacion-textual-dos-tesis-20261222/README.md). No se declara terminada la fase 1 ni la ronda de citas.

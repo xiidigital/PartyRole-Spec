@@ -34,7 +34,7 @@ def query_error(qdir, qrows, decisions, logs, manifest):
         d=decisions[QUERY_IDS.index(ident)]
         if d['doi']!=row['doi_esperado'] or d['titulo_exacto']!=row['titulo_respuesta'] or d['sha256_respuesta']!=row['sha256_respuesta'] or d['sha256_resumen_utf8']!=actual:return 'dictamen desacoplado '+ident
     return None
-def check(form, pilot_bytes, check_source_line=True):
+def check(form, pilot_bytes, check_source_line=True, shared_bytes=None):
     rev=readcsv(R6/'revision-titular-76.csv')
     expected=[x for x in rev if x['decision_revisada']=='E1_ETAPA1_PROPUESTA']
     exp={x['id_openalex']:x for x in expected}
@@ -60,6 +60,7 @@ def check(form, pilot_bytes, check_source_line=True):
     if not pilot_bytes.startswith(base):return 'prefijo histórico del piloto alterado'
     rows=list(csv.DictReader(io.StringIO(pilot_bytes.decode('utf-8-sig'),newline='')))
     if len(rows)!=377:return 'piloto no contiene 326 históricas + 51 nuevas'
+    if shared_bytes is not None and not shared_bytes.startswith(pilot_bytes):return 'piloto compartido no conserva exactamente el snapshot #252 como prefijo'
     old=list(csv.DictReader(io.StringIO(base.decode('utf-8-sig'),newline='')))
     if len(old)!=326:return 'snapshot histórico no contiene 326 filas'
     appended=rows[326:]
@@ -79,7 +80,7 @@ def check(form, pilot_bytes, check_source_line=True):
     return None
 
 def main():
-    form=readcsv(PKG/'formalizacion-e1-etapa1-51.csv'); pilot=PILOT.read_bytes(); err=check(form,pilot)
+    form=readcsv(PKG/'formalizacion-e1-etapa1-51.csv'); pilot=(PKG/'piloto-propuesto-377.csv').read_bytes(); shared=PILOT.read_bytes(); err=check(form,pilot,shared_bytes=shared)
     if err: raise SystemExit('FALLO: '+err)
     r6=readcsv(R6/'cribado-1467.csv'); c247=readcsv(PHASE/'consolidado-907-propuestas-20261222/adjudicacion-final.csv')
     f8=readcsv(CROSS/'formalizacion-8-e1.csv'); ids8={x['grupo'] for x in f8}
@@ -134,9 +135,14 @@ def main():
     original_rows=list(csv.DictReader(io.StringIO(pilot.decode('utf-8-sig'),newline='')))
     reject('pérdida del prefijo histórico de 326',mut_pilot=pilot[len(base):])
     reject('truncado del sufijo de 51 E1',mut_pilot=base)
+    reject('sufijo duplicado',mut_pilot=pilot+pilot[len(base):])
     z=[dict(x) for x in original_rows];z[-1]['id']='W0000000000';reject('sustitución de ID en sufijo de 51',mut_pilot=encode_pilot(z))
     z=[dict(x) for x in original_rows];z[-1]['etapa1']='P';reject('sufijo indebido/no E1',mut_pilot=encode_pilot(z))
     z=[dict(x) for x in original_rows];z[0]['motivo']='registro histórico sustituido';reject('sustitución en prefijo de 326',mut_pilot=encode_pilot(z))
+    if not check(form,pilot,shared_bytes=pilot+b'\n') is None: raise SystemExit('FALLO: prefijo compartido exacto rechazado')
+    negatives.append('piloto compartido acepta extensión posterior sin cambiar snapshot')
+    if not check(form,pilot,shared_bytes=pilot[:-1]): raise SystemExit('FALLO: truncado compartido no rechazado')
+    negatives.append('truncado del prefijo compartido')
     # Exact query package negatives: replace an ID, DOI, or a valid-looking digest.
     def reject_query(label,idx,field,value):
         bad=[dict(x) for x in decisions];bad[idx][field]=value
@@ -152,12 +158,12 @@ def main():
     negatives.append('promoción de comparador contextual')
     # hash manifest: el propio manifest queda fuera de su lista.
     for line in (PKG/'SHA256SUMS').read_text(encoding='utf-8').splitlines():
-        expected,path=line.split('  ',1); target=PKG/path
-        if not target.is_file() or digest(target.read_bytes())!=expected:raise SystemExit('FALLO: hash '+path)
+        expected_hash,path=line.split('  ',1); target=PKG/path
+        if not target.is_file() or digest(target.read_bytes())!=expected_hash:raise SystemExit('FALLO: hash '+path)
     recorded=(PKG/'PILOTO_SHA256.txt').read_text().split()[0]
     if digest(pilot)!=recorded:raise SystemExit('FALLO: hash piloto')
     # Every nested response has its own SHA in the query ledger; top-level package
     # hashes are checked separately by the documented sha256sum command.
-    print(f'OK: 51 E1 stage1; piloto 326+51=377, 73 I; R6 P=1280; #247 P/D=689; solapamiento=0; prioridades=20 (5+2+13); consultas exactas=13 HTTP200, resúmenes=7/6; negativos={len(negatives)}; hashes OK')
+    print(f'OK: 51 E1 etapa 1; snapshot fijo 326+51=377; piloto compartido conserva snapshot como prefijo (extensión actual={len(list(csv.DictReader(shared.decode("utf-8-sig").splitlines())))-377}); R6 P=1280; #247 P/D=689; solapamiento=0; prioridades=20 (5+2+13); consultas exactas=13 HTTP200, resúmenes=7/6; negativos={len(negatives)}; hashes OK')
     print('Negativos: '+', '.join(negatives))
 if __name__=='__main__':main()
