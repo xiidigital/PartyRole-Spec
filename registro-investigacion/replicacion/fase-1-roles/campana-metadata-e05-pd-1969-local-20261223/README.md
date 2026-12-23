@@ -8,10 +8,10 @@ La propuesta semántica inicial conservó 18 E1 y 1.690 P. Tras el cotejo indivi
 
 | Lotes lógicos | Filas | E1 propuestas | P conservados | Resumen asignable |
 |---|---:|---:|---:|---:|
-| L01–L05 | 500 | 51 | 449 | 248 |
-| L06–L10 | 500 | 31 | 469 | 375 |
-| L11–L14 | 400 | 12 | 388 | 287 |
-| L15–L18 | 308 | 31 | 277 | 260 |
+| L01–L05 | 500 | 48 | 452 | 248 |
+| L06–L10 | 500 | 34 | 466 | 375 |
+| L11–L14 | 400 | 14 | 386 | 287 |
+| L15–L18 | 308 | 29 | 279 | 260 |
 | **Total semántico** | **1.708** | **125** | **1.583** | **1.170** |
 
 ## Corte y denominadores
@@ -110,7 +110,7 @@ Sobre el snapshot original `adjudicacion-propuesta-1708.csv` (1.708 filas, 18 E1
 
 La capa semántica combinada tiene 1.708 identidades exactas únicas: 125 E1 y 1.583 P. Conserva el snapshot histórico de 18 E1; 17 siguen E1 y una vuelve a P mediante override explícito y hash-ligado. Las 108 altas semánticas comprenden 49 del cotejo anterior y 59 de la revisión de 259 claves (55 por abstracts atribuibles y 4 por títulos inequívocos). Entre 1.170 respuestas con abstract asignable quedan 108 E1 y 1.062 P; entre las 538 sin resumen asignable, 17 E1 y 521 P. En la rama de #254, las 125 E1 ya se incorporan al instrumento, que pasa de 366 a 491 decisiones definitivas propuestas; `main` conserva 366 hasta la fusión.
 
-`adjudicacion-semantica-1708.csv` une las cuatro tablas con el snapshot por `(cohorte, identidad)` y vuelve a comparar ID OpenAlex, DOI, título, hash de resumen, asignabilidad de edición y decisión fuente. `consolidar_adjudicacion_semantica.py` construye esa salida y el manifest; `verificar_adjudicacion_semantica.py` rechaza sustitución de ID/DOI, duplicación, omisión, sustitución E1 sin revisión, regresión E1 de W2647408970, excepción E1→P no válida y razón ausente. `verificar_manifiestos_fragmentos.py` coteja los hashes, cantidades y categorías de los cuatro manifiestos directamente con sus CSV actuales. El manifest general conserva hashes de cada fragmento. Todo el análisis es offline. La capa semántica no declara cerrada fase 1.
+`adjudicacion-semantica-1708.csv` une las cuatro tablas con el snapshot por `(cohorte, identidad)` y vuelve a comparar ID OpenAlex, DOI, título, hash de resumen, asignabilidad de edición y decisión fuente. `consolidar_adjudicacion_semantica.py` construye esa salida y el manifest; `verificar_adjudicacion_semantica.py` rechaza sustitución de ID/DOI, duplicación, omisión, sustitución E1 sin revisión, regresión E1 de W2647408970, excepción E1→P no válida y razón ausente. `verificar_manifiestos_fragmentos.py` coteja los hashes, cantidades y categorías de los cuatro manifiestos directamente con sus CSV actuales, valida el cuadro de saldos por lote en este README y rechaza una fila de saldo alterada. El manifest general conserva hashes de cada fragmento. Todo el análisis es offline. La capa semántica no declara cerrada fase 1.
 
 Para inspeccionar primero el texto completo ya capturado, los candidatos de mayor potencial incluyen la asignación dinámica de roles en sistemas multi-robot (W45942704; sin DOI en el registro), la extensión de matrimonio estable a coaliciones de agentes (W49619584; DOI `10.1007/978-3-642-03251-6_1`), la reorganización dinámica de estructuras organizacionales multiagente (W2056265290; DOI `10.3724/sp.j.1001.2009.00041`), los vínculos organizacionales y roles sociales en MAS (SRC-S-1035; DOI `10.1109/kimas.2003.1245051`), y los protocolos de interacción/compromisos sociales entre agentes (W7155966901; DOI `10.1007/978-3-032-22940-3_4`). Son prioridades de lectura basadas en abstract; siguen P y no se hicieron nuevas consultas ni descargas.
 

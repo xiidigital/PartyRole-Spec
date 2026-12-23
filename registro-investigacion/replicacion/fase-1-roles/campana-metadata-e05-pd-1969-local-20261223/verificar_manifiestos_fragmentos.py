@@ -49,12 +49,66 @@ def validate(stem: str) -> dict[str, object]:
             raise AssertionError(f"{stem}: summary_assignable_decisions does not match CSV")
         if manifest.get("title_only_decisions") != title_only:
             raise AssertionError(f"{stem}: title_only_decisions does not match CSV")
-    return {"fragment": stem, **expected}
+    counts = collections.Counter(r["decision_semantica"] for r in rows)
+    return {
+        "fragment": stem,
+        **expected,
+        "E1": counts["E1"],
+        "P": counts["P"],
+        "summary_assignable": sum(
+            r.get("resumen_asignable_a_edicion", "") in {"si", "yes"} for r in rows
+        ),
+    }
+
+
+def validate_readme_table(readme: str, fragments: list[dict[str, object]]) -> None:
+    expected = {str(item["fragment"]).replace("-", "–"): item for item in fragments}
+    actual: dict[str, tuple[int, int, int, int]] = {}
+    total: tuple[int, int, int, int] | None = None
+    for line in readme.splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) != 5:
+            continue
+        label = cells[0].replace("**", "")
+        if label not in expected and label != "Total semántico":
+            continue
+        try:
+            values = tuple(int(cell.replace("**", "").replace(".", "")) for cell in cells[1:])
+        except ValueError:
+            continue
+        if label == "Total semántico":
+            total = values
+        else:
+            if label in actual:
+                raise AssertionError(f"README has duplicate lote row {label}")
+            actual[label] = values
+    if set(actual) != set(expected):
+        raise AssertionError("README lote table does not contain exactly the four semantic fragments")
+    for label, item in expected.items():
+        wanted = (int(item["rows"]), int(item["E1"]), int(item["P"]), int(item["summary_assignable"]))
+        if actual[label] != wanted:
+            raise AssertionError(f"README {label} saldo {actual[label]} != artifact saldo {wanted}")
+    wanted_total = tuple(sum(int(item[key]) for item in fragments) for key in ("rows", "E1", "P", "summary_assignable"))
+    if total != wanted_total:
+        raise AssertionError(f"README semantic total {total} != artifact total {wanted_total}")
 
 
 def main() -> None:
     results = [validate(stem) for stem in FRAGMENTS]
-    print(json.dumps({"ok": True, "fragments": results}, ensure_ascii=False, indent=2))
+    readme = (PKG / "README.md").read_text(encoding="utf-8")
+    validate_readme_table(readme, results)
+    broken = readme.replace("| L01–L05 | 500 | 48 | 452 | 248 |", "| L01–L05 | 500 | 49 | 451 | 248 |", 1)
+    if broken == readme:
+        raise AssertionError("README negative fixture anchor missing")
+    try:
+        validate_readme_table(broken, results)
+    except AssertionError:
+        negative = "README_row_mutation_rejected"
+    else:
+        raise AssertionError("README incorrect row was accepted")
+    print(json.dumps({"ok": True, "fragments": results, "readme_table": "matches_csv_and_manifests", "negative_control": negative}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
