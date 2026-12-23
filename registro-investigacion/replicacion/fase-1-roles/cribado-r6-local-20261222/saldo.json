@@ -5,22 +5,24 @@
   "historical_exact_matches": 136,
   "new_exact_ids": 1331,
   "additional_matches_beyond_R1_R5": 14,
-  "proposed_title_candidates": 145,
-  "candidate_decisions": {
-    "E1_ETAPA1_PROPUESTA": 76,
-    "P_PENDIENTE": 69
-  },
+  "initial_candidate_set_preserved": 145,
+  "initial_title_E1_proposals_preserved": 76,
+  "reviewed_title_candidates": 76,
+  "reviewed_E1_proposals": 51,
+  "reviewed_candidates_retained_P": 94,
+  "candidate_final_P": 94,
   "all_cut_decisions": {
-    "P_PENDIENTE": 1255,
+    "P_PENDIENTE": 1280,
     "HISTORICA_PRESERVADA": 136,
-    "E1_ETAPA1_PROPUESTA": 76
+    "E1_ETAPA1_PROPUESTA": 51
   },
   "overlap_additional_matches_with_145": 0,
   "limits": [
     "R6 capture contains title, author, year, DOI and OpenAlex ID but no abstract_inverted_index or full text.",
-    "E1 proposals use only an exact captured title and do not claim text/abstract reading.",
-    "Candidate titles with explicit structural signals remain P; this is not a thematic search or citation-based eligibility inference.",
-    "The 136 historic matches are not added to the 1,331 new identities; exact ID is the join key.",
+    "Initial 145 candidate set and original reasons are retained separately; 76 original E1 proposals were individually reviewed against exact captured titles.",
+    "Final E1 proposals are supported by a title-specific off-scope object; ambiguous or structural titles remain P.",
+    "No regex determines eligibility or generates E1 decisions.",
+    "The 136 historic matches are not added to the 1,331 new identities; exact OpenAlex ID is the join key.",
     "The source cursor chain has the ten previously documented continuity gaps; this pass does not repair them."
   ]
 }
