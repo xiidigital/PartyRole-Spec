@@ -2,6 +2,10 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-17
+
+Se completó el alcance fundacional PR-04/#8 tras la revisión e integración de [PR #178](https://github.com/xiidigital/PartyRole-Spec/pull/178) ([commit en main](https://github.com/xiidigital/PartyRole-Spec/commit/9aef69249623f756aa7ef22131394b7c43fc5f1e)). La síntesis conserva límites de BFO E6, gUFO E7 y DnS E8; F-0001 y su rastreo provisional continúan bajo [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). El cierre no completa fase 1 ni ratifica E-08.
+
 ## 2026-12-16
 
 Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol integrado](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). El control incluye diez registros nuevos del piloto, conciliación de sus decisiones, fuentes Open-edi y precisión de F-0001: la ausencia de titular declarado en DnS no demuestra vacancia. Se inicia el estado del arte bajo E-05, sin declarar completa la revisión.
@@ -73,3 +77,12 @@ flowchart LR
 ## Convenciones de registro
 
 Cada entrada debe describir cambios ya realizados y, cuando exista, enlazar el issue. Evitar registrar tareas futuras como si estuvieran completadas.
+
+
+## 2026-12-21
+
+- PR-12/#222: se agregó adjudicación E-05 por título de 66 propuestas E1 (60 E1 de etapa 1, seis P ante duda), priorización técnica de 37 mecanismos y cierre del balance de recibos entrantes (30/30 I con recibo; la ronda completa sigue abierta). Ver [`citas-entrantes-r5-20261221`](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/README.md).
+
+## 2026-12-23
+
+- #258: se cotejó la versión editorial exacta de Grossi, Royakkers y Dignum (2007) y se documentó como SRC-0182; se añadió una propuesta de inclusión en etapa 2 al piloto de la rama de avance, preservando las filas existentes.

@@ -10,13 +10,13 @@ Los hashes en `evidencia-minima.json` distinguen el cuerpo HTTP recibido con `Co
 
 ## Resultado y límites
 
-El source-side link es explícito en el texto de Remarks: el Form 4 nombra Exhibit 24. El índice resuelve ese nombre a la secuencia 2 del mismo accession. En los controles, quitar la referencia deja intacto el hecho de que la firma está registrada, pero ya no se puede derivar el vínculo con ese instrumento. El contraejemplo de Schmitz muestra que estar nombrado en el instrumento no implica que haya firmado el acto del Form 4. Esto es evidencia documental de que el filing registró una firma y citó un instrumento; no identifica quién transmitió el formulario, no establece revocación o validez jurídica, y no asigna un identificador universal a la autorización.
+El vínculo en la fuente es explícito en el texto de Remarks: el Form 4 nombra Exhibit 24. El índice resuelve ese nombre a la secuencia 2 del mismo accession. En los controles, quitar la referencia deja intacto el hecho de que la firma está registrada, pero ya no se puede derivar el vínculo con ese instrumento. El contraejemplo de Schmitz muestra que estar nombrado en el instrumento no implica que haya firmado el acto del Form 4. Esto es evidencia documental de que el filing registró una firma y citó un instrumento; no identifica quién transmitió el formulario, no establece revocación o validez jurídica, y no asigna un identificador universal a la autorización.
 
 El script prueba condiciones sobre una transcripción manual mínima. No extrae, descarga ni verifica de nuevo los documentos; no prueba hechos fuera de lo expresado en las fuentes, ni similitud de personas, facultad jurídica efectiva o cumplimiento de otras reglas.
 
 ```mermaid
 flowchart LR
-  I["Index: accession + seq"] --> F["Form 4 · seq1"]
+  I["Índice: accession + secuencia"] --> F["Form 4 · seq1"]
   I --> E["Exhibit 24 · seq2"]
   F -- "Remarks: Exhibit 24" --> E
   E --> G["Gordon y Schmitz nombrados"]
@@ -37,3 +37,7 @@ cmp /tmp/edgar-run-1.json /tmp/edgar-run-2.json
 python3 registro-investigacion/replicacion/29-edgar-apoderado-firma/verificar.py --check >/dev/null
 sha256sum -c registro-investigacion/replicacion/29-edgar-apoderado-firma/SHA256SUMS
 ```
+
+## Límite de conservación · 2026-12-24
+
+La política general de acceso y reutilización de filings públicos EDGAR se registró en la [discusión de #175](https://github.com/xiidigital/PartyRole-Spec/pull/175#issuecomment-7826677001). No se presume una autorización de redistribución íntegra de datos fuera del objetivo del contraste. Los bytes de los tres originales no están custodiados; las huellas registradas no permiten recuperarlos ni verificar de nuevo los pasajes sin las fuentes. El requisito de resguardo de AGENTS.md sigue pendiente (P1 abierto). En esta conciliación no se reabrió ninguna ruta externa; únicamente se reprodujeron los controles del conjunto transcrito y se recalcularon los hashes de los archivos del paquete.
