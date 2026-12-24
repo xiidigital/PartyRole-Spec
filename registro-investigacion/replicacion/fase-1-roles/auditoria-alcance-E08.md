@@ -99,3 +99,11 @@ flowchart TD
 ```
 
 Corte auditado: `0946aa643e0b20b3c6cb8292494c13fadb5527ec`. No se incorporaron PDFs, binarios ni datos privados.
+
+## Adenda de identidad y continuidad (2026-12-18)
+
+Esta adenda identifica qué trabajo ya existe para las 33 decisiones de S-0268. No edita las filas de la auditoría ni del cruce piloto, no decide el cribado ni ratifica E-08.
+
+- **Título homónimo, dos publicaciones distintas.** `W4381888725` es el [libro de Charlotte Witt, 2023](https://academic.oup.com/book/46538) (DOI `10.1093/oso/9780197574799.001.0001`), del que [#81](https://github.com/xiidigital/PartyRole-Spec/issues/81#issuecomment-7716478534) cotejó pasajes, no el volumen íntegro. `W4402326894` es la [reseña de Luca Moretti en *The Philosophical Quarterly*](https://academic.oup.com/pq/article-abstract/75/1/341/7750080) (DOI `10.1093/pq/pqae111`, en línea en 2024, volumen de 2025). La ficha del editor confirma que reseña ese libro: no es una edición del mismo, no es un duplicado bibliográfico y no hereda la lectura de #81. Este cotejo resuelve la identidad de la colisión de título, no su elegibilidad temática.
+- **KIMAS tiene seguimiento posterior, aunque no coincidencia con el piloto.** `W2148828907` (DOI `10.1109/kimas.2003.1245051`) remite a [S-0272/#145](https://github.com/xiidigital/PartyRole-Spec/issues/145) y al [cotejo dirigido de #170, ya integrado](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/registro-investigacion/replicacion/fase-1-contrastes/S-0272/cotejo-dirigido.md). El texto observado distingue especificación de rol, grupo y uso contextual; sigue sin identificarse la edición del PDF ni acreditarse permiso de conservación. No repetir el cotejo selectivo como si faltara, ni elevarlo a lectura analítica completa. Se mantiene `sin_coincidencia_exacta` en el **cruce con el piloto**.
+- **Lecturas y razones previas, sin reclasificar.** `W4405824083` remite a [#148](https://github.com/xiidigital/PartyRole-Spec/pull/148) y `W4405883415` al seguimiento [SRC-0178/#142](https://github.com/xiidigital/PartyRole-Spec/issues/142). Las razones de la propuesta siguen en sus filas; no se heredan a otros registros con título cercano ni se convierten aquí en exclusiones formales.

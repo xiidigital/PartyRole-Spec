@@ -10,6 +10,21 @@ def read_jsonl(name):
     try:
         return [json.loads(x) for x in (ROOT/name).read_text(encoding="utf-8").splitlines() if x]
     except Exception as e: fail(f"{name}: {e}")
+
+def validate_capture(rows):
+    import csv, io
+    path=ROOT.parents[3]/"registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/screening-batch-03.csv"
+    raw=path.read_bytes()
+    git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+    if git_blob != "e68a5b090d35e386323f92e6262194a6fd887164": fail("blob Git fuente distinto del fijado en #184")
+    source={r["canonical_ordinal"]:r for r in csv.DictReader(io.StringIO(raw.decode("utf-8")))}
+    for row in rows:
+        original=source.get(row["canonical_ordinal"])
+        if original is None or set(row)!=set(original): fail("ordinal o campos fuente incorrectos")
+        for key,value in row.items():
+
+            if original[key]!=value: fail(f"campo fuente {key} alterado en ordinal {row['canonical_ordinal']}")
+
 def main():
     sums={}
     for line in (ROOT/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
@@ -27,6 +42,7 @@ def main():
         fail("archivo de documento fuente incluido")
     manifest=json.loads((ROOT/"manifest.json").read_text(encoding="utf-8"))
     src=read_jsonl("source-rows.jsonl")
+    validate_capture(src)
     rows=read_jsonl("records.jsonl")
     want=list(range(91,121))
     if len(src)!=30 or len(rows)!=30: fail("se requieren 30 filas fuente y 30 anotaciones")

@@ -39,3 +39,7 @@ flowchart LR
 
 El siguiente segmento es 121–150, recortado por ordinal canónico; se debe volver a verificar su límite de archivo antes de nombrar sus fuentes. Este paquete no completa R2, no demuestra saturación ni cierra fase 1.
 
+
+## Revalidación de procedencia y custodia (24-12-2026)
+
+Se cotejan los 690 valores (23 campos × 30) con la captura congelada, sin discrepancias. Se verifica directamente el blob Git de #184 presente en el repositorio. Los hashes y trazas no reproducen el contenido de fichas externas. El ordinal 105 tiene PDF editorial y nota de atribución ya versionados fuera del paquete, en `ref/pub/DOI-10.4230_LIPIcs.SNAPL.2015.294_steimann.pdf`; el antecedente de revisión documenta SHA-256 y licencia CC BY 3.0. Las demás 24 fichas cotejadas carecen de custodia acreditada. El P1 de conservación sigue abierto; no se altera etapa 1 ni inclusión formal.
