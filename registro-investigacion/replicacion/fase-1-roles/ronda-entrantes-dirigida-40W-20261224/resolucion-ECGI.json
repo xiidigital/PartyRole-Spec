@@ -1,0 +1,91 @@
+{
+  "schema": "partyrole-directed-own-incoming-g6-result/v1",
+  "authorization": {
+    "message": "Sentinel_ad9805322b2481918184b63b62d72046",
+    "scope": "one exact ECGI DOI resolution; own cites conditional",
+    "cutoff": "2026-12-12"
+  },
+  "base_commit": "27b37ab32d269bfdc94c7babc831d74b696d0d12",
+  "seed": {
+    "pilot_id": "SRC-003",
+    "pilot_registro_logico": 564,
+    "src": "SRC-0222",
+    "wid": null,
+    "doi_edicion": "10.67929/ecgi-law-387-2018",
+    "expected_title": "Related Party Transactions: UK Model",
+    "expected_author": "Paul Davies",
+    "expected_year": 2018,
+    "expected_edition": "ECGI Law Working Paper Nº387/2018; no SSRN ni Cambridge 2019",
+    "reference": "registro-investigacion/replicacion/fase-1-roles/adenda-e05-225-siete-dictamenes-20261224/datos.json L92-114, wid vacío",
+    "incidental": null,
+    "own_receipt": false,
+    "operation": "resolve_exact_doi_one_request_then_own_cites_only_if_verified",
+    "query_status": "NO_AUTORIZADA_NO_EJECUTADA",
+    "max_resolution_requests": 1,
+    "max_first_page_requests_conditional": 1
+  },
+  "resolution": {
+    "request": "exact DOI resolution",
+    "doi_requested": "10.67929/ecgi-law-387-2018",
+    "request_count": 1,
+    "time_utc": "2026-12-24T22:22:07.536903+00:00",
+    "authentication": "none",
+    "http": 200,
+    "sanitized": {
+      "id": "https://openalex.org/W4236438084",
+      "doi": "https://doi.org/10.1017/9781108554442.013",
+      "title": "Related Party Transactions: UK Model",
+      "publication_year": 2019,
+      "type": "book-chapter",
+      "authors": [
+        "Paul L. Davies"
+      ],
+      "primary_location": {
+        "source_display_name": "Cambridge University Press eBooks",
+        "source_type": "ebook platform",
+        "source_id": "https://openalex.org/S4306462995",
+        "version": "publishedVersion",
+        "landing_page_url": "https://doi.org/10.1017/9781108554442.013"
+      },
+      "locations": [
+        {
+          "source_display_name": "Cambridge University Press eBooks",
+          "source_type": "ebook platform",
+          "source_id": "https://openalex.org/S4306462995",
+          "version": "publishedVersion",
+          "landing_page_url": "https://doi.org/10.1017/9781108554442.013"
+        },
+        {
+          "source_display_name": null,
+          "source_type": null,
+          "source_id": null,
+          "version": "submittedVersion",
+          "landing_page_url": "https://doi.org/10.67929/ecgi-law-387-2018"
+        },
+        {
+          "source_display_name": "SSRN Electronic Journal",
+          "source_type": "repository",
+          "source_id": "https://openalex.org/S4210172589",
+          "version": "submittedVersion",
+          "landing_page_url": "https://doi.org/10.2139/ssrn.3126996"
+        }
+      ]
+    },
+    "sha256_sanitized": "6ef54c664bd18ac78a430e23833fa851df39363c30304998f6113e9b79503a2f"
+  },
+  "collision_check": {
+    "historical_receipt": false,
+    "groups_40": false
+  },
+  "result": {
+    "identity": "EDITION_MISMATCH",
+    "reason": "DOI primario Cambridge 10.1017/9781108554442.013 and year 2019 (book chapter, publishedVersion); ECGI 2018 is only submittedVersion location alongside SSRN. No independent W established for exact ECGI edition.",
+    "citation_requests": 0,
+    "own_receipts": 0,
+    "declared_cites_count": null,
+    "terminal_cites_receipt": false,
+    "zero_cites": false,
+    "no_retry": true,
+    "no_alternative": true
+  }
+}
