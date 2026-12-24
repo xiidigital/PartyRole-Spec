@@ -244,6 +244,10 @@ El snapshot inicial de 18 E1/1.690 P se conserva. Tras la revisión de propuesta
 
 El archivo combinado `registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicacion-semantica-1708.csv` se verifica por conjunto exacto de 1.708 claves, ID/DOI/título, hash y asignabilidad del resumen frente al snapshot y cuatro suplementos. Los controles negativos rechazan ID/DOI sustituidos, duplicación, omisión, pérdida de E1 original y razón vacía. La revisión exacta de #254 también encontró P2 `discussion_r5031275114` en `reconstruir_respuestas.py verify`; quedó corregido para reconstruir en memoria y fallar ante CSV/manifest alterados sin escribirlos. Los negativos limpio, CSV corrupto y manifest corrupto pasan. El head revisado aún requiere una revisión exacta nueva; #254 sigue abierto y no fusionado.
 
+### Actualización R2 · 2026-12-24 · #218
+
+El cotejo de W7119512388 (R2 ordinal 394; DOI 10.1007/s10270-025-01356-4) se documentó a partir de la versión final publicada de Tilburg, con hash de la copia consultada y localizadores en §§3.1, 3.3 y 3.4. La propuesta es un comparador técnico de etapa 2; se conserva P en etapa 1 y no se infieren actos observados ni autoridad jurídica general. #220 se resolvió con esta evidencia; #219 permanece pendiente de texto, sin reintentar la ruta fallida. Detalle: [ficha de cotejo](registro-investigacion/replicacion/fase-1-roles/cotejo-texto-r2-394-weigand-20261224.md).
+
 La lectura de abstract apunta a candidatos prioritarios como W45942704 (asignación dinámica de roles multi-robot), W49619584 (coaliciones/estabilidad), W2056265290 (reorganización de estructuras organizacionales multiagente), SRC-S-1035 (vínculos organizacionales y roles sociales) y W7155966901 (protocolos/compromisos entre agentes). Todos siguen P, sin nuevas fuentes ni descargas. Fase 1 permanece abierta; queda lectura de textos decisivos y revisión del nuevo head.
 
 
