@@ -275,3 +275,8 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 ### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
 
 Se verificó el paquete de #193 sobre la base actual de `main`. El verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida su hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Se probaron mutaciones de procedencia, incluida una sustitución de OpenAlex ID en una copia temporal, que el verificador rechazó. Se corrigió la documentación que describía una falta histórica de espacio. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero. Los hallazgos de procedencia y ruta de huellas quedan corregidos en #193; falta revisión independiente exacta antes de integración.
+
+
+## Corte de selección 24 de diciembre de 2026
+
+[#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
