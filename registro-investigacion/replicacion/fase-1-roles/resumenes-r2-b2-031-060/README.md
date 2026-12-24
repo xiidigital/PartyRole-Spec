@@ -60,3 +60,8 @@ La tanda no completa R2, no ratifica E-08 y no demuestra saturación. Su siguien
 ### Validación de procedencia del lote original
 
 Desde la carpeta del paquete, `python3 verificar_procedencia.py` coteja el blob Git del CSV fuente y 9 campos de 30 filas (270 comparaciones), rechaza una identidad alterada en memoria y no consulta proveedores. El resultado se conserva en `procedencia-verificada.json`. Esta prueba verifica los registros de procedencia, no el contenido de las fuentes consultadas ni su licencia de conservación.
+
+
+### Recuperación de copias y recibos · 24 de diciembre de 2026
+
+El [registro de custodia](custodia-20261224.json) documenta 17 referencias ya cotejadas y 2 copias privadas conservadas de forma duradera, con identidad y huellas de copia. No se redistribuyen los archivos. Una respuesta HTTP 200 no equivale a copia conservada ni a permiso de publicación; un bloqueo HTTP no se reintentó. Para los PDF consultados solamente en nivel de resumen, no se descargó el texto íntegro. El P1 de conservación sigue abierto: no todas las manifestaciones exactas se pudieron recuperar con derechos comprobables. Los estados científicos y las decisiones de selección originales no cambian.

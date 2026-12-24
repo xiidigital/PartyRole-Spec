@@ -44,6 +44,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 - [PR-01 — Consolidar antecedentes](borradores/PR-01-antecedentes.md)
 - [PR-02 — Refinar protocolo](borradores/PR-02-protocolo.md)
+- [Cotejo O09 Merrell et al. (2019), #224](../registro-investigacion/replicacion/pr03-cotejo-merrell-2019-20261219.md): CEUR Vol. 2931, paper 25; fuente CC BY 4.0 archivada como SRC-0190.
 - [PR-03 — Analizar teoría de roles](borradores/PR-03-teoria-de-roles.md) · [Cotejo O12 Toyoshima (2020b), #228](../registro-investigacion/replicacion/pr03-cotejo-toyoshima-2020b-20261219.md); p. 65–66 y pendencia de manifestación, licencia y localizadores de SRC-0003.
 
 El registro maestro enlaza las discusiones vigentes.

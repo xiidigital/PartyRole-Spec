@@ -14,5 +14,6 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - [SRC-0177_miyata-dynamic-formation-social-structures-v2026-08-14.pdf](pub/pdf/SRC-0177_miyata-dynamic-formation-social-structures-v2026-08-14.pdf) · preprint, CC BY 4.0; [ficha](../02-bibliografia/SRC-0177.md).
 - [SRC-0178_friedrichs-sommer-2025-role-conception-change.pdf](pub/pdf/SRC-0178_friedrichs-sommer-2025-role-conception-change.pdf) · CC BY 4.0; atribución y huella en [SRC-0178](../02-bibliografia/SRC-0178.md)
 - [SRC-0179-PMC-4634947.1.xml](pub/SRC-0179-PMC-4634947.1.xml) · JATS de PMC, versión 4634947.1, CC BY 4.0; atribución y procedencia en [SRC-0179](../02-bibliografia/SRC-0179.md)
+- [SRC-0190_merrell-etal-2019.pdf](pub/SRC-0190_merrell-etal-2019.pdf) · CEUR Vol. 2931, paper 25; CC BY 4.0; atribución, versión y huella en [SRC-0190](../02-bibliografia/SRC-0190.md).
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`

@@ -95,9 +95,13 @@ La sintaxis correcta de OpenAlex integra title_and_abstract.search dentro de fil
 
 **Cinco candidatas R1/B1 para comparación · 2026-12-20.** La [revisión aditiva](registro-investigacion/replicacion/fase-1-roles/evaluacion-r1-b1-candidatas-20261220/README.md) documenta cuatro P históricos y una prioridad B1; W3161906559 obtuvo P de etapa 1 por el resumen editorial y conserva intacta su fila B1. La adjudicación posterior registra cuatro I para contraste conceptual y W2998269553 como comparador contextual. Sus diez pares R1/R2 y estados de origen permanecen intactos.
 
+**Procedencia R1 · Kühn et al. (2014), #231 · 2026-12-24.** El [cotejo Qucosa/Springer](registro-investigacion/replicacion/fase-1-roles/cotejo-procedencia-r1-kuhn-2014-qucosa.md) enlaza W1895539387 y DOI 10.1007/978-3-319-11245-9_8 con el postprint identificado por sus metadatos. El PDF no se pudo abrir en el cotejo de metadatos y no se reintentó; los pasajes dirigidos proceden del comentario histórico de #131 (7832400269). No se acredita identidad binaria, redistribución ni inclusión. Se mantiene la P histórica de etapa 1; no confundir con CROM 2015 (#188).
+
 **Citas entrantes R4 · 2026-12-20.** La [recuperación y cribado inicial](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r4-20261220/README.md) concluyó para las cinco candidatas: cinco HTTP 200 y 154 filas, con una coincidencia entre semillas y 20 apariciones de obras ya registradas. Se preservaron todas las aristas; el cribado aditivo por título/resumen conserva intactos los estados históricos y clasifica 110 IDs únicos en 40 P a texto completo, 47 D aún dudosas y 23 E1. Las 111 apariciones conservan procedencia. Ninguna P equivale a inclusión; los textos completos y las dudas siguen pendientes. La consulta exacta por ID registra ubicación Open Access para 26/40 P; no confirma lectura, y 14 carecen de ubicación OA registrada. No hay saturación global; la selección de fase 1 continúa abierta.
 
 **Corte histórico de #131 · #240 ad44347, previo a R5.** La [adjudicación de la cola](registro-investigacion/replicacion/fase-1-roles/adjudicacion-cohorte-15-20261220/README.md) deja 13 I en la cohorte inicial de 15, un comparador contextual fuera de inclusión directa y E-CARGO en A por versión. El piloto completo contiene 30 I únicas: siete históricas de `main` intactas y 23 altas nuevas; diez de estas últimas son comparadores R4 posteriores a la cola inicial. La cobertura E-05 tiene adjudicación fijada: Crossref-03 p2 mantiene 7/100 P históricos, 11/100 es solo sensibilidad y 300 excedentes siguen separados. Faltan selección de las obras pendientes, cotejos salientes y una ronda de citas completa; la fase 1 no se cierra.
+
+**E-CARGO, R2 ordinal 278 · #213 · 2026-12-24.** La [ficha de lectura dirigida](registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W4213032647-278.md) fija W4213032647/DOI 10.1002/9781119693123.ch4, distingue rol potencial/actual y servicio dentro del motor y mantiene la versión de lectura y la cardinalidad sin conciliar. No se deduce la ecuación 4.36 ni se atribuye autoridad organizacional. La P de etapa 1 y el estado A por versión del corte histórico de #240 no se alteran; no se añade una decisión formal al piloto. Se rectifica la referencia de la definición 4.8 a §4.1.3 según el cotejo de revisión de #213; no se abrió de nuevo la copia.
 
 ### Corte histórico PR-12 · conciliación inicial de D aditivos R4 (2026-12-22)
 
@@ -166,6 +170,8 @@ Se integró [#185](https://github.com/xiidigital/PartyRole-Spec/pull/185) en `0e
 
 La ficha de [#204](https://github.com/xiidigital/PartyRole-Spec/pull/204) conserva cotejos localizados de tres textos y lectura parcial de Bera; son propuestas de segunda etapa. Las copias exactas no están archivadas y no hay permiso versionado suficiente para redistribuirlas, por lo que su conservación queda pendiente. El cruce reproducible de [#205](https://github.com/xiidigital/PartyRole-Spec/pull/205) fija cuatro blobs: 263 y 349 DOI distintos, cero coincidentes y 612 en la unión; 101 filas sin DOI no entran en esa operación. El lanzador Node v24.24.0 se ejecutó dos veces en copia limpia y produjo la traza registrada (SHA-256 `c778284425cc87414c6d5b36d6329af55e54f37412bb71c958d59f80e63bccb3`); el control de ID y negativo de bytes alterados también constan. No es conteo de obras, corpus ni saturación.
 
+
+Revalidación de [#201](https://github.com/xiidigital/PartyRole-Spec/pull/201): [contraste de elegibilidad, asignación, facultad y acto](registro-investigacion/replicacion/fase-1-roles/contraste-elegibilidad-facultad-acto-20261218/README.md). El lanzador Node v24.24.0 ejecutó 16/16 controles en dos corridas sobre los cinco blobs exactos del head 0c5d1fbb, idénticas a las trazas publicadas (SHA-256 f54b338fee13a5017a7064efa1c6b34d3d53a24067a50d718976615833f3ef8a). Sigue siendo un caso sintético; no acredita autenticidad ni conformidad. Próximo paso: revisión exacta del seguimiento y del paquete.
 Los contrastes sintético y documental de [#201](https://github.com/xiidigital/PartyRole-Spec/pull/201) y [#202](https://github.com/xiidigital/PartyRole-Spec/pull/202) siguen separados y propuestos. El resultado 16/16 se reproduce en memoria; no se afirma ejecución de sus lanzadores en checkout ni observación de actos reales.
 
 **Conciliación de procedencia R1/R2 en #233 · actualización sobre `main` vigente.** El PR conserva 43 identidades compartidas, 46 pares R1 y 43 aristas R2 con los seguimientos por obra conciliados; no cambia etiquetas históricas, no añade citas ni prueba saturación. Tras la integración de #206 y #205, sincronizo #233 de forma aditiva en su rama y volveré a someter el head resultante a revisión exacta. El cambio sigue sin tocar `piloto.csv` ni el protocolo.
@@ -274,9 +280,28 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 
 ### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
 
-Se verificó el paquete de #193 sobre la base actual de `main`. El verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida su hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Se probaron mutaciones de procedencia, incluida una sustitución de OpenAlex ID en una copia temporal, que el verificador rechazó. Se corrigió la documentación que describía una falta histórica de espacio. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero. Los hallazgos de procedencia y ruta de huellas quedan corregidos en #193; falta revisión independiente exacta antes de integración.
+Se integró #193 en `main` mediante `bc110b94f379942b9a60f1ddb66327565cb7af46`. El verificador compara 30 filas y seis campos de procedencia con `screening-batch-02.csv`; dos ejecuciones son idénticas, pasan siete huellas y las mutaciones de posición e ID se rechazan. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero.
+
+
+## Corte de selección 24 de diciembre de 2026
+
+[#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
+
+### PR-03 · cotejo original de Merrell et al. (2019) · #224 · 2026-12-24
+
+La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó intacta como `ref/pub/SRC-0190_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`). El localizador de “Do these Structures bear Roles?” quedó corregido a p. 4. Se renumeró Merrell de SRC-0189 a SRC-0190 porque AMOD conserva SRC-0189 en #266 ya integrado. No se añade obra ni llamada, ni cambia la selección formal. La rama de #224 se sincronizó con el main vigente `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando #201 y #213; se solicita revisión del nuevo head.
+
+
+### 24 de diciembre de 2026 — Revalidación de #199
+
+[R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
 
 
 ### 24 de diciembre de 2026 — Revalidación de #194
 
 [R2 B2 31–60: 30 P históricas, 17 lecturas, 12 pendientes y una corrección histórica no reexaminada; dos E1 provisionales, cero inclusiones. P1 de conservación de versiones y permisos sigue abierto; no se redistribuyen copias ni se afirma custodia de evidencia.](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
+
+
+### 24 de diciembre de 2026 — Custodia parcial #194
+
+[Recibos de recuperación de 17 referencias previamente consultadas](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/custodia-20261224.json); se conservaron exactamente 2 copias privadas con huella comprobada. Sin búsqueda adicional, sin material redistribuido, sin cambios de selección. El P1 de conservación permanece abierto por las copias o permisos pendientes; próxima acción: revisión de la evidencia parcial.

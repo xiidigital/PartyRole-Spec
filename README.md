@@ -116,3 +116,8 @@ Un identificador se escribe con **prefijo, guion y número**. Conserva sus ceros
 - [`bloque:pr`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Apr) y [`bloque:ops`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Aops) permiten filtrar por familia. Usa también la etiqueta del bloque específico, por ejemplo [`pr-10`](https://github.com/xiidigital/PartyRole-Spec/labels/pr-10) u [`ops-01`](https://github.com/xiidigital/PartyRole-Spec/labels/ops-01).
 - `tipo:pull-request`, `tipo:documento` y `tipo:reclamo` indican la clase de elemento, no su tema. Un pull request de investigación puede llevar `tipo:pull-request`, `bloque:pr` y `pr-10` al mismo tiempo. Si un elemento contribuye a varios bloques, aplica las etiquetas justificadas; no etiquetes cada mención que solo sea una referencia.
 - En la documentación vigente se usa el formato con guion. Los enlaces históricos compatibles, los números de GitHub, los UID del calendario y los identificadores de terceros o de casos de prueba conservan su valor.
+
+
+## Corte de selección 24 de diciembre de 2026
+
+[#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
