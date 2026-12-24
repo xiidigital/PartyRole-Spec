@@ -9,9 +9,12 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - `ref/priv/pdf/SRC-0003_toyoshima-2021.pdf`
 - `ref/priv/pdf/SRC-0011_steimann-2007.pdf`
 - [SRC-0012_toyoshima-2019.pdf](pub/pdf/SRC-0012_toyoshima-2019.pdf)
+- [SRC-0176_hlaszny-ocs-foundational-ontology-description.pdf](pub/pdf/SRC-0176_hlaszny-ocs-foundational-ontology-description.pdf) · versión descriptiva v1-001, CC BY 4.0; [ficha](../02-bibliografia/SRC-0176.md).
+- `pub/owl/SRC-0176_hlaszny-ocs-ontology-v1-002.owl` · OCS OWL v1-002, CC BY 4.0; [traza](../registro-investigacion/replicacion/S-0269-lectura-dirigida/README.md).
+- [SRC-0177_miyata-dynamic-formation-social-structures-v2026-08-14.pdf](pub/pdf/SRC-0177_miyata-dynamic-formation-social-structures-v2026-08-14.pdf) · preprint, CC BY 4.0; [ficha](../02-bibliografia/SRC-0177.md).
 - [SRC-0178_friedrichs-sommer-2025-role-conception-change.pdf](pub/pdf/SRC-0178_friedrichs-sommer-2025-role-conception-change.pdf) · CC BY 4.0; atribución y huella en [SRC-0178](../02-bibliografia/SRC-0178.md)
 - [SRC-0179-PMC-4634947.1.xml](pub/SRC-0179-PMC-4634947.1.xml) · JATS de PMC, versión 4634947.1, CC BY 4.0; atribución y procedencia en [SRC-0179](../02-bibliografia/SRC-0179.md)
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
 
-- [SRC-0182_hulstijn-2026-roles-and-relationships.pdf](pub/pdf/SRC-0182_hulstijn-2026-roles-and-relationships.pdf) · PDF editorial CC BY 4.0; atribución y huella en [SRC-0182](../02-bibliografia/SRC-0182.md).
+- [SRC-0191_hulstijn-2026-roles-and-relationships.pdf](pub/pdf/SRC-0191_hulstijn-2026-roles-and-relationships.pdf) · PDF editorial CC BY 4.0; atribución y huella en [SRC-0191](../02-bibliografia/SRC-0191.md).

@@ -1,0 +1,61 @@
+{
+  "id": "openalex-05",
+  "proveedor": "OpenAlex",
+  "consulta_literal": "\"party relationship\" model",
+  "consulta_parametro": "title_and_abstract.search dentro de filter",
+  "parametros_saneados": {
+    "filter": "to_publication_date:2026-12-12,title_and_abstract.search:\"party relationship\" model",
+    "per_page": 100,
+    "cursor_enviado": "*"
+  },
+  "orden": "relevancia del proveedor",
+  "metodo_de_envio": "GET; clave en encabezado Authorization: Bearer (no registrada en URL, recibo ni log)",
+  "fecha_hora_cdmx": "2026-12-19T18:46:18-06:00",
+  "http_status": 200,
+  "total_declarado": 141,
+  "bruto": 100,
+  "pagina": 1,
+  "campos_conservados": [
+    "ordinal",
+    "id_proveedor",
+    "doi",
+    "titulo",
+    "anio",
+    "autor_inicial",
+    "clasificacion",
+    "razon"
+  ],
+  "cursor_siguiente_disponible": true,
+  "cursor_opaco": "no conservado",
+  "estado": "completa",
+  "recibo_400_previo": "openalex-05-http400.json",
+  "filas": 100,
+  "pertinente_titulo": 4,
+  "dudoso_titulo": 53,
+  "ajeno_titulo": 43,
+  "precision_pagina": 0.04,
+  "condicion_parada": "primera página completa con menos de 10 % pertinente",
+  "cribado": "revisión humana por título, página 1",
+  "error_causa_confirmada": "el cliente envió title_and_abstract.search como parámetro independiente; E-05 exige incluirlo dentro de filter",
+  "estado_intento_400": "histórico, sintaxis corregida; no se cuenta como error de servicio ni como resultado cero",
+  "paginas": [
+    {
+      "pagina": 1,
+      "fecha_hora_cdmx": "2026-12-19T18:46:18-06:00",
+      "http_status": 200,
+      "total_declarado": 141,
+      "bruto": 100,
+      "pertinente_titulo": 4,
+      "dudoso_titulo": 53,
+      "ajeno_titulo": 43,
+      "cursor_enviado": "*",
+      "cursor_siguiente_disponible": true,
+      "cursor_opaco": "no conservado",
+      "cribado": "revisión humana por título"
+    }
+  ],
+  "bruto_acumulado": 100,
+  "precision_ultima_pagina": 0.04,
+  "filtro_enviado_literal": "to_publication_date:2026-12-12,title_and_abstract.search:\"party relationship\" model",
+  "url_inicial_sin_credencial": "https://api.openalex.org/works?filter=to_publication_date%3A2026-12-12%2Ctitle_and_abstract.search%3A%22party+relationship%22+model&per_page=100&cursor=%2A"
+}
