@@ -1005,3 +1005,8 @@ Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d
 ### 2026-12-24 · Adenda E-05
 
 Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
+
+
+### 24 de diciembre de 2026 — Revalidación de #201
+
+[Contraste sintético de elegibilidad, asignación, facultad y acto](replicacion/fase-1-roles/contraste-elegibilidad-facultad-acto-20261218/README.md), asociado a #29. Ejecuté dos veces el lanzador Node v24.24.0 sobre los cinco archivos fijados en 0c5d1fbb: 16/16 aciertos, ambas trazas idénticas a las históricas (SHA-256 f54b338fee13a5017a7064efa1c6b34d3d53a24067a50d718976615833f3ef8a). No se prueba un acto real, competencia, firma ni conformidad. Se mantiene el paquete propuesto hasta su revisión.
