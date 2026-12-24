@@ -19,4 +19,4 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
 
 
-- SRC-0172/0173: [custodia privada exacta](../registro-investigacion/replicacion/fase-1-roles-contexto/custodia-privada-2026-12-24.json), no PDF público. SRC-0175: PDF reservado de rama histórica excluido del candidato, [huella y ficha histórica](../02-bibliografia/SRC-0175.md); custodia privada pendiente.
+- SRC-0172/0173: [custodia privada exacta](../registro-investigacion/replicacion/fase-1-roles-contexto/custodia-privada-2026-12-24.json), no PDF público. SRC-0175: PDF reservado de rama histórica excluido del candidato, [huella y ficha histórica](../02-bibliografia/SRC-0175.md); custodia privada durable exacta verificada, sin redistribución acreditada.

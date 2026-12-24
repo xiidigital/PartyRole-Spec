@@ -164,4 +164,4 @@ flowchart LR
 
 [SRC-0175 · Boella et al. (2007)](SRC-0175.md) y [contraste entre compromisos sociales y roles de comunicación](compromisos-sociales-agentes.md), seleccionados para PR-14 · [#135](https://github.com/xiidigital/PartyRole-Spec/issues/135). El DOI y Crossref confirman la ficha editorial; la copia completa consultada proviene del sitio de un coautor y presenta discrepancias de versión/paginación. Lectura dirigida de §2.1 y §§4–6; no se generaliza a roles organizativos ni a compromisos jurídicos.
 
-[PR-13, SRC-0172/0173/0174](roles-contexto-fase-1.md): copias 0172/0173 en custodia privada exacta; 0174 solo resumen/notas. SRC-0175 cotejo histórico de manifestación autoral sin PDF en el candidato, custodia pendiente.
+[PR-13, SRC-0172/0173/0174](roles-contexto-fase-1.md): copias 0172/0173 en custodia privada exacta; 0174 solo resumen/notas. SRC-0175 manifestación autoral exacta en custodia privada, huella y localizadores verificados; PDF reservado fuera del candidato y versión final no confirmada.
