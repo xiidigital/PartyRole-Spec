@@ -272,6 +272,10 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 
 **Cotejo de tres comparadores 23 de diciembre:** [registro y adenda reproducible](registro-investigacion/replicacion/fase-1-roles/cotejo-tres-comparadores-20261223/README.md), dos I de etapa 2 (SRC-0187 y SRC-0188); W49619584 P por ausencia de copia local conservada. Preserva las 509 filas anteriores, 511 proyectadas, 498 decisiones definitivas de 2.346. Los tres pedidos documentales cerrados conservan P. No se declara cierre.
 
+### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
+
+Se verificó el paquete de #193 sobre la base actual de `main`. El verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida su hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Se probaron mutaciones de procedencia, incluida una sustitución de OpenAlex ID en una copia temporal, que el verificador rechazó. Se corrigió la documentación que describía una falta histórica de espacio. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero. Los hallazgos de procedencia y ruta de huellas quedan corregidos en #193; falta revisión independiente exacta antes de integración.
+
 
 ## Corte de selección 24 de diciembre de 2026
 
