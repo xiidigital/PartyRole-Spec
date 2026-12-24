@@ -11,7 +11,7 @@ PLEN,FLEN=289407,62356
 PH='e6866637c930a6f289ea26d24f9c65c3b8413655254cd8d6993ca0317e596d40'
 FH='722e48fb50675d84960538e50a96602c018ae79ef028cedf8df3462117f9fdf9'
 MH='4515162bcd46267939fb35a7135380ff4d5d8d66c3426e2a6dde930705b22b3a'
-DH='688bc77ec077f14214e8c6c14b2d563e8ae5d6971c528082590b954f5c487ff7'
+DH='9fc7bce6d9072a963fae963b48a90f162e2e543bbfbd5a32d8e9eddb8176e9b6'
 AH='a50ad2e0854f5a792dc7e8b9999d822f13826a32fbf7fce8a63b835961886a3c'
 I=set("W2514588022 W2735569652 W4210927892 W4417348094 W1529883528 W1972470233 W2010855491 W2017435659".split())
 E=set("W2892520266 W4200336792 W4412959843 W4308578607".split())
@@ -31,9 +31,12 @@ def additions(data):
     ad=csvbytes([PHEAD]+data['rows'],csv.QUOTE_ALL)
     rows=[]
     for c in data['catalog']:
-        rows.append([c['src'],c['authors'],c['year'],c['title'],c['typ'],c['doi'],c['url'],'2026-12-24','Texto íntegro cotejado en copia privada; sin binario en repositorio','Incluida etapa 2',c['rq'],f"E-05 #131 · {c['wid']} · {c['edition']} · {c['loc']} · {c['limite']}"])
+        pub=c.get('public')
+        acceso='PDF editorial público exacto; CC BY 4.0' if pub else 'Texto íntegro cotejado en custodia privada; republicación no acreditada'
+        conserva=(pub['path']+' · '+pub['license']+' · SHA-256 '+pub['sha256']) if pub else c['custodia_limite']
+        rows.append([c['src'],c['authors'],c['year'],c['title'],c['typ'],c['doi'],c['url'],'2026-12-24',acceso,'Incluida etapa 2',c['rq'],f"E-05 #131 · {c['wid']} · {c['edition']} · {c['loc']} · {c['limite']} · {conserva}"])
     return ad,csvbytes(rows)
-def verify(p,f,sem,m,d,ad):
+def verify(p,f,sem,m,d,ad,pdfs):
     require(sha(p[:PLEN])==PH and sha(f[:FLEN])==FH,'prefijos históricos')
     require(sha(m)==MH and sha(d)==DH and sha(ad)==AH,'paquete fijo')
     data=json.loads(d)
@@ -70,20 +73,33 @@ def verify(p,f,sem,m,d,ad):
     norm=lambda s:s.lower().removeprefix('https://doi.org/').removeprefix('doi:')
     newdoi={norm(lookup[x][1]['doi_respuesta_primario']) for x in I|E if lookup[x][1]['doi_respuesta_primario']}
     require(not newdoi&{norm(c['doi']) for c in srcold if c['doi']} and not any(w in str(c) for w in I|E for c in srcold),'sin colisión DOI/ID')
+    pubs={c['src']:c['public'] for c in cats if 'public' in c}
+    require(set(pubs)=={'SRC-0202','SRC-0203'} and set(pdfs)==set(pubs),'PDF públicos exactos')
+    for srcid,info in pubs.items():
+        b=pdfs[srcid]
+        require(info['license']=='CC BY 4.0' and info['license_url']=='https://creativecommons.org/licenses/by/4.0/' and info['path'].startswith('ref/pub/'+srcid+'_'),'licencia/ruta pública')
+        require(b.startswith(b'%PDF-') and len(b)==info['bytes'] and sha(b)==info['sha256'],'PDF público exacto '+srcid)
     require(sum(x['estado_custodia']=='PDF_PRIVADO_VERIFICADO' for x in matrix)==30,'30 constancias de custodia; no revalida archivos privados')
-    return {'base':BASE,'filas_base':529,'filas_propuesta':541,'definitivas':528,'pendientes':1818,'categorias':dict(totals(whole)),'matriz':dict(Counter(x['estado_propuesto'] for x in matrix)),'prefijo_sha256':PH,'piloto_sha256':sha(p),'fuentes_sha256':sha(f),'piloto_blob':blob(p),'fuentes_blob':blob(f),'custodia_constancias':30}
-def negatives(p,f,s,m,d,a):
+    return {'base':BASE,'filas_base':529,'filas_propuesta':541,'definitivas':528,'pendientes':1818,'categorias':dict(totals(whole)),'matriz':dict(Counter(x['estado_propuesto'] for x in matrix)),'prefijo_sha256':PH,'piloto_sha256':sha(p),'fuentes_sha256':sha(f),'piloto_blob':blob(p),'fuentes_blob':blob(f),'custodia_constancias':30,'pdf_publicos':{k:{'sha256':v['sha256'],'bytes':v['bytes'],'path':v['path']} for k,v in pubs.items()}}
+def negatives(p,f,s,m,d,a,pdfs):
     cases=[('prefijo_piloto',b'X'+p[1:],f,s,m,d,a),('prefijo_fuentes',p,b'X'+f[1:],s,m,d,a),('fila_omitida',p[:-1],f,s,m,d,a),('SRC_adulterada',p,f[:-1],s,m,d,a),('matriz_adulterada',p,f,s,m.replace(b'P_CONSERVADA',b'I_PROPUESTA',1),d,a),('catalogo_adulterado',p,f,s,m,d.replace(b'SRC-0200',b'SRC-0199',1),a),('etapa1_adulterada',p,f,s,m,d,a.replace(b'"P"',b'"E1"',1)),('dictamen_intercambiado',p,f,s,m,d,a.replace(b'"I"',b'"E2"',1))]
     out={}
     for k,*args in cases:
-        try: verify(*args)
+        try: verify(*args,pdfs)
+        except ValueError as exc: out[k]=str(exc)
+        else: raise RuntimeError('negativo aceptado '+k)
+    for k,bad in [('PDF_publico_omitido',{'SRC-0203':pdfs['SRC-0203']}),('PDF_publico_alterado',dict(pdfs,**{'SRC-0202':b'X'+pdfs['SRC-0202'][1:]}))]:
+        try: verify(p,f,s,m,d,a,bad)
         except ValueError as exc: out[k]=str(exc)
         else: raise RuntimeError('negativo aceptado '+k)
     return out
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--repo',default='.');ap.add_argument('--self-test',action='store_true');a=ap.parse_args()
     root=Path(a.repo);folder=Path(__file__).parent
-    args=((root/PILOT).read_bytes(),(root/SOURCES).read_bytes(),(root/SEM).read_bytes(),(folder/'matriz-171.csv').read_bytes(),(folder/'datos.json').read_bytes(),(folder/'adenda-piloto.csv').read_bytes())
+    d=(folder/'datos.json').read_bytes()
+    require(sha(d)==DH,'catálogo fijo')
+    pdfs={c['src']:(root/c['public']['path']).read_bytes() for c in json.loads(d)['catalog'] if 'public' in c}
+    args=((root/PILOT).read_bytes(),(root/SOURCES).read_bytes(),(root/SEM).read_bytes(),(folder/'matriz-171.csv').read_bytes(),d,(folder/'adenda-piloto.csv').read_bytes(),pdfs)
     result=verify(*args)
     if a.self_test:result['negativos']=negatives(*args)
     print(json.dumps(result,ensure_ascii=False,sort_keys=True,indent=2))
