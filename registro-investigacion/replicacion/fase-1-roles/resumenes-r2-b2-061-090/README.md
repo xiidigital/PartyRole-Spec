@@ -59,3 +59,7 @@ flowchart LR
 ```
 
 Este bloque no completa R2, no ratifica E-05/E-06/E-08, no concluye saturación ni cierra fase 1. Próximo paso: resolver por fuente exacta las pendientes con mayor contribución potencial a parties y roles —en especial #64, #69, #77, #78, #86 y #89— antes de cualquier cambio de estado.
+
+## Revalidación de procedencia y custodia (24-12-2026)
+
+Se cotejan 660 valores idénticos (22 campos × 30) con la captura congelada; las 30 etiquetas `tranche` históricas del paquete dicen `B3-consecutivo-61-90`, frente a `B3-consecutivo-61-120` en la captura. El verificador exige exactamente esta diferencia de etiqueta de recorte; no pretende identidad literal de ese campo. Se conserva la anotación original y los estados. Se verifica directamente el blob Git de #184 presente en el repositorio. Los hashes y trazas no reproducen el contenido de fichas externas. Las 19 fuentes consultadas siguen sin copia autorizada acreditada; no se obtuvieron nuevas copias. El P1 de conservación sigue abierto; no se altera etapa 1 ni inclusión formal.

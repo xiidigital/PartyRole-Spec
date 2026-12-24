@@ -33,6 +33,23 @@ def result(src, rec):
       "protocol_or_export_changed":False,"new_api_queries":0
     }
 
+
+def validate_capture(rows):
+    import csv, io
+    path=ROOT.parents[3]/"registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r2-20261218/screening-batch-03.csv"
+    raw=path.read_bytes()
+    git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()
+    if git_blob != "e68a5b090d35e386323f92e6262194a6fd887164": fail("blob Git fuente distinto del fijado en #184")
+    source={r["canonical_ordinal"]:r for r in csv.DictReader(io.StringIO(raw.decode("utf-8")))}
+    for row in rows:
+        original=source.get(row["canonical_ordinal"])
+        if original is None or set(row)!=set(original): fail("ordinal o campos fuente incorrectos")
+        for key,value in row.items():
+            if key=="tranche":
+                if (value,original[key])!=("B3-consecutivo-61-90","B3-consecutivo-61-120"): fail("etiqueta de recorte inesperada")
+                continue
+            if original[key]!=value: fail(f"campo fuente {key} alterado en ordinal {row['canonical_ordinal']}")
+
 def main():
     listed={}
     for line in (ROOT/"SHA256SUMS").read_text(encoding="utf-8").splitlines():
@@ -49,6 +66,7 @@ def main():
         fail("hay un binario fuente")
 
     src=load_jsonl("source-rows.jsonl")
+    validate_capture(src)
     rec=load_jsonl("records.jsonl")
     if len(src)!=30 or len(rec)!=30: fail("se esperaban 30 filas fuente y 30 anotadas")
     ords=list(range(61,91))

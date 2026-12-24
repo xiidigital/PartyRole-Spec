@@ -158,11 +158,23 @@ def main():
         absent = {"resultado": "FAIL esperado", "archivo_ausente_no_recreado": True,
                   "razon": "falta archivo versionado en SHA256SUMS"}
 
+    audit_path = BASE / "auditoria-alcance-E08.md"
+    def mutate_audit_bytes(target):
+        path = target / audit_path
+        path.write_bytes(path.read_bytes() + b"\nbyte de control negativo\n")
+    audit_hash = negative_case(
+        "huella de auditoría E-08",
+        audit_path,
+        mutate_audit_bytes,
+        "SHA-256 no coincide con SHA256SUMS: " + str(audit_path),
+    )
+
     report = {"red": False, "copias_temporales_solo_textuales": True,
               "positiva": positive,
               "negativas": {"disposicion_loebe": disposition,
                             "localizador_loebe": locator,
-                            "cruce_ausente": absent}}
+                            "cruce_ausente": absent,
+                            "huella_e08_bytes_distintos": audit_hash}}
     sys.stdout.write(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
 
 if __name__ == "__main__":
