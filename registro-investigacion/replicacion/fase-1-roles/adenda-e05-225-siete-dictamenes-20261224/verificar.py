@@ -74,8 +74,8 @@ def ledger30(rows,matrix,sem,inventory,adjudicacion):
     req(Counter(r['estado_propuesto'] for r in rows)=={'I_PROPUESTA':1,'P_CONSERVADA':29} and {r['id'] for r in rows if r['estado_propuesto']=='I_PROPUESTA'}=={'SRC-003'},'una I canónica')
     req({r['id'] for r in rows if r['custodia']=='PDF_PRIVADO_VERIFICADO'}=={'SRC-003'},'una constancia privada')
     req(all(r['estado_previo']=='P' and r['motivo'] for r in rows),'P histórica/motivos')
-    oldids={r['id'] for r in matrix};oldw={r['w'] for r in matrix if r['w']};olddoi={d for r in matrix for d in (r['doi'],r['doi_primario']) if d}
-    req(not oldids&{r['id'] for r in rows} and not oldw&{r['w'] for r in rows if r['w']} and not olddoi&{r['doi'] for r in rows},'30 disjuntas de 164')
+    oldids={r['id'] for r in matrix};oldw={r['w'] for r in matrix if r['w']};olddoi={norm(d) for r in matrix for d in ((r['doi'],r['doi_primario']) if 'doi_primario' in r else (r['doi'],)) if d}
+    req(not oldids&{r['id'] for r in rows} and not oldw&{r['w'] for r in rows if r['w']} and not olddoi&{norm(r['doi']) for r in rows},'30 disjuntas de 164')
     semids={r['identidad'] for r in parse(sem)}
     def lookup(raw,key):
         rd=csv.DictReader(io.StringIO(raw.decode(),newline=''));d={}
@@ -96,8 +96,8 @@ def ledger31(rows,matrix,sem,inventory,adjudicacion):
     req(Counter(r['estado_propuesto'] for r in rows)=={'E2_PROPUESTA':1,'P_CONSERVADA':30} and {r['id'] for r in rows if r['estado_propuesto']=='E2_PROPUESTA'}=={'SRC-S-0137'},'una E2 canónica')
     req({r['id'] for r in rows if r['custodia']=='PDF_PRIVADO_VERIFICADO'}=={'SRC-S-0137'},'una constancia privada')
     req(all(r['estado_previo']=='P' and r['motivo'] for r in rows),'P histórica/motivos')
-    oldids={r['id'] for r in matrix};oldw={r['w'] for r in matrix if r['w']};olddoi={d for r in matrix for d in (r['doi'],r['doi_primario']) if d}
-    req(not oldids&{r['id'] for r in rows} and not oldw&{r['w'] for r in rows if r['w']} and not olddoi&{r['doi'] for r in rows},'31 disjuntas de 194')
+    oldids={r['id'] for r in matrix};oldw={r['w'] for r in matrix if r['w']};olddoi={norm(d) for r in matrix for d in ((r['doi'],r['doi_primario']) if 'doi_primario' in r else (r['doi'],)) if d}
+    req(not oldids&{r['id'] for r in rows} and not oldw&{r['w'] for r in rows if r['w']} and not olddoi&{norm(r['doi']) for r in rows},'31 disjuntas de 194')
     req(next(r['w'] for r in rows if r['id']=='SRC-S-0137')=='W4387084778','E2 canónica pasaje31')
     semids={r['identidad'] for r in parse(sem)}
     def lookup(raw,key):
@@ -152,6 +152,18 @@ def main():
     first=run();req(first==run(),'dos pruebas idénticas')
     import copy
     negatives=[]
+    # Mantener el DOI histórico de pasaje30 aunque no tenga columna primaria.
+    collision=copy.deepcopy(mat30);collision[0]['doi']=mat31[0]['doi']
+    try:ledger31(mat31,matrix+collision,sem,inv,adj)
+    except ValueError as error:
+        req(str(error)=='31 disjuntas de 194','negativo de colisión DOI histórica');negatives.append('doi_pasaje30')
+    else:raise ValueError('negativo DOI histórico no rechazado')
+    # La matriz164 conserva el DOI de respuesta primaria y el esperado.
+    collision=copy.deepcopy(matrix);collision[0]['doi_primario']=mat31[0]['doi']
+    try:ledger31(mat31,collision+mat30,sem,inv,adj)
+    except ValueError as error:
+        req(str(error)=='31 disjuntas de 194','negativo de colisión DOI primario');negatives.append('doi_primario_164')
+    else:raise ValueError('negativo DOI primario no rechazado')
     for k,val in [('w','W000000'),('id','W4387084778'),('estado_propuesto','P_CONSERVADA')]:
         bad=copy.deepcopy(mat31);bad[11][k]=val
         try:ledger31(bad,matrix+mat30,sem,inv,adj)
