@@ -1,8 +1,10 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-23
+Fecha de actualización: 2026-12-24
 
 ## Estado general
+
+**PR-12 · corte conciliado del #269 (candidato):** Tras integrar #268 sobre `2bf9661979b79dfdfdbb36d2205638010dd94c34`, el [#269](https://github.com/xiidigital/PartyRole-Spec/pull/269) añade cuatro I de etapa 2, W7161224003, W2952245401, W2400648181 y W2131590212 (SRC-0196–0199), con revisión independiente de las manifestaciones exactas. El candidato conserva las 525 filas de la base byte por byte y las SRC-0192–0195: 529 filas únicas (91 I, 415 E1, 7 E2, 3 D, 13 A), 516 decisiones definitivas de 2.346 identidades trazadas y 1.830 pendientes del universo. Ningún otro estado P/E2 se ratifica ni cambia. El cotejo identifica mecanismos y pasajes; no acredita una ontología universal de rol, mandato jurídico, nuevas aristas de citas ni recibos propios de bibliografías completas. No se publican PDF restringidos ni rutas privadas. La fase 1 sigue abierta: este saldo no es su porcentaje de avance; integración condicionada a la revisión exacta y preservación del corte. [Paquete y verificación](registro-investigacion/replicacion/fase-1-roles/adenda-171-olas01-05-20261224/README.md).
 
 **Fase 0 — completada; fase 1 — estado del arte.** Se verificaron en `main` los instrumentos, el piloto, el registro de fuentes y los contrastes dirigidos. Véase la [verificación final](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). No se ha cerrado el mapeo ni se ha evaluado exhaustivamente el corpus.
 

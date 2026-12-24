@@ -169,3 +169,14 @@ flowchart LR
 ### 24/12/2026 — Cotejo dirigido de doce textos (#131)
 
 La segunda revisión del lote autorizado de doce identidades exactas propone cuatro I de etapa 2 (W4410404941, W2497874741, W1911903701, W201563358, fichas SRC-0192–0195) y conserva ocho P sin filas nuevas. Se preservan las 521 filas del piloto base byte por byte; candidato 525 filas (87 I, 415 E1, 7 E2, 3 D, 13 A), 512 decisiones definitivas de 2346 identidades trazadas y 1834 pendientes. Matriz y verificación: [registro-investigacion/replicacion/fase-1-roles/cotejo-dirigido-12-textos-20261224](/registro-investigacion/replicacion/fase-1-roles/cotejo-dirigido-12-textos-20261224/README.md). No se publica PDF restringido, ni se afirma equivalencia ontológica, mandato, cierre de fase o recibos propios nuevos de citas. Revisión y fusión condicionadas al control exacto.
+
+### 24/12/2026 — Cuatro inclusiones de la campaña 171 (olas 01–05, #131)
+
+Cuatro registros de la [adenda #269](https://github.com/xiidigital/PartyRole-Spec/pull/269), cotejados en manifestaciones exactas y con localizadores, RQ y límites en las fichas. No se incorpora el PDF al repositorio ni se declara una licencia de republicación no acreditada.
+
+| ID | Referencia | Tipo | Evidencia | Pertinencia acotada |
+|---|---|---|---|---|
+| [SRC-0196](SRC-0196.md) | Severin et al. (2025), “Semantically Coherent Business Architecture Models: Integrating Capabilities, Value Streams, and Business Objects” | Actas PoEM | CEUR, §§4–5.1, PDF pp. 3–4; discrepancia editorial de fechas preservada | Clasificación contextual de objeto y relator de compromiso de valor; no equiparar roleMixin de objeto con rol de persona. |
+| [SRC-0197](SRC-0197.md) | Molina-Jiménez et al. (2018), “Implementation of Smart Contracts Using Hybrid Architectures with On- and Off-Blockchain Components” | Preprint | arXiv v1, §§II, IV-A/D | Partes, derechos y obligaciones contextuales, no teoría general de mandato. |
+| [SRC-0198](SRC-0198.md) | Osman, Sierra y Schorlemmer (2013), “Charters for Self-Evolving Communities” | Actas EUMAS | CEUR §§2.1, 3.1–3.2 | Participación por petición y aplicabilidad normativa por rol, no autoridad legal. |
+| [SRC-0199](SRC-0199.md) | Al-Yafi (2012), “A Feature-based Comparison of the Centralised versus Market-based Decision Making under Lens of Environment Uncertainty: Case of the Mobile Task Allocation Problem” | Tesis doctoral | Brunel, §§1.1, 4.7.2.1 | Atribución funcional de decisión por tipo y régimen contextual; no ontología portador–rol independiente. |
