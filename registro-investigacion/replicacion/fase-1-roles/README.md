@@ -151,7 +151,18 @@ Se añadió un cruce reproducible que corrige la inferencia de campo ID de la ve
 
 El [inventario reproducible de evidencia textual](citas-entrantes-r5-20261221/README.md#disponibilidad-de-resúmenes-y-textos-archivados--2026-12-21) coteja los 383 IDs de la matriz editorial contra resúmenes, textos y metadatos versionados: 3 E1 exactos reutilizados de R4 y 380 únicos pendientes (29 P, 8 mecanismos, 277 ambiguos, 66 propuestas E1). No se encontró resumen textual ni texto completo local identificable para esos IDs. Los 62 IDs D titulares externos a la matriz (67 apariciones) quedan listados aparte para reconciliar captura, no sumados al saldo. Este inventario offline no decide elegibilidad, no cambia selección/E-05 y no cierra la ronda.
 
+## Resúmenes JSON locales exactos · 2026-12-22
+
+La pasada sobre 213 respuestas JSON/JSONL/JSON-LD versionadas recuperó 156 campos de resumen con coincidencia exacta por ID/DOI para 80 identidades de la cola. La capa aditiva decide 54 E1 por el objeto descrito en el resumen (104 apariciones), conserva 26 P para cotejo (52 apariciones) y mantiene P a W2536062772 porque su descripción es solo de una sesión. La cola pasa a 840 P (901 apariciones) y 65 D (72), aparte de las E1, I y P/A existentes. No se promueve ninguna inclusión. [Matriz, localizadores JSON, razones individuales y huellas](resumenes-json-exactos-e05-20261222/README.md).
+
+La pasada de resúmenes encuentra mecanismo RBAC, ontologías estructurales, roles profesionales/institucionales y participación de stakeholders en un subconjunto que permanece P; esos resúmenes no prueban por sí solos transferencia formal. Los 18 resúmenes R5 no coinciden con esta cola. El cruce por identidad y título normalizado de los 20 PDF versionados solo repite fuentes ya adjudicadas y las referencias exactas del inventario SRC-0012; las cinco listas completas de #241 no están preservadas íntegramente como listas locales nuevas. No se repiten búsquedas ni destinos anteriores. La fase 1 permanece abierta.
+
 
 ## Adjudicación E-05 y rutas de cierre de R5 · 2026-12-21
 
 La capa aditiva [adjudica 60 de 66 propuestas E1 por título/metadatos y deja seis como P ante duda](citas-entrantes-r5-20261221/README.md#adjudicación-e1-de-etapa-1-y-priorización-de-mecanismos--2026-12-21); no otorga E2 ni inclusión. La [prioridad de 37 mecanismos](citas-entrantes-r5-20261221/prioridad-37-mecanismos-r5.csv) separa 18 comparadores directos del modelo y 19 contextuales/posiblemente redundantes. El cruce de los recibos muestra que R5 cubre las 15 I que antes faltaban: la cobertura de recibo de semilla pasa de 15/30 a 30/30 I, sin acreditar todavía la ronda completa de citas que E-05 exige. La recuperación de cobertura sigue en 22/22 celdas.
+
+
+### Adjudicación textual de dos tesis R6 · 2026-12-22
+
+El cotejo dirigido de W1485087672 y W1677686081 propone dos I de etapa 2 sustentadas en pasajes de texto completo: admisión basada en competencias y provisión posterior en Lekeas, que no se extiende a una regla general de asignación contextual; roles, contratos, derechos/deberes y autoridad legislativa en García Marqués. La identidad está fijada por captura y DOI cuando existe; se mantienen separados el artículo homónimo de 2014, la versión no especificada de Lekeas y los límites de licencia. El piloto pasa a 379 filas/75 I, sin cambiar las 377 anteriores. Véase [el expediente reproducible](adjudicacion-textual-dos-tesis-20261222/README.md). No se declara terminada la fase 1 ni la ronda de citas.
