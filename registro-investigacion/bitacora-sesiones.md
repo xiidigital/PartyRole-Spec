@@ -996,3 +996,12 @@ Se documentaron cuatro textos completos; tras la revisión de conservación se g
 ### 2026-12-23 · tres comparadores técnicos y corrección de DOI · #131
 
 Se cotejaron las copias editoriales conservadas de W7155966901 y W2056265290. Se confirma huella previa del capítulo Baldoni y se registra DOI impreso de Wang distinto del DOI archivado (se preservan ambos y las fechas de índice y de edición). Se verificaron nueve anclas de página. W49619584 presenta un mecanismo de coaliciones pertinente, pero no pudo conservarse copia de autor: queda P, sin atribuirle equivalencia con asignación de rol. El paquete de cotejos reconstruye dos I de etapa 2 en una adenda sobre el prefijo de 509 filas: 511 propuestas en la rama. Tres negativos rechazados, no se modifica main hasta revisión e integración. W2519125769 ya es I de etapa 2 por #264, no se volvió a incluir. No nuevas campañas ni ampliación de semillas.
+
+### 2026-12-24 · R2 B2, ordinales 1–30 · PR #193
+
+Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d0b`. Actualicé el verificador para leer la exportación fijada de #184 desde el árbol del repositorio, comprobar su hash Git y cotejar los seis campos de procedencia fila por fila. Dos ejecuciones fueron idénticas; `sha256sum -c SHA256SUMS`, 7/7, y `git diff --check` pasaron. En copias temporales, el verificador rechazó mutaciones de posición y de OpenAlex ID. El README ya describe las pruebas reales y elimina la nota de falta de espacio que quedó obsoleta. La selección se conserva: 21 P, 6 A, 3 E1; cero I formal. Se solicitó revisión del head nuevo; no se fusionó.
+
+
+### 2026-12-24 · Adenda E-05
+
+Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
