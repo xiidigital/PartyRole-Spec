@@ -1015,6 +1015,10 @@ Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 1
 
 [Contraste sintético de elegibilidad, asignación, facultad y acto](replicacion/fase-1-roles/contraste-elegibilidad-facultad-acto-20261218/README.md), asociado a #29. Ejecuté dos veces el lanzador Node v24.24.0 sobre los cinco archivos fijados en 0c5d1fbb: 16/16 aciertos, ambas trazas idénticas a las históricas (SHA-256 f54b338fee13a5017a7064efa1c6b34d3d53a24067a50d718976615833f3ef8a). No se prueba un acto real, competencia, firma ni conformidad. Se mantiene el paquete propuesto hasta su revisión.
 
+### 2026-12-24 · revalidación de #224 sobre main vigente
+
+Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando los cambios ya integrados de #201 y #213. Resolví la concurrencia de bitácora conservando las entradas de `main` y esta adenda de Merrell. SRC-0190 continúa separado de AMOD SRC-0189; la copia CEUR y su huella permanecen intactas. El verificador de adenda E-05 y 11/11 huellas pasan. Se requiere revisión exacta del head nuevo; no fusioné el PR.
+
 
 ### 24 de diciembre de 2026 — Revalidación de #199
 

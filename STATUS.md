@@ -280,12 +280,16 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 
 ### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
 
-Se verificó el paquete de #193 sobre la base actual de `main`. El verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida su hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Se probaron mutaciones de procedencia, incluida una sustitución de OpenAlex ID en una copia temporal, que el verificador rechazó. Se corrigió la documentación que describía una falta histórica de espacio. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero. Los hallazgos de procedencia y ruta de huellas quedan corregidos en #193; falta revisión independiente exacta antes de integración.
+Se integró #193 en `main` mediante `bc110b94f379942b9a60f1ddb66327565cb7af46`. El verificador compara 30 filas y seis campos de procedencia con `screening-batch-02.csv`; dos ejecuciones son idénticas, pasan siete huellas y las mutaciones de posición e ID se rechazan. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero.
 
 
 ## Corte de selección 24 de diciembre de 2026
 
 [#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
+
+### PR-03 · cotejo original de Merrell et al. (2019) · #224 · 2026-12-24
+
+La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó intacta como `ref/pub/SRC-0190_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`). El localizador de “Do these Structures bear Roles?” quedó corregido a p. 4. Se renumeró Merrell de SRC-0189 a SRC-0190 porque AMOD conserva SRC-0189 en #266 ya integrado. No se añade obra ni llamada, ni cambia la selección formal. La rama de #224 se sincronizó con el main vigente `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando #201 y #213; se solicita revisión del nuevo head.
 
 
 ### 24 de diciembre de 2026 — Revalidación de #199
