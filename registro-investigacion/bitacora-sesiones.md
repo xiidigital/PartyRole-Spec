@@ -1005,3 +1005,7 @@ Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d
 ### 2026-12-24 · Adenda E-05
 
 Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
+
+### 2026-12-24 · cotejo del original Miranda et al. · PR #223
+
+La rama se sincronizó primero con `main` `e1db4775` y luego con `0fc3e61d3933376e88742bc698f8f4e238605e10`, preservando #231. Se conserva el cotejo dirigido de CEUR-WS Vol. 1862, paper-01, sus localizadores y límites. No se añadió el PDF: la licencia CC BY 4.0 solo quedó observada en un espejo del volumen, no en la fuente primaria, y la copia consultada no está en los archivos versionados. No cambia la selección ni se toma como decisión de inclusión. Pendiente: validar la conservación y revisar el head sincronizado.
