@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta futura de consulta exacta OpenAlex, si autorizada",
+  "type": "object",
+  "required": ["lote", "fila_inventario", "clave_consulta", "inicio_cdmx", "http", "id_solicitado", "id_respuesta", "doi_esperado", "doi_respuesta", "titulo_respuesta", "resumen_presente", "sha256_json", "archivo_json"],
+  "properties": {
+    "lote": {"type":"string"},
+    "fila_inventario": {"type":"string"},
+    "clave_consulta": {"type":"string"},
+    "inicio_cdmx": {"type":"string"},
+    "fin_cdmx": {"type":"string"},
+    "http": {"type":"integer"},
+    "id_solicitado": {"type":"string"},
+    "id_respuesta": {"type":"string"},
+    "doi_esperado": {"type":"string"},
+    "doi_respuesta": {"type":"string"},
+    "dois_locations_respuesta": {"type":"array","items":{"type":"string"}},
+    "doi_match_kind": {"enum":["PRIMARY_EXACT","LOCATION_ONLY","PRIMARY_MISMATCH","DOI_ABSENT","ID_ONLY","MULTIPLE_WORKS",""]},
+    "dois_solicitados_convergentes": {"type":"array","items":{"type":"string"}},
+    "ids_solicitados_convergentes": {"type":"array","items":{"type":"string"}},
+    "resumen_asignable_a_edicion": {"enum":["si","no",""]},
+    "titulo_respuesta": {"type":"string"},
+    "publication_date": {"type":["string","null"]},
+    "type": {"type":["string","null"]},
+    "resumen_presente": {"type":"boolean"},
+    "sha256_resumen_utf8": {"type":["string","null"],"pattern":"^([0-9a-f]{64})?$"},
+    "sha256_json": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "archivo_json": {"type":"string"},
+    "error": {"type":["string","null"]}
+  },
+  "additionalProperties": false
+}
