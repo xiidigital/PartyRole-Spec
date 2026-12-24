@@ -1023,3 +1023,8 @@ Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd231
 ### 24 de diciembre de 2026 — Revalidación de #199
 
 [R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
+
+
+### 2026-12-24 · PR-03 · Revalidación y custodia privada de Miranda (#223)
+
+[#223](https://github.com/xiidigital/PartyRole-Spec/pull/223) · [ficha](replicacion/pr03-cotejo-miranda-2016-20261219.md). Recuperación autorizada de la copia oficial exacta del Vol. 1862, paper-01: HTTP 200, 659088 bytes, 12:22:10 CDMX, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`. Una segunda lectura local confirma la huella, 12 páginas, título y cuatro autores. Se corrigieron §§3.1 (impresas 14–15, físico 4–5) y 4.3 (impresas 18–19, físico 8–9); §2 impresa 12–13, física 2–3. Se conserva de forma privada bajo la política CEUR de uso académico de volúmenes antiguos; no se presume CC BY 4.0 ni redistribución. No se publica el PDF ni se reintenta el HTML del volumen. Se conserva el alcance conceptual y no cambia #207 ni la selección.

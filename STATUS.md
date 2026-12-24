@@ -295,3 +295,8 @@ La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó int
 ### 24 de diciembre de 2026 — Revalidación de #199
 
 [R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
+
+
+### PR-03 · cotejo del original Miranda et al. (2016) · #223 · 2026-12-24
+
+[Ficha de Miranda, CEUR Vol. 1862, paper-01](registro-investigacion/replicacion/pr03-cotejo-miranda-2016-20261219.md). La lectura dirigida de la manifestación exacta recuperada (12 páginas, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`) tiene custodia privada académica permitida por la política histórica CEUR. Se verificaron y rectificaron los localizadores de §§3.1 y 4.3. No se publica PDF, no se acredita CC BY 4.0 ni redistribución; se preservan límites conceptuales. No cambia selección ni denominador de #207.
