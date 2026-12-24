@@ -90,7 +90,12 @@ def build(base_bytes):
         doi=next(iter(dois))
         if k in index: assert doi==norm(index[k][1]['doi_respuesta_primario'])
         a=matching[0]; f=R/'citas-entrantes-43'/f"{a['seed_id']}-p{a['page']}.json"; raw=json.loads(f.read_bytes())
-        assert raw['seed_id']==a['seed_id'] and raw['sanitized_page_sha256']==a['sanitized_page_sha256']
+        # Igual que validate_page en verificar_entrantes_43.py: recalcular sobre contenido.
+        assert raw['seed_id']==a['seed_id'] and raw['page']==int(a['page'])
+        assert raw['http_status']==200 and raw['filter']==f"cites:{a['seed_id']},to_publication_date:2026-12-12"
+        assert raw['per_page']==100 and raw['returned_rows']==len(raw['results'])
+        canonical=json.dumps({'meta':{'count':raw['declared_total']},'results':raw['results']},ensure_ascii=False,sort_keys=True,separators=(',',':')).encode()
+        assert sha(canonical)==raw['sanitized_page_sha256']==a['sanitized_page_sha256'], f'huella R6 no coincide: {f.name}'
         # El ordinal de arista está definido por el registro primario.
         target=raw['results'][int(a['ordinal'])-1]; assert target['citing_openalex_id']==k and norm(target.get('doi') or '')==doi
         incident.append(dict(id=k,doi=doi,semilla=a['seed_id'],pagina=a['page'],ordinal=a['ordinal'],archivo=f.name,sha256_pagina=a['sanitized_page_sha256'],recibo_propio='no',naturaleza='aparición como citante, no semilla'))
