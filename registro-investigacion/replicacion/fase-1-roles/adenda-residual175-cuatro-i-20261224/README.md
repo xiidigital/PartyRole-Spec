@@ -1,0 +1,48 @@
+# E-05 · cuatro I candidatas
+
+**PR-12 · cuatro I de texto completo (candidato):** desde main 27b37ab32d26, tras integrar #274, se proponen cuatro I etapa2 (SRC-0223, SRC-0224, SRC-0225, SRC-0226); 568 filas (118 I, 421 E1, 13 E2, 3 D, 13 A), 555 decisiones definitivas de 2346 identidades trazadas, 1791 pendientes. Preserva prefijos históricos de piloto y fuentes, cuatro nuevas fuentes CC BY con custodia privada; 4 copias CC BY aprobadas para candidato, no agrega citas nuevas. W7134024130 se acota a preservación semántica de colectivo/relación. No cierre de fase, no ratificación E-06/E-08; sujeto a revisión e integración serial.
+
+Base: 27b37ab32d269bfdc94c7babc831d74b696d0d12. Consultar manifiesto.json para evidencia localizada, identidad/edición, licencia y límites. Desde raíz:
+
+    python registro-investigacion/replicacion/fase-1-roles/adenda-residual175-cuatro-i-20261224/verificar.py --self-test
+    python registro-investigacion/replicacion/fase-1-roles/adenda-residual175-cuatro-i-20261224/verificar.py
+
+## SRC-0223 · W4397028772
+
+[Ficha individual](../../../../02-bibliografia/SRC-0223.md) · Li, Z. (2024). A Design Trajectory Map of Human-AI Collaborative Reinforcement Learning Systems: Survey and Taxonomy. arXiv:2405.10214v1, 16 mayo 2024. doi:10.48550/arxiv.2405.10214..
+
+Taxonomía integrada y mapa de diseño propios de colaboración humano–IA: ejes de tipo/composición de las partes, niveles de colaboración, función principal o auxiliar y capacidades separadas del método de interacción. Aporta contraste no normativo de distinciones conceptuales, no solo cita marcos antecedentes.
+
+Límites: Taxonómica, no axiomática; no identidad persistente, cardinalidad formal de asignación, vigencia, facultad, mandato, responsabilidad jurídica o autoridad. Niveles de Schmidt y constelaciones/capacidades de Dafoe son antecedentes, no invenciones del autor. No afirmar eficacia empírica ni extraer métodos de entrenamiento, tácticas o implementación.
+
+Localizadores: p.2 introducción: ampliación del mapa anterior; p.5 §3.3, tabla 1; p.6 figura 2: taxonomía de cinco ejes; p.7 §5: nivel macro y constelaciones micro; p.8 §5.1 y figura 3: papel principal/auxiliar; p.11 §6: capacidades y composición; p.17 §9, figura 5: mapa propio y dimensiones. [Fuente exacta](https://arxiv.org/abs/2405.10214). Copia candidata pública: ref/pub/SRC-0223_a_design_trajectory_map_of_human_ai_collaborative_reinforcement_learni.pdf. SHA256 45c31b0707b7df969b2eb31c1f296b8275a4a970baa7d87919031ef3f9741414; 959304 bytes. Li, Z. (2024). A Design Trajectory Map of Human-AI Collaborative Reinforcement Learning Systems: Survey and Taxonomy. arXiv:2405.10214v1, 16 mayo 2024. doi:10.48550/arxiv.2405.10214. · fuente original https://arxiv.org/abs/2405.10214v1 · Zhaoxing Li, arXiv v1 2024, autor; CC BY 4.0 según ficha exacta v1, no impresa en PDF · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · PDF íntegro sin modificaciones. Ficha arXiv primaria del v1 cotejada por obtención enlaza CC BY4.0; licencia no impresa en PDF, no atribuir verificación independiente de página.
+
+## SRC-0224 · W7111828212
+
+[Ficha individual](../../../../02-bibliografia/SRC-0224.md) · Gießmann, N. (2026). Enterprise Architecture Traces on the Web: An Ontology-driven Integrative Review. PoEM 2025 Companion Proceedings (3–5 diciembre 2025), CEUR Workshop Proceedings 4171, paper 7, publicación 20 febrero 2026. Sin DOI registrado..
+
+Alineamiento ontológico propio de dominios EA y datos: distingue dos interpretaciones de cargo (relator social contractual frente a acción/actividad temporal) y opta por la segunda para un mapeo limitado, manteniendo posibilidad de la primera. Distingue persona/agente, disposición/capacidad y organización institucional persistente frente a situación de contexto; la tabla 4 materializa la interpretación y el puente propio.
+
+Límites: La selección depende de compatibilidad del modelo de origen: no equivalencia universal cargo=acción, organización=contexto, ni asignación formal party–role permanente/mandato/vigencia. ArchiMate 3.2 se usa como visualización, ontología de competencias adoptada de literatura [22], no novedad propia; no atribuir ArchiMEO no comprobado. No datos personales, perfiles ni técnicas de inferencia.
+
+Localizadores: p.5 §2.3.2 y fig.2: visualización, no fundamento I; p.8 §3 y fig.3: trazas como relación interpretativa y mapeo; p.9 §4 entre figs.4 y 5: dos interpretaciones de cargo y organización/contexto; p.9 fig.5: alineamiento UFO personalizado; p.10 tabla 4 y discusión: mapeo propio; fig.6 ilustrativa. [Fuente exacta](https://ceur-ws.org/Vol-4171/paper_7.pdf). Copia candidata pública: ref/pub/SRC-0224_enterprise_architecture_traces_on_the_web_an_ontology_driven_integrati.pdf. SHA256 eb4ef2e7d66f401b0fe96567b52c2c3105772b1a6d0335673b6fc9aa051cf898; 2129048 bytes. Gießmann, N. (2026). Enterprise Architecture Traces on the Web: An Ontology-driven Integrative Review. PoEM 2025 Companion Proceedings (3–5 diciembre 2025), CEUR Workshop Proceedings 4171, paper 7, publicación 20 febrero 2026. Sin DOI registrado. · fuente original https://ceur-ws.org/Vol-4171/paper_7.pdf · © 2025 Nico Gießmann, autor · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · PDF íntegro sin modificaciones. Portada © autores 2025 CC BY4.0 explícita, confirmada independientemente en PDF.
+
+## SRC-0225 · W7134024130
+
+[Ficha individual](../../../../02-bibliografia/SRC-0225.md) · Coutinho, M. L., Almeida, J. P. A., & Guizzardi, G. (2025). LLM-Based Modeling Assistance for Textual Ontology-Driven Conceptual Modeling. CEUR Workshop Proceedings 4099, ER25_PAD_Coutinho (5 pp. PDF). Sin DOI registrado..
+
+Prueba de concepto en modelado textual asistido que integra reglas/guías semánticas UFO y Tonto y demuestra preservación/corrección de la distinción colectivo frente a clase genérica y relación de subcolección frente a agregación genérica. Aporte propio es implementación de preservación semántica de colectivo/relación, útil como comparador restringido de estructura conceptual.
+
+Límites: No nueva teoría ni formalismo de roles, relator, mediación o participación: derivan de UFO/Tonto. No se demuestra rol dinámico, ocurrencia de asignación, identidad persistente, relator normativo ni evaluación empírica robusta; evaluación rigurosa futura declarada. No inferir precisión de LLM ni ampliar más allá de preservación semántica colectivo/relación. Si criterio futuro exigiera específicamente vínculo party-role, conservar P en ese alcance, sin E1.
+
+Localizadores: §2 p.2 (índice1, L73–80): constructos UFO/Tonto preexistentes; §2 pp.2–3 (L99–115): integración asistente, propia; §3 p.4 (índice3, L125–137), figura 2: prueba de concepto colectivo/subcolección; §4 p.4 (L145–156): evaluación rigurosa futura. [Fuente exacta](https://ceur-ws.org/Vol-4099/ER25_PAD_Coutinho.pdf). Copia candidata pública: ref/pub/SRC-0225_llm_based_modeling_assistance_for_textual_ontology_driven_conceptual_m.pdf. SHA256 3d0b733aca0589fc0c3d935632450fee5867630a3a3eac5dc94e184e8c2ace2f; 538233 bytes. Coutinho, M. L., Almeida, J. P. A., & Guizzardi, G. (2025). LLM-Based Modeling Assistance for Textual Ontology-Driven Conceptual Modeling. CEUR Workshop Proceedings 4099, ER25_PAD_Coutinho (5 pp. PDF). Sin DOI registrado. · fuente original https://ceur-ws.org/Vol-4099/ER25_PAD_Coutinho.pdf · © 2025 Matheus L. Coutinho, João Paulo A. Almeida y Giancarlo Guizzardi, autores · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · PDF íntegro sin modificaciones. Primera página copyright autores 2025 y CC BY4.0 explícita, confirmada en PDF.
+
+## SRC-0226 · W7160988562
+
+[Ficha individual](../../../../02-bibliografia/SRC-0226.md) · Yue, L., Ko, C.-Y., Chen, P.-Y., Di, S., & Pan, S. (2026). Building MCP-native hierarchical AI scientist ecosystems: a perspective on scaling multi-agent scientific discovery. Frontiers in Artificial Intelligence, 9, 1820375. doi:10.3389/frai.2026.1820375..
+
+Propuesta arquitectónica propia separa papel lógico de agente ejecutor; admite desempeñante singular, comité o unidad coordinadora recursiva, y caracteriza el papel por relación de información y responsabilidad, no por número de agentes. Diferencia jerarquía de flujos de subordinación de autonomía decisoria. Comparador conceptual explícito de separación rol-portador singular/colectivo.
+
+Límites: Artículo Perspective, no implementación validada, prueba de identidad persistente, facultad jurídica, permiso, mandato, responsabilidad normativa ni subordinación de autoridad. No operacionalizar diseño científico, herramientas, procedimientos ni usos sensibles.
+
+Localizadores: portada p.1 (índice0, L0–43): DOI/autores/edición, CC BY L24–37; §4.3 p.5 (índice4, L351–368): rol lógico/titular y relación informativa; §4.3 p.5 (índice4, L386–390): jerarquía de flujo distinta de autonomía decisoria. [Fuente exacta](https://doi.org/10.3389/frai.2026.1820375). Copia candidata pública: ref/pub/SRC-0226_building_mcp_native_hierarchical_ai_scientist_ecosystems_a_perspective.pdf. SHA256 991e500a8f2ad1be49265427e2233f7e0d83a5eb44f110b64f36195352fee6fa; 862238 bytes. Yue, L., Ko, C.-Y., Chen, P.-Y., Di, S., & Pan, S. (2026). Building MCP-native hierarchical AI scientist ecosystems: a perspective on scaling multi-agent scientific discovery. Frontiers in Artificial Intelligence, 9, 1820375. doi:10.3389/frai.2026.1820375. · fuente original https://doi.org/10.3389/frai.2026.1820375 · © 2026 Ling Yue, Ching-Yun Ko, Pin-Yu Chen, Shimin Di y Shaowu Pan, autores · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · PDF íntegro sin modificaciones. Portada VOR CC BY explícita, corroborada en revisión del PDF.
