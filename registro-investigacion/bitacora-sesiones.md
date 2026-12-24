@@ -559,7 +559,7 @@ Esta adenda y las filas propuestas atenderían el P1 de seguimiento al integrars
 
 ### Conciliación de seguimiento · 2026-12-24
 
-Se trasladan únicamente las filas y la adenda de S-0274 sobre main `bc110b94f379942b9a60f1ddb66327565cb7af46`, preservando las demás entradas. La ficha distingue la designación del Board de las dos instrucciones a Village Clerk y Superintendent. Ninguna constancia de cumplimiento fue acreditada; no se atribuye ejecución ni vigencia. Se atiende el P1 de seguimiento sin resolver la conservación.
+Se trasladan únicamente las filas y la adenda de S-0274 sobre main `e1db477537ad3f2fad8767436863b6cde3baf37e`, preservando las demás entradas. La ficha distingue la designación del Board de las dos instrucciones a Village Clerk y Superintendent. Ninguna constancia de cumplimiento fue acreditada; no se atribuye ejecución ni vigencia. Se atiende el P1 de seguimiento sin resolver la conservación.
 
 ## 2026-12-16 · S-0275 · compromisos en Comma
 
@@ -1008,3 +1008,8 @@ Se cotejaron las copias editoriales conservadas de W7155966901 y W2056265290. Se
 ### 2026-12-24 · R2 B2, ordinales 1–30 · PR #193
 
 Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d0b`. Actualicé el verificador para leer la exportación fijada de #184 desde el árbol del repositorio, comprobar su hash Git y cotejar los seis campos de procedencia fila por fila. Dos ejecuciones fueron idénticas; `sha256sum -c SHA256SUMS`, 7/7, y `git diff --check` pasaron. En copias temporales, el verificador rechazó mutaciones de posición y de OpenAlex ID. El README ya describe las pruebas reales y elimina la nota de falta de espacio que quedó obsoleta. La selección se conserva: 21 P, 6 A, 3 E1; cero I formal. Se solicitó revisión del head nuevo; no se fusionó.
+
+
+### 2026-12-24 · Adenda E-05
+
+Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
