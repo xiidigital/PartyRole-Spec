@@ -148,3 +148,9 @@ flowchart LR
 - [SRC-0184 · Dynamic role binding with Agent-centric Contract Net Protocol in agent organizations](SRC-0184.md) · [#257](https://github.com/xiidigital/PartyRole-Spec/issues/257) · I de etapa 2 en rama de revisión; copia local verificada.
 - [SRC-0185 · What Does ODRL Mean? A Cross-Level Ontological Grounding of Permissions, Prohibitions, and Duties in UFO-L](SRC-0185.md) · [#259](https://github.com/xiidigital/PartyRole-Spec/issues/259) · I de etapa 2 en rama de revisión; copia local verificada.
 - [SRC-0186 · Contract automata: An operational view of contracts between interactive parties](SRC-0186.md) · [#260](https://github.com/xiidigital/PartyRole-Spec/issues/260) · I de etapa 2 en rama de revisión; copia local verificada.
+
+
+## Cotejos textuales de dos comparadores E-05 · 2026-12-23
+
+- [SRC-0187 · Interaction Protocols: From AUML to Social Commitments, from Artifacts to BSPL](SRC-0187.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
+- [SRC-0188 · Dynamic Reorganization Mechanisms in Multi-Agent Organizational Structure with Hierarchical Graph Transformation](SRC-0188.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
