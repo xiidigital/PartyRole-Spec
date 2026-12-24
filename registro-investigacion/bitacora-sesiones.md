@@ -1028,3 +1028,8 @@ Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd231
 ### 2026-12-24 · PR-03 · Revalidación y custodia privada de Miranda (#223)
 
 [#223](https://github.com/xiidigital/PartyRole-Spec/pull/223) · [ficha](replicacion/pr03-cotejo-miranda-2016-20261219.md). Recuperación autorizada de la copia oficial exacta del Vol. 1862, paper-01: HTTP 200, 659088 bytes, 12:22:10 CDMX, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`. Una segunda lectura local confirma la huella, 12 páginas, título y cuatro autores. Se corrigieron §§3.1 (impresas 14–15, físico 4–5) y 4.3 (impresas 18–19, físico 8–9); §2 impresa 12–13, física 2–3. Se conserva de forma privada bajo la política CEUR de uso académico de volúmenes antiguos; no se presume CC BY 4.0 ni redistribución. No se publica el PDF ni se reintenta el HTML del volumen. Se conserva el alcance conceptual y no cambia #207 ni la selección.
+
+
+### 24 dic. 2026 · PR #197 · recuperación de custodia
+
+[Paquete](replicacion/fase-1-roles/resumenes-r2-b4-121-150/README.md). R2 B4 ordinales 121–150: 30 P históricas, 23 resúmenes/textos cotejados y siete pendientes; no se fusionan 150/178, sin inclusión decidida. Fuente #184, blob fijado, 270 comparaciones de nueve campos, negativo ID rechazado; ambas trazas reproducidas byte a byte. Se recuperaron en custodia privada autorizada las dos copias exactas de los ordinales 142 y 143 (AAAI/CEUR), verificadas portada, edición, 8 pp. cada una, localizadores, bytes y SHA-256; no se redistribuyen. Manifestación histórica no igualada byte a byte. Dos recuperaciones dirigidas, cero búsquedas nuevas; no cambia E-05 ni piloto. Revisión exacta del paquete y verificador privado.

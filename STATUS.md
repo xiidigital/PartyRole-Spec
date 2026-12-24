@@ -300,3 +300,8 @@ La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó int
 ### PR-03 · cotejo del original Miranda et al. (2016) · #223 · 2026-12-24
 
 [Ficha de Miranda, CEUR Vol. 1862, paper-01](registro-investigacion/replicacion/pr03-cotejo-miranda-2016-20261219.md). La lectura dirigida de la manifestación exacta recuperada (12 páginas, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`) tiene custodia privada académica permitida por la política histórica CEUR. Se verificaron y rectificaron los localizadores de §§3.1 y 4.3. No se publica PDF, no se acredita CC BY 4.0 ni redistribución; se preservan límites conceptuales. No cambia selección ni denominador de #207.
+
+
+### 24 dic. 2026 · PR #197 · recuperación de custodia
+
+[Paquete](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b4-121-150/README.md). R2 B4 ordinales 121–150: 30 P históricas, 23 resúmenes/textos cotejados y siete pendientes; no se fusionan 150/178, sin inclusión decidida. Fuente #184, blob fijado, 270 comparaciones de nueve campos, negativo ID rechazado; ambas trazas reproducidas byte a byte. Se recuperaron en custodia privada autorizada las dos copias exactas de los ordinales 142 y 143 (AAAI/CEUR), verificadas portada, edición, 8 pp. cada una, localizadores, bytes y SHA-256; no se redistribuyen. Manifestación histórica no igualada byte a byte. Dos recuperaciones dirigidas, cero búsquedas nuevas; no cambia E-05 ni piloto. Revisión exacta del paquete y verificador privado.
