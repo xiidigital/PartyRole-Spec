@@ -1,0 +1,50 @@
+{
+  "id": "openalex-03",
+  "proveedor": "OpenAlex",
+  "consulta_literal": "\"agent\" \"organizational ontology\"",
+  "consulta_parametro": "title_and_abstract.search dentro de filter",
+  "parametros_saneados": {
+    "per_page": 100,
+    "cursor_inicial": "*",
+    "filter": "to_publication_date:2026-12-12,title_and_abstract.search:\"agent\" \"organizational ontology\""
+  },
+  "metodo_de_envio": "GET; autenticación en Authorization: Bearer; clave nunca en URL ni archivo",
+  "fecha_hora_cdmx_inicio": "2026-12-19T18:52:24-06:00",
+  "campos_conservados": [
+    "ordinal",
+    "id_proveedor",
+    "doi",
+    "titulo",
+    "anio",
+    "autor_inicial",
+    "clasificacion",
+    "razon"
+  ],
+  "paginas": [
+    {
+      "pagina": 1,
+      "fecha_hora_cdmx": "2026-12-19T18:52:24-06:00",
+      "http_status": 200,
+      "total_declarado": 18,
+      "bruto": 18,
+      "cursor_enviado": "*",
+      "cursor_siguiente_disponible": false,
+      "cribado": "revisión humana por título",
+      "pertinente_titulo": 8,
+      "dudoso_titulo": 9,
+      "ajeno_titulo": 1,
+      "precision": 0.4444444444444444
+    }
+  ],
+  "estado": "completa",
+  "total_declarado": 18,
+  "bruto_acumulado": 18,
+  "cursor_siguiente_disponible": false,
+  "condicion_parada": "agotamiento real del cursor antes de página completa de 100",
+  "precision_ultima_pagina": 0.4444444444444444,
+  "error_causa_confirmada": "el cliente envió title_and_abstract.search como parámetro independiente; E-05 exige incluirlo dentro de filter",
+  "estado_intento_400": "histórico, sintaxis corregida; no se cuenta como error de servicio ni como resultado cero",
+  "filas": 18,
+  "filtro_enviado_literal": "to_publication_date:2026-12-12,title_and_abstract.search:\"agent\" \"organizational ontology\"",
+  "url_inicial_sin_credencial": "https://api.openalex.org/works?filter=to_publication_date%3A2026-12-12%2Ctitle_and_abstract.search%3A%22agent%22+%22organizational+ontology%22&per_page=100&cursor=%2A"
+}

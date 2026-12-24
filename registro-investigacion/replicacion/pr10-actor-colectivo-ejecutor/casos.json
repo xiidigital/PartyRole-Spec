@@ -1,0 +1,86 @@
+{
+  "title": "Fixture sintético: asignación a organización e integrante ejecutor",
+  "synthetic": true,
+  "interval_semantics": "start inclusive, end exclusive",
+  "assignments": [
+    {
+      "id": "ASG-ORG-01",
+      "assignee_party": "ORG-DELTA",
+      "role_type": "ROLE-REVIEWER",
+      "context": "PROJECT-ALPHA",
+      "valid_from": "2026-01-01",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "memberships": [
+    {
+      "id": "MEM-01",
+      "member_party": "PERSON-ANA",
+      "organization": "ORG-DELTA",
+      "valid_from": "2025-01-01",
+      "valid_to": "2027-01-01"
+    }
+  ],
+  "authority_instruments": [],
+  "events": [
+    {
+      "id": "EVT-UNLINKED",
+      "action": "approve",
+      "context": "PROJECT-ALPHA",
+      "occurred_at": "2026-06-10",
+      "assignment_ref": null,
+      "executed_by": null
+    },
+    {
+      "id": "EVT-MEMBER-ONLY",
+      "action": "approve",
+      "context": "PROJECT-ALPHA",
+      "occurred_at": "2026-06-10",
+      "assignment_ref": null,
+      "executed_by": null,
+      "note": "Existe membresía; no hay referencia de ejecutor ni instrumento."
+    },
+    {
+      "id": "EVT-EXPLICIT",
+      "action": "approve",
+      "context": "PROJECT-ALPHA",
+      "occurred_at": "2026-06-10",
+      "assignment_ref": "ASG-ORG-01",
+      "executed_by": "PERSON-ANA"
+    },
+    {
+      "id": "EVT-CONTEXT-NEGATIVE",
+      "action": "approve",
+      "context": "PROJECT-BETA",
+      "occurred_at": "2026-06-10",
+      "assignment_ref": "ASG-ORG-01",
+      "executed_by": "PERSON-ANA"
+    }
+  ],
+  "checks": [
+    {
+      "id": "C1-org-assignment-not-member-identity",
+      "event_id": "EVT-UNLINKED",
+      "expected_executor_for_assignment": null,
+      "expected_authority": "not_inferred"
+    },
+    {
+      "id": "C2-membership-not-authority",
+      "event_id": "EVT-MEMBER-ONLY",
+      "expected_executor_for_assignment": null,
+      "expected_authority": "not_inferred"
+    },
+    {
+      "id": "C3-explicit-event-link-identifies-executor",
+      "event_id": "EVT-EXPLICIT",
+      "expected_executor_for_assignment": "PERSON-ANA",
+      "expected_authority": "not_inferred"
+    },
+    {
+      "id": "N1-context-mismatch-rejects-assignment-link",
+      "event_id": "EVT-CONTEXT-NEGATIVE",
+      "expected_executor_for_assignment": null,
+      "expected_authority": "not_inferred"
+    }
+  ]
+}
