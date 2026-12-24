@@ -157,3 +157,8 @@ El texto editorial exacto de Grossi, Royakkers y Dignum (2007), DOI 10.1007/s105
 ### PR-12 · cribado R2 B2, ordinales 1–30 · #193 · 2026-12-24
 
 Paquete sincronizado con `main` y verificador corregido para contrastar seis campos contra la exportación fuente fijada por blob Git. Dos corridas idénticas y 7/7 huellas; controles negativos rechazan sustituciones. Se preservan 21 P, 6 A, 3 E1 provisionales y cero inclusiones. [PR #193](https://github.com/xiidigital/PartyRole-Spec/pull/193) espera revisión exacta del nuevo head antes de integrarse.
+
+
+### 24 dic. 2026 · PR #197 · recuperación de custodia
+
+[Paquete](../registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b4-121-150/README.md). R2 B4 ordinales 121–150: 30 P históricas, 23 resúmenes/textos cotejados y siete pendientes; no se fusionan 150/178, sin inclusión decidida. Fuente #184, blob fijado, 270 comparaciones de nueve campos, negativo ID rechazado; ambas trazas reproducidas byte a byte. Se recuperaron en custodia privada autorizada las dos copias exactas de los ordinales 142 y 143 (AAAI/CEUR), verificadas portada, edición, 8 pp. cada una, localizadores, bytes y SHA-256; no se redistribuyen. Manifestación histórica no igualada byte a byte. Dos recuperaciones dirigidas, cero búsquedas nuevas; no cambia E-05 ni piloto. Revisión exacta del paquete y verificador privado.
