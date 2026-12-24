@@ -204,3 +204,7 @@ Tras #272 integrado en `ab3714c879910771be4d94ebf095bf575b6555ca`, se concilian 
 Responsable: César Benjamín. 225 cotejos dirigidos; cinco I, dos E2 y 218 P conservadas. Los 61 pasajes son subconjunto de los 205 históricos, sin doble conteo. Base #273: 557 filas, 544 definitivas. Resultado: 564 filas, 551 definitivas de 2346, 114 I, 421 E1, 13 E2, 3 D, 13 A y 1795 pendientes. Fase 1 abierta. Sin nuevas consultas ni recibos de citas.
 
 [Expediente y fichas](adenda-e05-225-siete-dictamenes-20261224/README.md). Próxima acción: continuar cotejos exactos pendientes; acceso, versión, permiso o mecanismo insuficientes conservan P.
+
+### 2026-12-24 · Cuatro I candidatas residual175
+
+**PR-12 · cuatro I de texto completo (candidato):** desde main 27b37ab32d26, tras integrar #274, se proponen cuatro I etapa2 (SRC-0223, SRC-0224, SRC-0225, SRC-0226); 568 filas (118 I, 421 E1, 13 E2, 3 D, 13 A), 555 decisiones definitivas de 2346 identidades trazadas, 1791 pendientes. Preserva prefijos históricos de piloto y fuentes, cuatro nuevas fuentes CC BY con custodia privada; 4 copias CC BY aprobadas para candidato, no agrega citas nuevas. W7134024130 se acota a preservación semántica de colectivo/relación. No cierre de fase, no ratificación E-06/E-08; sujeto a revisión e integración serial. [Expediente](adenda-residual175-cuatro-i-20261224/README.md).
