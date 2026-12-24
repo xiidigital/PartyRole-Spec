@@ -1018,3 +1018,8 @@ Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 1
 ### 2026-12-24 · revalidación de #224 sobre main vigente
 
 Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando los cambios ya integrados de #201 y #213. Resolví la concurrencia de bitácora conservando las entradas de `main` y esta adenda de Merrell. SRC-0190 continúa separado de AMOD SRC-0189; la copia CEUR y su huella permanecen intactas. El verificador de adenda E-05 y 11/11 huellas pasan. Se requiere revisión exacta del head nuevo; no fusioné el PR.
+
+
+### 24 de diciembre de 2026 — Revalidación de #199
+
+[R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.

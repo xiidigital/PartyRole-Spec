@@ -290,3 +290,8 @@ Se integró #193 en `main` mediante `bc110b94f379942b9a60f1ddb66327565cb7af46`. 
 ### PR-03 · cotejo original de Merrell et al. (2019) · #224 · 2026-12-24
 
 La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó intacta como `ref/pub/SRC-0190_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`). El localizador de “Do these Structures bear Roles?” quedó corregido a p. 4. Se renumeró Merrell de SRC-0189 a SRC-0190 porque AMOD conserva SRC-0189 en #266 ya integrado. No se añade obra ni llamada, ni cambia la selección formal. La rama de #224 se sincronizó con el main vigente `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando #201 y #213; se solicita revisión del nuevo head.
+
+
+### 24 de diciembre de 2026 — Revalidación de #199
+
+[R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
