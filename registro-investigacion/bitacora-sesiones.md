@@ -21,6 +21,10 @@ Integré [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184) en [`ae8c
 
 [#217](https://github.com/xiidigital/PartyRole-Spec/pull/217) recoge la [matriz de calidad](replicacion/fase-1-roles/evaluacion-conjunta-etapa2-calidad-20261219.md) de cinco obras del R2 integrado: cuatro candidatas a contraste textual (Hulstijn, Weigand–Johannesson–Guizzardi, Oruç–Aßmann y Grote), y E-CARGO provisional por versión y cardinalidad. Se conservan los estados históricos de etapa 1 y las reservas de procedencia. No se decide inclusión consolidada ni se acredita ejercicio real, ronda completa o saturación.
 
+## 2026-12-24 · PR-12 · conciliación de la ficha de E-CARGO (R2, ordinal 278)
+
+[#213](https://github.com/xiidigital/PartyRole-Spec/pull/213) conserva el [cotejo](replicacion/fase-1-roles/seguimiento-etapa-2-W4213032647-278.md): confirmé W4213032647, DOI 10.1002/9781119693123.ch4 y P de origen en `screening-batch-06.csv`, blob `a07c2a66310d2dba6f81f5876febb99fd88b086f`, línea 39. La lectura previa de contenido atribuido al autor distingue cualificación, rol potencial/actual, despacho y servicio; versión exacta y discrepancia de cardinalidad siguen pendientes. La ecuación 4.36 no se usa ni se valida. No cambia P histórica ni A por versión del corte #240 ni piloto, no hay consulta adicional ni se conserva un PDF. La revisión identificó §4.1.3 (Agents and Groups), no §4.3.1, para la definición 4.8; se corrigen ambos localizadores en la ficha, sin nueva apertura del texto ni resolver la ecuación o versión.
+
 ## 2026-12-18 · PR-12 · corte finito evaluativo propuesto para E-08
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7827482005) · [PR #177](https://github.com/xiidigital/PartyRole-Spec/pull/177) · [paquete reproducible](replicacion/fase-1-roles/corte-propuesto/README.md). Se versionó una clasificación propuesta de las 300 filas ya recuperadas, sin consultas ni cambios en etiquetas/hashes E-05 o estados E-08. Se distinguen filas proveedor y obras; 5 filas/4 obras con lectura técnica previa, 4/3 de antecedentes parciales o dirigidos, 3 filas de dos antecedentes sin contenido cotejado en espera, tres seguimientos preexistentes, dos comparadores formales, un contexto, dos exclusiones con base de contenido y 280 filas ambiguas en el cruce. El mínimo de evaluación es 7 obras/8 filas, no una decisión de corpus. Dos corridas byte a byte idénticas; SHA256SUMS y `git diff --check` pasan. La parada descrita aplica al lote/cadena, no a las once cadenas del protocolo. E-08 sigue propuesta y #3/F-0001, #8 y #29 permanecen pendientes.
@@ -684,6 +688,10 @@ Sobre `main` `972e4dc55ff833672e90890c32ce9b83bddc5788`, registré en STATUS y e
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [adjudicación y reproducción](replicacion/fase-1-roles/adjudicacion-cohorte-15-20261220/README.md). Apliqué el instrumento vigente a la cola de 15 IDs que #131 identificó. Se registran nueve I en `piloto.csv`: cuatro textos ya evaluados, cuatro de las cinco candidatas R1/B1 y la lectura previa de Boella reutilizada sin repetirla. W2998269553 se conserva como comparador contextual. E-CARGO queda A por versión; Kozaki, Meertens, Guizzardi y Fukazawa quedan pendientes de texto/versión, sin inferir inclusión o exclusión desde el resumen. La R3 de las cuatro I textuales produjo cero nuevas elegibles. La R4 queda recuperada, aunque sus 111 apariciones P corresponden a 110 IDs únicos y requieren etapa 2. No se cambió E-05, no se ratificó E-08 y no se declara finalizada la fase 1.
 
 
+### 2026-12-24 · PR-12 · conciliación del cotejo de procedencia Kühn 2014
+
+[#231](https://github.com/xiidigital/PartyRole-Spec/pull/231) conserva la [adenda](replicacion/fase-1-roles/cotejo-procedencia-r1-kuhn-2014-qucosa.md). Verifiqué la fila R1 de W1895539387 y DOI 10.1007/978-3-319-11245-9_8 en `cribado-163-obras.csv`, blob `24dcbaa73dcc914e91d74dde736f712424c98393`, línea 13. Se distingue la coincidencia de fichas Qucosa/Springer del cotejo previo de pasajes (#131, comentario 7832400269). El PDF no fue legible en ese cotejo de metadatos, no se reintentó y no hay permiso de redistribución comprobado. Se conserva P de origen y no se añade una decisión formal. CROM 2015 (#188) sigue siendo otra obra.
+
 ### 2026-12-20 · PR-12 · relectura aditiva de citas entrantes R4
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [paquete, recibos y verificador](replicacion/fase-1-roles/citas-entrantes-r4-20261220/README.md). Se enriquecieron por ID las 110 obras únicas que tenían P en el cribado histórico, con tres lotes OpenAlex HTTP 200 de 40, 40 y 30 IDs; se conservaron únicamente metadatos bibliográficos, presencia/longitud/huella de resumen y recibos saneados. No hubo nueva consulta de citas. Había resumen para 79 obras y faltaba para 31. El cribado aditivo por título/resumen dio 40 P que requieren texto completo, 47 D sin exclusión definitiva y 23 E1; las 111 apariciones R4 originales preservan sus procedencias y no se reetiquetan. El verificador confirma 110 IDs, 111 apariciones, 40/47/23, referencias a recibos y controles negativos. No hay inclusión formal de estas citas; 40 textos completos y 47 dudosas aún requieren revisión, así que la fase 1 permanece abierta.
@@ -996,6 +1004,16 @@ Se cotejaron las copias editoriales conservadas de W7155966901 y W2056265290. Se
 ### 2026-12-24 · R2 B2, ordinales 1–30 · PR #193
 
 Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d0b`. Actualicé el verificador para leer la exportación fijada de #184 desde el árbol del repositorio, comprobar su hash Git y cotejar los seis campos de procedencia fila por fila. Dos ejecuciones fueron idénticas; `sha256sum -c SHA256SUMS`, 7/7, y `git diff --check` pasaron. En copias temporales, el verificador rechazó mutaciones de posición y de OpenAlex ID. El README ya describe las pruebas reales y elimina la nota de falta de espacio que quedó obsoleta. La selección se conserva: 21 P, 6 A, 3 E1; cero I formal. Se solicitó revisión del head nuevo; no se fusionó.
+
+
+### 2026-12-24 · Adenda E-05
+
+Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
+
+
+### 24 de diciembre de 2026 — Revalidación de #201
+
+[Contraste sintético de elegibilidad, asignación, facultad y acto](replicacion/fase-1-roles/contraste-elegibilidad-facultad-acto-20261218/README.md), asociado a #29. Ejecuté dos veces el lanzador Node v24.24.0 sobre los cinco archivos fijados en 0c5d1fbb: 16/16 aciertos, ambas trazas idénticas a las históricas (SHA-256 f54b338fee13a5017a7064efa1c6b34d3d53a24067a50d718976615833f3ef8a). No se prueba un acto real, competencia, firma ni conformidad. Se mantiene el paquete propuesto hasta su revisión.
 
 
 ### 24 de diciembre de 2026 — Revalidación de #199
