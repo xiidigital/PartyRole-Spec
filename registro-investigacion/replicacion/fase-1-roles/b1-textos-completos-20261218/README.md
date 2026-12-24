@@ -58,3 +58,8 @@ flowchart LR
 ## Conciliación con el piloto (24-12-2026)
 
 Este documento conserva las cinco propuestas y tres pendientes del corte B1 de 18 de diciembre. En el [piloto de main fijado](https://github.com/xiidigital/PartyRole-Spec/blob/e3414b37a9171c74069407a39328d5fcdcd23162/registro-investigacion/piloto.csv), las cinco identidades W2130485792, W3161906559, W1577370705, W2171475148 y W2121939662 ya constan con P histórica e I en etapa 2; no se duplican ni se adjudican nuevas decisiones. W2057020862, W1803729400 y W1994210842 no figuran por ID en ese piloto; se mantienen sus pendientes de versión/texto. Los issues #187, #191 y #192 cerraron el acceso de lectura; ello no resuelve la custodia de copias. Se conserva P1 de custodia de las cuatro fuentes cotejadas; ni Taverne ni acceso público acreditan permiso para republicar. No se incorporaron binarios ni se hicieron consultas nuevas.
+
+
+### 24 dic. 2026 · recuperación acotada de custodia #186
+
+Recuperación privada autorizada de dos de las cuatro fuentes (Guizzardi 2004, B-TU; Loebe 2007, Onto-Med). Identidad de portada, paginación, términos de los pasajes ya cotejados, bytes y SHA-256 verificados; no se presume igualdad binaria histórica ni permiso de redistribuir. Fukazawa UZH devolvió HTTP 503, no reintentar; Guizzardi 2021 Taverne no se reubica. Sigue P1 de custodia por dos faltantes. Selección y piloto inalterados. Véase [registro de conservación](custodia-recuperacion.json).

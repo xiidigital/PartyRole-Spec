@@ -1018,3 +1018,8 @@ Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 1
 ### 24 dic. 2026 · PR #186
 
 [Paquete](replicacion/fase-1-roles/b1-textos-completos-20261218/README.md). Cotejo B1 de ocho prioridades, cinco propuestas/3 pendientes históricos. Las cinco propuestas ya constan I en piloto fijado; tres IDs siguen sin fila formal. #187/#191/#192 acceso resuelto, custodia de cuatro copias aún no acreditada. Se preserva selección; no nuevos textos ni inclusiones. Mantener P1 de custodia abierto.
+
+
+### 24 dic. 2026 · recuperación acotada de custodia #186
+
+Recuperación privada autorizada de dos de las cuatro fuentes (Guizzardi 2004, B-TU; Loebe 2007, Onto-Med). Identidad de portada, paginación, términos de los pasajes ya cotejados, bytes y SHA-256 verificados; no se presume igualdad binaria histórica ni permiso de redistribuir. Fukazawa UZH devolvió HTTP 503, no reintentar; Guizzardi 2021 Taverne no se reubica. Sigue P1 de custodia por dos faltantes. Selección y piloto inalterados.
