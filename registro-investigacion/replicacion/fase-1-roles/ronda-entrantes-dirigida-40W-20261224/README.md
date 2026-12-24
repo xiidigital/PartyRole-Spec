@@ -20,4 +20,8 @@ python "$D/verificar.py" --expediente "$D" --repo . --self-test
 python "$D/verificar.py" --expediente "$D" --repo . --self-test
 ```
 
-El verificador es de solo lectura, biblioteca estándar Python; 40 hashes canónicos individuales, 560 pares y 538 W, 15 tablas, cinco negativos. `resultado-verificacion.json` conserva ejecución. No se ejecuta ninguna consulta, ni cambia el registro de selección.
+El verificador es de solo lectura, biblioteca estándar Python; 40 hashes canónicos individuales, 560 pares y 538 W, 15 tablas, diez negativos. `resultado-verificacion.json` conserva ejecución. No se ejecuta ninguna consulta, ni cambia el registro de selección.
+
+## Alcance y proyección de evidencia
+
+Alcance-autorizado.json fija las 40 W y 74 claves históricas (73 I) mediante huella independiente. El verificador calcula recibos W y edición inequívoca desde las claves, terminales y discrepancia DOI; comprueba siete ceros reales y la respuesta DOI, año, tipo y ubicación de ECGI. G1 conserva W/DOI/título/año/nombres; G2 ID/nombre/posición de autor; G3 ID/nombre. G4/G5 conservan el campo bibliográfico authorships original con afiliaciones institucionales, identificadores públicos y demás campos bibliográficos. La evidencia original y sus SHA no se alteran. Las tablas derivadas minimizadas conservan sólo W, DOI, título, año, procedencia y cruce, sin afiliaciones ni direcciones; tienen sus propias huellas, no son los bytes originales. No se incorporan secretos ni cursores opacos.
