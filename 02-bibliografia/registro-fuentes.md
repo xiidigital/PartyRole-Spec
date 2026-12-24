@@ -154,3 +154,6 @@ flowchart LR
 
 - [SRC-0187 · Interaction Protocols: From AUML to Social Commitments, from Artifacts to BSPL](SRC-0187.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
 - [SRC-0188 · Dynamic Reorganization Mechanisms in Multi-Agent Organizational Structure with Hierarchical Graph Transformation](SRC-0188.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
+
+
+- [SRC-0189](SRC-0189.md) — AMOD arXiv v1, I de etapa 2 propuesta; huella de cotejo previo, copia temporal no disponible.

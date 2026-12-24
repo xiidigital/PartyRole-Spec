@@ -99,7 +99,7 @@ La sintaxis correcta de OpenAlex integra title_and_abstract.search dentro de fil
 
 **Corte histórico de #131 · #240 ad44347, previo a R5.** La [adjudicación de la cola](registro-investigacion/replicacion/fase-1-roles/adjudicacion-cohorte-15-20261220/README.md) deja 13 I en la cohorte inicial de 15, un comparador contextual fuera de inclusión directa y E-CARGO en A por versión. El piloto completo contiene 30 I únicas: siete históricas de `main` intactas y 23 altas nuevas; diez de estas últimas son comparadores R4 posteriores a la cola inicial. La cobertura E-05 tiene adjudicación fijada: Crossref-03 p2 mantiene 7/100 P históricos, 11/100 es solo sensibilidad y 300 excedentes siguen separados. Faltan selección de las obras pendientes, cotejos salientes y una ronda de citas completa; la fase 1 no se cierra.
 
-**E-CARGO, R2 ordinal 278 · #213 · 2026-12-24.** La [ficha de lectura dirigida](registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W4213032647-278.md) fija W4213032647/DOI 10.1002/9781119693123.ch4, distingue rol potencial/actual y servicio dentro del motor y mantiene la versión de lectura y la cardinalidad sin conciliar. No se deduce la ecuación 4.36 ni se atribuye autoridad organizacional. La P de etapa 1 y el estado A por versión del corte histórico de #240 no se alteran; no se añade una decisión formal al piloto.
+**E-CARGO, R2 ordinal 278 · #213 · 2026-12-24.** La [ficha de lectura dirigida](registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W4213032647-278.md) fija W4213032647/DOI 10.1002/9781119693123.ch4, distingue rol potencial/actual y servicio dentro del motor y mantiene la versión de lectura y la cardinalidad sin conciliar. No se deduce la ecuación 4.36 ni se atribuye autoridad organizacional. La P de etapa 1 y el estado A por versión del corte histórico de #240 no se alteran; no se añade una decisión formal al piloto. Se rectifica la referencia de la definición 4.8 a §4.1.3 según el cotejo de revisión de #213; no se abrió de nuevo la copia.
 
 ### Corte histórico PR-12 · conciliación inicial de D aditivos R4 (2026-12-22)
 
@@ -277,3 +277,8 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 ### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
 
 Se verificó el paquete de #193 sobre la base actual de `main`. El verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida su hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Se probaron mutaciones de procedencia, incluida una sustitución de OpenAlex ID en una copia temporal, que el verificador rechazó. Se corrigió la documentación que describía una falta histórica de espacio. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero. Los hallazgos de procedencia y ruta de huellas quedan corregidos en #193; falta revisión independiente exacta antes de integración.
+
+
+## Corte de selección 24 de diciembre de 2026
+
+[#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
