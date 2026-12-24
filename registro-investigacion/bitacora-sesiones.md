@@ -1018,3 +1018,8 @@ Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 1
 ### 24 dic. 2026 · PR #200
 
 [Paquete](replicacion/fase-1-roles/cotejo-r2-211-394/README.md). Cotejo R2 211–394: 184 ordinales, 182 P/2 E1 de origen, 0 decisiones nuevas; pruebas de ocho blobs fijados y cruce 240/184, cero solapamientos, negativo detectado. Ordinal 374 conserva PDF CC BY existente como SRC-0191; 383 sigue pendiente de custodia de edición exacta. Rectificación de localizador #213 preservada. No nuevas consultas. Mantener P1 de custodia abierto.
+
+
+### 24 dic. 2026 · recuperación acotada de custodia #200
+
+Ordinal 374, SRC-0191: PDF CC BY exacto ya conservado y no descargado de nuevo. Ordinal 383: una consulta HTML al URL editorial previamente leído devolvió HTTP 200 y 729649 bytes; DOI/título y enlace a licencia se detectaron, pero la respuesta no identificó la actualización 14-12-2026. Se descartó sin guardar ni afirmar identidad de edición o huella; no reintentar y no sustituir por PDF previo. PDF previamente bloqueado 403 permanece sin reintento. P1 custodia sigue abierto.

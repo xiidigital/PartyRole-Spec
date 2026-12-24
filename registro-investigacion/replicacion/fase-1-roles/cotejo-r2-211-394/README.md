@@ -262,3 +262,8 @@ La copia editorial sin modificaciones de **374** (Hulstijn) está en [SRC-0191 P
 ## Conciliación de seguimiento (24-12-2026)
 
 Se conserva el corte histórico: 184 ordinales, 182 P y 2 E1; no se adjudica ninguna inclusión. Revalidación independiente en memoria de los ocho blobs fijados: hashes Git coincidentes, 240 IDs/198 DOI previos y 184 IDs/112 DOI actuales, sin intersecciones; la mutación de ID/DOI detecta ambas colisiones; los 184 ordinales de tabla coinciden. La ficha Hulstijn se renumera SRC-0191 por colisión con SRC-0182 (Grossi) en main: el PDF CC BY ya registrado se conserva con el mismo blob. El ordinal 383 sigue sin custodia de la versión exacta que se leyó (PDF actualizado 403 previo); no se reintenta y queda abierto el P1 de conservación. El cotejo de E-CARGO remite a la rectificación de localizador de #213; no se cambian cardinalidad, etapa ni evidencia histórica.
+
+
+### 24 dic. 2026 · recuperación acotada de custodia #200
+
+Ordinal 374, SRC-0191: PDF CC BY exacto ya conservado y no descargado de nuevo. Ordinal 383: una consulta HTML al URL editorial previamente leído devolvió HTTP 200 y 729649 bytes; DOI/título y enlace a licencia se detectaron, pero la respuesta no identificó la actualización 14-12-2026. Se descartó sin guardar ni afirmar identidad de edición o huella; no reintentar y no sustituir por PDF previo. PDF previamente bloqueado 403 permanece sin reintento. P1 custodia sigue abierto. Véase [registro de conservación](custodia-recuperacion.json).
