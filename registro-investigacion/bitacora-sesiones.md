@@ -1025,6 +1025,25 @@ Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd231
 [R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
 
 
+### 2026-12-24 · PR-03 · Revalidación y custodia privada de Miranda (#223)
+
+[#223](https://github.com/xiidigital/PartyRole-Spec/pull/223) · [ficha](replicacion/pr03-cotejo-miranda-2016-20261219.md). Recuperación autorizada de la copia oficial exacta del Vol. 1862, paper-01: HTTP 200, 659088 bytes, 12:22:10 CDMX, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`. Una segunda lectura local confirma la huella, 12 páginas, título y cuatro autores. Se corrigieron §§3.1 (impresas 14–15, físico 4–5) y 4.3 (impresas 18–19, físico 8–9); §2 impresa 12–13, física 2–3. Se conserva de forma privada bajo la política CEUR de uso académico de volúmenes antiguos; no se presume CC BY 4.0 ni redistribución. No se publica el PDF ni se reintenta el HTML del volumen. Se conserva el alcance conceptual y no cambia #207 ni la selección.
+
+
+### 24 dic. 2026 · PR #197 · recuperación de custodia
+
+[Paquete](replicacion/fase-1-roles/resumenes-r2-b4-121-150/README.md). R2 B4 ordinales 121–150: 30 P históricas, 23 resúmenes/textos cotejados y siete pendientes; no se fusionan 150/178, sin inclusión decidida. Fuente #184, blob fijado, 270 comparaciones de nueve campos, negativo ID rechazado; ambas trazas reproducidas byte a byte. Se recuperaron en custodia privada autorizada las dos copias exactas de los ordinales 142 y 143 (AAAI/CEUR), verificadas portada, edición, 8 pp. cada una, localizadores, bytes y SHA-256; no se redistribuyen. Manifestación histórica no igualada byte a byte. Dos recuperaciones dirigidas, cero búsquedas nuevas; no cambia E-05 ni piloto. Revisión exacta del paquete y verificador privado.
+
+
+### 2026-12-24 · Conciliación de #139, PR-13/PR-14
+
+[Saldo documentado](https://github.com/xiidigital/PartyRole-Spec/pull/139#issuecomment-8041968985). Se preserva main 5d325c11004564dd212fe7bc9d4d7d930cee6f46 y las ocho rutas exactas de OpenAlex p. 2 ya integradas por #141, sin duplicar selección ni exportaciones. Se trasladan artefactos textuales PR-13/14. SRC-0172/0173 custodia privada exacta, [registro](replicacion/fase-1-roles-contexto/custodia-privada-2026-12-24.json), no redistribución. SRC-0174 solo resumen/notas. SRC-0175 se preservó a partir del blob histórico exacto ya poseído y autorizado, 374385 bytes/43 páginas, SHA-256 coincidente y 13 anclas verificadas; [custodia y procedencia](replicacion/pr-14-compromisos/S-0267.json). No se reincorpora el PDF reservado, no se acredita redistribución ni versión editorial final. El manifiesto público valida artefactos textuales presentes y el README permite comprobar separadamente el ejemplar privado facilitado por el titular; no se reintenta el editor 403. No cambia piloto, E-05 ni parada.
+
+### 2026-12-24 · Verificación reproducible de custodia local de #202
+
+Se preservaron los dos PDF ya cotejados mediante enlaces físicos privados bajo `ref/pub/`, fuera de Git y sin duplicar bytes. El verificador `verificar_custodia_privada.py`, parametrizable por raíz privada y respaldado por `custodia-privada.csv` y `SHA256SUMS`, comprueba identidad documental, tamaño, SHA-256, número de hojas y encabezados en los localizadores. Pasó dos corridas; una copia temporal con un byte alterado fue rechazada por la huella. El verificador no imprime contenido ni ruta privada. Esta custodia local satisface la regla de conservación de AGENTS.md; no se publica el PDF ni se afirma permiso de redistribución o identidad binaria con el texto indexado del 18/12. Se corrigieron los localizadores sustantivos de L-SIG-GGD-04 §§5.1.2, 5.3 y 5.7. No se observaron actos reales ni se valida el sistema.
+
+
 ### 24 dic. 2026 · PR #195
 
 [Paquete de cribado R2](replicacion/fase-1-roles/resumenes-r2-b2-061-090/README.md). 30 P, 19 cotejos, 10 pendientes (67, 71, 76, 77, 79, 80, 81, 88, 89, 90), ordinal 83 lectura relacionada no transferida. 660 campos coinciden; 30 etiquetas de recorte 61–90 difieren de la etiqueta fuente 61–120 y se controlan explícitamente. Custodia de 19 fuentes sin acreditar. Comprobación offline directa del blob Git #184 y rechazo de ID alterado; hashes del paquete y salida histórica verificados en memoria. Sin nuevas consultas, sin nuevas decisiones formales; P1 de conservación pendiente.
@@ -1033,3 +1052,8 @@ Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd231
 ### 24 de diciembre de 2026 — Custodia parcial #195
 
 [Recibos de recuperación de 19 referencias previamente consultadas](replicacion/fase-1-roles/resumenes-r2-b2-061-090/custodia-20261224.json); se conservaron exactamente 2 copias privadas con huella comprobada. Sin búsqueda adicional, sin material redistribuido, sin cambios de selección. El P1 de conservación permanece abierto por las copias o permisos pendientes; próxima acción: revisión de la evidencia parcial.
+
+
+### 24 de diciembre de 2026 — Localizadores de custodia #195
+
+[Registro y procedimiento](replicacion/fase-1-roles/resumenes-r2-b2-061-090/README.md): copias privadas de los ordinales 63/86 identificadas por nombre lógico, inventario, custodio y acceso autorizado. Comprobación separada del registro y de archivos reales, sin red y sin redistribuir contenido. Conservación general pendiente (en especial 64/69); se mantienen las 30 P, 19 cotejos, 10 pendientes y una lectura relacionada sin traslado.

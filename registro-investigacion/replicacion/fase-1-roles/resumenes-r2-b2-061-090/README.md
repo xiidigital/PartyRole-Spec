@@ -68,3 +68,21 @@ Se cotejan 660 valores idénticos (22 campos × 30) con la captura congelada; la
 ### Recuperación de copias y recibos · 24 de diciembre de 2026
 
 El [registro de custodia](custodia-20261224.json) documenta 19 referencias ya cotejadas y 2 copias privadas conservadas de forma duradera, con identidad y huellas de copia. No se redistribuyen los archivos. Una respuesta HTTP 200 no equivale a copia conservada ni a permiso de publicación; un bloqueo HTTP no se reintentó. Para los PDF consultados solamente en nivel de resumen, no se descargó el texto íntegro. El P1 de conservación sigue abierto: no todas las manifestaciones exactas se pudieron recuperar con derechos comprobables. Los estados científicos y las decisiones de selección originales no cambian.
+
+### Localización recuperable bajo custodia privada
+
+El titular de la investigación (César Benjamín; `cesarbenjamindotnet`) conserva los dos resúmenes en la custodia identificada lógicamente como `partyrole-custodia-20261224`. El [registro de custodia](custodia-20261224.json) y [manifiesto](manifest.json) enlazan el inventario privado `inventario-verificado-20261224.csv` (huella de la comprobación del 24-12-2026 `59413f1081d9faebf76f524e94ecb232e4e91d7d03f046e1cc34bc2934b7a375`). Los localizadores, relativos a esa raíz privada y no al repositorio, son:
+
+| Ordinal / ID | Localizador lógico | Bytes |
+|---|---|---:|
+| 63 · W1571050595 | `r2-pr194-195/pr195-63-W1571050595-resumen-privado.json` | 1274 |
+| 86 · W4409149489 | `r2-pr194-195/pr195-86-W4409149489-resumen.json` | 1405 |
+
+Para un relevo autorizado, solicitar al titular acceso a ese resguardo y la ubicación local de su raíz; comprobar los archivos allí, no desde sus URLs editoriales. Desde esta carpeta:
+
+```sh
+python3 verificar_custodia.py
+python3 verificar_custodia.py --raiz-privada "$CUSTODIA_PRIVADA"
+```
+
+La primera orden valida el registro sin acceso privado. La segunda requiere la ruta local autorizada en `CUSTODIA_PRIVADA`, comprueba existencia, tamaño, SHA-256, inventario y modo restringido sin imprimir rutas reales ni texto de los resúmenes; falla si el archivo falta o no coincide. La comprobación no redistribuye archivos ni equivale a lectura íntegra o licencia de publicación. **El P1 general de conservación sigue abierto**, especialmente los originales 64 y 69: esta corrección solo resuelve la trazabilidad de las dos copias privadas ya existentes. No se reabren URL ni se alteran estados.

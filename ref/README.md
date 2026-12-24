@@ -17,3 +17,9 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - [SRC-0190_merrell-etal-2019.pdf](pub/SRC-0190_merrell-etal-2019.pdf) · CEUR Vol. 2931, paper 25; CC BY 4.0; atribución, versión y huella en [SRC-0190](../02-bibliografia/SRC-0190.md).
 - `ref/priv/pdf/SRC-0013_almeida-et-al-2009.pdf`
 - `ref/priv/pdf/SRC-0014_toyoshima-2018.pdf`
+
+
+- SRC-0172/0173: [custodia privada exacta](../registro-investigacion/replicacion/fase-1-roles-contexto/custodia-privada-2026-12-24.json), no PDF público. SRC-0175: PDF reservado de rama histórica excluido del candidato, [huella y ficha histórica](../02-bibliografia/SRC-0175.md); custodia privada durable exacta verificada, sin redistribución acreditada.
+
+
+- **PR #195, R2 ordinales 63 y 86:** dos resúmenes en la custodia individual del titular, fuera de Git. [Registro de localizadores lógicos y responsable](../registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/custodia-20261224.json) · [procedimiento de recuperación y control offline](../registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/README.md#localización-recuperable-bajo-custodia-privada). Solicitar acceso autorizado al titular; el verificador distingue recibos de ejemplares recuperados. No acredita custodia de originales 64/69 ni redistribución.
