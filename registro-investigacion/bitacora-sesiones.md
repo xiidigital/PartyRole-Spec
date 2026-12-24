@@ -996,3 +996,7 @@ Se documentaron cuatro textos completos; tras la revisión de conservación se g
 ### 2026-12-23 · tres comparadores técnicos y corrección de DOI · #131
 
 Se cotejaron las copias editoriales conservadas de W7155966901 y W2056265290. Se confirma huella previa del capítulo Baldoni y se registra DOI impreso de Wang distinto del DOI archivado (se preservan ambos y las fechas de índice y de edición). Se verificaron nueve anclas de página. W49619584 presenta un mecanismo de coaliciones pertinente, pero no pudo conservarse copia de autor: queda P, sin atribuirle equivalencia con asignación de rol. El paquete de cotejos reconstruye dos I de etapa 2 en una adenda sobre el prefijo de 509 filas: 511 propuestas en la rama. Tres negativos rechazados, no se modifica main hasta revisión e integración. W2519125769 ya es I de etapa 2 por #264, no se volvió a incluir. No nuevas campañas ni ampliación de semillas.
+
+### 2026-12-24 · cotejo original de Merrell et al. · PR #224
+
+Corregí el localizador de roles a la p. 4 del PDF CEUR, confirmado directamente. La primera página declara CC BY 4.0; archivé la copia oficial como `ref/pub/SRC-0189_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`) y añadí la ficha SRC-0189. Actualicé el registro de fuentes, el inventario de `ref/`, `STATUS` e índice. El cotejo permanece dirigido; no cambia el corte de #207 ni adjudica separadamente la cita conjunta de SRC-0003. El PR espera revisión exacta; no fusionado.

@@ -6,7 +6,7 @@ Cotejo del original: 19 de diciembre de 2026. Esta adenda registra la lectura de
 
 ## Identidad y acceso
 
-La entrada de SRC-0003 §3.3, p. 167, identifica *Mental Capabilities* (2019), de Eric Merrell, David Limbaugh, Alex Anderson y Barry Smith. La obra está publicada en *CEUR Workshop Proceedings*, Vol. 2931, artículo 25. No asigno DOI: no quedó establecido en el registro editorial consultado. Se leyó el PDF servido por CEUR, sitio oficial de las actas: [artículo 25, Vol. 2931](https://ceur-ws.org/Vol-2931/ICBO_2019_paper_25.pdf). La primera página identifica título y autoría, y declara copyright de 2019 y permiso CC BY 4.0 para el artículo. No se conserva ni republica el PDF.
+La entrada de SRC-0003 §3.3, p. 167, identifica *Mental Capabilities* (2019), de Eric Merrell, David Limbaugh, Alex Anderson y Barry Smith. La obra está publicada en *CEUR Workshop Proceedings*, Vol. 2931, artículo 25. No asigno DOI: no quedó establecido en el registro editorial consultado. Se leyó la versión servida por CEUR, sitio oficial de las actas: [artículo 25, Vol. 2931](https://ceur-ws.org/Vol-2931/ICBO_2019_paper_25.pdf). La primera página identifica título y autoría, y declara copyright de 2019 y permiso CC BY 4.0. La copia pública permitida está conservada como [SRC-0189](../../02-bibliografia/SRC-0189.md), con archivo, tamaño y SHA-256; no se modificó el PDF.
 
 La referencia aparece junto con Miranda et al. en el inventario fijo como apoyo a «capacidad como disposición». Este cotejo comprueba el original de Merrell; no vuelve a inspeccionar visualmente la llamada en SRC-0003 ni demuestra qué frase se apoya exclusivamente en una de las dos obras.
 
@@ -48,3 +48,7 @@ flowchart LR
 - [Registro del inventario en main fijado](https://github.com/xiidigital/PartyRole-Spec/blob/525fe2c770ea42ffb46386883edc3d9c81fa900b/02-bibliografia/rastreo-semillas.md#referencias)
 - [Criterio del corte de #3](https://github.com/xiidigital/PartyRole-Spec/issues/3#issuecomment-7827038485)
 - [Corte histórico #207](https://github.com/xiidigital/PartyRole-Spec/issues/3#issuecomment-7853763220)
+
+## Adenda de conservación · 2026-12-24
+
+Se archivó la copia pública CC BY 4.0 en `ref/pub/SRC-0189_merrell-etal-2019.pdf` (7 páginas, 403,387 bytes, SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`). La sección “Do these Structures bear Roles?” aparece en la página 4 del PDF. La lectura actual confirma el localizador de rol en p. 4; no se transfiere paginación a otra manifestación ni se vuelve a contar la cita conjunta.

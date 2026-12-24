@@ -154,3 +154,7 @@ flowchart LR
 
 - [SRC-0187 · Interaction Protocols: From AUML to Social Commitments, from Artifacts to BSPL](SRC-0187.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
 - [SRC-0188 · Dynamic Reorganization Mechanisms in Multi-Agent Organizational Structure with Hierarchical Graph Transformation](SRC-0188.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
+
+## Cotejo original de PR-03 · 2026-12-24
+
+- [SRC-0189 · Mental Capabilities](SRC-0189.md) · CEUR Vol. 2931, paper 25; copia pública CC BY 4.0 archivada; cotejo dirigido, sin cambio de selección formal.
