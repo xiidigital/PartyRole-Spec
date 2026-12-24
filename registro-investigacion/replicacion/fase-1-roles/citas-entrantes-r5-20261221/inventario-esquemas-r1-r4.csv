@@ -1,0 +1,11 @@
+ronda,archivo,semilla,citante,doi,uso
+R1,citas-entrantes-r1-20261218/pares-semilla-citante.csv,seed_openalex_id,citing_openalex_id,doi,arista canónica; se cuenta
+R1,citas-entrantes-r1-20261218/obras-citantes-unicas.csv,no presente,citing_openalex_id,doi,agregado por obra; no se cuenta como arista
+R1,citas-entrantes-r1-20261218/semillas-verificadas.csv,openalex_id,no presente,—,manifiesto de semillas; nunca citante
+R1,citas-entrantes-r1-20261218/cribado-163-obras.csv,no presente,openalex_id,doi,cribado por obra; sin semilla/arista
+R2,citas-entrantes-r2-20261218/citing_pairs.jsonl,seed_id,citing_work.openalex_id,citing_work.doi,arista canónica; se cuenta; el objeto seed no es citante
+R2,citas-entrantes-r2-20261218/crosswalk-181.csv,seed_openalex_id,citing_openalex_id,citing_doi,cruce derivado; no se cuenta otra vez
+R2,citas-entrantes-r2-20261218/screening-batch-*.csv,seed_openalex_id,openalex_id,doi,cribado derivado; no se cuenta otra vez
+R3/R4,citas-entrantes-r3/r4-20261220/datos/*.json,top-level seed_id,results[].citing_openalex_id,results[].doi,recibo de página canónico; una arista por resultado
+R3/R4,citas-entrantes-r3/r4-20261220/cribado-r3/r4.csv,seed_id,citing_openalex_id,doi,"cribado derivado con locator; se coteja, no se suma"
+R4,citas-entrantes-r4-20261220/cribado-aditivo-resumen-r4.csv,no por arista,por obra agregada,doi,resumen editorial/por obra; no se cuenta como arista
