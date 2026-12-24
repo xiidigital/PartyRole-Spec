@@ -1,0 +1,226 @@
+{
+  "fuente": "http://hl7.org/fhir/StructureDefinition/PractitionerRole",
+  "version": "5.0.0",
+  "archivo_original": "StructureDefinition-PractitionerRole.json",
+  "sha256_archivo_original": "5684c19b945e3c68de61cbbc78fbbe695ff29ae39a14c078092d8f9e9b0283f6",
+  "seleccion": "Elementos snapshot.element conservados byte/textualmente como objetos JSON del paquete; no es un StructureDefinition completo.",
+  "elementos": [
+    {
+      "id": "PractitionerRole.id",
+      "path": "PractitionerRole.id",
+      "short": "Logical id of this artifact",
+      "definition": "The logical id of the resource, as used in the URL for the resource. Once assigned, this value never changes.",
+      "comment": "Within the context of the FHIR RESTful interactions, the resource has an id except for cases like the create and conditional update. Otherwise, the use of the resouce id depends on the given use case.",
+      "min": 0,
+      "max": "1",
+      "base": {
+        "path": "Resource.id",
+        "min": 0,
+        "max": "1"
+      },
+      "type": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+              "valueUrl": "id"
+            }
+          ],
+          "code": "http://hl7.org/fhirpath/System.String"
+        }
+      ],
+      "mustSupport": false,
+      "isModifier": false,
+      "isSummary": true
+    },
+    {
+      "id": "PractitionerRole.period",
+      "path": "PractitionerRole.period",
+      "short": "The period during which the practitioner is authorized to perform in these role(s)",
+      "definition": "The period during which the person is authorized to act as a practitioner in these role(s) for the organization.",
+      "comment": "If a practitioner is performing a role within an organization over multiple, non-adjacent periods, there should be a distinct PractitionerRole instance for each period.  For example, if a nurse is employed at a hospital, leaves the organization for a period of time due to pandemic related stress, but returns post-pandemic to the same job role, there would be two PractitionerRole instances for the different periods of employment.",
+      "requirements": "Even after the agencies is revoked, the fact that it existed must still be recorded.",
+      "min": 0,
+      "max": "1",
+      "base": {
+        "path": "PractitionerRole.period",
+        "min": 0,
+        "max": "1"
+      },
+      "type": [
+        {
+          "code": "Period"
+        }
+      ],
+      "constraint": [
+        {
+          "key": "ele-1",
+          "severity": "error",
+          "human": "All FHIR elements must have a @value or children",
+          "expression": "hasValue() or (children().count() > id.count())",
+          "source": "http://hl7.org/fhir/StructureDefinition/Element"
+        }
+      ],
+      "mustSupport": false,
+      "isModifier": false,
+      "isSummary": true,
+      "mapping": [
+        {
+          "identity": "w5",
+          "map": "FiveWs.done[x]"
+        },
+        {
+          "identity": "v2",
+          "map": "PRD-8/9 / PRA-5.4"
+        },
+        {
+          "identity": "rim",
+          "map": ".performance[@typeCode <= 'PPRF'].ActDefinitionOrEvent.effectiveTime"
+        },
+        {
+          "identity": "servd",
+          "map": "(ServD maps Practitioners and Organizations via another entity, so this concept is not available)"
+        }
+      ]
+    },
+    {
+      "id": "PractitionerRole.practitioner",
+      "path": "PractitionerRole.practitioner",
+      "short": "Practitioner that provides services for the organization",
+      "definition": "Practitioner that is able to provide the defined services for the organization.",
+      "min": 0,
+      "max": "1",
+      "base": {
+        "path": "PractitionerRole.practitioner",
+        "min": 0,
+        "max": "1"
+      },
+      "type": [
+        {
+          "code": "Reference",
+          "targetProfile": [
+            "http://hl7.org/fhir/StructureDefinition/Practitioner"
+          ]
+        }
+      ],
+      "constraint": [
+        {
+          "key": "ele-1",
+          "severity": "error",
+          "human": "All FHIR elements must have a @value or children",
+          "expression": "hasValue() or (children().count() > id.count())",
+          "source": "http://hl7.org/fhir/StructureDefinition/Element"
+        }
+      ],
+      "mustSupport": false,
+      "isModifier": false,
+      "isSummary": true,
+      "mapping": [
+        {
+          "identity": "rim",
+          "map": ".player"
+        }
+      ]
+    },
+    {
+      "id": "PractitionerRole.organization",
+      "path": "PractitionerRole.organization",
+      "short": "Organization where the roles are available",
+      "definition": "The organization where the Practitioner performs the roles associated.",
+      "min": 0,
+      "max": "1",
+      "base": {
+        "path": "PractitionerRole.organization",
+        "min": 0,
+        "max": "1"
+      },
+      "type": [
+        {
+          "code": "Reference",
+          "targetProfile": [
+            "http://hl7.org/fhir/StructureDefinition/Organization"
+          ]
+        }
+      ],
+      "constraint": [
+        {
+          "key": "ele-1",
+          "severity": "error",
+          "human": "All FHIR elements must have a @value or children",
+          "expression": "hasValue() or (children().count() > id.count())",
+          "source": "http://hl7.org/fhir/StructureDefinition/Element"
+        }
+      ],
+      "mustSupport": false,
+      "isModifier": false,
+      "isSummary": true,
+      "mapping": [
+        {
+          "identity": "rim",
+          "map": ".scoper"
+        }
+      ]
+    },
+    {
+      "id": "PractitionerRole.code",
+      "path": "PractitionerRole.code",
+      "short": "Roles which this practitioner may perform",
+      "definition": "Roles which this practitioner is authorized to perform for the organization.",
+      "comment": "A person may have more than one role.",
+      "requirements": "Need to know what authority the practitioner has - what can they do?",
+      "min": 0,
+      "max": "*",
+      "base": {
+        "path": "PractitionerRole.code",
+        "min": 0,
+        "max": "*"
+      },
+      "type": [
+        {
+          "code": "CodeableConcept"
+        }
+      ],
+      "constraint": [
+        {
+          "key": "ele-1",
+          "severity": "error",
+          "human": "All FHIR elements must have a @value or children",
+          "expression": "hasValue() or (children().count() > id.count())",
+          "source": "http://hl7.org/fhir/StructureDefinition/Element"
+        }
+      ],
+      "mustSupport": false,
+      "isModifier": false,
+      "isSummary": true,
+      "binding": {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/elementdefinition-bindingName",
+            "valueString": "PractitionerRole"
+          }
+        ],
+        "strength": "example",
+        "description": "The role a person plays representing an organization.",
+        "valueSet": "http://hl7.org/fhir/ValueSet/practitioner-role"
+      },
+      "mapping": [
+        {
+          "identity": "v2",
+          "map": "PRD-1 / STF-18  / PRA-3  / PRT-4  / ROL-3 / ORC-12 / OBR-16 / PV1-7 / PV1-8 / PV1-9 / PV1-17"
+        },
+        {
+          "identity": "rim",
+          "map": ".code"
+        },
+        {
+          "identity": "interface",
+          "map": "Participant.name"
+        },
+        {
+          "identity": "servd",
+          "map": "(ServD maps Practitioners and Organizations via another entity, so this concept is not available)"
+        }
+      ]
+    }
+  ]
+}

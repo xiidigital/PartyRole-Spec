@@ -31,10 +31,6 @@ Las afirmaciones de esta tabla son descripciones de alcance observadas en regist
 
 [SRC-0010 · Apache OFBiz](SRC-0010.md). S-0011 recuperó un modelo con claves explícitas de rol y relación. Se incluye para contrastar la identidad de registros con la continuidad de vínculos.
 
-## Contrastes dirigidos de fase 1
-
-[SRC-0175 · Boella et al. (2007)](SRC-0175.md) y [contraste entre compromisos sociales y roles de comunicación](compromisos-sociales-agentes.md), seleccionados para PR-14 · [#135](https://github.com/xiidigital/PartyRole-Spec/issues/135). El DOI y Crossref confirman la ficha editorial; la copia completa consultada proviene del sitio de un coautor y presenta discrepancias de versión/paginación. Lectura dirigida de §2.1 y §§4–6; no se generaliza a roles organizativos ni a compromisos jurídicos.
-
 ## Recuperación de textos sobre roles
 
 [PR-03 · #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [Estado](../STATUS.md#pr-03) · [Índice](../incidencias/indice.md#pr-03) · [Metadatos](fuentes.csv)
@@ -135,3 +131,37 @@ flowchart LR
 [SRC-0137 · EPCIS 2.0.1, esquema JSON y controles](epcis.md#validación-json).
 
 [SRC-0138–0141 · DDEX ERN y guías de créditos musicales](ddex.md#edición-y-evidencia).
+
+[SRC-0176 · OCS](SRC-0176.md) y [SRC-0177 · Miyata](SRC-0177.md) son contrastes dirigidos de S-0269; la ficha de trabajo original se registró en #140 y su reemplazo limpio está en [#155](https://github.com/xiidigital/PartyRole-Spec/pull/155). Se conservan licencias, versiones, pasajes y límites en las fichas y la [traza](../registro-investigacion/replicacion/S-0269-lectura-dirigida/README.md). No son altas del corpus ni evidencia de asignación concreta.
+
+[SRC-0178 · Concepción y ejercicio del rol en teoría internacional](SRC-0178.md) · [S-0270 · #142](https://github.com/xiidigital/PartyRole-Spec/issues/142). Lectura dirigida de la versión publicada en LSE Research Online, CC BY 4.0. El texto diferencia expectativas/concepción, cambios en el conjunto de roles y enactment; no constituye una asignación Party–Role.
+[SRC-0179 · Modeling Healthcare Processes Using Commitments: An Empirical Evaluation](SRC-0179.md) · [S-0275 · #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154). JATS PMC4634947.1; licencia CC BY 4.0; lectura dirigida de “Commitments” y figuras 1, 3–4. El contraste sintético no acredita asignación Party–Role, autoridad ni ejercicio.
+
+[SRC-0180 · Lekeas, acceso basado en competencia](SRC-0180.md) y [SRC-0181 · García Marqués, sistemas multiagente regulados](SRC-0181.md). Lectura textual dirigida de versiones institucionales para E-05; los PDFs no se incorporan al repositorio.
+
+[SRC-0182 · Grossi, Royakkers y Dignum, estructura organizativa y responsabilidad](SRC-0182.md) · #258. Texto completo editorial cotejado por DOI exacto; separa agentes, roles, enactment y responsabilidad (§§2.1, 3.1–3.2, 5.3). Propuesta de inclusión como comparador técnico E-05, con versión, pasajes, licencia y huella en su ficha.
+
+
+## Cotejos textuales de cuatro candidatos E-05 · 2026-12-23
+
+- [SRC-0183 · Programming Role Enactment through Reflection](SRC-0183.md) · [#256](https://github.com/xiidigital/PartyRole-Spec/issues/256) · I de etapa 2 en rama de revisión; copia local verificada.
+- [SRC-0184 · Dynamic role binding with Agent-centric Contract Net Protocol in agent organizations](SRC-0184.md) · [#257](https://github.com/xiidigital/PartyRole-Spec/issues/257) · I de etapa 2 en rama de revisión; copia local verificada.
+- [SRC-0185 · What Does ODRL Mean? A Cross-Level Ontological Grounding of Permissions, Prohibitions, and Duties in UFO-L](SRC-0185.md) · [#259](https://github.com/xiidigital/PartyRole-Spec/issues/259) · I de etapa 2 en rama de revisión; copia local verificada.
+- [SRC-0186 · Contract automata: An operational view of contracts between interactive parties](SRC-0186.md) · [#260](https://github.com/xiidigital/PartyRole-Spec/issues/260) · I de etapa 2 en rama de revisión; copia local verificada.
+
+
+## Cotejos textuales de dos comparadores E-05 · 2026-12-23
+
+- [SRC-0187 · Interaction Protocols: From AUML to Social Commitments, from Artifacts to BSPL](SRC-0187.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
+- [SRC-0188 · Dynamic Reorganization Mechanisms in Multi-Agent Organizational Structure with Hierarchical Graph Transformation](SRC-0188.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
+
+
+- [SRC-0189](SRC-0189.md) — AMOD arXiv v1, I de etapa 2 propuesta; huella de cotejo previo, copia temporal no disponible.
+- [SRC-0190 · Mental Capabilities](SRC-0190.md) · cotejo original de Merrell et al. (2019), CEUR-WS Vol. 2931 paper 25; CC BY 4.0, copia pública conservada; sin cambio de selección formal.
+
+
+## Contrastes dirigidos de fase 1
+
+[SRC-0175 · Boella et al. (2007)](SRC-0175.md) y [contraste entre compromisos sociales y roles de comunicación](compromisos-sociales-agentes.md), seleccionados para PR-14 · [#135](https://github.com/xiidigital/PartyRole-Spec/issues/135). El DOI y Crossref confirman la ficha editorial; la copia completa consultada proviene del sitio de un coautor y presenta discrepancias de versión/paginación. Lectura dirigida de §2.1 y §§4–6; no se generaliza a roles organizativos ni a compromisos jurídicos.
+
+[PR-13, SRC-0172/0173/0174](roles-contexto-fase-1.md): copias 0172/0173 en custodia privada exacta; 0174 solo resumen/notas. SRC-0175 cotejo histórico de manifestación autoral sin PDF en el candidato, custodia pendiente.

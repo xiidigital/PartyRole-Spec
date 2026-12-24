@@ -2,15 +2,19 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-17
+
+Se completó el alcance fundacional PR-04/#8 tras la revisión e integración de [PR #178](https://github.com/xiidigital/PartyRole-Spec/pull/178) ([commit en main](https://github.com/xiidigital/PartyRole-Spec/commit/9aef69249623f756aa7ef22131394b7c43fc5f1e)). La síntesis conserva límites de BFO E6, gUFO E7 y DnS E8; F-0001 y su rastreo provisional continúan bajo [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). El cierre no completa fase 1 ni ratifica E-08.
+
 ## 2026-12-16
 
 Se cerró la fase 0 de consolidación y protocolo tras [verificar el árbol integrado](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). El control incluye diez registros nuevos del piloto, conciliación de sus decisiones, fuentes Open-edi y precisión de F-0001: la ausencia de titular declarado en DnS no demuestra vacancia. Se inicia el estado del arte bajo E-05, sin declarar completa la revisión.
 
-La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) en [PR #136](https://github.com/xiidigital/PartyRole-Spec/pull/136) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
+La continuación de [PR-12 · #131](https://github.com/xiidigital/PartyRole-Spec/issues/131) recuperó OpenAlex p. 2 con el cursor original y encabezado autenticado: 0/100 pertinentes; E-05 detuvo por rendimiento. Con 200/270 registros, la búsqueda queda parcial y no agotada. La [bitácora de cribado](registro-investigacion/replicacion/fase-1-roles/README.md) conserva títulos, decisiones, DOI, límites y reproducción.
 
-La lectura dirigida de [PR-14 · #135](https://github.com/xiidigital/PartyRole-Spec/issues/135), publicada en [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137) vinculó compromisos sociales dirigidos entre agentes con instancias de rol por sesión en SRC-0175. El control estructural preserva debtor, creditor y los límites de la fuente; no generaliza a autoridad organizativa ni representa una validación de Role-SL.
+Se abrió la [ruta independiente de fase 1 a `main` · PR #141](https://github.com/xiidigital/PartyRole-Spec/pull/141): página 2 de OpenAlex y cruce S-0268. Excluye el análisis de compromisos SRC-0175, su PDF y el material dependiente de PR-13. #139/#138 se mantienen como cadena original; no deben integrarse junto a #141 sin retirar solapamientos. S-0269/#140 queda separado por su P1 de revisión abierto.
 
-Se verificó que [#132](https://github.com/xiidigital/PartyRole-Spec/pull/132) llegó a `main` en `7486060f`, mientras #134, #136 y #137 quedaron en ramas intermedias. La integración se prepara en [#139](https://github.com/xiidigital/PartyRole-Spec/issues/139); [#138](https://github.com/xiidigital/PartyRole-Spec/pull/138) conserva separado su delta S-0268. Se añadió una recuperación y verificación reproducible por URL/HTTP/SHA-256 de SRC-0172/0173 sin distribuir los PDF; el archivo durable sigue pendiente.
+Se documentó S-0270 (#142) como contraste dirigido de teoría internacional: SRC-0178, versión publicada CC BY 4.0, separa concepción/expectativas del ejercicio del rol; se registran límites y discrepancia terminológica del artículo. E-05 permanece detenido.
 
 ## 2026-12-15
 
@@ -73,3 +77,12 @@ flowchart LR
 ## Convenciones de registro
 
 Cada entrada debe describir cambios ya realizados y, cuando exista, enlazar el issue. Evitar registrar tareas futuras como si estuvieran completadas.
+
+
+## 2026-12-21
+
+- PR-12/#222: se agregó adjudicación E-05 por título de 66 propuestas E1 (60 E1 de etapa 1, seis P ante duda), priorización técnica de 37 mecanismos y cierre del balance de recibos entrantes (30/30 I con recibo; la ronda completa sigue abierta). Ver [`citas-entrantes-r5-20261221`](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r5-20261221/README.md).
+
+## 2026-12-23
+
+- #258: se cotejó la versión editorial exacta de Grossi, Royakkers y Dignum (2007) y se documentó como SRC-0182; se añadió una propuesta de inclusión en etapa 2 al piloto de la rama de avance, preservando las filas existentes.

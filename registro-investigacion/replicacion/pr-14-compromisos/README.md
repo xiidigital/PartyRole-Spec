@@ -2,7 +2,7 @@
 
 [Issue #135](https://github.com/xiidigital/PartyRole-Spec/issues/135) · [PR #137](https://github.com/xiidigital/PartyRole-Spec/pull/137) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [Fuente primaria SRC-0175](../../../02-bibliografia/SRC-0175.md) · [Análisis](../../../02-bibliografia/compromisos-sociales-agentes.md)
 
-La [traza S-0267](S-0267.json) registra la ruta editorial (HTTP 403), el registro de DOI Crossref (HTTP 200) y la copia pública alojada por un autor (HTTP 200, 43 páginas, SHA-256). El PDF conserva el aviso de derechos reservados y la versión final no se confirmó contra la ruta editorial. No se consultó material restringido.
+La [traza S-0267](S-0267.json) registra la ruta editorial (HTTP 403), el registro de DOI Crossref (HTTP 200) y la copia pública alojada por un autor (HTTP 200, 43 páginas, SHA-256). La copia de autor consultada históricamente llevaba aviso de derechos reservados y la versión final no se confirmó. El árbol candidato excluye el PDF de la rama histórica sin reescribirla; no se acredita custodia privada nueva ni redistribución. Se conserva la huella histórica en S-0267.
 
 ## Control estructural
 
@@ -25,3 +25,5 @@ sha256sum -c "$p/SHA256SUMS"
 ```
 
 El mismo agente puede hablar como proponente y oponente en diálogos distintos; la continuidad de sus actitudes entre esas sesiones queda fuera del modelo de la fuente. La lectura y sus límites están en [compromisos-sociales-agentes.md](../../../02-bibliografia/compromisos-sociales-agentes.md).
+
+El manifiesto actual solo verifica artefactos textuales presentes. La huella histórica del PDF reservado `cfdeb01ad0dfdc1d2fc2e3fa4313778bb8de3e4f70ea50b3737a4d6430389f74` queda registrada en S-0267.json; la corrección no valida de nuevo el texto ni resuelve su custodia. No se reintenta el 403 editorial.

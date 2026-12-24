@@ -1,0 +1,87 @@
+{
+  "repositorio": "xiidigital/PartyRole-Spec",
+  "base_main": {
+    "rama": "main",
+    "commit": "12e87523fd4d682a8de43c349c8c1b42f3e84889"
+  },
+  "seguimiento": {
+    "tema": "PR-04 / unidades al traducir PartyRole",
+    "issue": "https://github.com/xiidigital/PartyRole-Spec/issues/8",
+    "contraste_previo": "https://github.com/xiidigital/PartyRole-Spec/issues/29",
+    "coordinacion": "https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7791727069",
+    "pull_request": "https://github.com/xiidigital/PartyRole-Spec/pull/156"
+  },
+  "fuentes": {
+    "SRC-0006": {
+      "archivo": "02-bibliografia/SRC-0006.md",
+      "blob_git": "472773e2d2a478b0f35111fd4f9a1b9649e4ea3e",
+      "localizador": "E6.1-E6.2",
+      "alcance": "La explicación textual vincula rol y portador; los axiomas citados no fijan localmente una cardinalidad."
+    },
+    "SRC-0007": {
+      "archivo": "02-bibliografia/SRC-0007.md",
+      "blob_git": "8aee0b43aee3472755de1db434c92bdbaacd068f",
+      "localizador": "E7.1-E7.3",
+      "alcance": "Distinciones Role/RoleMixin en gUFO; no se equiparan con TMF."
+    },
+    "DnS/ExtendedDnS": {
+      "archivo": "02-bibliografia/dolce.md",
+      "blob_git": "ae09aa1894153c5900006c846414f769fe9c587c",
+      "version": "v397",
+      "localizador": "E8.1-E8.3; plays/played-by sin índice temporal"
+    },
+    "ARTS ODM 7.3": {
+      "ficha": "02-bibliografia/asignaciones.md",
+      "blob_git": "8d200323b8a88285890a3766d2528d23fb7a01be",
+      "fuente_primaria": "https://www.omg.org/retail-depository/arts-odm-73/%7BBC41808A-3A09-4435-A4EE-3C664952F2D2%7D%2B00000000.html",
+      "localizador": "PartyRoleAssignment, Entity Definition y Data Definition; PartyRoleAssignmentID, PartyID, PartyRoleTypeCode, StatusCode, EffectiveDate, ExpirationDate",
+      "comprobacion": "La tabla enumera los campos anteriores y no muestra una columna context_id. El identificador se describe como token técnico de PartyRoleAssignmentInstance."
+    },
+    "TMF669 Party Role Management": {
+      "ficha": "02-bibliografia/asignaciones.md",
+      "blob_git": "8d200323b8a88285890a3766d2528d23fb7a01be",
+      "version": "v5.0.0",
+      "localizador": "SRC-0045; PartyRole schema",
+      "fuente": "https://github.com/tmforum-apis/TMF669_PartyRole/blob/c55514aa2c28b5f63e328395b747457148800f99/TMF669-Party_Role_Management-v5.0.0.oas.yaml#L4737-L4805",
+      "alcance": "El recurso PartyRole tiene ID técnico y campos documentados en la ficha; el fixture no atribuye context_id como campo nativo."
+    },
+    "contraste_de_episodios": {
+      "archivo": "02-bibliografia/episodios.md",
+      "blob_git": "4cf4fd92a9fd59e0b2e31b9440575ce7e515be27",
+      "localizador": "OFBiz: clave PartyRole y PartyRelationship temporal"
+    }
+  },
+  "artefactos": {
+    "README.md": "d8c264c4ac7ffcc2157d4d89667fc880aa56d1d62814dad67876e0f7f58233ca",
+    "registros.json": "9ecef9ccc0a472f6f15ddfb8c438cb289ac2c9d671341258a17103ddffe83b73",
+    "verificar.py": "94a747e6810e8458f400709b330ae4642d256fd3978b46b66e1cbb044df67594",
+    "resultado.json": "d9a3bae1196575c90070696cce456995eeb2995c8a35fbd4a84394bf5bb8517e",
+    "repeticion.json": "d9a3bae1196575c90070696cce456995eeb2995c8a35fbd4a84394bf5bb8517e"
+  },
+  "reproduccion": {
+    "requisitos": "Python 3; sin dependencias externas.",
+    "comandos": [
+      "tmpdir=$(mktemp -d)",
+      "trap 'rm -rf \"$tmpdir\"' EXIT",
+      "python3 verificar.py < registros.json > \"$tmpdir/run-1.json\"",
+      "python3 verificar.py < registros.json > \"$tmpdir/run-2.json\"",
+      "cmp \"$tmpdir/run-1.json\" resultado.json",
+      "cmp \"$tmpdir/run-2.json\" repeticion.json",
+      "cmp \"$tmpdir/run-1.json\" \"$tmpdir/run-2.json\"",
+      "sha256sum -c SHA256SUMS"
+    ],
+    "resultado": {
+      "filas": 3,
+      "tipos": 1,
+      "pares_portador_tipo": 2,
+      "asignaciones_contextuales_del_fixture": 3,
+      "dos_corridas_iguales": true
+    }
+  },
+  "limites": [
+    "Todos los registros y context_id del fixture son sintéticos; context_id no es campo nativo declarado de ARTS ODM 7.3 ni TMF669.",
+    "La proyección contextual conserva los IDs técnicos del recurso TMF y de la fila ARTS; no los equipara a identidad ontológica.",
+    "La agrupación por tipo o por par portador-tipo pierde diferencias entre las filas de origen; conservar tres filas en la proyección contextual no implica reversibilidad general.",
+    "No se decide el número ni la identidad de roles BFO para P2 entre C1 y C2; no se establece equivalencia entre ontologías ni comportamiento de software real."
+  ]
+}

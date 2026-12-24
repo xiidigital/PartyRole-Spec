@@ -1,0 +1,83 @@
+{
+  "casos": [
+    {
+      "asignaciones_vigentes_en_fecha": [
+        "PR-A",
+        "PR-B"
+      ],
+      "conteo_asignaciones_vigentes": 2,
+      "dato_documental_observable": "AccountingSupplierParty para esta factura y fecha de emisión",
+      "datos_no_recuperables_desde_el_fragmento": [
+        "PartyRole.id",
+        "contexto_externo",
+        "validFor de cada asignación",
+        "autoridad",
+        "si ocurrió el suministro"
+      ],
+      "destino": "fragmento UBL 2.1 Invoice sintético",
+      "fecha_documento": "2026-06-15",
+      "fragmento_ubl": "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\"><cbc:ID>INV-2026-42</cbc:ID><cbc:IssueDate>2026-06-15</cbc:IssueDate><cac:AccountingSupplierParty><cac:Party><cac:PartyIdentification><cbc:ID schemeID=\"urn:fixture:party-id\">P-17</cbc:ID></cac:PartyIdentification></cac:Party></cac:AccountingSupplierParty></Invoice>",
+      "fuente": "TMF669 PartyRole v5.0.0 (instancias sintéticas)",
+      "id": "C1-tmf-a-ubl-invoice",
+      "reglas_de_enlace_externo": [
+        "TMF engagedParty.id P-17 = UBL PartyIdentification/ID P-17",
+        "TMF role Supplier → UBL AccountingSupplierParty; regla sintética, no norma"
+      ],
+      "salidas_documentales_identicas": true
+    },
+    {
+      "datos_omitidos_por_esta_regla_de_proyeccion": [
+        "Membership IRI",
+        "org:organization",
+        "URI de org:Role"
+      ],
+      "destino": "proyección parcial al subconjunto TMF669 PartyRole especificado en entrada.json",
+      "fuente": "W3C ORG 2014 Membership (instancias sintéticas)",
+      "id": "C2-org-membership-a-tmf-partyrole",
+      "membership_iris": [
+        "urn:fixture:membership:M1",
+        "urn:fixture:membership:M2"
+      ],
+      "nota": "No implica que TMF669 no pueda transportar relaciones o identificadores; no se asignó una correspondencia semántica para ello.",
+      "organizaciones_origen": [
+        "urn:fixture:org:O-1",
+        "urn:fixture:org:O-2"
+      ],
+      "salidas_identicas": true,
+      "salidas_partyrole": [
+        {
+          "@type": "PartyRole",
+          "engagedParty": {
+            "@type": "PartyRef",
+            "id": "P-17"
+          },
+          "role": "Supplier",
+          "validFor": {
+            "endDateTime": "2026-12-31T23:59:59Z",
+            "startDateTime": "2026-01-01T00:00:00Z"
+          }
+        },
+        {
+          "@type": "PartyRole",
+          "engagedParty": {
+            "@type": "PartyRef",
+            "id": "P-17"
+          },
+          "role": "Supplier",
+          "validFor": {
+            "endDateTime": "2026-12-31T23:59:59Z",
+            "startDateTime": "2026-01-01T00:00:00Z"
+          }
+        }
+      ]
+    }
+  ],
+  "conclusion": "Ambas proyecciones son muchos-a-uno bajo las reglas explícitas del fixture. La información perdida no puede recuperarse invirtiendo solo la salida; requiere enlaces o datos de origen externos.",
+  "limites": [
+    "Datos y transformaciones sintéticos; no son un mapeo normativo ni una recomendación de conformidad.",
+    "El fragmento UBL se usa para identificar una función declarada en un documento; no se valida contra XSD ni EN 16931.",
+    "No se infiere ejercicio general, autoridad, mandato legal, vacancia ni equivalencia entre vocabularios.",
+    "Las fechas se comparan localmente para el fixture; no se prueba una política de intervalos de producto."
+  ],
+  "version_fixture": "1.0.0"
+}

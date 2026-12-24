@@ -17,13 +17,13 @@ python3 registro-investigacion/replicacion/fase-1-roles-contexto/verificar_copia
 sha256sum /tmp/partyrole-ref-pub/*.pdf
 ```
 
-El directorio de salida es optativo. No se incorporan estos PDF al árbol versionado: el acceso público no prueba permiso de redistribución y no se encontró licencia explícita para las copias. Las copias examinadas en esta sesión están únicamente en el workspace local y no se afirma que vayan a persistir después del ciclo de vida del entorno. Por tanto, el requisito de archivo durable del hallazgo P1 de #134 permanece abierto; la huella y la recuperación reproducible no se presentan como sustituto de un archivo durable.
+El directorio de salida es optativo. No se incorporan estos PDF al árbol versionado: el acceso público no prueba permiso de redistribución y no se encontró licencia explícita para las copias. La corrida histórica solo acreditaba copias efímeras. El 24 de diciembre de 2026 se recuperaron las dos copias públicas exactas con autorización del titular para investigación privada. El [registro de custodia](custodia-privada-2026-12-24.json) conserva nombres lógicos, tiempos, tamaños y hashes idénticos; una segunda lectura local confirmó ambos. No se publican ni se acredita permiso de redistribución. Para repetir el control sin red, el titular puede ejecutar `sha256sum "$CUSTODIA_PRIVADA/SRC-0172.pdf" "$CUSTODIA_PRIVADA/SRC-0173.pdf"` en la custodia privada y comparar con el registro. Los comandos HTTP anteriores son la reproducción histórica, no instrucciones para reintentar sin autorización.
 
 ```mermaid
 flowchart LR
   U[URL pública registrada] --> H[HTTP y firma PDF]
   H --> D[Tamaño y SHA-256]
   D -->|coinciden| L[Recuperación local opcional]
-  D -. no demuestra .-> A[Archivo durable]
+  D --> L2[Custodia privada verificada el 24 dic 2026]
   R[Derechos no verificados] -. restringe .-> P[No publicar el PDF]
 ```
