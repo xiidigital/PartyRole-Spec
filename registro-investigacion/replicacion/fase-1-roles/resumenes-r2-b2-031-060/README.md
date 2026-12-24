@@ -56,3 +56,7 @@ flowchart LR
 ```
 
 La tanda no completa R2, no ratifica E-08 y no demuestra saturación. Su siguiente paso es leer los textos completos legítimos de las P priorizadas, empezando por las que aportan explícitamente contexto, asignación o participación, y resolver los registros sin resumen primario antes de cualquier decisión final.
+
+### Validación de procedencia del lote original
+
+Desde la carpeta del paquete, `python3 verificar_procedencia.py` coteja el blob Git del CSV fuente y 9 campos de 30 filas (270 comparaciones), rechaza una identidad alterada en memoria y no consulta proveedores. El resultado se conserva en `procedencia-verificada.json`. Esta prueba verifica los registros de procedencia, no el contenido de las fuentes consultadas ni su licencia de conservación.
