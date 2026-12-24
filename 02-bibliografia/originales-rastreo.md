@@ -34,9 +34,20 @@ Rastreo dirigido del 2026-12-13, hora de México, sobre registros Crossref, Open
 
 **Cotejar prioritario.** Mizoguchi et al. (2015), “Families of roles: A new theory of occurrent-dependent roles”, DOI 10.3233/AO-150148, por dependencia de occurrentes y temporalidad. Vieu, Borgo y Masolo (2008), “Artefacts and Roles”, DOI 10.3233/978-1-58603-923-3-121, por identidad y multiplicación de entidades. Barton et al. (2018), “The Identity of Dispositions”, DOI 10.3233/978-1-61499-910-2-113, por identidad del potencial. Almeida, Guizzardi y Santos Jr. (2009), ya en el contraste dirigido como SRC-0013, DOI 10.1080/17517570903046292.
 
-**Cotejar.** Gangemi y Mika (2003), DOI 10.1007/978-3-540-39964-3_44, antecedente de descripciones y situaciones. Duncan (2017), DOI 10.3233/AO-170175, interpretación de Turner en BFO. Röhl y Jansen (2011), DOI 10.1186/2041-1480-2-S4-S4, representación de disposiciones. Toyoshima, Barton y Ethier (2022), DOI 10.3233/AO-220267, para potencial y *affordances*, marcando autocontinuación.
+**Cotejar.** Gangemi y Mika (2003), DOI 10.1007/978-3-540-39964-3_44, antecedente de descripciones y situaciones. Röhl y Jansen (2011), DOI 10.1186/2041-1480-2-S4-S4, representación de disposiciones. Toyoshima, Barton y Ethier (2022), DOI 10.3233/AO-220267, para potencial y *affordances*, marcando autocontinuación.
 
 **Diferir.** Kozaki et al. (2012) sobre roles derivados, Boella y van der Torre (2006) sobre organizaciones, Borgo et al. (2014) sobre artefactos técnicos, Turner (2005), Miranda et al. (2016), Merrell et al. (2019), Toyoshima (2020) y Guarino sobre BFO y DOLCE, por menor estructura de rol propia o fondo ya cubierto. La introducción editorial de Boella, van der Torre y Verhagen se excluye como fuente teórica y se conserva solo como mapa.
+
+<a id="duncan-2017"></a>
+## Duncan (2017): incumplimiento de una especificación
+
+William D. Duncan (2017), “Ontological distinctions between hardware and software”, *Applied Ontology* 12(1), 5–32, [DOI 10.3233/AO-170175](https://doi.org/10.3233/AO-170175). Acceso dirigido el 2026-12-17 a la [copia de autor en ResearchGate](https://www.researchgate.net/publication/314128243_Ontological_distinctions_between_hardware_and_software); contraste de metadatos con la [ficha editorial SAGE](https://journals.sagepub.com/doi/10.3233/AO-170175). SAGE confirma autor, título, volumen, número, rango de páginas y DOI; ResearchGate identifica el archivo como copia del autor cargada por Duncan el 2017-12-12. La correspondencia de metadatos no prueba equivalencia binaria con la versión editorial.
+
+**Evidencia primaria.** En §2.4, que comienza al final de la página impresa 16, Duncan presenta la especificación como criterio de corrección del artefacto y analiza un caso de no conformidad. El ejemplo continúa al inicio de la página 17: una pila física que no permite añadir o retirar elementos por su parte superior no realiza lo exigido en la especificación. El localizador es §2.4, pp. impresas 16–17; no es el ejemplo posterior de *Lookup* en p. 18 ni el de LISP.
+
+**Interpretación y límite.** El pasaje respalda una distinción entre cumplir una especificación y el comportamiento efectivo de su artefacto físico. No es evidencia de asignación de un rol social, de autoridad, participación organizacional o ejercicio por una persona; la analogía de Toyoshima no convierte el caso de ingeniería en un caso organizacional.
+
+**Procedencia y derechos.** La copia visible está marcada “AUTHOR COPY”; la página editorial indica acceso restringido y derechos reservados de IOS Press y los autores. No se descargó, archivó ni redistribuyó el artículo. La lectura fue dirigida a §2.4, no una verificación exhaustiva de todas las páginas. Este cotejo confirma el contenido de la fuente citada; no vuelve a inspeccionar visualmente la llamada en SRC-0003.
 
 ## F-0001 tras el cotejo
 

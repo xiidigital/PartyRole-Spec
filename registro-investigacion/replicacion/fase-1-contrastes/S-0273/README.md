@@ -18,7 +18,7 @@ La [política de publicaciones y licencia IAFOR](https://papers.iafor.org/iafor-
 
 Leí el texto publicado en el visor web del editor. El trabajo discute cómo el diseño influye en normas, identidades y estereotipos de género; usa «roles sociales» como categorías o expectativas socioculturales. No formula una relación de asignación entre una parte y un tipo de rol, ni una identidad, autoridad, vigencia o cardinalidad de esa relación. La similitud léxica no satisface el criterio de Party–Role.
 
-**Decisión de cribado: excluir como fuente para modelar la relación formal Party–Role; conservar solo como resultado negativo de búsqueda contextual.** No se reserva ni asigna un `SRC-*`. Aunque la política IAFOR indica permiso general para redistribución no comercial con condiciones, no hace falta incorporar un PDF que no aporta evidencia directa al alcance. No se publica PDF.
+**Decisión de cribado: excluir como fuente para modelar la relación formal Party–Role; conservar solo como resultado negativo de búsqueda contextual.** No se reserva ni asigna un `SRC-*`. La política IAFOR indica permiso general para redistribución no comercial con condiciones. La decisión de no publicar PDF no constituye excepción al requisito de resguardo de AGENTS.md: no hay copia local acreditada y el hallazgo P1 de conservación permanece abierto. No se publica PDF.
 
 ## Reproducción y límites
 
@@ -31,3 +31,7 @@ python3 registro-investigacion/replicacion/fase-1-contrastes/S-0273/verificar_fu
 El script consulta Crossref y las dos páginas oficiales de IAFOR, comprueba DOI, título, páginas y términos de licencia, e imprime estados HTTP, tamaños y huellas de la respuesta obtenida. No descarga el PDF: reproduce el cotejo de metadatos y de las páginas editoriales, no la lectura ni el juicio de pertinencia. La [ficha oficial del archivo editorial](https://papers.iafor.org/submission83796/) permite localizar hoy la versión publicada (pp. 213–221), pero no identifica una versión binaria inmutable. No hay copia local ni huella del PDF, por lo que el resguardo reproducible sigue pendiente.
 
 Los datos de traza y la decisión están en [cotejo.json](cotejo.json). La búsqueda fue dirigida y no exhaustiva; este cotejo no modifica la etiqueta o decisión histórica de S-0268 ni reanuda E-05/Scopus.
+
+## Conciliación de seguimiento · 2026-12-24
+
+La [bitácora de main, corte #245](https://github.com/xiidigital/PartyRole-Spec/blob/bc110b94f379942b9a60f1ddb66327565cb7af46/registro-investigacion/bitacora-sesiones.md#L796) reutiliza esta evidencia textual registrada para una E1 aditiva de W4405824083. Es una lectura histórica en visor, no una copia reproducible del original. No se deduce otra alta en el piloto ni se modifica E-05/S-0268. La verificación de este corte consiste en contrastar el registro JSON y sus huellas de respuestas históricas declaradas; no se volvió a ejecutar el verificador que consulta páginas en Internet.

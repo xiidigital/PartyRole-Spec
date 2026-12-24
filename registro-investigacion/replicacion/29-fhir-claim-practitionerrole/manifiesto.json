@@ -1,0 +1,61 @@
+{
+  "archivos": [
+    {
+      "ruta": "ref/pub/SRC-0119_fhir-r5-core-5.0.0_Claim-elements.json",
+      "sha256": "5abfbfd2224a0914d1dbd3e44b18411067c0fd231ec520140c03a6e98572f117"
+    },
+    {
+      "ruta": "ref/pub/SRC-0119_fhir-r5-core-5.0.0_PractitionerRole-elements.json",
+      "sha256": "979db7bfc7ccfe1d2ccc26317e5a62e3187c702e0b6a235969fe569df8ac49ea"
+    },
+    {
+      "ruta": "ref/pub/SRC-0119_fhir-r5-core-5.0.0_ValueSet-claim-use.json",
+      "sha256": "a2f953d19e853aefa777d1b5a60f4c269edba072eaf65874ebd789a2f049a964"
+    },
+    {
+      "ruta": "ref/pub/SRC-0119_fhir-r5-core-5.0.0_package.json",
+      "sha256": "5ee555ae53b7688664d13e7862b48686d0939a70a70668502d25ddc82215c923"
+    }
+  ],
+  "extraccion": "package.json exacto y elementos snapshot.element seleccionados de dos StructureDefinition; las extracciones no son recursos StructureDefinition completos.",
+  "identificador": "SRC-0119",
+  "licencia": "CC0-1.0",
+  "nivel": "Cotejo de definiciones y extractos seleccionados del paquete; no instancia observada ni acto real.",
+  "originales_cotejados": [
+    {
+      "ruta_en_paquete": "package/package.json",
+      "sha256": "5ee555ae53b7688664d13e7862b48686d0939a70a70668502d25ddc82215c923"
+    },
+    {
+      "ruta_en_paquete": "package/StructureDefinition-Claim.json",
+      "seleccion": [
+        "Claim.use",
+        "Claim.item.careTeamSequence",
+        "Claim.careTeam.sequence",
+        "Claim.careTeam.provider",
+        "Claim.item.serviced[x]",
+        "Claim.item.encounter"
+      ],
+      "sha256": "56e13f55a1334183113539ad69caa4d865c17fb4ce285efa07c2a5d0f9abfd47"
+    },
+    {
+      "ruta_en_paquete": "package/StructureDefinition-PractitionerRole.json",
+      "seleccion": [
+        "PractitionerRole.id",
+        "PractitionerRole.period",
+        "PractitionerRole.practitioner",
+        "PractitionerRole.organization",
+        "PractitionerRole.code"
+      ],
+      "sha256": "5684c19b945e3c68de61cbbc78fbbe695ff29ae39a14c078092d8f9e9b0283f6"
+    },
+    {
+      "ruta_en_paquete": "package/ValueSet-claim-use.json",
+      "sha256": "a2f953d19e853aefa777d1b5a60f4c269edba072eaf65874ebd789a2f049a964"
+    }
+  ],
+  "paquete": "hl7.fhir.r5.core",
+  "sha256_archivo_distribucion": "09f22107bef64313545a50d2c127d20f81173c499a395672fae089bc23e72fab",
+  "url_descarga": "https://registry.npmjs.org/hl7.fhir.r5.core/-/hl7.fhir.r5.core-5.0.0.tgz",
+  "version": "5.0.0"
+}

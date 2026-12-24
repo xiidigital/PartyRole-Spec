@@ -1,6 +1,6 @@
 # S-0272 · KIMAS 2003: agentes, roles y contexto organizativo
 
-[Issue #145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR #146](https://github.com/xiidigital/PartyRole-Spec/pull/146) · Fase 1 / PR-12
+[Issue #145](https://github.com/xiidigital/PartyRole-Spec/issues/145) · [Coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [PR #146](https://github.com/xiidigital/PartyRole-Spec/pull/146) · [PR #170](https://github.com/xiidigital/PartyRole-Spec/pull/170) · Fase 1 / PR-12
 
 ## Pregunta y alcance
 
@@ -23,6 +23,11 @@ La [página de publicaciones del coautor](https://jomifred.github.io/publication
 El resumen describe conceptos ontológicos anotados con el contexto organizativo en que se aprendieron y usaron, razonamiento de agentes sobre uso y privacidad y roles sociales en comunidades web. El visor permitió observar también pasajes sobre MOISE+, roles y grupos, pero no fue posible establecer si esa copia es la versión aceptada o final. Esas observaciones se registran como exploratorias, no como evidencia confirmada. Para la evaluación sustantiva se toma solo el resumen verificable; este no demuestra un modelo de asignación Party–Role, identidad de la parte, autoridad, vigencia ni cardinalidad.
 
 **Nivel de lectura:** metadatos y resumen verificables; se observaron pasajes en un PDF de seis páginas servido desde el directorio institucional del coautor, pero la versión exacta no se pudo identificar. Esas observaciones no se usan como evidencia confirmatoria ni equivalen a lectura analítica completa. No se descargó ni conservó PDF, no se asigna SRC y no se afirma licencia abierta para redistribución.
+
+
+## Cotejo dirigido adicional
+
+La observación exploratoria anterior se amplió con un cotejo selectivo de pasajes sobre roles, estados organizativos y contexto de uso, sin descargar ni archivar el PDF. El resultado y sus localizadores están en el [cotejo dirigido](cotejo-dirigido.md). La versión exacta sigue sin identificarse y no se acredita permiso de archivo o redistribución; el resumen y los metadatos del registro de #146 siguen siendo la evidencia confirmatoria.
 
 ## Reproducción y límites
 
