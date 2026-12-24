@@ -152,3 +152,10 @@ Tras #272 integrado en `ab3714c879910771be4d94ebf095bf575b6555ca`, se concilian 
 Responsable: César Benjamín. 225 cotejos dirigidos; cinco I, dos E2 y 218 P conservadas. Los 61 pasajes son subconjunto de los 205 históricos, sin doble conteo. Base #273: 557 filas, 544 definitivas. Resultado: 564 filas, 551 definitivas de 2346, 114 I, 421 E1, 13 E2, 3 D, 13 A y 1795 pendientes. Fase 1 abierta. Sin nuevas consultas ni recibos de citas.
 
 [Expediente y fichas](registro-investigacion/replicacion/fase-1-roles/adenda-e05-225-siete-dictamenes-20261224/README.md). Próxima acción: continuar cotejos exactos pendientes; acceso, versión, permiso o mecanismo insuficientes conservan P.
+
+
+## 24 de diciembre de 2026 · Recepción dirigida E-05 #131 / #76
+
+Responsable: César Benjamín. Ronda dirigida E-05 #131/#76 (corte 2026-12-12, autorización expresa 24-XII-2026): de 40 W, 39 recibos terminales (7 ceros reales), 1 parcial W2514588022 con 100/1440 y 1340 no recuperadas. Resolución ECGI SRC-003 discordante: capítulo Cambridge 2019 como DOI primario; cero recibos exactos de esa edición, no cero citas. 560 pares, 538 W, 470 DOI únicos, 68 sin DOI; 39 coincidencias exactas y 499 sin coincidencia exacta provisional tras cruce archivado, no nuevos globales definitivos. 43 solicitudes físicas, incluidas dos recapturas exactas por fallo de custodia local y una resolución DOI; no duplicar pares. De 118 I históricas: 73 recibos previos + 39 terminales por W = 112; 111 inequívocos por edición (W2056265290 discrepante), 6 sin recibo propio terminal W (4 altas posteriores sin consultar, 1 parcial, 1 ECGI) y 7 sin propio inequívoco por edición. 555 decisiones definitivas/2346, 1791 pendientes, 118 I; sin cambio de piloto, fuentes o denominador. No adjudicar candidatos, no cerrar Fase 1 ni iniciar ampliación. La continuación de cursor requiere autorización y acceso legítimo.
+
+[Expediente de recibos](registro-investigacion/replicacion/fase-1-roles/ronda-entrantes-dirigida-40W-20261224/README.md). Próximo paso: completar sólo con autorización y credencial legítima, y después conciliar las obras resultantes sin alterar selección.
