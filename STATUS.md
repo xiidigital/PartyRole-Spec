@@ -280,3 +280,7 @@ Se verificó el paquete de #193 sobre la base actual de `main`. El verificador c
 ## Corte de selección 24 de diciembre de 2026
 
 [#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
+
+### PR-12 · cotejo textual dirigido R1 · #229 · 2026-12-24
+
+La ficha de tres obras conserva los pasajes y límites ya cotejados, incluido Toyoshima et al. (W4206325157, DOI 10.3233/FAIA210371). No se encontró en los archivos versionados una copia de esa obra; la ficha registra que la ficha editorial declara CC BY-NC 4.0, pero que no se revalidó el aviso en la copia exacta consultada. Por eso no se añadió binario ni se presenta la conservación como resuelta: el P1 de custodia sigue abierto. Esta rama se sincronizó con `main` `e1db477537ad3f2fad8767436863b6cde3baf37e`; el resultado no cambia la selección ni las P históricas.

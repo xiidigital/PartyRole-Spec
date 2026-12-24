@@ -1001,3 +1001,7 @@ Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d
 ### 2026-12-24 · Adenda E-05
 
 Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
+
+### 2026-12-24 · seguimiento de lectura R1 · PR #229
+
+Sincronicé la rama existente con `main` `e1db477537ad3f2fad8767436863b6cde3baf37e` y registré el estado del cotejo de tres obras en `STATUS.md`. No se hicieron búsquedas ni descargas. Toyoshima (W4206325157, DOI 10.3233/FAIA210371) no tiene copia archivada en los archivos versionados; aunque la ficha del editor declara CC BY-NC 4.0, no quedó comprobado el aviso en la copia exacta previamente consultada. No se añade el PDF ni se cambia su P histórica. La custodia sigue pendiente; la nota conserva los pasajes y límites anteriores.
