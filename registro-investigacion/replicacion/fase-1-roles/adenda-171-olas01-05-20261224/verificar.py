@@ -1,11 +1,11 @@
 import csv, io, hashlib, json, pathlib, collections, argparse
-BASE='06e4774aa4265ee359f1d99504d27e30d4b980a8'
+BASE='2bf9661979b79dfdfdbb36d2205638010dd94c34'
 PILOTO='registro-investigacion/piloto.csv'
 FUENTES='02-bibliografia/fuentes.csv'
-PH='10a6758b23063d2b795468e003efbc132dbe7ca1743390d422f0850fd6e9858d'
-FH='d395e3c0211ace7b2d4da30212c0e5026d23b968fb3aaf5f7f8a25fe56e0e3ab'
-PLEN=284627
-FLEN=57370
+PH='23afec3a121741e432c3fc5b20fecc13509ddb84bf0c61db881bc2e44935e3ba'
+FH='7f31dce4223d6b79a5c91a1d36db387a6da6cea394dac94083473b824fbcad40'
+PLEN=287259
+FLEN=60195
 EXPECTED={'W7161224003':'SRC-0196','W2952245401':'SRC-0197','W2400648181':'SRC-0198','W2131590212':'SRC-0199'}
 BLOCKED={'W4410404941','W2497874741','W1911903701','W201563358'}
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -29,17 +29,19 @@ def verify(p,f,data):
     ensure(sha(p[:PLEN])==PH and sha(f[:FLEN])==FH,'prefijo histórico')
     ensure(p[PLEN:]==pe and f[FLEN:]==fe,'apéndices exactos')
     old=rows(p[:PLEN]); new=rows(p); src=rows(f)
-    ensure(len(old)==521 and len(new)==525 and len({r['id'] for r in new})==525,'conteos/duplicados')
+    ensure(len(old)==525 and len(new)==529 and len({r['id'] for r in new})==529,'conteos/duplicados')
+    ensure({r['id'] for r in old[-4:]}==BLOCKED and all(r['etapa1']=='P' and r['etapa2']=='I' for r in old[-4:]),'cuatro I previas preservadas')
+    ensure([r['id'] for r in rows(f[:FLEN])[-4:]]==['SRC-0192','SRC-0193','SRC-0194','SRC-0195'],'SRC previas preservadas')
     ensure([r['id'] for r in new[-4:]]==list(EXPECTED),'orden/salto')
     ensure(not any(r['id'] in EXPECTED for r in old),'identidad ya adjudicada')
     ensure(all(r['etapa1']=='P' and r['etapa2']=='I' for r in new[-4:]),'transición')
     count=collections.Counter((r['etapa1'],r['etapa2']) for r in new)
-    ensure(count=={('E1',''):374,('P','I'):87,('P','E1'):41,('P','A'):13,('P','E2'):7,('D',''):3},'saldos')
+    ensure(count=={('E1',''):374,('P','I'):91,('P','E1'):41,('P','A'):13,('P','E2'):7,('D',''):3},'saldos')
     ensure(len({r['id'] for r in src})==len(src),'SRC duplicado')
     ensure([r['id'] for r in src[-4:]]==list(EXPECTED.values()),'SRC exactos')
-    return {'base':BASE,'filas':525,'definitivas':512,'I':87,'pendientes_universo':1834,'piloto_sha256':sha(p),'fuentes_sha256':sha(f),'prefijo_sha256':PH,'ids':list(EXPECTED)}
+    return {'base':BASE,'filas':529,'definitivas':516,'I':91,'pendientes_universo':1830,'piloto_sha256':sha(p),'fuentes_sha256':sha(f),'prefijo_sha256':PH,'ids':list(EXPECTED)}
 def negatives(p,f,d):
-    checks=[('prefijo',b'X'+p[1:],f,d),('apendice',p[:-1],f,d),('fuentes',p,f+b'X',d),('bloque_ajeno',p,f,[dict(d[0],w='W4410404941')]+d[1:]),('duplicado',p,f,[d[0],d[0]]+d[2:]),('orden',p,f,list(reversed(d)))]
+    checks=[('prefijo',b'X'+p[1:],f,d),('anterior_4I',p[:PLEN-1]+b'X'+p[PLEN:],f,d),('SRC_previas',p,f[:FLEN-1]+b'X'+f[FLEN:],d),('apendice',p[:-1],f,d),('fuentes',p,f+b'X',d),('bloque_ajeno',p,f,[dict(d[0],w='W4410404941')]+d[1:]),('duplicado',p,f,[d[0],d[0]]+d[2:]),('orden',p,f,list(reversed(d)))]
     ans={}
     for name,pp,ff,dd in checks:
         try: verify(pp,ff,dd)
