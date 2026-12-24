@@ -157,4 +157,4 @@ flowchart LR
 
 ## Cotejo original de PR-03 · 2026-12-24
 
-- [SRC-0189 · Mental Capabilities](SRC-0189.md) · CEUR Vol. 2931, paper 25; copia pública CC BY 4.0 archivada; cotejo dirigido, sin cambio de selección formal.
+- [SRC-0190 · Mental Capabilities](SRC-0190.md) · CEUR Vol. 2931, paper 25; copia pública CC BY 4.0 archivada; cotejo dirigido, sin cambio de selección formal.

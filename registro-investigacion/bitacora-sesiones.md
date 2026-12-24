@@ -999,4 +999,8 @@ Se cotejaron las copias editoriales conservadas de W7155966901 y W2056265290. Se
 
 ### 2026-12-24 · cotejo original de Merrell et al. · PR #224
 
-Corregí el localizador de roles a la p. 4 del PDF CEUR, confirmado directamente. La primera página declara CC BY 4.0; archivé la copia oficial como `ref/pub/SRC-0189_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`) y añadí la ficha SRC-0189. Actualicé el registro de fuentes, el inventario de `ref/`, `STATUS` e índice. El cotejo permanece dirigido; no cambia el corte de #207 ni adjudica separadamente la cita conjunta de SRC-0003. El PR espera revisión exacta; no fusionado.
+Corregí el localizador de roles a la p. 4 del PDF CEUR, confirmado directamente. La primera página declara CC BY 4.0; archivé la copia oficial como `ref/pub/SRC-0190_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`) y añadí la ficha SRC-0190. Actualicé el registro de fuentes, el inventario de `ref/`, `STATUS` e índice. El cotejo permanece dirigido; no cambia el corte de #207 ni adjudica separadamente la cita conjunta de SRC-0003. Se requiere revisión del head renumerado.
+
+### 2026-12-24 · R2 B2, ordinales 1–30 · PR #193
+
+El PR #193 se fusionó en `main` mediante `bc110b94f379942b9a60f1ddb66327565cb7af46`. El verificador compara 30 filas y seis campos contra el CSV fijado de #184; dos ejecuciones fueron idénticas y `sha256sum -c SHA256SUMS` pasó (7/7). Rechazó mutaciones de posición y OpenAlex ID. El README ya describe las pruebas ejecutadas. La selección se conserva: 21 P, 6 A, 3 E1; cero I formal.

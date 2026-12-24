@@ -278,4 +278,8 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 
 ### PR-03 · cotejo original de Merrell et al. (2019) · #224 · 2026-12-24
 
-Se corrigió el localizador de “Do these Structures bear Roles?” a la p. 4 del PDF, corroborado en la fuente oficial CEUR. La licencia CC BY 4.0 declarada en la primera página permite conservar la copia pública; se archivó como `SRC-0189` con 7 páginas, 403,387 bytes y SHA-256 registrado en su ficha. Se actualizó el catálogo, el índice, el registro de fuentes y la bitácora. No se añade obra ni llamada, no se atribuye por separado la cita conjunta de SRC-0003 y no cambia la selección formal. #224 espera revisión exacta del nuevo head.
+Se corrigió el localizador de “Do these Structures bear Roles?” a la p. 4 del PDF, corroborado en la fuente oficial CEUR. La licencia CC BY 4.0 declarada en la primera página permite conservar la copia pública; se archivó con 7 páginas, 403,387 bytes y SHA-256 registrado en su ficha. Para evitar colisión con SRC-0189 asignado a AMOD en #266, la ficha de Merrell se renumera como SRC-0190 en esta rama. Se actualiza el catálogo, el índice, el registro de fuentes y la bitácora. No se añade obra ni llamada, no se atribuye por separado la cita conjunta de SRC-0003 y no cambia la selección formal. #224 requiere revisión del nuevo head.
+
+### R2 B2, ordinales 1–30 · #193 · 2026-12-24
+
+El paquete de #193 se fusionó en `main` en `bc110b94f379942b9a60f1ddb66327565cb7af46`. Su verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida el hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Mutaciones de procedencia, incluida una sustitución de OpenAlex ID, se rechazaron. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero.
