@@ -152,3 +152,7 @@ La rama de consolidación reutiliza `27ed3efc` sobre el `main` `8143925a40c3157b
 ### E-05 · cotejo textual de W2130863642 · #258 · 2026-12-23
 
 El texto editorial exacto de Grossi, Royakkers y Dignum (2007), DOI 10.1007/s10506-007-9054-0, quedó cotejado en §§2.1, 3.1–3.2 y 5.3. Formaliza estructura entre roles, agentes, enactment y deberes ligados a responsabilidad. La propuesta de etapa 2 es I, sin extenderla a mandato jurídico general. Ficha y copia pública atribuida: [SRC-0182](../02-bibliografia/SRC-0182.md). La fila del piloto conserva etapa 1 P y registra la propuesta de etapa 2. #258 queda pendiente de integrar esta evidencia a `main`; no hay cambios en los otros siete issues.
+
+### PR-12 · cribado R2 B2, ordinales 1–30 · #193 · 2026-12-24
+
+Paquete sincronizado con `main` y verificador corregido para contrastar seis campos contra la exportación fuente fijada por blob Git. Dos corridas idénticas y 7/7 huellas; controles negativos rechazan sustituciones. Se preservan 21 P, 6 A, 3 E1 provisionales y cero inclusiones. [PR #193](https://github.com/xiidigital/PartyRole-Spec/pull/193) espera revisión exacta del nuevo head antes de integrarse.

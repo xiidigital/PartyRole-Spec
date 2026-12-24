@@ -6,11 +6,11 @@
     "P": 21
   },
   "files": {
-    "README.md": "4e8e1043b0300dc5ac34af08865a5b8a6c9800b85112875a4fe392fe7a3235c8",
-    "run-1.json": "77f8bb9fb69a99611f98077c6d66d1f2f6f45794cd1d7ac7cc9def9b94621c04",
-    "run-2.json": "77f8bb9fb69a99611f98077c6d66d1f2f6f45794cd1d7ac7cc9def9b94621c04",
+    "README.md": "5d233fc9e2ccd3f02f97a1dee3a4f3651ea4bd6fb4765b7c84d6627622d3ae6c",
+    "run-1.json": "9ccfe9a0810c1b4bbe06c87c3109e7b62a07c0429a6e76559f1a2dfa2f12fde4",
+    "run-2.json": "9ccfe9a0810c1b4bbe06c87c3109e7b62a07c0429a6e76559f1a2dfa2f12fde4",
     "screening-b2-001-030.csv": "2f8fc518e166e7137888b7d67001315e4e9708ceb5f8927dfbe6e155b1585af8",
-    "verify.py": "ef83ee3129bae5ef4240a37d7c7a69c6888d1f107eaaa4bcc6d8d5a35bc3e491",
+    "verify.py": "14f3814c4c4fd6a4f282e2e79af3658c605a019f24b1866edcb7786c2a6b78ac",
     "source-rows.jsonl": "66f8325f8e0581e343cec25a9c1e70653b3ade10e3c0adb1da04ff8a68114e8c"
   },
   "follow_up_issue": "https://github.com/xiidigital/PartyRole-Spec/issues/131",
@@ -61,9 +61,10 @@
       "semilla_openalex_id": "seed_openalex_id",
       "source_position": "source_position"
     },
-    "source_row_crosscheck": "30/30 rows matched by ordinal, OpenAlex ID, DOI, seed SRC, seed OpenAlex ID, and source_position during preparation from the pinned GitHub blobs.",
-    "updated_verifier_execution": "Pendiente: el entorno Cloud no permitió iniciar el comando por ENOSPC; las trazas run-1/run-2 son anteriores al control y no lo acreditan.",
-    "checked_on": "2026-12-18",
-    "source_excerpt_sha256": "66f8325f8e0581e343cec25a9c1e70653b3ade10e3c0adb1da04ff8a68114e8c"
+    "source_row_crosscheck": "30/30 filas cotejadas en los seis campos con screening-batch-02.csv del blob Git fijado; el verificador recalcula y valida ese blob al ejecutarse.",
+    "updated_verifier_execution": "Ejecutado dos veces en Python 3.12.16 desde copia aislada el 2026-12-24; ambas salidas idénticas y se cotejó el CSV fuente real del repositorio con el blob Git fijado.",
+    "checked_on": "2026-12-24",
+    "source_excerpt_sha256": "66f8325f8e0581e343cec25a9c1e70653b3ade10e3c0adb1da04ff8a68114e8c",
+    "negative_controls": "180 mutaciones independientes de los seis campos por fila rechazadas en memoria; pruebas sobre copias temporales rechazaron una mutación de posición y una sustitución de openalex_id con código de salida 1."
   }
 }
