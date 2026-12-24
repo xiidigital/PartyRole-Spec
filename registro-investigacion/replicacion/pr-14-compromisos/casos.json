@@ -1,0 +1,24 @@
+{
+  "fuente": "SRC-0175",
+  "nota": "Proyección estructural de §4.4, no implementación de Role-SL ni de la semántica completa de Fornara y Colombetti.",
+  "roles": [
+    {"id": "i", "agente": "A", "tipo": "speaker", "sesion": "s1"},
+    {"id": "j", "agente": "B", "tipo": "hearer", "sesion": "s1"},
+    {"id": "i2", "agente": "A", "tipo": "proponent", "sesion": "s2"}
+  ],
+  "solicitud": {
+    "acto": "request(i,j,Done(j,dishes),true)",
+    "debtor": "j",
+    "creditor": "i",
+    "contenido": "Done(j,dishes)",
+    "estado_inicial": "unset",
+    "estado_tras_rechazo": "canceled"
+  },
+  "propuesta": {
+    "acto": "propose(j,i,Done(i,garbage),Done(j,dishes))",
+    "compromisos": [
+      {"debtor": "i", "creditor": "j", "contenido": "Done(i,garbage)", "condicion": "Done(j,dishes)", "estado": "unset"},
+      {"debtor": "j", "creditor": "i", "contenido": "Done(j,dishes)", "condicion": "sigma", "estado": "pending"}
+    ]
+  }
+}
