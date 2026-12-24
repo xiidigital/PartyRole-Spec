@@ -38,4 +38,3 @@ assert manifest["reproduction"]["pdfs_included"]==0
 assert manifest["reproduction"]["saturation"] is False
 out={"package":"R2-B4-121-150","source_head":manifest["source"]["head"],"source_blob":manifest["source"]["git_blob"],"ordinal_range":[121,150],"rows":len(records),"openalex_ids":30,"doi_rows":25,"distinct_dois":25,"source_stage1":{"P":30},"formal_inclusion":{"not decided":30},"review":{"summary_or_text":23,"metadata_pending":7},"overlap":{"prior_rows_checked":150,"id_or_doi_matches":0},"non_destructive":True,"provider_queries":0,"pdfs":0,"protocol_changed":False,"saturation":False}
 sys.stdout.write(json.dumps(out,ensure_ascii=False,sort_keys=True,separators=(",",":"))+"\n")
-

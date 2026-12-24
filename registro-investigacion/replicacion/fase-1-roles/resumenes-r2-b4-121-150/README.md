@@ -28,3 +28,7 @@ sha256sum -c SHA256SUMS
 
 El verificador lee únicamente archivos versionados en esta carpeta. No hace consultas de red ni reescribe salidas. Las salidas esperadas `run-1.json` y `run-2.json` son iguales byte a byte. El manifiesto registra el corte fuente y los blobs comparados para la auditoría de solapamiento.
 
+
+### Validación de procedencia del lote original
+
+Desde la carpeta del paquete, `python3 verificar_procedencia.py` coteja el blob Git del CSV fuente y 9 campos de 30 filas (270 comparaciones), rechaza una identidad alterada en memoria y no consulta proveedores. El resultado se conserva en `procedencia-verificada.json`. Esta prueba verifica los registros de procedencia, no el contenido de las fuentes consultadas ni su licencia de conservación.
