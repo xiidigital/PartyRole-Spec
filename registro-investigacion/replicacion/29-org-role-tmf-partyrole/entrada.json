@@ -1,0 +1,23 @@
+{
+  "fixture_version": "1.0.0",
+  "source_versions": {
+    "w3c_org": "W3C ORG Recommendation 2014-01-16, §§2.2, 5.3.4–5.3.5",
+    "tmf669": "Party Role Management v5.0.0; OAS YAML at c55514aa2c28b5f63e328395b747457148800f99"
+  },
+  "org": {
+    "roles": [
+      {"id": "R", "label": "CTO"}
+    ],
+    "memberships": [
+      {"id": "M1", "role_id": "R", "member_id": "P1", "organization_id": "O1", "during_id": "E1"},
+      {"id": "M2", "role_id": "R", "member_id": "P2", "organization_id": "O2", "during_id": "E2"}
+    ]
+  },
+  "tmf669_projection": {
+    "json_pointer": "#/components/schemas/PartyRole",
+    "party_roles": [
+      {"id": "test-pr-1", "role": "CTO", "engagedParty": {"id": "test-party-1"}},
+      {"id": "test-pr-2", "role": "CTO", "engagedParty": {"id": "test-party-2"}}
+    ]
+  }
+}

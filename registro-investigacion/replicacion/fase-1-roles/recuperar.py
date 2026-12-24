@@ -32,15 +32,17 @@ def consultar(indice, cadena, cursor, directorio):
         params = {"query.title": cadena, "filter": f"until-pub-date:{CORTE}",
                   "rows": 100, "cursor": cursor, "sort": "score", "order": "desc"}
     url_publica = base + "?" + urlencode(params)
-    url = url_publica
+    headers = {"Accept": "application/json", "User-Agent": "PartyRole-Spec literature retrieval/1.0"}
     key = os.environ.get("OPENALEX_API_KEY") if indice == "openalex" else None
     if key:
-        url += "&" + urlencode({"api_key": key})
+        # Keep credentials out of query strings, process output, and saved URLs.
+        headers["Authorization"] = f"Bearer {key}"
     log = {"indice": indice, "cadena": cadena, "url_sin_credenciales": url_publica,
-           "inicio_cdmx": ahora, "autenticacion_de_entorno": bool(key)}
+           "inicio_cdmx": ahora, "autenticacion_de_entorno": bool(key),
+           "esquema_autenticacion": "Authorization: Bearer (valor omitido)" if key else None}
     datos = []
     try:
-        req = Request(url, headers={"Accept": "application/json", "User-Agent": "PartyRole-Spec literature retrieval/1.0"})
+        req = Request(url_publica, headers=headers)
         with urlopen(req, timeout=22) as r:
             log["http"] = r.status
             j = json.load(r)

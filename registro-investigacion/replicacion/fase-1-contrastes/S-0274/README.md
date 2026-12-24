@@ -10,7 +10,7 @@ Este caso se limita a los actos asentados por la Village of Sea Cliff, Nueva Yor
 
 ## Procedencia y localizadores
 
-Consulta dirigida del sitio oficial de Sea Cliff el 2026-12-16, 06:03 CDMX. Consultas usadas: `site:seacliff-ny.gov "Edward Lieberman" "Mayor" minutes` y búsqueda de las actas por fecha. Los seis registros siguientes se abrieron y cotejaron in situ desde el sitio municipal. No se descargaron, guardaron, adjuntaron ni redistribuyeron PDFs.
+Consulta dirigida del sitio oficial de Sea Cliff el 2026-12-16, 06:03 CDMX. Consultas usadas: `site:seacliff-ny.gov "Edward Lieberman" "Mayor" minutes` y búsqueda de las actas por fecha. Los seis registros siguientes se cotejaron mediante las rutas municipales, con los niveles de acceso diferenciados en la tabla; el acta del 1 de mayo se cotejó por contenido indexado, no por acceso directo a sus bytes. No se descargaron, guardaron, adjuntaron ni redistribuyeron PDFs.
 
 | Registro | Contexto y fecha del documento | Evidencia que declara | Versión y alcance |
 | --- | --- | --- | --- |
@@ -68,4 +68,9 @@ flowchart LR
 
 El expediente registra el nombramiento y aceptación/juramento de Lieberman, luego la decisión de nombrar a Michael Mandarino efectiva el 01-feb para el resto del año oficial. El 01-may el Board aprobó formalmente una resolución que dirige una tarea al cargo de Superintendent of Buildings, sin nombrar a quien la ejecutaría ni documentar su cumplimiento. El boletín de septiembre contiene un autoinforme de Mike Mandarino; el de diciembre identifica por nombre completo a Michael Mandarino en el mismo cargo, corroborando la forma del nombre pero sin probar la ejecución de la directiva. La fecha 03-abr corresponde al periodo de alcalde según el acta de octubre; estos registros no fijan la fecha terminal de la designación de Mandarino. No inferir ejecución individual, mandato vigente, vacancia ni falta de ejercicio.
 
-No se reanudan E-05, Scopus ni la paginación; no se cambian STATUS, índice o alcance de #29.
+No se reanudan E-05, Scopus ni la paginación; no se cambia el alcance de #29. STATUS, índice y bitácora incorporan el seguimiento S-0274 sin alterar las demás entradas.
+
+### Adenda de distinción de actos · 2026-12-24
+
+El [comentario de #151](https://github.com/xiidigital/PartyRole-Spec/issues/151#issuecomment-7859309629) registra que la resolución 32 contiene la designación colectiva de ocho robles patrimoniales por el Board y dos instrucciones distintas: incorporación a la lista por la Village Clerk y anotación en el expediente por el Superintendent of Buildings. No se acredita el cumplimiento de ninguna instrucción ni se atribuye la ejecución a Mandarino. La acreditación de una no sería prueba de la otra. El [cotejo previo del expediente](https://github.com/xiidigital/PartyRole-Spec/issues/151#issuecomment-7851752691) no localizó anotación fechada y atribuible relativa a esa propiedad; esto no demuestra ausencia de ejecución. El acta del 1 de mayo se mantiene como contenido indexado y no como copia preservada. El P1 de conservación continúa abierto y no se realizó nueva consulta.
+

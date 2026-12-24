@@ -12,6 +12,41 @@ La consolidación metodológica cerró con un [piloto verificado](registro-inves
 
 El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fundamentos suficientes para representar actores, identidades, roles, relaciones y participación entre dominios. Las propuestas previas constituyen antecedentes de investigación, no requisitos del resultado. La investigación mantiene separados la evidencia documental, el análisis y la eventual formulación conceptual; la implementación permanece fuera de esta etapa.
 
+## Panorama de la investigación
+
+Los estándares no siempre llaman «rol» a la misma unidad. W3C ORG separa el rol de la membresía en una organización; TMF669 registra el papel de una parte en un contexto; ARTS distingue un tipo de rol de su asignación identificada; UBL declara funciones dentro de un documento, como proveedor contable o comprador. Estas diferencias importan para traducir entre modelos: una factura permite identificar la parte que se declaró en esa función, pero no reconstruir, por sí sola, qué asignación la respaldaba ni si había autorización.
+
+La pregunta que organiza el trabajo es **qué información debe conservarse para poder comparar y traducir esos registros sin inventar vínculos o perder la trazabilidad**. Parte, tipo, asignación contextual, participación observada y autoridad son distinciones de análisis, no clases ya adoptadas por una especificación.
+
+```mermaid
+flowchart LR
+  F["Estándar y versión"] --> R["Registro de origen"]
+  R --> U["Unidad representada: parte, tipo, asignación o función documental"]
+  U --> T["Traducción: qué conserva y qué pierde"]
+  E["Actos e instrumentos de autoridad"] --> V["Evidencia que se comprueba por separado"]
+```
+
+## Qué ya está disponible
+
+| Resultado | Qué permite consultar o reproducir | Límite |
+| --- | --- | --- |
+| **Fase 0 cerrada:** [protocolo y salida del piloto](registro-investigacion/salida-fase-0.md#verificación-final-y-relevo-a-fase-1). | Decisiones de búsqueda, selección y registro documental que habilitaron la fase 1. | El piloto no cierra el corpus ni constituye una revisión exhaustiva. |
+| **Contrastes integrados:** [matriz de estándares](02-bibliografia/matriz-contrastes.md) y [cotejo dirigido de Open-edi](02-bibliografia/open-edi.md). | Distinción entre participación, delegación, jurisdicción y trazabilidad en los pasajes consultados. | La lectura de una parte de la serie no implica cobertura completa de todas sus ediciones. |
+| **Prueba de UBL 2.1:** [procedencia, datos y resultados](registro-investigacion/replicacion/29-ubl/UBL21-XSD/README.md). | Validación estructural de 65 raíces y reproducción de las 39 expectativas registradas. | La estructura de un documento no prueba identidad longitudinal, ejercicio ni mandato. |
+| **Tipo, parte y contexto:** [prueba reproducible de tres unidades](registro-investigacion/replicacion/08-unidades-partyrole-contexto/README.md) y [contraste ORG–TMF669](02-bibliografia/perfiles.md#decision-org-role-tmf-partyrole). | Un tipo, dos pares parte–tipo y tres asignaciones. El tipo común no identifica cada asignación. | El ejemplo no equipara ontologías ni determina cuántos roles particulares existen. |
+| **Evidencia de asignación y acto:** [contraste reproducible #173](registro-investigacion/replicacion/29-enlace-asignacion-autoridad-ejercicio/README.md). | En los casos sintéticos, declarar el cargo y registrar el acto no basta para enlazarlo con una asignación o acreditar facultad. | Es un contraste de inferencias, no verificación de autoridad jurídica ni de actos reales. |
+| **Recuperación y cribado de fase 1:** [primer lote de citas entrantes #181](registro-investigacion/replicacion/fase-1-roles/citas-entrantes-r1-20261218/README.md) y [variantes de modelado conceptual #183](registro-investigacion/replicacion/fase-1-roles/consultas-modelado-conceptual-20261218/README.md). | #181 conserva 167 pares dirigidos y 163 identificadores de obras citantes. #183 registra 600 filas de proveedores y 37 apariciones pertinentes por título. | Son unidades distintas y no deben sumarse. No equivalen a obras incluidas ni a cobertura exhaustiva. |
+
+**Resultado de la fase 0.** En cuatro contrastes de estándares, participar en un proceso, figurar en un documento, registrar una delegación y estar facultado para representar resultaron ser afirmaciones distintas. La evidencia de una actuación y la del mandato se comprueban por separado. Esto no establece una implementación común. [Ver los cuatro contrastes y sus límites](https://github.com/xiidigital/PartyRole-Spec/blob/7337de2269f321d55eead01347c550fe2263bb00/registro-investigacion/salida-fase-0.md#resultado-del-contraste).
+
+**Qué se pierde al traducir.** Dos asignaciones distintas pueden producir el mismo fragmento de factura UBL. En el ensayo sintético, una tabla versionada y una clave exacta recuperan el conjunto de asignaciones que la tabla declara; el mensaje solo no las recupera, y una clave ambigua deja varios candidatos. Ninguno de esos resultados demuestra cuál asignación se usó. [Ver el ensayo integrado de recuperación por procedencia](https://github.com/xiidigital/PartyRole-Spec/blob/24f08eb6a60193b3ac4915a67adefa19bee37d85/registro-investigacion/replicacion/29-recuperacion-procedencia/README.md).
+
+## Qué sigue abierto
+
+- **Estado del arte:** el [registro F-0001](08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03) y las lecturas de [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) siguen provisionales. Cada resultado indica si se consultó el texto completo, el resumen o solo los metadatos. El segundo lote de citas [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184) y el cotejo de su tramo final [#200](https://github.com/xiidigital/PartyRole-Spec/pull/200) siguen en revisión, no integrados.
+- **Traducción entre estándares:** [PR-10 · #29](https://github.com/xiidigital/PartyRole-Spec/issues/29) pone a prueba qué se conserva y qué no puede reconstruirse al cambiar de representación. El [PR #160](https://github.com/xiidigital/PartyRole-Spec/pull/160) ya está integrado en `main` en `037bbc6cf0e3b515747e9fe2cd64cea7999cce5a`; documenta una comparación sintética entre ORG, TMF669, ARTS y UBL, sin declarar conformidad ni probar autoridad o ejercicio.
+- **Propuesta conceptual:** aún se evalúa si hace falta. No hay una especificación adoptada ni una implementación Django en curso.
+
 ## Navegación
 
 - [Antecedentes y planteamiento](00-proyecto/antecedentes.md)
@@ -24,27 +59,6 @@ El estudio parte de una cuestión abierta: si los modelos existentes ofrecen fun
 - [Bitácora de investigación](registro-investigacion/bitacora-sesiones.md)
 - [Registro general de cambios](CHANGELOG.md)
 - [Plantilla para issues](plantillas/plantilla-incidencia.md)
-
-## Identificadores y etiquetas
-
-Un identificador se escribe con **prefijo, guion y número**. Conserva sus ceros: `RQ-03`, no `RQ-3`. El prefijo dice qué se está referenciando, no qué importancia tiene.
-
-| Código | Qué identifica | Ejemplo |
-| --- | --- | --- |
-| `PR-NN` | Bloque de trabajo de investigación o de su documentación. No significa *pull request*. | [PR-10 · issue #29](https://github.com/xiidigital/PartyRole-Spec/issues/29): contraste de estándares y modelos empresariales. |
-| `OPS-NN` | Bloque de operación del proyecto. | [OPS-01 · issue #5](https://github.com/xiidigital/PartyRole-Spec/issues/5): calendario y seguimiento en Track. |
-| `RQ-NN` | Pregunta de investigación. | [RQ-03](00-proyecto/preguntas-investigacion.md): cómo se definen y distinguen las partes y los roles. |
-| `SRC-NNNN` | Fuente catalogada (publicación, estándar o artefacto versionado). | [SRC-0007](02-bibliografia/SRC-0007.md): el artefacto de gUFO estudiado. |
-| `S-NNNN` | Registro de cómo se buscó o recuperó material; no es una fuente. | `S-0016` en la [bitácora de búsquedas](registro-investigacion/bitacora-busquedas.csv). |
-| `F-NNNN` | Hallazgo documentado, que puede seguir siendo provisional. | [F-0001](08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03): distintas interpretaciones de «rol». |
-| `E-NN` / `V-N` | Enmienda al protocolo / entrada de versión del protocolo. | [E-05 y V-1](01-protocolo-investigacion/enmiendas.md). |
-| `I-NN` | Iteración planificada; no es una prioridad ni el número del milestone. | [I-01](CALENDARIO.md#seguimiento-ops-01). |
-
-**En GitHub:** `#29` es el número de un issue; [pull request #123](https://github.com/xiidigital/PartyRole-Spec/pull/123) es una propuesta de cambios vinculada al bloque `PR-10`. Un bloque puede relacionar varios issues y pull requests sin que compartan el mismo número de GitHub.
-
-- [`bloque:pr`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Apr) y [`bloque:ops`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Aops) permiten filtrar por familia. Usa también la etiqueta del bloque específico, por ejemplo [`pr-10`](https://github.com/xiidigital/PartyRole-Spec/labels/pr-10) u [`ops-01`](https://github.com/xiidigital/PartyRole-Spec/labels/ops-01).
-- `tipo:pull-request`, `tipo:documento` y `tipo:reclamo` indican la clase de elemento, no su tema. Un pull request de investigación puede llevar `tipo:pull-request`, `bloque:pr` y `pr-10` al mismo tiempo. Si un elemento contribuye a varios bloques, aplica las etiquetas justificadas; no etiquetes cada mención que solo sea una referencia.
-- En la documentación vigente se usa el formato con guion. Los enlaces históricos compatibles, los números de GitHub, los UID del calendario y los identificadores de terceros o de casos de prueba conservan su valor.
 
 ## Corpus documental
 
@@ -81,3 +95,24 @@ flowchart LR
   It01[Plan I-01] --> R[Revisión prevista el 18 de diciembre de 2026]
   C[Cierre observado en GitHub] --> F[Fecha efectiva independiente]
 ```
+
+## Identificadores y etiquetas
+
+Un identificador se escribe con **prefijo, guion y número**. Conserva sus ceros: `RQ-03`, no `RQ-3`. El prefijo dice qué se está referenciando, no qué importancia tiene.
+
+| Código | Qué identifica | Ejemplo |
+| --- | --- | --- |
+| `PR-NN` | Bloque de trabajo de investigación o de su documentación. No significa *pull request*. | [PR-10 · issue #29](https://github.com/xiidigital/PartyRole-Spec/issues/29): contraste de estándares y modelos empresariales. |
+| `OPS-NN` | Bloque de operación del proyecto. | [OPS-01 · issue #5](https://github.com/xiidigital/PartyRole-Spec/issues/5): calendario y seguimiento en Track. |
+| `RQ-NN` | Pregunta de investigación. | [RQ-03](00-proyecto/preguntas-investigacion.md): cómo se definen y distinguen las partes y los roles. |
+| `SRC-NNNN` | Fuente catalogada (publicación, estándar o artefacto versionado). | [SRC-0007](02-bibliografia/SRC-0007.md): el artefacto de gUFO estudiado. |
+| `S-NNNN` | Registro de cómo se buscó o recuperó material; no es una fuente. | `S-0016` en la [bitácora de búsquedas](registro-investigacion/bitacora-busquedas.csv). |
+| `F-NNNN` | Hallazgo documentado, que puede seguir siendo provisional. | [F-0001](08-vacios-investigacion/registro-hallazgos.md#seguimiento-pr-03): distintas interpretaciones de «rol». |
+| `E-NN` / `V-N` | Enmienda al protocolo / entrada de versión del protocolo. | [E-05 y V-1](01-protocolo-investigacion/enmiendas.md). |
+| `I-NN` | Iteración planificada; no es una prioridad ni el número del milestone. | [I-01](CALENDARIO.md#seguimiento-ops-01). |
+
+**En GitHub:** `#29` es el número de un issue; [pull request #123](https://github.com/xiidigital/PartyRole-Spec/pull/123) es una propuesta de cambios vinculada al bloque `PR-10`. Un bloque puede relacionar varios issues y pull requests sin que compartan el mismo número de GitHub.
+
+- [`bloque:pr`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Apr) y [`bloque:ops`](https://github.com/xiidigital/PartyRole-Spec/labels/bloque%3Aops) permiten filtrar por familia. Usa también la etiqueta del bloque específico, por ejemplo [`pr-10`](https://github.com/xiidigital/PartyRole-Spec/labels/pr-10) u [`ops-01`](https://github.com/xiidigital/PartyRole-Spec/labels/ops-01).
+- `tipo:pull-request`, `tipo:documento` y `tipo:reclamo` indican la clase de elemento, no su tema. Un pull request de investigación puede llevar `tipo:pull-request`, `bloque:pr` y `pr-10` al mismo tiempo. Si un elemento contribuye a varios bloques, aplica las etiquetas justificadas; no etiquetes cada mención que solo sea una referencia.
+- En la documentación vigente se usa el formato con guion. Los enlaces históricos compatibles, los números de GitHub, los UID del calendario y los identificadores de terceros o de casos de prueba conservan su valor.

@@ -1,0 +1,45 @@
+{
+  "acto_real_observado": false,
+  "controles": {
+    "negativos": {
+      "quitar_careTeamSequence_rompe_ruta": true,
+      "quitar_targetProfile_PractitionerRole_rompe_ruta": true
+    },
+    "positivos": {
+      "fechas_y_periodos_declarados": true,
+      "paquete_y_recursos_version_5_0_0": true,
+      "ruta_careTeamSequence_a_PractitionerRole": true
+    }
+  },
+  "fecha_servicio": "Claim.item.serviced[x] admite date o Period, pero la definición no afirma una regla que compruebe su intersección con PractitionerRole.period",
+  "fuente": {
+    "id": "SRC-0119",
+    "licencia": "CC0-1.0",
+    "paquete": "hl7.fhir.r5.core",
+    "sha256_tgz": "09f22107bef64313545a50d2c127d20f81173c499a395672fae089bc23e72fab",
+    "version": "5.0.0"
+  },
+  "instancia_claim_real_leida": false,
+  "limites": [
+    "No se leyó una instancia Claim real.",
+    "Claim.use permite claim, preauthorization y predetermination; no se infiere que el servicio ocurrió.",
+    "La relación Claim.item.careTeamSequence y campos PractitionerRole.id, practitioner, organization y period son opcionales.",
+    "Este control estático no prueba integridad referencial, ejecución, autorización efectiva ni alineación temporal entre recursos.",
+    "No valida FHIR completo ni perfiles de implementación."
+  ],
+  "manifiesto_verificado": true,
+  "resultado": "PASS",
+  "ruta": [
+    "Claim.item.careTeamSequence (opcional)",
+    "Claim.careTeam.sequence (clave local de enlace)",
+    "Claim.careTeam.provider (Reference permite PractitionerRole)",
+    "PractitionerRole.id / practitioner / organization / code / period"
+  ],
+  "sha256_archivos": {
+    "claim": "5abfbfd2224a0914d1dbd3e44b18411067c0fd231ec520140c03a6e98572f117",
+    "claim_use": "a2f953d19e853aefa777d1b5a60f4c269edba072eaf65874ebd789a2f049a964",
+    "package": "5ee555ae53b7688664d13e7862b48686d0939a70a70668502d25ddc82215c923",
+    "practitioner_role": "979db7bfc7ccfe1d2ccc26317e5a62e3187c702e0b6a235969fe569df8ac49ea"
+  },
+  "verificacion": "capacidad de representación en definiciones de estructura; no validación de instancia"
+}

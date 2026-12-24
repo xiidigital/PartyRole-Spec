@@ -131,3 +131,26 @@ flowchart LR
 [SRC-0137 · EPCIS 2.0.1, esquema JSON y controles](epcis.md#validación-json).
 
 [SRC-0138–0141 · DDEX ERN y guías de créditos musicales](ddex.md#edición-y-evidencia).
+
+[SRC-0176 · OCS](SRC-0176.md) y [SRC-0177 · Miyata](SRC-0177.md) son contrastes dirigidos de S-0269; la ficha de trabajo original se registró en #140 y su reemplazo limpio está en [#155](https://github.com/xiidigital/PartyRole-Spec/pull/155). Se conservan licencias, versiones, pasajes y límites en las fichas y la [traza](../registro-investigacion/replicacion/S-0269-lectura-dirigida/README.md). No son altas del corpus ni evidencia de asignación concreta.
+
+[SRC-0178 · Concepción y ejercicio del rol en teoría internacional](SRC-0178.md) · [S-0270 · #142](https://github.com/xiidigital/PartyRole-Spec/issues/142). Lectura dirigida de la versión publicada en LSE Research Online, CC BY 4.0. El texto diferencia expectativas/concepción, cambios en el conjunto de roles y enactment; no constituye una asignación Party–Role.
+[SRC-0179 · Modeling Healthcare Processes Using Commitments: An Empirical Evaluation](SRC-0179.md) · [S-0275 · #153](https://github.com/xiidigital/PartyRole-Spec/issues/153) · [PR #154](https://github.com/xiidigital/PartyRole-Spec/pull/154). JATS PMC4634947.1; licencia CC BY 4.0; lectura dirigida de “Commitments” y figuras 1, 3–4. El contraste sintético no acredita asignación Party–Role, autoridad ni ejercicio.
+
+[SRC-0180 · Lekeas, acceso basado en competencia](SRC-0180.md) y [SRC-0181 · García Marqués, sistemas multiagente regulados](SRC-0181.md). Lectura textual dirigida de versiones institucionales para E-05; los PDFs no se incorporan al repositorio.
+
+[SRC-0182 · Grossi, Royakkers y Dignum, estructura organizativa y responsabilidad](SRC-0182.md) · #258. Texto completo editorial cotejado por DOI exacto; separa agentes, roles, enactment y responsabilidad (§§2.1, 3.1–3.2, 5.3). Propuesta de inclusión como comparador técnico E-05, con versión, pasajes, licencia y huella en su ficha.
+
+
+## Cotejos textuales de cuatro candidatos E-05 · 2026-12-23
+
+- [SRC-0183 · Programming Role Enactment through Reflection](SRC-0183.md) · [#256](https://github.com/xiidigital/PartyRole-Spec/issues/256) · I de etapa 2 en rama de revisión; copia local verificada.
+- [SRC-0184 · Dynamic role binding with Agent-centric Contract Net Protocol in agent organizations](SRC-0184.md) · [#257](https://github.com/xiidigital/PartyRole-Spec/issues/257) · I de etapa 2 en rama de revisión; copia local verificada.
+- [SRC-0185 · What Does ODRL Mean? A Cross-Level Ontological Grounding of Permissions, Prohibitions, and Duties in UFO-L](SRC-0185.md) · [#259](https://github.com/xiidigital/PartyRole-Spec/issues/259) · I de etapa 2 en rama de revisión; copia local verificada.
+- [SRC-0186 · Contract automata: An operational view of contracts between interactive parties](SRC-0186.md) · [#260](https://github.com/xiidigital/PartyRole-Spec/issues/260) · I de etapa 2 en rama de revisión; copia local verificada.
+
+
+## Cotejos textuales de dos comparadores E-05 · 2026-12-23
+
+- [SRC-0187 · Interaction Protocols: From AUML to Social Commitments, from Artifacts to BSPL](SRC-0187.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
+- [SRC-0188 · Dynamic Reorganization Mechanisms in Multi-Agent Organizational Structure with Hierarchical Graph Transformation](SRC-0188.md) · propuesta I de etapa 2; fuente conservada y huella registrada.
