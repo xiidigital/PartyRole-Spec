@@ -157,3 +157,4 @@ flowchart LR
 
 
 - [SRC-0189](SRC-0189.md) — AMOD arXiv v1, I de etapa 2 propuesta; huella de cotejo previo, copia temporal no disponible.
+- [SRC-0190 · Mental Capabilities](SRC-0190.md) · cotejo original de Merrell et al. (2019), CEUR-WS Vol. 2931 paper 25; CC BY 4.0, copia pública conservada; sin cambio de selección formal.

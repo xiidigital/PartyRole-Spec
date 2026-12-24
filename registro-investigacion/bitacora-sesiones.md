@@ -21,6 +21,10 @@ Integré [#184](https://github.com/xiidigital/PartyRole-Spec/pull/184) en [`ae8c
 
 [#217](https://github.com/xiidigital/PartyRole-Spec/pull/217) recoge la [matriz de calidad](replicacion/fase-1-roles/evaluacion-conjunta-etapa2-calidad-20261219.md) de cinco obras del R2 integrado: cuatro candidatas a contraste textual (Hulstijn, Weigand–Johannesson–Guizzardi, Oruç–Aßmann y Grote), y E-CARGO provisional por versión y cardinalidad. Se conservan los estados históricos de etapa 1 y las reservas de procedencia. No se decide inclusión consolidada ni se acredita ejercicio real, ronda completa o saturación.
 
+## 2026-12-24 · PR-12 · conciliación de la ficha de E-CARGO (R2, ordinal 278)
+
+[#213](https://github.com/xiidigital/PartyRole-Spec/pull/213) conserva el [cotejo](replicacion/fase-1-roles/seguimiento-etapa-2-W4213032647-278.md): confirmé W4213032647, DOI 10.1002/9781119693123.ch4 y P de origen en `screening-batch-06.csv`, blob `a07c2a66310d2dba6f81f5876febb99fd88b086f`, línea 39. La lectura previa de contenido atribuido al autor distingue cualificación, rol potencial/actual, despacho y servicio; versión exacta y discrepancia de cardinalidad siguen pendientes. La ecuación 4.36 no se usa ni se valida. No cambia P histórica ni A por versión del corte #240 ni piloto, no hay consulta adicional ni se conserva un PDF. La revisión identificó §4.1.3 (Agents and Groups), no §4.3.1, para la definición 4.8; se corrigen ambos localizadores en la ficha, sin nueva apertura del texto ni resolver la ecuación o versión.
+
 ## 2026-12-18 · PR-12 · corte finito evaluativo propuesto para E-08
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7827482005) · [PR #177](https://github.com/xiidigital/PartyRole-Spec/pull/177) · [paquete reproducible](replicacion/fase-1-roles/corte-propuesto/README.md). Se versionó una clasificación propuesta de las 300 filas ya recuperadas, sin consultas ni cambios en etiquetas/hashes E-05 o estados E-08. Se distinguen filas proveedor y obras; 5 filas/4 obras con lectura técnica previa, 4/3 de antecedentes parciales o dirigidos, 3 filas de dos antecedentes sin contenido cotejado en espera, tres seguimientos preexistentes, dos comparadores formales, un contexto, dos exclusiones con base de contenido y 280 filas ambiguas en el cruce. El mínimo de evaluación es 7 obras/8 filas, no una decisión de corpus. Dos corridas byte a byte idénticas; SHA256SUMS y `git diff --check` pasan. La parada descrita aplica al lote/cadena, no a las once cadenas del protocolo. E-08 sigue propuesta y #3/F-0001, #8 y #29 permanecen pendientes.
@@ -1007,6 +1011,25 @@ Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d
 Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
 
 
+### 24 de diciembre de 2026 — Revalidación de #201
+
+[Contraste sintético de elegibilidad, asignación, facultad y acto](replicacion/fase-1-roles/contraste-elegibilidad-facultad-acto-20261218/README.md), asociado a #29. Ejecuté dos veces el lanzador Node v24.24.0 sobre los cinco archivos fijados en 0c5d1fbb: 16/16 aciertos, ambas trazas idénticas a las históricas (SHA-256 f54b338fee13a5017a7064efa1c6b34d3d53a24067a50d718976615833f3ef8a). No se prueba un acto real, competencia, firma ni conformidad. Se mantiene el paquete propuesto hasta su revisión.
+
+### 2026-12-24 · revalidación de #224 sobre main vigente
+
+Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando los cambios ya integrados de #201 y #213. Resolví la concurrencia de bitácora conservando las entradas de `main` y esta adenda de Merrell. SRC-0190 continúa separado de AMOD SRC-0189; la copia CEUR y su huella permanecen intactas. El verificador de adenda E-05 y 11/11 huellas pasan. Se requiere revisión exacta del head nuevo; no fusioné el PR.
+
+
+### 24 de diciembre de 2026 — Revalidación de #199
+
+[R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
+
+
 ### 24 dic. 2026 · PR #195
 
 [Paquete de cribado R2](replicacion/fase-1-roles/resumenes-r2-b2-061-090/README.md). 30 P, 19 cotejos, 10 pendientes (67, 71, 76, 77, 79, 80, 81, 88, 89, 90), ordinal 83 lectura relacionada no transferida. 660 campos coinciden; 30 etiquetas de recorte 61–90 difieren de la etiqueta fuente 61–120 y se controlan explícitamente. Custodia de 19 fuentes sin acreditar. Comprobación offline directa del blob Git #184 y rechazo de ID alterado; hashes del paquete y salida histórica verificados en memoria. Sin nuevas consultas, sin nuevas decisiones formales; P1 de conservación pendiente.
+
+
+### 24 de diciembre de 2026 — Custodia parcial #195
+
+[Recibos de recuperación de 19 referencias previamente consultadas](replicacion/fase-1-roles/resumenes-r2-b2-061-090/custodia-20261224.json); se conservaron exactamente 2 copias privadas con huella comprobada. Sin búsqueda adicional, sin material redistribuido, sin cambios de selección. El P1 de conservación permanece abierto por las copias o permisos pendientes; próxima acción: revisión de la evidencia parcial.

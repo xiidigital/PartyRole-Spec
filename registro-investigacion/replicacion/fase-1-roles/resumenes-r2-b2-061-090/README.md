@@ -63,3 +63,8 @@ Este bloque no completa R2, no ratifica E-05/E-06/E-08, no concluye saturación 
 ## Revalidación de procedencia y custodia (24-12-2026)
 
 Se cotejan 660 valores idénticos (22 campos × 30) con la captura congelada; las 30 etiquetas `tranche` históricas del paquete dicen `B3-consecutivo-61-90`, frente a `B3-consecutivo-61-120` en la captura. El verificador exige exactamente esta diferencia de etiqueta de recorte; no pretende identidad literal de ese campo. Se conserva la anotación original y los estados. Se verifica directamente el blob Git de #184 presente en el repositorio. Los hashes y trazas no reproducen el contenido de fichas externas. Las 19 fuentes consultadas siguen sin copia autorizada acreditada; no se obtuvieron nuevas copias. El P1 de conservación sigue abierto; no se altera etapa 1 ni inclusión formal.
+
+
+### Recuperación de copias y recibos · 24 de diciembre de 2026
+
+El [registro de custodia](custodia-20261224.json) documenta 19 referencias ya cotejadas y 2 copias privadas conservadas de forma duradera, con identidad y huellas de copia. No se redistribuyen los archivos. Una respuesta HTTP 200 no equivale a copia conservada ni a permiso de publicación; un bloqueo HTTP no se reintentó. Para los PDF consultados solamente en nivel de resumen, no se descargó el texto íntegro. El P1 de conservación sigue abierto: no todas las manifestaciones exactas se pudieron recuperar con derechos comprobables. Los estados científicos y las decisiones de selección originales no cambian.
