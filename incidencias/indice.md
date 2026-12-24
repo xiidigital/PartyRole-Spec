@@ -44,6 +44,7 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 - [PR-01 — Consolidar antecedentes](borradores/PR-01-antecedentes.md)
 - [PR-02 — Refinar protocolo](borradores/PR-02-protocolo.md)
+- [Cotejo O09 Merrell et al. (2019), #224](../registro-investigacion/replicacion/pr03-cotejo-merrell-2019-20261219.md): CEUR Vol. 2931, paper 25; fuente CC BY 4.0 archivada como SRC-0190.
 - [PR-03 — Analizar teoría de roles](borradores/PR-03-teoria-de-roles.md) · [Cotejo O12 Toyoshima (2020b), #228](../registro-investigacion/replicacion/pr03-cotejo-toyoshima-2020b-20261219.md); p. 65–66 y pendencia de manifestación, licencia y localizadores de SRC-0003.
 
 El registro maestro enlaza las discusiones vigentes.
@@ -157,6 +158,7 @@ El texto editorial exacto de Grossi, Royakkers y Dignum (2007), DOI 10.1007/s105
 
 Paquete sincronizado con `main` y verificador corregido para contrastar seis campos contra la exportación fuente fijada por blob Git. Dos corridas idénticas y 7/7 huellas; controles negativos rechazan sustituciones. Se preservan 21 P, 6 A, 3 E1 provisionales y cero inclusiones. [PR #193](https://github.com/xiidigital/PartyRole-Spec/pull/193) espera revisión exacta del nuevo head antes de integrarse.
 
-### PR-12 · R2 B4, ordinales 121–150 · #197 · 2026-12-24
 
-Responsable: César Benjamín. [PR #197](https://github.com/xiidigital/PartyRole-Spec/pull/197) en borrador; [paquete de cribado y pruebas](../registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b4-121-150/README.md). Revalidación de procedencia: 30 registros y nueve campos (270 comparaciones) con el blob fuente #184; mutación de ID rechazada. Se preservan 30 P históricas y cero inclusiones. **Bloqueo P1:** conservación de las copias exactas de los ordinales 142 y 143, consultadas previamente sin archivo comprobable. Próxima acción: acreditar edición y permiso de conservación de esos textos y reproducir los pasajes; no transferir niveles de lectura ni declarar la rama lista para integración mientras falte. No nuevas consultas ni modificación del piloto.
+### 24 dic. 2026 · PR #197 · recuperación de custodia
+
+[Paquete](../registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b4-121-150/README.md). R2 B4 ordinales 121–150: 30 P históricas, 23 resúmenes/textos cotejados y siete pendientes; no se fusionan 150/178, sin inclusión decidida. Fuente #184, blob fijado, 270 comparaciones de nueve campos, negativo ID rechazado; ambas trazas reproducidas byte a byte. Se recuperaron en custodia privada autorizada las dos copias exactas de los ordinales 142 y 143 (AAAI/CEUR), verificadas portada, edición, 8 pp. cada una, localizadores, bytes y SHA-256; no se redistribuyen. Manifestación histórica no igualada byte a byte. Dos recuperaciones dirigidas, cero búsquedas nuevas; no cambia E-05 ni piloto. Revisión exacta del paquete y verificador privado.

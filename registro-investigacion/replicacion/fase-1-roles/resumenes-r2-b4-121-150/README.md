@@ -32,3 +32,7 @@ El verificador lee únicamente archivos versionados en esta carpeta. No hace con
 ### Validación de procedencia del lote original
 
 Desde la carpeta del paquete, `python3 verificar_procedencia.py` coteja el blob Git del CSV fuente y 9 campos de 30 filas (270 comparaciones), rechaza una identidad alterada en memoria y no consulta proveedores. El resultado se conserva en `procedencia-verificada.json`. Esta prueba verifica los registros de procedencia, no el contenido de las fuentes consultadas ni su licencia de conservación.
+
+## Custodia privada acotada (24-12-2026)
+
+Se recuperaron las mismas rutas de archivo público previamente leídas de los ordinales 142 (AAAI FS-05-08, 2005, 8 pp.) y 143 (CEUR vol. 179, EON 2006, 8 pp.). Se cotejaron portada, autoría, páginas y términos de los pasajes previamente señalados y se comprobaron bytes y SHA-256 en depósito privado duradero. [Manifiesto de custodia](custodia-privada.json) conserva identidad, URL, hora CDMX, estado HTTP y huella. No se afirma igualdad binaria con una consulta histórica no archivada. CEUR permite copia privada/científica; en AAAI la descarga individual públicamente ofrecida no acredita permiso de republicación. No se redistribuyen los dos PDF ni se exponen rutas privadas. Quien tenga acceso autorizado al depósito puede ejecutar `python3 verificar_custodia.py DIRECTORIO_PRIVADO` para verificar ambos archivos sin escribir ni publicar nada. No cambia el cribado histórico ni el nivel de evidencia; dos recuperaciones dirigidas, cero búsquedas nuevas.
