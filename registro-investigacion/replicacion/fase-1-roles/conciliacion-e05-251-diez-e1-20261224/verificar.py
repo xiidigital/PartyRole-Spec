@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline verifier for two offline blocks 120+131 / nine E1 adendas. Pure read-only."""
+"""Offline verifier for two offline blocks 120+131 / four E1 adendas. Pure read-only."""
 import argparse, collections, csv, hashlib, io, json, pathlib, re
 
 AP=argparse.ArgumentParser()
@@ -48,12 +48,12 @@ matrix120=matrix1+matrix2
 parts131=[csvrows(csvtext(p)) for p in a.matrix131]
 require([len(x) for x in parts131]==[45,45,41],"matrix131 parts must be 45/45/41")
 matrix131raw=[r for part in parts131 for r in part]
-e120={"W2000753814","W2157451148","W2234660643","W2299131875","W2325860717","W2338242991"}
-e131={"SRC-S-0254","W4411143959","W4416563770"}
-d120={"W2071647554","W2042063428","W2104589278","W2134606428"}
-d131={"W4391957742"}
-require(collections.Counter(r["propuesta"] for r in matrix120)=={"E1":6,"P":114},"matrix120 counts")
-require(collections.Counter(r["propuesta"] for r in matrix131raw)=={"E1":3,"P":128},"matrix131 counts")
+e120={"W2000753814","W2157451148"}
+e131={"SRC-S-0254","W4416563770"}
+d120={"W2234660643","W2299131875","W2325860717","W2338242991","W2071647554","W2042063428","W2104589278","W2134606428"}
+d131={"W4391957742","W4411143959"}
+require(collections.Counter(r["propuesta"] for r in matrix120)=={"E1":2,"P":118},"matrix120 counts")
+require(collections.Counter(r["propuesta"] for r in matrix131raw)=={"E1":2,"P":129},"matrix131 counts")
 require({r["identidad"] for r in matrix120 if r["propuesta"]=="E1"}==e120,"matrix120 E1 exact set")
 require({r["identidad"] for r in matrix131raw if r["propuesta"]=="E1"}==e131,"matrix131 E1 exact set")
 m120={r["identidad"]:r for r in matrix120}
@@ -109,10 +109,10 @@ ad_text=csvtext(a.adenda)
 ad131_text=csvtext(a.adenda131)
 require(next(csv.reader(io.StringIO(ad_text,newline="")))==expected_header and next(csv.reader(io.StringIO(ad131_text,newline="")))==expected_header,"append header mismatch")
 ad120=csvrows(ad_text);ad131=csvrows(ad131_text)
-require(len(ad120)==6 and {r["id"] for r in ad120}==e120,"adenda120 set mismatch")
-require(len(ad131)==3 and {r["id"] for r in ad131}==e131,"adenda131 set mismatch")
+require(len(ad120)==2 and {r["id"] for r in ad120}==e120,"adenda120 set mismatch")
+require(len(ad131)==2 and {r["id"] for r in ad131}==e131,"adenda131 set mismatch")
 ad=ad120+ad131
-require(len(ad)==9 and len({r["id"] for r in ad})==9,"adenda exact count")
+require(len(ad)==4 and len({r["id"] for r in ad})==4,"adenda exact count")
 for r in ad:
     x=r["id"]
     require(r["etapa1"]=="E1" and all(r[k]=="" for k in ["etapa2","pendiente","duplicado_de","motivo_etapa2"]),"wrong stage / nonempty fields "+x)
@@ -128,7 +128,7 @@ tail=buf.getvalue().encode("utf-8")
 result=base+tail
 after=csvrows(result.decode("utf-8"))
 require(result[:len(base)]==base and after[:len(base_rows)]==base_rows and after[len(base_rows):]==ad,"byte prefix / append invariant")
-require(len(after)==len(base_rows)+9,"append length")
+require(len(after)==len(base_rows)+4,"append length")
 count=lambda rr, k: dict(collections.Counter(x[k] for x in rr))
 require(count(base_rows,"etapa2").get("I",0)==count(after,"etapa2").get("I",0),"I count changed")
-print(json.dumps({"base_blob":blob(base),"base_sha256":sha(base),"base_bytes":len(base),"base_rows":len(base_rows),"base_etapa1":count(base_rows,"etapa1"),"base_etapa2":count(base_rows,"etapa2"),"matrix120":120,"matrix131":131,"validated_raw":251,"matrix_E1":9,"matrix_P":242,"disagreements":sorted(d120|d131),"cross_block_alias_overlap":0,"append_rows":len(ad),"after_rows":len(after),"after_etapa1":count(after,"etapa1"),"after_etapa2":count(after,"etapa2"),"after_blob_in_memory":blob(result),"after_sha256_in_memory":sha(result),"append_sha256":sha(tail),"prefix_byte_exact":True,"written":False},ensure_ascii=False,indent=2))
+print(json.dumps({"base_blob":blob(base),"base_sha256":sha(base),"base_bytes":len(base),"base_rows":len(base_rows),"base_etapa1":count(base_rows,"etapa1"),"base_etapa2":count(base_rows,"etapa2"),"matrix120":120,"matrix131":131,"validated_raw":251,"matrix_E1":4,"matrix_P":247,"disagreements":sorted(d120|d131),"cross_block_alias_overlap":0,"append_rows":len(ad),"after_rows":len(after),"after_etapa1":count(after,"etapa1"),"after_etapa2":count(after,"etapa2"),"after_blob_in_memory":blob(result),"after_sha256_in_memory":sha(result),"append_sha256":sha(tail),"prefix_byte_exact":True,"written":False},ensure_ascii=False,indent=2))
