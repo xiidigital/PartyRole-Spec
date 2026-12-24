@@ -280,18 +280,23 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 
 ### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
 
-Se verificó el paquete de #193 sobre la base actual de `main`. El verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida su hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Se probaron mutaciones de procedencia, incluida una sustitución de OpenAlex ID en una copia temporal, que el verificador rechazó. Se corrigió la documentación que describía una falta histórica de espacio. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero. Los hallazgos de procedencia y ruta de huellas quedan corregidos en #193; falta revisión independiente exacta antes de integración.
+Se integró #193 en `main` mediante `bc110b94f379942b9a60f1ddb66327565cb7af46`. El verificador compara 30 filas y seis campos de procedencia con `screening-batch-02.csv`; dos ejecuciones son idénticas, pasan siete huellas y las mutaciones de posición e ID se rechazan. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero.
 
 
 ## Corte de selección 24 de diciembre de 2026
 
 [#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
 
+### PR-03 · cotejo original de Merrell et al. (2019) · #224 · 2026-12-24
+
+La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó intacta como `ref/pub/SRC-0190_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`). El localizador de “Do these Structures bear Roles?” quedó corregido a p. 4. Se renumeró Merrell de SRC-0189 a SRC-0190 porque AMOD conserva SRC-0189 en #266 ya integrado. No se añade obra ni llamada, ni cambia la selección formal. La rama de #224 se sincronizó con el main vigente `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando #201 y #213; se solicita revisión del nuevo head.
+
 
 ### 24 de diciembre de 2026 — Revalidación de #199
 
 [R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
 
+
 ### PR-03 · cotejo del original Miranda et al. (2016) · #223 · 2026-12-24
 
-Se conserva una lectura dirigida del artículo CEUR-WS Vol. 1862, paper-01 (12 páginas), con título y autoría cotejados. La conclusión se limita a estructuras conceptuales de capacidad/disposición; no se trata como asignación de rol, acto organizacional ni inclusión formal. CC BY 4.0 se observó en un espejo del registro del volumen, no en la página primaria; el PDF no está en los archivos versionados. La custodia queda pendiente. Rama sincronizada con main `7c79853392628c545ed985917c83a8a734b47021`; no se añadieron obras ni cambió selección.
+[Ficha de Miranda, CEUR Vol. 1862, paper-01](registro-investigacion/replicacion/pr03-cotejo-miranda-2016-20261219.md). La lectura dirigida de la manifestación exacta recuperada (12 páginas, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`) tiene custodia privada académica permitida por la política histórica CEUR. Se verificaron y rectificaron los localizadores de §§3.1 y 4.3. No se publica PDF, no se acredita CC BY 4.0 ni redistribución; se preservan límites conceptuales. No cambia selección ni denominador de #207.

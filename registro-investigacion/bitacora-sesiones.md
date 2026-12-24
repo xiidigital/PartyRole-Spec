@@ -1015,11 +1015,16 @@ Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 1
 
 [Contraste sintético de elegibilidad, asignación, facultad y acto](replicacion/fase-1-roles/contraste-elegibilidad-facultad-acto-20261218/README.md), asociado a #29. Ejecuté dos veces el lanzador Node v24.24.0 sobre los cinco archivos fijados en 0c5d1fbb: 16/16 aciertos, ambas trazas idénticas a las históricas (SHA-256 f54b338fee13a5017a7064efa1c6b34d3d53a24067a50d718976615833f3ef8a). No se prueba un acto real, competencia, firma ni conformidad. Se mantiene el paquete propuesto hasta su revisión.
 
+### 2026-12-24 · revalidación de #224 sobre main vigente
+
+Sincronicé la rama existente con `main` `e3414b37a9171c74069407a39328d5fcdcd23162`, preservando los cambios ya integrados de #201 y #213. Resolví la concurrencia de bitácora conservando las entradas de `main` y esta adenda de Merrell. SRC-0190 continúa separado de AMOD SRC-0189; la copia CEUR y su huella permanecen intactas. El verificador de adenda E-05 y 11/11 huellas pasan. Se requiere revisión exacta del head nuevo; no fusioné el PR.
+
 
 ### 24 de diciembre de 2026 — Revalidación de #199
 
 [R2 B6 181–210: 30 P históricas, 3 cotejos acotados, 27 títulos/metadatos; 210 claves previas, cero coincidencias de ID/DOI; 4 vínculos de controles, 3 negativos históricos rechazados y cero inclusiones.](replicacion/fase-1-roles/resumenes-r2-b6-181-210-20261218/README.md) Se verificó el blob fuente #184 y 9 campos de 30 registros (270 comparaciones); una mutación de ID en memoria fue rechazada. Se reprodujeron las dos trazas y sus huellas archivadas. Próximo paso: revisión exacta de esta propuesta; el control no reproduce contenido ni permisos de las fuentes leídas. No modifica E-05 ni el instrumento de selección.
 
-### 2026-12-24 · revalidación de #223 sobre main vigente
 
-Sincronicé la rama con `main` `7c79853392628c545ed985917c83a8a734b47021`, preservando #199 y los aterrizajes previos. Se conservan el cotejo dirigido de Miranda et al. y su límite de versión/licencia. El PDF no está archivado; la licencia fue observada en un espejo y no se verificó en CEUR. No se añade fuente ni cambia decisión. Se solicita revisión exacta del head sincronizado.
+### 2026-12-24 · PR-03 · Revalidación y custodia privada de Miranda (#223)
+
+[#223](https://github.com/xiidigital/PartyRole-Spec/pull/223) · [ficha](replicacion/pr03-cotejo-miranda-2016-20261219.md). Recuperación autorizada de la copia oficial exacta del Vol. 1862, paper-01: HTTP 200, 659088 bytes, 12:22:10 CDMX, SHA-256 `3f0fcb048332bf10ddce408dcac7f36395759d67236bc7a7dcafd0807fe2cc57`. Una segunda lectura local confirma la huella, 12 páginas, título y cuatro autores. Se corrigieron §§3.1 (impresas 14–15, físico 4–5) y 4.3 (impresas 18–19, físico 8–9); §2 impresa 12–13, física 2–3. Se conserva de forma privada bajo la política CEUR de uso académico de volúmenes antiguos; no se presume CC BY 4.0 ni redistribución. No se publica el PDF ni se reintenta el HTML del volumen. Se conserva el alcance conceptual y no cambia #207 ni la selección.
