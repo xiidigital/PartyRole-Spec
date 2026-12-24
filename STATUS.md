@@ -80,10 +80,6 @@ La rama de [#228](https://github.com/xiidigital/PartyRole-Spec/pull/228) documen
 El [PR #183](https://github.com/xiidigital/PartyRole-Spec/pull/183), borrador de #131 coordinado en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-7836330594), registra dos variantes ejecutadas, sin modificar la fila histórica PR-12 ni consultas anteriores. El paquete contiene 600 filas de proveedor, no 600 obras. De ellas, 37 apariciones/filas reciben `PERTINENTE_TITULO` (OpenAlex: 16 por variante; Crossref: 4 para `modeling` y 1 para `modelling`). Sus 18 valores de clave de deduplicación no constituyen un recuento verificado de obras únicas. OpenAlex se detuvo en p. 2 (4/100 por variante); Crossref en p. 1 (1/100 y 4/100). El cribado es por título y no decide inclusión final ni modifica E-05/E-06/E-08.
 
 
-## Adenda PR-03 · lectura dirigida de O09 Merrell et al. (2019) · #224
-
-El cotejo primario de [#224](https://github.com/xiidigital/PartyRole-Spec/pull/224) aporta pasajes del artículo CEUR Vol. 2931, paper 25, sobre capacidad/disposición y realización; el apartado del rol de fundamento externo está en p. 4. La primera página de la manifestación del editor declara CC BY 4.0 para el artículo; el cotejo no incluye el PDF. No asigna DOI, no vuelve a inspeccionar la llamada conjunta de SRC-0003 y no decide inclusión. No es una arista de la cohorte E-05 de 30 I (#241) ni añade una obra o mención al corte histórico #207.
-
 ## Adenda PR-12 · recuperación de 16 combinaciones E-05 (2026-12-19)
 
 El [paquete de recuperación del PR borrador #240](registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), registra ocho celdas Crossref con páginas, filas, cribado revisado y parada E-05: 900 filas válidas en conjunto y 38 apariciones P por título, que siguen siendo candidatas para lectura, no inclusión formal. Las páginas obtenidas después de la primera parada corregida se conservan en archivos de excedente y quedan fuera de esos conteos. Las ocho consultas OpenAlex devolvieron HTTP 400 porque el endpoint rechazó `title_and_abstract.search`; son errores de proveedor, no respuestas vacías. El verificador offline pasa. No se cambió E-05 ni se declaró cerrado #131. Siguiente paso: encontrar una ejecución OpenAlex compatible con el parámetro del protocolo o documentar la limitación; continuar cualquier consulta solo después de revisar cada página anterior.
@@ -276,10 +272,15 @@ La prueba específica pasó 12 controles negativos, incluida la comparación del
 
 **Cotejo de tres comparadores 23 de diciembre:** [registro y adenda reproducible](registro-investigacion/replicacion/fase-1-roles/cotejo-tres-comparadores-20261223/README.md), dos I de etapa 2 (SRC-0187 y SRC-0188); W49619584 P por ausencia de copia local conservada. Preserva las 509 filas anteriores, 511 proyectadas, 498 decisiones definitivas de 2.346. Los tres pedidos documentales cerrados conservan P. No se declara cierre.
 
+### R2 B2, ordinales 1–30 · revisión de #193 · 2026-12-24
+
+Se integró #193 en `main` mediante `bc110b94f379942b9a60f1ddb66327565cb7af46`. El verificador compara 30 filas y seis campos de procedencia con `screening-batch-02.csv`; dos ejecuciones son idénticas, pasan siete huellas y las mutaciones de posición e ID se rechazan. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero.
+
+
+## Corte de selección 24 de diciembre de 2026
+
+[#265](https://github.com/xiidigital/PartyRole-Spec/pull/265) y [#221](https://github.com/xiidigital/PartyRole-Spec/pull/221) integrados. Main base 511 filas, 498/2.346 decisiones definitivas y 82 I. Esta [adenda](registro-investigacion/replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md) propone cinco E1 por alcance y una I de etapa 2; 517 filas, 504 definitivas, 83 I, 1.842 pendientes, 73/83 recibos propios. Es saldo del universo trazado, no porcentaje de fase 1. Se preserva el prefijo de 511 filas; fase 1 permanece abierta.
+
 ### PR-03 · cotejo original de Merrell et al. (2019) · #224 · 2026-12-24
 
-Se corrigió el localizador de “Do these Structures bear Roles?” a la p. 4 del PDF, corroborado en la fuente oficial CEUR. La licencia CC BY 4.0 declarada en la primera página permite conservar la copia pública; se archivó con 7 páginas, 403,387 bytes y SHA-256 registrado en su ficha. Para evitar colisión con SRC-0189 asignado a AMOD en #266, la ficha de Merrell se renumera como SRC-0190 en esta rama. Se actualiza el catálogo, el índice, el registro de fuentes y la bitácora. No se añade obra ni llamada, no se atribuye por separado la cita conjunta de SRC-0003 y no cambia la selección formal. #224 requiere revisión del nuevo head.
-
-### R2 B2, ordinales 1–30 · #193 · 2026-12-24
-
-El paquete de #193 se fusionó en `main` en `bc110b94f379942b9a60f1ddb66327565cb7af46`. Su verificador compara 30 filas y seis campos de procedencia directamente con `screening-batch-02.csv` y valida el hash Git fijado de #184. Dos ejecuciones producen salidas idénticas; las siete huellas pasan. Mutaciones de procedencia, incluida una sustitución de OpenAlex ID, se rechazaron. Permanecen 21 P, 6 A y 3 E1 provisionales; inclusión formal: cero.
+La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó intacta como `ref/pub/SRC-0190_merrell-etal-2019.pdf` (403,387 bytes; SHA-256 `6d768913f059871fdd16a721528ebe46e8388f604832fa4506c42e19db1cc14b`). El localizador de “Do these Structures bear Roles?” quedó corregido a p. 4. Se renumeró Merrell de SRC-0189 a SRC-0190 porque AMOD conserva SRC-0189 en #266 ya integrado. No se añade obra ni llamada, ni cambia la selección formal. La rama de #224 se sincronizó con main `e1db477537ad3f2fad8767436863b6cde3baf37e`; se solicita revisión del head sincronizado.
