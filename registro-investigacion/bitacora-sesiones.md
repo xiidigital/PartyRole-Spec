@@ -684,6 +684,10 @@ Sobre `main` `972e4dc55ff833672e90890c32ce9b83bddc5788`, registré en STATUS y e
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [adjudicación y reproducción](replicacion/fase-1-roles/adjudicacion-cohorte-15-20261220/README.md). Apliqué el instrumento vigente a la cola de 15 IDs que #131 identificó. Se registran nueve I en `piloto.csv`: cuatro textos ya evaluados, cuatro de las cinco candidatas R1/B1 y la lectura previa de Boella reutilizada sin repetirla. W2998269553 se conserva como comparador contextual. E-CARGO queda A por versión; Kozaki, Meertens, Guizzardi y Fukazawa quedan pendientes de texto/versión, sin inferir inclusión o exclusión desde el resumen. La R3 de las cuatro I textuales produjo cero nuevas elegibles. La R4 queda recuperada, aunque sus 111 apariciones P corresponden a 110 IDs únicos y requieren etapa 2. No se cambió E-05, no se ratificó E-08 y no se declara finalizada la fase 1.
 
 
+### 2026-12-24 · PR-12 · conciliación del cotejo de procedencia Kühn 2014
+
+[#231](https://github.com/xiidigital/PartyRole-Spec/pull/231) conserva la [adenda](replicacion/fase-1-roles/cotejo-procedencia-r1-kuhn-2014-qucosa.md). Verifiqué la fila R1 de W1895539387 y DOI 10.1007/978-3-319-11245-9_8 en `cribado-163-obras.csv`, blob `24dcbaa73dcc914e91d74dde736f712424c98393`, línea 13. Se distingue la coincidencia de fichas Qucosa/Springer del cotejo previo de pasajes (#131, comentario 7832400269). El PDF no fue legible en ese cotejo de metadatos, no se reintentó y no hay permiso de redistribución comprobado. Se conserva P de origen y no se añade una decisión formal. CROM 2015 (#188) sigue siendo otra obra.
+
 ### 2026-12-20 · PR-12 · relectura aditiva de citas entrantes R4
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [PR borrador #240](https://github.com/xiidigital/PartyRole-Spec/pull/240) · [paquete, recibos y verificador](replicacion/fase-1-roles/citas-entrantes-r4-20261220/README.md). Se enriquecieron por ID las 110 obras únicas que tenían P en el cribado histórico, con tres lotes OpenAlex HTTP 200 de 40, 40 y 30 IDs; se conservaron únicamente metadatos bibliográficos, presencia/longitud/huella de resumen y recibos saneados. No hubo nueva consulta de citas. Había resumen para 79 obras y faltaba para 31. El cribado aditivo por título/resumen dio 40 P que requieren texto completo, 47 D sin exclusión definitiva y 23 E1; las 111 apariciones R4 originales preservan sus procedencias y no se reetiquetan. El verificador confirma 110 IDs, 111 apariciones, 40/47/23, referencias a recibos y controles negativos. No hay inclusión formal de estas citas; 40 textos completos y 47 dudosas aún requieren revisión, así que la fase 1 permanece abierta.
@@ -996,6 +1000,11 @@ Se cotejaron las copias editoriales conservadas de W7155966901 y W2056265290. Se
 ### 2026-12-24 · R2 B2, ordinales 1–30 · PR #193
 
 Sincronicé la rama existente con `main` `85da858aa6b230a8967a14ed66f3b49d49360d0b`. Actualicé el verificador para leer la exportación fijada de #184 desde el árbol del repositorio, comprobar su hash Git y cotejar los seis campos de procedencia fila por fila. Dos ejecuciones fueron idénticas; `sha256sum -c SHA256SUMS`, 7/7, y `git diff --check` pasaron. En copias temporales, el verificador rechazó mutaciones de posición y de OpenAlex ID. El README ya describe las pruebas reales y elimina la nota de falta de espacio que quedó obsoleta. La selección se conserva: 21 P, 6 A, 3 E1; cero I formal. Se solicitó revisión del head nuevo; no se fusionó.
+
+
+### 2026-12-24 · Adenda E-05
+
+Sobre main 85da858, se reconstruyó el paquete de seis dictámenes a partir de 192 resúmenes ya versionados y los comentarios #131. Cinco E1 de alcance, 187 P preservadas y una I de texto previamente cotejado (SRC-0189). 511 filas intactas, 517 propuestas, 504/2346 definitivas, 73/83 recibos propios; diez aristas incidentales sin recibo propio. No nuevas consultas, no reintentos ni binarios. La copia temporal se perdió al reiniciar; se documenta reconstrucción y no identidad binaria del paquete anterior. [Paquete reproducible](replicacion/fase-1-roles/adenda-seleccion-y-recibos-20261224/README.md).
 
 
 ### 24 de diciembre de 2026 — Revalidación de #201
