@@ -328,3 +328,10 @@ La copia oficial CEUR-WS Vol. 2931, paper 25 declara CC BY 4.0; se conservó int
 ### 24/12/2026 — Cotejo dirigido de doce textos (#131)
 
 La segunda revisión del lote autorizado de doce identidades exactas propone cuatro I de etapa 2 (W4410404941, W2497874741, W1911903701, W201563358, fichas SRC-0192–0195) y conserva ocho P sin filas nuevas. Se preservan las 521 filas del piloto base byte por byte; candidato 525 filas (87 I, 415 E1, 7 E2, 3 D, 13 A), 512 decisiones definitivas de 2346 identidades trazadas y 1834 pendientes. Matriz y verificación: [registro-investigacion/replicacion/fase-1-roles/cotejo-dirigido-12-textos-20261224](/registro-investigacion/replicacion/fase-1-roles/cotejo-dirigido-12-textos-20261224/README.md). No se publica PDF restringido, ni se afirma equivalencia ontológica, mandato, cierre de fase o recibos propios nuevos de citas. Revisión y fusión condicionadas al control exacto.
+
+
+## E-05 · #131 / #76 · 24 de diciembre de 2026
+
+Responsable: César Benjamín. 225 cotejos dirigidos; cinco I, dos E2 y 218 P conservadas. Los 61 pasajes son subconjunto de los 205 históricos, sin doble conteo. Base #273: 557 filas, 544 definitivas. Resultado: 564 filas, 551 definitivas de 2346, 114 I, 421 E1, 13 E2, 3 D, 13 A y 1795 pendientes. Fase 1 abierta. Sin nuevas consultas ni recibos de citas.
+
+[Expediente y fichas](registro-investigacion/replicacion/fase-1-roles/adenda-e05-225-siete-dictamenes-20261224/README.md). Próxima acción: continuar cotejos exactos pendientes; acceso, versión, permiso o mecanismo insuficientes conservan P.

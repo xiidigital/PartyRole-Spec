@@ -1073,3 +1073,10 @@ Tras #271 integrado en `4bb370ffece134e3f41a2782be86ae29fcbb1829`, se concilian 
 ### 24/12/2026 — Conciliación offline de 345 identidades (#131)
 
 Tras #272 integrado en `ab3714c879910771be4d94ebf095bf575b6555ca`, se concilian dos bloques disjuntos de 218 y 127 P históricos con resúmenes archivados asignables. Revisión conservadora E-05: dos E1 de objeto delimitado, W2997863742 (prototipo GUI de síntesis/evaluación de decisiones de software) y W4288716088 (investigación conceptual/metodológica del desarrollo cognitivo y paradigmas de aprendizaje). 343 registros permanecen P sin nuevas filas; no se confunde duda con exclusión. Candidato de dos E1 etapa1: 557 filas (109 I, 421 E1, 11 E2, 3 D, 13 A), 544 decisiones definitivas de 2.346 identidades y 1.802 pendientes. Preserva las 555 filas anteriores byte por byte y fuentes existentes, incluidas las cuatro E1 y 247 P de #272. Cotejo archivado de 345 resúmenes con identidad, localizadores y SHA exactos; tres variantes de título ancladas en P, sin inferir identidad por título. No se añaden fuentes, citas, PDF ni nuevas consultas; no se excluye por dominio, ausencia de vocabulario o acceso fallido, ni se declara cierre de fase 1. Revisión exacta e integración serial pendientes. [Expediente](replicacion/fase-1-roles/conciliacion-e05-345-dos-e1-20261224/README.md). Reclamos #76 comentario 8046952801 y #131 comentario 8046955079. Dos pases concordantes y trece negativos rechazados. Próxima acción: revisión exacta e integración serial si procede.
+
+
+## E-05 · #131 / #76 · 24 de diciembre de 2026
+
+Responsable: César Benjamín. 225 cotejos dirigidos; cinco I, dos E2 y 218 P conservadas. Los 61 pasajes son subconjunto de los 205 históricos, sin doble conteo. Base #273: 557 filas, 544 definitivas. Resultado: 564 filas, 551 definitivas de 2346, 114 I, 421 E1, 13 E2, 3 D, 13 A y 1795 pendientes. Fase 1 abierta. Sin nuevas consultas ni recibos de citas.
+
+[Expediente y fichas](replicacion/fase-1-roles/adenda-e05-225-siete-dictamenes-20261224/README.md). Próxima acción: continuar cotejos exactos pendientes; acceso, versión, permiso o mecanismo insuficientes conservan P.
