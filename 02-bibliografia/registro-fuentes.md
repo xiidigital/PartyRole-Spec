@@ -304,3 +304,8 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Actualización de dos fuentes ya registradas · 25-12-2026
 
 SRC-0176 y SRC-0177 conservan sus identificadores y DOI de versión. Tras cotejo directo de artefactos exactos CC BY4 y vínculo DataCite IsVersionOf, pasan a I parcial de etapa 2 por las identidades históricas SRC-S-1015 y SRC-S-1037. No duplicar fuentes, no intercambiar versiones. [Adenda](../registro-investigacion/replicacion/fase-1-roles/zenodo-dos-I-admin210-20261225/README.md).
+
+
+### E-05 · Textos MATRIZ de asignación, participación y normas · 25-12-2026
+
+[Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/matriz-e05-textos-selectos-20261225/README.md) y [PR #320](https://github.com/xiidigital/PartyRole-Spec/pull/320): cuatro I históricas con segunda lectura independiente (SRC-0257–0260) y una E2 por texto completo; W4360845889/W4285794235 son versiones relacionadas de una línea de trabajo. Dos rutas exactas con HTTP503 conservan P; W4391591831 no cambia. Delta propuesto de cinco filas, 655 filas/245 fuentes proyectadas, 602/2.346 definitivas históricas y 1.744 pendientes; MATRIZ: 883 antes y 878 después de integrar. Cuatro PDF CC BY versionados, uno como evidencia E2; tesis Nottingham con licencia no localizada, binario privado. Sin saturación ni cierre.
