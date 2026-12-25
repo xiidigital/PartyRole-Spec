@@ -1,5 +1,7 @@
 # E-05 · lote de siete cotejos exactos y cruce de la cola MATRIZ
 
+Revisión propuesta en [PR #323](https://github.com/xiidigital/PartyRole-Spec/pull/323); el head queda sujeto a revisión exacta.
+
 Expediente preparado desde `main` `3bb9d68d783fef19d49efbafe37e6e4ae46a9d0f`. El lote contiene siete cotejos de texto completo ya existentes: cuatro propuestas I parciales, una E1 de etapa 2 y dos P que se conservan por incertidumbre de alcance. No incorpora búsquedas, descargas, citas entrantes ni cambios del protocolo. Los archivos de custodia privada permanecen fuera de Git.
 
 ## Dictámenes
