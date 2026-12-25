@@ -311,3 +311,12 @@ SRC-0176 y SRC-0177 conservan sus identificadores y DOI de versión. Tras cotejo
 ### E-05 · Textos MATRIZ de asignación, participación y normas · 25-12-2026
 
 [Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/matriz-e05-textos-selectos-20261225/README.md) y [PR #320](https://github.com/xiidigital/PartyRole-Spec/pull/320): cuatro I históricas con segunda lectura independiente (SRC-0257–0260) y una E2 por texto completo; W4360845889/W4285794235 son versiones relacionadas de una línea de trabajo. Dos rutas exactas con HTTP503 conservan P; W4391591831 no cambia. Delta propuesto de cinco filas, 655 filas/245 fuentes proyectadas, 602/2.346 definitivas históricas y 1.744 pendientes; MATRIZ: 883 antes y 878 después de integrar. Cuatro PDF CC BY versionados, uno como evidencia E2; tesis Nottingham con licencia no localizada, binario privado. Sin saturación ni cierre.
+
+
+## SRC-0271 · Lv, Ma y Li (2014)
+
+PDF editorial de seis páginas de *TELKOMNIKA* 12(4), DOI 10.11591/telkomnika.v12i4.4887, cotejado en custodia privada. Modela entidades master/slave/client, estados de comunicación y reglas de conmutación; se propone I parcial como comparador técnico de posiciones de servicio y ejercicio condicionado. Copyright reservado; no se redistribuye. Sin W exacto en capturas locales; no se consultó recibo. [Ficha y localizadores](SRC-0271.md).
+
+## SRC-0272 · Yamaguchi, Masuda y Murakami (2004)
+
+PDF editorial japonés de once páginas de *Journal of Japan Society for Fuzzy Theory and Intelligent Informatics* 16(2), DOI 10.3156/jsoft.16.160, cotejado en custodia privada. Modela agentes autónomos, participación humana, ontologías artificiales y contexto; se propone I parcial como comparador de agente/participación, sin regla general PartyRole. Copyright de la sociedad; no se verificó licencia de redistribución y no se redistribuye. Sin W exacto en capturas locales; no se consultó recibo. [Ficha y localizadores](SRC-0272.md).
