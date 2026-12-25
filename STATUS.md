@@ -4,9 +4,9 @@ Fecha de actualización: 2026-12-25
 
 ## Estado general
 
-### E-05 · dos relecturas OTRAS · candidato local posterior a #327
+### E-05 · dos relecturas OTRAS · PR #328 en revisión
 
-Main `fa3af6b6784b4400e88f478ec1bcb4588be0ccc1` conserva 666 filas de piloto, 255 fuentes, 162 I, 613/2.346 decisiones definitivas y 1.733 pendientes. A partir de los textos completos exactos ya custodiados de forma privada se proponen I parciales de etapa 2 para SRC-S-0193 (modelo de conmutación de servicio con posiciones master/slave/client) y SRC-S-0963 (agentes autónomos, entradas humanas, acciones y contexto); en ambos casos la etapa 1 sigue P. El candidato local preserva los prefijos y proyecta 668 filas, 257 fuentes, 164 I, 615/2.346 definitivas y 1.731 pendientes. Cobertura de recibos: 157/164, siete pendientes; no se afirma respuesta cero para las dos identidades sin W exacto en las capturas locales. No se publican originales, huellas ni rutas de custodia. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-otras-0193-0963-20261225/README.md). Revisión remota pendiente; fase 1 continúa abierta.
+Main `fa3af6b6784b4400e88f478ec1bcb4588be0ccc1` conserva 666 filas de piloto, 255 fuentes, 162 I, 613/2.346 decisiones definitivas y 1.733 pendientes. A partir de los textos completos exactos ya custodiados de forma privada se proponen I parciales de etapa 2 para SRC-S-0193 (modelo de conmutación de servicio con posiciones master/slave/client) y SRC-S-0963 (agentes autónomos, entradas humanas, acciones y contexto); en ambos casos la etapa 1 sigue P. El candidato de [PR #328](https://github.com/xiidigital/PartyRole-Spec/pull/328) preserva los prefijos y proyecta 668 filas, 257 fuentes, 164 I, 615/2.346 definitivas y 1.731 pendientes. Cobertura de recibos: 157/164, siete pendientes; no se afirma respuesta cero para las dos identidades sin W exacto en las capturas locales. No se publican originales, huellas ni rutas de custodia. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-otras-0193-0963-20261225/README.md). Revisión exacta pendiente; fase 1 continúa abierta.
 
 ### E-05 · recibo W137 y segunda lectura de SRC-S-0095 · integrado en #327
 

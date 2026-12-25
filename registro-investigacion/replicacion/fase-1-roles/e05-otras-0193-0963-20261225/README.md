@@ -1,6 +1,6 @@
 # E-05 · segunda lectura de dos identidades OTRAS · 25-12-2026
 
-El expediente parte del main `fa3af6b6784b4400e88f478ec1bcb4588be0ccc1`. Las dos identidades figuraban como `OTRAS / SIN_FILA_DEFINITIVA / P` en el saldo histórico. Se cotejaron los textos completos exactos ya conservados en custodia privada; no hubo búsqueda, consulta de proveedor ni descarga nueva. Los PDF no se incorporan a Git. Es una relectura focalizada del mismo responsable; no se presenta como acuerdo entre revisores independientes.
+El expediente parte del main `fa3af6b6784b4400e88f478ec1bcb4588be0ccc1`. Las dos identidades figuraban como `OTRAS / SIN_FILA_DEFINITIVA / P` en el saldo histórico. Se cotejaron los textos completos exactos ya conservados en custodia privada; no hubo búsqueda, consulta de proveedor ni descarga nueva. Los PDF no se incorporan a Git. Es una relectura focalizada del mismo responsable; no se presenta como acuerdo entre revisores independientes. El cambio se publica para revisión exacta en [PR #328](https://github.com/xiidigital/PartyRole-Spec/pull/328).
 
 ## Dictámenes candidatos
 
