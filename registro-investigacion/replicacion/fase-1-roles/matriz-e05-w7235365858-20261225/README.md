@@ -32,7 +32,7 @@ El inventario por nombre de archivo en los árboles Git existentes encontró un 
 
 Desde el piloto base de 657 filas y el catálogo base de 247 fuentes, el candidato conserva ambos prefijos byte por byte y agrega cinco filas de piloto y cuatro fuentes (incluida SRC-0263/W723 del commit previo de esta rama): 662 filas y 251 fuentes. El piloto candidato contiene 158 I, 46 E1 de etapa 2, 14 E2, 3 D y 13 A; los saldos restantes de otras etapas se conservan.
 
-Las cinco decisiones formales propuestas corresponden al universo de 2.346 identidades: 597 definitivas pasan a 602; 1.749 pendientes pasan a 1.744. Dentro de MATRIZ, el saldo vigente tras #321 es 876; W723 lo reduce a 875. W440 reduce ASIGNABLE_SIN_MATRIZ de 53 a 52; SRC-097, SRC-S-0285 y SRC-S-1022 reducen OTRAS de 168 a 165. Estas son proyecciones condicionadas a la integración. No se verificaron recibos propios nuevos: el último corte previo de 153/154 no debe presentarse como cobertura actualizada de estas cuatro I. No se declara saturación ni cierre de fase 1.
+La intersección exacta del saldo congelado de 1.749 identidades con el piloto base encuentra siete decisiones formales ya integradas (W111219300, W1594773397, W2737869184, W2891869745, W4285794235, W4360845889 y W4386998813). El candidato conserva las siete y añade cinco identidades formales; la intersección candidata es 12. Por ello, el estado vigente de 604/2.346 definitivas y 1.742 pendientes pasa condicionalmente a 609/2.346 (25,96 %) y 1.737 pendientes. Las categorías pasan de A 13, ADMIN 322, MATRIZ 876, NO_ASIGNABLE 310, ASIGNABLE_SIN_MATRIZ 53 y OTRAS 168 a A 13, ADMIN 322, MATRIZ 875, NO_ASIGNABLE 310, ASIGNABLE_SIN_MATRIZ 52 y OTRAS 165. No se verificaron recibos propios nuevos: el corte previo 153/154 no se extiende a las cuatro I propuestas. No se declara saturación ni cierre de fase 1.
 
 ## Reproducción
 
@@ -45,4 +45,4 @@ python registro-investigacion/replicacion/fase-1-roles/matriz-e05-w7235365858-20
 git diff --check
 ```
 
-La prueba verifica prefijos, identidades/DOI, decisiones, cruce de los 826, huellas de los dos PDF públicos y ausencia de binarios privados. Los negativos cubren sustitución de ID/DOI, omisión, duplicación, cambio de categoría y alteración de un PDF público; las mutaciones de prueba se hacen en memoria y no alteran el piloto.
+La prueba verifica prefijos, identidades/DOI, decisiones, cruce de los 826, intersección exacta de las 1.749 identidades del saldo congelado con el piloto base y el candidato, huellas de los dos PDF públicos y ausencia de binarios privados. Ejecuta 14 controles negativos: siete mutaciones individuales que retiran cada decisión formal histórica de la intersección base/saldo, además de sustitución de ID/DOI, omisión, duplicación, cambio de categoría, alteración de PDF público y publicación de un binario privado. Las mutaciones se hacen en memoria y no alteran el piloto.

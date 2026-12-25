@@ -23,6 +23,10 @@ EXPECTED_DECISIONS = {
 }
 EXPECTED_SOURCE_IDS = {"SRC-0263", "SRC-0264", "SRC-0265", "SRC-0266"}
 PRIVATE_IDS = {"SRC-097", "SRC-S-0246", "SRC-S-0283", "SRC-S-0285", "SRC-S-1022"}
+FROZEN_BASE_FORMAL_IDS = {
+    "W111219300", "W1594773397", "W2737869184", "W2891869745",
+    "W4285794235", "W4360845889", "W4386998813",
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -62,6 +66,51 @@ def norm_doi(value: str) -> str:
     value = (value or "").strip().lower()
     value = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", value)
     return value.rstrip("/ ")
+
+
+def is_formal(row: dict[str, str]) -> bool:
+    return row["etapa1"] in {"E1", "D"} or row["etapa2"] in {"I", "E1", "E2", "D"}
+
+
+def validate_frozen_intersection(
+    saldo: list[dict[str, str]],
+    base_pilot_rows: list[dict[str, str]],
+    candidate_pilot_rows: list[dict[str, str]],
+    manifest: dict,
+) -> dict[str, int]:
+    projection = manifest["historical_projection"]
+    identities = [r["identidad"] for r in saldo]
+    require(len(identities) == projection["frozen_saldo_rows"], "El saldo congelado no tiene el total de identidades declarado.")
+    require(len(set(identities)) == len(identities), "Identidad repetida en el saldo congelado.")
+    categories = {r["identidad"]: r["categoria_documental"] for r in saldo}
+    category_counts: dict[str, int] = {}
+    for row in saldo:
+        category_counts[row["categoria_documental"]] = category_counts.get(row["categoria_documental"], 0) + 1
+    require(category_counts == projection["frozen_category_counts"], f"Categorías del saldo congelado cambiaron: {category_counts}.")
+    saldo_ids = set(identities)
+
+    base_formal = {r["id"] for r in base_pilot_rows if is_formal(r)} & saldo_ids
+    candidate_formal = {r["id"] for r in candidate_pilot_rows if is_formal(r)} & saldo_ids
+    expected_base = set(projection["base_formal_ids"])
+    expected_added = set(projection["candidate_added_formal_ids"])
+    expected_candidate = expected_base | expected_added
+    require(base_formal == expected_base, f"Intersección formal base/saldo distinta: {sorted(base_formal)}.")
+    require(candidate_formal == expected_candidate, f"Intersección formal candidata/saldo distinta: {sorted(candidate_formal)}.")
+    require(base_formal <= candidate_formal, "El candidato perdió una decisión formal del piloto base.")
+    require(candidate_formal - base_formal == expected_added, "Las cinco decisiones nuevas no concilian con el saldo exacto.")
+
+    base_pending_categories: dict[str, int] = {}
+    candidate_pending_categories: dict[str, int] = {}
+    for identity, category in categories.items():
+        if identity not in base_formal:
+            base_pending_categories[category] = base_pending_categories.get(category, 0) + 1
+        if identity not in candidate_formal:
+            candidate_pending_categories[category] = candidate_pending_categories.get(category, 0) + 1
+    require(base_pending_categories == projection["base_pending_categories"], f"Saldo pendiente por categoría en la base incorrecto: {base_pending_categories}.")
+    require(candidate_pending_categories == projection["candidate_pending_categories"], f"Saldo pendiente por categoría del candidato incorrecto: {candidate_pending_categories}.")
+    require(len(saldo_ids - base_formal) == projection["pending_before"], "Denominador pendiente de la base no coincide con el saldo congelado.")
+    require(len(saldo_ids - candidate_formal) == projection["pending_after"], "Denominador pendiente candidato no coincide con el saldo congelado.")
+    return {"frozen_saldo_rows": len(saldo), "frozen_base_formal": len(base_formal), "frozen_candidate_formal": len(candidate_formal)}
 
 
 def validate_tables(
@@ -143,7 +192,7 @@ def validate_tables(
     return {"pilot_rows": len(pilot_rows), "source_rows": len(source_rows), **pilot_counts}
 
 
-def validate_campaign(repo: Path, manifest: dict, base_pilot: bytes, base_sources: bytes) -> dict[str, int]:
+def validate_campaign(repo: Path, manifest: dict, base_pilot: bytes, base_sources: bytes, candidate_pilot: bytes) -> dict[str, int]:
     base = manifest["base_main"]
     for key in ("saldo_path", "semantic_path", "inventory_path"):
         path = manifest["campaign_crosswalk"][key]
@@ -154,6 +203,7 @@ def validate_campaign(repo: Path, manifest: dict, base_pilot: bytes, base_source
     saldo = csv_dicts(git_show(repo, base, manifest["campaign_crosswalk"]["saldo_path"]))
     semantic = csv_dicts(git_show(repo, base, manifest["campaign_crosswalk"]["semantic_path"]))
     inv = csv_dicts(git_show(repo, base, manifest["campaign_crosswalk"]["inventory_path"]))
+    frozen_intersection = validate_frozen_intersection(saldo, csv_dicts(base_pilot), csv_dicts(candidate_pilot), manifest)
     category = {r["identidad"]: r["categoria_documental"] for r in saldo}
     semantic_p = [r for r in semantic if r["decision_semantica"] == "P" and category.get(r["identidad"]) == "MATRIZ"]
     require(len(semantic_p) == manifest["campaign_crosswalk"]["semantic_p_and_matriz"], "Saldo de P semánticas MATRIZ no coincide.")
@@ -207,7 +257,7 @@ def validate_campaign(repo: Path, manifest: dict, base_pilot: bytes, base_source
         require(identity in content, f"La nota no acredita identidad exacta: {identity}.")
     require("copia íntegra de custodia no incluida" in git_show(repo, base, notes["W4309569911"]).decode("utf-8").casefold(), "La nota W4309569911 ya no distingue texto de copia.")
     require("HTTP 403" in git_show(repo, base, notes["SRC-S-1066"]).decode("utf-8"), "La nota SRC-S-1066 perdió el estado de acceso.")
-    return {"semantic_p_matrix": len(semantic_p), "pending_before": len(pending), "pending_after": len(pending - to_resolve), "exact_public_pdf_matches": len(exact_pdf_ids)}
+    return {"semantic_p_matrix": len(semantic_p), "pending_before": len(pending), "pending_after": len(pending - to_resolve), "exact_public_pdf_matches": len(exact_pdf_ids), **frozen_intersection}
 
 
 def validate_public_assets(repo: Path, manifest: dict) -> None:
@@ -268,7 +318,18 @@ def self_test(repo: Path, manifest: dict, base_pilot: bytes, base_sources: bytes
     public_record = manifest["public_pdfs"]["W4400932824"]
     expect_failure("alteración de PDF público", lambda: require(sha256(b"tampered" * 50) == public_record["sha256"], "hash distinto"))
     expect_failure("publicación privada", lambda: validate_private_names(["ref/pub/pdf/SRC-097.pdf"]))
-    return 7
+    saldo = csv_dicts(git_show(repo, manifest["base_main"], manifest["campaign_crosswalk"]["saldo_path"]))
+    base_formal_rows = csv_dicts(base_pilot)
+    for identity in sorted(FROZEN_BASE_FORMAL_IDS):
+        altered = [dict(row) for row in pilot_rows]
+        target = next(row for row in altered if row["id"] == identity)
+        target["etapa1"] = "P"
+        target["etapa2"] = "P"
+        expect_failure(
+            f"pérdida de decisión histórica {identity}",
+            lambda altered=altered: validate_frozen_intersection(saldo, base_formal_rows, altered, manifest),
+        )
+    return 14
 
 
 def validate_private_names(paths: list[str]) -> None:
@@ -297,7 +358,7 @@ def main() -> int:
     sources_bytes = (repo / sources_path).read_bytes()
     ledger = csv_dicts((PACKAGE / manifest["decisions_ledger"]["path"]).read_bytes())
     tables = validate_tables(pilot_bytes, sources_bytes, base_pilot, base_sources, manifest, ledger)
-    campaign = validate_campaign(repo, manifest, base_pilot, base_sources)
+    campaign = validate_campaign(repo, manifest, base_pilot, base_sources, pilot_bytes)
     validate_public_assets(repo, manifest)
     if args.self_test:
         negatives = self_test(repo, manifest, base_pilot, base_sources, pilot_bytes, sources_bytes, ledger)
