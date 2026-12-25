@@ -77,7 +77,7 @@ def validate(base_pilot, candidate_pilot, base_sources, candidate_sources, base_
     require(not (SOURCE_IDS & set(source_ids)), "alguna fuente nueva ya existe en la base")
     for r in cs[-3:]:
         require(r["doi"] == DOIS[r["id"]], f"DOI discordante para {r['id']}")
-        require(r["status"] == "Propuesta de inclusión, etapa 2", f"estado documental incorrecto para {r['id']}")
+        require(r["status"] == "Incluida etapa 2", f"estado documental incorrecto para {r['id']}")
         require("no redistribuido" in r["access_level"].lower() or "no redistribu" in r["access_level"].lower(), f"límite de redistribución ausente para {r['id']}")
         require("segunda-lectura-otras-20261226/decisiones.csv" in r["notes"], f"fuente {r['id']} no enlaza expediente de evidencia")
     existing_dois = {r["doi"].casefold() for r in bs if r["doi"]}
