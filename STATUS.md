@@ -511,3 +511,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### E-05 · Frontera5d y tres gestiones textuales · 25-12-2026
 
 [Adenda](registro-investigacion/replicacion/fase-1-roles/frontera5d-tres-gestiones-20261225/README.md): cinco externas exactas, cuatro E1/una P; tres gestiones textuales P terminales externas. Frontera62 19 E1/43 P. Histórico595/2.346,1.751 pendientes y ADMIN206; proyección634 definitivas globales/146 I/472 E1,647 piloto/241 fuentes,145/146 recibos W. No saturación.
+
+### E-05 · Dos I históricas Zenodo y ADMIN210 · 25-12-2026
+
+[Adenda](registro-investigacion/replicacion/fase-1-roles/zenodo-dos-I-admin210-20261225/README.md): SRC-S-1015 y SRC-S-1037 I parciales desde versiones exactas ya custodiadas (IsVersionOf declarado); se reutilizan SRC-0176/0177. Cuatro gestiones históricas terminales P, ADMIN210. Proyección 597/2.346, 1.749 pendientes,636 definitivas globales/148 I/472 E1,649 piloto/241 fuentes. Frontera62 intacta;145/148 recibos W, dos nuevas I y ECGI pendientes. No saturación.

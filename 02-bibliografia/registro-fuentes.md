@@ -300,3 +300,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · I histórica BFO, frontera12b y ADMIN206 · 25-12-2026
 
 [Adenda](../registro-investigacion/replicacion/fase-1-roles/bfo-historica-frontera12b-admin206-20261225/README.md): SRC-0256 histórica I con PDF CC BY4 y dos cotejos; segunda frontera12 exacta, cinco E1 externas/siete P, cola61 13 E1/48 P. Otra gestión textual histórica P (W4392988614), ADMIN206. Proyección 595/2.346 históricas,1.751 pendientes;628 definitivas globales/146 I/466 E1,641 piloto/241 fuentes. 144/146 inclusiones con recibo W terminal, una nueva y ECGI previa pendientes. No saturación.
+
+### E-05 · Actualización de dos fuentes ya registradas · 25-12-2026
+
+SRC-0176 y SRC-0177 conservan sus identificadores y DOI de versión. Tras cotejo directo de artefactos exactos CC BY4 y vínculo DataCite IsVersionOf, pasan a I parcial de etapa 2 por las identidades históricas SRC-S-1015 y SRC-S-1037. No duplicar fuentes, no intercambiar versiones. [Adenda](../registro-investigacion/replicacion/fase-1-roles/zenodo-dos-I-admin210-20261225/README.md).
