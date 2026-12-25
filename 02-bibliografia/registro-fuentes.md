@@ -296,3 +296,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Balance de pendientes y gestiones de acceso · 24-12-2026
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/balance-admin-179-y-recibos-300-20261225/README.md): 179 cierres administrativos con motivo y localizador (128 antecedentes y 51 designaciones adicionales), sin convertirse en exclusiones; partición disjunta proyectada 1.752 pendientes: 13 A,179 ADMIN,986 MATRIZ,348 NO_ASIGNABLE,57 ASIGNABLE_SIN_MATRIZ,169 OTRAS. Una I histórica con PDF CC BY y cotejo independiente SRC-0255; proyección 594/2.346 definitivas históricas,614 globales/145 I,240 fuentes. Cuatro recibos #300 terminales,26 pares entrantes/116 salientes de índice; 143/145 inclusiones proyectadas con serie por W, no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8057537152), [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8057535904).
+
+### E-05 · I histórica BFO, frontera12b y ADMIN206 · 25-12-2026
+
+[Adenda](../registro-investigacion/replicacion/fase-1-roles/bfo-historica-frontera12b-admin206-20261225/README.md): SRC-0256 histórica I con PDF CC BY4 y dos cotejos; segunda frontera12 exacta, cinco E1 externas/siete P, cola61 13 E1/48 P. Otra gestión textual histórica P (W4392988614), ADMIN206. Proyección 595/2.346 históricas,1.751 pendientes;628 definitivas globales/146 I/466 E1,641 piloto/241 fuentes. 144/146 inclusiones con recibo W terminal, una nueva y ECGI previa pendientes. No saturación.
