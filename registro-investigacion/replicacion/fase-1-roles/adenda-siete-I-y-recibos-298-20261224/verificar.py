@@ -23,6 +23,8 @@ for row,frow,x in zip(pr[-7:],fr[-7:],m["selected"]):
     assert (r/"02-bibliografia"/(x["src"]+".md")).is_file()
     if "file" in x:
         b=(r/x["file"]).read_bytes();assert len(b)==x["bytes"] and hashlib.sha256(b).hexdigest()==x["sha256"] and blob(b)==x["blob"]
+        if "excerpt" in x:
+            assert x["excerpt"]["printed_pages"]==[68,82,86,87,102,107,108,109] and x["excerpt"]["license_pages"]==[68,82,102]
     else:assert not list((r/"ref/pub").glob(x["src"]+"*"))
 assert all(x["id"] not in {y["id"] for y in pr} and x["status"]=="P" for x in m["pending"])
 expected={"W2114270507":("SRC-0238",4,23),"W7239505276":("SRC-0239",0,35),"W7239515272":("SRC-0240",0,36),"W7239705695":("SRC-0241",0,12)}
@@ -47,4 +49,4 @@ for x,(w,i,citing,di) in zip(cross,pairs):
     assert x["estado"]=="SIN_COINCIDENCIA_EXACTA_EN_ANCLAS"
 assert len(m["reserved_sources"])==2 and all(y["src"] not in {x["id"] for x in fr} and not (r/"02-bibliografia"/(y["src"]+".md")).exists() for y in m["reserved_sources"])
 assert m["receipts"]["after_terminal"]==132 and m["receipts"]["inclusions_after"]==140
-print("OK: 19 identidades exactas, prefijos y 7 I; 620 filas/235 fuentes; PDF CC BY exacto; 4 recibos terminales y cruces; 1759 pendientes")
+print("OK: 19 identidades exactas, prefijos y 7 I; 620 filas/235 fuentes; PDF CC BY íntegro y extracto CC BY comprobados; 4 recibos terminales y cruces; 1759 pendientes")
