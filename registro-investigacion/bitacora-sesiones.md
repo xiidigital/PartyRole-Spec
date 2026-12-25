@@ -1212,3 +1212,11 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](repl
 ### E-05 · Dos I fundacionales históricas y un recibo de frontera · 24-12-2026
 
 [Adenda](replicacion/fase-1-roles/adenda-dos-I-fundamentales-y-recibo-0235-20261224/README.md): dos I parciales históricas SRC-0236/0237 con textos editoriales CC BY 4.0, cotejo independiente; W7169571064 P por gestión 503 sin texto. Proyección histórica 576/2.346 y 1.770 pendientes; global 596 definitivas/129 I,224 fuentes. Recibo propio terminal SRC-0235 66 pares al corte, 33 referencias de índice separadas. Las dos nuevas I requieren recibos propios; cobertura proyectada 126/129 W, no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8056481517) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056482382).
+
+### 24-dic-2026 · Dos recibos propios terminales SRC-0236/0237
+
+[Expediente reproducible](replicacion/fase-1-roles/citas-propias-2i-0236-0237-20261224/README.md): dos respuestas terminales explícitas con cero citas entrantes al corte; 42 pares de referencias salientes de índice (41 W), separados. Cobertura actual 128/129 W propias; permanece una limitación previa y no se declara saturación. Las dos consultas por sí mismas no alteran el piloto ni las fuentes: en la base, 576/2.346 históricas definitivas, 1.770 pendientes, 596 definitivas globales y 129 I. La adenda siguiente se cuenta separadamente. Base integrada #297, `ddd940c`.
+
+### E-05 · Cuatro I históricas y dos recibos · 24-12-2026
+
+[Adenda](replicacion/fase-1-roles/adenda-cuatro-I-y-dos-recibos-20261224/README.md): SRC-0238 (Apodaka), SRC-0239 (FORT), SRC-0240 (BEAR), SRC-0241 (TOOI), I parciales con texto editorial y cotejo independiente. W1491753525 conserva P por impedimento de acceso. Proyección histórica 580/2.346, 1.766 pendientes; 600 definitivas globales/133 I, 228 fuentes. Recibos SRC-0236/0237 terminales; cobertura proyectada 128/133 W, cinco sin recibo propio terminal; no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8056716704), [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056717484).
