@@ -1,6 +1,6 @@
 # E-05 · relectura de tres identidades OTRAS · 25-12-2026
 
-El paquete parte del `main` `fa054ca68d03c2df479cb238df96377775482e9a`, posterior a la integración de #328. Las tres identidades estaban como P en el saldo histórico fijado. Se cotejaron sus ediciones exactas ya conservadas en Library privada; no hubo nuevas búsquedas ni descargas editoriales. El paquete no publica los PDF, sus hashes privados, ni identificadores o rutas de custodia.
+El paquete parte del `main` `fa054ca68d03c2df479cb238df96377775482e9a`, posterior a la integración de #328, y se publicó para revisión en [PR #329](https://github.com/xiidigital/PartyRole-Spec/pull/329). Las tres identidades estaban como P en el saldo histórico fijado. Se cotejaron sus ediciones exactas ya conservadas en Library privada; no hubo nuevas búsquedas ni descargas editoriales. El paquete no publica los PDF, sus hashes privados, ni identificadores o rutas de custodia.
 
 ## Dictámenes
 

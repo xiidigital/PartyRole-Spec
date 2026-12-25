@@ -144,6 +144,8 @@ def verify_receipts() -> list[str]:
     manifest = parse_json(PKG / "manifest.json")
     if manifest.get("checksum_file") != "SHA256SUMS":
         errors.append("manifest: archivo de checksums incorrecto")
+    if manifest.get("pull_request") != {"number": 329, "url": "https://github.com/xiidigital/PartyRole-Spec/pull/329"}:
+        errors.append("manifest: PR de seguimiento incorrecto")
     manifest_queries = manifest.get("receipt_queries", [])
     ledger_queries = ledger.get("queries", [])
     if manifest.get("receipt_ledger") != "../recibos-entrantes-0762-0124-20261225/ledger.json":
