@@ -24,7 +24,10 @@ for x in selected+excluded:
 for row,source,x in zip(pr[-6:-2],fr[-4:],selected):
     assert row["id"]==x["id"] and row["etapa2"]=="I" and source["id"]==x["src"] and doi(source["doi"])==x["doi"].lower()
     assert (r/"02-bibliografia"/(x["src"]+".md")).is_file()
-for row,x in zip(pr[-2:],excluded):assert row["id"]==x["id"] and row["etapa1"]=="E1" and not row["etapa2"]
+for row,x in zip(pr[-2:],excluded):
+    assert row["id"]==x["id"]
+    if x["stage"]==1:assert row["etapa1"]=="E1" and not row["etapa2"]
+    else:assert row["etapa1"]=="P" and row["etapa2"]=="E1" and bool(row["motivo_etapa2"])
 anchors=[oldp.decode(),oldf.decode()]
 for x in m["anchors"]:
     b=(r/x["path"]).read_bytes();assert blob(b)==x["sha"];anchors.append(b.decode())
