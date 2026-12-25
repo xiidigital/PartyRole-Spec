@@ -491,3 +491,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### E-05 · Crossref24 y delta administrativo 23 · 25-12-2026
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/conciliacion-crossref24-admin202-20261225/README.md): 24 DOI históricos exactos consultados en dos lotes sin credenciales (24 HTTP200,2 resúmenes exactos preprint,22 sin resumen); 23 gestiones textuales cerradas con límite, una sin resultado verificable no cerrada. Todos P, sin nuevas decisiones. Registro acumulado proyectado 202 ADMIN, balance 13 A/202 ADMIN/986 MATRIZ/325 NO_ASIGNABLE/57 ASIGNABLE_SIN_MATRIZ/169 OTRAS. Saldo científico intacto 594/2.346,1.752 pendientes; piloto/fuentes y 144/145 recibos propios terminales intactos. No saturación.
+
+### E-05 · DataCite exacto y conciliación D41 · 25-12-2026
+
+[Adenda](registro-investigacion/replicacion/fase-1-roles/datacite-cam-y-d41-20261225/README.md): un resumen DataCite exacto y una gestión de acceso terminal P; ADMIN proyectado203, NO_ASIGNABLE324, saldo científico intacto 594/2.346,1.752 pendientes. Cotejo 41 D históricas de insuficiencia (37 preservadas/4 restauradas), cero duplicados protocolarios formalizables, no se restan. Piloto/fuentes y144/145 recibos propios intactos. No saturación.
