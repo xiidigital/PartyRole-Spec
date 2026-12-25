@@ -1,0 +1,548 @@
+{
+  "schema": "partyrole-conservacion-194-195-196-v1",
+  "base_auditoria": "f6baddd91b85212bd10e32d7fae99c8a6b9d6a3b",
+  "alcance": "Conservación local, no publicación, 33 rutas únicas de #194/#195/#196; 22 exactas de texto propio/metadatos/código/recibos, cinco redacciones públicas, seis referencias sin copiar (tres verificadores históricos, un verificador con datos privados, dos rescate Steimann separado). No repetir recuperación, fuentes, texto protegido, ni modificar decisiones. P1 abierto en tres PR.",
+  "counts": {
+    "rutas": 33,
+    "exactos": 22,
+    "derivados": 5,
+    "referencias": 6,
+    "archivos_de_conservacion": 28,
+    "filas_historicas_locales": 90,
+    "pruebas_historicas_reproducidas": 2
+  },
+  "referencias_archivo": {
+    "path": "referencias-no-replay.json",
+    "bytes": 3813,
+    "blob_git": "7f85c09c99def9efbf7632aaee4c8bcce5a893cd",
+    "sha256": "43f66b3f52c5d7d4fc37f0a96aafc3284db39dd596e6207c86817b51cdaa1389"
+  },
+  "revalidacion": {
+    "source_batch02": "b5f34d77cda6bc168dfb9415ef74b47d7548929c",
+    "source_batch03": "e68a5b090d35e386323f92e6262194a6fd887164",
+    "source_head": "465404299015010c2c24b6c63ab327fb311614a5",
+    "tests": [
+      "#194 verificar_procedencia.py: dos corridas offline idénticas al recibo histórico; 270 comparaciones y negativo ID.",
+      "#196 verify_package.py: dos corridas offline sobre fixture de siete archivos exactos y CSV fuente fijado; salidas idénticas a run-1/run-2, 690 valores. Ninguna prueba reproduce fuentes editoriales no conservadas."
+    ],
+    "limits": "No ejecutar verificadores referenciados contra redacciones. Originales privados no reproducidos ni reabiertos. No P1 solucionado."
+  },
+  "rutas": [
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/README.md",
+      "blob_original": "78b98bcb9af2bdd2fa812900e6a0f4a6a7b61fd7",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/README.md",
+        "bytes": 6663,
+        "blob_git": "78b98bcb9af2bdd2fa812900e6a0f4a6a7b61fd7",
+        "sha256": "a1104ddf0b333dfa0ad10e2a5cdfc10c9ca64e1c2bc14a67396d20ef8224c152"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_HISTORICO",
+      "limite": "Prosa propia, paráfrasis de alcance y límites y enlaces; sin huellas privadas concretas detectadas. Si nuevo expediente usa custodia derivada, señalar que la referencia histórica a huellas no avala datos actualmente retirados.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/SHA256SUMS",
+      "blob_original": "a39ea4a6d7cf8f4796c4c4bceac964b204470883",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/SHA256SUMS",
+        "bytes": 836,
+        "blob_git": "a39ea4a6d7cf8f4796c4c4bceac964b204470883",
+        "sha256": "af143cbe3790e64debb86dac2204a8775510110644d466eeaafa51f7e3e2db97"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO_NO_USAR_COMO_CONTROL_NUEVO",
+      "limite": "10 sumas de archivos del paquete original, incluida custodia. Son huellas de archivos versionados, no huellas directas de copias privadas. Mantener anclaje de rama; nuevo manifiesto requiere sumas de derivados y no afirmar equivalencia.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/custodia-20261224.json",
+      "blob_original": "a520a5752e90956ef92f8f01d817d35e2905fce2",
+      "estado": "DERIVADO_PUBLICO",
+      "resultado": {
+        "path": "derivados/pr-194/custodia-20261224-publica.json",
+        "bytes": 15962,
+        "blob_git": "a39ac7619e73609393758c4db7028a6bcca6fb70",
+        "sha256": "f1d190ccccbdf5fc19e0c0aef0d797378e710f3bf7605850a20c33d6bf521956"
+      },
+      "preservacion": "DERIVADO_REDACTADO",
+      "limite": "17 recibos; 2 copias privadas (39,55); hashes de respuestas, control privado y copia, tipo y tamaño de copia. Conservar estado de intento, ordinal/W/DOI, licencia/límite y fecha; retirar hashes/bytes y detalles privados o de respuesta no publicable; no reproducir copia ni reintentar. Original permanece en rama histórica.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/manifest.json",
+      "blob_original": "f82addae1d016900ebbfb9baf8803061296fbee1",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/manifest.json",
+        "bytes": 783,
+        "blob_git": "f82addae1d016900ebbfb9baf8803061296fbee1",
+        "sha256": "957c2e098937847d51898e793a8375f2b56d01e0d6e1b005634a01da96705cac"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_HISTORICO",
+      "limite": "Metadatos del paquete, blob fuente y flags históricos; no hashes privados concretos. No confundir source_files_copied=false con ausencia de toda custodia posterior ni P1 resuelto.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/procedencia-verificada.json",
+      "blob_original": "65e481051f0352cbd7d1c3cd31825b72112d9407",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/procedencia-verificada.json",
+        "bytes": 184,
+        "blob_git": "65e481051f0352cbd7d1c3cd31825b72112d9407",
+        "sha256": "19e3835e23baeae28cdcbfcd0dfa6d40e6c39a450ee59fbd6091f35b57344c4f"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Resultado del control de 270 comparaciones/30 filas, negativo de ID. Acredita origen de metadatos no fuente editorial; no ejecutar automáticamente como prueba de contenido.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/records.jsonl",
+      "blob_original": "fe66b1085795d4c6594ec0865c63b6c2ed10e671",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/records.jsonl",
+        "bytes": 60882,
+        "blob_git": "fe66b1085795d4c6594ec0865c63b6c2ed10e671",
+        "sha256": "2b9fa85aee2695af161fc47fe7ae153c4b57dbd1a691b50e2f1c74e904212e29"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_METADATOS",
+      "limite": "30 registros preservan campos fuente y paráfrasis propias breves de hallazgos/limitaciones; no se observó transcripción extensa, abstract indexado o rutas privadas. Conservar E1 propuestas 50/58 como hipótesis históricas, no adjudicación; se debe acompañar limitación P1.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/run-1.json",
+      "blob_original": "1fe471d16b2204c1d1e0f008d2527d8a90e7e0c9",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/run-1.json",
+        "bytes": 1079,
+        "blob_git": "1fe471d16b2204c1d1e0f008d2527d8a90e7e0c9",
+        "sha256": "94b51e23b9dde6841efa4837c0c8bf907bb669f4e93fc3e840d8b0a0b13f51f3"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Salida de verificador original, igual a run-2; conserva recuentos y etiquetas no adjudicadas; no evidencia textual.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/run-2.json",
+      "blob_original": "1fe471d16b2204c1d1e0f008d2527d8a90e7e0c9",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/run-2.json",
+        "bytes": 1079,
+        "blob_git": "1fe471d16b2204c1d1e0f008d2527d8a90e7e0c9",
+        "sha256": "94b51e23b9dde6841efa4837c0c8bf907bb669f4e93fc3e840d8b0a0b13f51f3"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Segunda salida original; mismo blob que run-1, ambas rutas preservan registro histórico de doble corrida.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/verificar_custodia.py",
+      "blob_original": "edaa4b87e948e74bf80284e85232cdab5a5ed506",
+      "estado": "REFERENCIA_SIN_COPIA",
+      "resultado": {
+        "path": "referencias-no-replay.json",
+        "index": 1
+      },
+      "preservacion": "PRESERVAR_CODIGO_HISTORICO_NO_EJECUTAR_SOBRE_DERIVADO",
+      "limite": "Código propio sin valores privados concretos; verifica estructura 17 filas y hashes/tamaños declarados, no bytes de copia. Con JSON redactado fallará; nuevo control no debe exigir huella privada ni afirmar custodia comprobada.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/verificar_procedencia.py",
+      "blob_original": "41ae05c97ffdaf12622e3bb2ca830ab21f6537c1",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-194/resumenes-r2-b2-031-060/verificar_procedencia.py",
+        "bytes": 1616,
+        "blob_git": "41ae05c97ffdaf12622e3bb2ca830ab21f6537c1",
+        "sha256": "eaeaef60527a944ae0bbfaa87aad0700578c788e8734e49d50c128e463603c01"
+      },
+      "preservacion": "PRESERVAR_CODIGO_PROPIO",
+      "limite": "Verifica 9 campos/30 filas contra CSV fuente fijado y mutación negativa; dependencia pública presente exacta en main. No valida texto de fuente.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 194,
+      "head_original": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/verify_package.py",
+      "blob_original": "f1d00b6fcecfdd5b7895607eef4486c24c148250",
+      "estado": "REFERENCIA_SIN_COPIA",
+      "resultado": {
+        "path": "referencias-no-replay.json",
+        "index": 2
+      },
+      "preservacion": "PRESERVAR_CODIGO_HISTORICO_NO_EJECUTAR_SOBRE_DERIVADO",
+      "limite": "Controla hashes SHA256SUMS de todos 10 artefactos y reproduce salidas; requiere bytes originales. Nuevo derivado necesita suma/verificador adecuados, no reproducir original por inferencia. No comprueba contenido editorial.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/README.md",
+      "blob_original": "92dc05a4025df3bef818834a58b77f9bc6c61caa",
+      "estado": "DERIVADO_PUBLICO",
+      "resultado": {
+        "path": "derivados/pr-195/README-publico.md",
+        "bytes": 8586,
+        "blob_git": "2c52b4350a3e6069983802d762953fe0fc279c11",
+        "sha256": "4e647e0f69261bea249a23e183386d76c3c3fc1608ae3425da7afdbf2244c118"
+      },
+      "preservacion": "DERIVADO_REDACTADO",
+      "limite": "Sección localización recuperable expone localizadores lógicos privados 63/86, nombres del inventario, huella de inventario y tamaños. Retirar estos valores y no prometer acceso público; preservar fechas/cifras y límites propios y enlace histórico de rama.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/SHA256SUMS",
+      "blob_original": "0e12eb47ffa178d3419c8c688dd48ecd488320da",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-195/resumenes-r2-b2-061-090/SHA256SUMS",
+        "bytes": 832,
+        "blob_git": "0e12eb47ffa178d3419c8c688dd48ecd488320da",
+        "sha256": "a4d4d1aaffe25df8bd8aa4c54fecee0cc3439d4e0d3a182c7805a380cc8b1416"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO_NO_USAR_COMO_CONTROL_NUEVO",
+      "limite": "10 sumas públicas de artefactos originales, incluidos README/manifest/custodia/código privado; no son sumas directas de copias. Conservar únicamente como recibo del head fijado; crear nuevos controles para derivados.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/contexto-lecturas-previas.json",
+      "blob_original": "ba51723fa3a7ec90d1b5fdcb97bdcc2ddf17872b",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-195/resumenes-r2-b2-061-090/contexto-lecturas-previas.json",
+        "bytes": 1253,
+        "blob_git": "ba51723fa3a7ec90d1b5fdcb97bdcc2ddf17872b",
+        "sha256": "9e32b054e0a0ed6e50e63c85ba7b53f85245ef92520c96f3d52d3c343e6a360a"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_METADATOS",
+      "limite": "Dos lecturas relacionadas Helena y CERIF con referencias públicas y límites, no transferir hallazgos ni repetir lectura. No hashes o rutas privadas.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/custodia-20261224.json",
+      "blob_original": "3453ca476dd22f942e509e4d4e4b949197db486e",
+      "estado": "DERIVADO_PUBLICO",
+      "resultado": {
+        "path": "derivados/pr-195/custodia-20261224-publica.json",
+        "bytes": 17897,
+        "blob_git": "ab604368ed70947742e86cf702b8b174e196ac40",
+        "sha256": "683ca37a4d6d0bba49190dddaac74c87f75c71234dc36de57238bcc67aa1f157"
+      },
+      "preservacion": "DERIVADO_REDACTADO",
+      "limite": "19 recibos; 2 copias privadas 63/86 con localizadores lógicos, hashes de respuesta/control/copia, tamaños y bloque inventario privado. Conservar estado, razón, fecha y cita exacta; quitar valores de custodia/huella/ubicación privada; no copiar originales ni reintentar denegados.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/manifest.json",
+      "blob_original": "782662e821e297d4010b9651f76724d52e36c911",
+      "estado": "DERIVADO_PUBLICO",
+      "resultado": {
+        "path": "derivados/pr-195/manifest-publico.json",
+        "bytes": 2079,
+        "blob_git": "17b77562d3c109f6b7fbd71281b9f5fe5a89feaf",
+        "sha256": "5c29fcaf8fadf7f805067fcb27a9ee496e0a467d48e6f8c621499aae035188c5"
+      },
+      "preservacion": "DERIVADO_REDACTADO",
+      "limite": "Contiene localizacion_custodia_privada con identificador, inventario y huella de inventario. Preservar conteos 30/19/10/1, fuentes y versiones; retirar bloque privado o resumir límite sin su valor. No cambiar estados.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/records.jsonl",
+      "blob_original": "cd06f77a410d971ff1c75e46a80f0eece0e19159",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-195/resumenes-r2-b2-061-090/records.jsonl",
+        "bytes": 63854,
+        "blob_git": "cd06f77a410d971ff1c75e46a80f0eece0e19159",
+        "sha256": "9866d0c6a21d2c731e3148daeefc9e7d6a3b31bebd7135dc378e1bff6bb7004f"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_METADATOS",
+      "limite": "30 filas con campos fuente y paráfrasis cortas; cita entrecomillada detectada corresponde a título, no cuerpo. Mantener 83 como manifestación relacionada no idéntica y sin transferencia, 10 P sin lectura, 19 cotejos; no duplicar inclusión.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/run-1.json",
+      "blob_original": "211f7b7aed2c456d37e22b4a0a4e2a1beaf18276",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-195/resumenes-r2-b2-061-090/run-1.json",
+        "bytes": 529,
+        "blob_git": "211f7b7aed2c456d37e22b4a0a4e2a1beaf18276",
+        "sha256": "1b4569e5cf6f3f9878c45a5b0b4531d3f6c925eb19ba21781a2edac542d59d27"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Salida estructural de 23 campos fuente con nota de diferencia histórica del campo tranche; no acredita copia textual ni reproducción vigente.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/run-2.json",
+      "blob_original": "211f7b7aed2c456d37e22b4a0a4e2a1beaf18276",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-195/resumenes-r2-b2-061-090/run-2.json",
+        "bytes": 529,
+        "blob_git": "211f7b7aed2c456d37e22b4a0a4e2a1beaf18276",
+        "sha256": "1b4569e5cf6f3f9878c45a5b0b4531d3f6c925eb19ba21781a2edac542d59d27"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Mismo blob que run-1; ambas rutas retienen hecho histórico de doble salida.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/source-rows.jsonl",
+      "blob_original": "40750f476c2d11fe51364a3c44e704bf63b0282b",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-195/resumenes-r2-b2-061-090/source-rows.jsonl",
+        "bytes": 32726,
+        "blob_git": "40750f476c2d11fe51364a3c44e704bf63b0282b",
+        "sha256": "789b28dd095c7314e1d5e2fc44e45083e6c031acfc96eab3f0893442ab1f37c1"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_METADATOS",
+      "limite": "30 filas de CSV fuente publicado, preservadas con anotación de etiqueta de recorte. Son metadatos y decisión histórica original, no nuevo resumen.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/verificar_custodia.py",
+      "blob_original": "a43325858de50dd615c44ed8e1968751895cc898",
+      "estado": "REFERENCIA_SIN_COPIA",
+      "resultado": {
+        "path": "referencias-no-replay.json",
+        "index": 3
+      },
+      "preservacion": "NO_COPIAR_EXACTO_DERIVAR_CONTROL_PUBLICO",
+      "limite": "Tiene localizadores lógicos 63/86 y huella de inventario privado hardcoded; además modo opcional --raiz-privada lee bytes de custodia no disponibles públicamente, requiere permiso/raíz autorizada. Mantener código original en rama histórica, no publicar su copia ni ejecutar opción privada; un control público nuevo solo verifica recuentos y ausencia de material privado.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 195,
+      "head_original": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/verify_package.py",
+      "blob_original": "b05654260f19edfc460ff03193803790b0188b14",
+      "estado": "REFERENCIA_SIN_COPIA",
+      "resultado": {
+        "path": "referencias-no-replay.json",
+        "index": 4
+      },
+      "preservacion": "PRESERVAR_CODIGO_HISTORICO_NO_EJECUTAR_SOBRE_DERIVADO",
+      "limite": "Código propio sin datos privados concretos. Lee CSV fuente #184 presente exacto, source-rows, contexto y SHA256SUMS original; comprobaría hashes de archivos derivados y fallaría si se reemplazan. Revalidar versión nueva sobre matriz redaccionada y no declarar prueba de fuentes.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "ref/pub/DOI-10.4230_LIPIcs.SNAPL.2015.294_steimann.md",
+      "blob_original": "77fc6f534062ea8a9a1cef7b771de9303f2f3634",
+      "estado": "REFERENCIA_SIN_COPIA",
+      "resultado": {
+        "path": "referencias-no-replay.json",
+        "index": 5
+      },
+      "preservacion": "RESCATE_SEPARADO_NO_DUPLICAR",
+      "limite": "Nota de atribución y huella de PDF editorial CC BY 3.0 públicamente identificado. Rescate de este par asignado/comprobado independientemente, no reproducir ni duplicar su publicación.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "ref/pub/DOI-10.4230_LIPIcs.SNAPL.2015.294_steimann.pdf",
+      "blob_original": "e6cbe6a6956cc877987bcc03071055f8d6b139a2",
+      "estado": "REFERENCIA_SIN_COPIA",
+      "resultado": {
+        "path": "referencias-no-replay.json",
+        "index": 6
+      },
+      "preservacion": "NO_LEIDO_RESCATE_SEPARADO",
+      "limite": "Excluido expresamente de esta inspección; manifiesto identifica blob, no comprobación nueva. Rescate separado Steimann.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/custodia-parcial-r2-b3-20261224.md",
+      "blob_original": "8d768cee440ae2b0d933e46c6c67849b6e9780fb",
+      "estado": "DERIVADO_PUBLICO",
+      "resultado": {
+        "path": "derivados/pr-196/custodia-parcial-r2-b3-20261224-publica.md",
+        "bytes": 1785,
+        "blob_git": "b33e03df2d249184fbf149446f6ac482d940394c",
+        "sha256": "4756c69f05d28fdb514e7b0d34b0c67d81793aaee94618f9f077528a4bdacbe1"
+      },
+      "preservacion": "DERIVADO_REDACTADO",
+      "limite": "Tabla de cuatro fichas privadas 93/107/117/118 registra hashes y tamaño de copias, más huella de manifiesto privado. Conservar objeto/estado HTTP, fecha, límites y ordinales de 11 rutas fallidas y 9 no almacenadas; retirar huellas y tamaños privados. No reproducir HTML ni afirmar licencia.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/README.md",
+      "blob_original": "0432cf5ba17a23acadeb1b41ea5dafb81a657b0f",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/README.md",
+        "bytes": 4312,
+        "blob_git": "0432cf5ba17a23acadeb1b41ea5dafb81a657b0f",
+        "sha256": "0a002a879e2e7bdb984da72498adc6ecc81d3b055ff58a027c3455afe35e40a1"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_HISTORICO",
+      "limite": "Texto propio con paráfrasis y límites. Mantener distinción 25 cotejos, 5 pendientes, 1 E1 fuente sin adjudicación. Referencia ordinal105 a ruta de rescate histórico: mapear sin afirmar que nueva copia es misma ruta si renombrada. No prometer cierre P1.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/SHA256SUMS",
+      "blob_original": "a799eba2801243913eab7d07e770fd017e61638f",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/SHA256SUMS",
+        "bytes": 558,
+        "blob_git": "a799eba2801243913eab7d07e770fd017e61638f",
+        "sha256": "0efc1abd783f208c39d6ccb1f38c801089931c6c1ddc9b91b6bb2fdc50a4167a"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Siete artefactos históricos del paquete, no incluye nota de custodia parcial ni PDF Steimann. Si siete bytes se conservan, el control original puede ejecutarse con CSV fuente; si derivados, regenerar control nuevo.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/manifest.json",
+      "blob_original": "1ea68b4801d3c5f21ea4a2dada75616e9c205f83",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/manifest.json",
+        "bytes": 1717,
+        "blob_git": "1ea68b4801d3c5f21ea4a2dada75616e9c205f83",
+        "sha256": "f70cc95522d9933a5f914f9ab7fec4eeb1f4fe2198d437db2d6785ba3374cb53"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_HISTORICO",
+      "limite": "Metadatos, anclaje CSV fuente y alcance 91–120; fecha de acceso de bloque, no hora exacta de cada URL. No recoge custodia privada ni autoriza redistribución.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/records.jsonl",
+      "blob_original": "09bb170b14d5f903922eaafef5bea8b869eddac3",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/records.jsonl",
+        "bytes": 63130,
+        "blob_git": "09bb170b14d5f903922eaafef5bea8b869eddac3",
+        "sha256": "3badbc47a25ad9cf0747e10f51bd2c5ca4161f14510b373f22c48c75b1ae15a7"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_METADATOS",
+      "limite": "30 filas sin abstract literal/índice ni pasaje sustancial, con paráfrasis propias, fuente, versión y límites. Preservar 93 E1 histórica, no ratificar por ausencia; 113 DOI discrepante y 111 distinto, no fusionar.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/run-1.json",
+      "blob_original": "bc43e1952f53bf01c7b213f58561e357a7f990d1",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/run-1.json",
+        "bytes": 694,
+        "blob_git": "bc43e1952f53bf01c7b213f58561e357a7f990d1",
+        "sha256": "05603cedf16b70e91a5a1b7ec796f11e950eb97c4e67a7c2188de470c5016d10"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Recibo de controles de alcance/anclaje/recuentos, no prueba de texto.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/run-2.json",
+      "blob_original": "bc43e1952f53bf01c7b213f58561e357a7f990d1",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/run-2.json",
+        "bytes": 694,
+        "blob_git": "bc43e1952f53bf01c7b213f58561e357a7f990d1",
+        "sha256": "05603cedf16b70e91a5a1b7ec796f11e950eb97c4e67a7c2188de470c5016d10"
+      },
+      "preservacion": "PRESERVAR_RECIBO_HISTORICO",
+      "limite": "Segunda salida idéntica; rutas distintas documentan corrida histórica.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/source-rows.jsonl",
+      "blob_original": "0ea24bb878b71a9f93f632f368cab69e396f338b",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/source-rows.jsonl",
+        "bytes": 32592,
+        "blob_git": "0ea24bb878b71a9f93f632f368cab69e396f338b",
+        "sha256": "74a34cdcbd9bac03a4ade15318ffa73b32947162b424c3ec24ae25d8a0d99b8d"
+      },
+      "preservacion": "PRESERVAR_TEXTO_PROPIO_METADATOS",
+      "limite": "30 filas exactas de fuente #184 publicada; no abstract/texto íntegro ni datos privados concretos.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    },
+    {
+      "pr": 196,
+      "head_original": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b3-091-120/verify_package.py",
+      "blob_original": "71424c2d70731363c44d9dea01fb66c70cbe8380",
+      "estado": "EXACTO_HISTORICO",
+      "resultado": {
+        "path": "historicos/pr-196/resumenes-r2-b3-091-120/verify_package.py",
+        "bytes": 5868,
+        "blob_git": "71424c2d70731363c44d9dea01fb66c70cbe8380",
+        "sha256": "c8cb207f5681e22236a3b75ebad8967f0c005c34cd2c13b4fc225c692b53ab78"
+      },
+      "preservacion": "PRESERVAR_CODIGO_PROPIO",
+      "limite": "Control de 23 campos x30, CSV fuente público exacto, huellas y salidas. No depende de nota externa custodia parcial ni PDF Steimann; no valida las fichas no conservadas. Reproducible estructura con archivos exactos, no contenido científico de fuentes.",
+      "p1": "ABIERTO_NO_RESUELTO_COPIA_FUENTES_PRIMARIAS"
+    }
+  ]
+}

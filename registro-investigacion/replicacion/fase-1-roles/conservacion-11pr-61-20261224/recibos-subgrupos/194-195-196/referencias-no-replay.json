@@ -1,0 +1,54 @@
+{
+  "schema": "partyrole-conservacion-referencias-no-replay-v1",
+  "alcance": "Seis rutas referenciadas, no copiadas. Tres verificadores históricos dependen de artefactos originales; uno contiene datos lógicos de custodia privada. Dos rutas Steimann están en rescate separado. No ejecutar como control de las redacciones ni reconstruir faltantes.",
+  "referencias": [
+    {
+      "pr": 194,
+      "head": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/verificar_custodia.py",
+      "blob_git": "edaa4b87e948e74bf80284e85232cdab5a5ed506",
+      "estado": "PRESERVAR_CODIGO_HISTORICO_NO_EJECUTAR_SOBRE_DERIVADO",
+      "limite": "Código propio sin valores privados concretos; verifica estructura 17 filas y hashes/tamaños declarados, no bytes de copia. Con JSON redactado fallará; nuevo control no debe exigir huella privada ni afirmar custodia comprobada."
+    },
+    {
+      "pr": 194,
+      "head": "79dfe1fd8ed07fe20cb0dabd25a93deef46036b5",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-031-060/verify_package.py",
+      "blob_git": "f1d00b6fcecfdd5b7895607eef4486c24c148250",
+      "estado": "PRESERVAR_CODIGO_HISTORICO_NO_EJECUTAR_SOBRE_DERIVADO",
+      "limite": "Controla hashes SHA256SUMS de todos 10 artefactos y reproduce salidas; requiere bytes originales. Nuevo derivado necesita suma/verificador adecuados, no reproducir original por inferencia. No comprueba contenido editorial."
+    },
+    {
+      "pr": 195,
+      "head": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/verificar_custodia.py",
+      "blob_git": "a43325858de50dd615c44ed8e1968751895cc898",
+      "estado": "NO_COPIAR_EXACTO_DERIVAR_CONTROL_PUBLICO",
+      "limite": "Tiene localizadores lógicos 63/86 y huella de inventario privado hardcoded; además modo opcional --raiz-privada lee bytes de custodia no disponibles públicamente, requiere permiso/raíz autorizada. Mantener código original en rama histórica, no publicar su copia ni ejecutar opción privada; un control público nuevo solo verifica recuentos y ausencia de material privado."
+    },
+    {
+      "pr": 195,
+      "head": "ac2850ef6d6a62adc321371e9fee9f9b6543fba2",
+      "ruta_original": "registro-investigacion/replicacion/fase-1-roles/resumenes-r2-b2-061-090/verify_package.py",
+      "blob_git": "b05654260f19edfc460ff03193803790b0188b14",
+      "estado": "PRESERVAR_CODIGO_HISTORICO_NO_EJECUTAR_SOBRE_DERIVADO",
+      "limite": "Código propio sin datos privados concretos. Lee CSV fuente #184 presente exacto, source-rows, contexto y SHA256SUMS original; comprobaría hashes de archivos derivados y fallaría si se reemplazan. Revalidar versión nueva sobre matriz redaccionada y no declarar prueba de fuentes."
+    },
+    {
+      "pr": 196,
+      "head": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "ref/pub/DOI-10.4230_LIPIcs.SNAPL.2015.294_steimann.md",
+      "blob_git": "77fc6f534062ea8a9a1cef7b771de9303f2f3634",
+      "estado": "RESCATE_SEPARADO_NO_DUPLICAR",
+      "limite": "Nota de atribución y huella de PDF editorial CC BY 3.0 públicamente identificado. Rescate de este par asignado/comprobado independientemente, no reproducir ni duplicar su publicación."
+    },
+    {
+      "pr": 196,
+      "head": "c6245349e2386e6020ebcd43b8fefa95b91f149b",
+      "ruta_original": "ref/pub/DOI-10.4230_LIPIcs.SNAPL.2015.294_steimann.pdf",
+      "blob_git": "e6cbe6a6956cc877987bcc03071055f8d6b139a2",
+      "estado": "NO_LEIDO_RESCATE_SEPARADO",
+      "limite": "Excluido expresamente de esta inspección; manifiesto identifica blob, no comprobación nueva. Rescate separado Steimann."
+    }
+  ]
+}
