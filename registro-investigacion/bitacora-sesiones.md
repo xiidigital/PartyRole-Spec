@@ -1207,3 +1207,8 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](repl
 ### E-05 · Reasignación histórica 130 · 24-12-2026
 
 [Cuatro tramos independientes](replicacion/fase-1-roles/adenda-reasignacion-130-20261224/README.md) completados: 122 exámenes sustantivos, cinco reservas y tres retiradas; 13 propuestas E1, diez ratificadas tras cotejo de antecedentes, 120 P conservadas. Histórico 574/2.346 y 1.772 pendientes tras integrar la propuesta. Adenda de frontera simultánea 16 decisiones externas, no resta saldo histórico; totales combinados 594 globales, 127 I, 222 fuentes. El recibo de la nueva I externa sigue pendiente. [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056039535) · #131.
+
+
+### E-05 · Dos I fundacionales históricas y un recibo de frontera · 24-12-2026
+
+[Adenda](replicacion/replicacion/fase-1-roles/adenda-dos-I-fundamentales-y-recibo-0235-20261224/README.md): dos I parciales históricas SRC-0236/0237 con textos editoriales CC BY 4.0, cotejo independiente; W7169571064 P por gestión 503 sin texto. Proyección histórica 576/2.346 y 1.770 pendientes; global 596 definitivas/129 I,224 fuentes. Recibo propio terminal SRC-0235 66 pares al corte, 33 referencias de índice separadas. Las dos nuevas I requieren recibos propios; cobertura proyectada 126/129 W, no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8056481517) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056482382).
