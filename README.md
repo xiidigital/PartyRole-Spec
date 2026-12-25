@@ -305,3 +305,8 @@ ADMIN322 propuesto: trece rutas exactas NO_ASIGNABLE agotadas sin HTTP editorial
 ## 25 diciembre 2026 · E-05 #131 · Custodia de candidatos históricos
 
 Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados bajo `ref/pub/pdf/` con atribución, versión y huellas verificables. Ambos P hasta segunda lectura, piloto y catálogo de fuentes intactos. [Expediente](registro-investigacion/replicacion/fase-1-roles/custodia-w4400932824-w7235365858-20261225/README.md).
+
+
+## 25 diciembre 2026 · E-05 #131 · Rescate de original CC BY W4411095839
+
+La copia editorial exacta W4411095839, E1 de etapa 2 ya integrada en #288, queda versionada íntegra en `ref/pub/pdf/` sin nueva descarga y con atribución, licencia y huellas. Inventario acotado de 41 copias: 31 coinciden con ref/pub, una ya está en otro expediente, una se incorpora y ocho no se publican por custodia privada, derechos limitados o licencia de derivados. Piloto/fuentes intactos. [Expediente](registro-investigacion/replicacion/fase-1-roles/custodia-w4411095839-20261225/README.md).

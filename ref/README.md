@@ -36,3 +36,10 @@ Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados b
 
 - [W4400932824](pub/pdf/W4400932824_bouche-pillon-et-al-2024_CEUR.pdf) · CEUR 2024, CC BY 4.0.
 - [W7235365858](pub/pdf/W7235365858_ben-chaaben-et-al-2026_arxiv2611.18952v1.pdf) · arXiv v1, CC BY 4.0.
+
+
+## 25 diciembre 2026 · E-05 #131 · Rescate de original CC BY W4411095839
+
+La copia editorial exacta W4411095839, E1 de etapa 2 ya integrada en #288, queda versionada íntegra en `ref/pub/pdf/` sin nueva descarga y con atribución, licencia y huellas. Inventario acotado de 41 copias: 31 coinciden con ref/pub, una ya está en otro expediente, una se incorpora y ocho no se publican por custodia privada, derechos limitados o licencia de derivados. Piloto/fuentes intactos. [Expediente](../registro-investigacion/replicacion/fase-1-roles/custodia-w4411095839-20261225/README.md).
+
+- [W4411095839](pub/pdf/W4411095839_elizarov-et-al-2023.pdf) · Elizarov et al. (2023), CC BY 4.0, original íntegro; evidencia E1 #288.
