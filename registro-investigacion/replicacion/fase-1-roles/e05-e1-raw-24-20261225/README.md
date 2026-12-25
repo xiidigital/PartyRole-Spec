@@ -17,7 +17,7 @@ sha256sum -c registro-investigacion/replicacion/fase-1-roles/e05-e1-raw-24-20261
 git diff --check
 ```
 
-El verificador exige el corte base fijado `2344b27ecc1fef6fa880806d3d183e95458b6aa2`, 676 filas originales idénticas por bytes y 24 altas exactas (700 filas candidatas). También controla 171 I preservadas, no duplicación por clave/DOI, las referencias raw e índices exactos, y 11 negativos: omisión, duplicación, alta ajena, tres sustituciones SRC-S→W, cambio de categoría, promoción a I sin texto, DOI sustituido e índice raw desplazado. El manifiesto y `SHA256SUMS` fijan el piloto candidato y cada raw usado.
+El verificador exige el corte base fijado `2344b27ecc1fef6fa880806d3d183e95458b6aa2`, 676 filas originales idénticas por bytes y 24 altas exactas (700 filas candidatas). También controla 171 I preservadas, no duplicación por clave/DOI, las referencias raw e índices exactos, y 11 negativos: omisión, duplicación, alta ajena, tres sustituciones SRC-S→W, cambio de categoría, promoción a I sin texto, DOI sustituido e índice raw desplazado. El manifiesto y `SHA256SUMS` fijan el piloto candidato y cada raw usado. Los negativos de sustitución SRC-S→W y de cambio de etapa preservan literalmente las 676 filas históricas antes de mutar solo el sufijo nuevo; cada control comprueba además el motivo específico de rechazo, por lo que no puede pasar por un prefijo roto ni por una excepción ajena al cambio probado.
 
 ## Conteo
 

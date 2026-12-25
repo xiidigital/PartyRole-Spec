@@ -72,43 +72,49 @@ def main() -> None:
     verify(repo, candidate, manifest)
     tested = 0
 
-    def rejects(blob: bytes, label: str, decisions: list[dict[str, str]] | None = None) -> None:
+    def rejects(blob: bytes, label: str, expected_reason: str,
+                decisions: list[dict[str, str]] | None = None) -> None:
         nonlocal tested
         try:
             verify(repo, blob, manifest, decisions)
-        except (ValueError, KeyError, IndexError, TypeError):
+        except (ValueError, KeyError, IndexError, TypeError) as exc:
+            if expected_reason not in str(exc):
+                fail(f"control negativo {label} rechazado por motivo equivocado: {exc}")
             tested += 1
         else:
             fail(f"falló control negativo: {label}")
 
     rows = read_csv(candidate)
     # Omisión, duplicación y alta ajena al conjunto exacto.
-    rejects(construir.git_bytes(repo, f"{BASE}:{PILOT}") + construir.encode_rows([r for r in rows[676:] if r["id"] != "W151657593"]), "omisión")
-    rejects(candidate + construir.encode_rows([rows[676]]), "duplicación")
+    rejects(construir.git_bytes(repo, f"{BASE}:{PILOT}") + construir.encode_rows([r for r in rows[676:] if r["id"] != "W151657593"]), "omisión", "piloto no coincide byte por byte")
+    rejects(candidate + construir.encode_rows([rows[676]]), "duplicación", "piloto no coincide byte por byte")
     extra = dict(rows[676]); extra["id"] = "W0000000000"
-    rejects(candidate + construir.encode_rows([extra]), "identidad extra")
+    rejects(candidate + construir.encode_rows([extra]), "identidad extra", "piloto no coincide byte por byte")
     # Sustitución de identidad histórica por W, estado y etapa incorrectos.
     for src, wid in [("SRC-S-0897", "W1974322510"), ("SRC-S-0898", "W2537218439"), ("SRC-S-1055", "W4406077121")]:
-        changed = [dict(r) for r in rows]
-        next(r for r in changed if r["id"] == src)["id"] = wid
-        rejects(construir.encode_rows(changed), f"sustitución {src} por W")
-    changed = [dict(r) for r in rows]
-    changed[676]["etapa1"] = "P"
-    rejects(construir.encode_rows(changed), "categoría E1 cambiada")
-    changed = [dict(r) for r in rows]
-    changed[676]["etapa2"] = "I"
-    rejects(construir.encode_rows(changed), "promoción a I sin texto")
+        changed_suffix = [dict(r) for r in rows[676:]]
+        next(r for r in changed_suffix if r["id"] == src)["id"] = wid
+        rejects(construir.git_bytes(repo, f"{BASE}:{PILOT}") + construir.encode_rows(changed_suffix),
+                f"sustitución {src} por W", "piloto no coincide byte por byte")
+    changed_suffix = [dict(r) for r in rows[676:]]
+    changed_suffix[0]["etapa1"] = "P"
+    rejects(construir.git_bytes(repo, f"{BASE}:{PILOT}") + construir.encode_rows(changed_suffix),
+            "categoría E1 cambiada", "piloto no coincide byte por byte")
+    changed_suffix = [dict(r) for r in rows[676:]]
+    changed_suffix[0]["etapa2"] = "I"
+    rejects(construir.git_bytes(repo, f"{BASE}:{PILOT}") + construir.encode_rows(changed_suffix),
+            "promoción a I sin texto", "piloto no coincide byte por byte")
     # Metadatos de evidencia alterados: DOI e índice no pueden separarse del raw exacto.
     decisions = read_csv((package / "decisiones.csv").read_bytes())
     changed_decisions = [dict(r) for r in decisions]
     changed_decisions[0]["doi"] = "10.0000/doi-sustituido"
-    rejects(candidate, "DOI sustituido", changed_decisions)
+    rejects(candidate, "DOI sustituido", "ID/DOI no coinciden con raw", changed_decisions)
     changed_decisions = [dict(r) for r in decisions]
     changed_decisions[0]["raw_index"] = str(int(changed_decisions[0]["raw_index"]) + 1)
-    rejects(candidate, "índice raw off-by-one", changed_decisions)
+    rejects(candidate, "índice raw off-by-one", "localizador raw no coincide con la revisión ratificada", changed_decisions)
     changed_decisions = [dict(r) for r in decisions]
     changed_decisions[21]["id"] = "W1974322510"
-    rejects(candidate, "identidad SRC cambiada a W", changed_decisions)
+    rejects(candidate, "identidad SRC cambiada a W", "decisiones.csv no contiene exactamente", changed_decisions)
     if tested != 11:
         fail(f"se esperaban 11 controles negativos, se ejecutaron {tested}")
     print("OK: 24 identidades exactas, 24 resúmenes/indexes/DOI, P/MATRIZ, 676 filas byte-idénticas + 24 E1, 171 I preservadas, 5 propuestas no ratificadas en P; 11 negativos.")
