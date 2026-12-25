@@ -153,6 +153,10 @@ def validate(data: dict[str, bytes], base_pilot: bytes, base_sources: bytes) -> 
             errors.append(f"ledger: falta {seed}")
             continue
         expected_filter = f"cites:{seed},to_publication_date:{CUTOFF}"
+        expected_filter_rows = [
+            {"column_id": "referenced_works", "value": seed},
+            {"column_id": "to_publication_date", "value": CUTOFF},
+        ]
         params = {"filter": expected_filter, "per-page": "100", "cursor": "*", "select": SELECT}
         expected_url = "https://api.openalex.org/works?" + urlencode(params)
         raw_name = f"{seed}-p001.json"
@@ -176,6 +180,8 @@ def validate(data: dict[str, bytes], base_pilot: bytes, base_sources: bytes) -> 
             (entry.get("returned_rows") == info["count"] == len(results), "filas declaradas/recibidas distintas"),
             (entry.get("has_more") is False and entry.get("next_cursor") is None, "ledger no terminal"),
             (meta.get("count") == info["count"] and meta.get("next_cursor") is None, "respuesta no terminal o total distinto"),
+            (meta.get("x_query", {}).get("oqo", {}).get("filter_rows") == expected_filter_rows,
+             "respuesta: identidad o corte de x_query.oqo.filter_rows distinto"),
         ]
         for ok, reason in checks:
             if not ok:
@@ -204,6 +210,8 @@ def validate(data: dict[str, bytes], base_pilot: bytes, base_sources: bytes) -> 
         errors.append("manifest: corte o efecto de selección incorrecto")
     if manifest.get("request_count") != 2 or manifest.get("page_count") != 2 or manifest.get("terminal_requests") != 2:
         errors.append("manifest: número de solicitudes/páginas/terminalidad incorrecto")
+    if manifest.get("negative_controls") != 11:
+        errors.append("manifest: número de controles negativos incorrecto")
     if manifest.get("directed_pairs") != 49 or manifest.get("receipt_coverage") != EXPECTED_COVERAGE:
         errors.append("manifest: aristas o balance de recibos incorrectos")
     if manifest.get("private_material_published") is not False:
@@ -294,6 +302,20 @@ def self_test(repo: Path) -> list[str]:
         mutate(obj)
         changed[name] = (json.dumps(obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         return changed
+    def refresh_response_integrity(changed: dict[str, bytes], seed: str) -> dict[str, bytes]:
+        raw_name = f"raw/{seed}-p001.json"
+        raw = changed[raw_name]
+        ledger_obj = json.loads(changed["ledger.json"].decode("utf-8"))
+        entry = next(x for x in ledger_obj["ledger"] if x.get("id") == seed)
+        entry["response_bytes"] = len(raw)
+        entry["response_sha256"] = digest(raw)
+        changed["ledger.json"] = (json.dumps(ledger_obj, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        manifest = json.loads(changed["manifest.json"].decode("utf-8"))
+        response = next(x for x in manifest["responses"] if x.get("openalex_id") == seed)
+        response["response_bytes"] = len(raw)
+        response["response_sha256"] = digest(raw)
+        changed["manifest.json"] = (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        return changed
     rows = table(good["pares-entrantes.csv"])
     for label, mutate in [
         ("ID citado sustituido", lambda x: x[0].update(cited_openalex_id="W0000000000")),
@@ -313,6 +335,11 @@ def self_test(repo: Path) -> list[str]:
     cases.append(("hash sustituido", json_change("ledger.json", lambda x: x["ledger"][1].update(response_sha256="0"*64))))
     cases.append(("cursor no terminal", json_change("ledger.json", lambda x: x["ledger"][0].update(has_more=True,next_cursor="cursor-falso"))))
     cases.append(("cobertura sustituida", json_change("manifest.json", lambda x: x["receipt_coverage"].update(after="160/169"))))
+    changed = json_change(
+        "raw/W1551910683-p001.json",
+        lambda x: x["meta"]["x_query"]["oqo"]["filter_rows"][0].update(value="W0000000000"),
+    )
+    cases.append(("filtro de respuesta vacío sustituido con hashes recalculados", refresh_response_integrity(changed, "W1551910683")))
     changed = dict(good)
     payload = json.loads(changed["raw/W2927031970-p001.json"].decode("utf-8"))
     payload["results"][0]["referenced_works"].remove("https://openalex.org/W2927031970")
@@ -338,7 +365,7 @@ def main() -> int:
         negatives=self_test(args.repo.resolve())
         if negatives:
             print("FALLÓ en negativos:\n"+"\n".join(f"- {e}" for e in negatives)); return 1
-        print("OK: 10 controles negativos")
+        print("OK: 11 controles negativos")
     return 0
 
 if __name__=="__main__":

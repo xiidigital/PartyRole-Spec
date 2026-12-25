@@ -32,4 +32,8 @@ python3 registro-investigacion/replicacion/fase-1-roles/recibos-propios-w155-w29
 git diff --check
 ```
 
-El verificador reconstruye cada arista desde el JSON y comprueba IDs, DOI objetivo, filtros, corte, cursor, terminalidad, conteos, cobertura, prefijos y hashes. Sus negativos rechazan sustitución de semilla/objetivo, origen, DOI, consulta, hash, cursor, omisión, duplicación y balance de cobertura.
+El verificador reconstruye cada arista desde el JSON y comprueba IDs, DOI objetivo, filtros del ledger y de
+`meta.x_query.oqo.filter_rows`, corte, cursor, terminalidad, conteos, cobertura, prefijos y hashes. Sus 11
+controles negativos rechazan sustitución de semilla/objetivo, origen, DOI, consulta, filtro de identidad
+en la respuesta (incluso para el cero, con hashes y tamaños recalculados), hash, cursor, omisión,
+duplicación y balance de cobertura.
