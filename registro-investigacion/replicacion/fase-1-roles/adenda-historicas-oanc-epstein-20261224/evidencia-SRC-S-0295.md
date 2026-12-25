@@ -1,0 +1,5 @@
+# SRC-S-0295 · Cierre administrativo de ruta exacta, sin exclusión
+
+Juan Sebastián Sánchez Ávila, *Conciencia, intencionalidad y lenguaje: el reconocimiento agencial como base de la ontología social*. DOI [10.15332/25005375/2866](https://doi.org/10.15332/25005375/2866), W2883445597. Fuente editorial [ruta PDF exacta previamente registrada](https://revistas.usantotomas.edu.co/index.php/cfla/article/download/2866/4170), una apertura 2026-12-24: HTTP 403, `text/html; charset=UTF-8`, 5.681 bytes de respuesta HTML, cero PDF. No se conservó cuerpo de error ni se reintentó la ruta. Licencia NC-SA y versión publicada declaradas en la ficha archivada, no confirmadas en la manifestación.
+
+El antecedente P por mecanismo plausible no es cierre textual. Se concluye solamente la gestión de esta ruta por denegación; ninguna exclusión científica, no acceso íntegro, la P permanece y no se añade fila al piloto. Si se obtiene una copia legítima por una vía autorizada en el futuro, podrá reexaminarse sin repetir automáticamente la ruta denegada.

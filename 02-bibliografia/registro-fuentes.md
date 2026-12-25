@@ -254,3 +254,14 @@ Responsable: César Benjamín. Base exacta `21436fa3d0fd04476c355462960cebe47a78
 
 - [SRC-0229 Cranefield y Oren (2026)](SRC-0229.md): sección textual §2.5, CC BY 4.0, I parcial propuesta.
 - [SRC-0230 Eitan y Bukchin-Peles (2026)](SRC-0230.md): §§2–3, Tabla 1 textual propia, CC BY 4.0, I parcial propuesta.
+
+
+### E-05 · Doce P históricas: cuatro I parciales y dos E1 etapa 2 (#76/#131)
+
+Responsable: César Benjamín. Base integrada #293 `4e5ad17b32e18704b79ed9bc780e0ec600858d70`. Doce identidades históricas disjuntas, P de primera etapa preservada en nuevas decisiones. Epstein SRC-S-1070/SRC-0231, Ferraris/Torrengo SRC-S-1032/SRC-0232, NCI SRC-S-0001/SRC-0233 y Román W4380486257/SRC-0234: cuatro I parciales ratificadas independientemente. BCIO SRC-S-0011 y SRC-S-0043: dos E1 etapa 2 por objetos estadísticos poblacionales positivos; ambas exclusiones revisadas concordantemente, código E2 sugerido por revisores y E1 ratificado por raíz por precedencia D→E1→E2. Sánchez Ávila/Ormeño/Dietrich: tres gestiones PDF concluidas (403/403/503) sin PDF; Aarhus ficha institucional 403, sin intento textual ni cierre de texto; Maestro/Ross lectura resuelta P comparadora. No exclusión científica por acceso, reintentos, altas de W, originales, derivados, huellas privadas ni nueva búsqueda. D41 cero nuevas D, separado. Proyección 581 filas de piloto, 221 fuentes, 568 definitivas globales, 126 I, 426 E1, 564 definitivas históricas y 1.782 P de 2.346; 13 A intactas. Cobertura 122 I congelada. Sin cierre de fase.
+
+- [SRC-0231 Epstein](SRC-0231.md)
+- [SRC-0232 Ferraris y Torrengo](SRC-0232.md)
+- [SRC-0233 NCI](SRC-0233.md)
+- [SRC-0234 Román](SRC-0234.md)
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/adenda-historicas-oanc-epstein-20261224/README.md).
