@@ -394,3 +394,12 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Frontera7f y ADMIN304 · 25-12-2026
 
 [Adenda](../registro-investigacion/replicacion/fase-1-roles/frontera7f-admin304-20261225/README.md): 7 externas exactas P, cinco sin resumen y dos sin segunda lectura independiente; dos gestiones históricas conciliadas. Histórico597/2.346,1.749 pendientes y ADMIN304; global637/148 I/473 E1,650 piloto/241 fuentes intactos. Frontera62 20 E1/42 P,147/148 recibos W. No saturación.
+
+
+### E-05 · Cotejo editorial y ADMIN309 · 25-12-2026
+
+[#315 integrado](https://github.com/xiidigital/PartyRole-Spec/pull/315) · [Expediente](../registro-investigacion/replicacion/fase-1-roles/saldo309-cotejo-editorial-20261225/README.md) · [#131/8061867828](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8061867828). Cinco gestiones P y copia exacta arXiv en espera de segunda lectura; histórico 597/2.346, 1.749 pendientes, ADMIN309. Sin cambio de piloto/fuentes.
+
+### E-05 · Recepción limitada y ADMIN322 · 25-12-2026
+
+[#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Expediente](../registro-investigacion/replicacion/fase-1-roles/saldo322-recepcion-limitada-20261225/README.md) · [8061867828](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8061867828), [8062029133](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8062029133) y [8062262189](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8062262189). Trece gestiones P, ADMIN322 propuesto; 597/2.346 históricas definitivas, 1.749 pendientes científicas, piloto/fuentes intactos. Dos Crossref solicitados: HTTP200 exacto sin abstract, HTTP429 sin cuerpo; 30 no consultados. Detener ese lote, no reintentar ni cerrar por límite del proveedor; continuar sólo frentes independientes con evidencia legítima. No saturación.
