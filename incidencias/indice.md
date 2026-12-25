@@ -223,3 +223,10 @@ Responsable: César Benjamín. Cotejo de 25 prioridades exactas de la ronda arch
 Responsable: César Benjamín. Cotejo de 32 prioridades R7: 32 respuestas HTTP 200, 29 índices presentes y 3 nulos; las 32 P históricas quedan registradas sin reescribir su cotejo. Una nueva I parcial comparativa W4415532933/SRC-0227, ajena al universo original de 2346 (sin coincidencia W/DOI/título en 1969+377 históricas ni piloto/fuentes anteriores). 31 P restantes, propuesta E1 W7210725957 no ratificada. Tres gestiones administrativas cerradas por ruta no verificable, total 115, sin exclusión científica. 555 decisiones históricas/118 I/1791 pendientes de 2346 permanecen; 556 definitivas y 119 I en total al incluir la nueva R7 fuera del denominador histórico, 569 filas/214 fuentes. Fase 1 abierta. No ampliar retrospectivamente denominador ni contabilizar 1327 diferidas como adjudicadas.
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/cotejo-delta32-20261224/README.md). Siguiente acción: revisión e integración serial, continuar P mediante evidencia autorizada sin reintentar rutas fallidas.
+
+
+## 24 de diciembre de 2026 · R7, cuarenta prioridades E-05 #131/#76
+
+Responsable: César Benjamín. Cotejo bibliográfico: 40 HTTP 200, 23 índices presentes y 17 nulos; 40 P sin adjudicación, cuatro DOI ausentes, 41 aristas en 13 páginas. W7152552949 se conserva P documental: lectura comparativa plausible, pero copia pública reproducible no acreditada; ninguna nueva I/E, ficha de fuente ni copia. Diecinueve gestiones de ficha impedidas/restringidas/antibot, sin nuevos cierres de texto; acumulado 117 por dos gestiones históricas separadas. No cambia piloto, fuentes, universo ni denominador. Base main posterior a #280 `9a96882f4da3861f0ea50de3ae032fd1d8a87129`; anclas de selección y 41 orígenes comprobados. El expediente contiene el comando de verificación reproducible.
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/cotejo-R7-40-20261224/README.md).
