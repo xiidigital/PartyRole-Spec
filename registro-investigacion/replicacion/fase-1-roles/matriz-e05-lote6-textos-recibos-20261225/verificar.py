@@ -53,7 +53,7 @@ def base_file(repo: Path, path: str) -> bytes:
     return subprocess.check_output(["git", "-C", str(repo), "show", f"{BASE}:{path}"])
 
 
-def validate(repo: Path, decisions=None, pilot=None, sources=None, edges=None, ledger=None) -> list[str]:
+def validate(repo: Path, decisions=None, pilot=None, sources=None, edges=None, ledger=None, manifest=None) -> list[str]:
     errors: list[str] = []
     pkg = Path(__file__).resolve().parent
     decisions = decisions if decisions is not None else read_csv(pkg / "decisiones.csv")
@@ -169,7 +169,8 @@ def validate(repo: Path, decisions=None, pilot=None, sources=None, edges=None, l
 
     # El manifiesto identifica el corte, las seis claves y los recibos exactos.
     try:
-        manifest = json.loads((Path(__file__).resolve().parent / "manifest.json").read_text(encoding="utf-8"))
+        if manifest is None:
+            manifest = json.loads((Path(__file__).resolve().parent / "manifest.json").read_text(encoding="utf-8"))
         if manifest.get("base_main") != BASE:
             errors.append("manifiesto: base main distinta")
         if set(manifest.get("decision_ids", [])) != set(IDS) or len(manifest.get("decision_ids", [])) != 6:
@@ -199,6 +200,15 @@ def validate(repo: Path, decisions=None, pilot=None, sources=None, edges=None, l
     receipt_ids = {r.get("id") for r in ledger}
     if receipt_ids != set(RECEIPTS) or len(ledger) != 4:
         errors.append("recibos: conjunto de cuatro IDs incorrecto")
+    manifest_receipts = manifest.get("incoming_receipts", []) if isinstance(manifest, dict) else []
+    manifest_by_id = {r.get("id"): r for r in manifest_receipts}
+    ledger_by_id = {r.get("id"): r for r in ledger}
+    if len(manifest_receipts) != 4 or set(manifest_by_id) != set(RECEIPTS):
+        errors.append("manifiesto: conjunto de cuatro recibos incorrecto")
+    for wid in set(manifest_by_id) & set(ledger_by_id):
+        for field in ("raw_file", "filter", "response_bytes", "response_sha256", "declared_total", "returned_rows", "has_more"):
+            if manifest_by_id[wid].get(field) != ledger_by_id[wid].get(field):
+                errors.append(f"manifiesto/ledger: {field} no coincide para {wid}")
     raw_dir = Path(__file__).resolve().parent / "recibos-entrantes-propios" / "raw"
     expected_edges = []
     for entry in ledger:
@@ -291,6 +301,7 @@ def main() -> int:
     decisions = read_csv(pkg / "decisiones.csv")
     edges = read_csv(pkg / "recibos-entrantes-propios" / "pares-entrantes-4.csv")
     ledger = json.loads((pkg / "recibos-entrantes-propios" / "ledger.json").read_text(encoding="utf-8"))["ledger"]
+    manifest = json.loads((pkg / "manifest.json").read_text(encoding="utf-8"))
     cases = []
     cases.append(("omisión", decisions[1:]))
     cases.append(("duplicación", decisions + [dict(decisions[0])]))
@@ -298,18 +309,21 @@ def main() -> int:
     changed = [dict(r) for r in decisions]; changed[0]["doi"] = "10.0000/incorrecto"; cases.append(("sustitución DOI", changed))
     changed_edges = [dict(r) for r in edges]; changed_edges[0]["cited_openalex_id"] = "W0000000000"; cases.append(("sustitución destino", changed_edges))
     changed_ledger = [dict(r) for r in ledger]; changed_ledger[0]["response_sha256"] = "0" * 64; cases.append(("huella de respuesta", changed_ledger))
+    changed_manifest = json.loads(json.dumps(manifest)); changed_manifest["incoming_receipts"][0]["raw_file"] = "W4386998813-p1.json"; cases.append(("ruta manifiesto", changed_manifest))
     for name, data in cases:
         kw = {"decisions": decisions, "edges": edges, "ledger": ledger}
         if name in {"omisión", "duplicación", "sustitución ID", "sustitución DOI"}:
             kw["decisions"] = data
         elif name == "sustitución destino":
             kw["edges"] = data
-        else:
+        elif name == "huella de respuesta":
             kw["ledger"] = data
+        else:
+            kw["manifest"] = data
         if not validate(repo, **kw):
             print(f"FALLÓ control negativo: {name} fue aceptado")
             return 1
-    print("OK: seis controles negativos rechazaron alteraciones")
+    print("OK: siete controles negativos rechazaron alteraciones")
     return 0
 
 

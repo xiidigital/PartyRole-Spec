@@ -34,7 +34,7 @@ Se recuperó una página pública y no autenticada por cada ID: filtro `cites:<W
 | W4285794235 | 16 | `edafb82bfb23c525d1e7602704c1a45d2ebb33d331dc73881d2855fa6bd82b18` |
 | W2737869184 | 1 | `6adb25023b63ac034792fdd3136cfc8556adf1b9237f6a865e96d2372391c53b` |
 
-El expediente conserva 35 pares dirigidos y 35 IDs citantes distintos; no hay claves de par duplicadas dentro de estas cuatro respuestas. W4360845889 cita W4285794235, que pertenece a la misma línea de trabajo anterior; esa arista no se cuenta como un modelo independiente. El cruce no examina elegibilidad de las obras citantes ni demuestra que una bibliografía esté completa. Si se combina con el corte previo de 147/148 recibos terminales, el resultado es 151/152 para el conjunto de 152 I posterior a #320; queda un recibo sin resolver. Esta cobertura es distinta de decisiones de selección y no demuestra saturación.
+El expediente conserva 35 pares dirigidos y 35 IDs citantes distintos; no hay claves de par duplicadas dentro de estas cuatro respuestas. W4360845889 cita W4285794235, que pertenece a la misma línea de trabajo anterior; esa arista no se cuenta como un modelo independiente. El cruce no examina elegibilidad de las obras citantes ni demuestra que una bibliografía esté completa. Para las 152 I que resultan tras #320, la cobertura es 151/152: queda pendiente ECGI. Si se integran las dos I propuestas aquí, el denominador posterior será 154; la cobertura proyectada es 151/154 y quedan tres recibos pendientes: ECGI, W111219300 y W1594773397. El manifiesto y el ledger deben coincidir en cada nombre de archivo bruto, byte, huella y total. Esta cobertura es distinta de decisiones de selección y no demuestra saturación.
 
 ## Balance
 
@@ -51,4 +51,4 @@ python registro-investigacion/replicacion/fase-1-roles/matriz-e05-lote6-textos-r
 git diff --check
 ```
 
-El verificador lee los cortes R6 y saldo directamente del commit base congelado para funcionar también en un checkout sparse. Comprueba IDs/DOIs, prefijos byte por byte de `piloto.csv` y `fuentes.csv`, fuentes propuestas, conteos, cuatro respuestas y el conjunto exacto de 35 pares. Seis mutaciones negativas deben fallar: omisión, duplicado, sustitución de ID, sustitución de DOI, sustitución del destino citado y cambio de hash de respuesta. `SHA256SUMS` cubre todos los archivos del paquete salvo el propio archivo de sumas.
+El verificador lee los cortes R6 y saldo directamente del commit base congelado para funcionar también en un checkout sparse. Comprueba IDs/DOIs, prefijos byte por byte de `piloto.csv` y `fuentes.csv`, fuentes propuestas, conteos, cuatro respuestas y el conjunto exacto de 35 pares. Siete mutaciones negativas deben fallar: omisión, duplicado, sustitución de ID, sustitución de DOI, sustitución del destino citado, cambio de hash de respuesta y sustitución de una ruta `raw_file` del manifiesto. `SHA256SUMS` cubre todos los archivos del paquete salvo el propio archivo de sumas.
