@@ -4,7 +4,7 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location("verificar",Path(__file__).with_name("verificar.py"));v=importlib.util.module_from_spec(spec);spec.loader.exec_module(v)
 a=v.arguments();tests={}
 def dump(p,x):p.write_text(json.dumps(x,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-for kind in ("huella_matriz","duplicar_I","omitir_I","permutar_posicion","alta_SRC_inventada","ficha_colision_SRC0182","grupo_con_D_Otra_I","DOI_inventado","huella_ancla","ordinal_metadata","custodia_publica_falsa","comentario_hash","prefijo_alterado"):
+for kind in ("huella_matriz","duplicar_I","omitir_I","permutar_posicion","alta_SRC_inventada","ficha_colision_SRC0182","grupo_con_D_Otra_I","DOI_inventado","huella_ancla","ordinal_metadata","custodia_publica_falsa","comentario_hash","prefijo_alterado","acta_historica_faltante","acta_historica_modificada","acta_historica_mapeo_erroneo"):
     with tempfile.TemporaryDirectory() as tmp:
         t=Path(tmp);exp=t/"paquete";shutil.copytree(a.expediente,exp)
         p=exp/"matriz-vinculos-69.json";q=exp/"anclas.json";m=json.loads(p.read_text());m0=json.loads(q.read_text());rr=m["filas"]
@@ -29,6 +29,12 @@ for kind in ("huella_matriz","duplicar_I","omitir_I","permutar_posicion","alta_S
             next(z for z in rr[0]["anclas"] if z["tipo"]=="identidad_bibliografica")["localizador"]="L1"
         elif kind=="custodia_publica_falsa":next(x for x in rr if x["custodia_clase"]=="IMPEDIMENTO_CAPTURA_HISTORICA")["custodia_clase"]="PUBLICA_VERSIONADA"
         elif kind=="comentario_hash":m0["comentarios"][0]["sha256_body_utf8"]="0"*64
+        elif kind=="acta_historica_faltante":
+            (exp/next(iter(v.ACTAS_CONSERVADAS.values()))).unlink()
+        elif kind=="acta_historica_modificada":
+            f=exp/next(iter(v.ACTAS_CONSERVADAS.values()));f.write_bytes(f.read_bytes()+b"\nX")
+        elif kind=="acta_historica_mapeo_erroneo":
+            z=next(x for x in m0["archivos"] if "copia_conservada" in x);z["copia_conservada"]="actas-conservadas/otra.md"
         elif kind=="prefijo_alterado":
             candidate=t/"candidato";candidate.mkdir()
             for x in m0["seguimientos_base"]:

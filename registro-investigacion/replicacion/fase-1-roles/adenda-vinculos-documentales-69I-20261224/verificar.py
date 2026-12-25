@@ -12,6 +12,7 @@ LISTPATH="registro-investigacion/replicacion/fase-1-roles/adenda-cobertura-citas
 R="registro-investigacion/replicacion/fase-1-roles/"
 FORM=R+"formalizacion-e05-247-20261222/adjudicacion-formal-210.csv"
 FINAL=R+"consolidado-907-propuestas-20261222/adjudicacion-final.csv"
+ACTAS_CONSERVADAS={('67d5f3b176ef7b57b5e87da506b89079543aaf28', 'registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W7241990778-383.md', 'd395d136ae2715a312e94bece081b938e8faa101'): 'actas-conservadas/seguimiento-etapa-2-W7241990778-383.md', ('6b917fb98b2663e56b7e4abe1af6aa8ae6c3f6e8', 'registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W4404868183-392.md', 'a6602970d29e1c80a31a8900d67b74127b3e4370'): 'actas-conservadas/seguimiento-etapa-2-W4404868183-392.md', ('8e27b3e66c3b2365509aa384faefd8a78515f516', 'registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W7134900205-372.md', 'b9c55ad03af6215e7bb835d1abea6c3aac90f9ad'): 'actas-conservadas/seguimiento-etapa-2-W7134900205-372.md', ('e65e0d30963921bea158188890512877289e973b', 'registro-investigacion/replicacion/fase-1-roles/seguimiento-etapa-2-W7138911676-374.md', '1874ae2b236b19c51b1fd985515921dc1cc587d4'): 'actas-conservadas/seguimiento-etapa-2-W7138911676-374.md'}
 TYPE={"ACTA_LECTURA_HISTORICA":51,"FICHA_PUBLICA_NO_MAESTRO":2,"GRUPO_INSTRUMENTAL_SRC_S_NO_MAESTRO":16}
 CUST={"PUBLICA_VERSIONADA":3,"PRIVADA_HISTORICA_NO_REVALIDADA":4,"COPIA_INTEGRA_HISTORICA_NO_REVALIDADA":4,"HUELLA_HISTORICA_NO_REVALIDADA":6,"SIN_COPIA_SEGUN_REGISTRO":7,"IMPEDIMENTO_CAPTURA_HISTORICA":1,"LECTURA_HISTORICA_SIN_BINARIO_ACTUAL_ACREDITADO":44}
 def check(v,msg):
@@ -33,10 +34,17 @@ def verify(repo,exp,replica=None,lista=None,candidato=None,base_seguimientos=Non
     check(md["lista_122_path"]==manifest["lista_path"]==LISTPATH and md["lista_122_blob"]==manifest["lista_blob"]==LIST and manifest["lista_ref"]==BASE,"lista exacta")
     def read(ref,path,h):
         check(valid_path(path) and re.fullmatch(r"[0-9a-f]{40}",ref) and re.fullmatch(r"[0-9a-f]{40}",h),"localizador público válido")
-        if replica:
-            p=replica/path if ref in {EVID,BASE} else replica/"by-ref"/ref/path
+        historical=(ref,path,h)
+        if historical in ACTAS_CONSERVADAS:
+            p=exp/ACTAS_CONSERVADAS[historical]
+            check(p.is_file(),"acta histórica conservada faltante "+path)
             b=p.read_bytes()
-        else:b=subprocess.check_output(["git","-C",str(repo),"show",ref+":"+path])
+        elif replica:
+            check(ref in {EVID,BASE},"ref histórico sin acta conservada")
+            b=(replica/path).read_bytes()
+        else:
+            check(ref in {EVID,BASE},"ref histórico sin acta conservada")
+            b=subprocess.check_output(["git","-C",str(repo),"show",ref+":"+path])
         check(gitblob(b)==h,"blob "+path);return b
     # Los instrumentos no cambian en el repositorio candidato.
     candidate=candidato or repo
@@ -62,6 +70,9 @@ def verify(repo,exp,replica=None,lista=None,candidato=None,base_seguimientos=Non
     for k,v in {"I_total":122,"vinculos_maestros_exactos_existentes_corte122":53,"sin_vinculo_exacto_maestro":69,"lectura_documentada_en_expedientes_o_fichas":69,"vinculos_maestros_nuevos":0,"altas_SRC":0,"decisiones_nuevas":0,"consultas_nuevas":0}.items():check(summary[k]==v,"recuento "+k)
     anchors=manifest["archivos"];ks={key(a) for a in anchors};expected={key(a) for r in rr for a in r["anclas"]}
     check(len(ks)==len(anchors)==39 and ks==expected,"39 anclas únicas sin sobrantes ni faltantes")
+    retained={key(a):a["copia_conservada"] for a in anchors if "copia_conservada" in a}
+    check(retained==ACTAS_CONSERVADAS,"mapeo exacto de cuatro actas conservadas")
+    check({p.name for p in (exp/"actas-conservadas").iterdir()}=={Path(p).name for p in retained.values()},"inventario exacto de actas conservadas")
     cache={key(a):read(*key(a)) for a in anchors}
     # Las filas formalizadas verifican el vínculo exacto al grupo instrumental, no al maestro.
     form=rows(next(v for k,v in cache.items() if k[1]==FORM));final=rows(next(v for k,v in cache.items() if k[1]==FINAL))
@@ -120,7 +131,7 @@ def verify(repo,exp,replica=None,lista=None,candidato=None,base_seguimientos=Non
         else:
             b=read(BASE,a["path"],a["blob"]);check(len(b)==a["bytes"],"longitud base")
         check((candidate/a["path"]).read_bytes().startswith(b),"prefijo exacto "+a["path"])
-    return {"PASS":True,"I":122,"vinculos_maestro_existentes":53,"I_sin_vinculo_maestro_exacto":69,"lectura_documentada":69,"fuentes":217,"anclas_fisicas_verificadas":39,"comentarios_referenciados":10,"capturas_comentarios_verificadas":ncom,"grupos_SRC_S_instrumentales":16,"fichas_no_maestro":2,"actas_historicas":51,"clases_custodia":CUST,"seguimientos_prefijos_exactos":3,"nuevas_altas_SRC":0,"nuevos_vinculos_maestro":0,"nuevas_decisiones":0,"nuevas_consultas":0}
+    return {"PASS":True,"I":122,"vinculos_maestro_existentes":53,"I_sin_vinculo_maestro_exacto":69,"lectura_documentada":69,"fuentes":217,"anclas_fisicas_verificadas":39,"actas_historicas_conservadas_verificadas":4,"comentarios_referenciados":10,"capturas_comentarios_verificadas":ncom,"grupos_SRC_S_instrumentales":16,"fichas_no_maestro":2,"actas_historicas":51,"clases_custodia":CUST,"seguimientos_prefijos_exactos":3,"nuevas_altas_SRC":0,"nuevos_vinculos_maestro":0,"nuevas_decisiones":0,"nuevas_consultas":0}
 def arguments():
     p=argparse.ArgumentParser();p.add_argument("--repo",type=Path,required=True);p.add_argument("--expediente",type=Path,required=True);p.add_argument("--replica",type=Path);p.add_argument("--lista",type=Path);p.add_argument("--candidato",type=Path);p.add_argument("--base-seguimientos",type=Path);p.add_argument("--comentarios",type=Path);return p.parse_args()
 if __name__=="__main__":
