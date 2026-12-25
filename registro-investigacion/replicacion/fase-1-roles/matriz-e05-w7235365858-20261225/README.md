@@ -1,26 +1,36 @@
-# E-05 · Comparador técnico de roles en modelos de dominio
+# E-05 · lote de siete cotejos exactos y cruce de la cola MATRIZ
 
-Expediente local preparado sobre el head de #321 `fb16db69211b4084e88e3da9174fa879105a050a`, que a su vez parte de `main` `34d274100923a55c950d495798acbdd084a29103`. No modifica #321. La fuente W7235365858 permanece P en `main`; este expediente propone I de etapa 2 después de lectura completa y segunda lectura independiente.
+Expediente preparado desde `main` `3bb9d68d783fef19d49efbafe37e6e4ae46a9d0f`. El lote contiene siete cotejos de texto completo ya existentes: cuatro propuestas I parciales, una E1 de etapa 2 y dos P que se conservan por incertidumbre de alcance. No incorpora búsquedas, descargas, citas entrantes ni cambios del protocolo. Los archivos de custodia privada permanecen fuera de Git.
 
-## Identidad y versión
+## Dictámenes
 
-Meriem Ben Chaaben, Théo Giraudet, Benoît Combemale y Houari Sahraoui (2026), “From Language-Specific to Cross-DSL: Semantic-Role-Guided Model Completion with LLMs”, arXiv:2611.18952v1, fechado 13-XI-2026, 26 páginas. Identidad OpenAlex W7235365858; DOI de registro `10.48550/arxiv.2611.18952`, conciliado con el registro exacto de R6 y el identificador de versión impreso en la primera página. El folio ACM del PDF deja el campo DOI vacío: no se le atribuye a esta copia un DOI editorial distinto.
+| Identidad | Dictamen | Base textual | Alcance y límite |
+|---|---|---|---|
+| W7235365858 | I, etapa 2 | arXiv:2611.18952v1, §§3.1–3.3.1, pp. 6–10 | Mapeo de roles y participación en modelos DSL. No es una teoría general de identidad, autoridad o mandato. Segunda lectura concordante. PDF público CC BY 4.0 ya versionado. |
+| W4400932824 | I, etapa 2 | CEUR 3882, PDF pp. 4 y 7–8, §3 y clase `Authority` | Distingue Legal Agent, roles, organizaciones, acciones y modalidades de autoridad. Comparador conceptual parcial; no se extrapolan datos ni procedimientos operativos. Segunda lectura concordante. PDF público CC BY 4.0 ya versionado. |
+| SRC-097 / W3029173285 | I, etapa 2 | IJEECS 12(3), §§3–5, PDF pp. 4–6 / impresas 1397–1399, defs. 1–7 y Fig. 2 | RBAC distingue usuario, rol, permiso, asignación y activación. Comparador técnico acotado; no prueba identidad persistente ni autoridad jurídica. Segunda lectura independiente concordante. Texto privado; sin hash ni binario publicado. |
+| SRC-S-0285 | I, etapa 2 | Anagramas 15(30), PDF pp. 13–14 / impresas 195–196 | Contraste teórico sobre hecho institucional, poder y reconocimiento colectivo. No formaliza asignación individual. La paginación editorial y las cabeceras del PDF difieren en una página; se preserva la discrepancia. Texto privado. |
+| SRC-S-1022 / W4413477833 | E1, etapa 2 | PDF editorial pp. 1–3; apartado “Goffman’s Dramaturgy: Isolation as Role-Performance Failure”, p. 2 | El objeto es la interpretación literaria de *Of Mice and Men*; el rol funciona como lente para analizar personajes y no define ni compara un modelo general de partes/identidad/asignación. El nombre del PDF es Deeksha S Rao; la captura bibliográfica difiere en autoría. Título, DOI e identificador concuerdan. Texto privado. |
+| SRC-S-0246 / W4406978847 | P | PDF pp. 5–7, 10, 12 y 15 | Presenta participación y una arquitectura relacional de investigación; la transferencia a roles/partes no queda resuelta. Se conserva P, sin E2 por ausencia de formalización: el texto sí contiene estructura conceptual. Texto privado. |
+| SRC-S-0283 | P | PDF físico pp. 24–26 / impresas 56–58; PDF p. 114 / impresa 146 | El texto trata identidad, individuación, subjetivación y roles sociales. Por ello no se confirma la E1 anterior ni se sostiene E2; su transferencia a PartyRole no está resuelta. La D histórica era por insuficiencia y no identifica una obra duplicada. Texto privado. |
 
-El PDF exacto ya está versionado en `ref/pub/pdf/W7235365858_ben-chaaben-et-al-2026_arxiv2611.18952v1.pdf`. El manifiesto de custodia previo registra 1.343.689 bytes y SHA-256 `01898a5718a1ffbbce678945ee6072b52db113af26a230ba6c8790d1b1c02d09`; no se añade ni altera el binario. La licencia CC BY 4.0 y su evidencia constan en `custodia-w4400932824-w7235365858-20261225/manifiesto.json`.
+El piloto formal recibe cinco filas nuevas: cuatro I y una E1. Las dos P quedan en este expediente como dictámenes conservadores y no se suman a decisiones definitivas. Los cuatro I son comparadores parciales; no respaldan por sí mismos identidad persistente, asignación temporal, facultad jurídica o ejercicio real.
 
-## Fundamento del dictamen
+## Custodia y derechos
 
-La lectura de §§3.1–3.3.1 (pp. físicas 6–10) identifica una estructura conceptual inspeccionable, no una coincidencia léxica. En §3.2 y Fig. 2 (p. 7), el metamodelo de ejemplo incluye la clase `Role`, una relación `Ticket assignedTo Role` y `Role performs Step`; la instancia nombra “Support Agent” e “Engineer”. En §3.2.2 (p. 8), los autores definen categorías reutilizables `Process`, `Thing`, `Role` y `Goal`, pero delimitan el esquema como pista semántica ligera y dicen que no pretende una semántica formal universal. En §3.2.3 y Fig. 3 (p. 9), una función `M` mapea símbolos del metamodelo a categorías y relaciones; el ejemplo contiene `Role → Role` y `performs → participation`. §3.3.1 (p. 10) usa ese mapeo junto con el metamodelo y el estado cambiante del modelo para puntuar sugerencias.
+Los PDF de W4400932824 y W7235365858 son versiones públicas exactas con CC BY 4.0 y ya estaban en `ref/pub/pdf/`; el expediente verifica sus bytes y huellas públicas. Los textos de SRC-097, SRC-S-0246, SRC-S-0283, SRC-S-0285 y SRC-S-1022 se leyeron desde la custodia privada autorizada, fuera del repositorio. No se publican sus binarios, huellas privadas, identificadores de Library ni rutas internas. La presencia de una copia privada no implica permiso de redistribución.
 
-La propuesta I es acotada: el trabajo sirve como comparador técnico para distinguir clase de rol, relaciones de participación y anotaciones semánticas reutilizables en modelos de dominio. El esquema de anotación describe la función de constructos de un DSL; no equivale por sí mismo a que una parte ocupe un rol. El ejemplo tampoco define una teoría de identidad o continuidad del participante, vigencia temporal/contextual de la ocupación, autoridad, delegación o ejercicio jurídico. Los atributos `id` y `name` son propiedades del ejemplo y no una teoría de identidad. No se extiende el resultado a esas afirmaciones.
+## Cruce exacto de 826 P de MATRIZ
 
-La segunda lectura independiente coincide en la estructura de roles y participación y en estos límites. No se ha consultado ni descargado una fuente nueva.
+El verificador reconstruye el conjunto con ID exacto, sin unión por título: 831 identidades con `decision_semantica=P` en la campaña semántica que coinciden con categoría `MATRIZ` del saldo congelado; cinco ya tienen decisión formal en el piloto base, de modo que quedan 826 P (635 R6 y 191 del bloque #247). W7235365858 pertenece a esas 826; esta propuesta la resuelve como I y deja 825 en ese subconjunto.
+
+El inventario por nombre de archivo en los árboles Git existentes encontró un único PDF primario exacto entre esas 826: W7235365858, incluido en este lote. Dos notas exactas adicionales no son copias primarias: W4309569911 conserva una paráfrasis/localizador, pero registra que el PDF no quedó en custodia y que la edición no se certificó; SRC-S-1066 registra una ficha con HTTP 403, sin texto. No se reabren esas rutas. No hubo coincidencias de DOI exacto entre las 826 pendientes y el catálogo de fuentes del `main` base. El resto permanece P; no se infiere exclusión por ausencia de archivo o resumen.
 
 ## Efecto proyectado
 
-El cambio local añade una fila I (SRC-0263) al prefijo de trabajo de #321, sin tocar sus dos propuestas ni las 655 filas que ya estaban integradas en #320. Si #321 y este delta se integraran en secuencia, el piloto tendría 658 filas y 155 I; el registro histórico pasaría de 602 a 605 decisiones definitivas de 2.346 y de 1.744 a 1.741 pendientes. MATRIZ pasaría de 878 tras #320 a 875 pendientes después de ambos lotes. Estos valores son proyección: #321 sigue en revisión y `main` no cambia por este expediente local.
+Desde el piloto base de 657 filas y el catálogo base de 247 fuentes, el candidato conserva ambos prefijos byte por byte y agrega cinco filas de piloto y cuatro fuentes (incluida SRC-0263/W723 del commit previo de esta rama): 662 filas y 251 fuentes. El piloto candidato contiene 158 I, 46 E1 de etapa 2, 14 E2, 3 D y 13 A; los saldos restantes de otras etapas se conservan.
 
-El recibo propio entrante de W7235365858 no se consulta aquí. Con la integración de esta I, el corte proyectado de recibos tendría 151 de 155 confirmados y cuatro pendientes: ECGI, W111219300, W1594773397 y W7235365858. Este conteo no es evidencia de saturación.
+Las cinco decisiones formales propuestas corresponden al universo de 2.346 identidades: 597 definitivas pasan a 602; 1.749 pendientes pasan a 1.744. Dentro de MATRIZ, el saldo vigente tras #321 es 876; W723 lo reduce a 875. W440 reduce ASIGNABLE_SIN_MATRIZ de 53 a 52; SRC-097, SRC-S-0285 y SRC-S-1022 reducen OTRAS de 168 a 165. Estas son proyecciones condicionadas a la integración. No se verificaron recibos propios nuevos: el último corte previo de 153/154 no debe presentarse como cobertura actualizada de estas cuatro I. No se declara saturación ni cierre de fase 1.
 
 ## Reproducción
 
@@ -33,4 +43,4 @@ python registro-investigacion/replicacion/fase-1-roles/matriz-e05-w7235365858-20
 git diff --check
 ```
 
-El verificador exige igualdad de los prefijos congelados, una sola alta de fuente y una sola fila de piloto con identidad/DOI/etapa exactos, y la huella del PDF que ya existe en el repositorio. Los controles negativos mutan el ID, DOI, categoría, omisión, duplicación y bytes del archivo.
+La prueba verifica prefijos, identidades/DOI, decisiones, cruce de los 826, huellas de los dos PDF públicos y ausencia de binarios privados. Los negativos cubren sustitución de ID/DOI, omisión, duplicación, cambio de categoría y alteración de un PDF público; las mutaciones de prueba se hacen en memoria y no alteran el piloto.

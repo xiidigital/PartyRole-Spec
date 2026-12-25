@@ -1,83 +1,112 @@
 {
-  "expediente": "E-05 · W7235365858",
-  "preparado": "2026-12-25",
-  "estado": "propuesta local; no integrada en main",
-  "base_main": "34d274100923a55c950d495798acbdd084a29103",
-  "prefijo_worktree": "fb16db69211b4084e88e3da9174fa879105a050a",
-  "pr_predecesor": 321,
-  "prefijos": {
+  "schema": 2,
+  "base_main": "3bb9d68d783fef19d49efbafe37e6e4ae46a9d0f",
+  "repository": "xiidigital/PartyRole-Spec",
+  "base_files": {
     "registro-investigacion/piloto.csv": {
-      "filas": 657,
+      "rows": 657,
       "sha256": "2375db0cba02421fe499f7cadf527b68d7dbc156007c6089c10dbd13f38c5396"
     },
     "02-bibliografia/fuentes.csv": {
-      "filas": 247,
+      "rows": 247,
       "sha256": "28ea27eeebe740cdf4f63a37c963e56618f45a2e6244ef20cadbcf43b44f6c72"
     }
   },
-  "source": {
-    "source_id": "SRC-0263",
-    "openalex_id": "W7235365858",
-    "doi": "10.48550/arxiv.2611.18952",
-    "titulo": "From Language-Specific to Cross-DSL: Semantic-Role-Guided Model Completion with LLMs",
-    "autores": "Meriem Ben Chaaben; Théo Giraudet; Benoît Combemale; Houari A. Sahraoui",
-    "anio": 2026,
-    "version": "arXiv:2611.18952v1; 2026-11-13; 26 páginas",
-    "doi_en_pdf": false,
-    "licencia": "CC BY 4.0, según el manifiesto de custodia local existente",
-    "pdf_path": "ref/pub/pdf/W7235365858_ben-chaaben-et-al-2026_arxiv2611.18952v1.pdf",
-    "pdf_bytes": 1343689,
-    "pdf_sha256": "01898a5718a1ffbbce678945ee6072b52db113af26a230ba6c8790d1b1c02d09",
-    "custody_manifest": "registro-investigacion/replicacion/fase-1-roles/custodia-w4400932824-w7235365858-20261225/manifiesto.json",
-    "r6_record_path": "registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicacion-propuesta-1708.csv",
-    "r6_record_key": "W7235365858",
-    "localizadores": [
-      "§3.1, p. 6",
-      "§3.2 y Fig. 2, p. 7",
-      "§3.2.2, p. 8",
-      "§3.2.3 y Fig. 3, p. 9",
-      "§3.3.1, p. 10"
-    ]
+  "appended_pilot": {
+    "rows": 5,
+    "identities": {
+      "W7235365858": {"etapa1": "P", "etapa2": "I", "source_id": "SRC-0263"},
+      "W4400932824": {"etapa1": "P", "etapa2": "I", "source_id": "SRC-0264"},
+      "SRC-097": {"etapa1": "P", "etapa2": "I", "source_id": "SRC-0265"},
+      "SRC-S-0285": {"etapa1": "P", "etapa2": "I", "source_id": "SRC-0266"},
+      "SRC-S-1022": {"etapa1": "P", "etapa2": "E1", "source_id": ""}
+    },
+    "counts": {"I": 4, "E1_etapa2": 1, "E2": 0, "D": 0, "P_rows": 0}
   },
-  "expected_pilot_row": {
-    "fecha": "2026-12-25",
-    "responsable": "César Benjamín",
-    "id": "W7235365858",
-    "etapa1": "P",
-    "motivo": "Texto completo del preprint exacto por identificador arXiv, título y autoría; estructura explícita de roles, relaciones de participación y mapeo conceptual, con segunda lectura independiente concordante.",
-    "etapa2": "I",
-    "pendiente": "",
-    "duplicado_de": "",
-    "motivo_etapa2": "SRC-0263; §§3.1–3.3.1, pp. 6–10. El ejemplo separa una clase Role, relaciones de asignación/participación y procesos; el mapeo M asocia conceptos del DSL con categorías y relaciones reutilizables y guía sugerencias según el estado del modelo. Comparador técnico acotado; no demuestra identidad persistente, asignación temporal, autoridad, delegación ni ejercicio jurídico. DOI de la copia es el de arXiv; el folio ACM del PDF deja DOI vacío. Segunda lectura independiente concordante."
+  "appended_sources": {
+    "rows": 4,
+    "ids": ["SRC-0263", "SRC-0264", "SRC-0265", "SRC-0266"],
+    "new_ids": ["SRC-0264", "SRC-0265", "SRC-0266"],
+    "dois": {
+      "SRC-0263": "10.48550/arxiv.2611.18952",
+      "SRC-0264": "",
+      "SRC-0265": "10.11591/ijeecs.v12.i3.pp1394-1400",
+      "SRC-0266": "10.22395/angr.v15n30a9"
+    }
   },
-  "expected_source_row": {
-    "id": "SRC-0263",
-    "authors": "Meriem Ben Chaaben; Théo Giraudet; Benoît Combemale; Houari A. Sahraoui",
-    "year": "2026",
-    "title": "From Language-Specific to Cross-DSL: Semantic-Role-Guided Model Completion with LLMs",
-    "source_type": "Preprint arXiv",
-    "doi": "10.48550/arxiv.2611.18952",
-    "url": "https://arxiv.org/abs/2611.18952v1",
-    "accessed_on": "2026-12-25",
-    "access_level": "Texto íntegro arXiv v1, 26 páginas, CC BY 4.0 según el manifiesto de custodia local; PDF exacto ya versionado en ref/pub/pdf/.",
-    "status": "Propuesta de inclusión, etapa 2",
-    "related_rq": "RQ-03;RQ-04;RQ-05;RQ-06",
-    "notes": "W7235365858. Identificador de versión arXiv impreso en el PDF; el folio ACM no imprime DOI. Localizadores, huella y límites en registro-investigacion/replicacion/fase-1-roles/matriz-e05-w7235365858-20261225/. Segunda lectura independiente concordante."
+  "decisions_ledger": {
+    "path": "dictamenes.csv",
+    "rows": 7,
+    "counts": {"I": 4, "E1": 1, "P": 2},
+    "identities": [
+      "W7235365858",
+      "W4400932824",
+      "SRC-097",
+      "SRC-S-0246",
+      "SRC-S-0285",
+      "SRC-S-1022",
+      "SRC-S-0283"
+    ],
+    "private_pdf_hashes_published": false
   },
-  "balance_proyectado_si_321_y_este_delta_se_integran": {
-    "pilot_rows": 658,
-    "sources": 248,
-    "i": 155,
-    "e1": 473,
-    "e2": 14,
-    "d": 3,
-    "a": 13,
-    "definitivas_historicas": 605,
-    "denominador_historico": 2346,
-    "pendientes_historicos": 1741,
-    "matriz_pendiente": 875,
-    "recibos_confirmados": 151,
-    "recibos_denominador": 155,
-    "recibos_pendientes": ["ECGI", "W111219300", "W1594773397", "W7235365858"]
-  }
+  "campaign_crosswalk": {
+    "saldo_path": "registro-investigacion/replicacion/fase-1-roles/saldo322-recepcion-limitada-20261225/saldo-historico-1749.csv",
+    "saldo_sha256": "f8e07d42baf03ea5dd411b2dfba7fcb3ca44cf99dd1eed22183403386e423522",
+    "semantic_path": "registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/adjudicacion-semantica-1708.csv",
+    "semantic_sha256": "3727920767489011e86ba57688f7902e01966e5bb18e0b104b7c3e124503234b",
+    "inventory_path": "registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/inventario-pd-1969.csv",
+    "inventory_sha256": "e47017a95adc46ee23f5954470a4f54efb2a1d0e2aa43d23cd07a35e251a0ded",
+    "semantic_p_and_matriz": 831,
+    "previously_formal_ids": [
+      "W2737869184",
+      "W2891869745",
+      "W4285794235",
+      "W4360845889",
+      "W4386998813"
+    ],
+    "pending_before_this_candidate": 826,
+    "pending_by_cohort_before": {"R6": 635, "#247": 191},
+    "newly_resolved_from_subset": ["W7235365858"],
+    "pending_after_this_candidate": 825,
+    "archived_primary_exact_ids": ["W7235365858"],
+    "notes_without_primary_copy": ["W4309569911", "SRC-S-1066"],
+    "resolved_by_title": false
+  },
+  "private_evidence": {
+    "identities": ["SRC-097", "SRC-S-0246", "SRC-S-0283", "SRC-S-0285", "SRC-S-1022"],
+    "binary_files_in_git": false,
+    "private_hashes_in_git": false,
+    "private_paths_or_library_ids_in_git": false
+  },
+  "public_pdfs": {
+    "W4400932824": {
+      "path": "ref/pub/pdf/W4400932824_bouche-pillon-et-al-2024_CEUR.pdf",
+      "bytes": 1392186,
+      "sha256": "15a03c375ed036023ffdb297c9058be5b576dc62cc10fb42eb814384360689e6",
+      "license": "CC BY 4.0"
+    },
+    "W7235365858": {
+      "path": "ref/pub/pdf/W7235365858_ben-chaaben-et-al-2026_arxiv2611.18952v1.pdf",
+      "bytes": 1343689,
+      "sha256": "01898a5718a1ffbbce678945ee6072b52db113af26a230ba6c8790d1b1c02d09",
+      "license": "CC BY 4.0"
+    }
+  },
+  "historical_projection": {
+    "universe": 2346,
+    "definitive_before": 597,
+    "new_definitive": 5,
+    "definitive_after": 602,
+    "pending_before": 1749,
+    "pending_after": 1744,
+    "matriz_before_after_main_321": 876,
+    "matriz_after_candidate": 875,
+    "assignable_without_matrix_before": 53,
+    "assignable_without_matrix_after": 52,
+    "otras_before": 168,
+    "otras_after": 165,
+    "receipts_updated": false
+  },
+  "candidate_totals": {"pilot_rows": 662, "source_rows": 251, "stage2_I": 158, "stage2_E1": 46, "stage2_E2": 14, "duplicates": 3, "access_pending": 13},
+  "publication_policy": "No se publica ninguna copia privada ni sus huellas. No hubo llamadas, búsquedas o descargas nuevas. El PR queda sujeto a revisión exacta; no se fusiona en este lote."
 }

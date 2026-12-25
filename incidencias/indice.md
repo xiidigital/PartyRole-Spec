@@ -431,3 +431,7 @@ Sobre `main` `34d274100923a55c950d495798acbdd084a29103` se preparó un bloque di
 ### E-05 · recepción de dos I incorporadas en #321 · 25-12-2026
 
 Tras el merge `33ea1a9534f08bba2f3ba694bbb3b1e5b408f34c`, los recibos terminales de W111219300 y W1594773397 suman 16 pares y elevan la cobertura a 153/154; ECGI queda pendiente. El paquete incluye capturas públicas, ledger, manifiesto y verificador; no toca piloto ni fuentes. [Expediente](../registro-investigacion/replicacion/fase-1-roles/recibos-111219300-1594773397-20261225/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
+### E-05 · cinco decisiones de texto completo · 25-12-2026
+
+El expediente [matriz-e05-w7235365858-20261225](../registro-investigacion/replicacion/fase-1-roles/matriz-e05-w7235365858-20261225/README.md) conserva siete cotejos exactos: cuatro propuestas I parciales, una E1 y dos P. El piloto candidato mantiene byte por byte el prefijo de 657 filas y suma cinco filas (cuatro I, una E1); las fuentes mantienen 247 filas y suman cuatro. Proyección histórica condicionada a revisión e integración: 602/2.346 definitivas, 1.744 pendientes; MATRIZ 875 pendientes. No se publican binarios ni huellas de custodia privada. El PR se vincula a #131 y a la coordinación #76; revisión exacta pendiente, sin nuevas consultas ni cierre de fase.
