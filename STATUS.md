@@ -527,3 +527,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### PR-03 · F-0001: homonimia, definición frente a reutilización · 25-12-2026
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/f0001-homonimia-definicion-reutilizacion-20261225/README.md): prueba sintética H1/H2/HN, proyección idéntica con 2 vs 1 conceptos definidos y 2 referencias contextuales en ambos; enlace ausente ND. 10/10 controles en dos ejecuciones reproducibles, salidas esperada previa y observadas idénticas. No prueba identidad ontológica global ni equivalencia entre marcos. F-0001 sigue provisional; piloto y fuentes E-05 intactos.
+
+### E-05 · Conciliación de antecedentes estructurados, ADMIN302 · 25-12-2026
+
+[Adenda](registro-investigacion/replicacion/fase-1-roles/admin302-antecedentes-estructurados-20261225/README.md): 88 gestiones terminales previas y una nueva WU403 reconciliadas, sin nuevas decisiones científicas ni reintentos. Histórico597/2.346,1.749 pendientes; ADMIN302 y MATRIZ886. Global637 definitivas/148 I/473 E1,650 piloto/241 fuentes, frontera62 y147/148 recibos W intactos. No saturación.
