@@ -1,4 +1,4 @@
-import csv,io,copy,json,pathlib,hashlib
+import csv,io,copy,json,pathlib,hashlib,argparse
 P=pathlib.Path
 def load(p):return json.loads(p.read_text())
 def blob(x):return hashlib.sha1(f'blob {len(x)}\x00'.encode()+x).hexdigest()
@@ -29,8 +29,46 @@ def validate(g,a,c):
  assert c['candidate_row']['id']==e['identidad'] and c['candidate_row']['etapa1']=='E1' and c['candidate_row']['etapa2']==''
  assert c['projection']=={'global_definitive':562,'historical_definitive':558,'historical_pending':1788,'I':122,'formal_decisions_written':0}
  return True
+def validate_antecedentes(groups,source_root):
+ cache={};total=0
+ base=source_root.resolve()
+ for i,group in enumerate(groups,1):
+  for row in group['filas']:
+   for anchor in row['antecedentes']:
+    total+=1
+    rel=P(anchor['path'])
+    assert not rel.is_absolute() and '..' not in rel.parts
+    path=(base/rel).resolve()
+    assert path.is_relative_to(base) and path.is_file(), f"Antecedente ausente: {rel}"
+    if rel not in cache:
+     data=path.read_bytes();actual=blob(data)
+     assert actual==anchor['blob'], f"Blob antecedente distinto: {rel}"
+     reader=csv.reader(io.StringIO(data.decode('utf-8-sig'),newline=''))
+     header=next(reader);records=[];start=reader.line_num+1
+     for rec in reader:
+      records.append((start,dict(zip(header,rec))))
+      start=reader.line_num+1
+     cache[rel]=(actual,records)
+    actual,records=cache[rel]
+    assert actual==anchor['blob']
+    matches=[(n,line,r) for n,(line,r) in enumerate(records,1) if row['identidad'] in (r.get('identidad'),r.get('identidad_campana'),r.get('identidad_candidata'),r.get('id'))]
+    assert len(matches)==1, f"Identidad antecedente no única: {rel} {row['identidad']}"
+    n,line,r=matches[0]
+    if 'ordinal' in anchor:
+     assert anchor['ordinal']==(line if i==2 else n), f"Localizador antecedente distinto: {rel} {row['identidad']}"
+    else:
+     assert anchor.get('identidad')==row['identidad']
+    keys={'prioridades-tecnicas-274-revision.csv':'decision_actual','revision-propuestas-e1-259.csv':'decision_revisada','validacion-subconjunto-propuestas-e1.csv':'decision_revisada','propuestas-e1-320-reconciliacion.csv':'decision_semantica_actual','adjudicacion-semantica-1708.csv':'decision_semantica','matriz-171.csv':'estado_propuesto'}
+    key=keys.get(rel.name,'propuesta')
+    assert r.get(key)==anchor['decision'] and anchor['decision'] in ('P','P_CONSERVADA'), f"Decisión antecedente distinta: {rel}"
+ assert len(cache)==12 and total==405
+ return {'archivos':len(cache),'localizadores':total}
 validate(g,a,c)
 root=P('../../../..')
+parser=argparse.ArgumentParser()
+parser.add_argument('--raiz-antecedentes',type=P,default=root,help='Réplica exacta de archivos fuente para QA local; por defecto, raíz del checkout.')
+args=parser.parse_args()
+ante=validate_antecedentes(g,args.raiz_antecedentes)
 for p,v in pref.items():
  b=(root/p).read_bytes();pre=b[:v['prefix_bytes']];suf=b[v['prefix_bytes']:]
  assert blob(pre)==v['base_blob'] and hashlib.sha256(suf).hexdigest()==v['suffix_sha256']
@@ -40,7 +78,7 @@ assert len(rows)==575 and len(oldrows)==574 and rows[:-1]==oldrows and rows[-1]=
 negative=[]
 def mut(name,change):
  x=copy.deepcopy(g);y=copy.deepcopy(a);z=copy.deepcopy(c);change(x,y,z)
- try:validate(x,y,z)
+ try:validate(x,y,z);validate_antecedentes(x,args.raiz_antecedentes)
  except (AssertionError,KeyError,TypeError):negative.append({'caso':name,'rechazada':True})
  else:raise RuntimeError('Mutación aceptada: '+name)
 mut('solape grupos',lambda x,y,z:x[1]['filas'][0].update(identidad=x[0]['filas'][0]['identidad']))
@@ -52,4 +90,8 @@ mut('alias E1 sustituye canónica',lambda x,y,z:z['candidate_row'].update(id='W2
 mut('DOI E1 sustituido',lambda x,y,z:x[0]['filas'][116].update(DOI='10.4018/ijirr.2017070105'))
 mut('proyección falsa',lambda x,y,z:z['projection'].update(historical_pending=1787))
 mut('Muse contado',lambda x,y,z:y.update(muse_no_incluido=0))
-print(json.dumps({'valid':True,'counts':{'identidades':387,'sustantivas':365,'reservas':22,'E1':1,'P':386,'muse_no_contado':130,'piloto_prefijo':574,'piloto_propuesto':575},'negativos':negative},ensure_ascii=False,indent=2))
+mut('antecedente inexistente',lambda x,y,z:x[1]['filas'][0]['antecedentes'][0].update(path='registro-investigacion/antecedente-ausente.csv'))
+mut('blob antecedente falso',lambda x,y,z:x[1]['filas'][0]['antecedentes'][0].update(blob='0'*40))
+mut('ordinal antecedente falso',lambda x,y,z:x[1]['filas'][0]['antecedentes'][0].update(ordinal=999999))
+mut('decisión antecedente falsa',lambda x,y,z:x[1]['filas'][0]['antecedentes'][0].update(decision='E1'))
+print(json.dumps({'valid':True,'antecedentes_verificados':ante,'counts':{'identidades':387,'sustantivas':365,'reservas':22,'E1':1,'P':386,'muse_no_contado':130,'piloto_prefijo':574,'piloto_propuesto':575},'negativos':negative},ensure_ascii=False,indent=2))
