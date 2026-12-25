@@ -63,6 +63,12 @@ source_records[-1]["id"]="SRC-0999"
 bad=serialize(bs,source_records[-3:],sfields)
 reject("sustitución de fuente",cs=bad)
 
+# Regresión del estado del catálogo después de la integración.
+source_records=rows(cs)
+source_records[-1]["status"]="Propuesta de inclusión, etapa 2"
+bad=serialize(bs,source_records[-3:],sfields)
+reject("estado de fuente no formalizado",cs=bad)
+
 # Mutación del prefijo histórico.
 bad=bytes([bp[0]^1])+cp[1:]
 reject("alteración del prefijo",cp=bad)
@@ -80,4 +86,4 @@ bad_prior=[dict(x) for x in prior]
 bad_prior[0]["decision_en_este_pr"]="I"
 reject("promoción de propuesta previa P",prior=bad_prior)
 
-print("OK positivos y 8 controles negativos")
+print("OK positivos y 9 controles negativos")
