@@ -1,0 +1,49 @@
+{
+  "valid": true,
+  "metadata_checks_unchanged": {
+    "get": 10,
+    "http200": 9,
+    "http429": 1
+  },
+  "editorial_checks": {
+    "get": 1,
+    "http403": 1,
+    "deferred_not_denied": 1,
+    "pdf": 0,
+    "new_decisions": 0
+  },
+  "negative": [
+    {
+      "case": "rank8_denegado_sin_apertura",
+      "rejected": true
+    },
+    {
+      "case": "rank8_apertura_inventada",
+      "rejected": true
+    },
+    {
+      "case": "rank10_reintento",
+      "rejected": true
+    },
+    {
+      "case": "rank10_pdf_inventado",
+      "rejected": true
+    },
+    {
+      "case": "rank10_licencia_corroborada_sin_texto",
+      "rejected": true
+    },
+    {
+      "case": "rank10_inclusion",
+      "rejected": true
+    },
+    {
+      "case": "mezclar_403_y_429",
+      "rejected": true
+    },
+    {
+      "case": "publicar_cuerpo_original",
+      "rejected": true
+    }
+  ]
+}

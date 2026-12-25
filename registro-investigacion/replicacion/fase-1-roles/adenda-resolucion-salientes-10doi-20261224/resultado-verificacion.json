@@ -1,0 +1,53 @@
+{
+  "valid": true,
+  "checks": {
+    "rows": 10,
+    "doi_unique": 10,
+    "http200": 9,
+    "http429": 1,
+    "new_decisions": 0,
+    "delta_corpus": 0
+  },
+  "negative": [
+    {
+      "case": "duplicado",
+      "rejected": true
+    },
+    {
+      "case": "doi_cambiado",
+      "rejected": true
+    },
+    {
+      "case": "429_como_200",
+      "rejected": true
+    },
+    {
+      "case": "texto_evaluado_desde_metadatos",
+      "rejected": true
+    },
+    {
+      "case": "adjudicacion_I_desde_metadatos",
+      "rejected": true
+    },
+    {
+      "case": "W_inferida",
+      "rejected": true
+    },
+    {
+      "case": "ferber_fecha_inventada",
+      "rejected": true
+    },
+    {
+      "case": "reintento_429",
+      "rejected": true
+    },
+    {
+      "case": "licencia_abierta_inferida",
+      "rejected": true
+    },
+    {
+      "case": "delta_corpus_inventado",
+      "rejected": true
+    }
+  ]
+}
