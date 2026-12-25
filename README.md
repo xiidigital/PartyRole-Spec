@@ -295,3 +295,8 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ## 25 diciembre 2026 · E-05 #131 · Cotejo editorial histórico
 
 Cinco gestiones documentales terminales adicionales (ADMIN309), una copia preprint exacta CC BY cotejada P pendiente de segunda lectura y una discordancia de resumen P. Histórico 597/2346 definitivas y 1749 pendientes científicas; no se alteran piloto ni fuentes, 147/148 recibos W, frontera62 intacta. [Expediente](registro-investigacion/replicacion/fase-1-roles/saldo309-cotejo-editorial-20261225/README.md).
+
+
+## 25 diciembre 2026 · E-05 #131 · Recepción limitada y trece gestiones adicionales
+
+ADMIN322 propuesto: trece rutas exactas NO_ASIGNABLE agotadas sin HTTP editorial acreditado, se conserva P. Crossref: 2 de 32 DOI, HTTP200 sin abstract y HTTP429 sin cuerpo, 30 no consultados. Histórico 597/2346 definitivas, 1749 pendientes científicas; piloto y fuentes intactos. [Expediente](registro-investigacion/replicacion/fase-1-roles/saldo322-recepcion-limitada-20261225/README.md).
