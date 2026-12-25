@@ -42,4 +42,4 @@ El verificador comprueba prefijos exactos, identidades/DOI, etapa, localizadores
 
 ## Referencias de seguimiento
 
-E-05 y seguimiento general: [issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Evidencia previa de Müller: [#131/8073266469](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073266469); Naimo: [#131/8073815335](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073815335); lectura previa de Castro y van Capelleveen: [#131/8075064392](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8075064392).
+Avance candidato: [PR #330](https://github.com/xiidigital/PartyRole-Spec/pull/330). E-05 y seguimiento general: [issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Evidencia previa de Müller: [#131/8073266469](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073266469); Naimo: [#131/8073815335](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073815335); lectura previa de Castro y van Capelleveen: [#131/8075064392](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8075064392).
