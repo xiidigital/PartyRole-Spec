@@ -418,3 +418,8 @@ La copia editorial exacta W4411095839, E1 de etapa 2 ya integrada en #288, queda
 ## 25 diciembre 2026 · PR-03 #3 · Delta OCS/Miyata
 
 [Contraste](../08-vacios-investigacion/f0001-delta-ocs-miyata-20261225.md): cinco precisiones de reinscripción, rectificación, vacancia, homonimia y participación, sin equivalencia entre marcos ni nuevo axioma. [Evidencia #3](https://github.com/xiidigital/PartyRole-Spec/issues/3#issuecomment-8062348876); cotejo de declaraciones OWL v1-002 y ficha de preprint. F-0001 provisional, #3 abierta, próximos pasos: resolver límites fundacionales de identidad y custodia; piloto/fuentes intactos.
+
+
+### E-05 · Textos MATRIZ de asignación, participación y normas · 25-12-2026
+
+[Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/matriz-e05-textos-selectos-20261225/README.md): cuatro I históricas con segunda lectura independiente (SRC-0257–0260) y una E2 por texto completo; W4360845889/W4285794235 son versiones relacionadas de una línea de trabajo. Dos rutas exactas con HTTP503 conservan P; W4391591831 no cambia. Delta local de cinco filas, 655 filas/245 fuentes proyectadas, 602/2.346 definitivas históricas y 1.744 pendientes. Tres PDF CC BY versionados; tesis Nottingham con licencia no localizada, binario privado. Sin saturación ni cierre.
