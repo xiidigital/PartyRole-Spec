@@ -1,0 +1,105 @@
+{
+  "casos": {
+    "H1": {
+      "conceptos_definidos_explicitos_observados": 2,
+      "conceptos_resueltos": 2,
+      "descripciones_sin_vinculo_resuelto": [],
+      "proyeccion": [
+        {
+          "contexto": "ORG-A",
+          "etiqueta": "revisor",
+          "portador": "P-17"
+        },
+        {
+          "contexto": "ORG-B",
+          "etiqueta": "revisor",
+          "portador": "P-17"
+        }
+      ],
+      "referencias_contextuales": 2
+    },
+    "H2": {
+      "conceptos_definidos_explicitos_observados": 1,
+      "conceptos_resueltos": 1,
+      "descripciones_sin_vinculo_resuelto": [],
+      "proyeccion": [
+        {
+          "contexto": "ORG-A",
+          "etiqueta": "revisor",
+          "portador": "P-17"
+        },
+        {
+          "contexto": "ORG-B",
+          "etiqueta": "revisor",
+          "portador": "P-17"
+        }
+      ],
+      "referencias_contextuales": 2
+    },
+    "HN": {
+      "conceptos_definidos_explicitos_observados": 1,
+      "conceptos_resueltos": "ND",
+      "descripciones_sin_vinculo_resuelto": [
+        "D-B"
+      ],
+      "proyeccion": [
+        {
+          "contexto": "ORG-A",
+          "etiqueta": "revisor",
+          "portador": "P-17"
+        },
+        {
+          "contexto": "ORG-B",
+          "etiqueta": "revisor",
+          "portador": "P-17"
+        }
+      ],
+      "referencias_contextuales": 2
+    }
+  },
+  "controles": [
+    {
+      "id": "C1-proyecciones-H1-H2-identicas",
+      "resultado": "PASS"
+    },
+    {
+      "id": "C2-conceptos-resueltos-2-vs-1",
+      "resultado": "PASS"
+    },
+    {
+      "id": "C3-dos-referencias-contextuales-en-los-dos",
+      "resultado": "PASS"
+    },
+    {
+      "id": "N1-vinculo-omitido-ND-sin-alterar-proyeccion",
+      "resultado": "PASS"
+    },
+    {
+      "id": "N2-reutilizacion-sin-definicion-acreditada-ND",
+      "resultado": "PASS"
+    },
+    {
+      "id": "N3-cambio-de-contexto-rompe-igualdad",
+      "resultado": "PASS"
+    },
+    {
+      "id": "N4-definicion-duplicada-en-universo-local-rechazada",
+      "resultado": "PASS"
+    },
+    {
+      "id": "N5-clase-no-admitida-rechazada",
+      "resultado": "PASS"
+    },
+    {
+      "id": "N6-id-documental-duplicado-rechazado",
+      "resultado": "PASS"
+    },
+    {
+      "id": "C4-orden-de-filas-no-altera-resultado",
+      "resultado": "PASS"
+    }
+  ],
+  "controles_superados": 10,
+  "identidad_ontologica_inferida": false,
+  "total_controles": 10
+}
