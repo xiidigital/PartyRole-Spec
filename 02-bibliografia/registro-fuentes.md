@@ -232,3 +232,10 @@ E2 SRC-S-0300: [PDF CC BY 4.0](../ref/pub/SRC-S-0300_delano-2025-rol-social-otor
 - **[SRC-0226](SRC-0226.md)** · Yue, L., Ko, C.-Y., Chen, P.-Y., Di, S., & Pan, S. (2026). Building MCP-native hierarchical AI scientist ecosystems: a perspective on scaling multi-agent scientific discovery. Frontiers in Artificial Intelligence, 9, 1820375. doi:10.3389/frai.2026.1820375. · [PDF público candidato](../ref/pub/SRC-0226_building_mcp_native_hierarchical_ai_scientist_ecosystems_a_perspective.pdf) · CC BY 4.0, copia íntegra sin modificaciones; SHA-256 `991e500a8f2ad1be49265427e2233f7e0d83a5eb44f110b64f36195352fee6fa`.
 
 [Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/adenda-residual175-cuatro-i-20261224/README.md). Cuatro inclusiones candidatas; no se adjudican los P administrativos ni se cierra la Fase 1.
+
+
+## 24 de diciembre de 2026 · E-05 #131/#76, cotejo 32 y alta R7
+
+Responsable: César Benjamín. Cotejo de 32 prioridades R7: 32 respuestas HTTP 200, 29 índices presentes y 3 nulos; las 32 P históricas quedan registradas sin reescribir su cotejo. Una nueva I parcial comparativa W4415532933/SRC-0227, ajena al universo original de 2346 (sin coincidencia W/DOI/título en 1969+377 históricas ni piloto/fuentes anteriores). 31 P restantes, propuesta E1 W7210725957 no ratificada. Tres gestiones administrativas cerradas por ruta no verificable, total 115, sin exclusión científica. 555 decisiones históricas/118 I/1791 pendientes de 2346 permanecen; 556 definitivas y 119 I en total al incluir la nueva R7 fuera del denominador histórico, 569 filas/214 fuentes. Fase 1 abierta. No ampliar retrospectivamente denominador ni contabilizar 1327 diferidas como adjudicadas.
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/cotejo-delta32-20261224/README.md). Siguiente acción: revisión e integración serial, continuar P mediante evidencia autorizada sin reintentar rutas fallidas.

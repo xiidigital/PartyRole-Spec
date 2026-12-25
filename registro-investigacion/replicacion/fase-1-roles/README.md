@@ -226,3 +226,10 @@ Responsable: César Benjamín. Cotejo de 25 prioridades exactas de la ronda arch
 ### 2026-12-24 · adenda de recibos R7
 
 **PR-12 · recibos entrantes R7 (adenda candidata):** se completa W2514588022 (1440 citantes, 100 ya capturados en #277 exactamente coincidentes) y los recibos propios de cuatro I de #276 (20 pares). Delta 1360; R7 1920 pares, 1897 W, 1685 DOI presentes y 212 sin DOI: 39 coincidencias previas y 1858 provisionales sin coincidencia exacta, no novedad definitiva. 117/118 recibos propios terminales por W, 116 inequívocos por edición; ECGI edición discordante y W2056265290 conserva DOI discrepante. Se preservan piloto y fuentes: 118 I, 555 decisiones definitivas de 2346, 1791 pendientes. No se adjudican candidatos ni se declara cierre de fase. Revisión independiente pendiente. [Expediente](adenda-recibos-r7-completa-20261224/README.md).
+
+
+## 24 de diciembre de 2026 · E-05 #131/#76, cotejo 32 y alta R7
+
+Responsable: César Benjamín. Cotejo de 32 prioridades R7: 32 respuestas HTTP 200, 29 índices presentes y 3 nulos; las 32 P históricas quedan registradas sin reescribir su cotejo. Una nueva I parcial comparativa W4415532933/SRC-0227, ajena al universo original de 2346 (sin coincidencia W/DOI/título en 1969+377 históricas ni piloto/fuentes anteriores). 31 P restantes, propuesta E1 W7210725957 no ratificada. Tres gestiones administrativas cerradas por ruta no verificable, total 115, sin exclusión científica. 555 decisiones históricas/118 I/1791 pendientes de 2346 permanecen; 556 definitivas y 119 I en total al incluir la nueva R7 fuera del denominador histórico, 569 filas/214 fuentes. Fase 1 abierta. No ampliar retrospectivamente denominador ni contabilizar 1327 diferidas como adjudicadas.
+
+[Expediente](cotejo-delta32-20261224/README.md). Siguiente acción: revisión e integración serial, continuar P mediante evidencia autorizada sin reintentar rutas fallidas.
