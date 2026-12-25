@@ -1,0 +1,117 @@
+{
+  "schema": 1,
+  "repository": "xiidigital/PartyRole-Spec",
+  "base_main": "d35184fde97598ca0259fa60a6277dba67576df3",
+  "scope": "Recibos entrantes propios para las tres I nuevas de #323 con OpenAlex ID exacto; sin ampliar corpus ni consultar fuentes de selección.",
+  "provider": "OpenAlex",
+  "cutoff": "2026-12-12",
+  "authentication": "Consulta pública sin credencial; no se usó OPENALEX_API_KEY.",
+  "request_template": "/works?filter=cites:<W>,to_publication_date:2026-12-12&per_page=100&cursor=*&select=id,doi,title,publication_year,authorships",
+  "receipts": [
+    {
+      "openalex_id": "W7235365858",
+      "identity": "W7235365858",
+      "source_id": "SRC-0263",
+      "doi": "10.48550/arxiv.2611.18952",
+      "title": "From Language-Specific to Cross-DSL: Semantic-Role-Guided Model Completion with LLMs",
+      "status": "complete",
+      "terminal": true,
+      "total_declared": 0,
+      "pages": [
+        {
+          "page": 1,
+          "raw_file": "raw/W7235365858-p001.json",
+          "http_status": 200,
+          "bytes": 655,
+          "sha256": "e5092debf62457bd1fe7c7e3afbd11220713acb6245edc802b5f9a7069d626e4",
+          "count": 0,
+          "per_page": 100,
+          "cursor_used": "*",
+          "next_cursor": null,
+          "request_url_without_credentials": "https://api.openalex.org/works?filter=cites%3AW7235365858%2Cto_publication_date%3A2026-12-12&per_page=100&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships",
+          "start_cdmx": "2026-12-25T08:40:32-06:00",
+          "end_cdmx": "2026-12-25T08:40:32-06:00"
+        }
+      ]
+    },
+    {
+      "openalex_id": "W4400932824",
+      "identity": "W4400932824",
+      "source_id": "SRC-0264",
+      "doi": "",
+      "title": "An ontology for legal reasoning on data sharing and processing between law enforcement agencies",
+      "status": "complete",
+      "terminal": true,
+      "total_declared": 7,
+      "pages": [
+        {
+          "page": 1,
+          "raw_file": "raw/W4400932824-p001.json",
+          "http_status": 200,
+          "bytes": 47295,
+          "sha256": "d32ec49c8597ac9a3119a7b1468b2296f619eed5dc437627512d6b406edb3494",
+          "count": 7,
+          "per_page": 100,
+          "cursor_used": "*",
+          "next_cursor": null,
+          "request_url_without_credentials": "https://api.openalex.org/works?filter=cites%3AW4400932824%2Cto_publication_date%3A2026-12-12&per_page=100&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships",
+          "start_cdmx": "2026-12-25T08:40:32-06:00",
+          "end_cdmx": "2026-12-25T08:40:32-06:00"
+        }
+      ]
+    },
+    {
+      "openalex_id": "W3029173285",
+      "identity": "SRC-097",
+      "source_id": "SRC-0265",
+      "doi": "10.11591/ijeecs.v12.i3.pp1394-1400",
+      "title": "A Conceptual Model of Role Based Access Control Using Role Mining Algorithm",
+      "status": "complete",
+      "terminal": true,
+      "total_declared": 2,
+      "pages": [
+        {
+          "page": 1,
+          "raw_file": "raw/W3029173285-p001.json",
+          "http_status": 200,
+          "bytes": 5590,
+          "sha256": "60c1e077a6e82ca49593c36b0c92e239ffd2f6a65db80b3d261adbecdd05f161",
+          "count": 2,
+          "per_page": 100,
+          "cursor_used": "*",
+          "next_cursor": null,
+          "request_url_without_credentials": "https://api.openalex.org/works?filter=cites%3AW3029173285%2Cto_publication_date%3A2026-12-12&per_page=100&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships",
+          "start_cdmx": "2026-12-25T08:40:32-06:00",
+          "end_cdmx": "2026-12-25T08:40:33-06:00"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "target_series": 3,
+    "terminal_series": 3,
+    "declared_citing_works": 9,
+    "pair_rows": 9,
+    "distinct_directed_pairs": 9,
+    "distinct_citing_openalex_ids": 9
+  },
+  "coverage_projection": {
+    "prior_cut_terminal": 153,
+    "prior_cut_denominator": 154,
+    "new_terminal_series": 3,
+    "new_inclusions_after_323": 4,
+    "denominator_after_323": 158,
+    "terminal_series_after_new_receipts": 156,
+    "pending_after": [
+      "ECGI (sin W exacto)",
+      "SRC-S-0285 (sin W exacto; no se trató como cero)"
+    ],
+    "note": "El resultado terminal de W7235365858 con cero citantes sí es un recibo completado; la ausencia de W para SRC-S-0285 queda como pendiente, no como cero."
+  },
+  "pilot_unchanged": {
+    "rows": 662,
+    "stage2_I": 158,
+    "sources": 251
+  },
+  "no_binary_sources_added": true
+}
