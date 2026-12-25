@@ -262,3 +262,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### E-05 · I histórica BFO, frontera12b y ADMIN206 · 25-12-2026
 
 [Adenda](registro-investigacion/replicacion/fase-1-roles/bfo-historica-frontera12b-admin206-20261225/README.md): SRC-0256 histórica I con PDF CC BY4 y dos cotejos; segunda frontera12 exacta, cinco E1 externas/siete P, cola61 13 E1/48 P. Otra gestión textual histórica P (W4392988614), ADMIN206. Proyección 595/2.346 históricas,1.751 pendientes;628 definitivas globales/146 I/466 E1,641 piloto/241 fuentes. 144/146 inclusiones con recibo W terminal, una nueva y ECGI previa pendientes. No saturación.
+
+### E-05 · Recibo SRC-0256 y frontera8c · 25-12-2026
+
+[Adenda](registro-investigacion/replicacion/fase-1-roles/recibo-0256-frontera8c-20261225/README.md): recibo terminal propio W7239627625, dos entrantes/20 salientes índice, una entrante nueva P. Ocho externas exactas, dos E1/seis P. Histórico 595/2.346, 1.751 pendientes, ADMIN206; proyección 630 definitivas globales/146 I/468 E1, 643 piloto/241 fuentes. Frontera62:15 E1/47 P;145/146 recibos W terminales, ECGI sin W exacta. No saturación.
