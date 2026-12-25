@@ -139,6 +139,8 @@ flowchart LR
 
 [SRC-0180 · Lekeas, acceso basado en competencia](SRC-0180.md) y [SRC-0181 · García Marqués, sistemas multiagente regulados](SRC-0181.md). Lectura textual dirigida de versiones institucionales para E-05; los PDFs no se incorporan al repositorio.
 
+[SRC-0270 · Napleton-King (2018)](SRC-0270.md), identidad histórica SRC-S-0095/W2903799494: segunda lectura de una copia pública expurgada, versión `UNSPECIFIED`, licencia CC BY-NC-ND. Se propone I parcial de etapa 2, con etapa 1 P; los pasajes describen actores, participación y posiciones relacionales, sin formalizar asignación Party–Role, mandato o autoridad. La copia no se redistribuye.
+
 [SRC-0182 · Grossi, Royakkers y Dignum, estructura organizativa y responsabilidad](SRC-0182.md) · #258. Texto completo editorial cotejado por DOI exacto; separa agentes, roles, enactment y responsabilidad (§§2.1, 3.1–3.2, 5.3). Propuesta de inclusión como comparador técnico E-05, con versión, pasajes, licencia y huella en su ficha.
 
 
