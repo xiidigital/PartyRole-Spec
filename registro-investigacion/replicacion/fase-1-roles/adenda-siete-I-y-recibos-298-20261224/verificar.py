@@ -4,21 +4,21 @@ import argparse,csv,hashlib,json
 from collections import Counter
 from pathlib import Path
 a=argparse.ArgumentParser();a.add_argument("--raiz",type=Path,default=Path("."));r=a.parse_args().raiz
-d=r/"registro-investigacion/replicacion/fase-1-roles/adenda-seis-I-y-recibos-298-20261224";m=json.loads((d/"matriz.json").read_text())
+d=r/"registro-investigacion/replicacion/fase-1-roles/adenda-siete-I-y-recibos-298-20261224";m=json.loads((d/"matriz.json").read_text())
 def blob(b):return hashlib.sha1(b"blob "+str(len(b)).encode()+b"\0"+b).hexdigest()
 def rows(b):return list(csv.DictReader(b.decode("utf-8").splitlines()))
 def doi(s):return (s or "").strip().lower().removeprefix("https://doi.org/")
 p=(r/"registro-investigacion/piloto.csv").read_bytes();f=(r/"02-bibliografia/fuentes.csv").read_bytes()
-oldp=b"".join(p.splitlines(keepends=True)[:-6]);oldf=b"".join(f.splitlines(keepends=True)[:-6]);assert blob(oldp)==m["oldPilot"] and blob(oldf)==m["oldSources"]
-pr=rows(p);fr=rows(f);assert len(pr)==619 and len(fr)==234
-assert Counter(x["etapa2"] or x["etapa1"] for x in pr)==Counter({"I":139,"E1":451,"E2":13,"D":3,"A":13})
+oldp=b"".join(p.splitlines(keepends=True)[:-7]);oldf=b"".join(f.splitlines(keepends=True)[:-7]);assert blob(oldp)==m["oldPilot"] and blob(oldf)==m["oldSources"]
+pr=rows(p);fr=rows(f);assert len(pr)==620 and len(fr)==235
+assert Counter(x["etapa2"] or x["etapa1"] for x in pr)==Counter({"I":140,"E1":451,"E2":13,"D":3,"A":13})
 assert len({x["id"] for x in pr})==len(pr) and len({x["id"] for x in fr})==len(fr)
-assert len(m["selected"])==6 and len(m["pending"])==10 and m["history"]["total"]-m["history"]["after"]==1760
+assert len(m["selected"])==7 and len(m["pending"])==12 and m["history"]["total"]-m["history"]["after"]==1759
 raw=r/"registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/responses/raw"
 for x in m["selected"]+m["pending"]:
     b=(raw/x["raw"]).read_bytes(); assert blob(b)==(x.get("rawBlob") or x.get("raw_blob"))
     row=json.loads(b)["results"][x.get("idx",x.get("ordinal0"))];assert doi(row["doi"])==x["doi"].lower() and row["id"].rsplit("/",1)[-1]==x.get("w",x["id"])
-for row,frow,x in zip(pr[-6:],fr[-6:],m["selected"]):
+for row,frow,x in zip(pr[-7:],fr[-7:],m["selected"]):
     assert row["id"]==x["id"] and row["etapa2"]=="I" and frow["id"]==x["src"] and doi(frow["doi"])==x["doi"].lower()
     assert (r/"02-bibliografia"/(x["src"]+".md")).is_file()
     if "file" in x:
@@ -45,5 +45,6 @@ for x,(w,i,citing,di) in zip(cross,pairs):
     assert (x["seed"],int(x["ordinal1"]),x["citing_w"],doi(x["doi"]))==(w,i,citing,di)
     assert all(citing not in a and (not di or di not in a.lower()) for a in anchors)
     assert x["estado"]=="SIN_COINCIDENCIA_EXACTA_EN_ANCLAS"
-assert m["receipts"]["after_terminal"]==132 and m["receipts"]["inclusions_after"]==139
-print("OK: 16 identidades exactas, prefijos y 6 I; 619 filas/234 fuentes; PDF CC BY exacto; 4 recibos terminales y cruces; 1760 pendientes")
+assert len(m["reserved_sources"])==2 and all(y["src"] not in {x["id"] for x in fr} and not (r/"02-bibliografia"/(y["src"]+".md")).exists() for y in m["reserved_sources"])
+assert m["receipts"]["after_terminal"]==132 and m["receipts"]["inclusions_after"]==140
+print("OK: 19 identidades exactas, prefijos y 7 I; 620 filas/235 fuentes; PDF CC BY exacto; 4 recibos terminales y cruces; 1759 pendientes")
