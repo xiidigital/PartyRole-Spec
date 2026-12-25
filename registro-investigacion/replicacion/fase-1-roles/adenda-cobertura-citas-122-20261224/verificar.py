@@ -151,6 +151,35 @@ def verify(repo,doc,old_pilot):
     check(aa["cross_counts"]=={"catalog":0,"prior_doc":0,"prior_index":0,"any":0,"exact_triplet":0},"cruce A acotado")
     check(cc["counts"]["uniqueDOI"]==11 and cc["counts"]["existing_exact_DOI"]==1 and cc["counts"]["without_exact_DOI_match"]==10 and cc["counts"]["without_DOI_W"]==29,"cruce 11 DOI acotado")
     cp=obj(doc/"inventario-2-acotado.json"); check(cp["counts"]["selected"]==40 and cp["counts"]["prior_exact_five_edges"]==5 and cp["counts"]["selected_other_entries"]==35,"40 pertinentes no enumeración íntegra")
+    # P2: vincular el insumo publicado, la captura anterior reconstruible y cada cruce por DOI/ordinal.
+    binding=cc["input"]; ip=doc/"inventario-2-acotado.json"
+    check(binding["archivo"]==ip.name and hashlib.sha256(ip.read_bytes()).hexdigest()==binding["sha256"],"huella exacta inventario publicado")
+    previous=dict(cp); previous_sources=[]; expected_doi={}; expected_no={}
+    def normdoi(value):
+        return re.sub(r"^https?://(?:dx\.)?doi\.org/","",value.strip().casefold())
+    for source in cp["sources"]:
+        reconstructed={k:v for k,v in source.items() if k not in ("pilot_id","pilot_position","tipo_inventario","references")}
+        reconstructed["refs"]=[]
+        for e in source["references"]:
+            check(e["entry"]==e["n"],"ordinal de transformación")
+            reconstructed["refs"].append({k:v for k,v in e.items() if k!="entry"})
+            key=(source["w"],e["entry"])
+            check(key not in expected_doi and key not in expected_no,"ordinal acotado único")
+            if e["doi"]:
+                expected_doi[key]=(e["doi"],normdoi(e["doi"]),e["title"])
+            else:
+                check(not e.get("w_printed"),"sin identificador no inferido")
+                expected_no[key]=(e["title"],e["authors"],e["year"])
+        previous_sources.append(reconstructed)
+    previous["sources"]=previous_sources
+    previous_bytes=(json.dumps(previous,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+    check(hashlib.sha256(previous_bytes).hexdigest()==binding["sha256_captura_previa"],"huella captura previa reconstruida")
+    check(len(expected_doi)==len(cc["results"])==11 and len(expected_no)==len(cc["noDOI"])==29,"partición exacta cruce inventario")
+    actual_doi={(e["source"],e["ref"]):(e["doi"],e["key"],e["title"]) for e in cc["results"]}
+    actual_no={(e["source"],e["ref"]):(e["title"],e["authors"],e["year"]) for e in cc["noDOI"]}
+    check(actual_doi==expected_doi and len(actual_doi)==len(cc["results"]),"DOI y localizador exactos del cruce")
+    check(actual_no==expected_no and len(actual_no)==len(cc["noDOI"]),"referencias sin DOI/W y localizador exactos")
+
     cr=obj(doc/"anclas-cruces.json")
     for x in cr:check(blob(repo/x["path"])==x["blob"],"ancla cruce exacta "+x["path"])
     check(len(full)==10 and a["inventarios_entradas"]==478 and len(partial)==2 and a["referencias_acotadas"]==40 and a["salientes"]=={"B":50,"A":54,"Ø":14,"−":2,"AMB":2},"cierre de consolidación exacta")
@@ -161,7 +190,7 @@ def verify(repo,doc,old_pilot):
         check(gitblob(base_prefix)==h,"base seguimiento "+f)
         candidate=doc.parents[3]/f
         if candidate.exists():check(candidate.read_bytes().startswith(base_prefix),"prefijo seguimiento "+f)
-    return {"PASS":True,"I":122,"W_terminal":121,"edicion_inequivoca":119,"fuentes":217,"snapshot109":109,"delta_I":13,"anclas_salientes":len(listed),"anclas_entrantes":len(ANCHORS),"anclas_cruce":len(cr),"clases":a["salientes"],"inventarios_impresos":len(full),"entradas_inventario":a["inventarios_entradas"],"cotejos_acotados":len(partial),"referencias_acotadas":a["referencias_acotadas"],"adjudicacion_exhaustiva":0}
+    return {"PASS":True,"I":122,"W_terminal":121,"edicion_inequivoca":119,"fuentes":217,"snapshot109":109,"delta_I":13,"anclas_salientes":len(listed),"anclas_entrantes":len(ANCHORS),"anclas_cruce":len(cr),"clases":a["salientes"],"inventarios_impresos":len(full),"entradas_inventario":a["inventarios_entradas"],"cotejos_acotados":len(partial),"referencias_acotadas":a["referencias_acotadas"],"adjudicacion_exhaustiva":0,"vinculo_cruce_11_DOI":True,"sha256_inventario_2_acotado":binding["sha256"],"sha256_captura_previa_reconstruida":binding["sha256_captura_previa"]}
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("--repo",type=Path,required=True)

@@ -48,3 +48,8 @@ python "$D/verificar.py" --repo . --expediente "$D"
 ```
 
 Para una copia sin historia, añadir `--piloto-corte109` con la copia exacta del piloto histórico (blob f6e05139b3dc915a8b44165dd20a357813f99e81). El verificador fija los instrumentos, las 122 identidades exactas, los manifiestos entrantes, los blobs físicos de la evidencia previa y de los cruces, las clases y los conteos de inventarios, incluidos los ordinales reservados; no consulta red. Las pruebas de extracción y cruce parciales se conservan en sus matrices. La verificación de anclas y registros no reproduce la lectura conceptual ni adjudica referencias.
+
+
+### Vínculo verificable del cruce de 11 DOI
+
+El insumo publicado [inventario-2-acotado.json](inventario-2-acotado.json) tiene SHA-256 `6c654592ab4fcea230dc203238e380c8089461d2acb8e7badc382fc0eb4e27fc`. El cruce se hizo sobre la captura anterior de SHA-256 `559985413b7c5d1d347c7da65e762c23e379cc85af4cf68be35168d73c8b29b2`, preservada mediante transformación reversible: se renombró `refs` a `references`, se añadió `entry=n` a cada fila y se incorporaron tres campos de vinculación al piloto. No se modificaron metadatos bibliográficos. El verificador comprueba ambos hashes, reconstruye de forma determinista los bytes de la captura previa (JSON UTF-8, indentación 2, sin escape ASCII, LF final) y confronta cada uno de los 11 DOI y las 29 referencias sin identificadores por fuente, ordinal y campos impresos. La salida conserva los mismos conteos científicos; cinco pruebas negativas adicionales comprueban las huellas y la correspondencia uno a uno, aun si se recalcula la huella del archivo alterado.
