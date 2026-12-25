@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-25
+Fecha de actualización: 2026-12-26
 
 ## Estado general
 
