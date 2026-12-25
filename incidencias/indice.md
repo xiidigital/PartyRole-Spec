@@ -386,3 +386,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Frontera4e y ADMIN213 · 25-12-2026
 
 [Adenda](../registro-investigacion/replicacion/fase-1-roles/frontera4e-admin213-20261225/README.md): cuatro W externas exactas,1 E1/3 P; dos gestiones históricas terminales antiguas conciliadas sin cambio científico. Histórico597/2.346,1.749 pendientes,ADMIN213,637 definitivas globales/148 I/473 E1,650 piloto/241 fuentes. Frontera62 20 E1/42 P,147/148 recibos W. No saturación.
+
+### E-05 · Conciliación de antecedentes estructurados, ADMIN302 · 25-12-2026
+
+[Adenda](../registro-investigacion/replicacion/fase-1-roles/admin302-antecedentes-estructurados-20261225/README.md): 88 gestiones terminales previas y una nueva WU403 reconciliadas, sin nuevas decisiones científicas ni reintentos. Histórico597/2.346,1.749 pendientes; ADMIN302 y MATRIZ886. Global637 definitivas/148 I/473 E1,650 piloto/241 fuentes, frontera62 y147/148 recibos W intactos. No saturación.
