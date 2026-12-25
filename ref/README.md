@@ -28,3 +28,11 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 - [SRC-0191_hulstijn-2026-derivado.pdf](pub/pdf/SRC-0191_hulstijn-2026-derivado.pdf) · CC BY 4.0 International, [atribución, versión y transformación](pub/pdf/SRC-0191_hulstijn-2026-derivado.md); ordinal 374 de #200, ya I. SRC-0191 es identificador propuesto de custodia de la rama, no una nueva alta del catálogo.
 
 [Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/rescate-r2-105-374-20261224/README.md). Las dos copias se derivan de originales ya versionados en ramas públicas; no se incorporan los originales íntegros ni se recuperó otra versión. Se conservan texto académico, atribución y licencia, con omisiones declaradas; no se afirma equivalencia binaria ni autorización de otros documentos.
+
+
+## 25 diciembre 2026 · E-05 #131 · Custodia de candidatos históricos
+
+Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados bajo `ref/pub/pdf/` con atribución, versión y huellas verificables. Ambos P hasta segunda lectura, piloto y catálogo de fuentes intactos. [Expediente](../registro-investigacion/replicacion/fase-1-roles/custodia-w4400932824-w7235365858-20261225/README.md).
+
+- [W4400932824](pub/pdf/W4400932824_bouche-pillon-et-al-2024_CEUR.pdf) · CEUR 2024, CC BY 4.0.
+- [W7235365858](pub/pdf/W7235365858_ben-chaaben-et-al-2026_arxiv2611.18952v1.pdf) · arXiv v1, CC BY 4.0.

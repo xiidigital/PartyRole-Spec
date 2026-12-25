@@ -1294,3 +1294,8 @@ Cinco gestiones documentales terminales adicionales (ADMIN309), una copia prepri
 ## 25 diciembre 2026 · E-05 #131 · Recepción limitada y trece gestiones adicionales
 
 ADMIN322 propuesto: trece rutas exactas NO_ASIGNABLE agotadas sin HTTP editorial acreditado, se conserva P. Crossref: 2 de 32 DOI, HTTP200 sin abstract y HTTP429 sin cuerpo, 30 no consultados. Histórico 597/2346 definitivas, 1749 pendientes científicas; piloto y fuentes intactos. [Expediente](replicacion/fase-1-roles/saldo322-recepcion-limitada-20261225/README.md).
+
+
+## 25 diciembre 2026 · E-05 #131 · Custodia de candidatos históricos
+
+Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados bajo `ref/pub/pdf/` con atribución, versión y huellas verificables. Ambos P hasta segunda lectura, piloto y catálogo de fuentes intactos. [Expediente](replicacion/fase-1-roles/custodia-w4400932824-w7235365858-20261225/README.md).

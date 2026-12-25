@@ -403,3 +403,8 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Recepción limitada y ADMIN322 · 25-12-2026
 
 [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [Expediente](../registro-investigacion/replicacion/fase-1-roles/saldo322-recepcion-limitada-20261225/README.md) · [8061867828](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8061867828), [8062029133](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8062029133) y [8062262189](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8062262189). Trece gestiones P, ADMIN322 propuesto; 597/2.346 históricas definitivas, 1.749 pendientes científicas, piloto/fuentes intactos. Dos Crossref solicitados: HTTP200 exacto sin abstract, HTTP429 sin cuerpo; 30 no consultados. Detener ese lote, no reintentar ni cerrar por límite del proveedor; continuar sólo frentes independientes con evidencia legítima. No saturación.
+
+
+## 25 diciembre 2026 · E-05 #131 · Custodia de candidatos históricos
+
+Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados bajo `ref/pub/pdf/` con atribución, versión y huellas verificables. Ambos P hasta segunda lectura, piloto y catálogo de fuentes intactos. [Expediente](../registro-investigacion/replicacion/fase-1-roles/custodia-w4400932824-w7235365858-20261225/README.md).
