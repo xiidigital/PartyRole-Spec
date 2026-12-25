@@ -1264,3 +1264,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](repl
 ### E-05 · Dos I históricas Zenodo y ADMIN210 · 25-12-2026
 
 [Adenda](replicacion/fase-1-roles/zenodo-dos-I-admin210-20261225/README.md): SRC-S-1015 y SRC-S-1037 I parciales desde versiones exactas ya custodiadas (IsVersionOf declarado); se reutilizan SRC-0176/0177. Cuatro gestiones históricas terminales P, ADMIN210. Proyección 597/2.346, 1.749 pendientes,636 definitivas globales/148 I/472 E1,649 piloto/241 fuentes. Frontera62 intacta;145/148 recibos W, dos nuevas I y ECGI pendientes. No saturación.
+
+### E-05 · Dos recibos propios de DOI concepto y ADMIN211 · 25-12-2026
+
+[Adenda](replicacion/fase-1-roles/recibos-concepto-0176-0177-admin211-20261225/README.md): dos W exactas,0 entrantes filtradas cada una,15 salientes de índice totales, un cruce histórico P. Cobertura por W 147/148, ECGI sin W exacta. SRC-S-0704 gestión GET403 previa conciliada, ADMIN211. Histórico597/2.346,1.749 pendientes,636 definitivas globales/148 I/472 E1,649 piloto/241 fuentes intactos. Frontera62 intacta. No saturación.
