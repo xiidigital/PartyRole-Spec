@@ -495,3 +495,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### E-05 · DataCite exacto y conciliación D41 · 25-12-2026
 
 [Adenda](registro-investigacion/replicacion/fase-1-roles/datacite-cam-y-d41-20261225/README.md): un resumen DataCite exacto y una gestión de acceso terminal P; ADMIN proyectado203, NO_ASIGNABLE324, saldo científico intacto 594/2.346,1.752 pendientes. Cotejo 41 D históricas de insuficiencia (37 preservadas/4 restauradas), cero duplicados protocolarios formalizables, no se restan. Piloto/fuentes y144/145 recibos propios intactos. No saturación.
+
+### E-05 · Frontera12: ocho E1 externas y ADMIN205 · 25-12-2026
+
+[Adenda](registro-investigacion/replicacion/fase-1-roles/frontera12-ocho-e1-admin205-20261225/README.md): 12 W de frontera exactas, 8 E1 de resumen y 4 P con revisión independiente; cola61 queda ocho E1/53 P, fuera del histórico. Dos gestiones textuales históricas P adicionales, ADMIN205 proyectado, MATRIZ984. Saldo histórico intacto594/2.346,1.752 pendientes; global proyectado622 definitivas/145 I/461 E1,635 piloto/240 fuentes;144/145 recibos por W. No saturación.

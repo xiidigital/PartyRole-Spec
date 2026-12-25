@@ -254,3 +254,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### E-05 · Balance de pendientes y gestiones de acceso · 24-12-2026
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/balance-admin-179-y-recibos-300-20261225/README.md): 179 cierres administrativos con motivo y localizador (128 antecedentes y 51 designaciones adicionales), sin convertirse en exclusiones; partición disjunta proyectada 1.752 pendientes: 13 A,179 ADMIN,986 MATRIZ,348 NO_ASIGNABLE,57 ASIGNABLE_SIN_MATRIZ,169 OTRAS. Una I histórica con PDF CC BY y cotejo independiente SRC-0255; proyección 594/2.346 definitivas históricas,614 globales/145 I,240 fuentes. Cuatro recibos #300 terminales,26 pares entrantes/116 salientes de índice; 143/145 inclusiones proyectadas con serie por W, no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8057537152), [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8057535904).
+
+### E-05 · Frontera12: ocho E1 externas y ADMIN205 · 25-12-2026
+
+[Adenda](registro-investigacion/replicacion/fase-1-roles/frontera12-ocho-e1-admin205-20261225/README.md): 12 W de frontera exactas, 8 E1 de resumen y 4 P con revisión independiente; cola61 queda ocho E1/53 P, fuera del histórico. Dos gestiones textuales históricas P adicionales, ADMIN205 proyectado, MATRIZ984. Saldo histórico intacto594/2.346,1.752 pendientes; global proyectado622 definitivas/145 I/461 E1,635 piloto/240 fuentes;144/145 recibos por W. No saturación.
