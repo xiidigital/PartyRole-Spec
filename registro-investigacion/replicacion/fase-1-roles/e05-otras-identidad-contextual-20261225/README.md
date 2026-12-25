@@ -25,7 +25,7 @@ Las lecturas adicionales de Müller y Naimo fueron realizadas por el responsable
 
 ## Conciliación candidata
 
-La base conserva 671 filas de piloto y 260 fuentes. El candidato añade tres filas y tres fuentes: 674/263; las nuevas filas mantienen P en etapa 1 y elevan I de 166 a 169. En la cohorte histórica fija de 2.346, la proyección es 621 decisiones definitivas y 1.725 pendientes. Las tres identidades reducen OTRAS en dos y MATRIZ en una, según sus categorías exactas de origen. La cobertura de recibos no se amplía ni se declara cero: el bloque no consultó recibos propios. No se declara saturación ni cierre.
+La base conserva 671 filas de piloto y 260 fuentes. El candidato añade tres filas y tres fuentes: 674/263; las nuevas filas mantienen P en etapa 1 y elevan I de 166 a 169. En la cohorte histórica fija de 2.346, la proyección es 621 decisiones definitivas y 1.725 pendientes. Las tres identidades reducen OTRAS en dos y MATRIZ en una, según sus categorías exactas de origen. Recibos propios: corte base 160/166; el denominador candidato sube a 169, con 160 terminales y nueve sin resolver (incluido Müller, sin W exacto). No hubo nuevas consultas de recibos y no se infiere cero. No se declara saturación ni cierre.
 
 ## Pruebas
 
@@ -42,4 +42,4 @@ El verificador comprueba prefijos exactos, identidades/DOI, etapa, localizadores
 
 ## Referencias de seguimiento
 
-Avance candidato: [PR #330](https://github.com/xiidigital/PartyRole-Spec/pull/330). E-05 y seguimiento general: [issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Evidencia previa de Müller: [#131/8073266469](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073266469); Naimo: [#131/8073815335](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073815335); lectura previa de Castro y van Capelleveen: [#131/8075064392](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8075064392).
+Avance candidato: [PR #330](https://github.com/xiidigital/PartyRole-Spec/pull/330). E-05 y seguimiento general: [issue #131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Evidencia previa de Müller: [#131/8073266469](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073266469); Naimo: [#131/8073815335](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8073815335); lectura previa de Brodaric et al. y van Capelleveen et al.: [#131/8075064392](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8075064392).

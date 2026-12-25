@@ -138,6 +138,15 @@ def validate(pilot_data: bytes, source_data: bytes, pending_data: bytes, saldo_d
         errors.append("manifest: categorías candidatas incorrectas")
     if manifest.get("candidate_global_balance", {}).get("after_definitive") != 621 or manifest.get("candidate_global_balance", {}).get("pending_after") != 1725:
         errors.append("manifest: balance global candidato incorrecto")
+    if manifest.get("receipt_scope") != {
+        "base_terminal": 160,
+        "base_inclusion_denominator": 166,
+        "candidate_inclusion_denominator": 169,
+        "candidate_terminal": 160,
+        "candidate_unresolved": 9,
+        "note": "No hubo nuevas consultas. Müller carece de W exacto; la identidad sigue en el denominador candidato sin inferir cero."
+    }:
+        errors.append("manifest: denominador/cobertura candidata de recibos incorrectos")
     if sorted(manifest.get("identities", [])) != sorted(EXPECTED_PILOT):
         errors.append("manifest: identidades nuevas incorrectas")
 
@@ -194,8 +203,9 @@ def self_test(repo: Path) -> list[str]:
         q = [dict(r) for r in s_rows[base_s_count:]]
         fn(q)
         return base_sources + encode_tail(q, s_fields)
-    def reject(label: str, p: bytes = good_pilot, s: bytes = good_sources, pend: bytes = pending) -> str | None:
-        errs = validate(p,s,pend,saldo,base_pilot,base_sources,pdata)
+    def reject(label: str, p: bytes = good_pilot, s: bytes = good_sources, pend: bytes = pending,
+               package: dict[str, bytes] = pdata) -> str | None:
+        errs = validate(p,s,pend,saldo,base_pilot,base_sources,package)
         if not errs:
             return f"negativo no detectado: {label}"
         return None
@@ -222,6 +232,12 @@ def self_test(repo: Path) -> list[str]:
     if err: errors.append(err)
     err=reject("prefijo truncado",p=good_pilot[1:])
     if err: errors.append(err)
+    wrong_receipt= dict(pdata)
+    manifest=json.loads(pdata["manifest.json"].decode("utf-8"))
+    manifest["receipt_scope"]["candidate_inclusion_denominator"]=166
+    wrong_receipt["manifest.json"]=(json.dumps(manifest,ensure_ascii=False,indent=2)+"\n").encode("utf-8")
+    err=reject("denominador candidato de recibos sustituido",package=wrong_receipt)
+    if err: errors.append(err)
     return errors
 
 
@@ -238,7 +254,7 @@ def main() -> int:
         negatives=self_test(args.repo.resolve())
         if negatives:
             print("FALLO en controles negativos"); print("\n".join(f"- {e}" for e in negatives)); return 1
-        print("OK: 9 controles negativos")
+        print("OK: 10 controles negativos")
     return 0
 
 if __name__ == "__main__":
