@@ -310,3 +310,8 @@ Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados b
 ## 25 diciembre 2026 · E-05 #131 · Rescate de original CC BY W4411095839
 
 La copia editorial exacta W4411095839, E1 de etapa 2 ya integrada en #288, queda versionada íntegra en `ref/pub/pdf/` sin nueva descarga y con atribución, licencia y huellas. Inventario acotado de 41 copias: 31 coinciden con ref/pub, una ya está en otro expediente, una se incorpora y ocho no se publican por custodia privada, derechos limitados o licencia de derivados. Piloto/fuentes intactos. [Expediente](registro-investigacion/replicacion/fase-1-roles/custodia-w4411095839-20261225/README.md).
+
+
+## 25 diciembre 2026 · PR-03 #3 · Delta OCS/Miyata
+
+[Contraste](08-vacios-investigacion/f0001-delta-ocs-miyata-20261225.md): cinco precisiones de reinscripción, rectificación, vacancia, homonimia y participación, sin equivalencia entre marcos ni nuevo axioma. [Evidencia #3](https://github.com/xiidigital/PartyRole-Spec/issues/3#issuecomment-8062348876); cotejo de declaraciones OWL v1-002 y ficha de preprint. F-0001 provisional, #3 abierta, próximos pasos: resolver límites fundacionales de identidad y custodia; piloto/fuentes intactos.
