@@ -265,3 +265,13 @@ Responsable: César Benjamín. Base integrada #293 `4e5ad17b32e18704b79ed9bc780e
 - [SRC-0233 NCI](SRC-0233.md)
 - [SRC-0234 Román](SRC-0234.md)
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/adenda-historicas-oanc-epstein-20261224/README.md).
+
+
+### E-05 · Frontera 55 citantes, 16 decisiones externas · 24-12-2026
+
+Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../registro-investigacion/replicacion/fase-1-roles/adenda-frontera-55-20261224/README.md): 55 W exactas, 15 E1 y 1 I parcial con revisión independiente, 39 P. No altero 564/2.346 decisiones históricas ni las 1.782 pendientes; 584 definitivas globales/127 I y 222 fuentes proyectadas, 20 decisiones externas acumuladas. Se preserva corte de recibos anteriores, nueva I requiere su propio recibo y nueva ronda, no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8056031796) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056030560).
+
+
+### E-05 · Reasignación histórica 130 · 24-12-2026
+
+[Cuatro tramos independientes](../registro-investigacion/replicacion/fase-1-roles/adenda-reasignacion-130-20261224/README.md) completados: 122 exámenes sustantivos, cinco reservas y tres retiradas; 13 propuestas E1, diez ratificadas tras cotejo de antecedentes, 120 P conservadas. Histórico 574/2.346 y 1.772 pendientes tras integrar la propuesta. Adenda de frontera simultánea 16 decisiones externas, no resta saldo histórico; totales combinados 594 globales, 127 I, 222 fuentes. El recibo de la nueva I externa sigue pendiente. [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056039535) · #131.

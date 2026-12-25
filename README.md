@@ -223,3 +223,13 @@ Responsable: César Benjamín. Base a036045cab1782ec3911da692e2622310029a046 (#2
 
 Responsable: César Benjamín. Base integrada #293 `4e5ad17b32e18704b79ed9bc780e0ec600858d70`. Doce identidades históricas disjuntas, P de primera etapa preservada en nuevas decisiones. Epstein SRC-S-1070/SRC-0231, Ferraris/Torrengo SRC-S-1032/SRC-0232, NCI SRC-S-0001/SRC-0233 y Román W4380486257/SRC-0234: cuatro I parciales ratificadas independientemente. BCIO SRC-S-0011 y SRC-S-0043: dos E1 etapa 2 por objetos estadísticos poblacionales positivos; ambas exclusiones revisadas concordantemente, código E2 sugerido por revisores y E1 ratificado por raíz por precedencia D→E1→E2. Sánchez Ávila/Ormeño/Dietrich: tres gestiones PDF concluidas (403/403/503) sin PDF; Aarhus ficha institucional 403, sin intento textual ni cierre de texto; Maestro/Ross lectura resuelta P comparadora. No exclusión científica por acceso, reintentos, altas de W, originales, derivados, huellas privadas ni nueva búsqueda. D41 cero nuevas D, separado. Proyección 581 filas de piloto, 221 fuentes, 568 definitivas globales, 126 I, 426 E1, 564 definitivas históricas y 1.782 P de 2.346; 13 A intactas. Cobertura 122 I congelada. Sin cierre de fase.
 [Expediente](registro-investigacion/replicacion/fase-1-roles/adenda-historicas-oanc-epstein-20261224/README.md).
+
+
+### E-05 · Frontera 55 citantes, 16 decisiones externas · 24-12-2026
+
+Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](registro-investigacion/replicacion/fase-1-roles/adenda-frontera-55-20261224/README.md): 55 W exactas, 15 E1 y 1 I parcial con revisión independiente, 39 P. No altero 564/2.346 decisiones históricas ni las 1.782 pendientes; 584 definitivas globales/127 I y 222 fuentes proyectadas, 20 decisiones externas acumuladas. Se preserva corte de recibos anteriores, nueva I requiere su propio recibo y nueva ronda, no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8056031796) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056030560).
+
+
+### E-05 · Reasignación histórica 130 · 24-12-2026
+
+[Cuatro tramos independientes](registro-investigacion/replicacion/fase-1-roles/adenda-reasignacion-130-20261224/README.md) completados: 122 exámenes sustantivos, cinco reservas y tres retiradas; 13 propuestas E1, diez ratificadas tras cotejo de antecedentes, 120 P conservadas. Histórico 574/2.346 y 1.772 pendientes tras integrar la propuesta. Adenda de frontera simultánea 16 decisiones externas, no resta saldo histórico; totales combinados 594 globales, 127 I, 222 fuentes. El recibo de la nueva I externa sigue pendiente. [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8056039535) · #131.
