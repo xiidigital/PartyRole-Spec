@@ -353,3 +353,10 @@ Responsable: César Benjamín. Ronda dirigida E-05 #131/#76 (corte 2026-12-12, a
 Responsable: César Benjamín. Cotejo de 25 prioridades exactas de la ronda archivada: 24 respuestas HTTP 200 concordantes, 17 índices presentes, 7 nulos y 1 intento sin respuesta verificable W7119525918, sin reintento. 25 P preliminares no adjudicadas, ninguna I/E1/E2; 474 prioridades diferidas del conjunto provisional de 499 sin coincidencia exacta, no ampliación del universo. Seis gestiones de texto exacto cerradas administrativamente según #131, comentario 8048815516, sin exclusión científica y sin texto íntegro recuperado; total de 112 cierres administrativos separados. Selección, piloto y fuentes intactos, 118 I, 555 decisiones definitivas de 2346 y 1791 pendientes. Fase 1 abierta.
 
 [Expediente y verificación](registro-investigacion/replicacion/fase-1-roles/cotejo-prioridades25-20261224/README.md). Próxima acción: cotejos legítimos autorizados de evidencia exacta, sin reintentos de rutas fallidas.
+
+
+## 24 de diciembre de 2026 · E-05 #131/#76, cotejo 32 y alta R7
+
+Responsable: César Benjamín. Cotejo de 32 prioridades R7: 32 respuestas HTTP 200, 29 índices presentes y 3 nulos; las 32 P históricas quedan registradas sin reescribir su cotejo. Una nueva I parcial comparativa W4415532933/SRC-0227, ajena al universo original de 2346 (sin coincidencia W/DOI/título en 1969+377 históricas ni piloto/fuentes anteriores). 31 P restantes, propuesta E1 W7210725957 no ratificada. Tres gestiones administrativas cerradas por ruta no verificable, total 115, sin exclusión científica. 555 decisiones históricas/118 I/1791 pendientes de 2346 permanecen; 556 definitivas y 119 I en total al incluir la nueva R7 fuera del denominador histórico, 569 filas/214 fuentes. Fase 1 abierta. No ampliar retrospectivamente denominador ni contabilizar 1327 diferidas como adjudicadas.
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/cotejo-delta32-20261224/README.md). Siguiente acción: revisión e integración serial, continuar P mediante evidencia autorizada sin reintentar rutas fallidas.
