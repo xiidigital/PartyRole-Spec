@@ -382,3 +382,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Dos recibos propios de DOI concepto y ADMIN211 · 25-12-2026
 
 [Adenda](../registro-investigacion/replicacion/fase-1-roles/recibos-concepto-0176-0177-admin211-20261225/README.md): dos W exactas,0 entrantes filtradas cada una,15 salientes de índice totales, un cruce histórico P. Cobertura por W 147/148, ECGI sin W exacta. SRC-S-0704 gestión GET403 previa conciliada, ADMIN211. Histórico597/2.346,1.749 pendientes,636 definitivas globales/148 I/472 E1,649 piloto/241 fuentes intactos. Frontera62 intacta. No saturación.
+
+### E-05 · Frontera4e y ADMIN213 · 25-12-2026
+
+[Adenda](../registro-investigacion/replicacion/fase-1-roles/frontera4e-admin213-20261225/README.md): cuatro W externas exactas,1 E1/3 P; dos gestiones históricas terminales antiguas conciliadas sin cambio científico. Histórico597/2.346,1.749 pendientes,ADMIN213,637 definitivas globales/148 I/473 E1,650 piloto/241 fuentes. Frontera62 20 E1/42 P,147/148 recibos W. No saturación.
