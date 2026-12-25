@@ -462,3 +462,8 @@ Desde `main` `fa054ca68d03c2df479cb238df96377775482e9a`, se revisaron textos com
 ### E-05 · bloque de identidad y rol contextual · 25-12-2026 · [PR #330](https://github.com/xiidigital/PartyRole-Spec/pull/330)
 
 El candidato [e05-otras-identidad-contextual-20261225](../registro-investigacion/replicacion/fase-1-roles/e05-otras-identidad-contextual-20261225/README.md), vinculado al issue existente [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), propone tres I parciales de etapa 2 con etapa 1 P: Müller, Naimo y van Capelleveen. Mantiene P para SRC-S-0246/W4406978847 y W2912402120. Se consultó texto exacto solo en URLs ya identificadas o evidencia local existente; no se descargaron binarios ni hubo nuevas consultas temáticas. La proyección es 674 filas de piloto, 263 fuentes y 621/2.346 decisiones definitivas, condicionadas a revisión e integración. Sin saturación o cierre.
+
+
+### E-05 · comparadores de identidad y rol contextual · 25-12-2026
+
+Desde `main` `fa0da1a35fbdca0e257a3721204ff9ef36d0ee55`, se proponen dos I parciales de etapa 2: W3205241569 y W7115949444; ambas etapas 1 permanecen P. Se conserva P para SRC-137 y SRC-S-0198. W7242598674 tiene equivalencia binaria comprobada con el artefacto SRC-0007, pero no se registra D porque el protocolo exige una fila destino en el mismo piloto y SRC-0007 solo está en el catálogo. El candidato proyecta 676 filas, 171 I y 623/2.346 decisiones definitivas; no agrega recibos ni declara cierre. [Expediente y controles](../registro-investigacion/replicacion/fase-1-roles/cotejo-identidad-contexto-20261225/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · coordinación [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Revisión exacta pendiente.
