@@ -1,0 +1,138 @@
+{
+  "mode": "JSON notes readback + pure JS byte/hash validation; filesystem offline, no CLI",
+  "selftest": {
+    "sha1": true,
+    "sha256": true,
+    "git_empty": true
+  },
+  "readback": true,
+  "uniquePaths": true,
+  "fileCount": 15,
+  "verify": true,
+  "repeat": true,
+  "negativeTests": [
+    {
+      "name": "missing",
+      "rejected": true,
+      "reason": "missing"
+    },
+    {
+      "name": "tamper",
+      "rejected": true,
+      "reason": "hash"
+    },
+    {
+      "name": "duplicate_path",
+      "rejected": true,
+      "reason": "cardinalidad"
+    },
+    {
+      "name": "wrong_source_blob",
+      "rejected": true,
+      "reason": "source"
+    },
+    {
+      "name": "wrong_note_reference",
+      "rejected": true,
+      "reason": "reference"
+    },
+    {
+      "name": "class_switch",
+      "rejected": true,
+      "reason": "cardinalidad"
+    }
+  ],
+  "sourceBlobCount": 11,
+  "inventory": [
+    {
+      "path": "pr-175/SHA256SUMS.historico",
+      "bytes": 955,
+      "sha256": "58fe60185c7177336d3cdc3a7c490debcbf3b17ddc5c3d92afd1aa7b14681f71",
+      "git_blob": "423849acb3dc59e3ab010975760e39813690ada3"
+    },
+    {
+      "path": "pr-175/manifiesto.historico.json",
+      "bytes": 695,
+      "sha256": "139883f3a4f8570e3aa77ce998990fd7c0aad5b34f796a8e1921718c16485956",
+      "git_blob": "72d730ea16d5bcc313e17346c952877219913210"
+    },
+    {
+      "path": "pr-152/S-0274/README.md",
+      "bytes": 15141,
+      "sha256": "60f1ac46709014d419f706b4b467869e29f5b15396027dea44bc7aa7e66888ba",
+      "git_blob": "364c22df800c724cbd7140b977962363a22af243"
+    },
+    {
+      "path": "pr-148/S-0273/README.md",
+      "bytes": 4775,
+      "sha256": "198c5b7c6ef901a1d887df1dc29e04a51492ba7dffb0b3feafb80c2068570e0b",
+      "git_blob": "5ac6a94192a947f4bbc06cb3acc266d19c47db71"
+    },
+    {
+      "path": "pr-148/S-0273/cotejo.json",
+      "bytes": 4094,
+      "sha256": "bf0f4e8c189d8f194cf1dd7b378167ea667efcc70b7d6da56d6733f21e072b98",
+      "git_blob": "6bd9a67ef34c6f22892cbf4bd5c0561b657e4eb9"
+    },
+    {
+      "path": "pr-148/S-0273/verificar_fuente.py",
+      "bytes": 2096,
+      "sha256": "42566c6c03c6ec67586d007a402211bb224c0c13608bfbf04a5f470f74e2a542",
+      "git_blob": "f692574f82bda3e74423c45be137a96a18142af6"
+    },
+    {
+      "path": "pr-175/nota-analitica-sin-identificadores.md",
+      "bytes": 1282,
+      "sha256": "f48151364f8db33efe53bec97651334c2f651bb75f37123500b323e795ad3ed3",
+      "git_blob": "9ffff0403eaff7f740723d3fc10692e894737d4e"
+    },
+    {
+      "path": "pr-175/resumen-y-limites.md",
+      "bytes": 1511,
+      "sha256": "9397eb9fbab07af4e537578ad5738752ebca2e3525226e0974d510ce192bec20",
+      "git_blob": "f2acf569f4b16e94b17dae8d4ff7abd3b69afadc"
+    },
+    {
+      "path": "pr-175/referencia-evidencia-minima.md",
+      "bytes": 1201,
+      "sha256": "1249822266fd84ee4c80f1b34a2635dc4c852e706b3b41517107505b99799697",
+      "git_blob": "edceb95cd6285b4217353950dd7b0645ce09eacd"
+    },
+    {
+      "path": "pr-175/referencia-repeticion-historica.md",
+      "bytes": 1109,
+      "sha256": "dfa0bce361d74fa2e4730b3ca3b94b33256902272207617cca273ec1f9e681fe",
+      "git_blob": "e049c8d53dc94ad9870f07dcd6c30dfbf39932f1"
+    },
+    {
+      "path": "pr-175/referencia-resultado-historico.md",
+      "bytes": 1271,
+      "sha256": "1166d23128b274758d3e07cfda55a47ca87667c96184470787e6c3cf25459c08",
+      "git_blob": "eb6ec5661f22c504eb65643fc449ff3958692513"
+    },
+    {
+      "path": "pr-175/referencia-verificador-historico.md",
+      "bytes": 1172,
+      "sha256": "04134df9ea54b28ad74416176425cf533af2b2175c59100175d9ae1ce114fc6b",
+      "git_blob": "a2e0eba85590338c9e7bd1bef7c52e25fe87092a"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 14457,
+      "sha256": "4db9ab578a31ecb28ba96417ead349c1b7c0e9c077143a55ad3e7c5db58bc3af",
+      "git_blob": "f0277081d462128c9d353596e526727dc60a53a6"
+    },
+    {
+      "path": "README.md",
+      "bytes": 8221,
+      "sha256": "fda3efd40d606d3e16eaf7091885738d5438ed0075baf9c6bde58606518f594e",
+      "git_blob": "07f2fe3a84fdb67aa2146692db40707119f86777"
+    },
+    {
+      "path": "verificar_offline.py",
+      "bytes": 2018,
+      "sha256": "4f6272d3a1c3e4181d09acd3fd4ca51533c19564d5fd9ed038b51c69e616884e",
+      "git_blob": "68d5d7074219f4c05a289f92fb354b69e617c0f8"
+    }
+  ]
+}
