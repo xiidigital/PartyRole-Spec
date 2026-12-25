@@ -290,3 +290,8 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](regi
 ### E-05 · Frontera7f y ADMIN304 · 25-12-2026
 
 [Adenda](registro-investigacion/replicacion/fase-1-roles/frontera7f-admin304-20261225/README.md): 7 externas exactas P, cinco sin resumen y dos sin segunda lectura independiente; dos gestiones históricas conciliadas. Histórico597/2.346,1.749 pendientes y ADMIN304; global637/148 I/473 E1,650 piloto/241 fuentes intactos. Frontera62 20 E1/42 P,147/148 recibos W. No saturación.
+
+
+## 25 diciembre 2026 · E-05 #131 · Cotejo editorial histórico
+
+Cinco gestiones documentales terminales adicionales (ADMIN309), una copia preprint exacta CC BY cotejada P pendiente de segunda lectura y una discordancia de resumen P. Histórico 597/2346 definitivas y 1749 pendientes científicas; no se alteran piloto ni fuentes, 147/148 recibos W, frontera62 intacta. [Expediente](registro-investigacion/replicacion/fase-1-roles/saldo309-cotejo-editorial-20261225/README.md).
