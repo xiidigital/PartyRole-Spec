@@ -1,0 +1,89 @@
+{
+  "base_main": "33ea1a9534f08bba2f3ba694bbb3b1e5b408f34c",
+  "scope": "Dos recibos propios exactos de I integradas por #321; solo las semillas indicadas; OpenAlex público/no autenticado; fecha límite de publicación 2026-12-12; no se consultaron otras identidades.",
+  "targets": [
+    {
+      "openalex_id": "W111219300",
+      "doi": "10.1007/978-3-642-40972-1_30",
+      "source_id": "SRC-0261"
+    },
+    {
+      "openalex_id": "W1594773397",
+      "doi": "10.1007/978-3-319-11245-9_14",
+      "source_id": "SRC-0262"
+    }
+  ],
+  "queries": [
+    {
+      "id": "W111219300",
+      "page": 1,
+      "filter": "cites:W111219300,to_publication_date:2026-12-12",
+      "per_page": 100,
+      "select": "id,doi,title,publication_year,authorships",
+      "cursor": "*",
+      "request_url_without_credentials": "https://api.openalex.org/works?filter=cites%3AW111219300%2Cto_publication_date%3A2026-12-12&per_page=100&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships",
+      "auth": "none (public unauthenticated)",
+      "http_status": 200,
+      "started_cdmx": "2026-12-25T06:21:29-06:00",
+      "completed_cdmx": "2026-12-25T06:21:30-06:00",
+      "response_bytes": 5431,
+      "response_sha256": "0253a0e83a6c59ad3c446413aad7e187ee4c0ee32c9a687acc7ade6a20c73df4",
+      "declared_total": 3,
+      "returned_rows": 3,
+      "has_more": false,
+      "next_cursor": null,
+      "raw_file": "W111219300-p001.json"
+    },
+    {
+      "id": "W1594773397",
+      "page": 1,
+      "filter": "cites:W1594773397,to_publication_date:2026-12-12",
+      "per_page": 100,
+      "select": "id,doi,title,publication_year,authorships",
+      "cursor": "*",
+      "request_url_without_credentials": "https://api.openalex.org/works?filter=cites%3AW1594773397%2Cto_publication_date%3A2026-12-12&per_page=100&cursor=%2A&select=id%2Cdoi%2Ctitle%2Cpublication_year%2Cauthorships",
+      "auth": "none (public unauthenticated)",
+      "http_status": 200,
+      "started_cdmx": "2026-12-25T06:21:30-06:00",
+      "completed_cdmx": "2026-12-25T06:21:31-06:00",
+      "response_bytes": 35626,
+      "response_sha256": "c4591cfb263117cb264d62675369dbb68c8b3d04d2e6df154e339a82c584363d",
+      "declared_total": 13,
+      "returned_rows": 13,
+      "has_more": false,
+      "next_cursor": null,
+      "raw_file": "W1594773397-p001.json"
+    }
+  ],
+  "results": {
+    "receipt_terminal_count": 2,
+    "cited_target_ids": [
+      "W111219300",
+      "W1594773397"
+    ],
+    "citation_pairs": 16,
+    "unique_citing_ids": 16,
+    "shared_citing_ids_between_targets": [],
+    "counts_by_target": {
+      "W111219300": 3,
+      "W1594773397": 13
+    }
+  },
+  "coverage_after_321_before_this_package": {
+    "confirmed": 151,
+    "denominator": 154,
+    "pending": [
+      "ECGI",
+      "W111219300",
+      "W1594773397"
+    ]
+  },
+  "coverage_projected_after_this_package": {
+    "confirmed": 153,
+    "denominator": 154,
+    "pending": [
+      "ECGI"
+    ]
+  },
+  "decision_boundary": "El resultado terminal de un recibo es cobertura documental de índice. No adjudica elegibilidad de las obras citantes, no comprueba listas de referencias impresas y no demuestra saturación."
+}
