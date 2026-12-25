@@ -370,3 +370,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](../r
 ### E-05 · Recibo SRC-0256 y frontera8c · 25-12-2026
 
 [Adenda](../registro-investigacion/replicacion/fase-1-roles/recibo-0256-frontera8c-20261225/README.md): recibo terminal propio W7239627625, dos entrantes/20 salientes índice, una entrante nueva P. Ocho externas exactas, dos E1/seis P. Histórico 595/2.346, 1.751 pendientes, ADMIN206; proyección 630 definitivas globales/146 I/468 E1, 643 piloto/241 fuentes. Frontera62:15 E1/47 P;145/146 recibos W terminales, ECGI sin W exacta. No saturación.
+
+### E-05 · Frontera5d y tres gestiones textuales · 25-12-2026
+
+[Adenda](../registro-investigacion/replicacion/fase-1-roles/frontera5d-tres-gestiones-20261225/README.md): cinco externas exactas, cuatro E1/una P; tres gestiones textuales P terminales externas. Frontera62 19 E1/43 P. Histórico595/2.346,1.751 pendientes y ADMIN206; proyección634 definitivas globales/146 I/472 E1,647 piloto/241 fuentes,145/146 recibos W. No saturación.
