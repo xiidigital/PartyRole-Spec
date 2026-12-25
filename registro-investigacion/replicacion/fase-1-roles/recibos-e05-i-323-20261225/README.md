@@ -22,7 +22,7 @@ Se consultaron únicamente los comentarios [8067279117](https://github.com/xiidi
 - #8067868571: `SRC-S-0196`, `SRC-S-0316` y `SRC-S-0332` permanecen como propuestas I/E2 pendientes de contraste independiente; `SRC-S-0638`, `SRC-S-0921` y `SRC-S-0657` conservan P.
 - #8068496899: `SRC-S-0920` conserva E2 propuesta; `SRC-S-0933`, `SRC-S-0717`, `SRC-S-0719`, `SRC-S-0806` y `SRC-S-0943` conservan P.
 
-Los localizadores y límites ya asentados en esos comentarios siguen siendo el registro de la primera lectura; no los presentamos como una segunda lectura. Próximo paso documental mínimo: proporcionar o hacer accesibles en este entorno las ediciones exactas de esos quince trabajos. No se reintentaron rutas denegadas ni se amplió el corpus.
+Los localizadores y límites ya asentados en esos comentarios siguen siendo el registro de la primera lectura; no los presentamos como una segunda lectura. Para adjudicar las siete propuestas I/E2 basta con hacer accesibles sus ediciones exactas: `W137437123`, `W1498444112`, `W1711794216`, `SRC-S-0196`, `SRC-S-0316`, `SRC-S-0332` y `SRC-S-0920`. Las otras ocho permanecen P y no requieren nueva gestión para conservar ese estado. No se reintentaron rutas denegadas ni se amplió el corpus.
 
 ## Reproducción
 
