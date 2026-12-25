@@ -1236,3 +1236,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](repl
 ### E-05 · Recibo SRC-0255 y frontera consolidada 61 · 24-12-2026
 
 [Expediente](replicacion/fase-1-roles/recibo-0255-frontera61-20261225/README.md): recibo propio terminal SRC-0255, ocho citantes al corte sin coincidencia de anclas, 23 referencias salientes de índice separadas. 144 de 145 inclusiones con serie terminal por W; única ECGI sin W exacta, total nulo, no reintentar. Frontera disjunta 61 de los tres últimos cruces, diez gestiones externas sin texto/edición y 51 sin adjudicar, fuera del universo; sin decisiones nuevas. Saldo histórico intacto 594/2.346,1.752 pendientes,179 ADMIN. No saturación.
+
+### E-05 · Crossref24 y delta administrativo 23 · 25-12-2026
+
+[Expediente](replicacion/fase-1-roles/conciliacion-crossref24-admin202-20261225/README.md): 24 DOI históricos exactos consultados en dos lotes sin credenciales (24 HTTP200,2 resúmenes exactos preprint,22 sin resumen); 23 gestiones textuales cerradas con límite, una sin resultado verificable no cerrada. Todos P, sin nuevas decisiones. Registro acumulado proyectado 202 ADMIN, balance 13 A/202 ADMIN/986 MATRIZ/325 NO_ASIGNABLE/57 ASIGNABLE_SIN_MATRIZ/169 OTRAS. Saldo científico intacto 594/2.346,1.752 pendientes; piloto/fuentes y 144/145 recibos propios terminales intactos. No saturación.
