@@ -2,6 +2,8 @@
 
 Este lote parte de `main` `34d274100923a55c950d495798acbdd084a29103`, con #320 integrado. El cruce de identidad usa OpenAlex ID y DOI normalizado; no fusiona versiones ni infiere coincidencias por título. Las decisiones nuevas descritas aquí son propuestas del PR de este lote; todavía no modifican `main`.
 
+Publicadas para revisión en [PR #321](https://github.com/xiidigital/PartyRole-Spec/pull/321); su estado queda condicionado a la revisión del head exacto.
+
 ## Selección y decisión
 
 Las seis identidades constan como `MATRIZ / SIN_FILA_DEFINITIVA / P_PENDIENTE` en el corte congelado. El cruce con `cribado-1467.csv` encuentra una fila por ID, categorizada `NUEVA_SIN_COINCIDENCIA_EXACTA`, sin coincidencia en las 145 propuestas, R1–R5, piloto 326, 907, 364 ni E05_2241. En el piloto de `main` y el catálogo de fuentes no había filas para estos seis IDs.
