@@ -23,4 +23,4 @@ El protocolo (criterios de elegibilidad, selección/calidad, extracción, línea
 
 **Proyección:** 575→581 filas de piloto, 217→221 fuentes; 562→568 definitivas globales y 122→126 I, 424→426 E1, 13 E2, 3 D, 13 A intactas. Históricas 558→564 definitivas y 1.788→1.782 P de 2.346. No cambio de denominador. D41 no produjo D nuevas y no se suma. Corte de citas 122 I congelado; nuevas series por comprobar, no nueva consulta a índices.
 
-[Matriz de doce identidades](matriz-12.json). Revisión exacta obligatoria de esta PR antes de integrar. Sin cierre de fase.
+[Matriz de doce identidades](matriz-12.json). Los campos `raw_metadata` son rutas relativas a `registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/`; `ordinal0` es el índice de `results` basado en cero (BCIO .4: 79; .3: 74). Los campos `matriz` son relativos a `registro-investigacion/replicacion/fase-1-roles/` y `matriz_fila` cuenta el encabezado como fila lógica 1. El verificador comprueba las huellas Git, los 12 registros raw y las ocho filas antecedentes con identidad y DOI exactos. Revisión exacta obligatoria de esta PR antes de integrar. Sin cierre de fase.
