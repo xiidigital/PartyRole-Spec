@@ -1382,3 +1382,11 @@ Revisé también las notas existentes de SRC-S-0246/W4406978847 y el caso W29124
 ### Rectificación documental de recibos del candidato #330 · 25-12-2026
 
 El candidato añade tres I a un corte base con 166 I y 160 recibos propios terminales. Por tanto, el denominador candidato es 169 y el saldo es 160/169, con nueve sin resolver; Müller no tiene W exacto y no se infiere cero. No hubo nuevas consultas de recibos. Se corrigieron el balance en STATUS, el README y el manifest, y se añadió al verificador un control de denominador más un negativo de sustitución. La referencia de #131/8075064392 se precisó como Brodaric et al. y van Capelleveen et al. El head corregido queda sujeto a revisión exacta.
+
+### Merge #330 y recibos propios de dos W · 25-12-2026
+
+Verifiqué que #330 se integró en `main` con merge SHA `6be4bffb1749156d9ad641a1cd0a48e172cc0e7a`, árbol `a8656f1de048f32688ab0cc54af13656c9ea672b`, igual al árbol del head revisado `ed711f3dbecec91f58b38484de7a3e70ecff56c7`. Los prefijos de `piloto.csv` y `fuentes.csv` son idénticos a la base del PR; el piloto queda en 674 filas, 169 I, y el saldo de selección es 621/2.346, con 1.725 pendientes.
+
+Después del merge hice dos consultas dirigidas de recibo, solo para W1551910683 y W2927031970, con filtro `cites:WID,to_publication_date:2026-12-12`, `per-page=100`, cursor inicial `*` y una página terminal por ID. W1551910683 devolvió HTTP 200 y cero filas; W2927031970 devolvió HTTP 200 y 49 filas, cada una con el W objetivo literal en `referenced_works`; son 49 IDs citantes distintos. Los cuerpos JSON miden 655 y 376.346 bytes, con SHA-256 `c78e81d7906705d059d000b54e67afcdeab1866e514e9cfa7b19eccc469c5e53` y `dd29d9781c0d5a6f6078b9184b517cc4aa3949e312250c6f1455c550b44d5bba`. Horas CDMX: 14:31:39–14:31:40. No se guardaron encabezados ni el valor de autenticación. El cero es terminal solo para el filtro/corte consultado, no ausencia universal. No se leyó ni adjudicó obra citante, no se añadió fuente ni decisión. El denominador de recibos pasa de 160/169 a 162/169; siete siguen sin resolver, incluido Müller sin W exacto.
+
+El paquete `recibos-propios-w155-w292-20261225` guarda JSON, ledger, dos resúmenes de semilla, 49 aristas, manifest y verificador offline. El PR candidato #331 se prepara sobre el main posterior a #330; no cambia `piloto.csv` ni las decisiones.

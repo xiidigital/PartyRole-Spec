@@ -1,0 +1,82 @@
+{
+  "package": "recibos-propios-w155-w292-20261225",
+  "base_commit": "6be4bffb1749156d9ad641a1cd0a48e172cc0e7a",
+  "base_tree": "a8656f1de048f32688ab0cc54af13656c9ea672b",
+  "merged_pr": 330,
+  "historical_cohort_size": 2346,
+  "pilot_rows_after_merge": 674,
+  "bibliographic_sources_after_merge": 263,
+  "selection_decisions_added": 0,
+  "cutoff": "2026-12-12",
+  "request_count": 2,
+  "page_count": 2,
+  "terminal_requests": 2,
+  "directed_pairs": 49,
+  "receipt_coverage": {
+    "before": "160/169",
+    "after": "162/169",
+    "terminal_before": 160,
+    "terminal_after": 162,
+    "denominator": 169,
+    "pending_after": 7
+  },
+  "seeds": [
+    {
+      "openalex_id": "W1551910683",
+      "identidad_historica": "SRC-S-0808",
+      "source_id": "SRC-0277",
+      "doi_objetivo_registro": "",
+      "etapa1_piloto": "P",
+      "etapa2_piloto": "I",
+      "filter": "cites:W1551910683,to_publication_date:2026-12-12",
+      "http_status": 200,
+      "pages": 1,
+      "declared_results": 0,
+      "directed_pairs": 0,
+      "terminal": true,
+      "note": "Terminal zero bajo el filtro OpenAlex y corte indicados; no representa ausencia universal de citas."
+    },
+    {
+      "openalex_id": "W2927031970",
+      "identidad_historica": "W2927031970",
+      "source_id": "SRC-0278",
+      "doi_objetivo_registro": "10.1016/j.eswa.2019.04.001",
+      "etapa1_piloto": "P",
+      "etapa2_piloto": "I",
+      "filter": "cites:W2927031970,to_publication_date:2026-12-12",
+      "http_status": 200,
+      "pages": 1,
+      "declared_results": 49,
+      "directed_pairs": 49,
+      "terminal": true,
+      "note": "49 obras citantes distintas con ID citado exacto en referenced_works."
+    }
+  ],
+  "responses": [
+    {
+      "openalex_id": "W1551910683",
+      "page": 1,
+      "raw_file": "raw/W1551910683-p001.json",
+      "http_status": 200,
+      "response_bytes": 655,
+      "response_sha256": "c78e81d7906705d059d000b54e67afcdeab1866e514e9cfa7b19eccc469c5e53",
+      "declared_total": 0,
+      "returned_rows": 0,
+      "terminal": true
+    },
+    {
+      "openalex_id": "W2927031970",
+      "page": 1,
+      "raw_file": "raw/W2927031970-p001.json",
+      "http_status": 200,
+      "response_bytes": 376346,
+      "response_sha256": "dd29d9781c0d5a6f6078b9184b517cc4aa3949e312250c6f1455c550b44d5bba",
+      "declared_total": 49,
+      "returned_rows": 49,
+      "terminal": true
+    }
+  ],
+  "scope": "Two exact OpenAlex citation graph filters only; no cited-work text was read and no citing-work eligibility or selection decision is inferred.",
+  "unresolved_rule": "Only these two exact W IDs were queried. Müller has no exact W and was not queried; no missing W was treated as zero.",
+  "private_material_published": false
+}
