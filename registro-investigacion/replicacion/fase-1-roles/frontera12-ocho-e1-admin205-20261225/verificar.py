@@ -24,6 +24,11 @@ for x,y in zip(fr,meta["records"]):
     for k in ("w","doi","ordinal0","abstract_present","abstract_index_sha256"):assert x[k]==y[k]
     assert x["historical"] is False and x["w"] not in wi and doi(x["doi"]) not in di and x["exact_doi"]
     if x["status"]=="E1":assert x["abstract_present"] and x["analysis"]
+for x in fr:
+    if "custody" in x:
+        c=x["custody"]; b=(r/c["file"]).read_bytes();assert len(b)==c["bytes"] and sha(b)==c["sha256"] and blob(b)==c["blob"]
+        assert c["license"].startswith("CC BY 4.0") and x["status"]=="P"
+assert {x["w"] for x in fr if "custody" in x}=={"W4415823877"}
 if args.raw_privado:
     z=args.raw_privado
     if z.suffix.lower()==".zip":
