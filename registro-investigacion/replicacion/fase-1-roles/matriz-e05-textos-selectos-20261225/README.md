@@ -2,7 +2,7 @@
 
 ## Alcance y resultado
 
-Preparación local sobre `main` `a1e7ae4f94fc139b605d1b86a6ec943f500ceb05`. El expediente trata un subconjunto de ocho identidades ya capturadas de la cohorte histórica MATRIZ de 886; no vuelve a cribar el saldo ni amplía el corpus. Excluye del reclamo los siete IDs reservados en #315: W3121834766, W3148151105, W4416739505, W1867825113, SRC-S-0123, W7235365858 y SRC-137.
+Propuesta publicada en el PR [#320](https://github.com/xiidigital/PartyRole-Spec/pull/320), basada en `main` `a1e7ae4f94fc139b605d1b86a6ec943f500ceb05` y en revisión. El expediente trata un subconjunto de ocho identidades ya capturadas de la cohorte histórica MATRIZ. En la base exacta, el saldo vigente de esa categoría es 883; el corte anterior de 886 fue sustituido por la conciliación de `saldo322-recepcion-limitada-20261225/saldo-historico-1749.csv`. No vuelve a cribar el saldo ni amplía el corpus. Excluye del reclamo los siete IDs reservados en #315: W3121834766, W3148151105, W4416739505, W1867825113, SRC-S-0123, W7235365858 y SRC-137.
 
 Las lecturas exactas y las segundas lecturas sustentan cuatro propuestas I y una E2. Las otras tres filas quedan P y no se agregan al piloto:
 
@@ -21,15 +21,15 @@ Las decisiones nuevas se registran con etapa 1 P y etapa 2 I/E2 en `registro-inv
 
 ## Evidencia y derechos
 
-Se conservan en `ref/pub/pdf/` solo tres archivos con licencia explícita de redistribución: ResearchSquare CC BY 4.0, MDPI CC BY 4.0 y EPTCS CC BY 4.0. Las atribuciones, edición, DOI, huellas y pasajes están en `decisiones.csv` y `02-bibliografia/fuentes.csv`.
+Se conservan en `ref/pub/pdf/` cuatro archivos con licencia explícita de redistribución: ResearchSquare CC BY 4.0, MDPI CC BY 4.0, EPTCS CC BY 4.0 y W2891869745 CC BY 3.0. El PDF de W2891869745 se conserva como evidencia de la propuesta E2; no recibe SRC ni cuenta como inclusión científica. Las atribuciones, edición, DOI, huellas y pasajes están en `decisiones.csv` y el manifiesto.
 
-La tesis de Nottingham de W2737869184 se consultó desde su ruta institucional exacta. El PDF no muestra una licencia explícita de reutilización; por eso la copia queda en custodia privada de investigación y no se añade al repositorio. Se publica solo referencia, hash, fecha de acceso y localizadores. W2891869745 tiene PDF editorial CC BY 3.0, pero al quedar E2 no se archiva aquí; se registra su hash para permitir cotejar la edición revisada. Los dos errores 503 se conservan como estado de acceso, no como decisión científica.
+La tesis de Nottingham de W2737869184 se consultó desde su ruta institucional exacta. El PDF no muestra una licencia explícita de reutilización; por eso la copia queda en custodia privada de investigación y no se añade al repositorio. Se publica solo referencia, hash, fecha de acceso y localizadores. La copia editorial exacta de W2891869745 se archiva en `ref/pub/pdf/`: el PDF declara licencia Creative Commons Attribution 3.0 y se conserva como evidencia pública de una propuesta E2, sin asignar SRC ni convertirla en inclusión científica. Los dos errores 503 se conservan como estado de acceso, no como decisión científica.
 
 No se publican cookies, URL firmadas, rutas absolutas de custodia privada ni copias sin permiso expreso. No se afirma equivalencia entre versiones de preprint y publicaciones posteriores.
 
 ## Conciliación
 
-Antes del delta: 650 filas de piloto, 241 fuentes, 637 decisiones definitivas globales (148 I, 473 E1, 13 E2 y 3 D), 13 A separadas; 597/2.346 definitivas históricas y 1.749 pendientes. El delta agrega cinco decisiones históricas: cuatro I y una E2. Después: 655 filas, 245 fuentes, 642 definitivas globales (152 I, 473 E1, 14 E2 y 3 D), 13 A separadas; 602/2.346 definitivas históricas y 1.744 pendientes. La cohorte MATRIZ pasa de 886 a 881 pendientes. Este corte no declara saturación ni cierre de fase.
+Antes del delta: 650 filas de piloto, 241 fuentes, 637 decisiones definitivas globales (148 I, 473 E1, 13 E2 y 3 D), 13 A separadas; 597/2.346 definitivas históricas y 1.749 pendientes. El delta agrega cinco decisiones históricas: cuatro I y una E2. Proyección después de integrar: 655 filas, 245 fuentes, 642 definitivas globales (152 I, 473 E1, 14 E2 y 3 D), 13 A separadas; 602/2.346 definitivas históricas y 1.744 pendientes. La cohorte MATRIZ pasa de 883 a 878 pendientes; el saldo de 883 se verifica por ID en el inventario `saldo322-recepcion-limitada-20261225/saldo-historico-1749.csv`. Este corte no declara saturación ni cierre de fase.
 
 Las 379, 517 u otras cifras de pilotos de trabajos anteriores no sustituyen el prefijo actualmente integrado: este paquete verifica las 650 filas y 241 fuentes de su base exacta. Los archivos fuente previos deben permanecer byte por byte como prefijo.
 
@@ -42,7 +42,7 @@ python3 registro-investigacion/replicacion/fase-1-roles/matriz-e05-textos-select
 sha256sum -c registro-investigacion/replicacion/fase-1-roles/matriz-e05-textos-selectos-20261225/SHA256SUMS
 ```
 
-El verificador comprueba las huellas del saldo congelado, prefijos de `piloto.csv` y `fuentes.csv`, cinco filas añadidas exactas, los cuatro enlaces SRC/DOI, ausencia de duplicados, las tres copias CC BY, la omisión deliberada de la tesis sin licencia explícita y los conteos. Ejecuta además controles negativos offline para pérdida del prefijo, omisión, duplicación, cambio de categoría y sustitución de DOI. No hace consultas de red.
+El verificador comprueba las huellas del saldo congelado, las ocho identidades dentro de MATRIZ, prefijos de `piloto.csv` y `fuentes.csv`, cinco filas añadidas exactas, los cuatro enlaces SRC/DOI, ausencia de duplicados, las cuatro copias CC BY, la omisión deliberada de la tesis sin licencia explícita y los conteos. Ejecuta además controles negativos offline para pérdida del prefijo, omisión, duplicación, sustitución de categoría, cambio de DOI y cambio de categoría documental MATRIZ. No hace consultas de red.
 
 ## Próximo límite
 

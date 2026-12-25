@@ -32,6 +32,7 @@ def require(condition: bool, message: str) -> None:
 def check_data(
     pilot_bytes: bytes,
     sources_bytes: bytes,
+    saldo_bytes: bytes,
     manifest: dict,
     decisions: list[dict[str, str]],
 ) -> None:
@@ -71,6 +72,21 @@ def check_data(
         "saldo histórico no cuadra",
     )
 
+    scope = manifest["scope"]
+    saldo = read_csv_bytes(saldo_bytes)
+    require(len(saldo) == scope["saldo_rows"], "conteo de filas del saldo histórico cambió")
+    matrix_rows = [r for r in saldo if r["categoria_documental"] == "MATRIZ"]
+    matrix_ids = {r["identidad"] for r in matrix_rows}
+    require(len(matrix_rows) == scope["matrix_pending_before"], "saldo MATRIZ de entrada no coincide")
+    reviewed_ids = set(manifest["expected_reviewed_ids"])
+    require(reviewed_ids <= matrix_ids, "alguna identidad revisada no pertenece a MATRIZ en el saldo congelado")
+    pilot_new_ids = {r["id"] for r in pilot_delta}
+    require(pilot_new_ids <= matrix_ids, "alguna alta del delta no pertenece a MATRIZ")
+    require(
+        scope["matrix_pending_before"] - len(pilot_new_ids) == scope["matrix_pending_after"],
+        "saldo MATRIZ posterior no cuadra con las altas definitivas",
+    )
+
     sources = read_csv_bytes(sources_bytes)
     source_delta = manifest["source_delta"]
     require(len(sources) == counts["source_rows"], "conteo de fuentes incorrecto")
@@ -107,14 +123,15 @@ def verify_files() -> None:
     pilot_path = REPO / "registro-investigacion/piloto.csv"
     sources_path = REPO / "02-bibliografia/fuentes.csv"
     saldo_path = REPO / manifest["scope"]["saldo_path"]
-    require(sha256(saldo_path.read_bytes()) == manifest["scope"]["saldo_sha256"], "saldo congelado cambió")
+    saldo_bytes = saldo_path.read_bytes()
+    require(sha256(saldo_bytes) == manifest["scope"]["saldo_sha256"], "saldo congelado cambió")
 
     decisions = read_csv_bytes((PACKAGE / "decisiones.csv").read_bytes())
     require(
         [r["identidad"] for r in decisions] == manifest["expected_reviewed_ids"],
         "decisiones.csv no conserva el orden y conjunto exactos del manifiesto",
     )
-    check_data(pilot_path.read_bytes(), sources_path.read_bytes(), manifest, decisions)
+    check_data(pilot_path.read_bytes(), sources_path.read_bytes(), saldo_bytes, manifest, decisions)
 
     for item in manifest["public_cc_files"]:
         path = REPO / item["path"]
@@ -127,9 +144,16 @@ def verify_files() -> None:
     )
 
 
-def expect_rejection(label: str, pilot: bytes, sources: bytes, manifest: dict, decisions: list[dict[str, str]]) -> None:
+def expect_rejection(
+    label: str,
+    pilot: bytes,
+    sources: bytes,
+    saldo: bytes,
+    manifest: dict,
+    decisions: list[dict[str, str]],
+) -> None:
     try:
-        check_data(pilot, sources, manifest, decisions)
+        check_data(pilot, sources, saldo, manifest, decisions)
     except (ValueError, KeyError, UnicodeDecodeError):
         print(f"PASS negative: {label}")
         return
@@ -140,24 +164,28 @@ def self_test() -> None:
     manifest = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
     pilot = (REPO / "registro-investigacion/piloto.csv").read_bytes()
     sources = (REPO / "02-bibliografia/fuentes.csv").read_bytes()
+    saldo = (REPO / json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))["scope"]["saldo_path"]).read_bytes()
     decisions = read_csv_bytes((PACKAGE / "decisiones.csv").read_bytes())
-    check_data(pilot, sources, manifest, decisions)
+    check_data(pilot, sources, saldo, manifest, decisions)
 
     prefix_size = manifest["frozen_prefixes"]["registro-investigacion/piloto.csv"]["bytes"]
     changed_prefix = bytearray(pilot)
     changed_prefix[0] ^= 1
-    expect_rejection("sustitución del prefijo histórico", bytes(changed_prefix), sources, manifest, decisions)
+    expect_rejection("sustitución del prefijo histórico", bytes(changed_prefix), sources, saldo, manifest, decisions)
 
     appended = pilot[prefix_size:].splitlines(keepends=True)
-    expect_rejection("omisión de una decisión", pilot[:prefix_size] + b"".join(appended[:-1]), sources, manifest, decisions)
-    expect_rejection("duplicación de una decisión", pilot + appended[-1], sources, manifest, decisions)
+    expect_rejection("omisión de una decisión", pilot[:prefix_size] + b"".join(appended[:-1]), sources, saldo, manifest, decisions)
+    expect_rejection("duplicación de una decisión", pilot + appended[-1], sources, saldo, manifest, decisions)
     bad_code = pilot[:prefix_size] + b"".join(appended).replace(b",E2,", b",I,", 1)
-    expect_rejection("cambio de categoría", bad_code, sources, manifest, decisions)
+    expect_rejection("cambio de categoría", bad_code, sources, saldo, manifest, decisions)
 
     needle = b"10.4204/EPTCS.362.5"
     require(needle in sources, "no se encuentra DOI de control en fuentes")
     wrong_doi = sources.replace(needle, b"10.4204/EPTCS.362.6", 1)
-    expect_rejection("sustitución de DOI", pilot, wrong_doi, manifest, decisions)
+    expect_rejection("sustitución de DOI", pilot, wrong_doi, saldo, manifest, decisions)
+    bad_saldo = saldo.replace(b"W2891869745,MATRIZ,", b"W2891869745,OTRAS,", 1)
+    require(bad_saldo != saldo, "no se encuentra la fila W2891869745 en el saldo")
+    expect_rejection("sustitución de categoría MATRIZ", pilot, sources, bad_saldo, manifest, decisions)
     print("PASS positive: datos, prefijos, filas, códigos, SRC/DOI, conteos y decisiones")
 
 
