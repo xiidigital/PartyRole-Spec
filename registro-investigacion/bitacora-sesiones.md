@@ -1272,3 +1272,7 @@ Sobre main `7d36ebdf945667239028c11c432f36c5033db273`, [adenda de frontera](repl
 ### E-05 · Frontera4e y ADMIN213 · 25-12-2026
 
 [Adenda](replicacion/fase-1-roles/frontera4e-admin213-20261225/README.md): cuatro W externas exactas,1 E1/3 P; dos gestiones históricas terminales antiguas conciliadas sin cambio científico. Histórico597/2.346,1.749 pendientes,ADMIN213,637 definitivas globales/148 I/473 E1,650 piloto/241 fuentes. Frontera62 20 E1/42 P,147/148 recibos W. No saturación.
+
+### PR-03 · F-0001: homonimia, definición frente a reutilización · 25-12-2026
+
+[Expediente](replicacion/fase-1-roles/f0001-homonimia-definicion-reutilizacion-20261225/README.md): prueba sintética H1/H2/HN, proyección idéntica con 2 vs 1 conceptos definidos y 2 referencias contextuales en ambos; enlace ausente ND. 10/10 controles en dos ejecuciones reproducibles, salidas esperada previa y observadas idénticas. No prueba identidad ontológica global ni equivalencia entre marcos. F-0001 sigue provisional; piloto y fuentes E-05 intactos.
