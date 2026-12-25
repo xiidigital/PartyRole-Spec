@@ -20,3 +20,11 @@ Las rutas parten de la raíz del proyecto. Las copias de `ref/priv/` se conserva
 
 
 - SRC-0172/0173: [custodia privada exacta](../registro-investigacion/replicacion/fase-1-roles-contexto/custodia-privada-2026-12-24.json), no PDF público. SRC-0175: PDF reservado de rama histórica excluido del candidato, [huella y ficha histórica](../02-bibliografia/SRC-0175.md); custodia privada durable exacta verificada, sin redistribución acreditada.
+
+
+## 24 de diciembre de 2026 · derivados de evidencia histórica R2
+
+- [R2-105-W2277366276_steimann-2015-derivado.pdf](pub/pdf/R2-105-W2277366276_steimann-2015-derivado.pdf) · CC BY 3.0 Unported, [atribución, versión y transformación](pub/pdf/R2-105-W2277366276_steimann-2015-derivado.md); ordinal 105 de #196, P.
+- [SRC-0191_hulstijn-2026-derivado.pdf](pub/pdf/SRC-0191_hulstijn-2026-derivado.pdf) · CC BY 4.0 International, [atribución, versión y transformación](pub/pdf/SRC-0191_hulstijn-2026-derivado.md); ordinal 374 de #200, ya I. SRC-0191 es identificador propuesto de custodia de la rama, no una nueva alta del catálogo.
+
+[Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/rescate-r2-105-374-20261224/README.md). Las dos copias se derivan de originales ya versionados en ramas públicas; no se incorporan los originales íntegros ni se recuperó otra versión. Se conservan texto académico, atribución y licencia, con omisiones declaradas; no se afirma equivalencia binaria ni autorización de otros documentos.
