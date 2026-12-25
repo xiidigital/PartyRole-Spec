@@ -1,0 +1,3 @@
+# W7152552949 · P documental, no adjudicada
+
+Cranefield/Oren, *Designing for Accountable Agents: a Viewpoint*, arXiv:2604.07204v1, 8 abril 2026, DOI 10.48550/arXiv.2604.07204. Fuente legítima: https://arxiv.org/abs/2604.07204. Ficha v1 CC BY 4.0; lectura íntegra privada, revisión independiente §2.5 pp. 11–12, figura 1. Síntesis comparativa de responsabilidad de agentes en contexto, sin identidad persistente, mandato jurídico ni implementación acreditada. Elementos gráficos sin crédito separado intersectan flechas y contornos; retirarlos alteraría la representación. No se acredita copia pública reproducible y sin información personal. P conservadora por limitación documental; no se añade fuente ni se formaliza I o E. No se publica original ni derivado.
