@@ -450,3 +450,7 @@ El expediente [segunda-lectura-otras-20261226](../registro-investigacion/replica
 ### E-05 · dos relecturas de OTRAS · 25-12-2026
 
 Se releen dos obras históricas con texto exacto disponible localmente: SRC-S-0193 y SRC-S-0963. Las propuestas I son parciales, conservan P en etapa 1 y delimitan los constructos técnicos que sí comparan; los originales permanecen privados. [Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/e05-otras-0193-0963-20261225/README.md) · [PR #328](https://github.com/xiidigital/PartyRole-Spec/pull/328). Revisión exacta pendiente.
+
+### E-05 · recibo exacto W2903799494 · 25-12-2026
+
+Una respuesta OpenAlex HTTP 200 terminal aporta una arista exacta W7220791789→W2903799494; el ID objetivo aparece en `referenced_works`. La cobertura de recibos sube de 157/164 a 158/164; quedan seis pendientes. El recibo no evalúa la obra citante ni cambia selección. [Paquete y verificador](../registro-investigacion/replicacion/fase-1-roles/recibo-w2903799494-20261225/README.md) · [PR #328](https://github.com/xiidigital/PartyRole-Spec/pull/328).

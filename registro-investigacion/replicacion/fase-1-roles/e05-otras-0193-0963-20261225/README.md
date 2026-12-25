@@ -36,3 +36,7 @@ git diff --check
 El verificador coteja la identidad histórica, DOIs, estados, conteos y prefijos binarios de `piloto.csv` y `fuentes.csv`; también comprueba que no se agreguen PDF ni identificadores de custodia privada. Los controles negativos rechazan omisión o duplicación, sustitución de DOI o identidad, y cambios de categoría.
 
 No se declara saturación ni cierre de fase 1.
+
+## Actualización aditiva de recibos
+
+El conteo `157/164` del manifiesto de este expediente corresponde al corte fijado al preparar las dos decisiones. Después se hizo una única consulta exacta para la I ya integrada W2903799494/SRC-S-0095, con resultado terminal de una obra citante. El corte de recibos es ahora `158/164`, seis pendientes; el recibo está separado en [su paquete reproducible](../recibo-w2903799494-20261225/README.md). Esta actualización no modifica el dictamen ni la selección. No se consultaron SRC-S-0193 o SRC-S-0963 porque sus capturas no incluyen W exacto; tampoco se atribuye resultado cero a otras P sin W.
