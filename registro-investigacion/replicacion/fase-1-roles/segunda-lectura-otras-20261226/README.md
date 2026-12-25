@@ -1,5 +1,7 @@
 # Segunda lectura de OTRAS — 26-12-2026
 
+Publicado para revisión en [PR #325](https://github.com/xiidigital/PartyRole-Spec/pull/325), sobre main `0ef76c5233a7e7d3b3fe6632fb0e36ac4e111744`; el head inicial de revisión es `3520e1ff563ea506ac8133642ecfa86d9f324e0d`.
+
 ## Alcance
 
 Este expediente parte de main 0ef76c5233a7e7d3b3fe6632fb0e36ac4e111744. Se revisaron cuatro copias exactas ya materializadas por la vía autorizada de Library. No se hizo ninguna consulta o descarga nueva. Las copias, sus identificadores privados, rutas locales y huellas binarias no se incorporan a Git.
