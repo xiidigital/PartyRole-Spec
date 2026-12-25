@@ -2,6 +2,11 @@
 
 Cambios relevantes del proyecto, ordenados de forma cronológica inversa. Las discusiones, decisiones y avances detallados viven en los issues enlazados; este archivo resume resultados consolidados.
 
+## 2026-12-25
+
+- #332 se integró tras revisión limpia exacta. Añadió dos I parciales de etapa 2 con etapa 1 P; el piloto quedó en 676 filas y 171 I. El paquete de recibos propios W3205241569/W7115949444 conserva 49 pares terminales por ID exacto, con cobertura 164/171. No se adjudicaron obras citantes ni se declaró cerrada la fase 1. [#332](https://github.com/xiidigital/PartyRole-Spec/pull/332) · [paquete](registro-investigacion/replicacion/fase-1-roles/recibos-propios-w320-w711-20261225/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+- Se prepara un bloque de 24 E1 de etapa 1, doblemente cotejadas con resúmenes raw versionados y las revisiones independientes [#131/8077959048](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8077959048) y [#131/8077972035](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8077972035). El candidato conserva las 676 filas históricas byte por byte, mantiene cinco propuestas potencialmente pertinentes o ambiguas en P y proyecta 647/2.346 decisiones definitivas. El verificador incluye 11 negativos; pendiente de revisión exacta.
+
 ## 2026-12-17
 
 Se completó el alcance fundacional PR-04/#8 tras la revisión e integración de [PR #178](https://github.com/xiidigital/PartyRole-Spec/pull/178) ([commit en main](https://github.com/xiidigital/PartyRole-Spec/commit/9aef69249623f756aa7ef22131394b7c43fc5f1e)). La síntesis conserva límites de BFO E6, gUFO E7 y DnS E8; F-0001 y su rastreo provisional continúan bajo [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). El cierre no completa fase 1 ni ratifica E-08.

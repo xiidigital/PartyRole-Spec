@@ -1,0 +1,87 @@
+{
+  "package": "recibos-propios-w320-w711-20261225",
+  "base_commit": "2344b27ecc1fef6fa880806d3d183e95458b6aa2",
+  "base_tree": "b65d98254fa59f4a049f518bd03d65463a760c10",
+  "merged_pr": 332,
+  "historical_cohort_size": 2346,
+  "pilot_rows_after_merge": 676,
+  "bibliographic_sources_after_merge": 265,
+  "selection_decisions_added": 2,
+  "cutoff": "2026-12-12",
+  "request_count": 2,
+  "page_count": 2,
+  "terminal_requests": 2,
+  "negative_controls": 10,
+  "directed_pairs": 49,
+  "receipt_coverage": {
+    "before_integrating_two_new_I": "162/169",
+    "after_integration_before_receipts": "162/171",
+    "after_receipts": "164/171",
+    "terminal_before_integration": 162,
+    "denominator_before_integration": 169,
+    "terminal_after_integration_before_receipts": 162,
+    "denominator_after_integration": 171,
+    "new_terminal_receipts": 2,
+    "terminal_after_receipts": 164,
+    "pending_after": 7
+  },
+  "seeds": [
+    {
+      "openalex_id": "W3205241569",
+      "identidad_historica": "W3205241569",
+      "source_id": "SRC-0279",
+      "doi_objetivo_registro": "10.1109/TPWRS.2021.3120195",
+      "etapa1_piloto": "P",
+      "etapa2_piloto": "I",
+      "filter": "cites:W3205241569,to_publication_date:2026-12-12",
+      "http_status": 200,
+      "pages": 1,
+      "declared_results": 48,
+      "directed_pairs": 48,
+      "terminal": true,
+      "note": "La arista se consulta por W exacto. El DOI corresponde a la edición relacionada registrada; no se infiere equivalencia entre arXiv v1 y la edición final."
+    },
+    {
+      "openalex_id": "W7115949444",
+      "identidad_historica": "SRC-S-0772",
+      "source_id": "SRC-0280",
+      "doi_objetivo_registro": "10.65643/nazariyat.11.2.m0257en",
+      "etapa1_piloto": "P",
+      "etapa2_piloto": "I",
+      "filter": "cites:W7115949444,to_publication_date:2026-12-12",
+      "http_status": 200,
+      "pages": 1,
+      "declared_results": 1,
+      "directed_pairs": 1,
+      "terminal": true,
+      "note": "La arista se consulta por W exacto y corresponde a la identidad editorial registrada; no se infiere elegibilidad de ninguna obra citante."
+    }
+  ],
+  "responses": [
+    {
+      "openalex_id": "W3205241569",
+      "page": 1,
+      "raw_file": "raw/W3205241569-p001.json",
+      "http_status": 200,
+      "response_bytes": 376612,
+      "response_sha256": "2811f4d780e6679fd4c8e267bdd025de703be1d0b6fc0158b99fd689cb986473",
+      "declared_total": 48,
+      "returned_rows": 48,
+      "terminal": true
+    },
+    {
+      "openalex_id": "W7115949444",
+      "page": 1,
+      "raw_file": "raw/W7115949444-p001.json",
+      "http_status": 200,
+      "response_bytes": 4245,
+      "response_sha256": "368292a1010501824b09f826624050559ba187dae27ac7c88958b48812ead6e6",
+      "declared_total": 1,
+      "returned_rows": 1,
+      "terminal": true
+    }
+  ],
+  "scope": "Dos filtros de citas entrantes por IDs W exactos del piloto; no se leyó ninguna obra citante ni se le asignó elegibilidad.",
+  "unresolved_rule": "Solo se consultaron W3205241569 y W7115949444. Un DOI relacionado no sustituye el ID exacto; no se trataron IDs faltantes ni errores como cero.",
+  "private_material_published": false
+}
