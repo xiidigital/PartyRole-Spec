@@ -20,13 +20,13 @@ Tras integrar #340, la cohorte fija queda en 673/2.346 decisiones definitivas y 
 
 ## Reproducción
 
-Desde el directorio raíz del repositorio, sobre la base `47a46112fb83a69926b4ab4a33c37c4164ad053c`:
+Desde el directorio raíz del repositorio, con este expediente disponible en el árbol (base de datos `47a46112fb83a69926b4ab4a33c37c4164ad053c`):
 
 ```bash
 python3 registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226/construir_cruce.py
 python3 registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226/verificar_cruce.py
 python3 -m unittest registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226/test_cruce.py
-sha256sum -c registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226/SHA256SUMS
+(cd registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226 && sha256sum -c SHA256SUMS)
 ```
 
 El constructor no accede a la red. Lee únicamente las respuestas archivadas, sus manifiestos y las tablas fijadas. Los negativos sintéticos distinguen identidad exacta, DOI normalizado único, DOI ambiguo y ausencia de match. La fase 1 sigue abierta.
