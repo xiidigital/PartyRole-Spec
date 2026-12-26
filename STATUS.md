@@ -4,6 +4,12 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
+### E-05 · comparador parcial fuera de la cohorte fija · 26-12-2026
+
+El cotejo exacto de Toyoshima (2019), W3003391406 / SRC-0012, añade una I parcial de etapa 2 y conserva P en etapa 1. La ficha SRC-0012 y el PDF CC BY 4.0 ya estaban versionados; no se añadió una fuente ni se publicó un binario nuevo. El expediente y verificador están en [e05-w300-fuera-universo-20261226](registro-investigacion/replicacion/fase-1-roles/e05-w300-fuera-universo-20261226/README.md).
+
+En el árbol con esta fila, el piloto pasa de 727 a 728 filas y de 198 a 199 I globales. W3003391406 no figura en el inventario congelado ni en el piloto congelado de la cohorte fija de 2.346; por eso la métrica permanece 676/2.346 y 1.670 pendientes. SRC-0012 ya está en el catálogo, que conserva 296 fuentes. El corte de recibos 178/198 no cambia y W300 no se cuenta como recibo. Fase 1 sigue abierta.
+
 ## F-0001 · contraste de 139 I residuales · 26-12-2026
 
 El piloto vigente en main `3e471356f3840765fb40b3f8fbabc4f1097e3ae8` contiene 198 I de etapa 2. El corte PR-04 aporta 7; #354 ya comparó otras 52. La [adenda residual](08-vacios-investigacion/sintesis-139i-residuales-pr04-20261226.md) documenta las 139 claves restantes con enlaces de fila y mecanismos delimitados para RQ-03–RQ-06. No cambia el piloto, el catálogo ni las decisiones. F-0001 permanece provisional; la fase 1 sigue abierta.
