@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Construye el delta E-05 desde bytes base fijados y protege todo desvío."""
 from __future__ import annotations
-import csv, hashlib, io, json, subprocess
+import csv, hashlib, io, json, re, subprocess
 from pathlib import Path
 
 BASE = "c50e5d4ef3aafe07570e967e844a1cc33e988a97"
@@ -54,6 +54,20 @@ def git_bytes(repo: Path, spec: str) -> bytes:
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+def bib_keys(raw: bytes) -> list[str]:
+    text = raw.decode("utf-8")
+    return re.findall(r"(?im)^\s*@\w+\s*[({]\s*([^,\s]+)\s*,", text)
+
+def validate_bibliography(base_bib: bytes, delta_bib: bytes, source_delta: list[dict[str, str]]) -> list[str]:
+    expected = {row["id"].replace("-", "") for row in source_delta}
+    keys = bib_keys(delta_bib)
+    if len(keys) != 16 or len(set(keys)) != 16 or set(keys) != expected:
+        raise ValueError("referencias_delta.bib debe tener una entrada única por cada una de las 16 fuentes")
+    base_keys = bib_keys(base_bib)
+    if any(key in base_keys for key in expected):
+        raise ValueError("el delta bibliográfico duplica una clave que ya existe en la base")
+    return keys
 
 def read_rows(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
@@ -116,6 +130,7 @@ def expected(repo: Path):
     bib_delta = (PACKAGE / "referencias_delta.bib").read_bytes()
     if not bib_delta.endswith(b"\n"):
         bib_delta += b"\n"
+    validate_bibliography(base_bib, bib_delta, source_delta)
     candidate_bib = base_bib + (b"\n" if base_bib and not base_bib.endswith(b"\n\n") else b"") + bib_delta
     return base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib, pilot_delta, source_delta, transitioned
 
@@ -126,10 +141,25 @@ def safe_write(path: Path, base: bytes, candidate: bytes) -> None:
     if current != candidate:
         path.write_bytes(candidate)
 
+def safe_write_bibliography(path: Path, base: bytes, candidate: bytes, delta: bytes) -> None:
+    current = path.read_bytes()
+    separator = b"\n" if base and not base.endswith(b"\n\n") else b""
+    legacy_marker = b"@article{SRC0294,"
+    marker = delta.find(legacy_marker)
+    if marker < 0:
+        raise ValueError("no se encontró el límite del snapshot bibliográfico anterior")
+    legacy = base + separator + delta[:marker].rstrip(b"\n") + b"\n"
+    allowed = {base, candidate, legacy}
+    if current not in allowed:
+        raise ValueError(f"se protege contenido bibliográfico divergente; no se sobrescribe {path}")
+    if current != candidate:
+        path.write_bytes(candidate)
+
 def make_manifest(repo: Path, vals) -> dict:
     base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib, pilot_delta, source_delta, transitioned = vals
     tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{BASE}^{{tree}}"], text=True).strip()
     decisions = read_rows(PACKAGE / "decisiones.csv")
+    bib_keys_delta = validate_bibliography(base_bib, (PACKAGE / "referencias_delta.bib").read_bytes(), source_delta)
     return {
         "schema": "e05-matriz-16-decisiones-v1",
         "base_commit": BASE,
@@ -154,6 +184,8 @@ def make_manifest(repo: Path, vals) -> dict:
         "candidate_stage2_a": 12,
         "new_pilot_rows": [x["id"] for x in pilot_delta],
         "new_source_rows": [x["id"] for x in source_delta],
+        "bibliography_entry_count": len(bib_keys_delta),
+        "bibliography_keys": sorted(bib_keys_delta),
         "decisions": {x["identidad_historica"]: x["decision_etapa2"] for x in decisions},
         "source_mapping": {x["identidad_historica"]: x["source_id"] for x in decisions},
         "transition": "W4381888725: P/A→P/I on existing row, no duplicate",
@@ -180,7 +212,7 @@ def build() -> None:
     base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib, pilot_delta, source_delta, transitioned = vals
     safe_write(repo / PILOT, base_pilot, candidate_pilot)
     safe_write(repo / CATALOG, base_catalog, candidate_catalog)
-    safe_write(repo / BIB, base_bib, candidate_bib)
+    safe_write_bibliography(repo / BIB, base_bib, candidate_bib, (PACKAGE / "referencias_delta.bib").read_bytes())
     manifest = make_manifest(repo, vals)
     (PACKAGE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sums = "".join(f"{sha((repo / path).read_bytes())}  {path}\n" for path in SUM_PATHS)

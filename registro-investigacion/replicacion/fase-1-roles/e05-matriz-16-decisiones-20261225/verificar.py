@@ -13,6 +13,29 @@ def fail(message: str) -> None:
 def norm_doi(value: str) -> str:
     return re.sub(r"^https?://(?:dx\.)?doi\.org/", "", value.strip(), flags=re.I).lower()
 
+def bib_keys(raw: bytes) -> list[str]:
+    return re.findall(r"(?im)^\s*@\w+\s*[({]\s*([^,\s]+)\s*,", raw.decode("utf-8"))
+
+def validate_bibliography(base_bib: bytes, delta_bib: bytes, source_delta) -> None:
+    expected={r["id"].replace("-", "") for r in source_delta}
+    keys=bib_keys(delta_bib)
+    if len(keys)!=16 or len(set(keys))!=16 or set(keys)!=expected:
+        fail("el delta BibTeX debe tener una clave única por cada una de las 16 fuentes")
+    base_keys=bib_keys(base_bib)
+    if any(key in base_keys for key in expected):
+        fail("una clave BibTeX del delta ya existe en la bibliografía base")
+    combined=bib_keys(base_bib+b"\n"+delta_bib)
+    if any(combined.count(key)!=1 for key in expected):
+        fail("el maestro BibTeX no conserva exactamente una entrada por fuente")
+
+def validate_candidate_masters(candidate_pilot: bytes, candidate_catalog: bytes, candidate_bib: bytes,
+                               expected_pilot: bytes, expected_catalog: bytes, expected_bib: bytes) -> None:
+    for label,current,expected in [("piloto",candidate_pilot,expected_pilot),
+                                   ("fuentes",candidate_catalog,expected_catalog),
+                                   ("bibliografía",candidate_bib,expected_bib)]:
+        if current!=expected:
+            fail(f"{label}: el maestro no coincide byte a byte con el candidato reproducido")
+
 def validate_tables(decisions, pilot_delta, source_delta, preflight, repo: Path) -> None:
     expected_keys=set(construir.DECISION_OUTCOMES)
     keys=[r["identidad_historica"] for r in decisions]
@@ -134,15 +157,18 @@ def check_public_assets(repo: Path, public_override=None) -> None:
 def verify(repo: Path) -> None:
     vals=construir.expected(repo)
     base_pilot,base_catalog,base_bib,candidate_pilot,candidate_catalog,candidate_bib,pilot_delta,source_delta,transitioned=vals
+    bib_delta=(PACKAGE/"referencias_delta.bib").read_bytes()
+    validate_bibliography(base_bib,bib_delta,source_delta)
     decisions=construir.read_rows(PACKAGE/"decisiones.csv")
     preflight=construir.read_rows(PACKAGE/"preflight.csv")
     validate_tables(decisions,pilot_delta,source_delta,preflight,repo)
     transition=construir.read_rows(PACKAGE/"transiciones.csv")[0]
     if check_transition(base_pilot,transition)!=transitioned:
         fail("la transformación de Witt no reproduce el candidato")
-    for label,current,expected in [("piloto",(repo/construir.PILOT).read_bytes(),candidate_pilot),("fuentes",(repo/construir.CATALOG).read_bytes(),candidate_catalog),("bibliografía",(repo/construir.BIB).read_bytes(),candidate_bib)]:
-        if current!=expected:
-            fail(f"{label}: el maestro no coincide byte a byte con el constructor")
+    validate_candidate_masters((repo/construir.PILOT).read_bytes(),
+                               (repo/construir.CATALOG).read_bytes(),
+                               (repo/construir.BIB).read_bytes(),
+                               candidate_pilot,candidate_catalog,candidate_bib)
     pilot=list(csv.DictReader((repo/construir.PILOT).open(encoding="utf-8-sig",newline="")))
     catalog=list(csv.DictReader((repo/construir.CATALOG).open(encoding="utf-8-sig",newline="")))
     if (len(pilot),len(catalog))!=(723,289): fail("conteo candidato piloto/fuentes incorrecto")
@@ -153,6 +179,9 @@ def verify(repo: Path) -> None:
         fail("manifest no corresponde al delta")
     if manifest["candidate_historical_definitive"]!=671 or manifest["candidate_historical_pending"]!=1675:
         fail("saldo histórico proyectado incorrecto")
+    expected_bib_keys=sorted(r["id"].replace("-","") for r in source_delta)
+    if manifest.get("bibliography_entry_count")!=16 or manifest.get("bibliography_keys")!=expected_bib_keys:
+        fail("manifest no acredita una referencia única por cada fuente")
     if any("ref/priv" in x or "libfile_" in x or "sha256" in x.lower() and x not in manifest.get("public_cc_by_files",{}) for x in manifest.get("public_cc_by_files",{})):
         fail("manifest expone custodia privada")
     check_public_assets(repo)
@@ -170,14 +199,20 @@ def verify(repo: Path) -> None:
     expect_failure("DOI sustituto",lambda:validate_tables(decisions,pilot_delta,bads,preflight,repo))
     badp=[dict(x) for x in pilot_delta];badp[0]["motivo_etapa2"]=""
     expect_failure("localizador/evidencia ausente",lambda:validate_tables(decisions,badp,source_delta,preflight,repo))
-    expect_failure("truncado del sufijo",lambda: (candidate_pilot[:-100]==candidate_pilot) or (_ for _ in ()).throw(ValueError("truncado")))
-    changed=base_pilot.replace(b"Social Goodness",b"Altered Goodness",1)
-    expect_failure("alteración de fila histórica",lambda: changed==base_pilot or (_ for _ in ()).throw(ValueError("alteración")))
+    expect_failure("clave BibTeX omitida",lambda:validate_bibliography(base_bib,bib_delta[:bib_delta.rfind(b"@book{SRC0306,")],source_delta))
+    final_start=bib_delta.rfind(b"@book{SRC0306,")
+    final_entry=bib_delta[final_start:]
+    expect_failure("clave BibTeX duplicada",lambda:validate_bibliography(base_bib,bib_delta+b"\n"+final_entry,source_delta))
+    expect_failure("truncado del sufijo validado por integridad del maestro",lambda:validate_candidate_masters(candidate_pilot[:-100],candidate_catalog,candidate_bib,candidate_pilot,candidate_catalog,candidate_bib))
+    changed_candidate=candidate_pilot.replace(b"Social Goodness",b"Altered Goodness",1)
+    if changed_candidate==candidate_pilot:
+        fail("no se encontró el texto de Witt para el negativo histórico")
+    expect_failure("alteración de fila histórica validada por integridad del maestro",lambda:validate_candidate_masters(changed_candidate,candidate_catalog,candidate_bib,candidate_pilot,candidate_catalog,candidate_bib))
     wrong=json.loads(transition["base_row_json"]);wrong["responsable"]="otro"
     expect_failure("snapshot de transición sustituido",lambda:construir.replace_exact_csv_row(base_pilot,transition["id"],wrong,json.loads(transition["candidate_row_json"])))
     rel=next(iter(construir.PUBLIC_FILES));altered={rel:(repo/rel).read_bytes()+b"x"}
     expect_failure("original CC BY modificado",lambda:check_public_assets(repo,altered))
-    print("OK: 16 decisiones; 15 altas; transición preservada; 723 filas, 289 fuentes, 193 I, 17 E2; 671/2346 definitivas, 1675 pendientes.")
+    print("OK: 16 decisiones y referencias BibTeX únicas; 15 altas; transición preservada; 723 filas, 289 fuentes, 193 I, 17 E2; 671/2346 definitivas, 1675 pendientes.")
 
 if __name__=="__main__":
     verify(construir.root())
