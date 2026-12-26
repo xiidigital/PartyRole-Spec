@@ -1,0 +1,18 @@
+# E-05 · Cotejo de dos manuscritos autoriales NEMO/UFES
+
+**Base exacta:** `9f26993317d4c7d71968e7defd5502d92a05c786` (#375). **Alcance:** dos obras prioritarias de #275, recuperación documental legítima de manifestaciones de autor, sin sustituir versiones editoriales. Dos cotejos independientes convergen en I parcial comparativa. No se redistribuyen originales ni se presupone una licencia. `fuentes-textuales.json` identifica cada copia y su huella observada; los originales permanecen en custodia privada.
+
+## Lectura y disposición
+
+| Identidad de trabajo | Evidencia física inspeccionada | Mecanismo y límite |
+|---|---|---|
+| W2749216932 / SRC-0331, Sales y Guizzardi (2017) | §2 pp. 3–5; §4.1 pp. 7–9 tabla 1 y fig. 2; §4.2 pp. 9–11 tabla 2; §6 pp. 12–13. | Diferencia relación de miembro uniforme y de componente funcional, con antipatrones de composición y criterios de identidad del colectivo y grupo funcional ante cambio de miembros. Comparador RQ-03–RQ-06, no demuestra identidad universal de una asignación ni mandato jurídico. |
+| SRC-0332, Guizzardi, manuscrito revisado 2005 | §2.3 pp. 5–7 fórm. 10–12; §3 pp. 9–11 defs. 9–11; §4 pp. 11–14; §5 pp. 14–16 figs. 4–6, fórm. 18–19. | Separa tipo de rol anti-rígido, portador, qua individual, relator y unidades de conteo; la correspondencia del ejemplo de Enrollment no se universaliza a todos los relatores. Comparador RQ-03–RQ-05, no asignación efectiva, vigencia, mandato o acto real. |
+
+Las páginas citadas son físicas del PDF de autor, no folios de la edición editorial. El [registro institucional UNIBZ](https://bia.unibz.it/esploro/outputs/conferenceProceeding/Is-It-a-Fleet-or-a/991005926351101241) establece la asociación de la primera obra con ADBIS 2017 y DOI 10.1007/978-3-319-66917-5_3; el [catálogo NEMO](https://nemo.inf.ufes.br/en/publications/peer-reviewed/) establece las dos filiaciones de publicación y enlaza las copias de autor. Ninguna copia porta DOI editorial impreso ni licencia explícita; no afirmo equivalencia editorial, versión aceptada certificada o paginación equivalente. La segunda se registra sin DOI propio ni W supuesto. La edición editorial de Guizzardi (2006, DOI 10.1007/11738817_9) sigue P respecto de su cotejo de manifestación. W2749216932 es la identidad histórica de la obra, no una nueva identidad editorial.
+
+## Controles y saldo
+
+`pilot-addendum.csv` y `catalog-addendum.csv` conservan exactamente las dos filas añadidas. Las 753 filas previas del piloto y las 313 fuentes previas son prefijos byte a byte íntegros. `salientes-localizadores.csv` contiene 25 ordinales de W2749216932 (pp. 13–14) y 34 de SRC-0332 (pp. 17–18); son localizadores, no 59 nuevas obras ni citas entrantes propias. El cruce de los dos insumos congelados (1.969 y 379 filas) confirma que solo W2749216932 pertenece al universo fijo; SRC-0332 no aparece por identificador/título/DOI asociado y no se fabrica alias. Base de decisiones históricas 692/2.346; proyección tras integración 693/2.346 (29,54%), 1.653 pendientes. 220 I globales, 755 filas piloto, 315 fuentes, 182/220 terminales del índice, 38 sin acreditar terminal. Censo histórico 178/198 sin cambio. No se declara saturación ni cierre de Fase 1 o F-0001.
+
+Se documentan por separado los originales privados y sus huellas observadas, sin copias de contenidos ni anexos públicos. `verificar.py` reproduce el delta, comprueba claves históricas y referencias; puede ejecutarse en el checkout tras integrar (se obtiene la base con `git show`), o con `--base DIRECTORIO --candidate DIRECTORIO` sobre los snapshots exactos. Con `--original-sales RUTA --original-qua RUTA` comprueba huellas de dos archivos proporcionados legítimamente sin emitir sus contenidos. No hay consultas nuevas de citas ni cambio del protocolo.
