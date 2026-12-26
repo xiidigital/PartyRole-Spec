@@ -4,11 +4,15 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
+### PR-03 · conciliación acumulativa de salientes · #349 en revisión · 26-12-2026
+
+Sobre `main` `b2e7535e970692037967926ed1afe8dd5358e745` se añade la [conciliación de las salientes delimitadas en #207](02-bibliografia/conciliacion-salientes-pr03-20261226.md): 15 menciones/14 obras, con grupos de seguimiento A/B/C/D de 8/8, 2/2, 2/2 y 2/3 (obras/menciones). M11 limita el criterio de Barton a disposiciones de una sola vía bajo ONLY/PARTHOOD; no se presenta como criterio universal. M03/M15 se describen como exploratorios respecto de copias locales reproducibles; las huellas de recuperación posterior no autentican la primera lectura. #207 permanece como corte histórico; no cambia E-05, el piloto ni el saldo de selección. La revisión exacta inicial de #349 pidió registrar este resultado en el estado y la bitácora; esos enlaces se incorporan ahora y se solicitó nueva revisión del head corregido. #3 y F-0001 siguen abiertos.
+
 ### E-05 · recibos propios exactos · integrado en #347 · 26-12-2026
 
 El PR #347 quedó integrado en main `c981448348e3d256c01a824023b4f692d6b456c8`, después de revisión limpia de la cabeza exacta. El paquete [recibos-propios-w428332-w441484-20261226](registro-investigacion/replicacion/fase-1-roles/recibos-propios-w428332-w441484-20261226/README.md) conserva dos respuestas HTTP 200 terminales ya obtenidas: W4283322020 (7 pares) y W4414847913 (4 pares). La cobertura de recibos propios queda en 178/197, con 19 sin recibo terminal. No se hicieron consultas nuevas. Se contrastaron siete referencias de SRC-0311 con el inventario R6; todas siguen P/P y no hay cambio de selección. W7166687330 sigue P contextual; falta la segunda lectura independiente y su copia temporal no se recuperó en este checkout. La cohorte conserva 675/2.346 decisiones definitivas y 1.671 pendientes; piloto y fuentes no cambian. Seguimiento en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8089273015). La fase 1 sigue abierta.
 
-### E-05 · gestiones de acceso delimitadas · propuesta 26-12-2026
+### E-05 · gestiones de acceso delimitadas · integrado en #348 · 26-12-2026
 
 El expediente [cierres-gestiones-acceso-56-20261226](registro-investigacion/replicacion/fase-1-roles/cierres-gestiones-acceso-56-20261226/README.md) registra 56 rutas cotejadas en 24 comentarios: 22 NO_ASIGNABLE y 34 OTRAS. Se excluyó SRC-S-0801 por falta de equivalencia entre la obra de 1978 y la edición electrónica de 2012. Las 56 conservan P científica y no se consideran exclusiones. El saldo administrativo documentado pasa de 322 a 378; los pendientes de selección permanecen 1.671. Desglose actual de trabajo: 828 MATRIZ, 285 NO_ASIGNABLE, 378 ADMIN, 118 OTRAS, 50 ASIGNABLE_SIN_MATRIZ y 12 A. El piloto, las fuentes y la selección no cambian; la fase 1 sigue abierta.
 
