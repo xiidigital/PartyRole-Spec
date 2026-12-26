@@ -18,9 +18,15 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### E-05 · #337 integrado y lote MATRIZ de 16 decisiones · 25-12-2026
+
+`main` `c50e5d4ef3aafe07570e967e844a1cc33e988a97` integra #337: 708 filas, 273 fuentes, 178 I y 16 E2; saldo histórico 655/2.346 definitivas y 1.691 pendientes. El [paquete MATRIZ de 16 decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-matriz-16-decisiones-20261225/README.md) conserva 16 etapas 1 P y propone 15 I parciales/una E2 en etapa 2. Witt cambia A→I en la fila existente; se añaden 15 identidades. La proyección condicionada es 723 filas, 289 fuentes, 193 I, 17 E2, 12 A y 671/2.346 definitivas (1.675 pendientes). Dos documentos CC BY 4.0 explícitos se incluyen sin modificaciones; el resto queda en custodia privada. El detalle de segundas lecturas está en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y la reserva de IDs en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8083693112). No se añaden recibos ni se cierra fase 1.
+
+### Antecedente · siete decisiones de #337 y reserva de paginación · 25-12-2026
+
 ### E-05 · siete decisiones y una reserva de paginación · 25-12-2026
 
-Desde `main` `2589e10ac378928a3b7af46f0e400f1067624518`, el paquete [e05-custodia-textos-20261225](../registro-investigacion/replicacion/fase-1-roles/e05-custodia-textos-20261225/README.md) propone siete decisiones de etapa 2: seis I parciales y una E2; las siete conservan P en etapa 1. SRC-S-0234 permanece P fuera del delta hasta conciliar la discrepancia entre el rango impreso 45–62 y la última página visible 61. La proyección histórica es 655/2.346 definitivas y 1.691 pendientes; la fase 1 permanece abierta. [PR #337](https://github.com/xiidigital/PartyRole-Spec/pull/337) está abierto y pendiente de revisión exacta. En una línea separada, #336 integró tres archivos del contraste S-0274; [#151](https://github.com/xiidigital/PartyRole-Spec/issues/151) sigue abierto por falta de originales y cumplimiento I01/I02 no demostrado. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+Desde `main` `2589e10ac378928a3b7af46f0e400f1067624518`, el paquete [e05-custodia-textos-20261225](../registro-investigacion/replicacion/fase-1-roles/e05-custodia-textos-20261225/README.md) propone siete decisiones de etapa 2: seis I parciales y una E2; las siete conservan P en etapa 1. SRC-S-0234 permanece P fuera del delta hasta conciliar la discrepancia entre el rango impreso 45–62 y la última página visible 61. La proyección histórica es 655/2.346 definitivas y 1.691 pendientes; la fase 1 permanece abierta. [PR #337](https://github.com/xiidigital/PartyRole-Spec/pull/337) se integró en `c50e5d4e`. En una línea separada, #336 integró tres archivos del contraste S-0274; [#151](https://github.com/xiidigital/PartyRole-Spec/issues/151) sigue abierto por falta de originales y cumplimiento I01/I02 no demostrado. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
 
 | ID local | Tema | Estado | Issue GitHub | Responsable | Actualizado | Próxima acción / bloqueo |
 |---|---|---|---|---|---|---|

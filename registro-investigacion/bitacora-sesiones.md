@@ -1,5 +1,10 @@
 # Bitácora de sesiones
 
+## 2026-12-25 · E-05 · lote MATRIZ de 16 decisiones en preparación
+
+Partiendo del `main` integrado `c50e5d4ef3aafe07570e967e844a1cc33e988a97` (#337), se preparó un paquete reproducible con 16 decisiones de etapa 2 sustentadas por segundas lecturas documentadas en #131: 15 I parciales y una E2; todas conservan P en etapa 1. W4381888725 cambia A→I en su fila existente; 15 claves nuevas se añaden una sola vez. El candidato queda en 723 filas, 289 fuentes, 193 I, 17 E2, 12 A y 671/2.346 decisiones históricas (1.675 pendientes). Dos PDFs CC BY 4.0 explícitos se incorporan sin modificar; otros originales permanecen privados. No se añadieron citas ni se emitió una conclusión de saturación. SRC-S-0234 continúa P fuera del delta; su edición digital y la diferencia de rango impreso requieren verificación de integridad ya identificada. Estado del paquete: local, pendiente de revisión remota exacta; la fase 1 continúa abierta.
+
+
 ## 2026-12-25 · E-05 · ocho cotejos y preflight de identidad/custodia
 
 Sobre main 2589e10ac378928a3b7af46f0e400f1067624518 (#336 integrado), el piloto mantiene 701 filas, 266 fuentes y 172 I; la cohorte histórica contiene 648 decisiones definitivas de 2.346 y 1.698 pendientes. #336 solo incorporó tres artefactos del contraste S-0274; #151 sigue abierto porque faltan originales y no se demostró I01/I02.
