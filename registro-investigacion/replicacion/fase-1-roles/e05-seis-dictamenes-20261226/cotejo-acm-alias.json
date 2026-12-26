@@ -1,0 +1,123 @@
+{
+  "tipo": "Cotejo bibliográfico exclusivamente (sin lectura del contenido)",
+  "fecha_revision_utc": "2026-12-26",
+  "id": "SRC-S-0856",
+  "W": "W4245440388",
+  "doi_alias": "10.1145/544757.544766",
+  "decision_propuesta": "D",
+  "superviviente": "SRC-S-0859",
+  "W_superviviente": "W2119474414",
+  "doi_primario": "10.1145/544741.544766",
+  "estado_superviviente": "P",
+  "consulta_crossref": {
+    "receipt": "crossref-acm-alias-receipt.json",
+    "raw": "crossref-acm-alias-raw.json",
+    "raw_sha256": "fe9770788beca3881472ae19700b3f9416a8e67a275e50e4415614677996b1f3",
+    "bytes": 2650,
+    "http": 200,
+    "total_results": 2,
+    "fecha_inicio_utc": "2026-12-26T23:37:30.260776+00:00",
+    "fecha_fin_utc": "2026-12-26T23:37:37.616479+00:00",
+    "campos_ausentes_ambos": [
+      "volume",
+      "issue",
+      "ISSN",
+      "ISBN",
+      "relation"
+    ],
+    "campos_ausentes_alias": [
+      "page",
+      "published-online"
+    ],
+    "observacion": "El DOI superviviente registra página 94–95 y 15 julio 2002. El DOI alias registra solo 2002 y datos del evento 15–19 julio. Se conserva la precisión de ambos valores. Ningún campo ausente equivale a dato negativo."
+  },
+  "archivo_crossref_historico": {
+    "ruta": "registro-investigacion/replicacion/fase-1-roles/e05-relaciones-pendientes-20261219/datos/crossref-03.csv",
+    "sha_git_blob": "bf33b8b4c2bd02aadcdee7feec4008f3945fd324",
+    "lineas_fisicas_1_based": [
+      25,
+      28
+    ],
+    "ordinales_proveedor": [
+      24,
+      27
+    ],
+    "pagina": 1
+  },
+  "archivo_openalex": {
+    "ruta": "registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/responses/raw/DOI-LIST-02.json",
+    "sha_git_blob": "c936bf93c62f85acd49c82bb2f3b74abf0fe3597",
+    "registros": [
+      {
+        "ordinal_resultados_0based": 25,
+        "id": "https://openalex.org/W2119474414",
+        "doi": "https://doi.org/10.1145/544741.544766",
+        "title": "Organizational multi-agent architectures: a mobile robot example",
+        "publication_date": "2002-07-15",
+        "authors": [
+          "Manuel Kolp",
+          "Paolo Giorgini",
+          "John Mylopoulos"
+        ],
+        "type": "conference-paper",
+        "raw_source_name": "Proceedings of the first international joint conference on Autonomous agents and multiagent systems: part 1",
+        "raw_type": "proceedings-article",
+        "version": "publishedVersion",
+        "locations": [
+          {
+            "id": "doi:10.1145/544741.544766",
+            "landing_page_url": "https://doi.org/10.1145/544741.544766",
+            "source": "Adaptive Agents and Multi-Agents Systems",
+            "version": "publishedVersion"
+          }
+        ]
+      },
+      {
+        "ordinal_resultados_0based": 82,
+        "id": "https://openalex.org/W4245440388",
+        "doi": "https://doi.org/10.1145/544757.544766",
+        "title": "Organizational multi-agent architectures: a mobile robot example",
+        "publication_date": "2002-01-01",
+        "authors": [
+          "Manuel Kolp",
+          "Paolo Giorgini",
+          "John Mylopoulos"
+        ],
+        "type": "conference-paper",
+        "raw_source_name": "Proceedings of the first international joint conference on Autonomous agents and multiagent systems part 1 - AAMAS '02",
+        "raw_type": "proceedings-article",
+        "version": "publishedVersion",
+        "locations": [
+          {
+            "id": "doi:10.1145/544757.544766",
+            "landing_page_url": "https://doi.org/10.1145/544757.544766",
+            "source": "Adaptive Agents and Multi-Agents Systems",
+            "version": "publishedVersion"
+          },
+          {
+            "id": "pmh:oai:CiteSeerX.psu:10.1.1.10.8355",
+            "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.10.8355",
+            "version": "submittedVersion"
+          }
+        ]
+      }
+    ]
+  },
+  "fuentes_bibliograficas": [
+    {
+      "url": "https://dblp.org/db/conf/atal/aamas2002.html",
+      "localizador": "L1249–1272",
+      "observacion": "Índice de AAMAS 2002, volumen I, única ficha exacta KolpGM02 con título completo, tres autores en orden y pp.94–95."
+    },
+    {
+      "url": "https://api.dblp.org/v1/rec/conf/atal/KolpGM02.xml",
+      "resultado": "Ruta de exportación bibliográfica no accesible desde herramienta web; sin código HTTP acreditado, no reintentar."
+    }
+  ],
+  "fundamento": "Ambos DOI se registraron por ACM/ACM Press con el mismo título principal, los mismos autores ordenados y datos bibliográficos del mismo evento y parte 1; OpenAlex conserva el mismo subtítulo en ambos registros publishedVersion. La ficha única de DBLP confirma la misma publicación bibliográfica en AAMAS 2002, volumen I, pp.94–95. La ausencia de página en el depósito alias y la diferente precisión de fecha de publicación son metadatos no contradictorios, no evidencia de dos ediciones. Se propone D de clave de cohorte alias, manteniendo ambos DOI y W como procedencias del superviviente P.",
+  "limitaciones": [
+    "No hay relación explícita de equivalencia entre DOI en los campos Crossref solicitados; la deduplicación se sustenta en los atributos de la publicación y el índice del volumen.",
+    "No se visitaron ni leyeron contenidos técnicos de robótica, no se descargaron originales ni se cotejaron archivos o sus licencias. D no afirma equivalencia binaria, inclusión/exclusión científica ni autoriza acceso al texto.",
+    "No se imputa la fecha precisa del superviviente al depósito alias ni se inventa paginación del alias como campo de Crossref."
+  ]
+}
