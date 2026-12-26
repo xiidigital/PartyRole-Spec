@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### E-05 · comparadores contextuales y participación · 25-12-2026
+
+Sobre `main` `522bd9ef8f81c14e90af7e68a568ff76642e3ab2`, el expediente [e05-comparadores-i-parciales-20261225](../registro-investigacion/replicacion/fase-1-roles/e05-comparadores-i-parciales-20261225/README.md) propone cinco I parciales y dos E2 de etapa 2; las siete conservan P en etapa 1. SRC-S-0881 continúa P/A porque no se verificó la manifestación editorial. Prefijos históricos de 700 filas y 265 fuentes preservados; proyección 707 filas, 272 fuentes, 176 I, 17 E2 y 654/2.346 decisiones definitivas. [Evidencia y antecedentes en #131](https://github.com/xiidigital/PartyRole-Spec/issues/131); próximo paso: PR agrupado y revisión exacta; [coordinación #76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Fase 1 sigue abierta.
+
 | ID local | Tema | Estado | Issue GitHub | Responsable | Actualizado | Próxima acción / bloqueo |
 |---|---|---|---|---|---|---|
 | <a id="pr-01"></a>[PR-01](../STATUS.md#pr-01) | Consolidación de antecedentes | Cronología cotejada parcialmente; atribuciones pendientes inventariadas | [#4](https://github.com/xiidigital/PartyRole-Spec/issues/4) | César Benjamín | 2026-12-14 | [Inventario de atribuciones pendientes y criterio de cierre](../00-proyecto/discusiones-previas.md#inventario-pendientes). [Detalle de julio](../00-proyecto/discusiones-previas.md#detalle-julio). [Cotejo del 11 y 14 de noviembre](../00-proyecto/discusiones-previas.md#cotejo-noviembre). [Cotejo de marzo–mayo](../00-proyecto/discusiones-previas.md#cotejo-marzo-mayo). [Evidencia](../00-proyecto/discusiones-previas.md#seguimiento-pr-01). |
