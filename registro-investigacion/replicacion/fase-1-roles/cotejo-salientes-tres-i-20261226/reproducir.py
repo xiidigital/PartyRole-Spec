@@ -80,16 +80,24 @@ def parse_references(source_id: str, work_id: str, text: str, pages: int) -> lis
     out, active, started = [], None, False
     for page_no, page in enumerate(text.split("\f"), 1):
         if page_no > pages: break
+        stop = False
         for line in page.splitlines():
             if not started:
                 if re.fullmatch(r"\s*References\s*", line, re.I): started = True
                 continue
+            # SRC-0241 inicia un apéndice en la misma página que la última
+            # referencia. El encabezado se fija antes de incorporar esa línea.
+            if source_id == "SRC-0241" and re.fullmatch(r"\s*A\.\s+Appendix:\s+the TOOI ontology and OntoUML\s*", line, re.I):
+                if active: out.append(active); active = None
+                stop = True
+                break
             m = re.match(r"^\s*\[(\d{1,3})\]\s*(.*)$", line)
             if m:
                 if active: out.append(active)
                 active = {"source_id":source_id,"source_work_id":work_id,"ordinal":int(m.group(1)),"page_pdf":page_no,"raw_reference":m.group(2).strip()}
             elif active and line.strip() and not re.fullmatch(r"\s*\d+\s*", line):
                 active["raw_reference"] += " " + line.strip()
+        if stop: break
     if active: out.append(active)
     for r in out:
         r["doi_literal"] = doi_literal(r["raw_reference"])
@@ -148,7 +156,7 @@ def pair_audit(inputs: dict[str, list[dict]]) -> list[dict]:
         exact_origin_hits=sum(r.get(origin_field,"") in origins for r in entries) if origin_field else 0
         out.append({"artifact":artifact,"registros":len(entries),"pares_unicos":unique_pairs,"interseccion_con_38":overlap38,"origenes_0237_0239_0241_encontrados":exact_origin_hits,"relacion":relation})
     row("#241 · conjunto inicial",a,len(keys13),inter13,"Los 13 pares están incluidos en el archivo de 38.")
-    row("#241 · aristas",b,len(keys38),inter13,"38 pares; contiene exactamente los 13 iniciales.")
+    row("#241 · aristas",b,len(keys38),len(keys38),"38 pares; intersección consigo mismo 38; contiene exactamente los 13 iniciales.")
     row("Salientes-43 · pares únicos",c,len(keys58),inter58,"58 pares disjuntos de los 38; unión 96.")
     incoming=inputs["salientes43_entrantes"]
     incoming_keys={(r["citing_openalex_id"],r["seed_id"]) for r in incoming}

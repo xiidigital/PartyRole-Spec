@@ -67,6 +67,38 @@ def validate_matches(rows, expected, inputs):
     ufo_sources={r['source_work_id'] for r in rows if r['target_identity']=='W4200230695 / DOI:10.3233/ao-210256'}
     assert ufo_sources=={wid for _,wid,_ in rep.SOURCES}, 'aristas UFO omitidas o fusionadas'
 
+LAST_REFERENCE_EXPECTED={
+    'SRC-0237':'Titus Winters, Tom Manshreck, and Hyrum Wright. 2020. Software Engineering at Google. O’Reilly Media, Inc. Retrieved April 18, 2024 from https://learning.oreilly.com/library/view/software-engineering-at/9781492082781/',
+    'SRC-0239':'L. Baker, Persons and Bodies: A Constitution View, 2000. doi:10.1017/ CBO9781139173124.',
+    'SRC-0241':'A. Albuquerque, Giancarlo Guizzardi, An ontological foundation for conceptual modeling datatypes based on semantic reference spaces, IEEE 7th International Conference on Research Challenges in Information Science (RCIS), 1–12 (2013).',
+}
+
+def squeeze(s): return ' '.join(s.split())
+
+def validate_last_reference_bounds(rows):
+    """Contrasta los límites finales con cadenas fijadas, no con parse_references."""
+    for sid,expected in LAST_REFERENCE_EXPECTED.items():
+        source_rows=[r for r in rows if r.get('source_id')==sid]
+        assert source_rows, 'sin última referencia para '+sid
+        last=max(source_rows,key=lambda r:int(r['ordinal']))
+        assert squeeze(last['raw_reference'])==squeeze(expected), 'última referencia contaminada o truncada en '+sid
+    # El apéndice de SRC-0241 empieza después del punto final de [34].
+    raw=rep.git_bytes(next(p for source,_,p in rep.SOURCES if source=='SRC-0241'))
+    text,_=rep.pdf_text(raw)
+    marker='A. Appendix: the TOOI ontology and OntoUML'
+    assert text.count(marker)==1, 'el encabezado del apéndice no es único'
+    last_row=max((r for r in rows if r.get('source_id')=='SRC-0241'),key=lambda r:int(r['ordinal']))
+    assert text.index(marker)>text.index('[34]') and marker not in last_row['raw_reference']
+
+def validate_pair_metrics(audit,inputs):
+    a={(r['origen_id'],r['destino_id']) for r in inputs['pr241_13']}
+    b={(r['origen_id'],r['destino_id']) for r in inputs['pr241_38']}
+    by={r['artifact']:r for r in audit}
+    initial=by['#241 · conjunto inicial']; all38=by['#241 · aristas']
+    assert int(initial['interseccion_con_38'])==len(a & b)==13, 'intersección del conjunto inicial contra 38 alterada'
+    assert int(all38['pares_unicos'])==len(b)==38, 'cardinal del conjunto de 38 alterado'
+    assert int(all38['interseccion_con_38'])==len(b & b)==38, 'auto-intersección del conjunto de 38 debe ser 38'
+
 def main():
     generated=rep.build()
     for name,raw in generated.items():
@@ -86,6 +118,7 @@ def main():
     validate_refs(refs,expected_refs); validate_matches(matches,expected_matches,inputs)
     audit=readcsv(generated['auditoria-pares-previos.csv'])
     assert audit==expected_audit, 'conteo o cruce de expedientes previos cambiado'
+    validate_last_reference_bounds(refs)
     # Verificación explícita de solapamientos, sin sumar entradas como obras.
     a={(r['origen_id'],r['destino_id']) for r in inputs['pr241_13']}
     b={(r['origen_id'],r['destino_id']) for r in inputs['pr241_38']}
@@ -94,11 +127,17 @@ def main():
     assert a<=b and len(a & b)==len(a)
     assert not (b & c)
     assert len(b|c)==len(b)+len(c)
+    validate_pair_metrics(audit,inputs)
     assert not any(r['coincide_con_38_pr241']!='no' for r in inputs['salientes43_cruce58'])
     assert len(matches)==len({(r['source_id'],r['ordinal'],r['target_identity']) for r in matches})
     assert not any(r['target_identity']=='SRC-S-0635' for r in matches), 'coincidencia parcial se convirtió en identidad'
     for sid,ordn in [('SRC-0237','16'),('SRC-0241','24'),('SRC-0241','29')]:
         assert not any(r['source_id']==sid and r['ordinal']==ordn and r['target_identity']=='SRC-S-0635' for r in matches), 'se aceptó título parcial como identidad'
+    tests=[]
+    polluted=[dict(x) for x in refs]
+    last=next(x for x in polluted if x['source_id']=='SRC-0241' and x['ordinal']==str(max(int(y['ordinal']) for y in polluted if y['source_id']=='SRC-0241')))
+    last['raw_reference'] += ' A. Appendix: the TOOI ontology and OntoUML INJECTED FIGURE CAPTION'
+    tests.append(fail_if_invalid(lambda:validate_last_reference_bounds(polluted),'límite independiente del apéndice'))
     assert len(matches)<=len(refs), 'más identidades enlazadas que referencias'
     covered=[r for r in matches if r['estado_par_previo']=='YA_CUBIERTO']
     covered_pairs={(r['source_work_id'],'W4200230695') for r in covered}
@@ -110,7 +149,6 @@ def main():
         assert receipt['seed_id']==wid and receipt['http_status']==200 and receipt['declared_total']==0 and not receipt['results'], 'recibo entrante a fuente no es cero confirmado'
     assert not covered or all(r['target_identity']=='W4200230695 / DOI:10.3233/ao-210256' for r in covered)
     # Mutaciones negativas: omisión, duplicidad, DOI falso, alias ambiguo, conteo, localizador/procedencia.
-    tests=[]
     tests.append(fail_if_invalid(lambda:validate_refs(refs[:-1],expected_refs),'omisión de referencia'))
     dup=refs+[dict(refs[0])]
     tests.append(fail_if_invalid(lambda:validate_refs(dup,expected_refs),'duplicación de referencia'))
@@ -126,8 +164,8 @@ def main():
     tests.append(fail_if_invalid(lambda:validate_matches(dupmatch,expected_matches,inputs),'duplicación de arista'))
     amb=[dict(x) for x in matches]; thesisrow=next(x for x in amb if x['target_identity']=='SRC-029 / W2108234081'); thesisrow['target_identity']='SRC-0029'
     tests.append(fail_if_invalid(lambda:validate_matches(amb,expected_matches,inputs),'alias de identidad ambiguo'))
-    changed_audit=[dict(x) for x in audit]; changed_audit[0]['registros']=str(int(changed_audit[0]['registros'])+1)
-    tests.append(fail_if_invalid(lambda: (_ for _ in ()).throw(AssertionError()) if changed_audit!=expected_audit else None,'conteo histórico alterado'))
+    changed_audit=[dict(x) for x in audit]; next(x for x in changed_audit if x['artifact']=='#241 · aristas')['interseccion_con_38']='13'
+    tests.append(fail_if_invalid(lambda:validate_pair_metrics(changed_audit,inputs),'auto-intersección 38→13'))
     print(f'PASS: salidas reproducidas desde blobs Git fijados; {len(refs)} referencias; {sum(bool(r["doi_normalizado"]) for r in refs)} DOI; {len(matches)} pares de referencia exactos; {len(covered)} ya cubiertos y {len(matches)-len(covered)} sin cobertura previa; {len(refs)-len(matches)} sin conciliación.')
     print(f'PASS: {len(a)}/{len(b)} intersección exacta; {len(c)}/{len(b)} disjuntos; unión {len(b|c)}; {len(covered)} aristas citante→semilla preexistentes identificadas.')
     print('PASS: negativos rechazados ('+', '.join(tests)+').')
