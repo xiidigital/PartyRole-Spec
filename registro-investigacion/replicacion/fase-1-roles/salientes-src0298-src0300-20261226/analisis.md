@@ -1,27 +1,28 @@
-# Citas salientes de las dos ediciones ya versionadas
+# Cotejo bibliográfico de SRC-0298 y SRC-0300
 
-**Fuentes inspeccionadas:** SRC-0298, `Malfunctioning Artifacts: A Step Towards a Realizable-Centered Unifying Account`, DOI/registro catalogado como W7239690225, y SRC-0300, `Using LLMs to Develop Legal Rule Ontologies for Compliance Checking`, W7213994258. Los dos PDF se recuperaron solo desde sus blobs de `main` en `3216065e3304241f4d1c43ae3d82985fe0a4ccc7`. Sus huellas SHA-256 coinciden con las proporcionadas: 6bd8dadda297052dae70d84149a81578f4bfd87b6cef3142aef4aab9be358a03 y 3bc3124a5b39562038dccf0dd6aa5adc444366d8b9251897e41998884148a23a.
+**Fuentes inspeccionadas:** SRC-0298, *Malfunctioning Artifacts: A Step Towards a Realizable-Centered Unifying Account* (W7239690225), y SRC-0300, *Using LLMs to Develop Legal Rule Ontologies for Compliance Checking* (W7213994258). Los originales se leyeron desde sus rutas `ref/pub/` en el corte `3216065e3304241f4d1c43ae3d82985fe0a4ccc7`. Sus SHA-256 son `6bd8dadda297052dae70d84149a81578f4bfd87b6cef3142aef4aab9be358a03` y `3bc3124a5b39562038dccf0dd6aa5adc444366d8b9251897e41998884148a23a`.
 
-## Denominadores y resultado
+## Denominadores y extracción
 
-- SRC-0298: 34 entradas numeradas, PDF pp. 13–14; todas identificables por cita bibliográfica (sin DOI impreso). Una cita proporciona URL de tesis en la referencia 7, no un DOI.
-- SRC-0300: 34 entradas numeradas, PDF pp. 14–16; 30 con DOI impreso (incluidos DOI quebrados por salto de línea que se normalizan en `referencias-extraidas.csv`) y cuatro sin DOI. Cada una conserva título/autoría/venue o un URL bibliográfico; la referencia 21 tiene URL editorial/PII. La ref. 11 dice “forthcoming”: identidad del trabajo citada, edición/publicación no fijada.
-- Total: **68 apariciones**, cada una es una arista bibliográfica directa desde el origen especificado hacia la obra de esa entrada. No se infiere mención en el cuerpo: este pase solo certifica la entrada y su ordinal/página.
-- Hay un destino compartido inequívoco: SRC-0298 ref. 8 y SRC-0300 ref. 19 citan `UFO: Unified Foundational Ontology` (Guizzardi et al., 2022); la segunda entrada aporta DOI 10.3233/ao-210256. Se conservan las dos aristas y sus dos procedencias; son **67 obras destino provisionales y 68 pares dirigidos**.
-- Cotejo de identificadores contra `02-bibliografia/fuentes.csv` y contra los 58 pares de `salientes-43-nuevas-20261222/pares-salientes-unicos.csv`: **0 coincidencias DOI exactas**. También comprobé que los dos W de origen (W7239690225 y W7213994258) no figuran como `origin_id` en esos 58 pares. Esto no es un cero global: solo describe esos dos artefactos fijados.
+- **SRC-0298:** 34 entradas numeradas, PDF pp. 13–14; no imprime DOI en esas entradas. La ref. 7 incluye una URL de tesis. La ref. 11 termina en “forthcoming”: la identidad bibliográfica se conserva, pero la edición o publicación no queda fijada.
+- **SRC-0300:** 34 entradas numeradas, PDF pp. 14–16; 30 incluyen DOI y cuatro no. Los DOI impresos se normalizaron a minúsculas y se comprobaron como subcadena de la referencia literal tras retirar espacios y saltos tipográficos. No se completó ningún DOI desde una fuente externa.
+- **SRC-0300:2:** al pie de la p. 14 aparecen el marcador `5` y la nota “Available respectively at …”. La inspección visual del PDF confirma que es una nota del texto principal situada después de la entrada [2], no parte de `References`. Se excluyó con página y marcador documentados en `manifest.json`; la entrada [2] conserva su DOI completo `10.1111/j.1749-6632.1984.tb16513.x`.
+- **Total:** 68 apariciones bibliográficas dirigidas. Este nivel de evidencia acredita una entrada y su localizador, no que la obra citada se mencione en el cuerpo.
 
-## Interpretación
+SRC-0298:8 y SRC-0300:19 parecen citar *UFO: Unified Foundational Ontology* (Guizzardi et al., 2022); solo la segunda imprime DOI `10.3233/ao-210256`. Se preservan las dos procedencias y no se fusionan versiones por título.
 
-Los 68 pares de origen → obra citada son evidencia textual nueva y exacta a nivel de bibliografía numerada, no coincidencias anteriores en el registro. La identidad destino es fuerte cuando la entrada trae DOI completo; es bibliográfica por título, autores, año y publicación cuando no trae DOI. Las refs sin DOI no se degradan automáticamente a ambigüedad. La referencia 11 de SRC-0298 (“forthcoming”) queda con **edición/estado editorial pendiente**, aunque el título/autoría son identificables. En SRC-0300, la ref. 2 y varios DOI que cruzan salto de renglón se conservan como cita bibliográfica completa; la extracción con layout y el raw citation quedan íntegros para verificar el join.
+## Cruce reproducible con artefactos fijados
 
-No se reasigna ningún W, no se cambia el catálogo ni el piloto, y no se declara elegibilidad de los destinos ni cobertura completa de fase 1.
+`extraer.py` y `verificar.py` leen estos objetos exactos; sus hashes, conteos y rutas se registran en `manifest.json` y `cruce-preexistente.csv`:
 
-## Reproducción
+1. `02-bibliografia/fuentes.csv`, catálogo de 291 filas en `3216065e3304241f4d1c43ae3d82985fe0a4ccc7`.
+2. `salientes-43-nuevas-20261222/pares-salientes-unicos.csv`, con 58 pares en el mismo corte.
+3. Los cuatro insumos versionados de #241 en el head `6093728e483ad3fd536e83bd4a4c5f724cd58051`: `referencias-dirigidas.csv` (13 pares) y `adenda-12-pares-documentales.md`, `adenda-seis-origenes.md`, `adenda-dos-origenes-finales.md` (12, 9 y 4 pares). La reconstrucción de 38 pares exige locators únicos.
 
-En la carpeta de este scratch:
+El cálculo encuentra cero DOI de las referencias en el catálogo y cero en `destination_doi` de los 58 pares de salientes-43. Los IDs de origen W7239690225 y W7213994258 no coinciden exactamente con origen ni destino en los 58 pares o en los 38 pares reconstruidos de #241. El artefacto de #241 no almacena DOI por destino; no se declara un resultado DOI contra esos 38 pares. No se compara por similitud de título. Estos ceros describen solamente los campos y artefactos citados.
 
-```sh
-python extract_refs.py
-```
+Los negativos del verificador rechazan DOI no respaldado por la cita literal, cambio en un conteo del cruce, DOI con identidad de catálogo ambigua, omisión, duplicidad y colapso de las dos procedencias de UFO.
 
-El script vuelve a extraer las 68 entradas con ordinal y página PDF desde los dos blobs fijados, guarda el texto bibliográfico completo en `referencias-extraidas.csv` y cruza DOI exacto normalizado contra `fuentes-main-3216065e.csv`. Para cotejo con los pares existentes se compara DOI normalizado y W de origen con `pares-salientes-main.csv`. CSV y script son derivados del material versionado, no reemplazan los PDF ni el registro de origen.
+## Alcance
+
+No se asigna W a ninguna referencia citada, no se modifica el catálogo ni el piloto, no se determina elegibilidad y no se propone inclusión. Las relaciones bibliográficas no equivalen a citas en cuerpo ni a una ronda de parada de E-05.
