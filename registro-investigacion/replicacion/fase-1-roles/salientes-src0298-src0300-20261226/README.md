@@ -1,24 +1,27 @@
-# Citas salientes de SRC-0298 y SRC-0300
+# Referencias salientes de SRC-0298 y SRC-0300
 
-Este expediente contiene la extracción de las 34 entradas numeradas de cada uno de los dos PDF CC BY ya versionados en `main` `3216065e3304241f4d1c43ae3d82985fe0a4ccc7`. Los PDF no se copian aquí: el paquete se refiere a sus rutas originales `ref/pub/SRC-0298_toyoshima-jansen-malfunctioning-artifacts.pdf` y `ref/pub/SRC-0300_sartor-francesconi-wyner-legal-rule-ontologies.pdf` y a sus SHA-256 fijados abajo.
+Este expediente registra las referencias numeradas de dos PDF CC BY ya versionados en el corte `3216065e3304241f4d1c43ae3d82985fe0a4ccc7`. Conserva 34 entradas de SRC-0298 y 34 de SRC-0300 con ordinal de bibliografía y página física del PDF. No incluye copias de los PDF.
 
-Cada fila conserva el texto completo citado, ordinal y página física PDF. El par de bibliografía es dirigido desde el origen al destino citado; no prueba que la obra se mencione en el cuerpo, no convierte un destino en candidato elegible y no cambia una decisión E-05. Si una cita carece de DOI se preserva título y datos bibliográficos; no se inventa W. La ref. 11 de SRC-0298 conserva su incertidumbre de “forthcoming”.
+El cotejo de DOIs se valida contra la cadena bibliográfica conservada en `referencias.csv`, y se calcula contra los objetos Git exactos fijados en `manifest.json`: el catálogo `02-bibliografia/fuentes.csv`, los 58 pares de `salientes-43-nuevas-20261222` y la reconstrucción de 38 pares de #241. Las cuatro entradas versionadas de #241 producen 13 + 12 + 9 + 4 = 38 pares. Ese artefacto de 38 pares no tiene DOI por destino; por ello se comparan sus IDs W exactos y no se afirma un resultado DOI para él.
 
-Resultado reproducible: 68 apariciones, 34+34; 68 pares bibliográficos dirigidos. Se preservan por separado SRC-0298:8 y SRC-0300:19, que aparentemente citan la misma obra UFO 2022; 67 destinos es subtotal provisional, sin fusionar ediciones automáticamente. El cruce exacto de DOI contra catálogo y pares salientes previos no da coincidencias. No se toca ningún maestro/archivo compartido ni registros de selección.
+Las bibliografías registran relaciones dirigidas obra citante → obra citada. No prueban menciones en el cuerpo, elegibilidad E-05 ni inclusión. SRC-0298:11 queda con estado editorial “forthcoming”; las dos entradas que parecen apuntar a UFO se conservan como aristas independientes, sin fusionar ediciones.
 
-## Reproducción y verificación
+## Reproducción desde la raíz del repositorio
 
-```sh
-python3 extraer.py
-python3 verificar.py
-sha256sum -c SHA256SUMS
+```bash
+python registro-investigacion/replicacion/fase-1-roles/salientes-src0298-src0300-20261226/extraer.py
+python registro-investigacion/replicacion/fase-1-roles/salientes-src0298-src0300-20261226/verificar.py
+(cd registro-investigacion/replicacion/fase-1-roles/salientes-src0298-src0300-20261226 && sha256sum -c SHA256SUMS)
 ```
 
-`extraer.py` reconstruye `referencias.csv` leyendo los dos archivos desde `ref/pub/`; `verificar.py` exige 34 entradas por fuente, 68 locators únicos y el par común conservado, y rechaza negativos sintéticos de omisión y duplicación.
+`extraer.py` reconstruye `referencias.csv` desde los PDF ya versionados y calcula `cruce-preexistente.csv` desde los insumos Git fijados. `verificar.py` es de solo lectura: reconstruye ambos resultados en memoria, valida huellas y procedencias, y prueba controles negativos. Requiere que el checkout contenga los objetos Git indicados en `manifest.json`; no usa red ni consulta proveedores.
 
-SHA-256 de los originales en main:
+## Resultados del cruce
 
-- SRC-0298: `6bd8dadda297052dae70d84149a81578f4bfd87b6cef3142aef4aab9be358a03`
-- SRC-0300: `3bc3124a5b39562038dccf0dd6aa5adc444366d8b9251897e41998884148a23a`
+La extracción produjo 68 apariciones y validó que los 30 DOI normalizados aparecen en la cita literal tras quitar espacios de maquetación y normalizar a minúsculas. El cruce calculado encontró cero coincidencias DOI con las 291 filas del catálogo y cero con `destination_doi` de los 58 pares de salientes-43. Los IDs de origen W7239690225 y W7213994258 no aparecen como origen ni destino en los 58 pares de salientes-43 ni en los 38 de #241. El resultado es local a estos tres insumos fijados y no equivale a cero citas globales.
 
-No se copia ningún original al PR.
+La referencia SRC-0300:2 termina en su DOI impreso. El marcador 5 y la nota sobre Waymo/nuScenes que aparecen al pie de esa página pertenecen al texto principal, no a `References`; se conservan como exclusión trazada en el manifiesto, no dentro de la cita.
+
+## Integridad
+
+Los SHA-256 de los originales y los objetos Git, hashes y conteos de los insumos de cruce constan en `manifest.json`. `SHA256SUMS` fija los siete archivos del expediente salvo el propio manifiesto de sumas.
