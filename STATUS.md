@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
+### E-05 · dos lecturas R6; W439 retenido en P por versión no fijada · propuesta 26-12-2026
+
+Sobre la base integrada `9f586410061c27a727b1a25dc70cf8eea3509f52`, el lote propone I parciales de etapa 2 para W4283322020 y W4414847913; ambas conservan P en etapa 1. W4398796342 permanece P/P: la copia inspeccionada no indica `vN` y no hay huella previa verificable de esa manifestación. No se infiere versión por fecha o extensión ni se repite descarga. Los límites excluyen inferencias de identidad jurídica, autoridad o mandato. El candidato proyecta 727 filas de piloto, 295 fuentes, 197 I y 675/2.346 decisiones definitivas (1.671 pendientes). Solo W441 se conserva en `ref/pub`, con CC BY 4.0 expresa; W428 no se redistribuye. No hay consultas nuevas de citas; el corte base de recibos sigue en 176/195. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-textos-r6-participacion-20261226/README.md) · seguimiento en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). La propuesta requiere revisión e integración; la fase 1 sigue abierta.
+
 ### E-05 · dos textos CEUR preservados con selección sin cambios · 26-12-2026
 
 La base integrada tras #341 es main 3216065e3304241f4d1c43ae3d82985fe0a4ccc7: 725 filas de piloto, 291 fuentes, 195 I y 17 E2; 673/2.346 decisiones definitivas y 1.673 pendientes. Se preservan dos ediciones CEUR cuya primera página declara CC BY 4.0: W7135890419 y W7157077791. La segunda lectura mantiene ambas en P; no se agregan filas al piloto ni se reduce el saldo. El registro bibliográfico candidato pasa de 291 a 293; los recibos permanecen en 176/195, con 19 pendientes. Véase el [expediente de preservación](registro-investigacion/replicacion/fase-1-roles/e05-preservacion-ceur-20261226/README.md) y su verificador. Fase 1 sigue abierta.
