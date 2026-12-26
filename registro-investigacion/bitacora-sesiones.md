@@ -1,5 +1,15 @@
 # Bitácora de sesiones
 
+## 2026-12-25 · E-05 · ocho cotejos y preflight de identidad/custodia
+
+Sobre main 2589e10ac378928a3b7af46f0e400f1067624518 (#336 integrado), el piloto mantiene 701 filas, 266 fuentes y 172 I; la cohorte histórica contiene 648 decisiones definitivas de 2.346 y 1.698 pendientes. #336 solo incorporó tres artefactos del contraste S-0274; #151 sigue abierto porque faltan originales y no se demostró I01/I02.
+
+Se cotejaron ocho ediciones completas ya conservadas en custodia privada. El paquete local propone seis I parciales y dos E2 en etapa 2; las ocho filas permanecen P en etapa 1. Las claves son W1120277747, SRC-S-0262/W1615678625, SRC-S-0107/W1780129034, SRC-S-0234, SRC-059/W1972567977, W3111298435, SRC-S-0198 y SRC-S-0881/W1996579183. Los localizadores, versiones y límites constan por fila en el expediente. No se redistribuyen los originales ni sus huellas.
+
+El preflight exacto contra el piloto, el catálogo y el saldo distingue claves, alias W y DOI. W3111298435 y SRC-S-0198 no tienen fila ni DOI coincidente en la base y se proponen una sola vez; el manuscrito de SRC-S-0198 no se equipara al VOR ligado por DOI. W2040003745 no tiene copia exacta encontrada y sigue P. SRC-S-0196 continúa P por versión; SRC-S-0246/W4406978847, SRC-S-0879 y SRC-S-0799 no se incorporan sin custodia exacta materializada. W4381888725 sigue en su fila histórica P/A; no se crea un duplicado y cualquier transición futura deberá modificar esa misma fila con evidencia acreditada.
+
+La proyección condicionada es 709 filas de piloto, 274 fuentes, 178 I y 17 E2; el saldo histórico pasaría a 656/2.346 definitivas y 1.690 pendientes. La generación preserva los prefijos de piloto, fuentes y referencias; se añadieron preflight, manifiesto y hashes, con 19 negativos offline. El paquete aún es local, sin PR o integración. Siguiente paso: validar desde copia limpia, publicar un único PR ligado a #131 y #76, solicitar revisión del head exacto y esperar coordinación para integración. La fase 1 permanece abierta.
+
 ## 2026-12-25 · E-05 · comparadores contextuales y participación
 
 Verifiqué #333 en `main` `522bd9ef8f81c14e90af7e68a568ff76642e3ab2`: merge con padres `2344b27e` y `d37133a6`, revisión exacta limpia y árbol `92e27f480369361248dfe2ba4c3733d38f457440`. El corte integrado tiene 700 filas de piloto, 265 fuentes, 171 I, 647/2.346 decisiones definitivas, 1.699 pendientes y recibos 164/171. La primera versión de #334 propuso cinco I parciales y dos E2. La revisión encontró que tres textos públicos citados no estaban preservados en `ref/pub/`; una búsqueda exacta en Library tampoco encontró esas copias. Para cumplir AGENTS.md, SRC-S-0262, SRC-059 y SRC-035 se retienen como P de etapa 2 hasta preservar las ediciones exactas. Se mantienen cuatro decisiones formalizables: I para W2035527853, W1120277747 y SRC-S-0234; E2 para SRC-S-0107. SRC-S-0881 sigue P/A por versión no verificada. El hallazgo también detectó una coma sin entrecomillar en el título de SRC-S-0262; se corrigió y el lector/verificador ahora rechaza filas CSV con celdas sobrantes o faltantes. No se hicieron nuevas búsquedas ni descargas.
