@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construye tres propuestas I y una E2; preserva fuentes aún no archivadas como P."""
+"""Construye una propuesta I; preserva fuentes no archivadas como P."""
 from __future__ import annotations
 
 import csv
@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 BASE = "522bd9ef8f81c14e90af7e68a568ff76642e3ab2"
-SUPERSEDED_CANDIDATE = "b64a8745535f0ead92506a4bbfe048d5f44e1ef3"
+SUPERSEDED_CANDIDATE = "7007ad1377414e18fc94c4c562be4c69a42e2f2c"
 PILOT = "registro-investigacion/piloto.csv"
 CATALOG = "02-bibliografia/fuentes.csv"
 SALDO = "registro-investigacion/replicacion/fase-1-roles/frontera7f-admin304-20261225/saldo-historico-1749.csv"
@@ -18,11 +18,11 @@ PACKAGE = Path(__file__).resolve().parent
 PILOT_FIELDS = ["fecha", "responsable", "id", "etapa1", "motivo", "etapa2", "pendiente", "duplicado_de", "motivo_etapa2"]
 SOURCE_FIELDS = ["id", "authors", "year", "title", "source_type", "doi", "url", "accessed_on", "access_level", "status", "related_rq", "notes"]
 EXPECTED_I = {
-    "W2035527853", "W1120277747", "SRC-S-0234"
+    "W2035527853"
 }
-EXPECTED_E2 = {"SRC-S-0107"}
+EXPECTED_E2: set[str] = set()
 PENDING = "SRC-S-0881"
-PENDING_PRESERVATION = {"SRC-S-0262", "SRC-059", "SRC-035"}
+PENDING_PRESERVATION = {"W1120277747", "SRC-S-0262", "SRC-S-0107", "SRC-S-0234", "SRC-059", "SRC-035"}
 DECIDED_KEYS = EXPECTED_I | EXPECTED_E2
 ALL_KEYS = DECIDED_KEYS | PENDING_PRESERVATION | {PENDING}
 REVIEW_REFS = [
@@ -101,23 +101,23 @@ def sha_manifest(repo: Path, base_pilot: bytes, base_catalog: bytes, candidate_p
     base_tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{BASE}^{{tree}}"], text=True).strip()
     decision_bytes = (PACKAGE / "decisiones.csv").read_bytes()
     return {
-        "schema": "e05-comparadores-i-parciales-8-v1",
+        "schema": "e05-comparadores-i-parciales-8-v2",
         "base_commit": BASE,
         "superseded_candidate_commit": SUPERSEDED_CANDIDATE,
         "base_tree": base_tree,
         "cohort_denominator": 2346,
         "base_historical_definitive": 647,
-        "candidate_historical_definitive": 651,
-        "candidate_historical_pending": 1695,
+        "candidate_historical_definitive": 648,
+        "candidate_historical_pending": 1698,
         "base_pilot_rows": 700,
-        "candidate_pilot_rows": 704,
+        "candidate_pilot_rows": 701,
         "base_source_rows": 265,
-        "candidate_source_rows": 269,
+        "candidate_source_rows": 266,
         "base_stage2_i": 171,
-        "candidate_stage2_i": 174,
+        "candidate_stage2_i": 172,
         "base_stage2_e2": 15,
-        "candidate_stage2_e2": 16,
-        "source_decisions": {key: "I" for key in sorted(EXPECTED_I)} | {key: "E2" for key in sorted(EXPECTED_E2)} | {key: "P (preservación pendiente)" for key in sorted(PENDING_PRESERVATION)} | {PENDING: "P/A"},
+        "candidate_stage2_e2": 15,
+        "source_decisions": {key: "I" for key in sorted(EXPECTED_I)} | {key: "P (preservación pendiente)" for key in sorted(PENDING_PRESERVATION)} | {PENDING: "P/A"},
         "pilot_additions": [row["id"] for row in pilot_delta],
         "source_additions": [row["id"] for row in source_delta],
         "review_refs": REVIEW_REFS,
@@ -126,7 +126,7 @@ def sha_manifest(repo: Path, base_pilot: bytes, base_catalog: bytes, candidate_p
         "base_source_sha256": sha(base_catalog),
         "candidate_source_sha256": sha(candidate_catalog),
         "decisiones_sha256": sha(decision_bytes),
-        "candidate_scope": "three partial stage2 inclusions and one full-text E2 decision; three additional candidates remain P until exact public copies are preserved under AGENTS rule 5; SRC-S-0881 stays P/A; no private material redistributed",
+        "candidate_scope": "one partial stage2 inclusion; six candidates remain P pending exact-source preservation under AGENTS rule 5; SRC-S-0881 stays P/A; no private material redistributed",
         "public_artifact_sha256": {
             path: sha((repo / path).read_bytes())
             for path in ["README.md", "STATUS.md", "incidencias/indice.md", "registro-investigacion/bitacora-sesiones.md"]
@@ -145,7 +145,7 @@ def build() -> None:
     (PACKAGE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sums = "".join(f"{sha((repo / path).read_bytes())}  {path}\n" for path in sorted(SUM_PATHS))
     (PACKAGE / "SHA256SUMS").write_text(sums, encoding="utf-8")
-    print("OK: constructor idempotente; tres I y una E2 en piloto/fuentes; tres candidatas en P por preservación pendiente y SRC-S-0881 en P/A; prefijos base conservados.")
+    print("OK: constructor idempotente; una I en piloto/fuentes; seis candidatas P por preservación pendiente y SRC-S-0881 en P/A; prefijos base conservados.")
 
 
 if __name__ == "__main__":
