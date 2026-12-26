@@ -28,25 +28,29 @@ def verify_payload(repo: Path, pilot_bytes: bytes, source_bytes: bytes, bib_byte
     decisions = decisions if decisions is not None else construir.read_rows(construir.PACKAGE / "decisiones.csv")
     pilot_delta = pilot_delta if pilot_delta is not None else real_pilot
     source_delta = source_delta if source_delta is not None else real_sources
-    if {r.get("identidad_historica") for r in decisions} != construir.KEYS or len(decisions) != 3:
-        fail("decisiones.csv debe contener exactamente las tres identidades R6")
+    if {r.get("identidad_historica") for r in decisions} != construir.DECISION_KEYS or len(decisions) != 3:
+        fail("decisiones.csv debe contener las tres identidades R6 y su estado real")
     if len({r["identidad_historica"] for r in decisions}) != 3:
         fail("identidad histórica duplicada")
     by_key = {r["identidad_historica"]: r for r in decisions}
     for key, row in by_key.items():
         if row["openalex_id"] != key or row["doi"] != construir.DOI_BY_KEY[key]:
             fail(f"ID/DOI no corresponde a {key}")
-        if row["decision_etapa1"] != "P" or row["decision_etapa2"] != "I":
+        expected_stage2 = "I" if key in construir.CANDIDATE_KEYS else "P"
+        if row["decision_etapa1"] != "P" or row["decision_etapa2"] != expected_stage2:
             fail(f"categoría E-05 no corresponde a {key}")
-        if row["source_id"] != construir.SOURCE_BY_KEY[key] or not all(row[k] for k in ("titulo", "version_y_acceso", "localizadores", "evidencia_y_alcance", "limite", "referencia")):
+        expected_source_id = construir.SOURCE_BY_KEY.get(key, "")
+        if row["source_id"] != expected_source_id or not all(row[k] for k in ("titulo", "version_y_acceso", "localizadores", "evidencia_y_alcance", "limite", "referencia")):
             fail(f"evidencia o procedencia incompleta para {key}")
+    if "no fijada" not in by_key["W4398796342"]["version_y_acceso"].lower():
+        fail("W4398796342 debe permanecer P/P mientras su versión no esté fijada")
 
-    if pilot_delta != real_pilot or len(pilot_delta) != 3 or {r["id"] for r in pilot_delta} != construir.KEYS:
-        fail("piloto_delta.csv debe conservar las tres identidades exactas")
+    if pilot_delta != real_pilot or len(pilot_delta) != 2 or {r["id"] for r in pilot_delta} != construir.CANDIDATE_KEYS:
+        fail("piloto_delta.csv debe conservar solo las dos identidades respaldadas")
     if any(r["etapa1"] != "P" or r["etapa2"] != "I" or r["pendiente"] or r["duplicado_de"] for r in pilot_delta):
         fail("el delta promueve etapa 1, agrega pendiente o marca duplicado")
-    if source_delta != real_sources or len(source_delta) != 3 or {r["id"] for r in source_delta} != set(construir.SOURCE_BY_KEY.values()):
-        fail("fuentes_delta.csv debe contener las tres fichas exactas")
+    if source_delta != real_sources or len(source_delta) != 2 or {r["id"] for r in source_delta} != set(construir.SOURCE_BY_KEY.values()):
+        fail("fuentes_delta.csv debe contener solo las dos fichas respaldadas")
 
     pilot_fields, base_pilot_rows = construir.rows_from_bytes(base_pilot, construir.PILOT)
     source_fields, base_source_rows = construir.rows_from_bytes(base_sources, construir.SOURCES)
@@ -55,7 +59,7 @@ def verify_payload(repo: Path, pilot_bytes: bytes, source_bytes: bytes, bib_byte
     if current_pilot_fields != pilot_fields or current_source_fields != source_fields:
         fail("encabezado CSV alterado")
     base_ids = [r["id"] for r in base_pilot_rows]
-    if len(base_ids) != len(set(base_ids)) or set(base_ids) & construir.KEYS:
+    if len(base_ids) != len(set(base_ids)) or set(base_ids) & construir.DECISION_KEYS:
         fail("una identidad nueva ya existe o hay duplicados en el piloto base")
     base_source_ids = {r["id"] for r in base_source_rows}
     base_dois = {norm_doi(r["doi"]) for r in base_source_rows if r["doi"]}
@@ -74,7 +78,7 @@ def verify_payload(repo: Path, pilot_bytes: bytes, source_bytes: bytes, bib_byte
     saldo_by_id = {r["identidad"]: r for r in saldo}
     if len(saldo_by_id) != len(saldo):
         fail("identidad duplicada en el saldo histórico")
-    for key in construir.KEYS:
+    for key in construir.DECISION_KEYS:
         row = saldo_by_id.get(key)
         if not row or row["categoria_documental"] != "MATRIZ" or row["estado_cientifico_en_main"] != "SIN_FILA_DEFINITIVA" or row["decision_origen_inventario"] != "P_PENDIENTE":
             fail(f"estado de origen distinto al corte para {key}")
@@ -94,7 +98,7 @@ def verify_payload(repo: Path, pilot_bytes: bytes, source_bytes: bytes, bib_byte
     for key, source_id in construir.SOURCE_BY_KEY.items():
         if source_by_id[source_id]["title"] != raw_records[key]["title"]:
             fail(f"título bibliográfico no coincide con el raw R6 de {key}")
-    if by_key["W4283322020"]["titulo"] != raw_records["W4283322020"]["title"] or by_key["W4398796342"]["titulo"] != raw_records["W4398796342"]["title"] or by_key["W4414847913"]["titulo"] != raw_records["W4414847913"]["title"]:
+    if any(by_key[key]["titulo"] != raw_records[key]["title"] for key in construir.DECISION_KEYS):
         fail("título en decisiones no coincide con la metadata R6 exacta")
 
     if current_pilot_rows != base_pilot_rows + pilot_delta:
@@ -110,10 +114,10 @@ def verify_payload(repo: Path, pilot_bytes: bytes, source_bytes: bytes, bib_byte
     bib_keys = re.findall(rb"@\w+\s*\{\s*([^,\s]+)", bib_bytes)
     base_bib_keys = set(re.findall(rb"@\w+\s*\{\s*([^,\s]+)", base_bib))
     candidate_bib_keys = set(bib_keys)
-    if len(bib_keys) != len(candidate_bib_keys) or candidate_bib_keys - base_bib_keys != {b"SRC0311", b"SRC0312", b"SRC0313"}:
-        fail("claves BibTeX duplicadas o incompletas")
-    if len(current_pilot_rows) != 728 or len(current_source_rows) != 296 or sum(r["etapa2"] == "I" for r in current_pilot_rows) != 198:
-        fail("conteo de piloto/fuentes/I candidato no es 728/296/198")
+    if len(bib_keys) != len(candidate_bib_keys) or candidate_bib_keys - base_bib_keys != {b"SRC0311", b"SRC0312"}:
+        fail("claves BibTeX duplicadas, omitidas o W439 indebidamente formalizada")
+    if len(current_pilot_rows) != 727 or len(current_source_rows) != 295 or sum(r["etapa2"] == "I" for r in current_pilot_rows) != 197:
+        fail("conteo de piloto/fuentes/I candidato no es 727/295/197")
     if sum(r["etapa2"] == "E2" for r in current_pilot_rows) != 17:
         fail("el candidato cambia E2")
     if len(pdf_bytes) != construir.PUBLIC_PDF_BYTES or hashlib.sha256(pdf_bytes).hexdigest() != construir.PUBLIC_PDF_SHA256:
@@ -138,14 +142,30 @@ def negative_controls(repo: Path, base_pilot: bytes, base_sources: bytes, base_b
     substituted = copy.deepcopy(decisions)
     substituted[0]["identidad_historica"] = "W4283322021"
     checks.append(("identidad sustituida", lambda: verify_payload(repo, candidate_pilot, candidate_sources, candidate_bib, pdf_bytes, substituted)))
+    promoted_w439 = copy.deepcopy(decisions)
+    w439 = next(r for r in promoted_w439 if r["identidad_historica"] == "W4398796342")
+    w439["decision_etapa2"] = "I"
+    w439["source_id"] = "SRC-0313"
+    checks.append(("W439 promovido sin versión fijada", lambda: verify_payload(repo, candidate_pilot, candidate_sources, candidate_bib, pdf_bytes, promoted_w439)))
     promoted = copy.deepcopy(pilot_delta)
     promoted[0]["etapa1"] = "E1"
     checks.append(("promoción improcedente de etapa 1", lambda: verify_payload(repo, candidate_pilot, candidate_sources, candidate_bib, pdf_bytes, decisions, promoted, source_delta)))
     checks.append(("fila omitida", lambda: verify_payload(repo, base_pilot + construir.encode_rows(pilot_delta[:-1], construir.PILOT_FIELDS), candidate_sources, candidate_bib, pdf_bytes)))
     checks.append(("fila duplicada", lambda: verify_payload(repo, base_pilot + construir.encode_rows(pilot_delta + [pilot_delta[0]], construir.PILOT_FIELDS), candidate_sources, candidate_bib, pdf_bytes)))
     substituted_delta = copy.deepcopy(pilot_delta)
-    substituted_delta[0]["id"] = "W4283322021"
+    substituted_delta[0]["id"] = "W4398796342"
     checks.append(("ID W sustituido", lambda: verify_payload(repo, base_pilot + construir.encode_rows(substituted_delta, construir.PILOT_FIELDS), candidate_sources, candidate_bib, pdf_bytes, decisions, substituted_delta, source_delta)))
+    unversioned_w439_pilot = copy.deepcopy(pilot_delta)
+    extra_w439 = copy.deepcopy(pilot_delta[0])
+    extra_w439["id"] = "W4398796342"
+    unversioned_w439_pilot.append(extra_w439)
+    checks.append(("fila piloto W439 añadida sin versión", lambda: verify_payload(repo, base_pilot + construir.encode_rows(unversioned_w439_pilot, construir.PILOT_FIELDS), candidate_sources, candidate_bib, pdf_bytes, decisions, unversioned_w439_pilot, source_delta)))
+    unversioned_w439_source = copy.deepcopy(source_delta)
+    extra_source = copy.deepcopy(source_delta[0])
+    extra_source["id"] = "SRC-0313"
+    extra_source["doi"] = construir.DOI_BY_KEY["W4398796342"]
+    unversioned_w439_source.append(extra_source)
+    checks.append(("ficha bibliográfica W439 añadida sin versión", lambda: verify_payload(repo, candidate_pilot, base_sources + construir.encode_rows(unversioned_w439_source, construir.SOURCE_FIELDS), candidate_bib, pdf_bytes, decisions, pilot_delta, unversioned_w439_source)))
     bad_sources = copy.deepcopy(source_delta)
     bad_sources[0]["doi"] = "10.0000/incorrecto"
     checks.append(("DOI discordante", lambda: verify_payload(repo, candidate_pilot, base_sources + construir.encode_rows(bad_sources, construir.SOURCE_FIELDS), candidate_bib, pdf_bytes, decisions, pilot_delta, bad_sources)))
@@ -175,7 +195,7 @@ def main() -> None:
         fail("SHA256SUMS no coincide con los archivos enumerados")
     negatives = negative_controls(repo, base_pilot, base_sources, base_bib, candidate_pilot, candidate_sources, candidate_bib, pdf_bytes,
                                   construir.read_rows(construir.PACKAGE / "decisiones.csv"), pilot_delta, source_delta)
-    print(f"OK: 3 identidades exactas, prefijos, raw R6, saldos, licencia/bytes, manifest y hashes; {negatives} controles negativos.")
+    print(f"OK: 3 identidades conciliadas (2 I, W439 en P/P), prefijos, raw R6, saldos, licencia/bytes, manifest y hashes; {negatives} controles negativos.")
 
 
 if __name__ == "__main__":

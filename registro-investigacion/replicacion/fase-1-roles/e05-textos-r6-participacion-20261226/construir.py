@@ -19,8 +19,9 @@ PACKAGE = Path(__file__).resolve().parent
 PACKAGE_REL = str(PACKAGE.relative_to(PACKAGE.parents[3]))
 PILOT_FIELDS = ["fecha", "responsable", "id", "etapa1", "motivo", "etapa2", "pendiente", "duplicado_de", "motivo_etapa2"]
 SOURCE_FIELDS = ["id", "authors", "year", "title", "source_type", "doi", "url", "accessed_on", "access_level", "status", "related_rq", "notes"]
-KEYS = {"W4283322020", "W4398796342", "W4414847913"}
-SOURCE_BY_KEY = {"W4283322020": "SRC-0312", "W4398796342": "SRC-0313", "W4414847913": "SRC-0311"}
+DECISION_KEYS = {"W4283322020", "W4398796342", "W4414847913"}
+CANDIDATE_KEYS = {"W4283322020", "W4414847913"}
+SOURCE_BY_KEY = {"W4283322020": "SRC-0312", "W4414847913": "SRC-0311"}
 DOI_BY_KEY = {
     "W4283322020": "10.48550/arxiv.2206.09864",
     "W4398796342": "10.48550/arxiv.2405.14067",
@@ -114,14 +115,14 @@ def manifest(repo: Path) -> dict:
     tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{BASE}^{{tree}}"], text=True).strip()
     pdf_bytes = (repo / PDF).read_bytes()
     return {
-        "schema": "e05-textos-r6-participacion-3-v1",
+        "schema": "e05-textos-r6-participacion-2-v2",
         "base_commit": BASE,
         "base_tree": tree,
         "cohort_denominator": 2346,
         "historical_definitive_base": 673,
-        "historical_definitive_candidate": 676,
+        "historical_definitive_candidate": 675,
         "historical_pending_base": 1673,
-        "historical_pending_candidate": 1670,
+        "historical_pending_candidate": 1671,
         "pilot_rows_base": len(rows_from_bytes(base_pilot, PILOT)[1]),
         "pilot_rows_candidate": len(rows_from_bytes(candidate_pilot, PILOT)[1]),
         "source_rows_base": len(rows_from_bytes(base_sources, SOURCES)[1]),
@@ -129,17 +130,25 @@ def manifest(repo: Path) -> dict:
         "stage2_i_base": sum(r["etapa2"] == "I" for r in rows_from_bytes(base_pilot, PILOT)[1]),
         "stage2_i_candidate": sum(r["etapa2"] == "I" for r in rows_from_bytes(candidate_pilot, PILOT)[1]),
         "stage2_e2_candidate": sum(r["etapa2"] == "E2" for r in rows_from_bytes(candidate_pilot, PILOT)[1]),
-        "historical_identities": sorted(KEYS),
-        "decisions": {k: {"stage1": "P", "stage2": "I", "source_id": SOURCE_BY_KEY[k], "doi": DOI_BY_KEY[k]} for k in sorted(KEYS)},
+        "historical_identities": sorted(DECISION_KEYS),
+        "decisions": {
+            k: {
+                "stage1": "P",
+                "stage2": "I" if k in CANDIDATE_KEYS else "P",
+                "source_id": SOURCE_BY_KEY.get(k),
+                "doi": DOI_BY_KEY[k],
+            }
+            for k in sorted(DECISION_KEYS)
+        },
         "pilot_delta_ids": [r["id"] for r in pilot_delta],
         "source_delta_ids": [r["id"] for r in source_delta],
         "base_sha256": {PILOT: sha(base_pilot), SOURCES: sha(base_sources), BIB: sha(base_bib)},
         "candidate_sha256": {PILOT: sha(candidate_pilot), SOURCES: sha(candidate_sources), BIB: sha(candidate_bib)},
         "public_artifact": {"path": PDF, "bytes": len(pdf_bytes), "sha256": sha(pdf_bytes), "license": "CC BY 4.0, declarada en el artículo"},
-        "raw_metadata_sha256": {RAW_BY_KEY[k][0]: RAW_BY_KEY[k][1] for k in sorted(KEYS)},
+        "raw_metadata_sha256": {RAW_BY_KEY[k][0]: RAW_BY_KEY[k][1] for k in sorted(DECISION_KEYS)},
         "tracked_file_sha256": {p: sha((repo / p).read_bytes()) for p in TRACKED_CHECKS if (repo / p).exists() and p != f"{PACKAGE_REL}/manifest.json"},
         "receipt_cut_base": "176/195; este bloque no ejecuta consultas de citas",
-        "scope": "Tres I parciales de etapa 2, todas con P en etapa 1; un PDF CC BY 4.0 preservado, dos PDF privados no redistribuidos; sin modificación de E-05.",
+        "scope": "Dos I parciales de etapa 2, ambas con P en etapa 1; W4398796342 permanece P/P porque la copia inspeccionada no fija una versión ni hay huella previa de esa manifestación; un PDF CC BY 4.0 preservado y un PDF privado no redistribuido.",
     }
 
 
@@ -156,7 +165,7 @@ def build() -> None:
         if path.exists():
             entries.append(f"{sha(path.read_bytes())}  {p}\n")
     (PACKAGE / "SHA256SUMS").write_text("".join(entries), encoding="utf-8")
-    print("OK: prefijos preservados; 3 filas P/I y 3 fuentes agregadas; una copia CC BY verificada.")
+    print("OK: prefijos preservados; 2 filas P/I y 2 fuentes agregadas; una P/P retenida; una copia CC BY verificada.")
 
 
 if __name__ == "__main__":
