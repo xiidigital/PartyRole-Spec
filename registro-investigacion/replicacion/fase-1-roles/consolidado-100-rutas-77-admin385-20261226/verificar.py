@@ -55,6 +55,65 @@ OWN_RAW_PATHS = {
     "W4283322020": BASE + "recibos-propios-w428332-w441484-20261226/responses/W4283322020-p001.json",
     "W4414847913": BASE + "recibos-propios-w428332-w441484-20261226/responses/W4414847913-p001.json",
 }
+R7_MANIFEST_PATH = BASE + "adenda-recibos-r7-completa-20261224/manifiesto.json"
+R7_RAW_PREFIX = BASE + "adenda-recibos-r7-completa-20261224/"
+R7_MANIFEST_SHA256 = "52e2a6d9671de1284856ee3421c7dfaff601833fdf9a895158868cd3a74aab63"
+R7_W251_TOTAL = 1440
+
+HEADER_ALIASES = {
+    "candidatos-100.csv": {
+        "identidad_openalex": "id_openalex",
+        "coincidencia_admin322": "admin322_match",
+        "coincidencia_admin56": "admin56_match",
+        "edicion_metadatos": "edicion_metadata",
+    },
+    "recibos-ruta-77.csv": {
+        "identidad_openalex": "id_openalex",
+        "estado_http": "http",
+        "tipo_contenido": "content_type",
+        "longitud_contenido_declarada": "content_length_header",
+        "edicion_metadatos": "edicion_metadata",
+    },
+    "coincidencias-admin322.csv": {"identidad_openalex": "id_openalex"},
+    "admin56-cruce.csv": {
+        "decision_definitiva_actual": "decision_definitiva_main",
+        "coincidencia_admin322_archivada": "interseccion_admin322_archivada",
+        "coincide_cohorte_100": "match_candidatos_100",
+        "id_comentario_evidencia": "evidencia_comment_id",
+    },
+    "403-rutas-nuevas.tsv": {
+        "identidad_openalex": "id_openalex",
+        "estado_http": "http",
+        "colision_admin378": "admin378_collision",
+        "coincidencia_piloto_exacta_actual": "current_pilot_exact_match",
+        "registro_acceso_terminal_previo": "prior_terminal_access_record",
+        "interpretacion": "interpretation",
+    },
+    "403-rutas-excluidas.tsv": {
+        "identidad_openalex": "id_openalex",
+        "estado_http": "http",
+        "alcance_observado": "disposition",
+        "evidencia": "evidence",
+    },
+    "lecturas-pdf-efimeras-10.csv": {
+        "identidad_openalex": "id_openalex",
+        "estado_http": "http",
+        "tipo_contenido": "content_type",
+    },
+    "recibos-terminales-propios.csv": {
+        "w_objetivo": "target_w",
+        "identidad_o_alias_piloto": "pilot_identity_or_alias",
+        "total_declarado": "declared_total",
+        "resultados_recibidos": "rows_received",
+        "estado_http": "http_status",
+        "condicion_terminal": "terminal_condition",
+        "hash_sha256_bruto": "raw_sha256",
+        "hash_sha256_esperado": "expected_sha256",
+        "verificacion_sha256": "raw_sha_matches_expected",
+        "verificacion_conteo": "count_status",
+        "verificado_por_json_versionado": "verified_by_local_raw",
+    },
+}
 
 
 def require(condition: bool, message: str) -> None:
@@ -64,7 +123,9 @@ def require(condition: bool, message: str) -> None:
 
 def read_csv(path: Path, delimiter: str = ",") -> list[dict[str, str]]:
     with path.open(encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f, delimiter=delimiter))
+        rows = list(csv.DictReader(f, delimiter=delimiter))
+    aliases = HEADER_ALIASES.get(path.name, {})
+    return [{aliases.get(k, k): v for k, v in row.items()} for row in rows]
 
 
 def read_main(path: str) -> list[dict[str, str]]:
@@ -75,7 +136,11 @@ def read_main(path: str) -> list[dict[str, str]]:
 def doi_key(value: str | None) -> str:
     value = (value or "").strip().lower()
     value = re.sub(r"^https?://(?:dx\.)?doi\.org/", "", value)
-    return re.sub(r"[^a-z0-9]", "", value)
+    return value
+
+
+def doi_index_key(value: str | None) -> str:
+    return re.sub(r"[^a-z0-9]", "", doi_key(value))
 
 
 def id_doi_keys(row: dict[str, str], id_fields: tuple[str, ...], doi_fields: tuple[str, ...]) -> set[tuple[str, str]]:
@@ -95,7 +160,7 @@ def candidate_keys(row: dict[str, str]) -> set[tuple[str, str]]:
     return id_doi_keys(
         row,
         ("id_openalex", "identidad_saldo_archivada"),
-        ("doi_literal", "doi_normalizado"),
+        ("doi_literal",),
     )
 
 
@@ -144,6 +209,17 @@ def main() -> None:
     require(Counter(r["bloque"] for r in candidates) == {"1": 50, "2": 50}, "bloques no son 50 + 50")
     doi_values = [doi_key(r.get("doi_literal")) for r in candidates if doi_key(r.get("doi_literal"))]
     require(len(doi_values) == 85 and len(set(doi_values)) == 85, "conteo DOI no concuerda")
+    normalized_groups: dict[str, set[str]] = {}
+    for candidate in candidates:
+        literal = doi_key(candidate.get("doi_literal"))
+        normalized = (candidate.get("doi_normalizado") or "").strip().lower()
+        if literal:
+            require(normalized == doi_index_key(literal), "DOI normalizado no concuerda con el literal de " + candidate["id_openalex"])
+            normalized_groups.setdefault(normalized, set()).add(literal)
+    require(all(len(literals) == 1 for literals in normalized_groups.values()), "dos DOI literales distintos colisionan al quitar puntuación")
+    require(doi_key("10.1000/a-b") != doi_key("10.1000/ab") and doi_index_key("10.1000/a-b") == doi_index_key("10.1000/ab"), "prueba de colisión potencial del índice DOI no funciona")
+    exact_probe = {"identidad_saldo_archivada": "", "doi_literal": "10.1000/a-b"}
+    require(("doi", "10.1000/a-b") in candidate_keys(exact_probe) and ("doi", "10.1000/ab") not in candidate_keys(exact_probe), "la unión de identidad aplasta puntuación DOI")
 
     receipt_ids = [r["id_openalex"] for r in receipts]
     require(len(receipts) == 77 and len(set(receipt_ids)) == 77, "las 77 rutas no son únicas")
@@ -182,6 +258,17 @@ def main() -> None:
             current_matches[candidate["id_openalex"]] = {pilot_by_id[i]["etapa1"] for i in ids}
     require(current_matches == {"W4407139466": {"E1"}}, "estado definitivo actual de la cohorte cambió")
     require(len(set(candidate_ids) - set(current_matches)) == 99, "saldo de 99 candidatas no definitivas cambió")
+    matches322_ids = {r["id_openalex"] for r in matches322}
+    for candidate in candidates:
+        identity = candidate["id_openalex"]
+        expected_disposition = (
+            "COINCIDE_ADMIN322_EXISTENTE_SIN_NUEVO_CIERRE"
+            if identity in matches322_ids
+            else "RETIRAR_DE_PROPUESTA_POR_E1_VIGENTE"
+            if identity in current_matches
+            else "SIN_COINCIDENCIA_ADMIN378_NI_ESTADO_I_E1_E2_D_EXACTO"
+        )
+        require(candidate["disposicion_administrativa_actual"] == expected_disposition, "disposición de cohorte contradice ADMIN378 o el piloto para " + identity)
 
     all403 = {r["id_openalex"] for r in receipts if r["http"] == "403"}
     new_ids = {r["id_openalex"] for r in new403}
@@ -226,8 +313,31 @@ def main() -> None:
     require(sum(v for k, v in level_counts.items() if "otra_categoria" in k) == 3, "conteo de tres disposiciones restantes cambió")
 
     require(len(ephemeral) == 10 and all(r["archivo_conservado"].lower() == "no" for r in ephemeral), "lecturas efímeras cambiaron")
-    require(len(own) == 3 and {r["target_w"] for r in own} == set(OWN_RAW_PATHS), "los tres recibos terminales no concuerdan")
+    expected_own = set(OWN_RAW_PATHS) | {"W2514588022"}
+    require(len(own) == 4 and {r["target_w"] for r in own} == expected_own, "los cuatro recibos terminales citados no concuerdan")
     for row in own:
+        if row["target_w"] == "W2514588022":
+            require(row["ruta_en_repositorio"] == R7_MANIFEST_PATH, "ruta del manifiesto W251 no concuerda")
+            manifest_raw = subprocess.check_output(["git", "show", "HEAD:" + R7_MANIFEST_PATH], cwd=REPO)
+            require(hashlib.sha256(manifest_raw).hexdigest() == R7_MANIFEST_SHA256, "SHA-256 del manifiesto R7 cambió")
+            require(row["expected_sha256"] == R7_MANIFEST_SHA256, "hash público del manifiesto W251 no concuerda")
+            manifest = json.loads(manifest_raw)
+            pages = [p for p in manifest["pages"] if p.get("seed") == "W2514588022"]
+            require(len(pages) == 15 and sum(p["rows"] for p in pages) == R7_W251_TOTAL, "páginas W251 o total recibido cambiaron")
+            require(sorted(p["page"] for p in pages) == list(range(1, 16)), "numeración de páginas W251 no es 1–15")
+            terminal = [p for p in pages if p.get("terminal") is True]
+            require(len(terminal) == 1 and terminal[0]["page"] == 15 and terminal[0]["rows"] == 40 and terminal[0]["has_more"] is False, "página terminal W251 no concuerda")
+            w251_ids: list[str] = []
+            for page in pages:
+                raw_page = subprocess.check_output(["git", "show", "HEAD:" + R7_RAW_PREFIX + page["path"]], cwd=REPO)
+                data_page = json.loads(raw_page)
+                require(hashlib.sha256(raw_page).hexdigest() == page["sha256_file"], "hash de página W251 distinto")
+                require(len(data_page.get("results", [])) == page["rows"] and data_page.get("meta", {}).get("count") == R7_W251_TOTAL, "conteo de página W251 distinto")
+                w251_ids.extend(str(result.get("id", "")) for result in data_page.get("results", []))
+            require(len(w251_ids) == R7_W251_TOTAL and all(w251_ids) and len(set(w251_ids)) == R7_W251_TOTAL, "W251 no contiene 1.440 identidades únicas")
+            require(int(row["declared_total"]) == R7_W251_TOTAL and int(row["rows_received"]) == R7_W251_TOTAL, "recibo W251 no queda completo")
+            require(row["http_status"] == "HTTP 200 terminal ya contabilizado" and row["raw_sha_matches_expected"] == "15/15 hashes de archivo coinciden con sha256_file del manifiesto" and row["verified_by_local_raw"] == "sí: manifiesto y 15/15 JSON versionados", "W251 no queda señalado como recibo previo y terminal")
+            continue
         raw = subprocess.check_output(["git", "show", "HEAD:" + row["ruta_en_repositorio"]], cwd=REPO)
         data = json.loads(raw)
         require(hashlib.sha256(raw).hexdigest() == row["expected_sha256"] == row["raw_sha256"], "hash de recibo terminal no concuerda")
@@ -235,15 +345,18 @@ def main() -> None:
         require(data.get("meta", {}).get("count") == len(data.get("results", [])) == int(row["rows_received"]), "conteo terminal no concuerda")
         require(data.get("meta", {}).get("next_cursor") is None, "recibo no terminal")
 
-    require(summary["candidatos"] == 100 and summary["recibos_ruta"] == 77, "resumen de cohorte cambió")
-    require(summary["recibos_propios"]["reproducido_por_fila"] is False and summary["recibos_propios"]["registros_potenciales_locales"] == 20, "límite del saldo 178/197 no está explícito")
+    require(summary["total_candidatos"] == 100 and summary["respuestas_de_ruta"] == 77, "resumen de cohorte cambió")
+    own_summary = summary["recibos_propios"]
+    require(own_summary["conciliado_por_fila"] is False and own_summary["registros_potenciales_locales"] == 19, "límite del saldo 178/197 no está explícito")
+    require(own_summary["composicion_local"] == {"sin_destino_exacto_mapeado": 18, "intento_con_resultado_desconocido": 1}, "reconstrucción local de los 19 potenciales cambió")
+    require(own_summary["recibo_previo_w2514588022"] == {"paginas": 15, "resultados": 1440, "terminal": True, "incluido_en_corte_base": True}, "recibo W251 no está marcado como terminal ya contabilizado")
     cats_before = summary["categorias_pendientes_base"]
-    cats_after = summary["proyeccion_posterior_a_las_siete_gestiones"]
+    cats_after = summary["proyeccion_tras_siete_gestiones"]
     require(sum(cats_before.values()) == sum(cats_after[k] for k in cats_before) == 1671, "proyección administrativa cambia el saldo pendiente")
     require(cats_before["MATRIZ"] - cats_after["MATRIZ"] == 7 and cats_after["ADMIN"] - cats_before["ADMIN"] == 7, "proyección ADMIN385/MATRIZ821 incorrecta")
-    require(summary["seleccion"] == {"definitivas": 675, "denominador": 2346, "pendientes": 1671}, "saldo de selección cambiado")
+    require(summary["corte_seleccion"] == {"definitivas": 675, "denominador": 2346, "pendientes": 1671}, "saldo de selección cambiado")
 
-    print("OK: 100 candidatas; 77 rutas; ADMIN322=7, ADMIN56=0; W4407139466 es la única E1 actual; 7 cierres HTTP403 exactos, 5 separados; ADMIN385/MATRIZ821 sin cambiar 675/2346 ni 1.671 pendientes; 178/197 conservado como agregado no reproducido por fila.")
+    print("OK: 100 candidatas; 77 rutas; ADMIN322=7, ADMIN56=0; disposiciones administrativas conciliadas; W4407139466 es la única E1 actual; 7 intentos HTTP 403 nuevos y 5 observaciones separadas; W2514588022 terminal, con 15/15 páginas y 1.440 identidades únicas; ADMIN385/MATRIZ821 proyectado sin cambiar 675/2.346 ni 1.671 pendientes; 178/197 se conserva como agregado sin conciliación por fila.")
 
 
 if __name__ == "__main__":
