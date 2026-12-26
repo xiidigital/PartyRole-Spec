@@ -19,6 +19,7 @@ def core(censo):
     need(len(term)==178 and len({x["w"] for x in term})==178,"178 terminales W únicos")
     rest=[x for x in censo if x["status"]!="TERMINAL"]
     need(len(rest)==20 and all(x["results"]=="" for x in rest),"20 reservas sin ceros")
+    need(sum(bool(x["w"]) for x in rest)==7 and sum(not x["w"] for x in rest)==13,"reservas W exactos")
     old=[x for x in censo if x["base"]=="CORTE122"]
     new=[x for x in censo if x["base"]=="DELTA76" and x["status"]=="TERMINAL"]
     need(len(old)==122 and sum(x["status"]=="TERMINAL" for x in old)==121,"corte previo")
@@ -34,6 +35,13 @@ def verify(repo,censo,summary):
     data=read_git(repo,rev,"02-bibliografia/fuentes.csv")
     need(blob(data)==summary["fuentes_blob"],"blob fuentes")
     catalog={x["id"]:x for x in rows(data.decode("utf-8-sig"))}
+    aliases={"SRC-S-0262":("W1615678625","SRC-0283"),"SRC-059":("W1972567977","SRC-0286")}
+    by_id={x["id"]:x for x in censo}
+    for identity,(w,source) in aliases.items():
+        x=by_id[identity]
+        need(x["status"]=="SIN_RECIBO" and x["w"]==w and x["source"]==source,"alias reserva "+identity)
+        note=catalog[source]["notes"]
+        need(identity in note and w in note,"alias reserva en catálogo "+identity)
     old,new=core(censo)
     path="registro-investigacion/replicacion/fase-1-roles/adenda-cobertura-citas-122-20261224/matriz-cobertura-122.json"
     old_d={x["pilot_id"]:x for x in json.loads(read_git(repo,rev,path))["filas"]}
@@ -61,7 +69,7 @@ def verify(repo,censo,summary):
         if x["id"]!=x["w"]:
             note=catalog[x["source"]]["notes"]
             need(x["id"] in note and x["w"] in note,"alias en catálogo "+x["id"])
-    return {"I":198,"terminales_W":178,"pendientes":20,"delta_respuestas_verificadas":57,"delta_pares":414,"delta_ceros_explicitos":23,"cambios_seleccion":0}
+    return {"I":198,"terminales_W":178,"pendientes":20,"reservas_con_W_identificado":7,"reservas_sin_W_exacto":13,"alias_reserva_verificados":2,"delta_respuestas_verificadas":57,"delta_pares":414,"delta_ceros_explicitos":23,"cambios_seleccion":0}
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--raiz",type=Path)
