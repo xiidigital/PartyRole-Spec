@@ -8,7 +8,7 @@ Se cotejaron ocho ediciones completas ya conservadas en custodia privada. El paq
 
 El preflight exacto contra el piloto, el catálogo y el saldo distingue claves, alias W y DOI. W3111298435 y SRC-S-0198 no tienen fila ni DOI coincidente en la base y se proponen una sola vez; el manuscrito de SRC-S-0198 no se equipara al VOR ligado por DOI. W2040003745 no tiene copia exacta encontrada y sigue P. SRC-S-0196 continúa P por versión; SRC-S-0246/W4406978847, SRC-S-0879 y SRC-S-0799 no se incorporan sin custodia exacta materializada. W4381888725 sigue en su fila histórica P/A; no se crea un duplicado y cualquier transición futura deberá modificar esa misma fila con evidencia acreditada.
 
-La proyección condicionada es 709 filas de piloto, 274 fuentes, 178 I y 17 E2; el saldo histórico pasaría a 656/2.346 definitivas y 1.690 pendientes. La generación preserva los prefijos de piloto, fuentes y referencias; se añadieron preflight, manifiesto y hashes, con 19 negativos offline. El paquete aún es local, sin PR o integración. Siguiente paso: validar desde copia limpia, publicar un único PR ligado a #131 y #76, solicitar revisión del head exacto y esperar coordinación para integración. La fase 1 permanece abierta.
+La proyección condicionada es 709 filas de piloto, 274 fuentes, 178 I y 17 E2; el saldo histórico pasaría a 656/2.346 definitivas y 1.690 pendientes. La generación preserva los prefijos de piloto, fuentes y referencias; se añadieron preflight, manifiesto y hashes, con 19 negativos offline. El paquete está publicado en [PR #337](https://github.com/xiidigital/PartyRole-Spec/pull/337), pendiente de revisión del head final. La fase 1 permanece abierta.
 
 ## 2026-12-25 · E-05 · comparadores contextuales y participación
 
