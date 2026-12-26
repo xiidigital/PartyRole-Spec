@@ -2,6 +2,10 @@
 
 [PR-02 · #2](https://github.com/xiidigital/PartyRole-Spec/issues/2) · [Protocolo](../01-protocolo-investigacion/protocolo-investigacion.md) · [Consultas](bitacora-busquedas.csv) · [Fuentes](../02-bibliografia/fuentes.csv)
 
+## Auditoría de las doce A activas (2026-12-26)
+
+Sobre la base integrada f2e7396f408e0b21a9d317415b1c2c944e007bcf, la segunda lectura de la copia exacta de Trubina resuelve el acceso documental y sustenta un contraste parcial: P/A pasa a P/I, con localizador pp. 112–114. No se cambia etapa 1. Las otras once filas conservan A por falta del texto exacto o por falta de cotejo de la manifestación indicada. El candidato mantiene las 727 filas del piloto y, si se integra, cambia el saldo histórico de 675/2.346 a 676/2.346; 1.671 a 1.670 pendientes; 197 a 198 I y 12 a 11 A. El detalle y control reproducible están en la [auditoría de A activas](replicacion/fase-1-roles/auditoria-12-a-activas-20261226/README.md). El corte de recibos 178/197 no se modifica en este registro previo a la integración; no se infiere un recibo para W4405285128.
+
 | Procedencia | Unidades registradas | Decisión | Alcance |
 |---|---:|---|---|
 | S-0001 a S-0003 | 3 obras semilla | 3 pasan por título, 0 excluidas, 3 esperan texto | [Piloto](piloto.csv), SRC-0001 a SRC-0003 |
