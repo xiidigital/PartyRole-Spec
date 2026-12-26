@@ -1,5 +1,13 @@
 # Bitácora de sesiones
 
+## 2026-12-26 · PR-03 · conciliación acumulativa de salientes
+
+Desde `main` `b2e7535e970692037967926ed1afe8dd5358e745` se añadió `02-bibliografia/conciliacion-salientes-pr03-20261226.md`, una conciliación documental de las 15 menciones y 14 obras delimitadas por el corte histórico de #207. La tabla conserva las claves M/O y separa ocho obras A, dos B, dos C y dos D; el control incluido devuelve 8/8, 2/2, 2/2, 2/3 y total 14/15. Se precisó que ONLY/PARTHOOD en Barton aplica a disposiciones de una sola vía, no a la identidad universal de parties, roles o asignaciones; los pasajes M03/M15 quedan exploratorios frente a una copia local reproducible y sus huellas posteriores no acreditan la primera lectura. No se amplió el rastreo ni se alteraron #207, E-05, el piloto, fuentes o decisiones. El primer review exacto de #349 señaló que faltaban enlaces en `STATUS.md` y esta bitácora; la corrección actual los incorpora. #349 sigue abierto y se solicitó revisión exacta de la cabeza corregida; #3 y F-0001 permanecen abiertos.
+
+## 2026-12-26 · ADMIN · 56 gestiones de acceso integradas en #348
+
+El PR #348 se integró en `main` `b2e7535e970692037967926ed1afe8dd5358e745` tras revisión exacta limpia. El paquete contiene 56 gestiones documentales terminales delimitadas (22 NO_ASIGNABLE y 34 OTRAS), todas con P científico; excluye SRC-S-0801 porque la ruta de 2012 no acredita la obra de 1978. La categoría ADMIN acumulada pasa de 322 a 378. No cambia la selección: 675/2.346 definitivas y 1.671 pendientes. El saldo de trabajo es 828 MATRIZ, 285 NO_ASIGNABLE, 378 ADMIN, 118 OTRAS, 50 ASIGNABLE_SIN_MATRIZ y 12 A. No se convierte la gestión de acceso en exclusión.
+
 ## 2026-12-26 · E-05 · dos recibos propios exactos y cruce saliente
 
 Desde `main` `c41b0962f29e874e1c3c226b6d442ee4cdcca491` se preservaron, sin repetir llamadas, las dos respuestas terminales HTTP 200 de W4283322020 y W4414847913: siete y cuatro pares exactos, con cuerpos, filtros internos, manifiesto, tablas derivadas y SHA-256 reproducibles. La cobertura propia pasa de 176/195 a 178/197; quedan 19 identidades sin recibo terminal. El cruce de las referencias de SRC-0311 contra el inventario R6 conserva siete P/P sin añadir decisiones. W7166687330 permanece P contextual: el cotejo textual previo se documenta en #131, pero no hay segunda lectura independiente ni copia recuperada en el checkout actual; no se reintentó descarga. Piloto y fuentes siguen en 727 y 295 filas, respectivamente; selección 675/2.346 definitiva, 1.671 pendientes. [Paquete y verificador](replicacion/fase-1-roles/recibos-propios-w428332-w441484-20261226/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8089273015). La fase 1 continúa abierta.
