@@ -513,3 +513,9 @@ Lote propuesto de dos identidades históricas R6 con P en etapa 1 e I parcial de
 ### E-05 · SRC-0179/Telang · 26-12-2026
 
 Cotejo del JATS PLOS PMC4634947.1 ya versionado: I parcial etapa 2 para RQ-03/RQ-04/RQ-05, P conservada en etapa 1. La comparación distingue rol nombrado, compromiso entre deudor y acreedor y ciclo condicional; no prueba asignación, autoridad ni ejercicio. SRC-0179 ya existía en el catálogo. El DOI y título exactos no aparecen en los blobs congelados del universo fijo; no se le asigna un W ni se altera 676/2.346. [Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-src0179-commitments-20261226/README.md) · [issue de seguimiento #153](https://github.com/xiidigital/PartyRole-Spec/issues/153).
+
+### E-05 · SRC-0190/Merrell · 26-12-2026
+
+Se incorpora una I parcial de etapa 2 para RQ-03/RQ-04/RQ-05 y se conserva P en etapa 1. El cotejo del artículo CEUR exacto distingue roles de fundamento externo de capacidades internamente fundamentadas; el ejemplo vincula participación con reconocimiento institucional. No acredita nombramiento real, asignación, vigencia, mandato, autoridad ni ejercicio. La cita conjunta de SRC-0003 con Miranda no se adjudica en exclusiva a Merrell.
+
+El original ya estaba registrado y conservado sin cambios como [SRC-0190](../02-bibliografia/SRC-0190.md). La obra no aparece por ID, título ni autoría en los blobs congelados de la cohorte de 2.346; el catálogo no identifica DOI ni W, que no se inventan. El piloto global queda en 730 registros y 201 I de etapa 2; la cifra fija permanece 676/2.346 con 1.670 pendientes, y los recibos permanecen 178/198. Seguimiento en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · cotejo original [PR #224](https://github.com/xiidigital/PartyRole-Spec/pull/224) · [expediente](../registro-investigacion/replicacion/fase-1-roles/e05-src0190-mental-capabilities-20261226/README.md). Fase 1 sigue abierta.
