@@ -41,6 +41,10 @@ PUBLIC_FILES = {
     "ref/pub/SRC-0298_toyoshima-jansen-malfunctioning-artifacts.pdf": "CC BY 4.0, licencia impresa en PDF",
     "ref/pub/SRC-0300_sartor-francesconi-wyner-legal-rule-ontologies.pdf": "CC BY 4.0, licencia impresa en PDF",
 }
+PUBLIC_FILE_SHA256 = {
+    "ref/pub/SRC-0298_toyoshima-jansen-malfunctioning-artifacts.pdf": "6bd8dadda297052dae70d84149a81578f4bfd87b6cef3142aef4aab9be358a03",
+    "ref/pub/SRC-0300_sartor-francesconi-wyner-legal-rule-ontologies.pdf": "3bc3124a5b39562038dccf0dd6aa5adc444366d8b9251897e41998884148a23a",
+}
 ROOT_FILES = ["README.md", "STATUS.md", "incidencias/indice.md", "registro-investigacion/bitacora-sesiones.md"]
 MASTER_FILES = [PILOT, CATALOG, BIB]
 PACKAGE_FILES = ["README.md", "custodia-local.md", "decisiones.csv", "fuentes_delta.csv", "piloto_delta.csv", "transiciones.csv", "referencias_delta.bib", "preflight.csv", "reservas.csv", "construir.py", "verificar.py", "manifest.json"]
@@ -54,6 +58,17 @@ def git_bytes(repo: Path, spec: str) -> bytes:
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+def validate_public_file_bytes(repo: Path) -> None:
+    if set(PUBLIC_FILES) != set(PUBLIC_FILE_SHA256):
+        raise ValueError("el conjunto de PDFs públicos y sus huellas históricas no coincide")
+    for rel, expected_sha in PUBLIC_FILE_SHA256.items():
+        path = repo / rel
+        if not path.is_file():
+            raise ValueError(f"PDF público ausente: {rel}")
+        data = path.read_bytes()
+        if len(data) < 1000 or sha(data) != expected_sha:
+            raise ValueError(f"PDF público distinto de la copia CC BY 4.0 fijada: {rel}")
 
 def bib_keys(raw: bytes) -> list[str]:
     text = raw.decode("utf-8")
@@ -190,7 +205,7 @@ def make_manifest(repo: Path, vals) -> dict:
         "source_mapping": {x["identidad_historica"]: x["source_id"] for x in decisions},
         "transition": "W4381888725: P/A→P/I on existing row, no duplicate",
         "pending_reservations": [x["identidad_historica"] for x in read_rows(PACKAGE / "reservas.csv")],
-        "public_cc_by_files": {p: {"license": lic, "sha256": sha((repo / p).read_bytes())} for p, lic in sorted(PUBLIC_FILES.items())},
+        "public_cc_by_files": {p: {"license": PUBLIC_FILES[p], "sha256": PUBLIC_FILE_SHA256[p]} for p in sorted(PUBLIC_FILES)},
         "private_originals_in_repository_diff": 0,
         "base_pilot_sha256": sha(base_pilot),
         "candidate_pilot_sha256": sha(candidate_pilot),
@@ -208,6 +223,8 @@ def make_manifest(repo: Path, vals) -> dict:
 
 def build() -> None:
     repo = root()
+    # Verify against fixed, previously reviewed source hashes before writing any master or manifest.
+    validate_public_file_bytes(repo)
     vals = expected(repo)
     base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib, pilot_delta, source_delta, transitioned = vals
     safe_write(repo / PILOT, base_pilot, candidate_pilot)

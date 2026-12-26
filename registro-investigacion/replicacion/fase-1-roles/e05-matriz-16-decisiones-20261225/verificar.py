@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Verificador E-05 con identidad exacta, integridad de prefijos y negativos offline."""
 from __future__ import annotations
-import csv, hashlib, json, re, subprocess
+import csv, hashlib, json, re, shutil, subprocess, tempfile
 from pathlib import Path
 import construir
 
@@ -135,24 +135,27 @@ def pdf_text_first_page(path: Path) -> str:
     p=subprocess.run(["pdftotext","-f","1","-l","1","-layout",str(path),"-"],capture_output=True,text=True,check=True)
     return p.stdout
 
-def check_public_assets(repo: Path, public_override=None) -> None:
+def check_public_assets(repo: Path, check_git: bool = True) -> None:
     expected=set(construir.PUBLIC_FILES)
-    if set(construir.PUBLIC_FILES)!=expected:
+    if set(construir.PUBLIC_FILES)!=expected or set(construir.PUBLIC_FILE_SHA256)!=expected:
         fail("conjunto de originales públicos no es explícito")
+    # This is the same fixed-hash gate called by the constructor before it writes manifests.
+    construir.validate_public_file_bytes(repo)
     for rel,license_note in construir.PUBLIC_FILES.items():
-        data=public_override.get(rel) if public_override else (repo/rel).read_bytes()
+        data=(repo/rel).read_bytes()
         if not data or len(data)<1000:
             fail(f"original público ausente o truncado: {rel}")
         if "CC BY 4.0" not in license_note:
             fail(f"licencia no redistribuible o ambigua en {rel}")
-        if hashlib.sha256(data).hexdigest()!=hashlib.sha256((repo/rel).read_bytes()).hexdigest():
-            fail(f"bytes modificados en original público {rel}")
+        if hashlib.sha256(data).hexdigest()!=construir.PUBLIC_FILE_SHA256[rel]:
+            fail(f"bytes distintos de la copia pública fijada {rel}")
         text=pdf_text_first_page(repo/rel)
         if "Creative Commons License Attribution 4.0 International (CC BY 4.0)" not in text:
             fail(f"licencia CC BY 4.0 no visible en primera página de {rel}")
-    paths=subprocess.check_output(["git","-C",str(repo),"status","--porcelain"],text=True).splitlines()
-    if any("ref/priv/" in p for p in paths):
-        fail("hay rutas de custodia privada expuestas en el estado del repositorio")
+    if check_git:
+        paths=subprocess.check_output(["git","-C",str(repo),"status","--porcelain"],text=True).splitlines()
+        if any("ref/priv/" in p for p in paths):
+            fail("hay rutas de custodia privada expuestas en el estado del repositorio")
 
 def verify(repo: Path) -> None:
     vals=construir.expected(repo)
@@ -182,6 +185,9 @@ def verify(repo: Path) -> None:
     expected_bib_keys=sorted(r["id"].replace("-","") for r in source_delta)
     if manifest.get("bibliography_entry_count")!=16 or manifest.get("bibliography_keys")!=expected_bib_keys:
         fail("manifest no acredita una referencia única por cada fuente")
+    expected_public={p:{"license":construir.PUBLIC_FILES[p],"sha256":construir.PUBLIC_FILE_SHA256[p]} for p in sorted(construir.PUBLIC_FILES)}
+    if manifest.get("public_cc_by_files")!=expected_public:
+        fail("manifest no conserva las huellas históricas fijas de los originales CC BY")
     if any("ref/priv" in x or "libfile_" in x or "sha256" in x.lower() and x not in manifest.get("public_cc_by_files",{}) for x in manifest.get("public_cc_by_files",{})):
         fail("manifest expone custodia privada")
     check_public_assets(repo)
@@ -210,8 +216,18 @@ def verify(repo: Path) -> None:
     expect_failure("alteración de fila histórica validada por integridad del maestro",lambda:validate_candidate_masters(changed_candidate,candidate_catalog,candidate_bib,candidate_pilot,candidate_catalog,candidate_bib))
     wrong=json.loads(transition["base_row_json"]);wrong["responsable"]="otro"
     expect_failure("snapshot de transición sustituido",lambda:construir.replace_exact_csv_row(base_pilot,transition["id"],wrong,json.loads(transition["candidate_row_json"])))
-    rel=next(iter(construir.PUBLIC_FILES));altered={rel:(repo/rel).read_bytes()+b"x"}
-    expect_failure("original CC BY modificado",lambda:check_public_assets(repo,altered))
+    # Corrupt a disposable tree copy and pass it through the real builder/verifier hash gate.
+    with tempfile.TemporaryDirectory(prefix="e05-public-negative-") as temp:
+        temp_root=Path(temp)
+        for rel in construir.PUBLIC_FILES:
+            target=temp_root/rel
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(repo/rel,target)
+        rel=next(iter(construir.PUBLIC_FILES))
+        target=temp_root/rel
+        target.write_bytes(target.read_bytes()+b"x")
+        expect_failure("constructor rechaza original CC BY divergente antes de generar",lambda:construir.validate_public_file_bytes(temp_root))
+        expect_failure("verificador rechaza original CC BY divergente en copia temporal",lambda:check_public_assets(temp_root,check_git=False))
     print("OK: 16 decisiones y referencias BibTeX únicas; 15 altas; transición preservada; 723 filas, 289 fuentes, 193 I, 17 E2; 671/2346 definitivas, 1675 pendientes.")
 
 if __name__=="__main__":
