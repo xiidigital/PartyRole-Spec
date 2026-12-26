@@ -5,11 +5,11 @@ Fecha de actualización: 2026-12-25
 ## Estado general
 
 <!-- e05-relectura-0879-0799-0858-20261225 -->
-### E-05 · #338 integrado y dos comparadores en propuesta · 25-12-2026
+### E-05 · #340 integrado; cotejo posterior de recibos · 25-12-2026
 
-`main` `675b15040ac3d20056cca1e4db619644895a3e0c` integra #338 tras revisión exacta limpia: 723 filas de piloto, 289 fuentes, 193 I, 17 E2 y 671/2.346 decisiones definitivas (1.675 pendientes). El corte base de recibos propios era 164/193; tras 11 respuestas terminales exactas queda 175/193, con 18 pendientes. W4381888725 permanece desconocido por un fallo local de archivo, sin reintento.
+`main` `47a46112fb83a69926b4ab4a33c37c4164ad053c` integra #340: 725 filas de piloto, 291 fuentes, 195 I y 17 E2. La cohorte fija queda en 673/2.346 decisiones definitivas y 1.673 pendientes. El saldo pendiente posterior a #340 es 830 MATRIZ, 307 NO_ASIGNABLE, 322 ADMIN, 152 OTRAS, 50 ASIGNABLE y 12 A. El corte confirmado antes de #340 era 832 MATRIZ, 307 NO_ASIGNABLE, 322 ADMIN, 152 OTRAS, 50 ASIGNABLE y 12 A ([#131, comentario 8084846297](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8084846297)); las dos identidades nuevas del bloque son MATRIZ.
 
-El paquete propone dos I parciales de etapa 2, SRC-S-0879 y SRC-S-0799, conservando P en etapa 1; SRC-S-0858 conserva P por versión editorial no acreditada. Las copias exactas se cotejaron en custodia privada; no se publican PDF ni huellas privadas. Recibos: 175/193 terminales en el corte candidato, 18 pendientes; el intento no archivado de W4381888725 no se cuenta. Proyección condicionada: 725 filas, 291 fuentes, 195 I, 17 E2, 673/2.346 definitivas y 1.673 pendientes. La fase 1 sigue abierta.
+La consulta dirigida a W7167065144 quedó HTTP 200 terminal, con un citante y una arista exacta. Al cruzar las 26 aristas de #340 y esta arista contra piloto, saldo, fuentes e inventario de metadata por W/DOI exacto, cinco registros encuentran identidad (W7166551830 ya es E1; W2592577169, W41333509 y W7147015376 siguen P en MATRIZ; W4403793624 sigue P en NO_ASIGNABLE) y 22 no encuentran match exacto. No se modificó ninguna decisión ni se asignó identidad por título. Cobertura de recibos: 176/195 terminales, 19 sin recibo terminal; una de estas identidades, SRC-S-0879, no tiene W exacto. W4381888725 permanece desconocido por un fallo local previo, sin reintento. El detalle y verificador están en [cruce-recibos-26-y-w7167065144-20261226](registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226/README.md). La fase 1 sigue abierta.
 
 
 
