@@ -28,4 +28,4 @@ El verificador confirma los bytes base de piloto.csv y del prefijo previo de fue
 
 ## Saldo
 
-La base de #341 conserva 725 filas de piloto, 291 fuentes, 193 I y 17 E2. La cohorte histórica fija permanece en 673/2.346 decisiones definitivas y 1.673 pendientes; los recibos propios están en 176/195, con 19 sin recibo terminal. Si este bloque bibliográfico se integra, el catálogo pasa a 293 registros, mientras el piloto, la selección y la cobertura de recibos no cambian. La fase 1 permanece abierta.
+La base de #341 conserva 725 filas de piloto, 291 fuentes, 195 I y 17 E2. La cohorte histórica fija permanece en 673/2.346 decisiones definitivas y 1.673 pendientes; los recibos propios están en 176/195, con 19 sin recibo terminal. Si este bloque bibliográfico se integra, el catálogo pasa a 293 registros, mientras el piloto, la selección y la cobertura de recibos no cambian. La fase 1 permanece abierta.

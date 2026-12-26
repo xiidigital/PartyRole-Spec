@@ -56,6 +56,10 @@ def verificar(root: Path = ROOT) -> None:
         raise ValueError("La base del manifiesto no coincide.")
     if (root / PILOT).read_bytes() != base_bytes(PILOT):
         raise ValueError("El piloto cambió respecto de la base integrada.")
+    with (root / PILOT).open(encoding="utf-8-sig", newline="") as stream:
+        pilot_rows = list(csv.DictReader(stream))
+    if sum(row["etapa2"] == "I" for row in pilot_rows) != 195:
+        raise ValueError("El conteo histórico de etapa 2 I no es 195.")
 
     source_bytes = (root / SOURCES).read_bytes()
     if not source_bytes.startswith(base_bytes(SOURCES)):
@@ -92,7 +96,7 @@ def verificar(root: Path = ROOT) -> None:
 
     for record in manifest["fuentes"]:
         comprobar_pdf(root, record)
-    print("OK: piloto y prefijos bibliográficos intactos; 2 PDFs CC BY 4.0 exactos; P conservada.")
+    print("OK: piloto byte idéntico con 195 I en etapa 2; prefijos bibliográficos intactos; 2 PDFs CC BY 4.0 exactos; P conservada.")
 
 
 if __name__ == "__main__":
