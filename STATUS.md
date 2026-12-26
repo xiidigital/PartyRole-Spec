@@ -4,6 +4,12 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
+### E-05 · SRC-0190/Merrell · contraste parcial de rol y disposición · 26-12-2026
+
+El cotejo del artículo exacto Mental Capabilities (CEUR-WS Vol. 2931, paper 25) ya documentado en #224 distingue roles de fundamento externo de capacidades internamente fundamentadas; el ejemplo relaciona participación con reconocimiento institucional. Se incorpora una I parcial de etapa 2 para RQ-03/RQ-04/RQ-05 y se conserva P en etapa 1. No se acredita nombramiento real, asignación operativa, vigencia, mandato, autoridad ni ejercicio jurídico. La obra ya estaba registrada como SRC-0190 y el PDF CC BY 4.0 permanece intacto.
+
+El ID, título y autoría exactos no aparecen en los blobs congelados de la cohorte de 2.346; no se inventa DOI ni W. El piloto global queda en 730 registros y 201 I; el corte de selección permanece 676/2.346, 1.670 pendientes, y los recibos 178/198. [Issue #3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [cotejo original #224](https://github.com/xiidigital/PartyRole-Spec/pull/224) · [expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-src0190-mental-capabilities-20261226/README.md). Fase 1 sigue abierta.
+
 ### E-05 · comparador parcial fuera de la cohorte fija · 26-12-2026
 
 El cotejo exacto de Toyoshima (2019), W3003391406 / SRC-0012, añade una I parcial de etapa 2 y conserva P en etapa 1. La ficha SRC-0012 y el PDF CC BY 4.0 ya estaban versionados; no se añadió una fuente ni se publicó un binario nuevo. El expediente y verificador están en [e05-w300-fuera-universo-20261226](registro-investigacion/replicacion/fase-1-roles/e05-w300-fuera-universo-20261226/README.md).
