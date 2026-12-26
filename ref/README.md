@@ -43,3 +43,11 @@ Dos PDF originales públicos CC BY 4.0, W4400932824 y W7235365858, versionados b
 La copia editorial exacta W4411095839, E1 de etapa 2 ya integrada en #288, queda versionada íntegra en `ref/pub/pdf/` sin nueva descarga y con atribución, licencia y huellas. Inventario acotado de 41 copias: 31 coinciden con ref/pub, una ya está en otro expediente, una se incorpora y ocho no se publican por custodia privada, derechos limitados o licencia de derivados. Piloto/fuentes intactos. [Expediente](../registro-investigacion/replicacion/fase-1-roles/custodia-w4411095839-20261225/README.md).
 
 - [W4411095839](pub/pdf/W4411095839_elizarov-et-al-2023.pdf) · Elizarov et al. (2023), CC BY 4.0, original íntegro; evidencia E1 #288.
+
+
+## 26 diciembre 2026 · E-05 · Dos originales CC BY 4.0
+
+- [SRC-0339 Sahel et al. 2026](pub/pdf/SRC-0339_sahel-et-al-2026-systems-741.pdf) · [atribución y SHA-256](pub/pdf/SRC-0339_sahel-et-al-2026-systems-741.md).
+- [SRC-0344 Albouys-Perrois et al. 2022](pub/pdf/SRC-0344_albouys-perrois-et-al-2022-roia.pdf) · [atribución y SHA-256](pub/pdf/SRC-0344_albouys-perrois-et-al-2022-roia.md).
+
+Ambos son originales editoriales íntegros sin cambios, licencia CC BY 4.0 impresa y cotejada. Otras siete copias de la misma adenda permanecen en custodia privada. [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-trece-dictamenes-20261226/README.md).
