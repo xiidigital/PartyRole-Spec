@@ -1,5 +1,9 @@
 # SRC-0179 · compromiso y rol en modelado de procesos
 
+## Issue de seguimiento
+
+El cotejo se vincula con el issue existente [#153](https://github.com/xiidigital/PartyRole-Spec/issues/153), que registra la pregunta de contraste y la fuente. Esta entrada documenta la adjudicación E-05 y sus límites.
+
 ## Identidad y versión
 
 Telang, P. R., Kalia, A. K. y Singh, M. P. (2015), “Modeling Healthcare Processes Using Commitments: An Empirical Evaluation”, *PLOS ONE* 10(11), e0141202, DOI 10.1371/journal.pone.0141202. El recurso leído es el artículo JATS del registro oficial PMC4634947.1, no una equivalencia inferida con otra representación. La fuente ya estaba registrada como SRC-0179.

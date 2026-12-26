@@ -660,6 +660,6 @@ Tras integrar #321 en `33ea1a9534f08bba2f3ba694bbb3b1e5b408f34c`, se verificaron
 
 ### E-05 · SRC-0179/Telang (2015) · 26-12-2026
 
-El JATS exacto ya versionado de Telang, Kalia y Singh permite registrar una I parcial de etapa 2 en RQ-03/RQ-04/RQ-05; se conserva P en etapa 1. La lectura separa partes, roles, compromisos condicionales y ciclo del compromiso. No acredita nombramiento, asignación, identidad persistente, autoridad ni ejercicio real. El expediente y verificador están en [e05-src0179-commitments-20261226](registro-investigacion/replicacion/fase-1-roles/e05-src0179-commitments-20261226/README.md).
+El JATS exacto ya versionado de Telang, Kalia y Singh permite registrar una I parcial de etapa 2 en RQ-03/RQ-04/RQ-05; se conserva P en etapa 1. La lectura separa partes, roles, compromisos condicionales y ciclo del compromiso. No acredita nombramiento, asignación, identidad persistente, autoridad ni ejercicio real. El expediente y verificador están en [e05-src0179-commitments-20261226](registro-investigacion/replicacion/fase-1-roles/e05-src0179-commitments-20261226/README.md); seguimiento en [#153](https://github.com/xiidigital/PartyRole-Spec/issues/153).
 
 SRC-0179 ya existía en el catálogo. El DOI y el título exactos no aparecen en los dos archivos congelados de la cohorte de 2.346; se registra fuera de esa cohorte, sin W inventado ni cambio de 676/2.346 y 1.670 pendientes. El piloto global pasa a 729 filas y 200 I; el corte de recibos de la cohorte permanece 178/198. Fase 1 sigue abierta.

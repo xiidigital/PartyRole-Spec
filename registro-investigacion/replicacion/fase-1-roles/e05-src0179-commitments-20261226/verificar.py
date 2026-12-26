@@ -14,6 +14,7 @@ SOURCES = "02-bibliografia/fuentes.csv"
 XML = "ref/pub/SRC-0179-PMC-4634947.1.xml"
 XML_BLOB = "982e26bd706549a46590b8be03f813cef4394083"
 XML_SHA256 = "6d4610d2ab455029b92a12a1d13ca90afaa5a15a1cd326019826f361f5eb3928"
+ISSUE_URL = "https://github.com/xiidigital/PartyRole-Spec/issues/153"
 
 def git(*args):
     return subprocess.check_output(["git", *args], cwd=ROOT)
@@ -34,6 +35,14 @@ assert len(rows) == 729
 assert sum(row["id"] == "SRC-0179" for row in rows) == 1
 assert rows[-1]["id"] == "SRC-0179" and rows[-1]["etapa1"] == "P" and rows[-1]["etapa2"] == "I"
 assert Counter(row["etapa2"] for row in rows)["I"] == 200
+
+for relpath in (
+    "incidencias/indice.md",
+    "STATUS.md",
+    "registro-investigacion/bitacora-sesiones.md",
+    "registro-investigacion/replicacion/fase-1-roles/e05-src0179-commitments-20261226/README.md",
+):
+    assert ISSUE_URL in (ROOT / relpath).read_text(encoding="utf-8")
 
 source_base = git("show", f"{BASE}:{SOURCES}")
 assert (ROOT / SOURCES).read_bytes() == source_base
