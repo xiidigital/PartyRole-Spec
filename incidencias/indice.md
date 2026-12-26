@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### E-05 · preservación de dos ediciones CEUR · 26-12-2026
+
+Desde main 3216065e3304241f4d1c43ae3d82985fe0a4ccc7 se incorporan al candidato bibliográfico dos ediciones CEUR con CC BY 4.0 literal en primera página. W7135890419 y W7157077791 permanecen P conforme a la segunda lectura; no se modifican el piloto, las decisiones ni los recibos. La ficha reproducible y sus controles están en [e05-preservacion-ceur-20261226](../registro-investigacion/replicacion/fase-1-roles/e05-preservacion-ceur-20261226/README.md). El seguimiento sustantivo permanece en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y la coordinación de fase en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
 ### E-05 · #340 integrado y cotejo de recibos · 25-12-2026
 
 Base integrada: `main` `47a46112fb83a69926b4ab4a33c37c4164ad053c`. #340 incorporó las I parciales de etapa 2 SRC-S-0879 y SRC-S-0799 con P conservada en etapa 1; SRC-S-0858 continúa P por versión no resuelta. Estado: 673/2.346 definitivas y 1.673 pendientes; el desglose actual es 830 MATRIZ, 307 NO_ASIGNABLE, 322 ADMIN, 152 OTRAS, 50 ASIGNABLE y 12 A. El corte previo de 1.675 estaba verificado en [#131, comentario 8084846297](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8084846297). La consulta exacta de W7167065144 fue terminal; 176/195 recibos están confirmados y 19 siguen sin recibo terminal. El cruce exacto de 27 aristas no produce decisiones: cinco identidades ya existían y 22 no encontraron match exacto. Expediente reproducible: [cruce-recibos-26-y-w7167065144-20261226](../registro-investigacion/replicacion/fase-1-roles/cruce-recibos-26-y-w7167065144-20261226/README.md). Seguimiento [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y coordinación [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Siguiente: continuar el saldo con evidencia ya archivada, sin ampliar el universo ni declarar cierre.
