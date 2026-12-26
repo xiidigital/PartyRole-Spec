@@ -1523,3 +1523,9 @@ Por falta de espacio temporal, los dos datos del paquete se suministraron en mem
 Se cotejó la edición CEUR 2518 paper SOLEE6 de Toyoshima (2019) ya preservada en ref/pub como SRC-0012. La lectura de §§2.2–2.4, §3.5, §§3.14–3.15 y §4 sustenta una I parcial comparativa para RQ-03/RQ-04/RQ-06; no sustenta nombramiento, asignación, mandato, autoridad ni ejercicio real. Se mantiene P en etapa 1.
 
 Las capturas E-05 archivadas contienen dos hits de título/autor/año; la fila W300 no aparece en el inventario ni en el piloto congelados de 2.346. Se añadió como comparación fuera del denominador, sin cambiar 676/2.346, 1.670 pendientes ni el corte de recibos 178/198. SRC-0012 ya existía en fuentes.csv. No hubo búsqueda ni descarga nueva, y no se tocó el original.
+
+## 2026-12-26 · SRC-0179/Telang · comparación parcial fuera de cohorte
+
+Se leyó de forma independiente el JATS exacto PMC4634947.1 ya versionado. En “Commitments”, el compromiso relaciona deudor y acreedor mediante antecedente y consecuente; la figura 1 describe estados de ciclo. Los pasos Comma 2–3 distinguen identificación de roles y tareas; las figuras 3–4 muestran el modelo. Esto aporta un comparador parcial para RQ-03/RQ-04/RQ-05, pero no modela identidad persistente de party, registro de asignación, nombramiento, autoridad o ejercicio real. P permanece en etapa 1 e I parcial se registra en etapa 2. El seguimiento de la pregunta y la fuente consta en [#153](https://github.com/xiidigital/PartyRole-Spec/issues/153).
+
+La obra ya figuraba como SRC-0179 en fuentes.csv. Se añadió una sola fila de piloto con esa clave, sin inventar un OpenAlex ID ni volver a agregar la fuente. El DOI y título exactos no aparecen en el inventario ni en el piloto congelados de la cohorte fija; la métrica fija permanece 676/2.346 y 1.670 pendientes. El piloto global queda en 729 filas y 200 I de etapa 2; el corte de recibos queda 178/198. No se incorporó ni modificó binario.
