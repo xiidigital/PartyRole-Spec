@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
+## F-0001 · contraste de 139 I residuales · 26-12-2026
+
+El piloto vigente en main `3e471356f3840765fb40b3f8fbabc4f1097e3ae8` contiene 198 I de etapa 2. El corte PR-04 aporta 7; #354 ya comparó otras 52. La [adenda residual](08-vacios-investigacion/sintesis-139i-residuales-pr04-20261226.md) documenta las 139 claves restantes con enlaces de fila y mecanismos delimitados para RQ-03–RQ-06. No cambia el piloto, el catálogo ni las decisiones. F-0001 permanece provisional; la fase 1 sigue abierta.
+
 ### Estado integrado E-05 · main #352 · 26-12-2026
 
 Base integrada: main 26ddc1c0994ca30b9bcaedaebbaf01202df45b04; árbol f715f8cbf1e1b0f8e7b163babc0deca2d15ad7a8. El piloto tiene 727 filas, 676/2.346 decisiones definitivas y 1.670 pendientes; etapa 2 tiene 198 I y 11 A. El catálogo bibliográfico suma 296 fuentes. ADMIN385 registra gestiones documentales, no decisiones científicas. Los recibos propios terminales son 178/198: 20 sin recibo terminal registrado, no ceros. W2514588022 es una captura terminal completa de 15/15 páginas y 1.440 IDs, ya contada antes de #352. No se suma otra vez.
