@@ -18,6 +18,11 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### E-05 · cotejo posterior a #338 · dos I parciales propuestas
+
+Base integrada: `main` `675b15040ac3d20056cca1e4db619644895a3e0c`. El paquete [e05-relectura-0879-0799-0858-20261225](../registro-investigacion/replicacion/fase-1-roles/e05-relectura-0879-0799-0858-20261225/README.md) propone dos I parciales (SRC-S-0879 y SRC-S-0799) con P de etapa 1 y mantiene SRC-S-0858 en P por versión no resuelta. Seguimiento del cotejo en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131); coordinación en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Revisión e integración pendientes; no se añaden recibos ni se declara cierre.
+
+
 ### E-05 · #337 integrado y lote MATRIZ de 16 decisiones · 25-12-2026
 
 `main` `c50e5d4ef3aafe07570e967e844a1cc33e988a97` integra #337: 708 filas, 273 fuentes, 178 I y 16 E2; saldo histórico 655/2.346 definitivas y 1.691 pendientes. El [paquete MATRIZ de 16 decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-matriz-16-decisiones-20261225/README.md) conserva 16 etapas 1 P y propone 15 I parciales/una E2 en etapa 2. Witt cambia A→I en la fila existente; se añaden 15 identidades. La proyección condicionada es 723 filas, 289 fuentes, 193 I, 17 E2, 12 A y 671/2.346 definitivas (1.675 pendientes). Dos documentos CC BY 4.0 explícitos se incluyen sin modificaciones; el resto queda en custodia privada. El detalle de segundas lecturas está en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y la reserva de IDs en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8083693112). No se añaden recibos ni se cierra fase 1.

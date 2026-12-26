@@ -4,6 +4,14 @@ Fecha de actualización: 2026-12-25
 
 ## Estado general
 
+<!-- e05-relectura-0879-0799-0858-20261225 -->
+### E-05 · #338 integrado y dos comparadores en propuesta · 25-12-2026
+
+`main` `675b15040ac3d20056cca1e4db619644895a3e0c` integra #338 tras revisión exacta limpia: 723 filas de piloto, 289 fuentes, 193 I, 17 E2 y 671/2.346 decisiones definitivas (1.675 pendientes). El corte base de recibos propios era 164/193; tras 11 respuestas terminales exactas queda 175/193, con 18 pendientes. W4381888725 permanece desconocido por un fallo local de archivo, sin reintento.
+
+El paquete propone dos I parciales de etapa 2, SRC-S-0879 y SRC-S-0799, conservando P en etapa 1; SRC-S-0858 conserva P por versión editorial no acreditada. Las copias exactas se cotejaron en custodia privada; no se publican PDF ni huellas privadas. Recibos: 175/193 terminales en el corte candidato, 18 pendientes; el intento no archivado de W4381888725 no se cuenta. Proyección condicionada: 725 filas, 291 fuentes, 195 I, 17 E2, 673/2.346 definitivas y 1.673 pendientes. La fase 1 sigue abierta.
+
+
 
 ### E-05 · corte integrado de #337 y propuesta MATRIZ · 25-12-2026
 
