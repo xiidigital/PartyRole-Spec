@@ -25,8 +25,8 @@ def norm_doi(value: str) -> str:
 
 def check_rows(decisions, pilot_delta, source_delta) -> None:
     keys = [row["identidad_historica"] for row in decisions]
-    if len(keys) != 8 or len(set(keys)) != 8 or set(keys) != set(construir.DECISIONS):
-        fail("decisiones.csv no contiene exactamente las ocho identidades históricas")
+    if len(keys) != 7 or len(set(keys)) != 7 or set(keys) != set(construir.DECISIONS):
+        fail("decisiones.csv no contiene exactamente las siete identidades históricas")
     by_key = {row["identidad_historica"]: row for row in decisions}
     for key, row in by_key.items():
         outcome, source_id, doi = construir.DECISIONS[key]
@@ -39,10 +39,10 @@ def check_rows(decisions, pilot_delta, source_delta) -> None:
             fail(f"DOI o fuente no corresponde a la identidad exacta {key}")
         if row["openalex_id"] != construir.OPENALEX[key]:
             fail(f"ID OpenAlex sustituido o inferido para {key}")
-    if {row["id"] for row in pilot_delta} != set(construir.DECISIONS) or len(pilot_delta) != 8:
-        fail("delta piloto no contiene exactamente las ocho claves decididas")
+    if {row["id"] for row in pilot_delta} != set(construir.DECISIONS) or len(pilot_delta) != 7:
+        fail("delta piloto no contiene exactamente las siete claves decididas")
     pilot_by_id = {row["id"]: row for row in pilot_delta}
-    if len(pilot_by_id) != 8:
+    if len(pilot_by_id) != 7:
         fail("identidad duplicada en el delta del piloto")
     decision_by_key = {row["identidad_historica"]: row["decision_etapa2"] for row in decisions}
     for key, row in pilot_by_id.items():
@@ -52,8 +52,8 @@ def check_rows(decisions, pilot_delta, source_delta) -> None:
             fail(f"motivo vacío para {key}")
     expected_source_ids = {value[1] for value in construir.DECISIONS.values()}
     source_ids = [row["id"] for row in source_delta]
-    if len(source_ids) != 8 or set(source_ids) != expected_source_ids or len(set(source_ids)) != 8:
-        fail("delta de fuentes no contiene exactamente las ocho fuentes nuevas")
+    if len(source_ids) != 7 or set(source_ids) != expected_source_ids or len(set(source_ids)) != 7:
+        fail("delta de fuentes no contiene exactamente las siete fuentes nuevas")
     by_source = {row["id"]: row for row in source_delta}
     for key, row in by_key.items():
         outcome, source_id, doi = construir.DECISIONS[key]
@@ -63,6 +63,13 @@ def check_rows(decisions, pilot_delta, source_delta) -> None:
             fail(f"DOI o estado de fuente incorrecto para {key}")
         if key not in source["notes"] or not source["access_level"].strip() or not source["url"].strip():
             fail(f"trazabilidad o límite de derechos incompleto para {key}")
+    for source_id, license_id in {
+        "SRC-0283": "CC BY-NC-ND 4.0",
+        "SRC-0286": "CC BY-NC 4.0",
+    }.items():
+        source = by_source[source_id]
+        if license_id not in source["access_level"] or "no redistrib" not in source["access_level"].lower():
+            fail(f"límite conservador de redistribución ausente para {source_id}")
 
 
 def check_preflight(repo: Path, preflight: list[dict[str, str]]) -> None:
@@ -114,13 +121,27 @@ def check_preflight(repo: Path, preflight: list[dict[str, str]]) -> None:
 
 
 def verify_payload(repo: Path, pilot_bytes: bytes, catalog_bytes: bytes, bib_bytes: bytes,
-                   decisions=None, pilot_delta=None, source_delta=None, preflight=None) -> None:
+                   decisions=None, pilot_delta=None, source_delta=None, preflight=None, reservations=None) -> None:
     values = construir.expected(repo)
     base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib = values[:6]
     decisions = decisions if decisions is not None else construir.read_rows(construir.PACKAGE / "decisiones.csv")
     pilot_delta = pilot_delta if pilot_delta is not None else values[6]
     source_delta = source_delta if source_delta is not None else values[7]
     check_rows(decisions, pilot_delta, source_delta)
+    reservations = reservations if reservations is not None else construir.read_rows(construir.PACKAGE / "reservas.csv")
+    if len(reservations) != 1:
+        fail("reservas.csv debe conservar una única fila P por paginación no conciliada")
+    reserve = reservations[0]
+    if (reserve["identidad_historica"], reserve["doi"], reserve["estado"], reserve["decision_propuesta_retirada"]) != (
+        "SRC-S-0234", "10.5565/rev/papers/v34n0.1560", "P", "I/E2 no se formalizan"
+    ):
+        fail("la reserva SRC-S-0234 debe conservar P y retirar propuestas no verificables")
+    if "45–62" not in reserve["evidencia_de_version"] or "página impresa final visible es 61" not in reserve["evidencia_de_version"]:
+        fail("la reserva SRC-S-0234 debe documentar exactamente la discrepancia de paginación")
+    if any(row["identidad_historica"] == "SRC-S-0234" for row in decisions) or any(row["id"] == "SRC-S-0234" for row in pilot_delta):
+        fail("la identidad con paginación no conciliada no debe entrar en el delta formal")
+    if any(row["id"] == "SRC-0285" for row in source_delta):
+        fail("la fuente reservada SRC-S-0234 no debe añadirse al catálogo")
     preflight = preflight if preflight is not None else construir.read_rows(construir.PREFLIGHT)
     check_preflight(repo, preflight)
     for label, actual, base, expected in [
@@ -134,10 +155,10 @@ def verify_payload(repo: Path, pilot_bytes: bytes, catalog_bytes: bytes, bib_byt
             fail(f"{label}: delta ausente, sustituido o sufijo truncado")
     pilot = construir.read_rows(repo / construir.PILOT)
     catalog = construir.read_rows(repo / construir.CATALOG)
-    if len(pilot) != 709 or len(catalog) != 274:
-        fail("conteos de candidato no son 709 filas de piloto y 274 fuentes")
-    if sum(row["etapa2"] == "I" for row in pilot) != 178 or sum(row["etapa2"] == "E2" for row in pilot) != 17:
-        fail("conteos de I/E2 no corresponden a seis I y dos E2 nuevas")
+    if len(pilot) != 708 or len(catalog) != 273:
+        fail("conteos de candidato no son 708 filas de piloto y 273 fuentes")
+    if sum(row["etapa2"] == "I" for row in pilot) != 178 or sum(row["etapa2"] == "E2" for row in pilot) != 16:
+        fail("conteos de I/E2 no corresponden a seis I y una E2 nueva")
     old_ids = {row["id"] for row in csv.DictReader(io.StringIO(base_pilot.decode("utf-8-sig")))}
     if old_ids & set(construir.DECISIONS):
         fail("una identidad propuesta ya existe en el prefijo histórico")
@@ -149,7 +170,7 @@ def verify_payload(repo: Path, pilot_bytes: bytes, catalog_bytes: bytes, bib_byt
     saldo_rows = construir.read_rows(repo / construir.SALDO)
     saldo = {row["identidad"]: row for row in saldo_rows}
     if set(saldo) & set(construir.DECISIONS) != set(construir.DECISIONS):
-        fail("el saldo histórico no contiene las ocho identidades exactas del lote")
+        fail("el saldo histórico no contiene las siete identidades exactas del lote")
     for key, expected_state in construir.EXPECTED_SALDO.items():
         row = saldo[key]
         if row["estado_cientifico_en_main"] != "SIN_FILA_DEFINITIVA" or row["decision_origen_inventario"] != expected_state:
@@ -157,7 +178,7 @@ def verify_payload(repo: Path, pilot_bytes: bytes, catalog_bytes: bytes, bib_byt
     bibliography = (construir.PACKAGE / "referencias_delta.bib").read_text(encoding="utf-8")
     bib_keys = set(re.findall(r"@\w+\s*\{([^,]+),", bibliography))
     if bib_keys != construir.BIB_ENTRIES:
-        fail("referencias_delta.bib no tiene exactamente las ocho claves SRC esperadas")
+        fail("referencias_delta.bib no tiene exactamente las siete claves SRC esperadas")
     package_files = [p for p in construir.PACKAGE.rglob("*") if p.is_file()]
     if any(p.suffix.lower() in {".pdf", ".zip"} for p in package_files):
         fail("el paquete público contiene un PDF o ZIP")
@@ -206,18 +227,20 @@ def verify_manifest() -> None:
     values = construir.expected(repo)
     base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib = values[:6]
     expected = {
-        "schema": "e05-custodia-textos-8-v1",
+        "schema": "e05-custodia-textos-7-v2",
         "base_commit": construir.BASE,
         "base_pilot_rows": 701,
-        "candidate_pilot_rows": 709,
+        "candidate_pilot_rows": 708,
         "base_source_rows": 266,
-        "candidate_source_rows": 274,
+        "candidate_source_rows": 273,
+        "candidate_bib_entries_added": 7,
         "base_stage2_i": 172,
         "candidate_stage2_i": 178,
         "base_stage2_e2": 15,
-        "candidate_stage2_e2": 17,
-        "candidate_historical_definitive": 656,
-        "candidate_historical_pending": 1690,
+        "candidate_stage2_e2": 16,
+        "candidate_historical_definitive": 655,
+        "candidate_historical_pending": 1691,
+        "pending_reservations": ["SRC-S-0234"],
         "pilot_additions": [row["id"] for row in values[6]],
         "source_additions": [row["id"] for row in values[7]],
         "base_pilot_sha256": construir.sha(base_pilot),
@@ -258,10 +281,10 @@ def main() -> None:
     verify_payload(repo, pilot, catalog, bib)
 
     negatives = width_negatives()
-    negatives += reject("omisión de decisión", "exactamente las ocho identidades", decisions=decisions[:-1])
-    negatives += reject("duplicación de decisión", "exactamente las ocho identidades", decisions=decisions + [dict(decisions[0])])
+    negatives += reject("omisión de decisión", "exactamente las siete identidades", decisions=decisions[:-1])
+    negatives += reject("duplicación de decisión", "exactamente las siete identidades", decisions=decisions + [dict(decisions[0])])
     changed = [dict(row) for row in pilot_delta]; changed[0]["id"] = "W0000000000"
-    negatives += reject("sustitución de identidad piloto", "exactamente las ocho claves", pilot_delta=changed)
+    negatives += reject("sustitución de identidad piloto", "exactamente las siete claves", pilot_delta=changed)
     changed = [dict(row) for row in decisions]; changed[0]["doi"] = "10.0000/doi-sustituido"
     negatives += reject("sustitución de DOI", "DOI o fuente no corresponde", decisions=changed)
     changed = [dict(row) for row in pilot_delta]; changed[0]["etapa2"] = "E2" if changed[0]["etapa2"] == "I" else "I"
@@ -279,7 +302,7 @@ def main() -> None:
     changed_sources = [dict(row) for row in source_delta]; changed_sources[0]["doi"] = "10.0000/source-sustituida"
     negatives += reject("DOI de fuente sustituido", "DOI o estado de fuente", source_delta=changed_sources)
     changed_sources = [dict(row) for row in source_delta]; changed_sources.pop()
-    negatives += reject("omisión de fuente", "ocho fuentes nuevas", source_delta=changed_sources)
+    negatives += reject("omisión de fuente", "siete fuentes nuevas", source_delta=changed_sources)
     changed_preflight = [dict(row) for row in construir.read_rows(construir.PREFLIGHT)]
     next(row for row in changed_preflight if row["identidad"] == "W3111298435")["alias_w"] = "W0000000000"
     negatives += reject("sustitución de alias W en preflight", "categoría, alias o DOI de preflight incorrecto", preflight=changed_preflight)
@@ -289,6 +312,9 @@ def main() -> None:
     changed_preflight = [dict(row) for row in construir.read_rows(construir.PREFLIGHT)]
     changed_preflight = [row for row in changed_preflight if row["identidad"] != "W4381888725"]
     negatives += reject("omisión de control Witt P/A", "exactamente las siete claves nuevas y el control Witt", preflight=changed_preflight)
+    changed_reservations = [dict(row) for row in construir.read_rows(construir.PACKAGE / "reservas.csv")]
+    changed_reservations[0]["evidencia_de_version"] = "17 páginas físicas, encabezado 45–61, página impresa final 61"
+    negatives += reject("sustitución de paginación reservada", "discrepancia de paginación", reservations=changed_reservations)
     prefix = bytearray(pilot); prefix[0] = (prefix[0] + 1) % 256
     try:
         verify_payload(repo, bytes(prefix), catalog, bib)
@@ -303,7 +329,7 @@ def main() -> None:
     else: fail("sufijo truncado no fue rechazado")
     negatives += 1
     verify_manifest()
-    print(f"OK: 8 identidades exactas (6 I parciales, 2 E2), 8 fuentes y 8 referencias; piloto 709, fuentes 274; históricos 656/2346, 1690 pendientes; {negatives} negativos offline; sin originales en diff.")
+    print(f"OK: 7 identidades exactas (6 I parciales, 1 E2), una reserva P, 7 fuentes y 7 referencias; piloto 708, fuentes 273; históricos 655/2346, 1691 pendientes; {negatives} negativos offline; sin originales en diff.")
 
 
 if __name__ == "__main__":

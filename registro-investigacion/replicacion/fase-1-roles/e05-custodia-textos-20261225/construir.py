@@ -18,12 +18,11 @@ PACKAGE = Path(__file__).resolve().parent
 PREFLIGHT = PACKAGE / "preflight-candidatos.csv"
 PILOT_FIELDS = ["fecha", "responsable", "id", "etapa1", "motivo", "etapa2", "pendiente", "duplicado_de", "motivo_etapa2"]
 SOURCE_FIELDS = ["id", "authors", "year", "title", "source_type", "doi", "url", "accessed_on", "access_level", "status", "related_rq", "notes"]
-BIB_ENTRIES = {"SRC0282", "SRC0283", "SRC0284", "SRC0285", "SRC0286", "SRC0288", "SRC0289", "SRC0290"}
+BIB_ENTRIES = {"SRC0282", "SRC0283", "SRC0284", "SRC0286", "SRC0288", "SRC0289", "SRC0290"}
 DECISIONS = {
     "W1120277747": ("I", "SRC-0282", "10.1007/978-3-319-21365-1_11"),
     "SRC-S-0262": ("I", "SRC-0283", "10.54886/scire.v18i1.3943"),
     "SRC-S-0107": ("E2", "SRC-0284", "10.20867/thm.16.1.1"),
-    "SRC-S-0234": ("E2", "SRC-0285", "10.5565/rev/papers/v34n0.1560"),
     "SRC-059": ("I", "SRC-0286", "10.1590/s1679-39512010000400003"),
     "W3111298435": ("I", "SRC-0288", "10.17559/tv-20161221220842"),
     "SRC-S-0198": ("I", "SRC-0289", "10.4018/jismd.2010040101"),
@@ -43,7 +42,6 @@ OPENALEX = {
     "W1120277747": "W1120277747",
     "SRC-S-0262": "W1615678625",
     "SRC-S-0107": "W1780129034",
-    "SRC-S-0234": "",
     "SRC-059": "W1972567977",
     "W3111298435": "W3111298435",
     "SRC-S-0198": "",
@@ -51,7 +49,7 @@ OPENALEX = {
 }
 SUM_PATHS = [
     str(PACKAGE.relative_to(PACKAGE.parents[3]) / name)
-    for name in ["README.md", "decisiones.csv", "preflight-candidatos.csv", "piloto_delta.csv", "fuentes_delta.csv", "referencias_delta.bib", "construir.py", "verificar.py", "manifest.json"]
+    for name in ["README.md", "custodia-local.md", "decisiones.csv", "reservas.csv", "preflight-candidatos.csv", "piloto_delta.csv", "fuentes_delta.csv", "referencias_delta.bib", "construir.py", "verificar.py", "verificar_custodia_local.py", "manifest.json"]
 ] + [PILOT, CATALOG, BIB, SALDO, "README.md", "STATUS.md", "incidencias/indice.md", "registro-investigacion/bitacora-sesiones.md"]
 
 
@@ -117,24 +115,25 @@ def make_manifest(repo: Path, values: tuple[bytes, bytes, bytes, bytes, bytes, b
     tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", f"{BASE}^{{tree}}"], text=True).strip()
     outcomes = {key: value[0] for key, value in DECISIONS.items()}
     return {
-        "schema": "e05-custodia-textos-8-v1",
+        "schema": "e05-custodia-textos-7-v2",
         "base_commit": BASE,
         "base_tree": tree,
         "cohort_denominator": 2346,
         "base_historical_definitive": 648,
-        "candidate_historical_definitive": 656,
-        "candidate_historical_pending": 1690,
+        "candidate_historical_definitive": 655,
+        "candidate_historical_pending": 1691,
         "base_pilot_rows": 701,
-        "candidate_pilot_rows": 709,
+        "candidate_pilot_rows": 708,
         "base_source_rows": 266,
-        "candidate_source_rows": 274,
+        "candidate_source_rows": 273,
         "base_bib_entries_added": 0,
-        "candidate_bib_entries_added": 8,
+        "candidate_bib_entries_added": 7,
         "base_stage2_i": 172,
         "candidate_stage2_i": 178,
         "base_stage2_e2": 15,
-        "candidate_stage2_e2": 17,
+        "candidate_stage2_e2": 16,
         "decisions": outcomes,
+        "pending_reservations": [row["identidad_historica"] for row in read_rows(PACKAGE / "reservas.csv")],
         "preflight_sha256": sha(PREFLIGHT.read_bytes()),
         "pilot_additions": [row["id"] for row in pilot_delta],
         "source_additions": [row["id"] for row in source_delta],
@@ -153,7 +152,7 @@ def make_manifest(repo: Path, values: tuple[bytes, bytes, bytes, bytes, bytes, b
             for path in ["README.md", "STATUS.md", "incidencias/indice.md", "registro-investigacion/bitacora-sesiones.md"]
         },
         "review_refs": sorted({row["referencia"] for row in read_rows(PACKAGE / "decisiones.csv")}),
-        "scope": "six partial stage2 inclusions and two stage2 E2 decisions; all eight retain stage1 P; exact alias/DOI/custody preflight included; private source originals excluded from Git",
+        "scope": "six partial stage2 inclusions and one stage2 E2 decision; all seven retain stage1 P; one pagination-uncertain record remains P; exact alias/DOI/custody preflight included; all original PDFs excluded from Git; local ref/pub copies checked separately without publishing hashes",
     }
 
 
@@ -168,7 +167,7 @@ def build() -> None:
     (PACKAGE / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     sums = "".join(f"{sha((repo / path).read_bytes())}  {path}\n" for path in sorted(SUM_PATHS))
     (PACKAGE / "SHA256SUMS").write_text(sums, encoding="utf-8")
-    print("OK: 8 decisiones (6 I parciales, 2 E2); P en etapa 1; prefijos de piloto, fuentes y referencias preservados.")
+    print("OK: 7 decisiones (6 I parciales, 1 E2); 1 reserva permanece P; prefijos de piloto, fuentes y referencias preservados.")
 
 
 if __name__ == "__main__":
