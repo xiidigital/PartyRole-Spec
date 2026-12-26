@@ -39,12 +39,12 @@ expected = [
     "“Do these Structures bear Roles?” y “Results”, p. 4 del PDF, distinguen roles fundamentados externamente de capacidades internamente fundamentadas; el ejemplo conceptual de estudiante relaciona tomar el rol y participar con reconocimiento institucional. I parcial comparativa para RQ-03/RQ-04/RQ-05. No acredita nombramiento real, asignación operativa, vigencia, revocación, mandato, autoridad ni ejercicio jurídico. La llamada conjunta de SRC-0003 no se atribuye en exclusiva a Merrell.",
 ]
 buf = io.StringIO(newline="")
-csv.writer(buf, lineterminator="\\n").writerow(expected)
+csv.writer(buf, lineterminator="\n").writerow(expected)
 
 base = git("show", f"{BASE}:{PILOT}")
 assert git("rev-parse", f"{BASE}:{PILOT}").decode().strip() == "d7c83505405708b0ab4417414fe0bb6900086823"
 current = (ROOT / PILOT).read_bytes()
-assert base.endswith(b"\\n")
+assert base.endswith(b"\n")
 assert current == base + buf.getvalue().encode("utf-8")
 rows = parse_csv(current)
 assert len(rows) == 730
