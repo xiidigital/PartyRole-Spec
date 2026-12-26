@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import io
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -26,6 +27,12 @@ def git(*args):
 
 def parse_csv(data):
     return list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"))))
+
+def has_openalex_id(value):
+    return re.search(r"(?<![A-Za-z0-9])W[0-9]+(?![A-Za-z0-9])", value) is not None
+
+assert not has_openalex_id("CEUR-WS Vol. 2931 paper 25")
+assert has_openalex_id("W123")
 
 expected = [
     "2026-12-26",
@@ -62,7 +69,7 @@ assert len(matches) == 1
 assert matches[0][2] == "2019"
 assert matches[0][3] == "Mental Capabilities"
 assert matches[0][5] == ""  # no DOI was verified
-assert "W" not in " ".join(matches[0])
+assert not any(has_openalex_id(cell) for cell in matches[0])
 
 pdf_bytes = (ROOT / PDF).read_bytes()
 assert git("rev-parse", f"{BASE}:{PDF}").decode().strip() == PDF_BLOB
