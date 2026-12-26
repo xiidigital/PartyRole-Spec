@@ -18,6 +18,12 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### E-05 · W3003391406 fuera de la cohorte fija · 26-12-2026
+
+Se documenta una I parcial de etapa 2 para W3003391406 / SRC-0012, con P conservada en etapa 1. La obra ya estaba en el catálogo como SRC-0012 y su PDF CC BY 4.0 ya estaba en ref/pub. El cotejo exacto, los localizadores y el verificador están en [e05-w300-fuera-universo-20261226](../registro-investigacion/replicacion/fase-1-roles/e05-w300-fuera-universo-20261226/README.md).
+
+W300 no pertenece al universo fijo de 2.346; no se descuenta del saldo ni altera 676/2.346. Las 199 I globales incluyen esta comparación fuera de cohorte. El corte de recibos permanece 178/198. Fase 1 continúa abierta.
+
 ### Estado integrado E-05 · #351/#352 · 26-12-2026
 
 Main 26ddc1c0994ca30b9bcaedaebbaf01202df45b04 integra #351 y #352. Estado: 676/2.346 decisiones definitivas, 1.670 pendientes, 198 I, 11 A, 385 gestiones ADMIN y 178/198 recibos terminales propios; veinte no tienen recibo terminal registrado, sin inferir ceros. W2514588022 ya tiene respuesta terminal completa y está contada. #351 añadió siete gestiones de ruta exacta sin decisión científica; #352 cambió solo W4405285128 de P/A a P/I parcial en etapa 2 y mantuvo P en etapa 1. E-05 admite un P residual conciliado y cobertura parcial; 22 paradas locales no demuestran saturación global. La fase 1 permanece abierta. [Adenda](../registro-investigacion/replicacion/fase-1-roles/estado-integrado-main-352-20261226.md) · [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275#issuecomment-8093100206) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
