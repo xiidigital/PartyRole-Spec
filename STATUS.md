@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
+### E-05 · recibos propios exactos · 26-12-2026
+
+El paquete [recibos-propios-w428332-w441484-20261226](registro-investigacion/replicacion/fase-1-roles/recibos-propios-w428332-w441484-20261226/README.md) conserva dos respuestas HTTP 200 terminales ya obtenidas: W4283322020 (7 pares) y W4414847913 (4 pares). La cobertura de recibos propios queda en 178/197, con 19 sin recibo terminal. No se hicieron consultas nuevas. Se contrastaron siete referencias de SRC-0311 con el inventario R6; todas siguen P/P y no hay cambio de selección. W7166687330 sigue P contextual; falta la segunda lectura independiente y su copia temporal no se recuperó en este checkout. Sobre `main` `c41b0962f29e874e1c3c226b6d442ee4cdcca491`, la cohorte conserva 675/2.346 decisiones definitivas y 1.671 pendientes; piloto y fuentes no cambian. Seguimiento en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8089273015). La fase 1 sigue abierta.
+
 ### E-05 · dos lecturas R6; W439 retenido en P por versión no fijada · propuesta 26-12-2026
 
 Sobre la base integrada `9f586410061c27a727b1a25dc70cf8eea3509f52`, el lote propone I parciales de etapa 2 para W4283322020 y W4414847913; ambas conservan P en etapa 1. W4398796342 permanece P/P: la copia inspeccionada no indica `vN` y no hay huella previa verificable de esa manifestación. No se infiere versión por fecha o extensión ni se repite descarga. Los límites excluyen inferencias de identidad jurídica, autoridad o mandato. El candidato proyecta 727 filas de piloto, 295 fuentes, 197 I y 675/2.346 decisiones definitivas (1.671 pendientes). Solo W441 se conserva en `ref/pub`, con CC BY 4.0 expresa; W428 no se redistribuye. No hay consultas nuevas de citas; el corte base de recibos sigue en 176/195. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-textos-r6-participacion-20261226/README.md) · seguimiento en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). La propuesta requiere revisión e integración; la fase 1 sigue abierta.

@@ -6,6 +6,10 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
+### E-05 · dos recibos propios exactos · 26-12-2026
+
+Sobre `main` `c41b0962f29e874e1c3c226b6d442ee4cdcca491` se conservaron dos respuestas OpenAlex terminales HTTP 200 ya obtenidas para W4283322020 y W4414847913: siete y cuatro pares dirigidos al W exacto. El corte de recibos propios pasa de 176/195 a 178/197; 19 identidades del denominador aún carecen de recibo terminal. El cruce de siete referencias salientes de SRC-0311 mantiene sus estados históricos P/P y no añade decisiones. W7166687330 permanece P contextual: la lectura previa no tiene segunda lectura independiente y la copia temporal no está recuperada en este checkout. No se repitieron consultas ni descargas. La selección de la base sigue en 675/2.346 definitivas y 1.671 pendientes; el piloto, las fuentes y las decisiones no cambian. [Paquete, manifiesto y verificador offline](registro-investigacion/replicacion/fase-1-roles/recibos-propios-w428332-w441484-20261226/README.md) · [comentario de seguimiento #131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8089273015). La fase 1 permanece abierta.
+
 <!-- e05-textos-r6-participacion-20261226 -->
 **E-05 · dos lecturas R6 y una versión retenida en P (propuesta):** desde la base integrada `9f586410061c27a727b1a25dc70cf8eea3509f52`, el expediente [e05-textos-r6-participacion-20261226](registro-investigacion/replicacion/fase-1-roles/e05-textos-r6-participacion-20261226/README.md) propone dos I parciales de etapa 2, ambas con P en etapa 1. W4398796342 permanece P/P porque la copia leída no fija `vN` ni existe una huella previa comprobable de esa manifestación. El candidato quedaría en 727 filas de piloto, 295 fuentes y 197 I, con 675/2.346 decisiones definitivas y 1.671 pendientes. Solo se incorpora el PDF W4414847913, que declara CC BY 4.0; el PDF de W4283322020 permanece privado. No hay consultas nuevas de citas; el corte base sigue en 176/195. La propuesta está pendiente de revisión e integración; la fase 1 continúa abierta.
 
