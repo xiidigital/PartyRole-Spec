@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Construye el delta E-05 de SRC-S-0234 sin sustituir filas previas."""
+"""Construye un expediente P/P para SRC-S-0234 sin formalizar E2."""
 from __future__ import annotations
 
 import csv
@@ -13,12 +13,10 @@ BASE = "29803970b222455414fd8f361e0ce8c2a58eac4d"
 PILOT = "registro-investigacion/piloto.csv"
 SOURCES = "02-bibliografia/fuentes.csv"
 BIB = "02-bibliografia/referencias.bib"
-PDF = "ref/pub/SRC-0285_font-participacion-1990.pdf"
+PUBLIC_PDF = "ref/pub/SRC-0285_font-participacion-1990.pdf"
 SALDO = "registro-investigacion/replicacion/fase-1-roles/frontera7f-admin304-20261225/saldo-historico-1749.csv"
 RAW = "registro-investigacion/replicacion/fase-1-roles/campana-metadata-e05-pd-1969-local-20261223/responses/raw/DOI-LIST-03.json"
 RAW_SHA256 = "cde122635f206fbb3878469b008fa79fcd8b192c52989c33fc9218f992aeb60b"
-PDF_SHA256 = "dd788cf422254879ab822faa451805a3968519e49b4e6218eefe23cd22ecdd6d"
-PDF_BYTES = 475424
 KEY = "SRC-S-0234"
 OPENALEX_ID = "W1881873629"
 DOI = "10.5565/rev/papers/v34n0.1560"
@@ -30,7 +28,7 @@ PILOT_FIELDS = ["fecha", "responsable", "id", "etapa1", "motivo", "etapa2", "pen
 SOURCE_FIELDS = ["id", "authors", "year", "title", "source_type", "doi", "url", "accessed_on", "access_level", "status", "related_rq", "notes"]
 TRACKED_CHECKS = [
     "README.md", "STATUS.md", "incidencias/indice.md", "registro-investigacion/bitacora-sesiones.md",
-    PILOT, SOURCES, BIB, PDF,
+    PILOT, SOURCES, BIB,
     f"{PACKAGE_REL}/README.md", f"{PACKAGE_REL}/decisiones.csv", f"{PACKAGE_REL}/piloto_delta.csv",
     f"{PACKAGE_REL}/fuentes_delta.csv", f"{PACKAGE_REL}/referencias_delta.bib",
     f"{PACKAGE_REL}/construir.py", f"{PACKAGE_REL}/verificar.py", f"{PACKAGE_REL}/manifest.json",
@@ -90,17 +88,16 @@ def safe_write(path: Path, base: bytes, candidate: bytes) -> None:
 
 def manifest() -> dict:
     bp, bs, bb, cp, cs, cb, pd, sd = base_and_candidate()
-    ppdf = (ROOT / PDF).read_bytes()
     tree = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", f"{BASE}^{{tree}}"], text=True).strip()
     return {
-        "schema": "e05-font-participacion-e2-v1",
+        "schema": "e05-font-participacion-pendiente-v2",
         "base_commit": BASE,
         "base_tree": tree,
         "historical_denominator": 2346,
         "historical_definitive_base": 675,
-        "historical_definitive_candidate": 676,
+        "historical_definitive_candidate": 675,
         "historical_pending_base": 1671,
-        "historical_pending_candidate": 1670,
+        "historical_pending_candidate": 1671,
         "pilot_rows_base": len(rows(bp, PILOT)[1]),
         "pilot_rows_candidate": len(rows(cp, PILOT)[1]),
         "source_rows_base": len(rows(bs, SOURCES)[1]),
@@ -110,20 +107,23 @@ def manifest() -> dict:
         "historical_identity": KEY,
         "openalex_alias": OPENALEX_ID,
         "doi": DOI,
-        "decision": {"stage1": "P", "stage2": "E2", "source_id": SOURCE_ID},
-        "base_sha256": {PILOT: sha(bp), SOURCES: sha(bs), BIB: sha(bb)},
-        "candidate_sha256": {PILOT: sha(cp), SOURCES: sha(cs), BIB: sha(cb)},
-        "public_artifact": {"path": PDF, "bytes": len(ppdf), "sha256": sha(ppdf), "license": "CC BY-NC 4.0, declarada en ficha editorial; copia sin modificar"},
-        "raw": {"path": RAW, "sha256": sha((ROOT / RAW).read_bytes()), "expected_sha256": RAW_SHA256},
+        "decision": {"stage1": "P", "stage2": "P", "source_id": SOURCE_ID, "formalized": False},
         "pilot_delta_ids": [r["id"] for r in pd],
         "source_delta_ids": [r["id"] for r in sd],
+        "public_pdf_in_tip": (ROOT / PUBLIC_PDF).exists(),
+        "provenance_gap": "El manifiesto privado disponible no contiene URL de recuperación ni cotejo página a página con la manifestación editorial digital; E2 no se formaliza.",
+        "base_sha256": {PILOT: sha(bp), SOURCES: sha(bs), BIB: sha(bb)},
+        "candidate_sha256": {PILOT: sha(cp), SOURCES: sha(cs), BIB: sha(cb)},
+        "raw": {"path": RAW, "sha256": sha((ROOT / RAW).read_bytes()), "expected_sha256": RAW_SHA256},
         "tracked_file_sha256": {p: sha((ROOT / p).read_bytes()) for p in TRACKED_CHECKS if (ROOT / p).exists() and p != f"{PACKAGE_REL}/manifest.json"},
-        "scope": "Una E2 de etapa 2 después de texto completo; se mantiene P en etapa 1; copia exacta bajo CC BY-NC 4.0 incluida con atribución y licencia separada; sin nuevas consultas ni cambio de protocolo.",
+        "scope": "P/P provisional; conserva ficha, referencia y licencia CC BY-NC 4.0, no incluye PDF, no modifica piloto y no realiza consultas nuevas.",
     }
 
 
 def build() -> None:
     bp, bs, bb, cp, cs, cb, _, _ = base_and_candidate()
+    if (ROOT / PUBLIC_PDF).exists():
+        raise ValueError(f"no se permite el PDF público en la punta corregida: {PUBLIC_PDF}")
     safe_write(ROOT / PILOT, bp, cp)
     safe_write(ROOT / SOURCES, bs, cs)
     safe_write(ROOT / BIB, bb, cb)
@@ -135,7 +135,7 @@ def build() -> None:
         if target.exists():
             sums.append(f"{sha(target.read_bytes())}  {path}\n")
     (PACKAGE / "SHA256SUMS").write_text("".join(sums), encoding="utf-8")
-    print("OK: preservado el prefijo; 1 decisión P/E2, 1 fuente y PDF exacto.")
+    print("OK: P/P; piloto intacto; solo ficha bibliográfica y referencia, sin PDF público.")
 
 
 if __name__ == "__main__":
