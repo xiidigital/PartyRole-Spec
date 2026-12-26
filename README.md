@@ -6,6 +6,9 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
+<!-- e05-textos-r6-participacion-20261226 -->
+**E-05 · tres lecturas R6 sobre compromiso, decisión y pertenencia (propuesta):** desde la base integrada `9f586410061c27a727b1a25dc70cf8eea3509f52`, el expediente [e05-textos-r6-participacion-20261226](registro-investigacion/replicacion/fase-1-roles/e05-textos-r6-participacion-20261226/README.md) propone tres I parciales de etapa 2; las tres conservan P en etapa 1. El candidato quedaría en 728 filas de piloto, 296 fuentes y 198 I, con 676/2.346 decisiones definitivas y 1.670 pendientes. Solo se incorpora el PDF W4414847913, que declara CC BY 4.0; los PDF de W4283322020 y W4398796342 permanecen privados. No hay consultas nuevas de citas; el corte base sigue en 176/195. La propuesta está pendiente de revisión e integración; la fase 1 continúa abierta.
+
 <!-- e05-relectura-0879-0799-0858-20261225 -->
 **Corte integrado de #338 · 25-12-2026:** `main` `675b15040ac3d20056cca1e4db619644895a3e0c` conserva 723 filas de piloto, 289 fuentes, 193 I y 17 E2. En la cohorte histórica fija hay 671 decisiones definitivas de 2.346 y 1.675 pendientes. El corte base de recibos propios era 164/193; el subpaquete de este cambio alcanza 175/193, con 18 pendientes. Un primer intento para W4381888725 quedó desconocido al fallar el guardado local y no se repitió; no se cuenta como cero.
 
