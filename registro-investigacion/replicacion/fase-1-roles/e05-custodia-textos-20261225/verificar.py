@@ -120,13 +120,36 @@ def check_preflight(repo: Path, preflight: list[dict[str, str]]) -> None:
         fail("solo W311 y SRC-S-0198, con preflight correcto, pueden formar parte de este delta")
 
 
+def check_summary_texts(repo: Path, root_readme: str | None = None, issue_index: str | None = None) -> None:
+    root_readme = root_readme if root_readme is not None else (repo / "README.md").read_text(encoding="utf-8")
+    issue_index = issue_index if issue_index is not None else (repo / "incidencias/indice.md").read_text(encoding="utf-8")
+    root_expected = (
+        "**Propuesta E-05 de siete decisiones:**",
+        "seis I parciales y una E2 de etapa 2; las siete conservan P en etapa 1",
+        "el piloto tendrá 708 filas, 273 fuentes, 178 I y 16 E2",
+        "655/2.346 decisiones definitivas y 1.691 pendientes",
+    )
+    index_expected = (
+        "### E-05 · siete decisiones y una reserva de paginación · 25-12-2026",
+        "propone siete decisiones de etapa 2: seis I parciales y una E2; las siete conservan P en etapa 1",
+        "655/2.346 definitivas y 1.691 pendientes",
+        "SRC-S-0234 permanece P fuera del delta",
+    )
+    if any(piece not in root_readme for piece in root_expected):
+        fail("README.md no concilia el resumen E-05 con las siete decisiones vigentes")
+    if any(piece not in issue_index for piece in index_expected):
+        fail("incidencias/indice.md no concilia el resumen E-05 con las siete decisiones y la reserva P")
+
+
 def verify_payload(repo: Path, pilot_bytes: bytes, catalog_bytes: bytes, bib_bytes: bytes,
-                   decisions=None, pilot_delta=None, source_delta=None, preflight=None, reservations=None) -> None:
+                   decisions=None, pilot_delta=None, source_delta=None, preflight=None, reservations=None,
+                   root_readme=None, issue_index=None) -> None:
     values = construir.expected(repo)
     base_pilot, base_catalog, base_bib, candidate_pilot, candidate_catalog, candidate_bib = values[:6]
     decisions = decisions if decisions is not None else construir.read_rows(construir.PACKAGE / "decisiones.csv")
     pilot_delta = pilot_delta if pilot_delta is not None else values[6]
     source_delta = source_delta if source_delta is not None else values[7]
+    check_summary_texts(repo, root_readme, issue_index)
     check_rows(decisions, pilot_delta, source_delta)
     reservations = reservations if reservations is not None else construir.read_rows(construir.PACKAGE / "reservas.csv")
     if len(reservations) != 1:
@@ -281,6 +304,16 @@ def main() -> None:
     verify_payload(repo, pilot, catalog, bib)
 
     negatives = width_negatives()
+    stale_root = (construir.root() / "README.md").read_text(encoding="utf-8").replace(
+        "655/2.346 decisiones definitivas y 1.691 pendientes",
+        "656/2.346 decisiones definitivas y 1.690 pendientes",
+    )
+    negatives += reject("saldo raíz desactualizado", "README.md no concilia", root_readme=stale_root)
+    stale_index = (construir.root() / "incidencias/indice.md").read_text(encoding="utf-8").replace(
+        "siete decisiones de etapa 2: seis I parciales y una E2; las siete conservan P en etapa 1",
+        "ocho identidades mantienen P en etapa 1",
+    )
+    negatives += reject("resumen maestro desactualizado", "incidencias/indice.md no concilia", issue_index=stale_index)
     negatives += reject("omisión de decisión", "exactamente las siete identidades", decisions=decisions[:-1])
     negatives += reject("duplicación de decisión", "exactamente las siete identidades", decisions=decisions + [dict(decisions[0])])
     changed = [dict(row) for row in pilot_delta]; changed[0]["id"] = "W0000000000"
