@@ -226,7 +226,8 @@ from collections import Counter
 PILOTO = "registro-investigacion/piloto.csv"
 DOC_354 = "08-vacios-investigacion/actualizacion-sintesis-198i-20261226.md"
 DOC_ACTUAL = "08-vacios-investigacion/sintesis-139i-residuales-pr04-20261226.md"
-ACTUAL = "main"
+ACTUAL = "3e471356f3840765fb40b3f8fbabc4f1097e3ae8"
+DOCUMENTO = "53f40eeaf37ae4a2bab94c5372620394ff6b4943"
 CORTE = "ec0f4defc5d4ab12bf832d63f8583000c099e40a"
 
 def filas(ref):
@@ -261,7 +262,7 @@ for line in doc354.splitlines():
 
 residual = set(current) - set(cutoff) - set(incluidas_354)
 doc_actual = subprocess.check_output(
-    ["git", "show", f"{ACTUAL}:{DOC_ACTUAL}"], text=True, encoding="utf-8"
+    ["git", "show", f"{DOCUMENTO}:{DOC_ACTUAL}"], text=True, encoding="utf-8"
 )
 inventario = []
 for line in doc_actual.splitlines():
