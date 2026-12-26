@@ -1,6 +1,6 @@
 # E-05 · siete decisiones de texto completo y una reserva de versión
 
-Este paquete parte del `main` integrado de #333, `522bd9ef8f81c14e90af7e68a568ff76642e3ab2`. Contrasta ocho claves históricas que no tenían fila formal exacta en el piloto: cinco reciben `I` parcial, dos reciben `E2` después de lectura completa y una permanece `P/A`. Las siete decisiones mantienen `P` en etapa 1. Las dos E2 se basan en el contenido inspeccionado, no en título o falta de acceso.
+Este paquete parte del `main` integrado de #333, `522bd9ef8f81c14e90af7e68a568ff76642e3ab2`, y está abierto para revisión en [PR #334](https://github.com/xiidigital/PartyRole-Spec/pull/334). Contrasta ocho claves históricas que no tenían fila formal exacta en el piloto: cinco reciben `I` parcial, dos reciben `E2` después de lectura completa y una permanece `P/A`. Las siete decisiones mantienen `P` en etapa 1. Las dos E2 se basan en el contenido inspeccionado, no en título o falta de acceso.
 
 | Identidad histórica | Evidencia y localizador | Decisión y límite |
 |---|---|---|
