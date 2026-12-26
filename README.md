@@ -6,6 +6,13 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
+<!-- e05-relectura-0879-0799-0858-20261225 -->
+**Corte integrado de #338 · 25-12-2026:** `main` `675b15040ac3d20056cca1e4db619644895a3e0c` conserva 723 filas de piloto, 289 fuentes, 193 I y 17 E2. En la cohorte histórica fija hay 671 decisiones definitivas de 2.346 y 1.675 pendientes. El corte base de recibos propios era 164/193; el subpaquete de este cambio alcanza 175/193, con 18 pendientes. Un primer intento para W4381888725 quedó desconocido al fallar el guardado local y no se repitió; no se cuenta como cero.
+
+**Propuesta E-05 de dos comparadores:** el paquete propone I parcial de etapa 2 para SRC-S-0879 y SRC-S-0799; ambas conservan P en etapa 1. SRC-S-0858 sigue P porque la copia no permite fijar AAM/VOR. El subpaquete de recibos verificó 11/12 W exactos de #338 con respuesta terminal y 26 pares citantes→destino; el primer intento de W4381888725 no se pudo archivar y no se repitió. Si pasan revisión e integración, el piloto queda en 725 filas, 291 fuentes, 195 I y 17 E2; la cohorte queda en 673/2.346 definitivas y 1.673 pendientes. No se adjudicaron las obras citantes ni se declara cierre de fase 1.
+
+**Antecedente histórico de #337:** el corte previo y su discusión se conservan en [e05-custodia-textos-20261225](registro-investigacion/replicacion/fase-1-roles/e05-custodia-textos-20261225/README.md); sus cifras quedaron superadas por #338.
+
 
 **Corte integrado de #337 · 25-12-2026:** `main` `c50e5d4ef3aafe07570e967e844a1cc33e988a97` conserva 708 filas de piloto, 273 fuentes, 178 I y 16 E2. En la cohorte histórica fija hay 655 decisiones definitivas de 2.346 y 1.691 pendientes. #337 integró siete decisiones de etapa 2; SRC-S-0234 sigue P por una cuestión de manifestación/paginación que no autoriza una decisión automática.
 
