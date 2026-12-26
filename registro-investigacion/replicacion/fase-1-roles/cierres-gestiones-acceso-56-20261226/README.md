@@ -48,7 +48,7 @@ Desde la raíz del repositorio, ejecutar:
     PYTHONDONTWRITEBYTECODE=1 python3 -B registro-investigacion/replicacion/fase-1-roles/cierres-gestiones-acceso-56-20261226/verificar.py --write
     PYTHONDONTWRITEBYTECODE=1 python3 -B registro-investigacion/replicacion/fase-1-roles/cierres-gestiones-acceso-56-20261226/verificar.py
 
-El constructor usa solo los CSV ya versionados; no consulta la red, no descarga documentos y no toca piloto.csv, fuentes.csv ni el ledger histórico de 322. Comprueba sus huellas, las 57 identidades fuente menos la exclusión de edición, las categorías, estados P, filas de inventario, puentes DOI→W, colisiones con decisiones/fuentes/cierres anteriores y los 24 comentarios.
+El constructor usa solo los CSV ya versionados; no consulta la red, no descarga documentos y no toca piloto.csv, fuentes.csv ni el ledger histórico de 322. Comprueba sus huellas, las 57 identidades fuente menos la exclusión de edición, las categorías, estados P, filas físicas donde empieza cada registro, puentes DOI→W, colisiones con decisiones/fuentes/cierres anteriores y los 24 comentarios. Las posiciones físicas conservan los saltos de línea dentro de registros CSV; por ejemplo, SRC-S-0673 apunta a la línea 1606 después del registro multilínea SRC-S-0671.
 
 El verificador ejecuta negativos offline para pérdida, duplicación, sustitución SRC→W, categoría equivocada y reinserción de la edición no equivalente. Para proteger el corte, las huellas del piloto y de las seis entradas fuente se fijan en el script y se comparan antes de emitir la salida.
 

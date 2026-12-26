@@ -109,6 +109,20 @@ def read_csv(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(f))
 
 
+def read_csv_with_physical_starts(path: Path) -> list[tuple[int, dict[str, str]]]:
+    """Return each CSV row with the physical source line where that record starts."""
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        _ = reader.fieldnames
+        previous_end = reader.line_num
+        records = []
+        for row in reader:
+            start_line = previous_end + 1
+            previous_end = reader.line_num
+            records.append((start_line, row))
+        return records
+
+
 def csv_text(fields: list[str], rows: list[dict[str, object]]) -> str:
     import io
     out = io.StringIO(newline="")
@@ -124,9 +138,9 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def index_unique(rows: list[dict[str, str]], key: str, label: str) -> dict[str, tuple[int, dict[str, str]]]:
+def index_unique(rows: list[tuple[int, dict[str, str]]], key: str, label: str) -> dict[str, tuple[int, dict[str, str]]]:
     result: dict[str, tuple[int, dict[str, str]]] = {}
-    for physical_line, row in enumerate(rows, start=2):
+    for physical_line, row in rows:
         value = row.get(key, "")
         if not value:
             continue
@@ -162,8 +176,8 @@ def validate_candidates(candidates: list[dict[str, str]], ctx: dict[str, object]
     assert isinstance(ledger, list) and isinstance(old_admin, list)
     assert isinstance(pilot, list) and isinstance(sources, list)
 
-    sidx = index_unique(saldo, "identidad", "saldo")
-    iidx = index_unique(inventory, "identidad", "inventario")
+    sidx = index_unique(read_csv_with_physical_starts(PATHS["saldo"]), "identidad", "saldo")
+    iidx = index_unique(read_csv_with_physical_starts(PATHS["inventory"]), "identidad", "inventario")
     candidate_ids = [x.get("identidad", "") for x in candidates]
     require(len(candidates) == EXPECTED_INCLUDED, f"Se esperaban {EXPECTED_INCLUDED} candidatas, hay {len(candidates)}")
     require(len(set(candidate_ids)) == len(candidate_ids), "Identidad duplicada en candidatos")
@@ -205,6 +219,8 @@ def validate_candidates(candidates: list[dict[str, str]], ctx: dict[str, object]
 
         require(ident in iidx, f"{ident}: no aparece en inventario de metadata")
         i_line, irow = iidx[ident]
+        if ident == "SRC-S-0673":
+            require(i_line == 1606, "SRC-S-0673 debe apuntar al inicio físico de su registro tras la fila multilínea")
         require(irow.get("decision_actual") == "P", f"{ident}: inventario actual no conserva P")
         doi = irow.get("doi", "").strip()
         w = irow.get("id_openalex", "").strip()
