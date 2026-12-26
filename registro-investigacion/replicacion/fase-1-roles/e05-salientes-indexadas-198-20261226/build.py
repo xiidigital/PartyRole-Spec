@@ -142,7 +142,7 @@ def main(snapshot_dir=None):
           'metadata_status':status,'provider':provider,'response_occurrences':resp_count,'explicit_empty_occurrences':empty,
           'explicit_nonempty_occurrences':nonempty,'referenced_works_count_by_response':counts,
           'declared_count_by_response':declared,'completed_or_started_cdmx':dates,'source_locators':paths,
-          'interpretation':'OpenAlex referenced_works metadata field only; not a printed bibliography or E-05 decision.'})
+          'interpretation':'Solo el campo de metadatos referenced_works de OpenAlex; no es bibliografía impresa ni decisión E-05.'})
     fields=list(coverage[0])
     with (ROOT/'coverage-i198.csv').open('w',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(coverage)
@@ -184,7 +184,7 @@ def main(snapshot_dir=None):
                 edges.append({'source_i_id':source,'source_openalex_id':rec['openalex_work_id'],
                   'reference_ordinal':ordinal,'referenced_openalex_id':target_w,'target_pilot_id':target,
                   'target_stage':'I' if target in I else 'P','match_basis':match,
-                  'source_metadata_file':rec['source_file'],'alias_evidence':'exact recorded work ID' if match=='exact_W_id' else 'stored OpenAlex DOI == exact pilot/semantic DOI'})
+                  'source_metadata_file':rec['source_file'],'alias_evidence':'ID de obra registrado de forma exacta' if match=='exact_W_id' else 'DOI de OpenAlex archivado == DOI exacto del piloto o cruce semántico'})
     edges.sort(key=lambda x:(x['source_i_id'],int(x['reference_ordinal']),x['target_pilot_id']))
     with (ROOT/'matches-i-p-exact.csv').open('w',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(edges[0]) if edges else ['source_i_id']);w.writeheader();w.writerows(edges)
@@ -216,10 +216,10 @@ def main(snapshot_dir=None):
             evidence='campana-metadata-e05-pd-1969-local-20261223/inventario-pd-1969.csv identidad='+canonical
         else:
             status='NO_LOCALIZADO_EN_ANCLAS_HISTORICAS_COMPROBADAS'
-            evidence='no exact W row in inventoried 1969 or historical disposition; earlier pilot anchor not materialized'
+            evidence='Sin fila W exacta en el inventario de 1969 ni en la disposición histórica; ancla del piloto anterior no materializada'
         historical.append({**edge,'historical_canonical_key':canonical or pilot_id,
             'historical_status_from_archived_anchor':status,'historical_evidence_locator':evidence,
-            'interpretation':'A referenced_works edge is not a selection decision; historical status comes only from the cited archived anchor.'})
+            'interpretation':'Una arista de referenced_works no es decisión de selección; el estado histórico procede solo del ancla archivada citada.'})
     with (ROOT/'historical-crosscheck.csv').open('w',encoding='utf-8',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(historical[0]));w.writeheader();w.writerows(historical)
     counts=collections.Counter(x['metadata_status'] for x in coverage)
@@ -236,7 +236,7 @@ def main(snapshot_dir=None):
       'unique_directed_exact_matches_to_i_or_p':len({(x['source_i_id'],x['referenced_openalex_id'],x['target_pilot_id']) for x in edges}),
       'match_edges_to_i':sum(x['target_stage']=='I' for x in edges),'match_edges_to_p':sum(x['target_stage']=='P' for x in edges),
       'exact_w_edges':sum(x['match_basis']=='exact_W_id' for x in edges),'exact_doi_alias_edges':sum(x['match_basis']=='exact_DOI_alias' for x in edges),
-      'source_identity_list_conflicts':0,'historical_crosscheck_unique_targets':len({x['referenced_openalex_id'] for x in historical}),'historical_pending_unique_targets':len({x['referenced_openalex_id'] for x in historical if x['historical_status_from_archived_anchor']=='PENDIENTE_EN_CORTE_2346'}),'historical_pending_edges':sum(x['historical_status_from_archived_anchor']=='PENDIENTE_EN_CORTE_2346' for x in historical),'historical_definitive_unique_targets':len({x['referenced_openalex_id'] for x in historical if x['historical_status_from_archived_anchor']=='DEFINITIVA_EN_PILOTO_HISTORICO_326'}),'historical_definitive_edges':sum(x['historical_status_from_archived_anchor']=='DEFINITIVA_EN_PILOTO_HISTORICO_326' for x in historical),'note':'OpenAlex referenced_works is an indexed reference-ID list. It is not a complete/printed bibliography and is not a citation-screening round.'}
+      'source_identity_list_conflicts':0,'historical_crosscheck_unique_targets':len({x['referenced_openalex_id'] for x in historical}),'historical_pending_unique_targets':len({x['referenced_openalex_id'] for x in historical if x['historical_status_from_archived_anchor']=='PENDIENTE_EN_CORTE_2346'}),'historical_pending_edges':sum(x['historical_status_from_archived_anchor']=='PENDIENTE_EN_CORTE_2346' for x in historical),'historical_definitive_unique_targets':len({x['referenced_openalex_id'] for x in historical if x['historical_status_from_archived_anchor']=='DEFINITIVA_EN_PILOTO_HISTORICO_326'}),'historical_definitive_edges':sum(x['historical_status_from_archived_anchor']=='DEFINITIVA_EN_PILOTO_HISTORICO_326' for x in historical),'note':'referenced_works de OpenAlex es una lista indexada de identificadores de referencias. No es una bibliografía completa o impresa ni una ronda de cribado por citas.'}
     (ROOT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(summary,ensure_ascii=False))
 if __name__=='__main__':

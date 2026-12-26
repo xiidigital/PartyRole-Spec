@@ -82,8 +82,8 @@ def main(snapshot_dir=None):
     fby={x['referenced_work_id']:x for x in full}
     assert fby['W2338556835']['matched_canonical_key']=='SRC-S-1032' and fby['W2338556835']['current_official_status']=='I'
     assert fby['W4379801496']['matched_canonical_key']=='W4379801496' and fby['W4379801496']['current_official_status']=='I'
-    assert 'exact normalized DOI alias joins SRC-0232;SRC-S-1032' in fby['W2338556835']['exact_match_basis']
-    assert 'exact normalized DOI alias joins SRC-0254;W4379801496' in fby['W4379801496']['exact_match_basis']
+    assert 'Alias DOI exacto normalizado enlaza SRC-0232;SRC-S-1032' in fby['W2338556835']['exact_match_basis']
+    assert 'Alias DOI exacto normalizado enlaza SRC-0254;W4379801496' in fby['W4379801496']['exact_match_basis']
     assert fby['W2108234081']['indexed_reference_appearances']=='4' and fby['W2108234081']['matched_canonical_key']=='SRC-029'
     assert all(not x['matched_canonical_key'] for x in full if x['current_official_status']=='UNMATCHED_NO_EXACT_ALIAS')
     # Negative controls: missing != explicit empty; duplicate search result does not create a second source list;

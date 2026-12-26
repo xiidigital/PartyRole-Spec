@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Extract 14 exact archived abstract records for the current P crossmatches."""
+"""Extrae 14 registros archivados de resúmenes exactos para las coincidencias P del corte."""
 import csv,json,pathlib,hashlib,collections
 ROOT=pathlib.Path(__file__).resolve().parent
 IDS=['W1498444112','W2108234081','W2083177526','W4213418540','W4234309508','W7124158316','W118380698','W1491753525','W1758946657','W2116046643','W2799899844','W4213097648','W4292963424','W4392988614']
@@ -25,20 +25,20 @@ PHRASES={
  'W4292963424':'ontologies de domaine',
  'W4392988614':'taxonomy based exclusively on their unity and individuation principles'}
 INTERP={
-'W1498444112':('Direct role mechanism: evolving a role taxonomy and assigning software agents by observed performance.','Shows descriptive role expectations; does not establish real-party identity, legal authority, or normative role exercise.'),
-'W2108234081':('Foundational structural ontology explicitly includes objects, relations, roles and types.','Abstract identifies constructs but gives no detailed definitions or passage/page evidence from the thesis.'),
-'W2083177526':('Organizational MAS model has overlapping higher-order organizations/worlds/universes.','Abstract says informal/semi-formal model; no specific party-role assignment or authority mechanism shown.'),
-'W4213418540':('Collective intentionality, group agents, participation and externally controlled groups.','Abstract is social-ontological; no formal party-role model or operational assignment/exercise evidence.'),
-'W4234309508':('Foundational concepts include collective intentionality, function assignment and constitutive rules.','Abstract does not show the formal rules or a party-role mapping.'),
-'W7124158316':('Software-agent social relationships are commitments represented by commitment protocols/artifacts.','Agent simulation/programming model; does not establish human/legal parties or actual legal authority.'),
-'W118380698':('Dynamic distributed formation of hierarchy within organizational MAS.','Abstract gives hierarchy/control method, not party-role typing or legal authority.'),
-'W1491753525':('Thesis proposes organizational structure, functions, norms, dynamics, environment and meta-models for open MAS.','Software-agent organization model; full text needed to check role/assignment constructs.'),
-'W1758946657':('Overview distinguishes agent-level and organization-level reorganization.','Survey abstract only; no specific transferable party-role mechanism established.'),
-'W2116046643':('O-MaSE is an organization-based MAS engineering methodology with defined concepts and plugins.','Abstract does not identify a party-role relation or distinguish role assignment from execution.'),
-'W2799899844':('MAS survey notes task allocation to autonomous agents.','Task allocation alone is not a party-role model.'),
-'W4213097648':('Foundational-ontology modeling cases seek more consistent modeling practice.','Methodological/editorial context; abstract does not define party-role mechanisms.'),
-'W4292963424':('Proceedings abstract describes domain ontologies and semantic-web tools for digital humanities.','No party-role mechanism is stated in the abstract; this is not a full-text exclusion.'),
-'W4392988614':('Abstract discusses process individuation, temporalized constitution and a process taxonomy.','Could inform process/role interval distinctions; no party-role mechanism stated.'),
+'W1498444112':('Mecanismo directo de roles: evolución de una taxonomía y asignación de agentes de software según el desempeño observado.','Muestra expectativas descriptivas del papel; no establece identidad de una parte real, autoridad jurídica ni ejercicio normativo del papel.'),
+'W2108234081':('La ontología estructural fundacional incluye explícitamente objetos, relaciones, roles y tipos.','El resumen identifica constructos, pero no contiene definiciones detalladas ni evidencia por pasaje o página de la tesis.'),
+'W2083177526':('El modelo organizacional de sistemas multiagente contempla organizaciones, mundos y universos de orden superior que se superponen.','El resumen describe un modelo informal o semiformal; no muestra un mecanismo específico de asignación de papel a una parte ni de autoridad.'),
+'W4213418540':('Intencionalidad colectiva, agentes grupales, participación y grupos bajo control externo.','El resumen es de ontología social; no aporta un modelo formal de partes y roles ni evidencia operativa de asignación o ejercicio.'),
+'W4234309508':('Los conceptos fundacionales incluyen intencionalidad colectiva, asignación de función y reglas constitutivas.','El resumen no muestra las reglas formales ni una correspondencia entre parte y papel.'),
+'W7124158316':('Las relaciones sociales entre agentes de software se representan como compromisos mediante protocolos y artefactos de compromiso.','Modelo de simulación o programación de agentes; no establece partes humanas o jurídicas ni autoridad jurídica efectiva.'),
+'W118380698':('Formación dinámica y distribuida de jerarquías en un sistema multiagente organizacional.','El resumen presenta un método de jerarquía y control, no una tipificación de partes y roles ni autoridad jurídica.'),
+'W1491753525':('La tesis propone estructura organizacional, funciones, normas, dinámica, entorno y metamodelos para sistemas multiagente abiertos.','Modelo de organización de agentes de software; hace falta el texto íntegro para comprobar los constructos de papel y asignación.'),
+'W1758946657':('La revisión distingue la reorganización de agentes de la reorganización de la organización.','Solo resumen de revisión; no se establece un mecanismo específico y transferible de partes y roles.'),
+'W2116046643':('O-MaSE es una metodología de ingeniería de sistemas multiagente basada en organizaciones, con conceptos definidos y complementos.','El resumen no identifica una relación parte-papel ni distingue asignación de papel y ejecución.'),
+'W2799899844':('La revisión sobre sistemas multiagente señala la asignación de tareas a agentes autónomos.','La asignación de tareas por sí sola no constituye un modelo de partes y roles.'),
+'W4213097648':('Los casos de modelado con ontologías fundacionales buscan una práctica de modelado más coherente.','Contexto metodológico o editorial; el resumen no define mecanismos de partes y roles.'),
+'W4292963424':('El resumen de las actas describe ontologías de dominio y herramientas de la Web semántica para humanidades digitales.','El resumen no enuncia un mecanismo de partes y roles; esto no es una exclusión por texto íntegro.'),
+'W4392988614':('El resumen trata la individuación de procesos, la constitución temporalizada y una taxonomía de procesos.','Podría informar la distinción entre intervalos de procesos y de roles; no enuncia un mecanismo de partes y roles.'),
 }
 def readcsv(path):return list(csv.DictReader(open(path,encoding='utf-8-sig',newline='')))
 def find(obj,w,path='$'):
@@ -72,7 +72,7 @@ def build(snapshot):
   if phrase not in text:raise SystemExit('short evidence phrase not found in normalized abstract: '+w)
   authors='; '.join(a.get('author',{}).get('display_name','') for a in work.get('authorships',[]) if a.get('author'))
   loc=work.get('primary_location') or {};source=(loc.get('source') or {}).get('display_name','')
-  rec.append({'work_id':w,'title':work.get('title',''),'doi':(work.get('doi') or '').replace('https://doi.org/',''),'date':work.get('publication_date',''),'year':work.get('publication_year',''),'authors':authors,'venue_or_repository':source,'status':'P; exact abstract only; no change to selection','source_path':rel,'response_json_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'response_record_json_pointer':jpath+'.abstract_inverted_index','abstract_chars':len(text),'abstract_sha256':hashlib.sha256(text.encode()).hexdigest(),'short_exact_abstract_phrase':phrase,'abstract_level_assessment':INTERP[w][0],'limits':INTERP[w][1]+' Metadata abstract only; no page/section or full-text verification.'})
+  rec.append({'work_id':w,'title':work.get('title',''),'doi':(work.get('doi') or '').replace('https://doi.org/',''),'date':work.get('publication_date',''),'year':work.get('publication_year',''),'authors':authors,'venue_or_repository':source,'status':'P; solo resumen exacto; sin cambio de selección','source_path':rel,'response_json_sha256':hashlib.sha256(path.read_bytes()).hexdigest(),'response_record_json_pointer':jpath+'.abstract_inverted_index','abstract_chars':len(text),'abstract_sha256':hashlib.sha256(text.encode()).hexdigest(),'short_exact_abstract_phrase':phrase,'abstract_level_assessment':INTERP[w][0],'limits':INTERP[w][1]+' Solo resumen de metadatos; sin verificación por página, sección o texto íntegro.'})
  if len(rec)!=14 or len({r['work_id'] for r in rec})!=14:raise SystemExit('14-ID coverage/uniqueness mismatch')
  out=ROOT/'p23-local-abstract-audit.csv'
  with out.open('w',encoding='utf-8',newline='') as f:w=csv.DictWriter(f,fieldnames=list(rec[0]));w.writeheader();w.writerows(rec)

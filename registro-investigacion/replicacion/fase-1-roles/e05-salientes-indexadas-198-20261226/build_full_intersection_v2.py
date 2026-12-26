@@ -32,25 +32,25 @@ def main(snapshot_dir,frozen_blob_path=None):
   if w and ident:wmap[w].add(ident);evidence[(w,ident)].add(why)
  # Every current-pilot status, plus the exact frozen 568.
  for r in current_rows:
-  add_w(r.get('id'),r.get('id'),'current pilot exact W ID')
+  add_w(r.get('id'),r.get('id'),'ID W exacto del piloto al corte')
  for r in frozen_rows:
-  add_w(r.get('id'),r.get('id'),'frozen pilot 568 exact ID')
+  add_w(r.get('id'),r.get('id'),'ID exacto del piloto congelado de 568 filas')
  for r in hpilot:
-  add_w(r.get('id'),r.get('id'),'archived pilot historic 326 exact ID')
+  add_w(r.get('id'),r.get('id'),'ID exacto del piloto histórico archivado de 326 filas')
  for r in sem:
   ident=r.get('identidad','');w=base.workid(r.get('id_openalex_respuesta'));d=base.normdoi(r.get('doi_respuesta_primario'))
-  add_w(w,ident,'adjudicacion-semantica-1708 exact response W')
+  add_w(w,ident,'W exacto de respuesta en adjudicacion-semantica-1708')
   if d and ident:doi_map[d].add(ident);identity_dois[ident].add(d)
   if w and d:work_dois[w].add(d)
  inv_by_w=collections.defaultdict(list)
  for r in inventory:
   ident=r.get('identidad','');w=base.workid(r.get('id_openalex'));d=base.normdoi(r.get('doi'))
-  add_w(w,ident,'inventario-pd-1969 exact id_openalex')
+  add_w(w,ident,'id_openalex exacto en inventario-pd-1969')
   if w:inv_by_w[w].append(r)
   if d and ident:doi_map[d].add(ident);identity_dois[ident].add(d)
   if w and d:work_dois[w].add(d)
  for key in disposition:
-  if base.workid(key):add_w(key,key,'historical disposition exact W key')
+  if base.workid(key):add_w(key,key,'Clave W exacta de disposición histórica')
  records=base.load_records({r['id'] for r in current_rows if r.get('etapa2')=='I'},{r['id'] for r in current_rows if r.get('etapa1')=='P' and r.get('etapa2')!='I'},*base.exact_maps({r['id'] for r in current_rows if r.get('etapa2')=='I'},{r['id'] for r in current_rows if r.get('etapa1')=='P' and r.get('etapa2')!='I'}))
  bysource={}
  for r in records:
@@ -58,7 +58,7 @@ def main(snapshot_dir,frozen_blob_path=None):
   if old is not None and old['refs']!=r['refs']:raise SystemExit('different duplicate source lists: '+r['identity'])
   bysource.setdefault(r['identity'],r)
   w=base.workid(r.get('openalex_work_id'));d=base.normdoi(r.get('doi'))
-  add_w(w,r['identity'],'archived I source metadata exact W')
+  add_w(w,r['identity'],'W exacto de metadatos archivados de la fuente I')
   if d:doi_map[d].add(r['identity']);identity_dois[r['identity']].add(d)
   if w and d:work_dois[w].add(d)
  for r in readcsv(base.FUENTES):
@@ -90,12 +90,12 @@ def main(snapshot_dir,frozen_blob_path=None):
    else:canon=''
   else:canon=next(iter(keys)) if len(keys)==1 else ''
   if len(keys)>1 and not alias_keys:
-   status='AMBIGUOUS_EXACT_KEYS';cohort='AMBIGUOUS';canon=';'.join(sorted(keys));basis='multiple W/DOI identities without unique exact normalization';amb.append(w)
+   status='AMBIGUOUS_EXACT_KEYS';cohort='AMBIGUOUS';canon=';'.join(sorted(keys));basis='Varias identidades W/DOI sin normalización exacta única';amb.append(w)
   elif not keys:
    status='UNMATCHED_NO_EXACT_ALIAS';cohort='UNRESOLVED_NO_EXACT_KEY';canon='';basis=''
   else:
    ev=set(evidence.get((w,canon),set()))
-   if alias_keys:ev.add('exact normalized DOI alias joins '+ ';'.join(sorted(alias_keys)))
+   if alias_keys:ev.add('Alias DOI exacto normalizado enlaza '+ ';'.join(sorted(alias_keys)))
    basis='; '.join(sorted(ev))
    if canon in current:status=stage(current[canon]) or 'NO_OFFICIAL_STAGE'
    elif canon in dmap:
@@ -116,7 +116,7 @@ def main(snapshot_dir,frozen_blob_path=None):
   if canon in dmap:evloc.append('disposicion-1791:fila_csv='+str(disp_row.get('fila_csv','')))
   if canon in frozen_by:evloc.append('piloto-congelado-568:id='+canon)
   if canon in current:evloc.append('piloto-vigente:id='+canon+' stage='+status)
-  if alias_keys:evloc.append('exact DOI aliases='+ ';'.join(sorted(alias_keys)))
+  if alias_keys:evloc.append('alias DOI exactos='+ ';'.join(sorted(alias_keys)))
   rows.append({'referenced_work_id':w,'indexed_reference_appearances':n,'distinct_source_i_count':len(citing[w]),'citing_i_ids':';'.join(sorted(citing[w])),'matched_canonical_key':canon,'current_official_status':status,'cohort_membership':cohort,'exact_match_basis':basis,'historical_evidence_locators':'; '.join(evloc)})
  with (ROOT/'full-intersection-v2-w1241.csv').open('w',encoding='utf-8',newline='') as f:
   out=csv.DictWriter(f,fieldnames=list(rows[0]));out.writeheader();out.writerows(rows)
@@ -124,7 +124,7 @@ def main(snapshot_dir,frozen_blob_path=None):
  hist_apps=collections.Counter();
  for r in rows:
   if r['cohort_membership']=='IN_FROZEN_2346':hist_apps[r['current_official_status']]+=int(r['indexed_reference_appearances'])
- summary={'pilot_blob_git_sha':actual_blob,'pilot_blob_rows':len(blob_rows),'excluded_post_cut_ids':sorted(EXCLUDED),'frozen_pilot_rows_after_exclusion':len(frozen_rows),'inventory_identities':len({r.get('identidad') for r in inventory if r.get('identidad')}),'historical_union_keys':len(hist_keys),'historical_union_intersection_size':len({r.get('identidad') for r in inventory if r.get('identidad')} & {r.get('id') for r in frozen_rows if r.get('id')}),'source_i_lists':len(bysource),'unique_reference_w':len(rows),'reference_appearances':sum(refs.values()),'unique_current_or_historical_matches':len(rows)-status_counts['UNMATCHED_NO_EXACT_ALIAS']-status_counts['AMBIGUOUS_EXACT_KEYS'],'current_status_unique':dict(sorted(status_counts.items())),'current_status_appearances':dict(sorted(status_apps.items())),'historical_cohort_status_unique':dict(sorted(hist_counts.items())),'historical_cohort_status_appearances':dict(sorted(hist_apps.items())),'cohort_membership_unique':dict(sorted(cohort_counts.items())),'cohort_membership_appearances':dict(sorted(cohort_apps.items())),'ambiguous_unique':status_counts['AMBIGUOUS_EXACT_KEYS'],'unmatched_unique':status_counts['UNMATCHED_NO_EXACT_ALIAS'],'unmatched_appearances':status_apps['UNMATCHED_NO_EXACT_ALIAS'],'note':'Exact W/DOI aliases only. A citation is not a selection decision; unresolved W are not called outside the cohort.'}
+ summary={'pilot_blob_git_sha':actual_blob,'pilot_blob_rows':len(blob_rows),'excluded_post_cut_ids':sorted(EXCLUDED),'frozen_pilot_rows_after_exclusion':len(frozen_rows),'inventory_identities':len({r.get('identidad') for r in inventory if r.get('identidad')}),'historical_union_keys':len(hist_keys),'historical_union_intersection_size':len({r.get('identidad') for r in inventory if r.get('identidad')} & {r.get('id') for r in frozen_rows if r.get('id')}),'source_i_lists':len(bysource),'unique_reference_w':len(rows),'reference_appearances':sum(refs.values()),'unique_current_or_historical_matches':len(rows)-status_counts['UNMATCHED_NO_EXACT_ALIAS']-status_counts['AMBIGUOUS_EXACT_KEYS'],'current_status_unique':dict(sorted(status_counts.items())),'current_status_appearances':dict(sorted(status_apps.items())),'historical_cohort_status_unique':dict(sorted(hist_counts.items())),'historical_cohort_status_appearances':dict(sorted(hist_apps.items())),'cohort_membership_unique':dict(sorted(cohort_counts.items())),'cohort_membership_appearances':dict(sorted(cohort_apps.items())),'ambiguous_unique':status_counts['AMBIGUOUS_EXACT_KEYS'],'unmatched_unique':status_counts['UNMATCHED_NO_EXACT_ALIAS'],'unmatched_appearances':status_apps['UNMATCHED_NO_EXACT_ALIAS'],'note':'Solo alias W/DOI exactos. Una cita no constituye decisión de selección; los W no resueltos no se consideran fuera de la cohorte.'}
  (ROOT/'full-intersection-v2-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  # derived filtered snapshot preserves exact parsed rows and confirms exclusion set, not original blob bytes
  with (ROOT/'pilot-frozen-568-derived.csv').open('w',encoding='utf-8',newline='') as f:
