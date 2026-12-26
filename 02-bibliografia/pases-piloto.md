@@ -4,13 +4,15 @@
 
 El 2026-12-13, hora de México (America/Mexico_City), se buscó el texto completo de los siete pases que superaron el contraste de resumen del lote de diez. Cuatro se leyeron completos y quedan incluidos en segunda etapa; tres quedan en acceso pendiente (A) por impedimentos documentados, sin dar por leído lo no leído. Fales (1977) continúa pendiente de que Niji entregue el documento. Recuento del lote: 10 = 1 duplicado de SRC-0002 + 9 únicos; 9 = 1 E1 + 0 E2 + 8 pases; 8 pases = 0 exclusiones de segunda etapa + 4 pendientes de acceso (Trubina, Natanson, Witt y Fales) + 4 incluidos (Loebe, Boella y van der Torre, Calafiore et al. y Asuquo y Usip como caso límite).
 
-## Trubina (2023) · W4405285128 — acceso pendiente
+## Trubina (2023) · W4405285128 — contraste parcial incluido
 
 Natalya A. Trubina (2023), “Homo urbanus in the modal discourse of being: the problem of part and whole”, *The Digital Scholar: Philosopher's Lab* 6(3), 105–117, [DOI 10.32326/2618-9267-2023-6-3-105-117](https://doi.org/10.32326/2618-9267-2023-6-3-105-117). La versión editorial es de acceso abierto sin licencia declarada, pero el PDF editorial no pudo recuperarse el 2026-12-13 por fallos de resolución y de límite de la copia indexada. Nivel alcanzado: resumen y metadatos.
 
-**Evidencia del resumen.** La variabilidad de la existencia urbana se manifiesta en la actualización de oportunidades, la elección de roles sociales y la búsqueda del Yo. El resumen no define rol, portador, contexto, dependencia ni vigencia.
+**Antecedente del pase inicial (2026-12-13).** La variabilidad de la existencia urbana se manifiesta en la actualización de oportunidades, la elección de roles sociales y la búsqueda del Yo. El resumen no define rol, portador, contexto, dependencia ni vigencia; por eso la fila permaneció A mientras faltaba cotejar el texto editorial.
 
-**Interpretación.** Es un caso límite: toca identidad y elección de roles (RQ-03), pero no exhibe en el resumen estructura conceptual del rol inspeccionable. La inclinación provisional es E2 antes que E1; cerrarla exige el texto completo, cuya vía legítima ya está localizada. Queda en A, no excluida.
+**Cotejo del texto completo (2026-12-26).** Se leyó de nuevo la copia privada exacta de la edición editorial, completa y de 13 páginas. En pp. 112–114, los modos de existencia se presentan como proyecciones de un todo y la ciudad como contexto que abre posibilidades para elegir roles sociales y para la autoidentificación. La copia se conserva para investigación privada; no se incorpora el PDF y no se presume una licencia de redistribución.
+
+**Decisión.** La relación entre contexto, potencialidad y posibilidad de elegir roles constituye un contraste conceptual parcial para RQ-03/RQ-04. No formaliza una asignación concreta, autoridad de nombramiento ni ejercicio actual. Se conserva P en etapa 1 y se registra I parcial en etapa 2; no se aplica E1 ni E2.
 
 ## Natanson (1966) · W2198544034 — acceso pendiente
 
@@ -66,7 +68,7 @@ Las tres semillas ya tienen lectura dirigida con pasajes localizados en [semilla
 
 ## Estado resultante
 
-El lote de diez queda en 4 incluidos, 4 pendientes de acceso y 0 exclusiones de segunda etapa, además del duplicado y la exclusión E1 de primera etapa. PR-02 sigue abierta: faltan el texto completo de SRC-0005 para ratificar el cotejo de guías, el resumen o texto de Fales (1977) y los textos de Trubina, Natanson y Witt. La fase 0 no se declara cerrada.
+El corte histórico del lote de diez al 2026-12-13 fue de 4 incluidos, 4 pendientes de acceso y 0 exclusiones de segunda etapa, además del duplicado y la exclusión E1 de primera etapa. La auditoría del 2026-12-26 actualiza Trubina a I parcial; Fales, Natanson y Witt conservan A. PR-02 sigue abierta: faltan el texto completo de SRC-0005 para ratificar el cotejo de guías, el resumen o texto de Fales (1977), y los textos de Natanson y Witt. La fase 0 no se declara cerrada.
 
 ```mermaid
 flowchart TD
