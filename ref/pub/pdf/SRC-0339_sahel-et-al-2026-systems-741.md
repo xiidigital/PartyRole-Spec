@@ -1,0 +1,3 @@
+# Atribución y custodia de SRC-0339
+
+Narimane Sahel; Varun Gupta; Toufik Marir; Maroua Bouzid; Chetna Gupta (2026). *Toward an Effective Organizational Adaptation in Multi-Agent Systems: A Model Based on Markov Decision Processes*. DOI: https://doi.org/10.3390/systems14070741. Fuente original: https://www.mdpi.com/2079-8954/14/7/741/pdf?version=1782463507. Licencia: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), impresa en el PDF. © autores, 2026. Se conserva sin modificación, no se generan derivados. SHA-256: `8ee9adae90be4090b6b63f1a984d169ca6f07dd638845a46f63d3906a2cd7c03`; 1684650 bytes, 23 páginas físicas. Referencia de investigación W7166687330. Sin atribuir respaldo de los autores a PartyRole-Spec.
