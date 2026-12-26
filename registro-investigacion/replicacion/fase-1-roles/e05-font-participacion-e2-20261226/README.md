@@ -10,7 +10,7 @@ La retención y el límite de evidencia quedaron registrados en [#131, comentari
 
 ## Estado de la rama al cierre
 
-La base integrada es `29803970b222455414fd8f361e0ce8c2a58eac4d`: 727 filas de piloto, 295 fuentes, 197 I, 17 E2, 675 decisiones históricas definitivas de 2.346 y 1.671 pendientes. La rama mantiene la ficha y la referencia bibliográfica de SRC-0285 como `Candidata dirigida`, sin decisión de selección. El candidato documental queda con 727 filas de piloto, 296 fuentes de referencia, 197 I, 17 E2, 675/2.346 definitivas y 1.671 pendientes. Al cerrar el PR, `main` no cambia.
+La base de #345 fue `29803970b222455414fd8f361e0ce8c2a58eac4d`: 727 filas de piloto, 295 fuentes, 197 I, 17 E2, 675 decisiones históricas definitivas de 2.346 y 1.671 pendientes. Después, #346 añadió siete artefactos de citas por una ruta disjunta; el `main` actual es `c41b0962f29e874e1c3c226b6d442ee4cdcca491` y los maestros mantienen los mismos conteos. La rama conserva la ficha y la referencia de SRC-0285 como `Candidata dirigida`, sin decisión de selección; su paquete local registra 727 filas de piloto, 296 fuentes de referencia, 197 I, 17 E2, 675/2.346 definitivas y 1.671 pendientes. El cierre de #345 no altera `main`.
 
 ## Reproducción
 
