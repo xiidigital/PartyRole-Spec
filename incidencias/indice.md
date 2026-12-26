@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### E-05 · conciliación de 100 candidatas y 77 rutas · en preparación · 26-12-2026
+
+Sobre `main` `2b81d8842719b62a72e967951205c509f3e99f1d` se conciliaron 100 identidades y 77 respuestas ya registradas, sin volver a consultar sus rutas. El expediente identifica 7 coincidencias exactas con ADMIN322, cero con las 56 gestiones de #348 y una decisión definitiva actual (W4407139466 E1); 99 candidatas siguen sin decisión definitiva. De 12 HTTP 403, se separan cuatro redirecciones a DOI no equivalentes y un antecedente previo; las otras siete gestiones se proponen como cierre del intento concreto, con P científica intacta. Cuatro conservan la etiqueta histórica `resumen_asignable_mecanismo_plausible` y tres `resumen_asignable_otra_categoria`, que no son dictámenes. Si se integra el delta, ADMIN pasaría 378→385 y MATRIZ 828→821; la selección permanece 675/2.346 con 1.671 pendientes. El agregado de recibos propios 178/197 no se puede reconstruir por fila a partir del conjunto local de 20 registros potenciales. Véase la [adenda y verificador](../registro-investigacion/replicacion/fase-1-roles/consolidado-100-rutas-77-admin385-20261226/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Sin cambios al piloto o al catálogo de fuentes; no se declara cierre.
+
 ### E-05 · preservación de dos ediciones CEUR · 26-12-2026
 
 Desde main 3216065e3304241f4d1c43ae3d82985fe0a4ccc7 se incorporan al candidato bibliográfico dos ediciones CEUR con CC BY 4.0 literal en primera página. W7135890419 y W7157077791 permanecen P conforme a la segunda lectura; no se modifican el piloto, las decisiones ni los recibos. La ficha reproducible y sus controles están en [e05-preservacion-ceur-20261226](../registro-investigacion/replicacion/fase-1-roles/e05-preservacion-ceur-20261226/README.md). El seguimiento sustantivo permanece en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y la coordinación de fase en [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
