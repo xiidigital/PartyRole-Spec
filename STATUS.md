@@ -4,9 +4,9 @@ Fecha de actualización: 2026-12-26
 
 ## Estado general
 
-### PR-03 · conciliación acumulativa de salientes · #349 en revisión · 26-12-2026
+### PR-03 · conciliación acumulativa de salientes · integrada en #349 · 26-12-2026
 
-Sobre `main` `b2e7535e970692037967926ed1afe8dd5358e745` se añade la [conciliación de las salientes delimitadas en #207](02-bibliografia/conciliacion-salientes-pr03-20261226.md): 15 menciones/14 obras, con grupos de seguimiento A/B/C/D de 8/8, 2/2, 2/2 y 2/3 (obras/menciones). M11 limita el criterio de Barton a disposiciones de una sola vía bajo ONLY/PARTHOOD; no se presenta como criterio universal. M03/M15 se describen como exploratorios respecto de copias locales reproducibles; las huellas de recuperación posterior no autentican la primera lectura. #207 permanece como corte histórico; no cambia E-05, el piloto ni el saldo de selección. La revisión exacta inicial de #349 pidió registrar este resultado en el estado y la bitácora; esos enlaces se incorporan ahora y se solicitó nueva revisión del head corregido. #3 y F-0001 siguen abiertos.
+El [PR #349](https://github.com/xiidigital/PartyRole-Spec/pull/349) quedó integrado en `main` `5a12ad6571f9b8c6ed0ce805168c095a65fb5436` (árbol `b49c061cd53776f348d66faae7fc09b1b64ca61d`), con revisión exacta limpia del head corregido `b38dc1de8c2fa45e7f4106adae7bb3d68c155cf9`. La [conciliación de las salientes delimitadas en #207](02-bibliografia/conciliacion-salientes-pr03-20261226.md) conserva 15 menciones/14 obras, con grupos de seguimiento A/B/C/D de 8/8, 2/2, 2/2 y 2/3 (obras/menciones). M11 limita el criterio de Barton a disposiciones de una sola vía bajo ONLY/PARTHOOD; no se presenta como criterio universal. M03/M15 se describen como exploratorios respecto de copias locales reproducibles; las huellas de recuperación posterior no autentican la primera lectura. #207 permanece como corte histórico; no cambia E-05, el piloto ni el saldo de selección. #3 y F-0001 siguen abiertos.
 
 ### E-05 · recibos propios exactos · integrado en #347 · 26-12-2026
 
