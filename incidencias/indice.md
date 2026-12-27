@@ -832,3 +832,7 @@ César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Vigencia y continuidad
 
 César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md). El [bloque A](../registro-investigacion/replicacion/fase-1-roles/rq04-salida-433-20261227/README.md) separa el ejercicio de la adscripción y el [bloque B](../registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-bloque-b-20261227/README.md) distingue el lapso de tenencia de los límites contractuales. Sigue pendiente identificar una regla localizada de continuidad bajo rectificación o reingreso.
+
+### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Diez cotejos textuales de E-05
+
+César Benjamín · [Expediente de diez decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). Se proponen nueve I parciales y una E1 de etapa 2, todas con P en etapa 1. Las claves históricas SRC-007 y SRC-S-1071 se preservan; no se transfieren los identificadores W como filas nuevas. No se cambia la cohorte de 2.346 ni los recibos. La propuesta requiere revisión exacta; Fase 1 abierta.

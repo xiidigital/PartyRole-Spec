@@ -4,6 +4,12 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · diez cotejos textuales · propuesta
+
+Sobre #435 se cotejan diez identidades que conservaban P: nueve I parciales y una E1 en etapa 2, con lecturas independientes concordantes; las diez mantienen P en etapa 1. Se confirma la clave fija SRC-007 para Seabright–Kurke (W1997077913 como identificador de índice) y SRC-S-1071 para Tuomela (W4213418540 como identificador de índice). La propuesta deja el denominador en 2.346 y proyecta 808 decisiones definitivas, 1.538 P/A, 885 filas de piloto, 302 I, 47 E1 y 413 fuentes. Está sujeta a revisión y no se cuenta integrada.
+
+No se añade PDF ni obra al denominador. No se cambian los recibos de citas, E-06/E-08 ni el calendario. Dranseika SRC-S-0707 permanece P/P, sin nueva adjudicación. La Fase 1 sigue abierta y no se declara saturación. [Expediente, manifiesto y verificador](registro-investigacion/replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ### E-05 · JaCaMo+ AAMAS 2015 · I parcial de etapa 2 · 27-12-2026
 
 El cotejo de la manifestación exacta de autor de *Programming with Commitments and Goals in JaCaMo+ (Extended Abstract)* (W2268617385) fue confirmado por segunda lectura independiente. El protocolo vincula la ejecución de un rol por un agente con poderes sociales y modela compromisos dirigidos con deudor, acreedor, antecedente, consecuente y estado. Se asigna I parcial en etapa 2 y se conserva P en etapa 1. No se infieren identidad persistente de una asignación Party–Role, continuidad, autoridad jurídica, mandato ni ejercicio real.

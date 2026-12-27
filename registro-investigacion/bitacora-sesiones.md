@@ -1,5 +1,10 @@
 # Bitácora de sesiones
 
+## 2026-12-27 · E-05 · diez cotejos textuales y límites de versión
+
+Sobre la base integrada #435 se cotejaron diez identidades fijas del saldo con lecturas independientes concordantes (tres para SRC-007 y dos para las demás). Se proponen nueve I parciales y una E1 de etapa 2; las diez conservan P en etapa 1. La identidad SRC-007 de Seabright–Kurke se vincula a W1997077913 por ancla histórica y se distingue de SRC-0007. Tuomela conserva la clave SRC-S-1071, vinculada a W4213418540 por el registro existente. La propuesta proyecta 808 decisiones definitivas, 1.538 P/A, 885 filas de piloto, 302 I, 47 E1 y 413 fuentes, con el denominador fijo en 2.346. No se distribuyen PDF ni texto de abstract. La nota de Dranseika SRC-S-0707 conserva P/P y registra solo la huella del PDF, sin nueva fila ni adjudicación. No se añaden recibos ni se recalcula su cobertura; no hay cambio de criterio, E-06/E-08 o fase. [Expediente y verificador](replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). La propuesta queda sujeta a revisión exacta.
+
+
 ## 2026-12-26 · F-0001 · contraste de las 139 I residuales
 
 Sobre main `3e471356f3840765fb40b3f8fbabc4f1097e3ae8` cotejé las claves I posteriores a PR-04 que no estaban en la adenda #354. La partición es 198 I actuales = 7 del corte PR-04 + 52 de #354 + 139 residuales únicas, sin solapamientos. Verifiqué 139 anclas físicas hacia `piloto.csv` y 139 notas de etapa 2 presentes; las fechas de las filas son 1 (13-dic), 23 (20-dic), 45 (22-dic), 7 (23-dic) y 63 (24-dic). La síntesis agrupa mecanismos de unidad, asignación/norma, capacidad/participación y correspondencia/versiones, con contraejemplos y límites. Reutiliza los expedientes integrados; no incorpora nuevas lecturas o accesos, nuevas decisiones ni binarios. La adenda deja F-0001 provisional y no modifica piloto o catálogo.
