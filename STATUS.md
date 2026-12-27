@@ -978,3 +978,7 @@ César Benjamín · Abierta. [TVC 1.1.1](08-vacios-investigacion/f0001-tvc-20261
 ### 27-12-2026 UTC · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Borrador pendiente de cobertura parcial
 
 César Benjamín · [Propuesta de entrega parcial de roles](registro-investigacion/propuesta-corte-parcial-131.md) pendiente de admitir o diferir en la próxima revisión. El borrador distingue selección, recuperación de informes y cierre de gestiones. No acredita saturación ni cambia la fase.
+
+### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Cobertura parcial v1
+
+César Benjamín [aprobó](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8114557051) la entrega parcial y la continuación exploratoria a la 01:08 de Ciudad de México. [Inventario v1](registro-investigacion/corte-parcial-v1/README.md). Se mantienen 797 decisiones de 2346 y 1549 P/A. De 292 I, 267 corresponden a la cohorte fija y 25 son externas. Queda documentar por separado el contraste RQ-04 y su sensibilidad. Fase 1 en curso, sin saturación acreditada.

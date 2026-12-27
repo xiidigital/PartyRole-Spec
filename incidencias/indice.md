@@ -812,3 +812,7 @@ César Benjamín · Abierta. [Contraste de TVC con PRO y PSO](../08-vacios-inves
 ### 27-12-2026 UTC · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Borrador pendiente de cobertura parcial
 
 César Benjamín · [Propuesta de entrega parcial de roles](../registro-investigacion/propuesta-corte-parcial-131.md) pendiente de admitir o diferir en la próxima revisión. El alcance se limita a la propuesta de reporte y una comparación exploratoria sujeta a decisión. Sin cambio de calendario ni protocolo.
+
+### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Cobertura parcial v1
+
+César Benjamín [aprobó](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8114557051) la entrega parcial y la continuación exploratoria a la 01:08 de Ciudad de México. [Inventario v1](../registro-investigacion/corte-parcial-v1/README.md). Las 275 I con recibo entrante terminal también tienen lista saliente. Una I adicional solo tiene lista. Las 16 restantes carecen de ambos campos acreditados. Queda documentar por separado el contraste RQ-04 y su sensibilidad. Fase 1 en curso, sin saturación acreditada.
