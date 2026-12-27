@@ -56,3 +56,9 @@ Ambos son originales editoriales íntegros sin cambios, licencia CC BY 4.0 impre
 ## 26 diciembre 2026 · E-05 · Original arXiv CC BY-SA 4.0
 
 - [SRC-0360 Xian et al. arXiv v1](pub/pdf/SRC-0360_xian-et-al-2025-arxiv2512.07665v1.pdf) · [atribución y huella](pub/pdf/SRC-0360_xian-et-al-2025-arxiv2512.07665v1.md). Original sin modificación, licencia CC BY-SA 4.0 confirmada para la copia exacta; no presumir VOR.
+
+
+## 26 diciembre 2026 · E-05 · Artículo IOP con licencia CC BY 3.0
+
+- [SRC-0383 Foit et al.](pub/pdf/SRC-0383_foit-et-al-2017-iop-sin-cubierta.pdf) · [atribución, huellas y transformación](pub/pdf/SRC-0383_foit-et-al-2017-iop-sin-cubierta.md). Variante de las ocho páginas del artículo, sin cubierta de descarga con información ajena; original exacto privado y licencia CC BY 3.0 preservada.
+- SRC-0007 gUFO permanece [copia pública existente](pub/SRC-0007_gufo.ttl), sin duplicación. Clave histórica SRC-S-0213 adjudicada a esta misma fuente ya catalogada; DOI de artefacto 10.4230/artifacts.28361 no es DOI del paper.
