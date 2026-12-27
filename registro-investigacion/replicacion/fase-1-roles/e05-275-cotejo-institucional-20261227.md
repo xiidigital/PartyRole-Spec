@@ -1,6 +1,6 @@
 # Dos pistas institucionales de Bolonia · #275
 
-El [balance de #425](ronda-cobertura-parcial-no-saturacion.md) dejaba dos obras en comprobación. El [control de ResearchGate](e05-275-dos-controles-20261227/README.md) se detuvo antes de solicitar los documentos por las condiciones del servicio. Este cotejo examina por separado dos resultados universitarios. No se abrió ninguna de las direcciones de Bolonia ni se repitieron las solicitudes históricas.
+El [balance de #425](ronda-cobertura-parcial-no-saturacion.md) dejaba dos obras en comprobación. El [control de ResearchGate](e05-275-dos-controles-20261227/README.md) se detuvo antes de solicitar los documentos por las condiciones del servicio. Este cotejo examina por separado dos resultados universitarios. De las direcciones de Bolonia solo se abrió la ficha bibliográfica de CRIS, una vez. No se solicitaron los PDF ni se repitieron las gestiones históricas.
 
 ## Procedencia y alcance
 
@@ -12,7 +12,13 @@ El 27 de diciembre de 2026, hacia las 04:41:45 UTC, la búsqueda pública de met
 La comprobación partió de los [antecedentes A58](e05-gestiones-58-externas-20261227/disposiciones-58.csv) y del [seguimiento de #275](https://github.com/xiidigital/PartyRole-Spec/issues/275#issuecomment-8110384578). Se buscaron el dominio con la ruta, el identificador y las huellas de las direcciones en la historia Git de #424 y se revisó el cambio de #425. La búsqueda pública del repositorio no bastó para identificar los intentos. Se contrastaron las direcciones literales con los campos de los manifiestos conservados en custodia.
 
 - **W2137901434 · DOI 10.1145/508791.508853.** La dirección de las actas coincide exactamente con el campo `source` de DOC-02. Es la ruta institucional que ya devolvió HTTP 503. Sigue cerrada.
-- **W2054509941 · DOI 10.1145/2362499.2362502.** El campo `url_attempt` de DOC-03 confirma el HTTP 503 de la ruta de autor. La ficha CRIS es distinta. El resultado indexado no acredita un archivo accesible con autorización de lectura y custodia. No se atribuye el 503 a CRIS.
+- **W2054509941 · DOI 10.1145/2362499.2362502.** El campo `url_attempt` de DOC-03 confirma el HTTP 503 de la ruta de autor. La ficha CRIS es distinta. El 503 de la ruta de autor no se atribuye a CRIS.
+
+## Verificación posterior de la ficha de W2054509941
+
+El 27 de diciembre de 2026, hacia las 04:46 UTC, se consultó una sola vez la [ficha pública de la Universidad de Bolonia](https://cris.unibo.it/handle/11585/123088). En el registro de consulta `turn406984233view0` (96 líneas), la línea 11 y las líneas 25–51 identifican el trabajo de Peroni et al. de 2012 en i-Semantics, pp. 9–16, con DOI 10.1145/2362499.2362502. Las líneas 56–60 indican que los posibles adjuntos no están expuestos y que los derechos se reservan. La línea 67 advierte que la universidad no ha validado los datos.
+
+La consulta aporta un cotejo bibliográfico. No acredita la versión de una copia ni el contenido del artículo. No se siguió el DOI ni se intentó acceder a adjuntos. W2137901434 conserva el 503 histórico sin nueva petición.
 
 ## Huellas de control
 
