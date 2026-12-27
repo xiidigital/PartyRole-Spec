@@ -1876,3 +1876,8 @@ César Benjamín · Sobre #432 se verificaron las [cuatro variantes históricas]
 ### 27-12-2026 · RQ-04 · Sensibilidad de la prueba de vigencia
 
 César Benjamín · Se verificaron dos bloques disjuntos de 66 claves sobre #433, con una reserva por fuente compartida en A. Pasaron once controles negativos en A y diez en B. La [síntesis](../registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md) mantiene separadas las variantes de ejercicio y tenencia y la reserva de identidad de W7138911676. Continúan abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) sin modificar E-05 ni F-0001.
+
+
+### 27-12-2026 UTC · E-05 · Cotejo textual de JaCaMo+ AAMAS 2015
+
+La segunda lectura confirmó los bytes del PDF aportado (577.404 bytes; SHA-256 `7b096a3a77e1c5bfdc3187f97551a69d88493b37d64a0236f5a87214da17f6a5`). W2268617385 pasa a I parcial de etapa 2 y mantiene P en etapa 1. El texto relaciona la ejecución de un rol con poderes sociales y con compromisos dirigidos; no define identidad persistente de la asignación Party–Role, continuidad, autoridad jurídica, mandato o ejercicio real. W2250713304 conserva D; W7124158316 conserva P sin traslado de DOI ni dictamen; El original no se publica por falta de licencia de redistribución acreditada. El piloto queda en 875 filas y 293 I, la cohorte fija en 798/2.346 y 1.548 P/A, y el catálogo en 403 fuentes. No hay cambio de citas ni declaración de saturación. [Expediente y verificador](replicacion/fase-1-roles/e05-jacamo-plus-texto-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).

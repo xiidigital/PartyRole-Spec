@@ -4,6 +4,12 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · JaCaMo+ AAMAS 2015 · I parcial de etapa 2 · 27-12-2026
+
+El cotejo de la manifestación exacta de autor de *Programming with Commitments and Goals in JaCaMo+ (Extended Abstract)* (W2268617385) fue confirmado por segunda lectura independiente. El protocolo vincula la ejecución de un rol por un agente con poderes sociales y modela compromisos dirigidos con deudor, acreedor, antecedente, consecuente y estado. Se asigna I parcial en etapa 2 y se conserva P en etapa 1. No se infieren identidad persistente de una asignación Party–Role, continuidad, autoridad jurídica, mandato ni ejercicio real.
+
+W2250713304 conserva D como duplicado bibliográfico; W7124158316 mantiene P sin transferencia de DOI ni dictamen, La cohorte fija pasa de 797 a 798 decisiones definitivas de 2.346 (1.548 P/A); el piloto mantiene 875 filas y pasa de 292 a 293 I; el catálogo pasa de 402 a 403 fuentes. No se añade el PDF al repositorio, no se evalúa saturación y la Fase 1 sigue abierta. [Expediente, manifiesto y verificador](registro-investigacion/replicacion/fase-1-roles/e05-jacamo-plus-texto-20261227/README.md).
+
 ### E-05 · SRC-0190/Merrell · contraste parcial de rol y disposición · 26-12-2026
 
 El cotejo del artículo exacto Mental Capabilities (CEUR-WS Vol. 2931, paper 25) ya documentado en #224 distingue roles de fundamento externo de capacidades internamente fundamentadas; el ejemplo relaciona participación con reconocimiento institucional. Se incorpora una I parcial de etapa 2 para RQ-03/RQ-04/RQ-05 y se conserva P en etapa 1. No se acredita nombramiento real, asignación operativa, vigencia, mandato, autoridad ni ejercicio jurídico. La obra ya estaba registrada como SRC-0190 y el PDF CC BY 4.0 permanece intacto.
