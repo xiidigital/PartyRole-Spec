@@ -1762,3 +1762,9 @@ En ese corte SRC-S-0234 figuraba como P con una propuesta condicionada. La doble
 Los expedientes individuales proyectan por separado 795 decisiones y 1.551 pendientes sobre los mismos maestros de #412, intactos en #413. Al combinar las adendas sobre #413 se conservan las 869 filas originales y se añaden en orden la E2, la P canónica y la D. El resultado es **796 decisiones y 1.550 pendientes**. Ambos verificadores se ejecutaron en modo individual y combinado. No hubo nuevas inclusiones ni cambios de catálogo.
 
 [Rutas del saldo de 1.552](replicacion/fase-1-roles/e05-saldo1552-gestiones4-20261227/README.md) · [Auditorías de 544 identidades](replicacion/fase-1-roles/e05-auditorias-complementarias-544-20261227/README.md) · [E2 de SRC-S-0234](replicacion/fase-1-roles/e05-e2-src-s-0234-20261227/README.md) · [Duplicado de SRC-S-0910](replicacion/fase-1-roles/e05-alias-0910-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
+### 27-12-2026 UTC · E-05 · Reservas de citas y contraste de siete fuentes externas
+
+Se reprodujeron el censo y su historial en el árbol de #413. Catorce inclusiones carecen de W propia inequívoca, dos conservan impedimentos previos y una tiene una página entrante parcial y lista saliente acreditada. La cola ejecutable está vacía. La adenda de F-0001 contrasta siete inclusiones externas sobre seis insumos de ese corte. No se realizaron consultas nuevas ni se modificó el hallazgo maestro.
+
+[Censo de reservas](../registro-investigacion/replicacion/fase-1-roles/e05-censo-17-16-20261227/README.md) · [Contraste provisional de F-0001](../08-vacios-investigacion/f0001-contraste-411-412-20261227.md) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
