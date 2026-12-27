@@ -1716,3 +1716,7 @@ Se cotejaron las 230 W de #403 en orden contra la transcripción del corte #402.
 ### 27-12-2026 · Fuentes primarias de OPA, SPIFFE/SPIRE y Keycloak
 
 Se conservaron 47 archivos originales con sus licencias Apache-2.0 y se cotejaron 50 rangos de evidencia. Para OPA solo se usaron el README y la licencia de raíz. El catálogo de #403, idéntico en #404, conserva sus 380 filas iniciales y añade SRC-0398 a SRC-0401 fuera de E-05. La auditoría técnica de Keycloak no acredita acto de negocio ni mandato. [Matriz y copias verificables](replicacion/119-contraste-pinned-delta-20261227/README.md) · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119).
+
+## 2026-12-26 · E-05 · Originales de R6
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). Entre las 20:14 y las 20:15 de México (27 de diciembre UTC) se registraron los accesos a los tres [originales cotejados](replicacion/e05-tres-i-ccby-20261227/README.md). La doble lectura sostiene tres I parciales sobre asignación, alcance funcional y componentes de relaciones. Se conservan seis cierres administrativos y un antecedente sin reintento. La conciliación local con #405 mantiene aparte las cuatro altas complementarias. Pendientes el desacuerdo sobre W3155661433 y los recibos propios de las tres nuevas I.

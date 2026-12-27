@@ -696,3 +696,7 @@ César Benjamín · Fase 1 abierta. Cobertura de 263/279 listas salientes y 262/
 ### 27-12-2026 · Fuentes primarias de OPA, SPIFFE/SPIRE y Keycloak
 
 César Benjamín · Fase 1 abierta. El contraste documental aporta ocho coberturas acotadas y diez resultados sin determinar. H-11 sigue abierta en las 18 dimensiones. No se ejecutaron productos ni se evaluó una candidatura. [Matriz y copias verificables](../registro-investigacion/replicacion/119-contraste-pinned-delta-20261227/README.md) · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119).
+
+### E-05 · Tres comparadores parciales y una reserva · 26 de diciembre de 2026 (México)
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). [Tres originales de la cohorte R6](../registro-investigacion/replicacion/e05-tres-i-ccby-20261227/README.md). Fase 1 abierta. Revisar la discrepancia de alcance de W3155661433 y documentar por separado las listas y recibos propios que faltan.
