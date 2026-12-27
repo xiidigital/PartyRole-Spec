@@ -846,3 +846,7 @@ La cobertura saliente alcanza 263/279 I, con 255 listas no vacías y ocho vacía
 ### 27-12-2026 · Fuentes primarias de OPA, SPIFFE/SPIRE y Keycloak
 
 El contraste de OPA, SPIFFE/SPIRE y Keycloak documenta ocho coberturas acotadas en 18 dimensiones. Las otras diez y las 18 valoraciones de H-11 permanecen sin determinar. Las cuatro fuentes complementarias elevan el catálogo a 384 registros. E-05 conserva 791 decisiones de 2.346 y 1.555 P/A. [Matriz y copias verificables](registro-investigacion/replicacion/119-contraste-pinned-delta-20261227/README.md) · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119).
+
+### 27-12-2026 UTC · E-05 · Tres inclusiones parciales de R6
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). [SRC-0402–0404](registro-investigacion/replicacion/e05-tres-i-ccby-20261227/README.md) elevan la selección a 794/2.346 decisiones y 282 I, con 1.552 pendientes. Catálogo de 387 fuentes, incluidas las cuatro complementarias de #405. Fase 1 abierta. Quedan por resolver la discrepancia de alcance de W3155661433 y las lagunas de rastreo de las tres inclusiones.
