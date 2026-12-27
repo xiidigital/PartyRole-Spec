@@ -1796,3 +1796,11 @@ En SRC-0413 el índice del resumen difiere del texto impreso. La lectura se apoy
 Los verificadores reproducen la propuesta sobre #415 y reconstruyen la criba histórica desde la versión enriquecida de #416. La asignación efectiva de SESsION como SRC-0412 en #417 permite incorporar las dos adendas a continuación. El catálogo pasa de 395 a 397 y el piloto de 872 a 874 filas, con 291 I globales. El corte fijo conserva 796 decisiones de 2.346 y 1.550 P/A. Las etiquetas condicionales de los expedientes describen el momento previo al alta.
 
 [Síntesis de las 96 claves](../registro-investigacion/replicacion/fase-1-roles/e05-sintesis-capturas96-A12-20261227/README.md) · [Doce gestiones de lectura](../registro-investigacion/replicacion/fase-1-roles/e05-gestiones-A12-externas-20261227/README.md) · [Evidencia y adendas](../registro-investigacion/replicacion/fase-1-roles/e05-ronda-externa-2-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Inclusión parcial de la tesis OREA
+
+Sobre #418 se añadió una sola fila al piloto y otra al catálogo. W3006834538 pertenece al conjunto fijo R6, mantiene P en la primera etapa y recibe I parcial en la segunda. El expediente de acceso OTRA conserva el corte previo de 1.552 pendientes y documenta 126 rutas de 122 claves. La recuperación de la tesis y su decisión científica corresponden a la misma obra. La decisión se contabiliza únicamente en la adenda OREA. No se redistribuyen los originales.
+
+El control de OREA reproduce la nota definitiva de SRC-0412 en el catálogo de #417 y coteja las filas externas de #418. Los once insumos de la adenda de F-0001 se verificaron con el catálogo congelado de #415 y los registros de SRC-0413 a SRC-0415 en el candidato. El hallazgo maestro permanece intacto. Las nueve prioridades B conservan P, incluidas las dos con original recuperado.
+
+[Tesis OREA](../registro-investigacion/replicacion/fase-1-roles/e05-orea-20261227/README.md) · [Auditoría de 126 rutas](../registro-investigacion/replicacion/fase-1-roles/e05-otra126-20261227/README.md) · [Nueve comparadores](../registro-investigacion/replicacion/fase-1-roles/e05-criba-b9-b2-20261227/README.md) · [Contraste provisional de F-0001](../08-vacios-investigacion/f0001-contraste-3-propuestas-20261227.md)
