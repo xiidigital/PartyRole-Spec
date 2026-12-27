@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · diez citas propias completas · corte #438
+
+La captura dirigida de las diez I de #435/#436 obtuvo 10 listas salientes y 10 recibos entrantes terminales (17 páginas, 554 referencias y 863 citantes), 1.417 pares distintos. El [expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-diez-nuevas-20261227/README.md) identifica 13 pares dirigidos previos en 14 blobs históricos fijados (22.365 pares distintos); no recuenta estos ni declara los 1.404 restantes nuevos globalmente. Sobre 302 I de #438, añade diez a los 275 entrantes y 276 salientes acreditados: 285/302 y 286/302, respectivamente, condicionados a la integración del expediente. W4213418540 tiene cero referencias indexadas explícitas, no cero referencias impresas. No cambia piloto, catálogo, selección (808/2.346 y 1.538 P/A) ni maestro de aristas. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8131236577). No saturación; Fase 1 abierta.
+
 ### E-05 · 903 referencias impresas · corte sobre #437
 
 #436 quedó integrado (808/2.346 definitivas; 1.538 P/A; 885 filas del piloto, 302 I globales, 413 fuentes). #437 conserva la copia pública de SRC-0422, sin cambio de selección. Esta adenda documental distingue 903 entradas en diez listas impresas, siete observaciones dirigidas históricas que no se recuentan y cuatro destinos en el cruce R6 sin el par dirigido correspondiente en esa captura. No añade aristas ni recibos propios; no se recalcula la cobertura indexada, ni se declara saturación. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-referencias-impresas-diez-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8129617555). Siguiente paso: cotejo de cobertura indexada solo cuando exista evidencia específica; Fase 1 abierta.
