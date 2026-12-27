@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 · E-05 · Diez listas impresas y contraste histórico
+
+Sobre la base integrada #437 (`2679a9af8016ebfc7043cd96bec7af5c5638cd90`) cotejé 903 entradas de diez listas impresas (94 + 288 + 521, excluidos dos controles entrantes). El [expediente y verificador](replicacion/fase-1-roles/e05-referencias-impresas-diez-20261227/README.md) distinguen la posición local impresa de los ordinales del índice y verifican siete observaciones dirigidas históricas en R6/G3 que no se recuentan; cuatro destinos constan por W/DOI en el cruce R6, sin el par dirigido correspondiente en sus 1.497 filas. Las otras entradas no acreditan aristas nuevas. No hay nuevas altas de dictámenes, aristas o recibos; se conservan el piloto y el catálogo. [Resultado publicado en #131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8129617555). Fase 1 abierta, sin saturación.
+
 ## 2026-12-27 · E-05 · diez cotejos textuales y límites de versión
 
 Sobre la base integrada #435 se cotejaron diez identidades fijas del saldo con lecturas independientes concordantes (tres para SRC-007 y dos para las demás). Se proponen nueve I parciales y una E1 de etapa 2; las diez conservan P en etapa 1. La identidad SRC-007 de Seabright–Kurke se vincula a W1997077913 por ancla histórica y se distingue de SRC-0007. Tuomela conserva la clave SRC-S-1071, vinculada a W4213418540 por el registro existente. La propuesta proyecta 808 decisiones definitivas, 1.538 P/A, 885 filas de piloto, 302 I, 47 E1 y 413 fuentes, con el denominador fijo en 2.346. No se distribuyen PDF ni texto de abstract. La nota de Dranseika SRC-S-0707 conserva P/P y registra solo la huella del PDF, sin nueva fila ni adjudicación. No se añaden recibos ni se recalcula su cobertura; no hay cambio de criterio, E-06/E-08 o fase. [Expediente y verificador](replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). La propuesta queda sujeta a revisión exacta.
