@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 · E-05 · OBAA++ W7124211771
+
+Sobre los datos de #438 preservados en #439, recuperé la copia autoral pública de Case y DeLoach mediante ruta KSU distinta de las actas fallidas; doble lectura concordante. El [expediente](replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md) delimita la participación simultánea en grupos y la persona de software por contexto, sin inferencia jurídica, identidad persistente ni equivalencia editorial. Propone una I parcial de etapa 2, P etapa 1 y SRC-0431; prueba exacta de adiciones y cinco negativos, incluidos cambios de ambas tablas históricas del candidato, sin incorporar el original restringido. Si se integra, 809 definitivas de 2.346, 1.537 P/A; citas de #439 siguen 285 y 286. [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275). Fase 1 abierta.
+
 ## 2026-12-27 · E-05 · Citas propias de diez I
 
 Captura autenticada de OpenAlex, con cuota gratuita comprobada, para diez I de #435/#436 sobre corte #438. Verifiqué 27 respuestas (10 listas y 17 páginas entrantes con total y cursor terminal), 554 referencias, 863 citantes, 1.417 pares distintos. El [expediente](replicacion/fase-1-roles/e05-citas-propias-diez-nuevas-20261227/README.md) coteja 14 insumos Git exactos: 13 pares previos y 1.404 no localizados en ese subconjunto; no se suman éstos como novedad global. Segundo cotejo independiente de listas y terminalidad, tres controles negativos. Cobertura proyectada al corte 302 I: 285 recibos y 286 listas, sin confundir listas impresas. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8131236577). No nuevos dictámenes, sin cambios de catálogo o piloto, Fase 1 abierta.

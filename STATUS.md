@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · OBAA++ · propuesta I parcial W7124211771
+
+Se recuperó y cotejó por dos lectores la copia de autor de Case y DeLoach (AAMAS 2014, dos páginas) alojada por el coautor en KSU, distinta de la ruta de actas infructuosa. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md). La evidencia distingue agente y persona por grupo afiliado, integrante/cabeza y administración/ejecución contextual; no acredita identidad persistente, rol reificado, mandato jurídico ni ejercicio. DOI de índice no transferido al ejemplar. Se propone P/I, una fila piloto y SRC-0431. Si se integra, 809/2.346 definitivas, 1.537 P/A, 303 I globales, 886 filas piloto y 414 fuentes. #439 acredita 285 recibos y 286 listas; esta I no agrega recibo ni lista (base de 303 I si se integra). [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275), prioridad 14. Sin binarios restringidos ni cierre de Fase 1.
+
 ### E-05 · diez citas propias completas · corte #438
 
 La captura dirigida de las diez I de #435/#436 obtuvo 10 listas salientes y 10 recibos entrantes terminales (17 páginas, 554 referencias y 863 citantes), 1.417 pares distintos. El [expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-diez-nuevas-20261227/README.md) identifica 13 pares dirigidos previos en 14 blobs históricos fijados (22.365 pares distintos); no recuenta estos ni declara los 1.404 restantes nuevos globalmente. Sobre 302 I de #438, añade diez a los 275 entrantes y 276 salientes acreditados: 285/302 y 286/302, respectivamente, condicionados a la integración del expediente. W4213418540 tiene cero referencias indexadas explícitas, no cero referencias impresas. No cambia piloto, catálogo, selección (808/2.346 y 1.538 P/A) ni maestro de aristas. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8131236577). No saturación; Fase 1 abierta.

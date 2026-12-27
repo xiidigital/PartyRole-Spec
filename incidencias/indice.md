@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · OBAA++ W7124211771 · 27-12-2026
+
+[Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md) de la prioridad 14 de [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275). Dos lecturas independientes; propone I parcial etapa 2 y conserva P en etapa 1, diferenciando copia autoral de VOR y DOI indexado. Responsable: César Benjamín. Revisión exacta antes de integración. Sin nuevas citas ni cierre de Fase 1.
+
 ### PR-12 · Citas propias de diez inclusiones · 27-12-2026
 
 [Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-diez-nuevas-20261227/README.md): 10 listas propias y 10 recibos terminales, 554 referencias y 863 citantes, 13 coincidencias dirigidas exactas en 14 insumos históricos; las restantes no acreditan novedad global. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8131236577). Responsable: César Benjamín. Siguiente: revisión, conciliación de coberturas al corte y ronda completa según E-05; no modificar el saldo científico por citas.
