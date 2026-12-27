@@ -800,3 +800,7 @@ César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/1
 ### 27-12-2026 UTC · [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275) · Dos prioridades externas pendientes
 
 César Benjamín · Abierta. Se documentan el [control de ResearchGate](../registro-investigacion/replicacion/fase-1-roles/e05-275-dos-controles-20261227/README.md) y las [pistas universitarias](../registro-investigacion/replicacion/fase-1-roles/e05-275-cotejo-institucional-20261227.md). Para W2137901434 y W2054509941 queda pendiente cotejar una copia exacta si se acredita acceso legítimo. Se preservan los dos cierres HTTP 503 sin reintentar las rutas.
+
+### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
+
+César Benjamín · Abierta. Contraste estático de [PRO y PSO](../08-vacios-investigacion/f0001-spar-20261227/README.md). Queda por discriminar continuidad tras interrupción sin presuponer identidad por coincidencia de atributos.

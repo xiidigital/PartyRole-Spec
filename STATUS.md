@@ -966,3 +966,7 @@ El segundo cotejo de 80 referencias de #424 mantuvo las categorías iniciales. S
 ### 27-12-2026 UTC · E-05 · Acceso a dos prioridades externas de [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275)
 
 W2137901434 y W2054509941 siguen P. El [control de ResearchGate](registro-investigacion/replicacion/fase-1-roles/e05-275-dos-controles-20261227/README.md) se detuvo por las condiciones del servicio. El [cotejo de Bolonia](registro-investigacion/replicacion/fase-1-roles/e05-275-cotejo-institucional-20261227.md) identificó en las actas la ruta ya cerrada de W2137901434 y en CRIS una ficha de W2054509941 sin archivo acreditado. Cero peticiones nuevas de PDF. Se mantienen 797 decisiones de 2.346 y 1.549 P/A.
+
+### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
+
+César Benjamín · Abierta. [PRO y PSO](08-vacios-investigacion/f0001-spar-20261227/README.md) aportan dos originales complementarios (SRC-0416 y SRC-0417, catálogo de 400 fuentes). El portador único por situación y el evento de adquisición de estado no determinan continuidad tras una baja. Queda contrastar rectificación y reingreso con evidencia de identidad. Sin cambios en E-05.

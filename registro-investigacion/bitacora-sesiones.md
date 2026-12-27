@@ -1844,3 +1844,7 @@ El cotejo sobre #424 mantuvo las 36 referencias posibles y las 44 aparentemente 
 ### 27-12-2026 UTC · [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275) · Cotejo de antecedentes de acceso
 
 Se verificó el [expediente de ResearchGate](../registro-investigacion/replicacion/fase-1-roles/e05-275-dos-controles-20261227/README.md) contra #424 y se contrastaron [dos resultados de Bolonia](../registro-investigacion/replicacion/fase-1-roles/e05-275-cotejo-institucional-20261227.md) con DOC-02 y DOC-03 de A58. La dirección de las actas coincide con el intento institucional previo. La ficha CRIS difiere de la ruta de autor fallida y no acredita por sí sola un original. No se solicitaron PDF ni se emitieron dictámenes. Piloto y catálogo intactos.
+
+### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
+
+César Benjamín · Abierta. [PRO y PSO](../08-vacios-investigacion/f0001-spar-20261227/README.md) aportan dos originales complementarios (SRC-0416 y SRC-0417, catálogo de 400 fuentes). El portador único por situación y el evento de adquisición de estado no determinan continuidad tras una baja. Queda contrastar rectificación y reingreso con evidencia de identidad. Sin cambios en E-05.
