@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · W83426704 y citas propias OBAA++ · 27-12-2026
+
+[W83426704](../registro-investigacion/replicacion/fase-1-roles/e05-w83426704-20261227/README.md), E1 etapa 2 propuesta, P etapa 1, doble lectura exacta. [Citas propias de W7124211771](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-obaapp-20261227/README.md), 8 salientes, cero entrante terminal, un par histórico sin recuento. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Responsable: César Benjamín. Dos expedientes separados, una nueva decisión condicionada, sin ampliación de universo o cierre.
+
 ### PR-12 · OBAA++ W7124211771 · 27-12-2026
 
 [Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md) de la prioridad 14 de [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275). Dos lecturas independientes; propone I parcial etapa 2 y conserva P en etapa 1, diferenciando copia autoral de VOR y DOI indexado. Responsable: César Benjamín. Revisión exacta antes de integración. Sin nuevas citas ni cierre de Fase 1.
