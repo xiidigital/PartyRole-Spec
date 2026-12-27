@@ -1712,3 +1712,7 @@ Censo salientes complementario: 22 I entre #363 y #380, dos listas explícitas c
 ### 27-12-2026 · E-05 · Referencias salientes y recibo de Tantra
 
 Se cotejaron las 230 W de #403 en orden contra la transcripción del corte #402. W3029173285 y W1972567977 ya tenían listas explícitas en los objetos históricos. Se consultaron las 228 restantes y W3135312249, cuya única serie entrante terminó con un citante. Las 34 listas ya archivadas y las 229 consultas individuales suman 263 listas. La reproducción local comprobó 118 insumos históricos, el CSV de #403 y 14 controles negativos. Se conservan las reservas de edición, las decisiones del piloto y la custodia separada. [Expediente y comprobación de #403](replicacion/fase-1-roles/e05-salientes-231w-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
+### 27-12-2026 · Fuentes primarias de OPA, SPIFFE/SPIRE y Keycloak
+
+Se conservaron 47 archivos originales con sus licencias Apache-2.0 y se cotejaron 50 rangos de evidencia. Para OPA solo se usaron el README y la licencia de raíz. El catálogo de #403, idéntico en #404, conserva sus 380 filas iniciales y añade SRC-0398 a SRC-0401 fuera de E-05. La auditoría técnica de Keycloak no acredita acto de negocio ni mandato. [Matriz y copias verificables](replicacion/119-contraste-pinned-delta-20261227/README.md) · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119).
