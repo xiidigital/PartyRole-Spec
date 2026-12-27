@@ -1,0 +1,3 @@
+# Atribución y custodia de SRC-0360
+
+R. Patrick Xian; Garry A. Gabison; Ahmed Alaa; Christoph Riedl; Grigorios G. Chrysos (2025). *Reliable agent engineering should integrate machine-compatible organizational principles*. Preprint arXiv:2512.07665v1 (8 dic 2025), [DOI](https://doi.org/10.48550/arxiv.2512.07665), [fuente PDF](https://arxiv.org/pdf/2512.07665v1). Licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) confirmada en metadatos XMP de esta copia y ficha arXiv. No se modificó. 622.988 bytes, 20 páginas físicas; SHA-256 9f79a2b9eb39512ada7dfc506e1c6ec5abcf7f6d4e7a5cff4fa1088df9a4ff1e. Se preservan autoría, procedencia, licencia, versión y contenido íntegros. No se insinúa respaldo de los autores a PartyRole-Spec.
