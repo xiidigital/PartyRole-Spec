@@ -1840,3 +1840,7 @@ La petición única de resúmenes de las 12 prioridades recibió HTTP 200 y se d
 El cotejo sobre #424 mantuvo las 36 referencias posibles y las 44 aparentemente ajenas. Entre ellas hay 14 comparadores sin promoción. Las otras 66 se distribuyen en 22 posibles, 43 aparentemente ajenas y una posible con indicios de identidad pendientes. La revisión separada de 43 ubicaciones de OTRA126 conservó las 42 claves en P. No se incorporaron originales ni se emitieron dictámenes.
 
 [Nota metodológica](../registro-investigacion/replicacion/fase-1-roles/ronda-cobertura-parcial-no-saturacion.md) · [Cotejo de 80 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-segundo-cotejo80-20261227/README.md) · [Reservas de licencia](../registro-investigacion/replicacion/fase-1-roles/e05-reservas-licencia43-20261227/README.md)
+
+### 27-12-2026 UTC · [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275) · Cotejo de antecedentes de acceso
+
+Se verificó el [expediente de ResearchGate](../registro-investigacion/replicacion/fase-1-roles/e05-275-dos-controles-20261227/README.md) contra #424 y se contrastaron [dos resultados de Bolonia](../registro-investigacion/replicacion/fase-1-roles/e05-275-cotejo-institucional-20261227.md) con DOC-02 y DOC-03 de A58. La dirección de las actas coincide con el intento institucional previo. La ficha CRIS difiere de la ruta de autor fallida y no acredita por sí sola un original. No se solicitaron PDF ni se emitieron dictámenes. Piloto y catálogo intactos.
