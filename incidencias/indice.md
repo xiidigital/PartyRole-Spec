@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · Citas propias de diez inclusiones · 27-12-2026
+
+[Expediente y verificador](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-diez-nuevas-20261227/README.md): 10 listas propias y 10 recibos terminales, 554 referencias y 863 citantes, 13 coincidencias dirigidas exactas en 14 insumos históricos; las restantes no acreditan novedad global. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8131236577). Responsable: César Benjamín. Siguiente: revisión, conciliación de coberturas al corte y ronda completa según E-05; no modificar el saldo científico por citas.
+
 ### PR-12 · Referencias impresas de diez obras · 27-12-2026
 
 Cotejo de 903 entradas impresas sobre #437 (94 + 288 + 521, diez listas). El [expediente](../registro-investigacion/replicacion/fase-1-roles/e05-referencias-impresas-diez-20261227/README.md) preserva siete observaciones dirigidas históricas sin recuento e identifica cuatro destinos en el cruce R6 que no acreditan el par dirigido correspondiente en esa captura. Responsable: César Benjamín. [#131, corte documental](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8129617555). Siguiente: cobertura de citas propias cuando se obtenga evidencia verificable; sin nuevas altas, ni cierre de fase.
