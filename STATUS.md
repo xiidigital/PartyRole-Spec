@@ -912,3 +912,11 @@ El catálogo pasa de 394 a 395 registros con SRC-0412, la ontología SESsION 1.0
 W2522026380 sigue en P por su relación con la versión de 2008 ya incluida. De los 33 citantes de SRC-0411, ocho quedan como candidatos condicionales para examinar su propio resumen. Las dos gestiones de manuscritos de autor concluyeron sin PDF.
 
 [SESsION 1.0](ref/pub/SRC-0412_SESsION-1.0-2024/ATRIBUCION.md) · [Reserva de versión](registro-investigacion/replicacion/fase-1-roles/e05-reserva-version-W2522026380-20261227/README.md) · [Criba de SRC-0411](registro-investigacion/replicacion/fase-1-roles/e05-criba-apendice-src0411-20261227/README.md) · [Ubicaciones de autor](registro-investigacion/replicacion/fase-1-roles/e05-autor308-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Dos inclusiones parciales externas tras el cotejo de 96 claves
+
+Dos obras que citan a SRC-0406 aportan evidencia parcial tras la doble lectura de sus versiones editoriales. Ward y Henderson-Sellers (SRC-0413) distinguen instancias de un mismo rol por portador y comunidad. Zhang (SRC-0414) separa posición, rol contextual y asignación según capacidades. Ninguna de las dos obras acredita por sí sola mandato jurídico ni ejercicio efectivo.
+
+El [catálogo](02-bibliografia/fuentes.csv) reúne 397 fuentes y el [piloto](registro-investigacion/piloto.csv) contiene 874 filas con 291 inclusiones globales. Ambas altas proceden de fuera de la cohorte fija, que conserva 796 decisiones de 2.346 y 1.550 P/A. Siguen acreditados 272 recibos entrantes terminales y 273 listas salientes. Quedan pendientes las dos direcciones de las dos altas, dentro de los 19 recibos y 18 listas que faltan.
+
+[Síntesis de las 96 claves](registro-investigacion/replicacion/fase-1-roles/e05-sintesis-capturas96-A12-20261227/README.md) · [Doce gestiones de lectura](registro-investigacion/replicacion/fase-1-roles/e05-gestiones-A12-externas-20261227/README.md) · [Evidencia y adendas](registro-investigacion/replicacion/fase-1-roles/e05-ronda-externa-2-20261227/README.md)
