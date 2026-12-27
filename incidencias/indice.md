@@ -816,3 +816,7 @@ César Benjamín · [Propuesta de entrega parcial de roles](../registro-investig
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Cobertura parcial v1
 
 César Benjamín [aprobó](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8114557051) la entrega parcial y la continuación exploratoria a la 01:08 de Ciudad de México. [Inventario v1](../registro-investigacion/corte-parcial-v1/README.md). Las 275 I con recibo entrante terminal también tienen lista saliente. Una I adicional solo tiene lista. Las 16 restantes carecen de ambos campos acreditados. Queda documentar por separado el contraste RQ-04 y su sensibilidad. Fase 1 en curso, sin saturación acreditada.
+
+### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Sensibilidad de RQ-04
+
+César Benjamín · Seguimiento abierto del [corte parcial v1](../registro-investigacion/corte-parcial-v1/README.md). La [matriz de evidencia](../registro-investigacion/replicacion/fase-1-roles/rq04-instancias-sensibilidad-20261227/evidencia.csv) y el [contraste por familias](../registro-investigacion/replicacion/fase-1-roles/rq04-instancias-sensibilidad-20261227/README.md) separan la identificación local por índice de la vigencia temporal. Al retirar SRC-0413 desaparece el único testimonio de ese índice en el panel. Para decidir la continuidad haría falta evidencia localizada sobre coincidencia de intervalos, rectificación y reutilización del identificador tras la baja.
