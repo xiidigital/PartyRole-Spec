@@ -982,3 +982,7 @@ César Benjamín · [Propuesta de entrega parcial de roles](registro-investigaci
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Cobertura parcial v1
 
 César Benjamín [aprobó](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8114557051) la entrega parcial y la continuación exploratoria a la 01:08 de Ciudad de México. [Inventario v1](registro-investigacion/corte-parcial-v1/README.md). Se mantienen 797 decisiones de 2346 y 1549 P/A. De 292 I, 267 corresponden a la cohorte fija y 25 son externas. Queda documentar por separado el contraste RQ-04 y su sensibilidad. Fase 1 en curso, sin saturación acreditada.
+
+### 27-12-2026 · RQ-04 · Identidad de las instancias de rol
+
+El [contraste exploratorio](registro-investigacion/replicacion/fase-1-roles/rq04-instancias-sensibilidad-20261227/README.md) del [corte parcial v1](registro-investigacion/corte-parcial-v1/README.md) compara 12 inclusiones ya registradas y tres complementos. Para un mismo portador, comunidad y tipo de rol, el índice de Ward y Henderson-Sellers permite distinguir instancias dentro de su modelo. Este resultado depende de SRC-0413. Queda indeterminado si permite distinguirlas con idéntico intervalo o decidir su continuidad tras una rectificación o un reingreso. Siguen abiertas [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3). Fase 1 en curso, sin nuevas decisiones ni cambio del saldo.
