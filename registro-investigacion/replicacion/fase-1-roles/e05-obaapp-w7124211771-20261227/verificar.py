@@ -7,6 +7,7 @@ def rows(x):return list(csv.DictReader(io.StringIO(x.decode(),newline='')))
 def blob(x):return hashlib.sha1(f'blob {len(x)}\0'.encode()+x).hexdigest()
 def verify(raw,cand):
  for n,(_,sha) in INPUTS.items(): assert blob(raw[n])==sha,n
+ for n in ('cohorte.csv','seis-prioridades.csv'): assert cand[n]==raw[n],f'antecedente histórico modificado en candidato: {n}'
  p=rows(raw['piloto.csv']); f=rows(raw['fuentes.csv']); co=rows(raw['cohorte.csv']); hi=rows(raw['seis-prioridades.csv']);assert len(co)==2346 and [x['estado'] for x in co if x['identidad']==W]==['P'];assert [x['dictamen'] for x in hi if x['id_openalex']==W]==['P']
  assert len(p)==885 and len(f)==413 and sum(x['etapa2']=='I' for x in p)==302
  assert not any(x['id']==W for x in p) and not any(x['id']==SRC or W in x['notes'] for x in f)
@@ -23,14 +24,15 @@ def verify(raw,cand):
 def main():
  a=argparse.ArgumentParser();q=a.add_mutually_exclusive_group(required=True);q.add_argument('--repo',type=Path);q.add_argument('--base-dir',type=Path);a.add_argument('--candidate-dir',required=True,type=Path);a.add_argument('--pruebas',action='store_true');z=a.parse_args()
  raw={n:((z.base_dir/n).read_bytes() if z.base_dir else subprocess.check_output(['git','-C',str(z.repo),'show',BASE+':'+path])) for n,(path,_) in INPUTS.items()}
- cand={n:((z.candidate_dir/INPUTS[n][0]).read_bytes() if (z.candidate_dir/INPUTS[n][0]).is_file() else (z.candidate_dir/n).read_bytes()) for n in ['piloto.csv','fuentes.csv']};verify(raw,cand)
+ cand={n:((z.candidate_dir/INPUTS[n][0]).read_bytes() if (z.candidate_dir/INPUTS[n][0]).is_file() else (z.candidate_dir/n).read_bytes()) for n in INPUTS};verify(raw,cand)
  if z.pruebas:
   # A duplicate, a rewrite of the previous row, a non-ratified historical D and a DOI assigned to the copy cannot pass.
   cases=[]
   x=cand.copy();x['piloto.csv']+=x['piloto.csv'][len(raw['piloto.csv']):];cases.append((raw,x,'duplicado'))
   x=cand.copy();x['piloto.csv']=x['piloto.csv'].replace(b'C\xc3\xa9sar',b'X\xc3\xa9sar',1);cases.append((raw,x,'alteracion-historica'))
   x=cand.copy();x['fuentes.csv']=x['fuentes.csv'].replace(b'copia de autor),,https://',b'copia de autor),10.65109/ahjm1476,https://');cases.append((raw,x,'doi-trasladado'))
-  y=raw.copy();y['cohorte.csv']=y['cohorte.csv'].replace(b'W7124211771,P,,',b'W7124211771,D,,');cases.append((y,cand,'D-no-acreditada'))
+  x=cand.copy();x['cohorte.csv']=x['cohorte.csv'].replace(b'W7124211771,P,,',b'W7124211771,D,,');assert x['cohorte.csv']!=cand['cohorte.csv'];cases.append((raw,x,'cohorte-candidata-alterada'))
+  x=cand.copy();x['seis-prioridades.csv']+=b'\n';cases.append((raw,x,'prioridades-candidatas-alteradas'))
   for rr,cc,name in cases:
    try:verify(rr,cc)
    except AssertionError:print('negativo correcto:',name)
