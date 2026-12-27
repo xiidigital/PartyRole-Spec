@@ -1848,3 +1848,7 @@ Se verificó el [expediente de ResearchGate](../registro-investigacion/replicaci
 ### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
 
 César Benjamín · Abierta. [PRO y PSO](../08-vacios-investigacion/f0001-spar-20261227/README.md) aportan dos originales complementarios (SRC-0416 y SRC-0417, catálogo de 400 fuentes). El portador único por situación y el evento de adquisición de estado no determinan continuidad tras una baja. Queda contrastar rectificación y reingreso con evidencia de identidad. Sin cambios en E-05.
+
+### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
+
+César Benjamín · Abierta. [TVC 1.1.1](../08-vacios-investigacion/f0001-tvc-20261227/README.md) aporta el dominio de la relación de valor y dos reglas temporales condicionadas. SRC-0418 eleva el catálogo a 401 sin alterar E-05. Las importaciones carecen de versión fijada. Queda por distinguir rectificación y nueva asignación tras una baja.

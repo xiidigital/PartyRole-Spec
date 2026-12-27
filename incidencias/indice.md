@@ -804,3 +804,7 @@ César Benjamín · Abierta. Se documentan el [control de ResearchGate](../regis
 ### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
 
 César Benjamín · Abierta. Contraste estático de [PRO y PSO](../08-vacios-investigacion/f0001-spar-20261227/README.md). Queda por discriminar continuidad tras interrupción sin presuponer identidad por coincidencia de atributos.
+
+### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · TVC y F-0001
+
+César Benjamín · Abierta. [Contraste de TVC con PRO y PSO](../08-vacios-investigacion/f0001-tvc-20261227/README.md). Queda abierta la versión efectivamente importada y la identidad tras reingreso.
