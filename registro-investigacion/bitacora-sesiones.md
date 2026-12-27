@@ -1812,3 +1812,11 @@ El control sobre #418 distinguió las dos menciones previas como citantes de SRC
 Las seis consultas bibliográficas devolvieron HTTP 200 al primer intento. Cada página entrante agotó el total declarado con cursor final nulo. El cotejo de las dos capturas evita sumar dos veces las 289 inclusiones de partida. Las proyecciones públicas y las respuestas saneadas en custodia separada reprodujeron los mismos pares. El piloto mantiene 875 filas, el catálogo 398 fuentes y el saldo fijo 1.538 P y 11 A.
 
 [Ward y Henderson-Sellers y Zhang](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-413-414-20261227/README.md) · [Tesis OREA](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/README.md) · [Conciliación de ambos cortes](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/conciliar.py)
+
+### 27-12-2026 UTC · #119 · Función de las fuentes documentales
+
+El cotejo estático del cuarto entregable de #119 reprodujo las 60 rutas preservadas por #400 y #405 y los cinco documentos de control del corte #419. Las licencias de SPIFFE y SPIRE coinciden byte por byte, de modo que hay 59 contenidos distintos. Se verificaron cuatro vínculos documentales sin ejecutar las tecnologías.
+
+CloudEvents, OpenFeature y OpenFGA conservan 9 C, 7 ND y 2 NA. OPA, SPIFFE/SPIRE y Keycloak conservan 8 C y 10 ND. El registro no modifica las matrices ni incorpora fuentes nuevas. Quedan pendientes la evaluación de conformidad y el contraste de H-11.
+
+[Alcance](../registro-investigacion/replicacion/119-tipologia-60-20261227/README.md) · [Registro de 60 artefactos](../registro-investigacion/replicacion/119-tipologia-60-20261227/ledger-60.csv) · [Vínculos](../registro-investigacion/replicacion/119-tipologia-60-20261227/vinculos.csv)

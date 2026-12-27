@@ -936,3 +936,9 @@ La base de #420 acredita 272 recibos entrantes terminales y 273 listas salientes
 Las 138 referencias y los 25 citantes forman 163 pares orientados distintos. Tres pares ya se conocían por consultas de otras obras. Estos vínculos no cambian la selección de la cohorte fija, con 797 decisiones de 2.346 y 1.549 P/A. Sigue sin acreditarse la saturación.
 
 [Ward y Henderson-Sellers y Zhang](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-413-414-20261227/README.md) · [Tesis OREA](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/README.md) · [Conciliación de ambos cortes](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/conciliar.py)
+
+### 27-12-2026 UTC · #119 · Función de las fuentes documentales
+
+El cuarto entregable de #119 distingue la función de 60 artefactos de ocho fuentes en seis familias comparadoras. El registro separa ocho textos de especificación, dos esquemas de mensajes, un contrato de servicio, dos descriptores de dependencias o compilación, 38 documentos de apoyo y nueve licencias o avisos. La fuerza normativa depende de cada cláusula y edición. La conformidad y las 36 valoraciones de H-11 siguen sin determinar.
+
+[Alcance](registro-investigacion/replicacion/119-tipologia-60-20261227/README.md) · [Registro de 60 artefactos](registro-investigacion/replicacion/119-tipologia-60-20261227/ledger-60.csv) · [Vínculos](registro-investigacion/replicacion/119-tipologia-60-20261227/vinculos.csv)

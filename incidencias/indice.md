@@ -772,3 +772,9 @@ César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/1
 César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Fase 1 abierta. Los expedientes de SRC-0413 a SRC-0415 reúnen 160 contrapartes distintas. El paso siguiente es cotejar su identidad y los antecedentes de lectura antes de priorizar evidencia. Se conservan las reservas de versión y acceso. Los 365 cierres de ruta de [#420](../registro-investigacion/replicacion/fase-1-roles/e05-saldo419-posibles-20261227/README.md) siguen siendo administrativos.
 
 [Ward y Henderson-Sellers y Zhang](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-413-414-20261227/README.md) · [Tesis OREA](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/README.md) · [Conciliación de ambos cortes](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/conciliar.py)
+
+### 27-12-2026 UTC · #119 · Función de las fuentes documentales
+
+César Benjamín · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) sigue abierta. La clasificación documental permite distinguir qué especifica cada fuente y qué declara sobre su implementación. El siguiente contraste requiere escenarios trazables y evidencia de las composiciones relevantes. Una dependencia declarada o una referencia dinámica no acredita conformidad. La primera etapa de evaluación permanece abierta.
+
+[Alcance](../registro-investigacion/replicacion/119-tipologia-60-20261227/README.md) · [Registro de 60 artefactos](../registro-investigacion/replicacion/119-tipologia-60-20261227/ledger-60.csv) · [Vínculos](../registro-investigacion/replicacion/119-tipologia-60-20261227/vinculos.csv)
