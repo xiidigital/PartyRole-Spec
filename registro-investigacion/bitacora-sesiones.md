@@ -1872,3 +1872,7 @@ César Benjamín · Se reprodujo el [cruce de 218 inclusiones](../registro-inves
 ### 27-12-2026 · RQ-04 · Sensibilidad al contexto y a la unidad contada
 
 César Benjamín · Sobre #432 se verificaron las [cuatro variantes históricas](../registro-investigacion/replicacion/fase-1-roles/rq04-peticiones-432-20261227/variacion.csv) y las retiradas del [panel reciente](../registro-investigacion/replicacion/fase-1-roles/rq04-controles74/contraste.csv), con seis y diez controles negativos respectivamente. El [resultado conjunto](../registro-investigacion/replicacion/fase-1-roles/rq04-contrastes-432-20261227.md) distingue función, asignación y vigencia sin agregar recuentos de familias ni modificar #431, E-05 o F-0001. Siguen abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).
+
+### 27-12-2026 · RQ-04 · Sensibilidad de la prueba de vigencia
+
+César Benjamín · Se verificaron dos bloques disjuntos de 66 claves sobre #433, con una reserva por fuente compartida en A. Pasaron once controles negativos en A y diez en B. La [síntesis](../registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md) mantiene separadas las variantes de ejercicio y tenencia y la reserva de identidad de W7138911676. Continúan abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) sin modificar E-05 ni F-0001.
