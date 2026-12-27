@@ -1,0 +1,48 @@
+{
+  "base_consultada": "f8fe5edabc2987787e81c74a843a035237c96cc7",
+  "nivel": "lectura documental de artefactos versionados en repositorio; HTML de entrega GB922-72 v26.0, no nuevo XMI",
+  "fuentes": [
+    {
+      "id":"SID-ROLE",
+      "path":"ref/src/gb922-standards-v26-0/master-oda-moda-html-model-v26-0/MODA_HTML_MODEL_v26.0 V2/EARoot/EA4/EA2/EA11/EA1/EA6648.htm",
+      "git_blob":"23672767b1bdc0c5b7492ec74fa668b5c4351c75",
+      "anclas":[{"inicio":93,"fin":95,"tokens":["PartyRole"]},{"inicio":153,"fin":201,"tokens":["status","validFor"]}],
+      "alcance":"Clase de rol contextual; estado y periodo de rol. No determina vigencia de asociaciones."
+    },
+    {
+      "id":"SID-ASSOC",
+      "path":"ref/src/gb922-standards-v26-0/master-oda-moda-html-model-v26-0/MODA_HTML_MODEL_v26.0 V2/EARoot/EA4/EA2/EA11/EA1/EA6649.htm",
+      "git_blob":"3f85104fe50500bd608c719a24ee3e661466a1f6",
+      "anclas":[{"inicio":93,"fin":95,"tokens":["PartyRoleAssociation"]},{"inicio":153,"fin":230,"tokens":["associationType","validFor","status"]},{"inicio":267,"fin":310,"tokens":["EA6648.htm","_partyRoleAssociation2","_partyRole2","_partyRoleAssociation"]}],
+      "alcance":"Clase que relaciona roles con estado, tipo y periodo de asociación; dos referencias de extremos nominales. Sin afirmar PK, obligatoriedad ni multiplicidad."
+    },
+    {
+      "id":"SID-SPEC",
+      "path":"ref/src/gb922-standards-v26-0/master-oda-moda-html-model-v26-0/MODA_HTML_MODEL_v26.0 V2/EARoot/EA4/EA2/EA11/EA1/EA6652.htm",
+      "git_blob":"7b273cfbcc7c5c6429ec195b454b0637a06d019e",
+      "anclas":[{"inicio":93,"fin":95,"tokens":["PartyRoleSpecification"]},{"inicio":269,"fin":281,"tokens":["_partyRoleSpecification","_partyRole"]}],
+      "alcance":"Especificación de rol, distinta del recurso de rol. No se deducen condiciones de elegibilidad ni facultad."
+    },
+    {
+      "id":"ORACLE-LECTURA",
+      "path":"02-bibliografia/fusion.md",
+      "git_blob":"335c074014cfbdd7cf7688a3456327d9a7b42c49",
+      "anclas":[{"inicio":7,"fin":14,"tokens":["F77850-20","HZ_RELATIONSHIPS","SUBJECT_ID","OBJECT_ID","START_DATE","END_DATE"]}],
+      "alcance":"Lectura versionada Oracle Fusion F77850-20, identidad de fila y relación, fechas de relación; no equivalencia a SID ni comportamiento."
+    },
+    {
+      "id":"OFBIZ-LECTURA",
+      "path":"02-bibliografia/SRC-0010.md",
+      "git_blob":"efd9ffed26a395ef7af7a0fe14ca3e634179083e",
+      "anclas":[{"inicio":7,"fin":11,"tokens":["PartyRole","PartyRelationship","fecha de fin"]}],
+      "alcance":"OFBiz 24.09.09, rol parte/tipo sin fechas declaradas; relación con extremos y fechas. Sin trasladar sus claves a SID."
+    },
+    {
+      "id":"OFBIZ-XML",
+      "path":"ref/pub/SRC-0010_party-entitymodel.xml",
+      "git_blob":"187062d1ec50f588ff79b0a1f76fe4b96afd7058",
+      "anclas":[{"inicio":2301,"fin":2324,"tokens":["PartyRelationship","fromDate","thruDate"]},{"inicio":2337,"fin":2344,"tokens":["PartyRole"]},{"inicio":2560,"fin":2571,"tokens":["PartyRole","partyId","roleTypeId"]}],
+      "alcance":"XML de release fijado; confirma localizadores de lectura existente. No ejecución."
+    }
+  ]
+}
