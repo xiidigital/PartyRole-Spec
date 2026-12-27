@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · Criba de contrapartes #439 · 27-12-2026
+
+[Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-criba-contrapartes-439-1190-20261227/README.md) de 1.190 W derivadas, 1.176 metadatos exactos y 14 no devueltas; cuatro bloques de criba titular provisional y verificación de 28 referencias directas (16 resúmenes disponibles). [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Responsable: César Benjamín. Priorización, no nuevos dictámenes, ampliación de cohorte ni cierre.
+
 ### PR-12 · W83426704 y citas propias OBAA++ · 27-12-2026
 
 [W83426704](../registro-investigacion/replicacion/fase-1-roles/e05-w83426704-20261227/README.md), E1 etapa 2 propuesta, P etapa 1, doble lectura exacta. [Citas propias de W7124211771](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-obaapp-20261227/README.md), 8 salientes, cero entrante terminal, un par histórico sin recuento. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Responsable: César Benjamín. Dos expedientes separados, una nueva decisión condicionada, sin ampliación de universo o cierre.
