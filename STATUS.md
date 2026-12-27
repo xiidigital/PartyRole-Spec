@@ -928,3 +928,11 @@ La tesis doctoral de Mahamadou Belem sobre OREA (2009, W3006834538, SRC-0415) se
 La cohorte fija alcanza **797 decisiones de 2.346**. Quedan 1.549 pendientes (1.538 P y 11 A). El piloto reúne 875 filas con 292 inclusiones globales y el catálogo contiene 398 fuentes. El contraste de F-0001 es provisional.
 
 [Tesis OREA](registro-investigacion/replicacion/fase-1-roles/e05-orea-20261227/README.md) · [Auditoría de 126 rutas](registro-investigacion/replicacion/fase-1-roles/e05-otra126-20261227/README.md) · [Nueve comparadores](registro-investigacion/replicacion/fase-1-roles/e05-criba-b9-b2-20261227/README.md) · [Contraste provisional de F-0001](08-vacios-investigacion/f0001-contraste-3-propuestas-20261227.md)
+
+### 27-12-2026 UTC · E-05 · Citas propias de SRC-0413, SRC-0414 y SRC-0415
+
+La base de #420 acredita 272 recibos entrantes terminales y 273 listas salientes entre las 292 inclusiones. Las consultas propias de SRC-0413 a SRC-0415 documentan otras tres series terminales y tres listas. Al incorporar ambas capturas, la cobertura conjunta alcanza **275 recibos y 276 listas de 292**. Quedan por acreditar 17 recibos y 16 listas, correspondientes a las mismas [17 reservas históricas](registro-investigacion/replicacion/fase-1-roles/e05-censo-17-16-20261227/README.md).
+
+Las 138 referencias y los 25 citantes forman 163 pares orientados distintos. Tres pares ya se conocían por consultas de otras obras. Estos vínculos no cambian la selección de la cohorte fija, con 797 decisiones de 2.346 y 1.549 P/A. Sigue sin acreditarse la saturación.
+
+[Ward y Henderson-Sellers y Zhang](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-413-414-20261227/README.md) · [Tesis OREA](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/README.md) · [Conciliación de ambos cortes](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/conciliar.py)
