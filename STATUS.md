@@ -942,3 +942,9 @@ Las 138 referencias y los 25 citantes forman 163 pares orientados distintos. Tre
 El cuarto entregable de #119 distingue la función de 60 artefactos de ocho fuentes en seis familias comparadoras. El registro separa ocho textos de especificación, dos esquemas de mensajes, un contrato de servicio, dos descriptores de dependencias o compilación, 38 documentos de apoyo y nueve licencias o avisos. La fuerza normativa depende de cada cláusula y edición. La conformidad y las 36 valoraciones de H-11 siguen sin determinar.
 
 [Alcance](registro-investigacion/replicacion/119-tipologia-60-20261227/README.md) · [Registro de 60 artefactos](registro-investigacion/replicacion/119-tipologia-60-20261227/ledger-60.csv) · [Vínculos](registro-investigacion/replicacion/119-tipologia-60-20261227/vinculos.csv)
+
+### 27-12-2026 UTC · E-05 · Cobertura del índice por pregunta
+
+El índice de preguntas de investigación cubre las 292 inclusiones del piloto de #422. A las 278 de #400 se suman 14 ya integradas, cinco de la cohorte fija y nueve externas. En esas 14 fichas figuran RQ-01 en una, RQ-03 en 14, RQ-04 en 11, RQ-05 en siete y RQ-06 en 12. Una ficha puede corresponder a varias preguntas. Las demás preguntas carecen de asignación explícita en este grupo.
+
+[Alcance](registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/README.md) · [Índice de las 14 inclusiones](registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/delta-14.csv)
