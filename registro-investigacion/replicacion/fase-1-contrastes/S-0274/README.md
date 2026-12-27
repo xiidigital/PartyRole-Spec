@@ -20,6 +20,18 @@ Las siguientes proposiciones describen lo **registrado en el cotejo histórico**
 
 La fecha 03-abr-2017 citada en el acta 17-oct-2016, resolución 48, p. 3, concierne al periodo de alcalde mencionado en la resolución; no fija la terminación del nombramiento de noviembre ni la del Superintendent. El 01-feb-2017 es la fecha de efecto prevista en el nombramiento de enero, no fecha probada de toma de posesión. Acreditar I01 no demostraría I02 (ni a la inversa). La falta de constancias no demuestra que los actos no ocurrieran; tampoco acredita vacancia, mandato vigente ni continuidad.
 
+### Comparadores negativos ya registrados
+
+Estos tres antecedentes proceden del cotejo histórico conservado y del [comentario de #151 sobre el expediente](https://github.com/xiidigital/PartyRole-Spec/issues/151#issuecomment-7851752691). No se reabrieron las rutas ni se obtuvieron originales nuevos:
+
+| Antecedente | Localizador histórico | Límite del contraste |
+|---|---|---|
+| Aprobación de las minutas del 1 de mayo | Acta municipal del 9-may-2017, mencionada en la [ficha histórica](../../fase-1-roles/conservacion-11pr-61-20261224/objetos/exactos/364c22df800c724cbd7140b977962363a22af243.md), tabla de procedencia (fila resolución 32) y apartado «Localizadores de archivo y límite de conservación». | Confirma la aprobación de las minutas, no reproduce el contenido de la resolución 32 ni acredita la anotación en el expediente o la incorporación a la lista. La ficha no especifica página ni URL propia de esta acta. |
+| Instrucción posterior análoga | [Acta del 7-ago-2017, resolución 42, p. 1](https://www.seacliff-ny.gov/sites/g/files/vyhlif3786/f/minutes/web08-07-17-board-meeting.pdf#page=1). | Instrucción semejante referida a otra propiedad; no vincula una ejecución al expediente de Clifton Park ni satisface I01 o I02. |
+| Procedimiento general | [Formulario municipal de nominación de árboles patrimoniales, registro 371, p. 1](https://www.seacliff-ny.gov/DocumentCenter/View/371/Heritage-Tree-Nomination-Form#page=1). | Describe el procedimiento, no acredita su ejecución en el expediente ni identifica a una persona ejecutora. |
+
+Los comparadores preservan la distinción entre aprobar una minuta, ordenar una acción y acreditar su cumplimiento. No constituyen evidencia nueva, no cambian la matriz ni acreditan aceptación del nombramiento de enero, vigencia jurídica, ejecución, ausencia de ejecución o custodia.
+
 ## Reproducción sin red del control de inferencias
 
 Desde la raíz del repositorio, ejecutar:
@@ -34,4 +46,4 @@ El verificador comprueba tamaño, SHA-256 y Git blob de la **nota** conservada; 
 
 El P1 de conservación [4945571638](https://github.com/xiidigital/PartyRole-Spec/pull/152#discussion_r4945571638) sigue abierto: la ficha no contiene los seis originales. Se registraron retornos 404 en las rutas originales e intento de recuperación del registro 471 sin confirmar su marcador nominal; no se conservó el archivo ni se repiten las rutas. La retención permanente municipal no equivale a custodia local ni a autorización de redistribución. No se afecta el criterio de elegibilidad, los registros piloto, las búsquedas E-05, ni las decisiones de selección.
 
-El P1 de seguimiento [4945571647](https://github.com/xiidigital/PartyRole-Spec/pull/152#discussion_r4945571647) fue atendido en la rama de #152, pero sus referencias no están integradas en main. La reconciliación aditiva debe enlazar este puntero, #151, #152 y #286 en STATUS, índice y bitácora, preservando las entradas existentes. No se declara cerrado #151.
+El P1 de seguimiento [4945571647](https://github.com/xiidigital/PartyRole-Spec/pull/152#discussion_r4945571647) fue atendido en la rama de #152, que no se fusionó. [#336](https://github.com/xiidigital/PartyRole-Spec/pull/336) integró los tres artefactos de S-0274; la reconciliación aditiva posterior ya propagó su seguimiento en [STATUS.md, S-0274](../../../../STATUS.md#s-0274), el [índice de incidencias](../../../../incidencias/indice.md#s-0274) y la [bitácora de sesiones](../../../bitacora-sesiones.md). Estos punteros se comprobaron en `main` `7a231e7376102ce7d3590fe59abadc6e8c884df7`. Este seguimiento documental está incorporado; **no satisface** el P1 de conservación ni los cumplimientos I01/I02 pendientes. No se declara cerrado #151.
