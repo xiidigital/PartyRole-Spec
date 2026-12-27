@@ -692,3 +692,7 @@ Censo salientes complementario: 22 I entre #363 y #380, dos listas explícitas c
 ### 27-12-2026 · E-05 · Referencias salientes y recibo de Tantra
 
 César Benjamín · Fase 1 abierta. Cobertura de 263/279 listas salientes y 262/279 recibos entrantes. Próxima acción, cotejar las 87 P vinculadas y mantener la A de W3206217478. Permanecen 16 I sin lista y 17 sin recibo terminal. Se conservan las reservas de identidad, acceso y edición. El avance documental no cambia la selección ni acredita saturación. [Expediente y comprobación de #403](../registro-investigacion/replicacion/fase-1-roles/e05-salientes-231w-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
+### 27-12-2026 · Fuentes primarias de OPA, SPIFFE/SPIRE y Keycloak
+
+César Benjamín · Fase 1 abierta. El contraste documental aporta ocho coberturas acotadas y diez resultados sin determinar. H-11 sigue abierta en las 18 dimensiones. No se ejecutaron productos ni se evaluó una candidatura. [Matriz y copias verificables](../registro-investigacion/replicacion/119-contraste-pinned-delta-20261227/README.md) · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119).

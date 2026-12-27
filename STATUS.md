@@ -1,6 +1,6 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-26
+Fecha de actualización: 2026-12-27
 
 ## Estado general
 
@@ -842,3 +842,7 @@ Censo salientes complementario: 22 I entre #363 y #380, dos listas explícitas c
 ### 27-12-2026 · E-05 · Referencias salientes y recibo de Tantra
 
 La cobertura saliente alcanza 263/279 I, con 255 listas no vacías y ocho vacías. El índice aporta 12.934 pares dirigidos y 9.855 destinos distintos. Hay 88 claves pendientes en la cohorte fija, 87 P y una A anterior. El recibo de W3135312249 eleva la cobertura entrante a 262/279. Se conservan 791/2.346 decisiones definitivas y 1.555 P/A. Queda abierto el cotejo de candidatos y la evaluación de saturación. [Expediente y comprobación de #403](registro-investigacion/replicacion/fase-1-roles/e05-salientes-231w-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
+### 27-12-2026 · Fuentes primarias de OPA, SPIFFE/SPIRE y Keycloak
+
+El contraste de OPA, SPIFFE/SPIRE y Keycloak documenta ocho coberturas acotadas en 18 dimensiones. Las otras diez y las 18 valoraciones de H-11 permanecen sin determinar. Las cuatro fuentes complementarias elevan el catálogo a 384 registros. E-05 conserva 791 decisiones de 2.346 y 1.555 P/A. [Matriz y copias verificables](registro-investigacion/replicacion/119-contraste-pinned-delta-20261227/README.md) · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119).
