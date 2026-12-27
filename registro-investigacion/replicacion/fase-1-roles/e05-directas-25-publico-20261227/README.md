@@ -1,0 +1,9 @@
+# E-05 · Resumen propio dirigido · 27 de diciembre de 2026 UTC
+
+Se incluyeron solo las 25 DIRECTA priorizadas de los ordinales 1–1.000 de la cola de 5.548. Quedan fuera 24 COMPARAR y todos los ordinales posteriores. Los años de origen van de 2005 a 2018. El cruce histórico de #412 y las colas archivadas de 868 no indicaron consulta anterior. Resultado de 25 identidades exactas, cinco índices nulos, dos reservas de alcance y 18 notas, diez A de lectura prioritaria y ocho B de contraste.
+
+La captura fue un único GET a OpenAlex /works con filtro ids.openalex unido por OR en el orden del recibo, corpus core, página 1 y tamaño 100. Campos id, doi, title, publication_year, publication_date y abstract_inverted_index. Hubo preflight gratuito autenticado, separación superior a un segundo y consumo de 0,0001 USD de la cuota diaria gratuita. Sin gasto adicional, redirecciones ni reintentos. No hubo alertas de privacidad. Se validaron W, DOI, título y año contra la ficha custodiada y se comprobó fecha anterior al corte de 2026-12-12.
+
+El ordinal de origen corresponde al bloque titular. Las anclas de cita empiezan en 1 y las posiciones del índice en 0. La huella usa JSON UTF-8 canónico con claves ordenadas, sin espacios extra, incluido null explícito. Los indicios guían la búsqueda de pasajes en originales autorizados. La prioridad A o B expresa únicamente orden de lectura. No modifica estados científicos, no atribuye mecanismos verificados ni autoriza consultas adicionales. Histórico fijo 794/2.346 y 1.552 P/A.
+
+Ejecutar desde la carpeta pública python3 -B verificar.py y luego python3 -B verificar.py ../privado para validar los originales bajo custodia. El modo público valida integridad, orden, recibos, reservas y balance. El privado recalcula las huellas y compara los campos. El expediente no ejecuta consultas. No repetir la captura.

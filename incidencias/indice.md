@@ -752,3 +752,11 @@ César Benjamín · Fase 1 abierta. Queda pendiente localizar evidencia sustanti
 César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Fase 1 abierta. Antes de examinar las ocho candidatas de SRC-0411 corresponde verificar el historial de gestión de cada resumen. Se mantiene la reserva entre las ediciones de 2007 y 2008 de W2522026380 y W1564001577. Las respuestas 307 y 404 cierran las dos rutas de autor sin reintento. Ninguno de estos resultados modifica la selección.
 
 [SESsION 1.0](../ref/pub/SRC-0412_SESsION-1.0-2024/ATRIBUCION.md) · [Reserva de versión](../registro-investigacion/replicacion/fase-1-roles/e05-reserva-version-W2522026380-20261227/README.md) · [Criba de SRC-0411](../registro-investigacion/replicacion/fase-1-roles/e05-criba-apendice-src0411-20261227/README.md) · [Ubicaciones de autor](../registro-investigacion/replicacion/fase-1-roles/e05-autor308-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Dos inclusiones parciales externas tras el cotejo de 96 claves
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Fase 1 abierta. La doble lectura de dos citantes de SRC-0406 respalda SRC-0413 y SRC-0414 como inclusiones parciales externas. Las otras diez prioridades de lectura conservan su reserva. Las ocho candidatas del apéndice de SRC-0411 están contabilizadas en las 96 claves. De esas ocho, dos tenían antecedentes y seis devolvieron identidad exacta.
+
+Queda por documentar la cobertura de citas propias de ambas altas en los dos sentidos. Las 62 claves detenidas sin cuerpo conservado permanecen sin dictamen y sin reintento. La cohorte fija mantiene 796 decisiones y 1.550 P/A.
+
+[Síntesis de las 96 claves](../registro-investigacion/replicacion/fase-1-roles/e05-sintesis-capturas96-A12-20261227/README.md) · [Doce gestiones de lectura](../registro-investigacion/replicacion/fase-1-roles/e05-gestiones-A12-externas-20261227/README.md) · [Evidencia y adendas](../registro-investigacion/replicacion/fase-1-roles/e05-ronda-externa-2-20261227/README.md)
