@@ -796,3 +796,7 @@ César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/1
 César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) sigue abierta. W1775967664 conserva indicios de identidad sin equivalencia acreditada. Para las 42 claves en reserva de licencia se requiere evidencia de una vía legítima distinta antes de considerar otra gestión. El lote de 12 de #424 permanece en reserva, sin división ni reintento.
 
 [Nota metodológica](../registro-investigacion/replicacion/fase-1-roles/ronda-cobertura-parcial-no-saturacion.md) · [Cotejo de 80 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-segundo-cotejo80-20261227/README.md) · [Reservas de licencia](../registro-investigacion/replicacion/fase-1-roles/e05-reservas-licencia43-20261227/README.md)
+
+### 27-12-2026 UTC · [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275) · Dos prioridades externas pendientes
+
+César Benjamín · Abierta. Se documentan el [control de ResearchGate](../registro-investigacion/replicacion/fase-1-roles/e05-275-dos-controles-20261227/README.md) y las [pistas universitarias](../registro-investigacion/replicacion/fase-1-roles/e05-275-cotejo-institucional-20261227.md). Para W2137901434 y W2054509941 queda pendiente cotejar una copia exacta si se acredita acceso legítimo. Se preservan los dos cierres HTTP 503 sin reintentar las rutas.

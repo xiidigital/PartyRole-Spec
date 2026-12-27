@@ -962,3 +962,7 @@ La consulta posterior de resúmenes se detuvo por precaución de alcance. Las 12
 El segundo cotejo de 80 referencias de #424 mantuvo las categorías iniciales. Se identificaron 14 comparadores sin promoverlos a prioridad directa. Las 43 ubicaciones revisadas por licencia corresponden a 42 claves pendientes. La fase 1 sigue abierta. El saldo se mantiene en 797 decisiones sobre 2.346 obras y 1.549 P/A, sin evidencia suficiente para afirmar saturación.
 
 [Nota metodológica](registro-investigacion/replicacion/fase-1-roles/ronda-cobertura-parcial-no-saturacion.md) · [Cotejo de 80 referencias](registro-investigacion/replicacion/fase-1-roles/e05-segundo-cotejo80-20261227/README.md) · [Reservas de licencia](registro-investigacion/replicacion/fase-1-roles/e05-reservas-licencia43-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Acceso a dos prioridades externas de [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275)
+
+W2137901434 y W2054509941 siguen P. El [control de ResearchGate](registro-investigacion/replicacion/fase-1-roles/e05-275-dos-controles-20261227/README.md) se detuvo por las condiciones del servicio. El [cotejo de Bolonia](registro-investigacion/replicacion/fase-1-roles/e05-275-cotejo-institucional-20261227.md) identificó en las actas la ruta ya cerrada de W2137901434 y en CRIS una ficha de W2054509941 sin archivo acreditado. Cero peticiones nuevas de PDF. Se mantienen 797 decisiones de 2.346 y 1.549 P/A.
