@@ -904,3 +904,11 @@ El cruce de SRC-0405 a SRC-0410 identifica 5.757 pares de citas y cinco vínculo
 El cruce reproduce los maestros de #412 y las capturas de #413 con 794 decisiones y 1.552 pendientes. Tras #414 y #415 siguen vigentes **796 decisiones de 2.346 y 1.550 pendientes**. El piloto conserva 872 filas, 289 inclusiones globales y el catálogo 394 registros.
 
 [Cruce de las seis inclusiones](registro-investigacion/replicacion/fase-1-roles/e05-cruce-5757-adenda52-20261227/README.md) · [Adenda de SRC-0411](registro-investigacion/replicacion/fase-1-roles/e05-cruce-5757-adenda52-20261227/adenda/README.md) · [Criba de 5.548 contrapartes](registro-investigacion/replicacion/fase-1-roles/e05-criba-citas-5548-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).
+
+### 27-12-2026 UTC · SESsION y reservas documentales de E-05
+
+El catálogo pasa de 394 a 395 registros con SRC-0412, la ontología SESsION 1.0 de Adamo y Willis. Aporta un contraste documental sobre actores, actividades y roles contextuales fuera de E-05. Se mantienen las 872 filas del piloto, las 289 inclusiones globales y las 796 decisiones de 2.346 obras de la cohorte fija, con 1.550 P/A pendientes.
+
+W2522026380 sigue en P por su relación con la versión de 2008 ya incluida. De los 33 citantes de SRC-0411, ocho quedan como candidatos condicionales para examinar su propio resumen. Las dos gestiones de manuscritos de autor concluyeron sin PDF.
+
+[SESsION 1.0](ref/pub/SRC-0412_SESsION-1.0-2024/ATRIBUCION.md) · [Reserva de versión](registro-investigacion/replicacion/fase-1-roles/e05-reserva-version-W2522026380-20261227/README.md) · [Criba de SRC-0411](registro-investigacion/replicacion/fase-1-roles/e05-criba-apendice-src0411-20261227/README.md) · [Ubicaciones de autor](registro-investigacion/replicacion/fase-1-roles/e05-autor308-20261227/README.md)
