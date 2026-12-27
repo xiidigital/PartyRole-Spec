@@ -1856,3 +1856,7 @@ César Benjamín · Abierta. [TVC 1.1.1](../08-vacios-investigacion/f0001-tvc-20
 ### 27-12-2026 UTC · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Borrador pendiente de cobertura parcial
 
 César Benjamín · [Propuesta de entrega parcial de roles](propuesta-corte-parcial-131.md) pendiente de admitir o diferir en la próxima revisión. Se conserva SRC-0419 como complemento de reporte, fuera de E-05. Se verificaron la licencia de las listas PRISMA 2020 y el ítem 16a del PDF. Sin nuevas adjudicaciones ni reaperturas.
+
+### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Cobertura parcial v1
+
+César Benjamín [aprobó](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8114557051) la entrega parcial y la continuación exploratoria a la 01:08 de Ciudad de México. [Inventario v1](corte-parcial-v1/README.md). La compilación sobre #429 concilia las 2346 claves, las razones de las 1549 pendientes y el cruce de las 292 I por sentido. Sin nuevas solicitudes bibliográficas ni adjudicaciones. Queda documentar por separado el contraste RQ-04 y su sensibilidad. Fase 1 en curso, sin saturación acreditada.
