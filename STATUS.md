@@ -796,3 +796,7 @@ Dos inclusiones parciales SRC-0389 y SRC-0390 y 14 exclusiones E1 por objeto ine
 ### 26-12-2026 · E-05 · Searle y cribado offline de 420 identidades
 
 Una I parcial de Searle SRC-0391 (original editorial privado con huella, sin licencia de redistribución) y seis exclusiones E1 por objeto inequívoco del resumen íntegro asignable. Nueve bloques offline con 420 claves distintas; de 27 propuestas iniciales E1, 14 ratificadas (8 en #391 y 6 en esta adenda) y 406 P preservadas. Dos discrepancias de huella de segunda lectura en P. Proyección al integrar 782/2.346 (33,33%), 1.564 pendientes, 850 piloto, 374 catálogo, 274 I globales, 182/274 terminales (92 sin); histórico 178/198 intacto. No equivale a cierre de fase; gestión, citas y saturación separadas.
+
+### 26-12-2026 · E-05 · Cuatro I parciales y una E1; censo de alias congelado #391
+
+Cuatro inclusiones parciales de claves históricas: tesis FORT SRC-0392 (original nuevo privado, marco ya documentado SRC-0239), capítulo Witt enlazado a SRC-0293 y capítulos 9 y 10 OUP enlazados a SRC-0200 existente. Tres claves no añaden copia, catálogo ni mecanismo independiente; una E1 por objeto inequívoco del resumen exacto. Seguimiento adicional 73 identidades offline, 72 P preservadas; no se cuenta gestión como decisión. Censo alias exactos congelado #391: 1.571 pendientes, 3 pares, cero nuevas D; no prueba saturación. Proyección 787/2.346 (33,55%), 1.559 pendientes, 855 piloto, 375 catálogo, 278 I globales, 182/278 terminales (96 sin), histórico 178/198 intacto. Fase 1, citas y saturación abiertas.
