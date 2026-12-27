@@ -1852,3 +1852,7 @@ César Benjamín · Abierta. [PRO y PSO](../08-vacios-investigacion/f0001-spar-2
 ### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 provisional
 
 César Benjamín · Abierta. [TVC 1.1.1](../08-vacios-investigacion/f0001-tvc-20261227/README.md) aporta el dominio de la relación de valor y dos reglas temporales condicionadas. SRC-0418 eleva el catálogo a 401 sin alterar E-05. Las importaciones carecen de versión fijada. Queda por distinguir rectificación y nueva asignación tras una baja.
+
+### 27-12-2026 UTC · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Borrador pendiente de cobertura parcial
+
+César Benjamín · [Propuesta de entrega parcial de roles](propuesta-corte-parcial-131.md) pendiente de admitir o diferir en la próxima revisión. Se conserva SRC-0419 como complemento de reporte, fuera de E-05. Se verificaron la licencia de las listas PRISMA 2020 y el ítem 16a del PDF. Sin nuevas adjudicaciones ni reaperturas.

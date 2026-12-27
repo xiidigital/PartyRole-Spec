@@ -808,3 +808,7 @@ César Benjamín · Abierta. Contraste estático de [PRO y PSO](../08-vacios-inv
 ### 27-12-2026 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · TVC y F-0001
 
 César Benjamín · Abierta. [Contraste de TVC con PRO y PSO](../08-vacios-investigacion/f0001-tvc-20261227/README.md). Queda abierta la versión efectivamente importada y la identidad tras reingreso.
+
+### 27-12-2026 UTC · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Borrador pendiente de cobertura parcial
+
+César Benjamín · [Propuesta de entrega parcial de roles](../registro-investigacion/propuesta-corte-parcial-131.md) pendiente de admitir o diferir en la próxima revisión. El alcance se limita a la propuesta de reporte y una comparación exploratoria sujeta a decisión. Sin cambio de calendario ni protocolo.
