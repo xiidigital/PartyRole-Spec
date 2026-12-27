@@ -1,0 +1,3 @@
+# B9: criba y dos gestiones B2
+
+Nueve notas B verificadas a partir de índices exactos ya capturados, sin literal, con anclas y SHA. Dos gestiones institucional/editorial legítimas nuevas obtuvieron originales, ambas P por reserva de edición y mérito comparativo sin atribución a versión editorial. Dos trabajos del linaje E-CARGO mantienen P y no se abrieron nuevas rutas. Los demás P contextuales o reserva. Hashes y localizadores documentan, no reproducen ni conceden acceso. Ningún original, resumen íntegro, credencial o ID de custodia; cero decisiones definitivas, inclusiones o cambios a maestros.

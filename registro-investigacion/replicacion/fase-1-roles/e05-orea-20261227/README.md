@@ -1,0 +1,13 @@
+# E05 — W3006834538, tesis OREA
+
+Adenda fija ratificada por dos lectores independientes, pendiente de publicación e integración. La identidad histórica W3006834538 pertenece a R6; se conserva etapa 1 P y se propone etapa 2 I parcial. Tesis doctoral Mahamadou Belem, AgroParisTech, septiembre 2009, 189 páginas PDF, folios impresos 1–179 y preliminares. Índice ID_ONLY, título/autor/año exactos; 2009-01-01 no prueba día de defensa. No DOI constatado. GET único al repositorio CIRAD, distinto de la ficha AgroParisTech anterior, HTTP 200. other-oa en índice no otorga licencia de redistribución; original y ZIP privado rematerializados, no adjuntos.
+
+§4.2.1.1–2 pp57–61/PDF67–71 y §4.2.2.1–2 pp62–65/PDF72–75, figs4.1/4.4 y tabla4.1: separación organización abstracta, tipo/instancia de rol, portador y contexto de pertenencia; distinción aspectos internos/interfaz contextual, posibilidad de mismo tipo en diferentes grupos. Extensión de AGR, no independencia teórica; no extrapolar a identidad jurídica, mandato, autoridad, vigencia institucional ni acto real. No se evalúa aplicación operativa. W1666452064/DOI10.1007/978-3-642-00487-2_58, capítulo OREA de Belem/Müller 2010, pertenece al fijo P, sin evidencia transferible desde la tesis; no D ni I automática.
+
+## Proyección condicional
+Base #415/#416, hashes de blobs congelados: piloto872/I289/cat394, fijo796/2346 y1550 P/A. Adenda individual propuesta: piloto873/I290/cat395; fijo797/2346 y1549 P/A. SRC-0415 reservado condicionalmente después de alta documental SESsION SRC-0412 (sin I ni piloto) y externas SRC-0413/0414 (dos I y dos filas piloto). Con las tres altas previas: piloto875/I292/cat398, fijo797/2346 y1549 P/A (1538 P,11 A). Si el orden cambia, renumerar catálogo/ledger juntos, regenerar hashes y verificar. No sobreescribir maestros.
+
+## Verificación
+python verificar.py --base CHECKOUT_EXACTO reconstruye proyección individual sin modificar archivos. --combined --session ADENDA_SESsION_HIPOTETICA --externas DIRECTORIO_ADENDAS_EXTERNAS valida los hashes de las tres altas previas y reconstruye la proyección combinada; --candidate CHECKOUT_CANDIDATO exige prefijo base byte a byte y filas exactas sin adendas ajenas. --raw ARCHIVO --original PDF_PRIVADO --recibo RECIBO opcionales prueban identidad de índice, bytes y recibo; no redistribuyen contenido. No hay ejecución de modelo ni consulta de red.
+
+La verificación combinada usa la propuesta original de SESsION conservada en `ref/pub/SRC-0412_SESsION-1.0-2024/catalogo-propuesta.csv`. Reproduce tanto el identificador como la nota de alta definitiva y exige el blob del catálogo de #417 antes de aplicar las dos filas externas. Las filas de la tesis y su dictamen permanecen intactos.

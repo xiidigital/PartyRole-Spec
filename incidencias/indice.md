@@ -760,3 +760,9 @@ César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/1
 Queda por documentar la cobertura de citas propias de ambas altas en los dos sentidos. Las 62 claves detenidas sin cuerpo conservado permanecen sin dictamen y sin reintento. La cohorte fija mantiene 796 decisiones y 1.550 P/A.
 
 [Síntesis de las 96 claves](../registro-investigacion/replicacion/fase-1-roles/e05-sintesis-capturas96-A12-20261227/README.md) · [Doce gestiones de lectura](../registro-investigacion/replicacion/fase-1-roles/e05-gestiones-A12-externas-20261227/README.md) · [Evidencia y adendas](../registro-investigacion/replicacion/fase-1-roles/e05-ronda-externa-2-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Inclusión parcial de la tesis OREA
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Fase 1 abierta. Queda pendiente contrastar el capítulo W1666452064 con evidencia propia. La ruta institucional de W2538601868 se cerró con HTTP 403 y se conserva su P sin reintento. La criba de nueve comparadores mantiene la reserva de edición para un manuscrito aceptado y un PDF del editor con discrepancia de volumen y año. El contraste de las tres inclusiones recientes se conserva como adenda al hallazgo provisional.
+
+[Tesis OREA](../registro-investigacion/replicacion/fase-1-roles/e05-orea-20261227/README.md) · [Auditoría de 126 rutas](../registro-investigacion/replicacion/fase-1-roles/e05-otra126-20261227/README.md) · [Nueve comparadores](../registro-investigacion/replicacion/fase-1-roles/e05-criba-b9-b2-20261227/README.md) · [Contraste provisional de F-0001](../08-vacios-investigacion/f0001-contraste-3-propuestas-20261227.md)
