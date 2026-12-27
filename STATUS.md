@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · 903 referencias impresas · corte sobre #437
+
+#436 quedó integrado (808/2.346 definitivas; 1.538 P/A; 885 filas del piloto, 302 I globales, 413 fuentes). #437 conserva la copia pública de SRC-0422, sin cambio de selección. Esta adenda documental distingue 903 entradas en diez listas impresas, siete observaciones dirigidas históricas que no se recuentan y cuatro destinos en el cruce R6 sin el par dirigido correspondiente en esa captura. No añade aristas ni recibos propios; no se recalcula la cobertura indexada, ni se declara saturación. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-referencias-impresas-diez-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8129617555). Siguiente paso: cotejo de cobertura indexada solo cuando exista evidencia específica; Fase 1 abierta.
+
 ### E-05 · diez cotejos textuales · propuesta
 
 Sobre #435 se cotejan diez identidades que conservaban P: nueve I parciales y una E1 en etapa 2, con lecturas independientes concordantes; las diez mantienen P en etapa 1. Se confirma la clave fija SRC-007 para Seabright–Kurke (W1997077913 como identificador de índice) y SRC-S-1071 para Tuomela (W4213418540 como identificador de índice). La propuesta deja el denominador en 2.346 y proyecta 808 decisiones definitivas, 1.538 P/A, 885 filas de piloto, 302 I, 47 E1 y 413 fuentes. Está sujeta a revisión y no se cuenta integrada.

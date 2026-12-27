@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · Referencias impresas de diez obras · 27-12-2026
+
+Cotejo de 903 entradas impresas sobre #437 (94 + 288 + 521, diez listas). El [expediente](../registro-investigacion/replicacion/fase-1-roles/e05-referencias-impresas-diez-20261227/README.md) preserva siete observaciones dirigidas históricas sin recuento e identifica cuatro destinos en el cruce R6 que no acreditan el par dirigido correspondiente en esa captura. Responsable: César Benjamín. [#131, corte documental](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8129617555). Siguiente: cobertura de citas propias cuando se obtenga evidencia verificable; sin nuevas altas, ni cierre de fase.
+
 ### E-05 · W3003391406 fuera de la cohorte fija · 26-12-2026
 
 Se documenta una I parcial de etapa 2 para W3003391406 / SRC-0012, con P conservada en etapa 1. La obra ya estaba en el catálogo como SRC-0012 y su PDF CC BY 4.0 ya estaba en ref/pub. El cotejo exacto, los localizadores y el verificador están en [e05-w300-fuera-universo-20261226](../registro-investigacion/replicacion/fase-1-roles/e05-w300-fuera-universo-20261226/README.md).
