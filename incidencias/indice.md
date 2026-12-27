@@ -784,3 +784,9 @@ César Benjamín · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/1
 César Benjamín · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) sigue abierta. Las 14 inclusiones posteriores a #400 ya tienen anclas en el índice de preguntas. El contraste de textos primarios debe conservar los límites de versión y linaje. La coincidencia de preguntas entre obras no acredita independencia conceptual ni saturación.
 
 [Alcance](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/README.md) · [Índice de las 14 inclusiones](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/delta-14.csv)
+
+### 27-12-2026 UTC · E-05 · Referencias de SRC-0413 a SRC-0415
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) sigue abierta. Se mantienen pendientes W7097959457 y W7124178606, sin retorno en el corpus consultado. Las 12 claves de la consulta detenida se conservan juntas y sin reintentos. El examen de pertinencia sigue pendiente y las categorías por título no constituyen dictámenes de elegibilidad.
+
+[Cotejo de 160 contrapartes](../registro-investigacion/replicacion/fase-1-roles/e05-citas3-novedad160-20261227/README.md) · [Metadatos de 105 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-metadatos105-20261227/README.md) · [Reserva del lote de 12](../registro-investigacion/replicacion/fase-1-roles/e05-reserva12-20261227/README.md)

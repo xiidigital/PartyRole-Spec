@@ -948,3 +948,11 @@ El cuarto entregable de #119 distingue la función de 60 artefactos de ocho fuen
 El índice de preguntas de investigación cubre las 292 inclusiones del piloto de #422. A las 278 de #400 se suman 14 ya integradas, cinco de la cohorte fija y nueve externas. En esas 14 fichas figuran RQ-01 en una, RQ-03 en 14, RQ-04 en 11, RQ-05 en siete y RQ-06 en 12. Una ficha puede corresponder a varias preguntas. Las demás preguntas carecen de asignación explícita en este grupo.
 
 [Alcance](registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/README.md) · [Índice de las 14 inclusiones](registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/delta-14.csv)
+
+### 27-12-2026 UTC · E-05 · Referencias de SRC-0413 a SRC-0415
+
+De las 160 contrapartes de las tres inclusiones SRC-0413 a SRC-0415, 54 ya tenían título cotejado. De las 106 restantes se apartó una por antecedente y se solicitaron metadatos de 105. Hubo 103 coincidencias exactas y dos claves sin retorno. La criba titular distinguió 12 prioridades directas, 36 posibles, 44 aparentemente ajenas y 11 reservas.
+
+La consulta posterior de resúmenes se detuvo por precaución de alcance. Las 12 prioridades directas quedan en reserva como lote. El resultado no cambia las 797 decisiones de la cohorte fija de 2.346 obras ni las 1.549 P/A pendientes.
+
+[Cotejo de 160 contrapartes](registro-investigacion/replicacion/fase-1-roles/e05-citas3-novedad160-20261227/README.md) · [Metadatos de 105 referencias](registro-investigacion/replicacion/fase-1-roles/e05-metadatos105-20261227/README.md) · [Reserva del lote de 12](registro-investigacion/replicacion/fase-1-roles/e05-reserva12-20261227/README.md)
