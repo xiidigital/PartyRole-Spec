@@ -62,3 +62,12 @@ Ambos son originales editoriales íntegros sin cambios, licencia CC BY 4.0 impre
 
 - [SRC-0383 Foit et al.](pub/pdf/SRC-0383_foit-et-al-2017-iop-sin-cubierta.pdf) · [atribución, huellas y transformación](pub/pdf/SRC-0383_foit-et-al-2017-iop-sin-cubierta.md). Variante de las ocho páginas del artículo, sin cubierta de descarga con información ajena; original exacto privado y licencia CC BY 3.0 preservada.
 - SRC-0007 gUFO permanece [copia pública existente](pub/SRC-0007_gufo.ttl), sin duplicación. Clave histórica SRC-S-0213 adjudicada a esta misma fuente ya catalogada; DOI de artefacto 10.4230/artifacts.28361 no es DOI del paper.
+
+### 26-12-2026 · PR-11 · Copias primarias con licencia verificada
+
+- [SRC-0393 CloudEvents v1.0.2](pub/SRC-0393_cloudevents-spec-v1.0.2/cloudevents/spec.md) · [LICENSE](pub/SRC-0393_cloudevents-spec-v1.0.2/LICENSE).
+- [SRC-0394 OpenFeature v0.9.0](pub/SRC-0394_openfeature-spec-v0.9.0/specification/sections/01-flag-evaluation.md) · [LICENSE](pub/SRC-0394_openfeature-spec-v0.9.0/LICENSE), secciones 1, 3 y 6 exactas.
+- [SRC-0395 OpenFGA server v1.23.1 pin](pub/SRC-0395_openfga-server-v1.23.1/go.mod) · [LICENSE](pub/SRC-0395_openfga-server-v1.23.1/LICENSE).
+- [SRC-0396 OpenFGA API f153694bfc20](pub/SRC-0396_openfga-api-f153694bfc20/openfga/v1/openfga_service.proto) · [LICENSE](pub/SRC-0396_openfga-api-f153694bfc20/LICENSE) y [NOTICE](pub/SRC-0396_openfga-api-f153694bfc20/NOTICE.txt), tres proto exactos.
+
+Originales UTF-8 sin modificación, atribución y licencias fijadas en [manifiesto PR-11](../registro-investigacion/replicacion/119-contraste-primario-seis-20261226/manifest-copias-aptas.csv). Fuentes complementarias fuera E-05; no nueva I. Guías dinámicas y OPA/SPIRE/Keycloak sin custodia exacta autorizada no se republican ni sustentan afirmaciones evaluables.
