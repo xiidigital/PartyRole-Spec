@@ -1826,3 +1826,11 @@ CloudEvents, OpenFeature y OpenFGA conservan 9 C, 7 ND y 2 NA. OPA, SPIFFE/SPIRE
 El cotejo de 26 insumos de Git y de las adendas de #402, #406, #411, #412, #418 y #419 reprodujo las 14 fichas que distinguen los pilotos de #400 y #422. SRC-0398 a SRC-0401 y SRC-0412 son complementos documentales fuera de E-05. La adenda conserva los dictámenes anteriores y las 797 decisiones de la cohorte fija de 2.346 obras.
 
 [Alcance](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/README.md) · [Índice de las 14 inclusiones](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/delta-14.csv)
+
+### 27-12-2026 UTC · E-05 · Referencias de SRC-0413 a SRC-0415
+
+Las 163 relaciones de #421 corresponden a 160 contrapartes distintas. El cotejo recuperó 25 títulos de citantes y 29 de metadatos previos. W2039048406 se apartó por antecedente. Las 105 claves del plan coinciden con las de los cinco recibos de metadatos. De las 103 fichas devueltas, 80 permiten situar la publicación dentro del corte y 23 carecen de precisión declarada.
+
+La petición única de resúmenes de las 12 prioridades recibió HTTP 200 y se detuvo por un control de alcance del lote. No se conservó el cuerpo. Se desconoce qué activó el control, cuántas fichas se devolvieron y si contenían resúmenes. No se atribuye la alerta a ninguna obra ni se infiere saturación.
+
+[Cotejo de 160 contrapartes](../registro-investigacion/replicacion/fase-1-roles/e05-citas3-novedad160-20261227/README.md) · [Metadatos de 105 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-metadatos105-20261227/README.md) · [Reserva del lote de 12](../registro-investigacion/replicacion/fase-1-roles/e05-reserva12-20261227/README.md)
