@@ -882,3 +882,11 @@ La [adenda de SRC-0411](registro-investigacion/replicacion/fase-1-roles/e05-rond
 ### 27-12-2026 UTC · E-05 · Citas propias de SRC-0405 a SRC-0411
 
 Las siete incorporaciones externas ya tienen listas salientes y recibos entrantes terminales. Con las 289 inclusiones de #412 se acreditan 272 recibos entrantes y 273 listas salientes. Faltan 17 y 16 respectivamente. La cohorte histórica conserva 794 decisiones sobre 2.346 y 1.552 P/A. [Seis fuentes de #411](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-405-410-20261227/README.md) · [Adenda de #412](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-411-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
+### 27-12-2026 UTC · E-05 · Dos decisiones del saldo fijo tras el cotejo documental
+
+La cohorte fija alcanza **796 decisiones de 2.346**. Permanecen abiertas 1.550 identidades (1.539 P y 11 A). La doble lectura de SRC-S-0234 sustenta E2 en la segunda etapa. W2408441917 queda como duplicado bibliográfico de SRC-S-0910, que conserva P. Por eso las tres filas añadidas al piloto producen dos decisiones definitivas.
+
+Las auditorías de acceso describen el corte anterior de 1.552 pendientes. Las cuatro gestiones editoriales terminaron sin texto completo y sus cuatro P siguen abiertas. El piloto contiene 872 filas y 289 inclusiones globales. El catálogo mantiene 394 fuentes y la cobertura de citas de #413 sigue en 272 recibos entrantes terminales y 273 listas salientes. La fase 1 continúa abierta.
+
+[Rutas del saldo de 1.552](registro-investigacion/replicacion/fase-1-roles/e05-saldo1552-gestiones4-20261227/README.md) · [Auditorías de 544 identidades](registro-investigacion/replicacion/fase-1-roles/e05-auditorias-complementarias-544-20261227/README.md) · [E2 de SRC-S-0234](registro-investigacion/replicacion/fase-1-roles/e05-e2-src-s-0234-20261227/README.md) · [Duplicado de SRC-S-0910](registro-investigacion/replicacion/fase-1-roles/e05-alias-0910-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).

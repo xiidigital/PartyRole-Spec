@@ -1,0 +1,9 @@
+# E-05 · Conciliación bibliográfica SRC-S-0910 / W2408441917
+
+Base #412 ba4ab822fb7ab71119496634a7ad15169383a3fd. Revisión doble ratifica una D bibliográfica según el criterio E-05 para registros sin DOI: título normalizado exacto, año, autor inicial (aquí coinciden los tres autores íntegros). El registro con DOI exacto está ligado a W2001082261 en P643-742, y la lista de pares entrantes verifica título, año y autores; este W es dato puente, no tercera identidad fija. W2408441917 no porta DOI y la localización DBLP indica IAT 2012. No se afirma equivalencia de ediciones, página, binaria ni de versiones editoriales.
+
+Ambas claves históricas estaban P, sin fila piloto. Se propone una fila P retenida SRC-S-0910 identificando DOI canónico, y D etapa1 W2408441917 cuyo duplicado_de es esa fila. Solo D cuenta como definitiva: 794→795 de 2346, 1552→1551 P/A, global I 289 intacto; si se integra con otros expedientes, conciliar por identidad. No trasladar dictámenes, méritos, citas o recibos del alias; conservar la P sustantiva. No consulta externa, no copia de originales, no reintentar Crossref (HTTP200 ya registrado en acta).
+
+Verificación offline desde clon exacto: python verificar.py o python verificar.py --base /checkout. Se cotejan blobs y SHA de fuentes versionadas, registro numérico de acta/pares/raw, título/autor/año, pertenencia fija, ausencia de filas piloto y delta exactamente de una D. Adenda aislada; no modifica maestro y puede consolidarse con otras adendas disjuntas.
+
+Modo combinado: python verificar.py --base /checkout --combined /raiz-candidato --extra /ruta/adenda-otra.csv. Repite --extra por adenda explícitamente permitida. Compara prefijo byte por byte, catálogo intacto y exactamente las filas previstas (sin importar orden de adendas), sin duplicados ni otras filas.
