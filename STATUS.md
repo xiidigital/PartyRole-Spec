@@ -850,3 +850,7 @@ El contraste de OPA, SPIFFE/SPIRE y Keycloak documenta ocho coberturas acotadas 
 ### 27-12-2026 UTC · E-05 · Tres inclusiones parciales de R6
 
 César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). [SRC-0402–0404](registro-investigacion/replicacion/e05-tres-i-ccby-20261227/README.md) elevan la selección a 794/2.346 decisiones y 282 I, con 1.552 pendientes. Catálogo de 387 fuentes, incluidas las cuatro complementarias de #405. Fase 1 abierta. Quedan por resolver la discrepancia de alcance de W3155661433 y las lagunas de rastreo de las tres inclusiones.
+
+### 27-12-2026 UTC · E-05 · Metadatos y cotejo de referencias salientes
+
+El censo de #404 registró 6.849 W con metadatos exactos en 69 lotes terminales y 36 sin devolución. Sus 791 decisiones corresponden a ese corte. En #406 se mantienen 794 decisiones de 2.346, 1.552 P/A y 282 I. El examen independiente de tres fuentes externas deja dos propuestas comparativas y una recuperación de custodia. Ninguna cambia el catálogo o el piloto. [Metadatos de #404](registro-investigacion/replicacion/fase-1-roles/e05-metadatos-salientes-69-terminales-20261227/README.md) · [Tres fuentes externas en #406](registro-investigacion/replicacion/e05-salientes-3-fuera-cohorte-20261227/README.md) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).

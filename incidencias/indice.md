@@ -700,3 +700,7 @@ César Benjamín · Fase 1 abierta. El contraste documental aporta ocho cobertur
 ### E-05 · Tres comparadores parciales y una reserva · 26 de diciembre de 2026 (México)
 
 César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76). [Tres originales de la cohorte R6](../registro-investigacion/replicacion/e05-tres-i-ccby-20261227/README.md). Fase 1 abierta. Revisar la discrepancia de alcance de W3155661433 y documentar por separado las listas y recibos propios que faltan.
+
+### 27-12-2026 UTC · E-05 · Metadatos y cotejo de referencias salientes
+
+César Benjamín · Fase 1 abierta. Queda por contrastar la identidad y el contenido de los candidatos de los 69 lotes de #404. En el cotejo separado de #406 siguen pendientes las tres fuentes externas y las siete reservas. No hay altas ni cambios de decisión. [Metadatos de #404](../registro-investigacion/replicacion/fase-1-roles/e05-metadatos-salientes-69-terminales-20261227/README.md) · [Tres fuentes externas en #406](../registro-investigacion/replicacion/e05-salientes-3-fuera-cohorte-20261227/README.md) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
