@@ -1,6 +1,6 @@
 # E-05 · Conciliación de tres capturas dirigidas (96 claves), recuperación A12 y dos propuestas externas
 
-Corte fijo posterior a #415: 796 decisiones definitivas de 2.346, 1.550 pendientes. La conciliación no suma poblaciones derivadas como si fueran nuevos registros. Las capturas se efectuaron en dos cortes históricos y sus respectivos balances se conservan sin reescribir: las de 25 y 8 anteceden a las dos decisiones fijas; la de 63 corresponde a #415. Delta fijo de los expedientes incluidos: **0**.
+Corte fijo posterior a #415: 796 decisiones definitivas de 2.346, 1.550 pendientes. La conciliación no suma poblaciones derivadas como si fueran nuevos registros. Los bloques de 25 y 8 conservan el corte documental de #412 y #413, con 794 decisiones y 1.552 pendientes. Sus capturas se efectuaron después de las dos decisiones de #414, el 27 de diciembre a las 03:30 y 03:31 UTC, respectivamente. El bloque de 63 toma como base #415. Delta fijo de los expedientes incluidos: **0**.
 
 | Captura | Claves de entrada | Consulta y resultado |
 |---|---:|---|
