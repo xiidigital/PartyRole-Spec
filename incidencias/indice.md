@@ -778,3 +778,9 @@ César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/1
 César Benjamín · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) sigue abierta. La clasificación documental permite distinguir qué especifica cada fuente y qué declara sobre su implementación. El siguiente contraste requiere escenarios trazables y evidencia de las composiciones relevantes. Una dependencia declarada o una referencia dinámica no acredita conformidad. La primera etapa de evaluación permanece abierta.
 
 [Alcance](../registro-investigacion/replicacion/119-tipologia-60-20261227/README.md) · [Registro de 60 artefactos](../registro-investigacion/replicacion/119-tipologia-60-20261227/ledger-60.csv) · [Vínculos](../registro-investigacion/replicacion/119-tipologia-60-20261227/vinculos.csv)
+
+### 27-12-2026 UTC · E-05 · Cobertura del índice por pregunta
+
+César Benjamín · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) sigue abierta. Las 14 inclusiones posteriores a #400 ya tienen anclas en el índice de preguntas. El contraste de textos primarios debe conservar los límites de versión y linaje. La coincidencia de preguntas entre obras no acredita independencia conceptual ni saturación.
+
+[Alcance](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/README.md) · [Índice de las 14 inclusiones](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/delta-14.csv)

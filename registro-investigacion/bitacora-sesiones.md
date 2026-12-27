@@ -1820,3 +1820,9 @@ El cotejo estático del cuarto entregable de #119 reprodujo las 60 rutas preserv
 CloudEvents, OpenFeature y OpenFGA conservan 9 C, 7 ND y 2 NA. OPA, SPIFFE/SPIRE y Keycloak conservan 8 C y 10 ND. El registro no modifica las matrices ni incorpora fuentes nuevas. Quedan pendientes la evaluación de conformidad y el contraste de H-11.
 
 [Alcance](../registro-investigacion/replicacion/119-tipologia-60-20261227/README.md) · [Registro de 60 artefactos](../registro-investigacion/replicacion/119-tipologia-60-20261227/ledger-60.csv) · [Vínculos](../registro-investigacion/replicacion/119-tipologia-60-20261227/vinculos.csv)
+
+### 27-12-2026 UTC · E-05 · Cobertura del índice por pregunta
+
+El cotejo de 26 insumos de Git y de las adendas de #402, #406, #411, #412, #418 y #419 reprodujo las 14 fichas que distinguen los pilotos de #400 y #422. SRC-0398 a SRC-0401 y SRC-0412 son complementos documentales fuera de E-05. La adenda conserva los dictámenes anteriores y las 797 decisiones de la cohorte fija de 2.346 obras.
+
+[Alcance](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/README.md) · [Índice de las 14 inclusiones](../registro-investigacion/replicacion/fase-1-roles/e05-indice-rq-delta14-422-20261227/delta-14.csv)
