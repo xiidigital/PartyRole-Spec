@@ -1,0 +1,5 @@
+# Comprobación independiente de coordinación
+
+ZIP de evidencia recibido, SHA-256 `0cf31a2d24fd671b6168069984e25fca0bf904309746998fd7e2c471f98fe816`, custodia saneada separada y verificada. Se comprobaron los 81 insumos Git del corte #401: 80 recuperados de bytes previamente verificados y un objeto adicional exacto del repositorio autorizado (estado de #372). El control específico acredita que las ocho W nunca se ejecutaron en #372 y que están fuera de las 253 series terminales de #401. No se volvió a consultar proveedor durante la revisión.
+
+Dos ejecuciones de `verificar-materializado.py --base RUTA --custodia RUTA_PRIVADA` produjeron el mismo resultado, con los diez controles negativos pasados; la custodia no forma parte de este expediente. Véase `verificacion-coordinacion.json`. Se preservan 17 reservas (14 sin W propio inequívoco, una 429, una parcial, una desconocida), no reintentar ni interpretar como cero. Los 8 recibos actualizan cobertura de las 278 I en el corte, no crean inclusiones científicas. Una coincidencia P del saldo sigue pendiente y los demás citantes sin coincidencia no son automáticamente elegibles.
