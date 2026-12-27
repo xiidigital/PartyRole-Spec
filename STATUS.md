@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Criba provisional de 1.176 contrapartes y 28 resúmenes
+
+A partir de #439, 1.190 W no localizadas en los insumos históricos cotejados ni en la cohorte fija; 1.176 fichas exactas y 14 no devueltas core. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-criba-contrapartes-439-1190-20261227/README.md): cuatro bloques de 294, 28 directas, 645 posibles, 119 reservas, 384 ajenas provisionales (no E1). Consulta dirigida de las 28 directas: 16 abstractos indexados disponibles y 12 nulos, seis prioridades altas de texto, reserva de identidad para un par con título/abstract coincidentes sin equivalencia. No reproducir resúmenes protegidos ni adjudicar por título; ningún aumento del universo. #441 permanece 810/2.346, 1.536 P/A, 303 I, 286/303 entradas y 287/303 listas. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Siguiente: lectura exacta de candidatas priorizadas, Fase 1 abierta; no saturación.
+
 ### E-05 · W83426704 y recibos propios de OBAA++ · propuesta
 
 Sobre #440: W83426704 conserva P en etapa 1 y se propone E1 de etapa 2 tras dos lecturas del [texto completo de autor](registro-investigacion/replicacion/fase-1-roles/e05-w83426704-20261227/README.md); el objeto es una hipótesis general de inteligencia social de agentes y antecedentes ilustrativos de trabajo en equipo, sin un mecanismo de asignación parties y roles. El DOI indexado no se transfiere a la copia; original restringido no incorporado. Una fila piloto y SRC-0432 con estado E1. Por separado, [citas propias W7124211771](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-obaapp-20261227/README.md): ocho referencias indexadas y cero citantes terminales al corte, un par previo exacto. Si se integra: 810/2.346 definitivas, 1.536 P/A, 887 piloto, 303 I globales y 415 fuentes; 286/303 recibos entrantes y 287/303 listas salientes. No se amplía la cohorte ni cambia maestro de aristas; las citas no dictaminan elegibilidad. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Fase 1 abierta, sin saturación.
