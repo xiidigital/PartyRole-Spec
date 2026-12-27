@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 · E-05 · Citas propias de diez I
+
+Captura autenticada de OpenAlex, con cuota gratuita comprobada, para diez I de #435/#436 sobre corte #438. Verifiqué 27 respuestas (10 listas y 17 páginas entrantes con total y cursor terminal), 554 referencias, 863 citantes, 1.417 pares distintos. El [expediente](replicacion/fase-1-roles/e05-citas-propias-diez-nuevas-20261227/README.md) coteja 14 insumos Git exactos: 13 pares previos y 1.404 no localizados en ese subconjunto; no se suman éstos como novedad global. Segundo cotejo independiente de listas y terminalidad, tres controles negativos. Cobertura proyectada al corte 302 I: 285 recibos y 286 listas, sin confundir listas impresas. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8131236577). No nuevos dictámenes, sin cambios de catálogo o piloto, Fase 1 abierta.
+
 ## 2026-12-27 · E-05 · Diez listas impresas y contraste histórico
 
 Sobre la base integrada #437 (`2679a9af8016ebfc7043cd96bec7af5c5638cd90`) cotejé 903 entradas de diez listas impresas (94 + 288 + 521, excluidos dos controles entrantes). El [expediente y verificador](replicacion/fase-1-roles/e05-referencias-impresas-diez-20261227/README.md) distinguen la posición local impresa de los ordinales del índice y verifican siete observaciones dirigidas históricas en R6/G3 que no se recuentan; cuatro destinos constan por W/DOI en el cruce R6, sin el par dirigido correspondiente en sus 1.497 filas. Las otras entradas no acreditan aristas nuevas. No hay nuevas altas de dictámenes, aristas o recibos; se conservan el piloto y el catálogo. [Resultado publicado en #131](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8129617555). Fase 1 abierta, sin saturación.
