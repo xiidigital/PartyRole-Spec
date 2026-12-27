@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 · E-05 · W83426704 y citas propias OBAA++
+
+Dos frentes independientes sobre #440: [copia autoral W83426704](replicacion/fase-1-roles/e05-w83426704-20261227/README.md) íntegra, doble lectura concordante y propuesta E1 por objeto temático (no falta de acceso); [citas propias W7124211771](replicacion/fase-1-roles/e05-citas-propias-obaapp-20261227/README.md) autenticadas dentro de cuota gratuita, 8 salientes y cero citantes terminales a fecha de corte, un par histórico exacto. Verificadores y siete controles negativos entre ambos expedientes. Proyección condicionada a revisión: 810/2.346 definitivas, 1.536 P/A, 303 I, 286 recibos y 287 listas; no maestro de aristas, sin PDF restringido ni ampliación de cohorte fija. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Fase 1 abierta.
+
 ## 2026-12-27 · E-05 · OBAA++ W7124211771
 
 Sobre los datos de #438 preservados en #439, recuperé la copia autoral pública de Case y DeLoach mediante ruta KSU distinta de las actas fallidas; doble lectura concordante. El [expediente](replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md) delimita la participación simultánea en grupos y la persona de software por contexto, sin inferencia jurídica, identidad persistente ni equivalencia editorial. Propone una I parcial de etapa 2, P etapa 1 y SRC-0431; prueba exacta de adiciones y cinco negativos, incluidos cambios de ambas tablas históricas del candidato, sin incorporar el original restringido. Si se integra, 809 definitivas de 2.346, 1.537 P/A; citas de #439 siguen 285 y 286. [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275). Fase 1 abierta.

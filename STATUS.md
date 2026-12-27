@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · W83426704 y recibos propios de OBAA++ · propuesta
+
+Sobre #440: W83426704 conserva P en etapa 1 y se propone E1 de etapa 2 tras dos lecturas del [texto completo de autor](registro-investigacion/replicacion/fase-1-roles/e05-w83426704-20261227/README.md); el objeto es una hipótesis general de inteligencia social de agentes y antecedentes ilustrativos de trabajo en equipo, sin un mecanismo de asignación parties y roles. El DOI indexado no se transfiere a la copia; original restringido no incorporado. Una fila piloto y SRC-0432 con estado E1. Por separado, [citas propias W7124211771](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-obaapp-20261227/README.md): ocho referencias indexadas y cero citantes terminales al corte, un par previo exacto. Si se integra: 810/2.346 definitivas, 1.536 P/A, 887 piloto, 303 I globales y 415 fuentes; 286/303 recibos entrantes y 287/303 listas salientes. No se amplía la cohorte ni cambia maestro de aristas; las citas no dictaminan elegibilidad. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Fase 1 abierta, sin saturación.
+
 ### E-05 · OBAA++ · propuesta I parcial W7124211771
 
 Se recuperó y cotejó por dos lectores la copia de autor de Case y DeLoach (AAMAS 2014, dos páginas) alojada por el coautor en KSU, distinta de la ruta de actas infructuosa. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md). La evidencia distingue agente y persona por grupo afiliado, integrante/cabeza y administración/ejecución contextual; no acredita identidad persistente, rol reificado, mandato jurídico ni ejercicio. DOI de índice no transferido al ejemplar. Se propone P/I, una fila piloto y SRC-0431. Si se integra, 809/2.346 definitivas, 1.537 P/A, 303 I globales, 886 filas piloto y 414 fuentes. #439 acredita 285 recibos y 286 listas; esta I no agrega recibo ni lista (base de 303 I si se integra). [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275), prioridad 14. Sin binarios restringidos ni cierre de Fase 1.
