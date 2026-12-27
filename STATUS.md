@@ -890,3 +890,9 @@ La cohorte fija alcanza **796 decisiones de 2.346**. Permanecen abiertas 1.550 i
 Las auditorías de acceso describen el corte anterior de 1.552 pendientes. Las cuatro gestiones editoriales terminaron sin texto completo y sus cuatro P siguen abiertas. El piloto contiene 872 filas y 289 inclusiones globales. El catálogo mantiene 394 fuentes y la cobertura de citas de #413 sigue en 272 recibos entrantes terminales y 273 listas salientes. La fase 1 continúa abierta.
 
 [Rutas del saldo de 1.552](registro-investigacion/replicacion/fase-1-roles/e05-saldo1552-gestiones4-20261227/README.md) · [Auditorías de 544 identidades](registro-investigacion/replicacion/fase-1-roles/e05-auditorias-complementarias-544-20261227/README.md) · [E2 de SRC-S-0234](registro-investigacion/replicacion/fase-1-roles/e05-e2-src-s-0234-20261227/README.md) · [Duplicado de SRC-S-0910](registro-investigacion/replicacion/fase-1-roles/e05-alias-0910-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76).
+
+### 27-12-2026 UTC · E-05 · Reservas de citas y contraste de siete fuentes externas
+
+El censo de #413 documenta 17 inclusiones sin recibo entrante terminal. Entre ellas, 16 carecen también de lista saliente propia. Las 289 inclusiones de #414 son las mismas, de modo que siguen acreditados 272 recibos entrantes y 273 listas salientes. El censo conserva su corte histórico de 794 decisiones. Tras #414, la cohorte fija tiene 796 decisiones de 2.346 y 1.550 P/A.
+
+[Censo de reservas](registro-investigacion/replicacion/fase-1-roles/e05-censo-17-16-20261227/README.md) · [Contraste provisional de F-0001](08-vacios-investigacion/f0001-contraste-411-412-20261227.md) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
