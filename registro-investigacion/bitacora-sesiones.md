@@ -1662,3 +1662,7 @@ Responsable: César Benjamín. [#131](https://github.com/xiidigital/PartyRole-Sp
 ### 26-12-2026 · E-05 · Adenda de originales y resúmenes exactos
 
 Dos inclusiones parciales SRC-0389 y SRC-0390 y 14 exclusiones E1 por objeto inequívoco de resumen íntegro asignable (sin lectura de texto completo). Dieciséis claves históricas nuevas; originales privados con huellas, sin redistribución acreditada. Reservas P por posible pertinencia o evidencia insuficiente. Proyección al integrar: 775/2.346 (33,03%), 1.571 pendientes, 843 piloto, 373 catálogo, 273 I globales, 182/273 recibos terminales (91 sin); censo histórico 178/198 inalterado. Fase 1 y saturación abiertas.
+
+### 26-12-2026 · E-05 · Searle y cribado offline de 420 identidades
+
+Una I parcial de Searle SRC-0391 (original editorial privado con huella, sin licencia de redistribución) y seis exclusiones E1 por objeto inequívoco del resumen íntegro asignable. Nueve bloques offline con 420 claves distintas; de 27 propuestas iniciales E1, 14 ratificadas (8 en #391 y 6 en esta adenda) y 406 P preservadas. Dos discrepancias de huella de segunda lectura en P. Proyección al integrar 782/2.346 (33,33%), 1.564 pendientes, 850 piloto, 374 catálogo, 274 I globales, 182/274 terminales (92 sin); histórico 178/198 intacto. No equivale a cierre de fase; gestión, citas y saturación separadas.
