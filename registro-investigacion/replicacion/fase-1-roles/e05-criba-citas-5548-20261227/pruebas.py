@@ -1,0 +1,20 @@
+from verificar import D,rows,validate
+import json
+a=rows(D/'criba-consolidada.csv');m=json.loads((D/'resumen.json').read_text());codes=rows(D/'codigos-motivo.csv')
+assert validate(a,m,codes)
+def test(label,ordinal,change):
+ b=[dict(r) for r in a];b[ordinal-1].update(change)
+ try:validate(b,m,codes)
+ except (AssertionError,KeyError,ValueError):print('RECHAZO',label)
+ else:raise AssertionError(label)
+d=next(r for r in a if r['categoria_logistica']=='DIRECTA')
+res=next(r for r in a if r['alerta_corte']=='1' and r['categoria_logistica']=='RESERVA')
+q=next(r for r in a if r['cola_logistica']=='PREVIA_63')
+test('codigo inexistente',int(d['ordinal']),{'motivo_categoria':'FALSO'})
+test('razon categoria incompatible',int(d['ordinal']),{'motivo_categoria':'A_OBJETO_DISTINTO'})
+test('reserva temporal promovida',int(res['ordinal']),{'categoria_logistica':'DIRECTA','motivo_categoria':'D_DELEGACION'})
+test('razon corte descartada',int(res['ordinal']),{'motivo_categoria':'R_PREVENTIVA'})
+test('duplicidad W',int(d['ordinal']),{'W':a[0]['W']})
+test('hash razon invalido',int(d['ordinal']),{'sha_motivo_origen':'X'})
+test('cola indebidamente suprimida',int(q['ordinal']),{'cola_logistica':'NO'})
+test('senal directa suprimida',int(d['ordinal']),{'senal_directa_condicionada':'0'})

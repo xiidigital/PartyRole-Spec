@@ -896,3 +896,11 @@ Las auditorías de acceso describen el corte anterior de 1.552 pendientes. Las c
 El censo de #413 documenta 17 inclusiones sin recibo entrante terminal. Entre ellas, 16 carecen también de lista saliente propia. Las 289 inclusiones de #414 son las mismas, de modo que siguen acreditados 272 recibos entrantes y 273 listas salientes. El censo conserva su corte histórico de 794 decisiones. Tras #414, la cohorte fija tiene 796 decisiones de 2.346 y 1.550 P/A.
 
 [Censo de reservas](registro-investigacion/replicacion/fase-1-roles/e05-censo-17-16-20261227/README.md) · [Contraste provisional de F-0001](08-vacios-investigacion/f0001-contraste-411-412-20261227.md) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
+### 27-12-2026 UTC · E-05 · Cruce de citas y criba de contrapartes externas
+
+El cruce de SRC-0405 a SRC-0410 identifica 5.757 pares de citas y cinco vínculos directos con obras pendientes de la cohorte fija. La adenda de SRC-0411 añade un examen separado de 52 pares, sin coincidencias directas con P o A. Las cinco P siguen abiertas. La criba de 5.548 contrapartes externas distingue 98 prioridades directas condicionales. Una cita o una señal de título no basta para decidir la elegibilidad.
+
+El cruce reproduce los maestros de #412 y las capturas de #413 con 794 decisiones y 1.552 pendientes. Tras #414 y #415 siguen vigentes **796 decisiones de 2.346 y 1.550 pendientes**. El piloto conserva 872 filas, 289 inclusiones globales y el catálogo 394 registros.
+
+[Cruce de las seis inclusiones](registro-investigacion/replicacion/fase-1-roles/e05-cruce-5757-adenda52-20261227/README.md) · [Adenda de SRC-0411](registro-investigacion/replicacion/fase-1-roles/e05-cruce-5757-adenda52-20261227/adenda/README.md) · [Criba de 5.548 contrapartes](registro-investigacion/replicacion/fase-1-roles/e05-criba-citas-5548-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).

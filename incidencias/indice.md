@@ -740,3 +740,9 @@ César Benjamín · Fase 1 en curso. La E2 de SRC-S-0234 y la D de W2408441917 r
 César Benjamín · Fase 1 abierta. El contraste provisional de F-0001 distingue la adscripción de la actividad, la facultad de su ejercicio y la rendición de cuentas ante un tercero. Sigue pendiente determinar si una adscripción persiste tras una interrupción. Las reservas de citas permanecen abiertas, sin solicitudes habilitadas.
 
 [Censo de reservas](../registro-investigacion/replicacion/fase-1-roles/e05-censo-17-16-20261227/README.md) · [Contraste provisional de F-0001](../08-vacios-investigacion/f0001-contraste-411-412-20261227.md) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
+### 27-12-2026 UTC · E-05 · Cruce de citas y criba de contrapartes externas
+
+César Benjamín · Fase 1 abierta. Queda pendiente localizar evidencia sustantiva para las cinco P con citas adicionales. Se mantienen los cierres de acceso y las reservas de edición. Las 88 prioridades externas con DOI y sin alertas iniciales aún requieren cotejo de identidad, alcance y antecedentes. El indicio por título entre W4244203510 y W1966377320 requiere revisión separada antes de considerar una consulta. No se modifica el universo fijo.
+
+[Cruce de las seis inclusiones](../registro-investigacion/replicacion/fase-1-roles/e05-cruce-5757-adenda52-20261227/README.md) · [Adenda de SRC-0411](../registro-investigacion/replicacion/fase-1-roles/e05-cruce-5757-adenda52-20261227/adenda/README.md) · [Criba de 5.548 contrapartes](../registro-investigacion/replicacion/fase-1-roles/e05-criba-citas-5548-20261227/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · [#76](https://github.com/xiidigital/PartyRole-Spec/issues/76) · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3).
