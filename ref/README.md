@@ -51,3 +51,8 @@ La copia editorial exacta W4411095839, E1 de etapa 2 ya integrada en #288, queda
 - [SRC-0344 Albouys-Perrois et al. 2022](pub/pdf/SRC-0344_albouys-perrois-et-al-2022-roia.pdf) · [atribución y SHA-256](pub/pdf/SRC-0344_albouys-perrois-et-al-2022-roia.md).
 
 Ambos son originales editoriales íntegros sin cambios, licencia CC BY 4.0 impresa y cotejada. Otras siete copias de la misma adenda permanecen en custodia privada. [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-trece-dictamenes-20261226/README.md).
+
+
+## 26 diciembre 2026 · E-05 · Original arXiv CC BY-SA 4.0
+
+- [SRC-0360 Xian et al. arXiv v1](pub/pdf/SRC-0360_xian-et-al-2025-arxiv2512.07665v1.pdf) · [atribución y huella](pub/pdf/SRC-0360_xian-et-al-2025-arxiv2512.07665v1.md). Original sin modificación, licencia CC BY-SA 4.0 confirmada para la copia exacta; no presumir VOR.
