@@ -790,3 +790,9 @@ César Benjamín · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) 
 César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) sigue abierta. Se mantienen pendientes W7097959457 y W7124178606, sin retorno en el corpus consultado. Las 12 claves de la consulta detenida se conservan juntas y sin reintentos. El examen de pertinencia sigue pendiente y las categorías por título no constituyen dictámenes de elegibilidad.
 
 [Cotejo de 160 contrapartes](../registro-investigacion/replicacion/fase-1-roles/e05-citas3-novedad160-20261227/README.md) · [Metadatos de 105 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-metadatos105-20261227/README.md) · [Reserva del lote de 12](../registro-investigacion/replicacion/fase-1-roles/e05-reserva12-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Balance parcial de la ronda
+
+César Benjamín · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) sigue abierta. W1775967664 conserva indicios de identidad sin equivalencia acreditada. Para las 42 claves en reserva de licencia se requiere evidencia de una vía legítima distinta antes de considerar otra gestión. El lote de 12 de #424 permanece en reserva, sin división ni reintento.
+
+[Nota metodológica](../registro-investigacion/replicacion/fase-1-roles/ronda-cobertura-parcial-no-saturacion.md) · [Cotejo de 80 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-segundo-cotejo80-20261227/README.md) · [Reservas de licencia](../registro-investigacion/replicacion/fase-1-roles/e05-reservas-licencia43-20261227/README.md)

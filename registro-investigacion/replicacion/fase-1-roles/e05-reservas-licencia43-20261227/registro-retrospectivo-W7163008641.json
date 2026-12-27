@@ -1,0 +1,82 @@
+{
+  "tipo": "REGISTRO_RETROSPECTIVO",
+  "origen": "Transcripción de las trazas de cuatro llamadas originales recuperadas por el responsable del cotejo. No se repitieron.",
+  "W": "W7163008641",
+  "ordinal_OTRA126": 111,
+  "fecha_cdmx": "2026-12-26",
+  "fecha_utc": "2026-12-27",
+  "hora_consulta": null,
+  "recibo_http_conservado": false,
+  "cuerpo_conservado": false,
+  "limite_superior": {
+    "fuente": "mtime de ledger-43.csv en el entorno de origen, posterior a las llamadas. No es la hora de consulta ni una marca temporal de Git.",
+    "cdmx": "2026-12-26T22:28:35.475668840-06:00",
+    "utc": "2026-12-27T04:28:35.475668840Z"
+  },
+  "criterio": "Distinguir una ficha institucional individual o una condición específica de acceso del DOI ya registrado, de fragmentos de página y de información general sobre la revista.",
+  "llamadas": [
+    {
+      "orden": 1,
+      "tipo": "busqueda",
+      "cadena": "\"10.26297/2312-9409.2026.2.12\" КубГТУ универсальная мета-модель",
+      "resultados": [
+        {
+          "referencia": "turn585912199search1",
+          "url": "https://doi.org/10.26297/2312-9409.2026.2.12#page=1",
+          "estado": "SOLO_RESULTADO_NO_ABIERTO"
+        }
+      ],
+      "observacion": "Resultado indexado. Se descartó un tercero. No se abrió el PDF."
+    },
+    {
+      "orden": 2,
+      "tipo": "busqueda",
+      "cadena": "Научные труды КубГТУ 2026 № 2 Дубенко Дышкант 153 170 журнал открытый доступ политика публикации",
+      "resultados": [
+        {
+          "referencia": "turn214244004search0",
+          "url": "https://ntk.kubstu.ru/home",
+          "estado": "SOLO_RESULTADO_NO_ABIERTO"
+        },
+        {
+          "referencia": "turn214244004search1",
+          "url": "https://ntk.kubstu.ru/for-authors",
+          "estado": "SOLO_RESULTADO_NO_ABIERTO"
+        },
+        {
+          "referencia": "turn214244004search2",
+          "url": "https://ntk.kubstu.ru/tocs",
+          "estado": "INDEXADO_APERTURA_EN_LLAMADA_3"
+        },
+        {
+          "referencia": "turn214244004search25",
+          "url": "https://doi.org/10.26297/2312-9409.2026.2.12#page=12",
+          "estado": "SOLO_RESULTADO_NO_ABIERTO"
+        }
+      ],
+      "observacion": "Los resultados para la portada y la página de autores no acreditan lectura ni condiciones de licencia."
+    },
+    {
+      "orden": 3,
+      "tipo": "apertura_y_busqueda_combinadas",
+      "apertura": "https://ntk.kubstu.ru/tocs",
+      "cadena": "site:ntk.kubstu.ru \"открыт\" \"доступ\" Научные труды КубГТУ лицензия",
+      "resultados": [
+        {
+          "referencia": "turn303686408search0",
+          "url": "https://ntk.kubstu.ru/tocs/54",
+          "estado": "SOLO_RESULTADO_NO_ABIERTO"
+        }
+      ],
+      "observacion": "Retorno visible general sobre números anteriores. El resultado de búsqueda aludía al número 6 de 2018 y no se abrió. No se conserva el cuerpo ni el estado HTTP de la apertura combinada."
+    },
+    {
+      "orden": 4,
+      "tipo": "busqueda",
+      "cadena": "site:ntk.kubstu.ru/tocs \"Универсальная мета-модель организационно-центрированной\"",
+      "resultados": [],
+      "observacion": "Empty search results"
+    }
+  ],
+  "limite": "Sin ficha individual ni condición de acceso específica acreditada por estas trazas. No acreditan lectura íntegra del portal, de una política o del PDF. No prueban ausencia universal. Se mantiene P. Los identificadores son referencias históricas de sesión, no recibos ni enlaces persistentes."
+}
