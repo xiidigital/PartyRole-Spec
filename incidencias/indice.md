@@ -828,3 +828,7 @@ César Benjamín · Seguimiento abierto. El [índice por clave](../registro-inve
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Controles de RQ-04
 
 César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/fase-1-roles/rq04-contrastes-432-20261227.md). Las [13 claves históricas](../registro-investigacion/replicacion/fase-1-roles/rq04-peticiones-432-20261227/README.md) y los [seis contrastes recientes](../registro-investigacion/replicacion/fase-1-roles/rq04-controles74/README.md) conservan sus propias bases de comparación. Para resolver la continuidad aún haría falta una regla o un ejemplo localizado que identifique la adscripción antes y después de la corrección o del reingreso.
+
+### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · Vigencia y continuidad
+
+César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md). El [bloque A](../registro-investigacion/replicacion/fase-1-roles/rq04-salida-433-20261227/README.md) separa el ejercicio de la adscripción y el [bloque B](../registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-bloque-b-20261227/README.md) distingue el lapso de tenencia de los límites contractuales. Sigue pendiente identificar una regla localizada de continuidad bajo rectificación o reingreso.

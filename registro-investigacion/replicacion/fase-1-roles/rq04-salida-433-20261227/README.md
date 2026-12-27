@@ -1,0 +1,22 @@
+# RQ-04 · Qué termina cuando se registra una salida
+
+Contraste posterior al ensayo de #431 y #433, Fase 1. Únicamente registros públicos ya leídos, sobre el árbol de la cabeza de #433. La [matriz](comparables.csv) separa declaración documentada e interpretación T/O/V/D/R/G. Se mantienen S (soporte local), L (mecanismo próximo limitado), ND (sin decisión en el pasaje) y X (otra clase de objeto). No se recalifica E-05 ni F-0001.
+
+## Cambio de sensibilidad
+
+En W7138911676, Joris Hulstijn, *Roles and Relationships*, la constancia de §8.6 distingue tres cosas que una fecha de inicio aislada no separaría. Estar cualificado es una condición, entrar es un evento y ejercer el rol es una relación en el tiempo. El evento de salida delimita esa relación sin exigir que ya exista una salida registrada para todo caso. Véase el acta, líneas 14 y 24–29. La inclusión procede del registro 15 del piloto, separado de la P preliminar del acta.
+
+- **Lectura local de O y V.** Si la unidad que interesa es la relación temporal de ejercicio del capítulo, puede señalarse aparte del agente y del tipo y queda delimitada por entrada y eventual salida. O y V pasan de L a S solo para esa unidad. Para V esto añadiría una ficha a las tres de AHMC de #431, sin reclamar otra familia independiente. La matriz conserva L para una adscripción cuya vigencia pudiera continuar durante una pausa. Retirar el capítulo elimina el cambio condicional de V en este complemento.
+- **Prueba de sustitución.** Si una pausa deja intacta la ocupación, como permite SRC-0406 en #431, una frontera de actividad no identifica por sí sola el fin de la ocupación. No se traslada esa suspensión a Hulstijn ni se equipara su salida con una pausa. Haría falta justificar que los extremos de ambas relaciones coinciden. Al agrupar los modelos de agentes con Odell por cautela, el soporte condicional no añade una familia temporal a las de #431.
+- **Efecto de mantener fijo el nombre.** SRC-S-1037 muestra por qué una posición de igual denominación tras una reorganización puede haber cambiado de anclaje y expectativas. Antes de preguntar por el regreso del mismo titular se debe comprobar que el tipo y el contexto se mantuvieron. Suprimir este control deja sin ese ejemplo el riesgo de falsa igualdad nominal. No se interpreta la reintegración estructural como reingreso del titular.
+- **Controles relacionales.** SRC-0184 proporciona un vínculo por contrato y SRC-0188 distingue el grafo de asignación. Retirar cada uno elimina ese soporte local de O, sin afectar V. Si se exige una instancia explícitamente individualizada en vez de una relación señalable, se conservan ambos como L en O. La terminación de un contrato o la modificación de una relación de grafo no demuestran que la misma asignación reaparezca. Los ejemplos de los dos modelos se mantienen separados.
+
+Fijar titular, contexto, tipo e intervalo no revela un discriminante adicional ni obliga a unicidad en los pasajes seleccionados. Una fecha rectificada exigiría trazar la misma asignación a través de la corrección. Una nueva entrada tras una baja requeriría una regla de continuidad o de sustitución. D, R y G quedan sin resolver, incluso al aceptar el soporte temporal local. No se suman las fichas a otros complementos.
+
+## Alcance y reservas
+
+De las 66 claves asignadas en [ids.txt](ids.txt), W4381888725 comparte SRC-0293 con la adenda de 60 y queda apartada por cautela. Las otras 65 se filtraron por sus motivos de etapa 2. Solo se conservan los cuatro comparables elegidos para probar límites de salida, cambio de estado y continuidad nominal. Las 61 restantes no reciben códigos. No se presume lectura de originales ni ausencia de evidencia. La tesis SRC-0301 tampoco se usa para duplicar el linaje de Harkes de SRC-0262.
+
+Para W7138911676 usar DOI 10.1007/978-981-96-5290-7_8 y matriz de vínculos de 69, filas[4]. El SRC-0182 histórico del acta no identifica el capítulo en el catálogo vigente. Corresponde a Grossi. SRC-0191 fue una propuesta histórica, sin alta. La lectura se conserva por W, versión y pasaje. En SRC-0188 se conserva la edición cotejada pese a la divergencia entre DOI impreso y archivado, sin transferir el resultado a otro DOI. En SRC-S-1037 se usa la versión de depósito y se mantiene el carácter de preprint.
+
+Ejecutar desde la raíz del repositorio con Python 3, pasando la ruta al script verificar.py. Se verifican huellas, separación y consistencia de las anclas. La evaluación de los mecanismos es documental, no automática.

@@ -994,3 +994,7 @@ La [adenda documental](registro-investigacion/replicacion/fase-1-roles/e05-rq218
 ### 27-12-2026 · RQ-04 · Contexto y objeto de la adscripción
 
 Los [dos contrastes posteriores a #431](registro-investigacion/replicacion/fase-1-roles/rq04-contrastes-432-20261227.md) precisan qué se mantiene fijo. En SRC-0198 la función depende de la petición incluso dentro de una misma comunidad. En SRC-0371 distinguir asignaciones por meta no basta para individualizar dos ocurrencias iguales en todo lo demás. Siguen indeterminados el intervalo idéntico, la rectificación y el reingreso. Continúan abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) en Fase 1, sin cambios de selección.
+
+### 27-12-2026 · RQ-04 · Duración de la tenencia y del ejercicio
+
+El [contraste temporal](registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md) conserva un ejemplo de tenencia durante un lapso en Beretta al retirar PRO. En Hulstijn los extremos delimitan el ejercicio. Las dos pruebas mantienen indeterminadas la unicidad a igualdad de intervalo, la rectificación y la continuidad tras una baja. Siguen abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) en Fase 1, sin cambios en la selección.
