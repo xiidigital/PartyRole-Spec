@@ -65,11 +65,24 @@ La espera y la investigación pendiente describen el expediente. Las otras dos c
 | Afirmar saturación por 22/22, una cola vacía o el lote de doce detenido en #424 | Ninguno demuestra una ronda completa sin nuevas obras elegibles. El lote se conserva sin reintentos ni particiones. |
 | Usar PRISMA para reclasificar reservas o ratificar enmiendas | Una guía de comunicación no decide la elegibilidad del proyecto. |
 
-## Fundamento y decisión pendiente
+## Referencias de contraste pendientes de formalización
+
+El fundamento operativo de cualquier entrega seguiría siendo el protocolo de PartyRole. Las referencias siguientes sirven únicamente para discutir la forma del reporte. Sus identificadores son locales a esta propuesta. Antes de invocarlas como fuentes incorporadas al proyecto quedaría pendiente verificar los permisos de cada edición, conservar los originales que corresponda y vincularlos a identificadores del catálogo. Esta propuesta no acredita ese archivo.
+
+| Referencia local | Pasaje consultado el 27 de diciembre de 2026 UTC | Límite de la referencia |
+|---|---|---|
+| PRISMA-16a | PRISMA 2020, lista ampliada, apartado de resultados de selección, ítem 16a, p. 7 | Se usó la lista oficial. El artículo BMJ n160 queda como referencia bibliográfica sin lectura directa. |
+| PRISMA-flujo | PRISMA 2020, página del diagrama, explicación inicial y distinción de plantillas por origen de los registros | No se reprodujo una plantilla ni se validó el flujo del proyecto contra ella. |
+| MECIR-R59 | Edición de febrero de 2022, R59, *Studies awaiting classification*, recomendación y justificación | Consulta dirigida de la entrada R59. El criterio se refiere a revisiones de intervenciones. |
+| Handbook-4 | Lefebvre et al., *Searching for and selecting studies*, actualización de marzo de 2025, versión 6.5.1, §4.4.10 y pasos de §4.6.3 sobre vinculación de informes | El enlace a la edición corriente puede cambiar. No atribuir a una versión posterior los pasajes de este corte. |
 
 Como analogía de reporte, [PRISMA 2020, Page et al., BMJ 372:n160](https://www.bmj.com/content/372/bmj.n160), [lista ampliada, ítem 16a, p. 7](https://www.prisma-statement.org/prisma-2020-checklist) y [diagrama oficial](https://www.prisma-statement.org/prisma-2020-flow-diagram) orientan a distinguir registros, informes buscados y no recuperados, informes evaluados, motivos de exclusión y estudios incluidos. Se consultaron la lista ampliada y la página del diagrama el 27-12-2026 UTC. El acceso directo al artículo de BMJ no estuvo disponible. El diagrama de esta propuesta es propio y parcial.
 
 [MECIR, edición de febrero de 2022, R59](https://www.cochrane.org/sites/default/files/uploads/PDFs/MECIR/MECIR%20Version%20February%202022.pdf#page=93) recomienda describir los estudios terminados potencialmente elegibles aún sin incorporar y considerar cómo afectan a la estabilidad de los resultados. El [Handbook de Cochrane, capítulo 4, versión 6.5.1, §§4.4.10 y 4.6.2–4.6.3](https://www.cochrane.org/authors/handbooks-and-manuals/handbook/current/chapter-04) distingue la espera de clasificación y la vinculación de varios informes de un estudio. Estas referencias metodológicas, consultadas el 27-12-2026 UTC, inspiran la separación de unidades y el examen de sensibilidad. No se equiparan las P/A con estudios terminados potencialmente elegibles ni se declara conformidad con esas guías.
+
+## Seguimiento propuesto para [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131)
+
+César Benjamín sería el responsable de decidir. La revisión quedaría pendiente hasta la siguiente evaluación del calendario. Su único registro aquí es este borrador vinculado a #131. Para incorporarlo al seguimiento ordinario faltaría enlazar la decisión desde el estado, el índice y la bitácora, con su fecha y alcance efectivos. La mera publicación del borrador no ejecuta ese registro.
 
 **Paso mínimo propuesto.** En la próxima revisión, el investigador podría registrar en #131 si admite o difiere una entrega parcial para una sola comparación, con alcance, responsable y fecha de revisión. Hasta esa decisión no se produciría el inventario propuesto ni se iniciaría el ensayo. Seguirían vigentes [E-05 y las reglas de cierre](../01-protocolo-investigacion/protocolo-investigacion.md#L67-L108). [E-06 y E-08](../01-protocolo-investigacion/enmiendas.md#L38-L65) conservarían su condición de propuestas. Cualquier cambio de estrategia, criterio o extracción requeriría documentar previamente su motivo e impacto conforme al [protocolo](../01-protocolo-investigacion/protocolo-investigacion.md#L51-L53).
 
