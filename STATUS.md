@@ -956,3 +956,9 @@ De las 160 contrapartes de las tres inclusiones SRC-0413 a SRC-0415, 54 ya tení
 La consulta posterior de resúmenes se detuvo por precaución de alcance. Las 12 prioridades directas quedan en reserva como lote. El resultado no cambia las 797 decisiones de la cohorte fija de 2.346 obras ni las 1.549 P/A pendientes.
 
 [Cotejo de 160 contrapartes](registro-investigacion/replicacion/fase-1-roles/e05-citas3-novedad160-20261227/README.md) · [Metadatos de 105 referencias](registro-investigacion/replicacion/fase-1-roles/e05-metadatos105-20261227/README.md) · [Reserva del lote de 12](registro-investigacion/replicacion/fase-1-roles/e05-reserva12-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Balance parcial de la ronda
+
+El segundo cotejo de 80 referencias de #424 mantuvo las categorías iniciales. Se identificaron 14 comparadores sin promoverlos a prioridad directa. Las 43 ubicaciones revisadas por licencia corresponden a 42 claves pendientes. La fase 1 sigue abierta. El saldo se mantiene en 797 decisiones sobre 2.346 obras y 1.549 P/A, sin evidencia suficiente para afirmar saturación.
+
+[Nota metodológica](registro-investigacion/replicacion/fase-1-roles/ronda-cobertura-parcial-no-saturacion.md) · [Cotejo de 80 referencias](registro-investigacion/replicacion/fase-1-roles/e05-segundo-cotejo80-20261227/README.md) · [Reservas de licencia](registro-investigacion/replicacion/fase-1-roles/e05-reservas-licencia43-20261227/README.md)

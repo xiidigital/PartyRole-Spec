@@ -1834,3 +1834,9 @@ Las 163 relaciones de #421 corresponden a 160 contrapartes distintas. El cotejo 
 La petición única de resúmenes de las 12 prioridades recibió HTTP 200 y se detuvo por un control de alcance del lote. No se conservó el cuerpo. Se desconoce qué activó el control, cuántas fichas se devolvieron y si contenían resúmenes. No se atribuye la alerta a ninguna obra ni se infiere saturación.
 
 [Cotejo de 160 contrapartes](../registro-investigacion/replicacion/fase-1-roles/e05-citas3-novedad160-20261227/README.md) · [Metadatos de 105 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-metadatos105-20261227/README.md) · [Reserva del lote de 12](../registro-investigacion/replicacion/fase-1-roles/e05-reserva12-20261227/README.md)
+
+### 27-12-2026 UTC · E-05 · Balance parcial de la ronda
+
+El cotejo sobre #424 mantuvo las 36 referencias posibles y las 44 aparentemente ajenas. Entre ellas hay 14 comparadores sin promoción. Las otras 66 se distribuyen en 22 posibles, 43 aparentemente ajenas y una posible con indicios de identidad pendientes. La revisión separada de 43 ubicaciones de OTRA126 conservó las 42 claves en P. No se incorporaron originales ni se emitieron dictámenes.
+
+[Nota metodológica](../registro-investigacion/replicacion/fase-1-roles/ronda-cobertura-parcial-no-saturacion.md) · [Cotejo de 80 referencias](../registro-investigacion/replicacion/fase-1-roles/e05-segundo-cotejo80-20261227/README.md) · [Reservas de licencia](../registro-investigacion/replicacion/fase-1-roles/e05-reservas-licencia43-20261227/README.md)
