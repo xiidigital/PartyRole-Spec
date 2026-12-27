@@ -1804,3 +1804,11 @@ Sobre #418 se añadió una sola fila al piloto y otra al catálogo. W3006834538 
 El control de OREA reproduce la nota definitiva de SRC-0412 en el catálogo de #417 y coteja las filas externas de #418. Los once insumos de la adenda de F-0001 se verificaron con el catálogo congelado de #415 y los registros de SRC-0413 a SRC-0415 en el candidato. El hallazgo maestro permanece intacto. Las nueve prioridades B conservan P, incluidas las dos con original recuperado.
 
 [Tesis OREA](../registro-investigacion/replicacion/fase-1-roles/e05-orea-20261227/README.md) · [Auditoría de 126 rutas](../registro-investigacion/replicacion/fase-1-roles/e05-otra126-20261227/README.md) · [Nueve comparadores](../registro-investigacion/replicacion/fase-1-roles/e05-criba-b9-b2-20261227/README.md) · [Contraste provisional de F-0001](../08-vacios-investigacion/f0001-contraste-3-propuestas-20261227.md)
+
+### 27-12-2026 UTC · E-05 · Citas propias de SRC-0413, SRC-0414 y SRC-0415
+
+El control sobre #418 distinguió las dos menciones previas como citantes de SRC-0406 de las consultas propias de ambas obras. Ward y Henderson-Sellers aportan 33 referencias y ocho citantes. Zhang aporta 27 referencias y 17 citantes. Sobre #419, la tesis OREA se identificó por W, título, autor, año y versión institucional sin DOI. Su lista contiene 78 referencias, entre ellas W2039048406, que ya la registraba como citante. La consulta entrante de OREA devolvió cero resultados en OpenAlex hasta el 12 de diciembre de 2026. El capítulo relacionado W1666452064 permanece separado.
+
+Las seis consultas bibliográficas devolvieron HTTP 200 al primer intento. Cada página entrante agotó el total declarado con cursor final nulo. El cotejo de las dos capturas evita sumar dos veces las 289 inclusiones de partida. Las proyecciones públicas y las respuestas saneadas en custodia separada reprodujeron los mismos pares. El piloto mantiene 875 filas, el catálogo 398 fuentes y el saldo fijo 1.538 P y 11 A.
+
+[Ward y Henderson-Sellers y Zhang](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-413-414-20261227/README.md) · [Tesis OREA](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/README.md) · [Conciliación de ambos cortes](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-415-20261227/conciliar.py)
