@@ -2,7 +2,7 @@
 
 ## 2026-12-27 · E-05 · OBAA++ W7124211771
 
-Sobre los datos de #438 preservados en #439, recuperé la copia autoral pública de Case y DeLoach mediante ruta KSU distinta de las actas fallidas; doble lectura concordante. El [expediente](replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md) delimita la participación simultánea en grupos y la persona de software por contexto, sin inferencia jurídica, identidad persistente ni equivalencia editorial. Propone una I parcial de etapa 2, P etapa 1 y SRC-0431; prueba exacta de adiciones y cuatro negativos, sin incorporar el original restringido. Si se integra, 809 definitivas de 2.346, 1.537 P/A; citas de #439 siguen 285 y 286. [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275). Fase 1 abierta.
+Sobre los datos de #438 preservados en #439, recuperé la copia autoral pública de Case y DeLoach mediante ruta KSU distinta de las actas fallidas; doble lectura concordante. El [expediente](replicacion/fase-1-roles/e05-obaapp-w7124211771-20261227/README.md) delimita la participación simultánea en grupos y la persona de software por contexto, sin inferencia jurídica, identidad persistente ni equivalencia editorial. Propone una I parcial de etapa 2, P etapa 1 y SRC-0431; prueba exacta de adiciones y cinco negativos, incluidos cambios de ambas tablas históricas del candidato, sin incorporar el original restringido. Si se integra, 809 definitivas de 2.346, 1.537 P/A; citas de #439 siguen 285 y 286. [#275](https://github.com/xiidigital/PartyRole-Spec/issues/275). Fase 1 abierta.
 
 ## 2026-12-27 · E-05 · Citas propias de diez I
 
