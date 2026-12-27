@@ -43,3 +43,13 @@ La cohorte no amplía su denominador. La actualización no agrega aristas de cit
 El PR actualiza únicamente la fila de W2268617385 en `piloto.csv`, agrega SRC-0420 a `fuentes.csv`, y registra este expediente en `STATUS.md` y la bitácora. No incluye PDF, abstract reconstruido ni original de custodia.
 
 [Manifiesto y huellas](manifest.json) · [Controles negativos](controles.csv) · [Verificador offline](verificar.py).
+
+## Reproducción local
+
+Ejecuta el verificador desde un checkout Git que contenga el commit congelado #434 y el commit candidato:
+
+```sh
+python3 registro-investigacion/replicacion/fase-1-roles/e05-jacamo-plus-texto-20261227/verificar.py --repo . --tree .
+```
+
+La comparación usa `git ls-tree` para obtener rutas versionadas y `git cat-file blob` para leer su contenido. `.git/`, archivos ignorados y archivos sin seguimiento quedan fuera porque no pertenecen a esos árboles. El verificador no usa `git archive`, no aplica el filtro smudge de Git LFS y no necesita descargar objetos LFS ni acceder a la red.
