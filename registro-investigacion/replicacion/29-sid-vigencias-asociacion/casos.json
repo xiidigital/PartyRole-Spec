@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "naturaleza": "fixture sintética de contraste, no instancia válida TMForum/Oracle/OFBiz",
+  "convencion": "intervalos [inicio, fin); sin registro equivale a no observado, no inexistencia",
+  "fecha": "2026-02-15",
+  "roles": [
+    {"alias": "R-A", "parte": "P-A", "tipo": "T-A", "inicio": "2026-01-01", "fin": "2026-04-01", "estado_local": "activo"},
+    {"alias": "R-B", "parte": "P-B", "tipo": "T-B", "inicio": "2026-01-01", "fin": "2026-04-01", "estado_local": "activo"}
+  ],
+  "casos": [
+    {"id":"A_CONTINUA","asociaciones":[{"alias":"L-1","extremos":["R-A","R-B"],"tipo":"T-L","inicio":"2026-01-01","fin":"2026-04-01","estado_local":"activo"}],"esperado":{"roles_cubren":2,"asociaciones_cubren":1,"estados_asociaciones_cubren":["activo"]}},
+    {"id":"B_SEPARADA","asociaciones":[{"alias":"L-1","extremos":["R-A","R-B"],"tipo":"T-L","inicio":"2026-01-01","fin":"2026-02-01","estado_local":"activo"},{"alias":"L-2","extremos":["R-A","R-B"],"tipo":"T-L","inicio":"2026-03-01","fin":"2026-04-01","estado_local":"activo"}],"esperado":{"roles_cubren":2,"asociaciones_cubren":0,"estados_asociaciones_cubren":[]}},
+    {"id":"C_ESTADO_DIFERENTE","asociaciones":[{"alias":"L-1","extremos":["R-A","R-B"],"tipo":"T-L","inicio":"2026-01-01","fin":"2026-04-01","estado_local":"inactivo"}],"esperado":{"roles_cubren":2,"asociaciones_cubren":1,"estados_asociaciones_cubren":["inactivo"]}},
+    {"id":"D_SIN_CONSTANCIA","asociaciones":null,"esperado":{"roles_cubren":2,"asociaciones_cubren":null,"estados_asociaciones_cubren":null}}
+  ]
+}
