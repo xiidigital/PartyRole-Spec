@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Citas propias de #445
+
+[Expediente](replicacion/fase-1-roles/e05-citas-propias-tres-445-20261228/README.md): 201 referencias, 56 citantes, 257 pares distintos y cinco coincidencias exactas en 23.896 pares históricos cotejados. Tres W nuevas, seis capturas documentales completas, cuota gratuita verificada; captura privada y proyección mínima sin credencial. Cobertura propuesta 291/308 y 292/308. 812 decisiones fijas; no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## 2026-12-27 (CDMX) · Tres inclusiones parciales y una reserva E-05
 
 [Expediente](replicacion/fase-1-roles/e05-compromisos-dos-fijos-20261228/README.md): W2908020756 (tesis, entidades y roles explícitos) y W3013986085 (agrupación y asignación contextual, no aporte independiente de W3138187926), ambas fijas; W2139056146 externa (compromiso, asignación/delegación), W2795096336 P externa. Cuatro originales cotejados, custodia con derechos delimitados. De integrarse: 812 definitivas, 1.534 pendientes; 308 I globales; no se alteran recibos, maestro de aristas ni protocolo. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
