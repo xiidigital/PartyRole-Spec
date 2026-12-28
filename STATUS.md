@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Citas propias de las dos I de #448
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-448-20261228/README.md): 59 salientes, 16 citantes, 75 pares distintos, cuatro coincidencias exactas en subconjunto de 24.148. Dos listas y dos recibos terminales; 293/310 y 294/310 condicionados a integración. Permanecen las reservas históricas 17/16; 814/2.346, 1.532 P/A, maestros intactos, Fase 1 abierta.
+
 ### E-05 · Resultados de 17 gestiones: dos I fijas y 15 P
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-resultados-17-dos-fijas-20261228/README.md): cuatro originales resguardados, dos I parciales (W4389000967 y W2282664606) y 15 P con reservas/rutas documentadas. W438 fue custodia histórica relocalizada y leída, no ruta nueva; W214 no reintentar, antecedente reconocido. Si se integra: 814/2.346 (34,70 %), 1.532 P/A, 310 I globales, citas 291/310 y 292/310. Fase 1 abierta.
