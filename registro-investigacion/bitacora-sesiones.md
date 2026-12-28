@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Tres inclusiones parciales y una reserva E-05
+
+[Expediente](replicacion/fase-1-roles/e05-compromisos-dos-fijos-20261228/README.md): W2908020756 (tesis, entidades y roles explícitos) y W3013986085 (agrupación y asignación contextual, no aporte independiente de W3138187926), ambas fijas; W2139056146 externa (compromiso, asignación/delegación), W2795096336 P externa. Cuatro originales cotejados, custodia con derechos delimitados. De integrarse: 812 definitivas, 1.534 pendientes; 308 I globales; no se alteran recibos, maestro de aristas ni protocolo. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## 2026-12-27 (CDMX) · E-05 · Citas propias de #443
 
 Consulta dirigida de dos W nuevas I externas con cuota gratuita, ambas listas y recibos terminales completos. [Expediente](replicacion/fase-1-roles/e05-citas-propias-dos-443-20261228/README.md) verifica 44 referencias, 78 citantes, 122 pares distintos y dos coincidencias históricas exactas; no sumar éstas de nuevo ni afirmar novedad global de las restantes. Cobertura propuesta 288/305 entradas, 289/305 listas; selección fija 810/2.346 y 1.536 P/A, 305 I globales. Sin maestro de aristas ni cierre de Fase 1. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
