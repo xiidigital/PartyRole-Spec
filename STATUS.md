@@ -4,9 +4,9 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
-### E-05 · Saldo de 1.534 por identidad y 17 prioridades
+### E-05 · Saldo de 1.534 y gestiones versionadas conciliadas
 
-[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md): 1.549 claves menos 15 dictámenes comprobados individualmente en piloto de #445; 1.523 P + 11 A, 360 cierres de ruta específicos, 25 otros cierres, 1.138 sin cierre acreditado. 17 prioridades con metadato exacto preexistente; no nuevo acceso ni dictamen. 812/2.346 definitivas y citas de #446 intactas. Fase 1 abierta.
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md): 1.549 claves menos 15 dictámenes comprobados en piloto de #445; 1.523 P + 11 A. Las etiquetas administrativas de #419 son heredadas, no vigentes por sí solas: cotejo de 22 insumos, 940 registros para 785 claves; 14 de las 17 prioridades iniciales tenían antecedentes y ninguna es cola operativa. No se autoriza reconsulta ni se adjudica por este cruce. 812/2.346 y citas de #446 intactas. Fase 1 abierta.
 
 ### E-05 · Citas propias de las tres I de #445
 
