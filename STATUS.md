@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Citas propias de las dos I externas de #443
+
+[Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-443-20261228/README.md): W4360617840 y W1991237325, dos listas propias (44 referencias), dos recibos entrantes HTTP200 terminales (78 citantes), 122 pares distintos. Dos coincidencias exactas en #439, no recuento; 120 no localizados en la unión histórica cotejada, no novedad global. Si se integra, 288/305 entradas y 289/305 listas. #443 conserva 810/2.346 definitivas fijas, 1.536 P/A y 305 I globales. No cambia selección, catálogo ni maestro de aristas, Fase 1 abierta. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ### E-05 · Dos contrapartes externas de #442 · propuesta
 
 Dos originales autorales completos de W4360617840 (Collins, teoría normativa de ocupante/rol y obligaciones situadas) y W1991237325 (Ye/Zhang/Sutanto, coalición y pertenencia contextual) sustentan dos I parciales externas; mantienen P en etapa 1. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-dos-contrapartes-externas-20261228/README.md), sin atribuir identidad persistente, mandato jurídico, ejercicio real, VOR ni permiso de redistribución. Si se integra: 889 filas del piloto, 305 I globales (27 externas y 278 fijas), 417 fuentes. Cohorte fija intacta **810/2.346 y 1.536 P/A**; citas acreditadas de #441 siguen 286 entradas y 287 listas, denominador global 305 condicionado. No se agregan citas ni aristas todavía. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Sin saturación, Fase 1 abierta.
