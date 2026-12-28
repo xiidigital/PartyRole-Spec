@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · W2799899844, I parcial secundaria de cohorte fija
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2799899844-20261228/README.md): nueva ruta de coautor y doble lectura de estructura organizacional §V-F, comparador atribuido, no teoría independiente. Dos contrapartes P conservadas por identidad/ruta. De integrarse: 815/2.346 (34,74 %), 1.531 P/A y 311 I globales, 293/311 recibos y 294/311 listas. Fase 1 abierta.
+
 ### E-05 · Citas propias de las dos I de #448
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-448-20261228/README.md): 59 salientes, 16 citantes, 75 pares distintos, cuatro coincidencias exactas en subconjunto de 24.148. Dos listas y dos recibos terminales; 293/310 y 294/310 condicionados a integración. Permanecen las reservas históricas 17/16; 814/2.346, 1.532 P/A, maestros intactos, Fase 1 abierta.
