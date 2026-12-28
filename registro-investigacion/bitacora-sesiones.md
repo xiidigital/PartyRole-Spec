@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · E-05 · Dos contrapartes externas de #442
+
+A partir de las 28 directas, recuperé copias completas autorales de Collins y Ye/Zhang/Sutanto por vías primarias, con doble lectura acotada. [Expediente](replicacion/fase-1-roles/e05-dos-contrapartes-externas-20261228/README.md): dos I parciales externas propuestas, dos fichas SRC-0433/0434, cinco negativos y manifiesto exacto. Preservo versiones, límites conceptuales y originales restringidos fuera de Git. No se añaden identidades al universo fijo; 810/2.346, 1.536 P/A. Si se integra, 305 I globales y citas aún 286/287. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Sin saturación ni cierre de fase.
+
 ## 2026-12-27 · E-05 · 1.190 contrapartes #439 y 28 prioridades
 
 Del lote de citas propio de #439, 1.190 W no localizadas en el alcance histórico cotejado. Consulté 12 lotes exactos de metadatos: 1.176 devueltas, 14 ausentes del corpus core; cuatro bloques de 294 asignaron provisionalmente 28 directas, 645 posibles, 119 reservas y 384 ajenas (no E1). De las 28 directas, 16 resúmenes indexados y 12 nulos; cuatro cotejos acotados y huellas verificadas en [expediente](replicacion/fase-1-roles/e05-criba-contrapartes-439-1190-20261227/README.md). Sin resúmenes protegidos en Git, sin consulta temática o reintentos, sin crear nuevas decisiones en piloto. #441 conserva 810/2.346 y 1.536 P/A, 303 I. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). No saturación, Fase 1 abierta.

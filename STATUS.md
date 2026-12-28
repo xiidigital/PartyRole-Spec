@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Dos contrapartes externas de #442 · propuesta
+
+Dos originales autorales completos de W4360617840 (Collins, teoría normativa de ocupante/rol y obligaciones situadas) y W1991237325 (Ye/Zhang/Sutanto, coalición y pertenencia contextual) sustentan dos I parciales externas; mantienen P en etapa 1. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-dos-contrapartes-externas-20261228/README.md), sin atribuir identidad persistente, mandato jurídico, ejercicio real, VOR ni permiso de redistribución. Si se integra: 889 filas del piloto, 305 I globales (27 externas y 278 fijas), 417 fuentes. Cohorte fija intacta **810/2.346 y 1.536 P/A**; citas acreditadas de #441 siguen 286 entradas y 287 listas, denominador global 305 condicionado. No se agregan citas ni aristas todavía. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Sin saturación, Fase 1 abierta.
+
 ### E-05 · Criba provisional de 1.176 contrapartes y 28 resúmenes
 
 A partir de #439, 1.190 W no localizadas en los insumos históricos cotejados ni en la cohorte fija; 1.176 fichas exactas y 14 no devueltas core. [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-criba-contrapartes-439-1190-20261227/README.md): cuatro bloques de 294, 28 directas, 645 posibles, 119 reservas, 384 ajenas provisionales (no E1). Consulta dirigida de las 28 directas: 16 abstractos indexados disponibles y 12 nulos, seis prioridades altas de texto, reserva de identidad para un par con título/abstract coincidentes sin equivalencia. No reproducir resúmenes protegidos ni adjudicar por título; ningún aumento del universo. #441 permanece 810/2.346, 1.536 P/A, 303 I, 286/303 entradas y 287/303 listas. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Siguiente: lectura exacta de candidatas priorizadas, Fase 1 abierta; no saturación.
