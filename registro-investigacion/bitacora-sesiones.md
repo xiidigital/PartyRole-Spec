@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · E-05 · Citas propias de #443
+
+Consulta dirigida de dos W nuevas I externas con cuota gratuita, ambas listas y recibos terminales completos. [Expediente](replicacion/fase-1-roles/e05-citas-propias-dos-443-20261228/README.md) verifica 44 referencias, 78 citantes, 122 pares distintos y dos coincidencias históricas exactas; no sumar éstas de nuevo ni afirmar novedad global de las restantes. Cobertura propuesta 288/305 entradas, 289/305 listas; selección fija 810/2.346 y 1.536 P/A, 305 I globales. Sin maestro de aristas ni cierre de Fase 1. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## 2026-12-27 (CDMX) · E-05 · Dos contrapartes externas de #442
 
 A partir de las 28 directas, recuperé copias completas autorales de Collins y Ye/Zhang/Sutanto por vías primarias, con doble lectura acotada. [Expediente](replicacion/fase-1-roles/e05-dos-contrapartes-externas-20261228/README.md): dos I parciales externas propuestas, dos fichas SRC-0433/0434, cinco negativos y manifiesto exacto. Preservo versiones, límites conceptuales y originales restringidos fuera de Git. No se añaden identidades al universo fijo; 810/2.346, 1.536 P/A. Si se integra, 305 I globales y citas aún 286/287. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Sin saturación ni cierre de fase.
