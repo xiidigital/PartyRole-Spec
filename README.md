@@ -6,6 +6,11 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
+### Corte de selección y citas · 27-12-2026 CDMX
+
+La Fase 1 sigue abierta. Corte confirmado de [#453](https://github.com/xiidigital/PartyRole-Spec/pull/453): **815/2.346 decisiones definitivas de cohorte fija (34,74 %); 1.531 P/A**. Esto no es un porcentaje global de Fase 1. 22/22 combinaciones operativas; no se acredita una ronda completa sin nuevas elegibles. 313 inclusiones globales y 296/313 recibos entrantes, 297/313 listas salientes. El [expediente posterior #454](registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-frontera-452-20261228/README.md) propone una I externa más; no cuenta como decisión fija. Véase [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [STATUS](STATUS.md) para el estado confirmado y los siguientes cortes. Los estados y cifras fechados que aparecen a continuación son históricos, no el estado vigente.
+
+
 ### Estado integrado E-05 · #351 y #352 · 26-12-2026
 
 Main 26ddc1c0994ca30b9bcaedaebbaf01202df45b04 conserva 727 filas del piloto, 676/2.346 decisiones definitivas, 1.670 pendientes, 198 I y 11 A; el catálogo tiene 296 fuentes y el conteo administrativo integrado es 385. Los recibos propios terminales están en 178/198: 20 sin recibo terminal registrado, sin inferir ceros. #351 incorporó siete gestiones de ruta exacta sin dictámenes científicos nuevos; #352 cambió W4405285128 de A a I parcial en etapa 2 y conservó su P de etapa 1. La captura terminal completa de W2514588022 ya estaba contada. E-05 admite P residual documentado; 22 paradas locales no prueban saturación global ni una ronda completa. [Estado, límites y trazabilidad](registro-investigacion/replicacion/fase-1-roles/estado-integrado-main-352-20261226.md) · [#275, prioridades y faltantes](https://github.com/xiidigital/PartyRole-Spec/issues/275#issuecomment-8093100206). Las secciones siguientes conservan cortes anteriores y no sustituyen este estado vigente.

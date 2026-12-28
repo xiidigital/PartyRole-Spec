@@ -1,5 +1,10 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Segunda lectura titular de frontera #452
+
+[Expediente](replicacion/fase-1-roles/e05-segunda-lectura-frontera-452-20261228/README.md): Segunda criba de 979 posibles; unión de 27 prioridades, 11 gestiones, una I parcial externa W4407248674 en manifestación de conferencia delimitada y diez P. Dos originales en privado, sin extrapolar VOR, ODP-EL atribuido al estándar. Si se integra: 314 I globales, 898 filas piloto, 426 fuentes, 815/2.346 definitivas fijas (34,74 %), 1.531 P/A, 296/314 recibos y 297/314 listas; fase abierta. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
+
 ## 2026-12-27 (CDMX) · Citas propias de #452
 
 [Expediente](replicacion/fase-1-roles/e05-citas-propias-dos-452-20261228/README.md): Dos listas, dos recibos entrantes terminales, 42 salientes, un citante, 43 pares; dos coincidencias exactas en subconjunto de 25.846 y un P fijo W2071644147 con cierre histórico, no reabrir. Si se integra: 296/313 recibos y 297/313 listas; sin cambio de 815/2.346 ni 1.531 P/A, Fase 1 abierta. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
