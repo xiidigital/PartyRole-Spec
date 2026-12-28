@@ -38,6 +38,6 @@ python3 verify_evidence.py
 
 ## Límites y siguiente paso
 
-Los grupos, relaciones, IDs y roles son sintéticos. El ensayo no observó una asignación a un actor real, facultad, mandato ni acto. No acredita cobertura global ni cambia el estado integrado de #29; el issue permanece abierto y no se actualizaron `STATUS.md`, índice, bibliografía ni otros maestros.
+Los grupos, relaciones, IDs y roles son sintéticos. El ensayo no observó una asignación a un actor real, facultad, mandato ni acto. Las adendas de seguimiento en `STATUS.md`, el índice y la bitácora registran el resultado como expediente pendiente de revisión; no cambian la cobertura global ni el estado integrado de #29, que permanece abierto.
 
-El siguiente paso es una revisión independiente del expediente y de su head exacto. Solo si esa revisión acepta la traza y aún hace falta distinguir el comportamiento de la rectificación sobre una relación vigente, proponer otro ensayo con una copia aislada disponible y fechas efectivas en el intervalo del runtime. Las tres copias de este ensayo ya contienen sus datos sintéticos y no se reutilizan como si fueran limpias.
+El siguiente paso es la revisión exacta independiente de la cabeza corregida de [PR #462](https://github.com/xiidigital/PartyRole-Spec/pull/462). Solo si esa revisión acepta la traza y aún hace falta distinguir el comportamiento de la rectificación sobre una relación vigente, proponer otro ensayo con una copia aislada disponible y fechas efectivas en el intervalo del runtime. Las tres copias de este ensayo ya contienen sus datos sintéticos y no se reutilizan como si fueran limpias.

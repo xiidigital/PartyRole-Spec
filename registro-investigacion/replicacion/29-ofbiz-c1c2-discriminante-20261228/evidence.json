@@ -1,7 +1,7 @@
 {
-  "audit_observations": "EntityAuditLog reads returned no rows in the recorded pre/post checks. This records only the output of that entity query; it does not assert that auditing is enabled or that no audit event exists elsewhere.",
+  "audit_observations": "Las lecturas registradas de EntityAuditLog no devolvieron filas en las comprobaciones previas y posteriores. Esto registra solo el resultado de esa consulta de entidad; no afirma que la auditoría esté activada ni que no exista otro evento de auditoría en otro lugar.",
   "c1": {
-    "finding": "The ordinary update preserved the original fromDate key while changing thruDate. The subsequent service-specific call with fromDate=2025-01-05 returned success and left two rows (starts 2025-01-05 and 2025-01-10), both ending 2025-02-15. The all-row read after restart matched the post-service read. Dates were historical relative to the runtime clock. This is an observation for this fixture and call sequence, not a general rule about primary-key updates.",
+    "finding": "La actualización ordinaria conservó la clave fromDate original al cambiar thruDate. La llamada posterior al servicio específico con fromDate=2025-01-05 devolvió success y dejó dos filas (inicios 2025-01-05 y 2025-01-10), ambas con fin 2025-02-15. La lectura de todas las filas tras el reinicio coincidió con la lectura posterior al servicio. Las fechas eran históricas respecto del reloj del runtime. Esta observación corresponde a esta fixture y secuencia de llamadas; no constituye una regla general sobre actualizaciones de claves primarias.",
     "preflight": [
       {
         "entity": "Party",
@@ -585,7 +585,7 @@
         "c2-cont-after-restart-audit-reauthed"
       ]
     },
-    "finding": "One row Jan 1-Apr 1 returned 1/1/1 at the same three points. The row read before restart and the authenticated all-row read after restart match exactly.",
+    "finding": "Una fila del 1 de enero al 1 de abril dio 1/1/1 en los mismos tres puntos. La lectura de la fila antes del reinicio y la lectura autenticada de todas las filas después del reinicio coinciden exactamente.",
     "preflight": [
       {
         "entity": "Party",
@@ -1290,7 +1290,7 @@
     ]
   },
   "c2_gap": {
-    "finding": "With the same synthetic party IDs, role types, and relationship type, the two rows Jan 1-Feb 1 and Mar 1-Apr 1 returned 1/0/1 at the three points. All rows and the point counts persisted after restarting the same test container.",
+    "finding": "Con los mismos ID sintéticos de partes, tipos de rol y tipo de relación, las dos filas del 1 de enero al 1 de febrero y del 1 de marzo al 1 de abril dieron 1/0/1 en los tres puntos. Todas las filas y los conteos de los puntos persistieron tras reiniciar el mismo contenedor de prueba.",
     "preflight": [
       {
         "entity": "Party",
@@ -2049,15 +2049,15 @@
         "rows": []
       }
     ],
-    "reason": "Those HTTP 200/zero-row requests supplied only *_fld0_value and inherited the rendered form default comparator greaterThan. They therefore did not ask whether an interval covered the point. After inspecting the form, the valid point probes used fromDate_fld1_op=opLessThan and thruDate_fld0_op=greaterThan, with both values set to the same point; the selected points are strictly inside or outside the tested intervals, not on boundaries."
+    "reason": "Esas solicitudes HTTP 200/sin filas solo proporcionaron *_fld0_value y heredaron el comparador predeterminado greaterThan del formulario renderizado. Por ello, no preguntaban si un intervalo cubría el punto. Tras inspeccionar el formulario, las consultas puntuales válidas usaron fromDate_fld1_op=opLessThan y thruDate_fld0_op=greaterThan, con ambos valores iguales al mismo punto; los puntos elegidos quedan estrictamente dentro o fuera de los intervalos probados, no en sus límites."
   },
   "schema_version": 1,
   "scope_limits": [
-    "All party and relationship data are synthetic and local to disposable volume copies.",
-    "No real identity, legal authority, mandate, or act was present or inferred.",
-    "The fixture uses dates in 2025 and the runtime clock is 2026-12-28; no conclusion about current active assignments follows.",
-    "The test establishes behavior only for these calls and this seeded fixture. It is not a general rule about OFBiz primary keys, service semantics, nor integrated C1/C2 coverage.",
-    "No STATUS, index, citation, source, or global-coverage master was modified. The issue remains open."
+    "Todos los datos de partes y relaciones son sintéticos y locales a copias desechables de volúmenes.",
+    "No hubo ni se infirió identidad real, autoridad jurídica, mandato ni acto.",
+    "La fixture usa fechas de 2025 y el reloj del runtime marca 2026-12-28; no se deriva ninguna conclusión sobre asignaciones actualmente vigentes.",
+    "El ensayo establece comportamiento solo para estas llamadas y esta fixture sembrada. No constituye una regla general sobre claves primarias de OFBiz ni sobre la semántica de sus servicios, y tampoco representa cobertura C1/C2 integrada.",
+    "Las adendas en STATUS.md, el índice y la bitácora registran este ensayo pendiente de revisión; no cambian citas, fuentes ni cobertura global. #29 permanece abierto."
   ],
   "space": {
     "all_recorded_gates_above_10GiB": true,
