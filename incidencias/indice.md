@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · Citas propias de tres inclusiones de #445 · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-tres-445-20261228/README.md) y [#446](https://github.com/xiidigital/PartyRole-Spec/pull/446): tres listas, tres recibos terminales (uno vacío), 257 pares y cinco coincidencias históricas. No se modifica piloto, fuentes, cohorte ni maestro de aristas; revisión exacta previa a integración.
+
 ## E-05 · Tres cotejos positivos y una reserva · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-compromisos-dos-fijos-20261228/README.md) y [#445](https://github.com/xiidigital/PartyRole-Spec/pull/445): dos I fijas y una externa; reserva P para accountability sin modelado autónomo. Dos fuentes fijas con texto completo y doble lectura; el comparador Capezzuto 2020 no cuenta como teoría independiente. Propuesta de saldo 1.534, sin cierre de fase; revisión exacta previa a integración.
