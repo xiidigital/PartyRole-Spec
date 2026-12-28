@@ -1,5 +1,10 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Actualización del corte parcial
+
+[Expediente](corte-parcial-v2/README.md): Actualización aditiva #430→#456: 24 dictámenes posteriores, 18 fijos (16 I y 2 E1), 6 I externas. 815/2.346 definitivas fijas (34,74 %), 1.531 P/A, 314 I globales, 428 fuentes, 898 filas piloto, 297/314 recibos y 298/314 listas. Matriz de 22 mecanismos, cuatro negativos y 2 normas complementarias separadas. Fase abierta; no saturación ni revisión exhaustiva. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
+
 ## 2026-12-27 (CDMX) · Contraste UML y frontera de #455
 
 [Norma](replicacion/fase-1-roles/contraste-normativo-itu-x906-20261228/README.md) · [Frontera](replicacion/fase-1-roles/e05-frontera-455-13-20261228/README.md): X.906 (10/2014) idéntica ISO/IEC 19793:2015, representación UML de X.911, referencia 5 SRC-0217, ejemplo informativo distingue pedido, delegación, entrega y confirmación; no H-11 ni identidad de episodio. Frontera #455: 21 contrapartes, 8 históricos, 13 títulos exactos, tres reservas, dos RFC, dos prioridades, seis otras; cuatro gestiones P, una copia autoral privada. Si se integra: catálogo 428, piloto898, 314 I globales, 297/314 recibos y 298/314 listas, 815/2.346 fijas y 1.531 P/A intactas, fase abierta. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
