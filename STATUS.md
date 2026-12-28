@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Citas propias de las tres I de #445
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-tres-445-20261228/README.md): 201 referencias, 56 citantes, 257 pares distintos, cinco coincidencias en unión histórica exacta de 23.896 pares (252 no localizados allí). Tres listas y tres recibos terminales; de integrarse, 291/308 recibos y 292/308 listas. 812/2.346 definitivas, 1.534 P/A, sin cambio de maestros o saturación. Fase 1 abierta.
+
 ### E-05 · Dos inclusiones fijas, una externa y una reserva textual
 
 [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-compromisos-dos-fijos-20261228/README.md): dos W fijas (De Sanctis y Capezzuto 2020) y una I externa (El-Menshawy); W2795096336 P externo. El comparador 2020 se adjudica con el mismo criterio de #436 para 2021, sin afirmar otro mecanismo autónomo ni equivalencia de versión. Resultado condicionado a revisión exacta: 812/2.346 (34,61 %), 1.534 P/A; 308 I globales; 288/308 recibos, 289/308 listas. Fase 1 abierta.
