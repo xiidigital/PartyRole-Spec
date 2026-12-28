@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## RM-ODP · Fundamentos y arquitectura · 27-12-2026 CDMX
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/contraste-normativo-rm-odp-x902-x903-20261228/README.md): X.902 (10/2009, ISO/IEC 10746-2:2010) y X.903 (10/2009; fichas ISO :2009, encabezado PDF :2010) son antecedentes normativos de X.911/X.906: separan objeto persistente, rol, relación contextual, establecimiento/terminación y correspondencias de vistas. No resuelven por sí solos identidad de adscripción ni acreditan mandato, ejercicio o H-11. Catálogo +2 complementarias (430); 815/2.346 decisiones fijas, 1.531 P/A, 314 I globales, 898 piloto, 297/314 recibos y 298/314 listas, sin cambios de selección. Fase abierta.
+
 ## E-05 · Corte parcial v2 · #131
 
 [Expediente](../registro-investigacion/corte-parcial-v2/README.md) y [#457](https://github.com/xiidigital/PartyRole-Spec/pull/457): Actualización aditiva #430→#456: 24 dictámenes posteriores, 18 fijos (16 I y 2 E1), 6 I externas. 815/2.346 definitivas fijas (34,74 %), 1.531 P/A, 314 I globales, 428 fuentes, 898 filas piloto, 297/314 recibos y 298/314 listas. Matriz de 22 mecanismos, cuatro negativos y 2 normas complementarias separadas. Fase abierta; no saturación ni revisión exhaustiva. Revisión exacta antes de integrar.
