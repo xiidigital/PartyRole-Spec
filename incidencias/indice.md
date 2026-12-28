@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · Censo del saldo y conciliación documental · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md) y [#447](https://github.com/xiidigital/PartyRole-Spec/pull/447): 1.534 claves, 940 referencias a 22 insumos versionados, 785 claves con antecedentes. Se conserva la priorización titular inicial como retrospectiva, no operativa (14 antecedentes de 17). No se reabren rutas ni se crean dictámenes; revisión exacta.
+
 ## E-05 · Citas propias de tres inclusiones de #445 · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-tres-445-20261228/README.md) y [#446](https://github.com/xiidigital/PartyRole-Spec/pull/446): tres listas, tres recibos terminales (uno vacío), 257 pares y cinco coincidencias históricas. No se modifica piloto, fuentes, cohorte ni maestro de aristas; revisión exacta previa a integración.

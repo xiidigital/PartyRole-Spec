@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Conciliación de 1.534 pendientes y antecedentes
+
+[Expediente](replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md): 1.549 menos 15 dictámenes integrados (13 I, 2 E1) verificados en piloto #445. Cruce de 22 registros: 940 referencias, 785 claves; W2145548735 HTTP403/no reintento y W1512603003/W4389000967 custodia previa, entre otros. 17 claves iniciales no operativas; 1.523 P, 11 A. No nuevas consultas en este cruce ni cambio de decisiones. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## 2026-12-27 (CDMX) · Citas propias de #445
 
 [Expediente](replicacion/fase-1-roles/e05-citas-propias-tres-445-20261228/README.md): 201 referencias, 56 citantes, 257 pares distintos y cinco coincidencias exactas en 23.896 pares históricos cotejados. Tres W nuevas, seis capturas documentales completas, cuota gratuita verificada; captura privada y proyección mínima sin credencial. Cobertura propuesta 291/308 y 292/308. 812 decisiones fijas; no saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
