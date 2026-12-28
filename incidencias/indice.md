@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · W2799899844 · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w2799899844-20261228/README.md) y [#450](https://github.com/xiidigital/PartyRole-Spec/pull/450): comparador secundario de organizaciones y pertenencia contextual, nueva copia de coautor cotejada y conservada en privado. Una I fija propuesta; dos P del cruce permanecen. No se repiten rutas; revisión exacta.
+
 ## E-05 · Citas de dos I fijas · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-448-20261228/README.md) y [#449](https://github.com/xiidigital/PartyRole-Spec/pull/449): 75 pares, cuatro coincidencias históricas; dos entradas terminales y dos listas. Las 17/16 reservas existentes se conservan, sin repetir rutas ni ampliar selección. Revisión exacta previa a integración.
