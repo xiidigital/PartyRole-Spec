@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Resultados de 17 gestiones: dos I fijas y 15 P
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-resultados-17-dos-fijas-20261228/README.md): cuatro originales resguardados, dos I parciales (W4389000967 y W2282664606) y 15 P con reservas/rutas documentadas. W438 fue custodia histórica relocalizada y leída, no ruta nueva; W214 no reintentar, antecedente reconocido. Si se integra: 814/2.346 (34,70 %), 1.532 P/A, 310 I globales, citas 291/310 y 292/310. Fase 1 abierta.
+
 ### E-05 · Saldo de 1.534 y gestiones versionadas conciliadas
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md): 1.549 claves menos 15 dictámenes comprobados en piloto de #445; 1.523 P + 11 A. Las etiquetas administrativas de #419 son heredadas, no vigentes por sí solas: cotejo de 22 insumos, 940 registros para 785 claves; 14 de las 17 prioridades iniciales tenían antecedentes y ninguna es cola operativa. No se autoriza reconsulta ni se adjudica por este cruce. 812/2.346 y citas de #446 intactas. Fase 1 abierta.
