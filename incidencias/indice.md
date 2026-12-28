@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · Dos comparadores externos de #442 · 27-12-2026, CDMX
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-dos-contrapartes-externas-20261228/README.md): W4360617840 y W1991237325, dos lecturas concordantes de originales autorales completos; I parciales externas propuestas, P de etapa 1. No modifica la cohorte de 2.346. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Responsable: César Benjamín. Validación y revisión exacta antes de integrar; citas propias aparte.
+
 ### PR-12 · Criba de contrapartes #439 · 27-12-2026
 
 [Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-criba-contrapartes-439-1190-20261227/README.md) de 1.190 W derivadas, 1.176 metadatos exactos y 14 no devueltas; cuatro bloques de criba titular provisional y verificación de 28 referencias directas (16 resúmenes disponibles). [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Responsable: César Benjamín. Priorización, no nuevos dictámenes, ampliación de cohorte ni cierre.
