@@ -6,6 +6,11 @@ La investigación es independiente de dominio y tecnología. La librería Django
 
 ## Estado
 
+### Corte parcial actualizado v2 · 27-12-2026 CDMX
+
+[Entrega de cobertura parcial v2](registro-investigacion/corte-parcial-v2/README.md): Actualización aditiva #430→#456: 24 dictámenes posteriores, 18 fijos (16 I y 2 E1), 6 I externas. 815/2.346 definitivas fijas (34,74 %), 1.531 P/A, 314 I globales, 428 fuentes, 898 filas piloto, 297/314 recibos y 298/314 listas. Matriz de 22 mecanismos, cuatro negativos y 2 normas complementarias separadas. Fase abierta; no saturación ni revisión exhaustiva. El 34,74 % no es el porcentaje global de Fase 1. Los cortes anteriores conservan su alcance histórico.
+
+
 ### Corte de selección y citas · 27-12-2026 CDMX
 
 La Fase 1 sigue abierta. Corte confirmado de [#453](https://github.com/xiidigital/PartyRole-Spec/pull/453): **815/2.346 decisiones definitivas de cohorte fija (34,74 %); 1.531 P/A**. Esto no es un porcentaje global de Fase 1. 22/22 combinaciones operativas; no se acredita una ronda completa sin nuevas elegibles. 313 inclusiones globales y 296/313 recibos entrantes, 297/313 listas salientes. El [expediente posterior #454](registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-frontera-452-20261228/README.md) propone una I externa más; no cuenta como decisión fija. Véase [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [STATUS](STATUS.md) para el estado confirmado y los siguientes cortes. Los estados y cifras fechados que aparecen a continuación son históricos, no el estado vigente.
