@@ -18,6 +18,10 @@ Este índice conecta el trabajo documental con las discusiones particulares en G
 
 ## Registro maestro
 
+### PR-12 · Citas propias de dos I externas · 27-12-2026, CDMX
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-443-20261228/README.md): 44 referencias, 78 citantes terminales, dos coincidencias históricas entre 122 pares. Responsable: César Benjamín. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Cotejo documental, sin selección o ampliación de cohorte. Revisión exacta antes de integrar.
+
 ### PR-12 · Dos comparadores externos de #442 · 27-12-2026, CDMX
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-dos-contrapartes-externas-20261228/README.md): W4360617840 y W1991237325, dos lecturas concordantes de originales autorales completos; I parciales externas propuestas, P de etapa 1. No modifica la cohorte de 2.346. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Responsable: César Benjamín. Validación y revisión exacta antes de integrar; citas propias aparte.
