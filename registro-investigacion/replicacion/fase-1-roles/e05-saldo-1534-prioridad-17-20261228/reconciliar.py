@@ -3,7 +3,7 @@
 No consulta red ni decide elegibilidad; usa exclusivamente dos CSV públicos versionados.
 """
 from __future__ import annotations
-import argparse, collections, csv, hashlib, io, subprocess
+import argparse, collections, csv, hashlib, io, json, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -11,6 +11,7 @@ PROJ = Path("registro-investigacion/replicacion/fase-1-roles/e05-saldo419-posibl
 A4 = Path("registro-investigacion/replicacion/fase-1-roles/cribado-r6-local-20261222/fuente-cruce-a4.csv")
 PILOTO=Path("registro-investigacion/piloto.csv")
 COMMIT = "b72763b859732bf101dd08814ceac7f7ab4ad418"
+GEST_COMMIT = "dd201f0471e2e9e425e53577ef01d9c7d16b4c2b"
 EXPECTED = {
     PROJ.name: "4ee753396fff994c519b41a9954cbbe5cc910116",
     A4.name: "a4b0540ba5631a3a21deda0f43f6cf9bf94a01fc",
@@ -113,8 +114,45 @@ def main():
         "CIERRE_DOCUMENTAL_HISTORICO_OTRO_LIMITE":25,
         "NO_NUEVO_CIERRE_A":11,
         "CERRADA_RUTA_LITERAL_HTTP_TERMINAL_NUEVA":6}
-    # Keep only scientific/admin disposition and identity; no bulk title duplication.
-    fields=["clave","estado_414","motivo_cientifico_actual","manejo_admin_actual","cierre_acceso_actual","estado_auditoria_base"]
+    # Overlay the already integrated documentary/administrative ledgers. These are
+    # references to exact records, not a claim of current availability or eligibility.
+    ledgers=json.loads((ROOT/"insumos-gestiones.json").read_text())
+    assert len(ledgers)==22 and len({x["ruta"] for x in ledgers})==22
+    keys={r["clave"] for r in current}; matches=collections.defaultdict(list); antecedentes=[]
+    for index,doc in enumerate(ledgers):
+        path=doc["ruta"]
+        raw=(a.inputs/"gestiones"/f"{index}.csv").read_bytes() if a.inputs else subprocess.check_output(["git","-C",str(a.repo),"show",GEST_COMMIT+":"+path])
+        assert git_blob_sha(raw)==doc["blob"],path
+        reader=csv.DictReader(io.StringIO(raw.decode("utf-8"),newline=""))
+        identity_fields=[k for k in ("identidad","identidad_openalex","clave","W","w","w_objetivo","identidad_piloto","identidad_historica") if k in (reader.fieldnames or [])]
+        assert identity_fields,path
+        for record_no,row in enumerate(reader,1):
+            keys_here={row.get(k,"") for k in identity_fields}&keys
+            for k in sorted(keys_here):
+                estado="ANTECEDENTE_VERSIONADO"
+                if path.endswith("e05-dock-i-20261226/gestiones-cinco.csv") and "no reintento" in row.get("disposicion_gestion","").casefold():
+                    estado="CIERRE_RUTA_ESPECIFICA_HTTP_"+row.get("http","ND")+"_NO_REINTENTO"
+                if path.endswith("e05-dieciseis-gestiones97-20261226/gestiones-97.csv") and any(v in row.get("motivo_observado","").casefold() for v in ("copia privada","privado.")):
+                    estado="CUSTODIA_PRIVADA_HISTORICA_REGISTRADA"
+                if path.endswith("consolidado-100-rutas-77-admin385-20261226/recibos-ruta-77.csv"):
+                    estado="RECIBO_RUTA_HTTP_"+row.get("estado_http","ND")+"_HISTORICO"
+                rec={"clave":k,"ruta":path,"blob":doc["blob"],"registro_csv":record_no,"campos_identidad":";".join(f for f in identity_fields if row.get(f)==k),"disposicion_cotejo":estado}
+                antecedentes.append(rec);matches[k].append(rec)
+    antecedentes.sort(key=lambda r:(r["clave"],r["ruta"],r["registro_csv"]))
+    assert any(x["ruta"].endswith("e05-dock-i-20261226/gestiones-cinco.csv") for x in matches["W2145548735"])
+    assert all(any(x["ruta"].endswith("e05-dieciseis-gestiones97-20261226/gestiones-97.csv") for x in matches[k]) for k in ("W1512603003","W4389000967"))
+    afields=["clave","ruta","blob","registro_csv","campos_identidad","disposicion_cotejo"]
+    antecedente_bytes=csv_bytes(antecedentes,afields)
+    assert any(x["disposicion_cotejo"]=="CIERRE_RUTA_ESPECIFICA_HTTP_403_NO_REINTENTO" for x in matches["W2145548735"])
+    assert all(any(x["disposicion_cotejo"]=="CUSTODIA_PRIVADA_HISTORICA_REGISTRADA" for x in matches[k]) for k in ("W1512603003","W4389000967"))
+    # Historical labels are explicitly historical; any matched ledger requires
+    # documentary reconciliation, not automatic reopening. No unmatched row
+    # is interpreted as evidence that no administrative treatment exists.
+    for r in current:
+        k=r["clave"];r["manejo_admin_heredado_419"]=r["manejo_admin_actual"];r["cierre_acceso_heredado_419"]=r["cierre_acceso_actual"]
+        r["registros_gestion_cotejados"]=len(matches[k]);r["disposiciones_gestion_cotejadas"]=";".join(sorted({x["disposicion_cotejo"] for x in matches[k]}))
+        r["restriccion_operativa"]="NO_REABRIR_O_CONSULTAR_SIN_CONCILIAR_ANTECEDENTES" if matches[k] else "SIN_COINCIDENCIA_EN_SUBCONJUNTO_NO_AUTORIZA_CONSULTA"
+    fields=["clave","estado_414","motivo_cientifico_actual","manejo_admin_heredado_419","cierre_acceso_heredado_419","estado_auditoria_base","registros_gestion_cotejados","disposiciones_gestion_cotejadas","restriccion_operativa"]
     saldo=csv_bytes(current,fields)
     by_key = {r["clave"]: r for r in current}
     qrows = []
@@ -145,24 +183,28 @@ def main():
             "titulo": m["citing_title"], "anio": m["citing_publication_year"],
             "estado_cientifico": r["estado_414"],
             "motivo_p": r["motivo_cientifico_actual"],
-            "cierre_acceso": r["cierre_acceso_actual"],
+            "cierre_acceso_heredado_419": r["cierre_acceso_actual"],
             "estado_auditoria": r["estado_auditoria_base"],
-            "manejo_admin": r["manejo_admin_actual"],
+            "manejo_admin_heredado_419": r["manejo_admin_actual"],
+            "registros_gestion_cotejados":len(matches[key]),
+            "disposiciones_gestion_cotejadas":r["disposiciones_gestion_cotejadas"],
+            "restriccion_operativa":r["restriccion_operativa"],
             "motivo_prioridad": rationale,
-            "limite": "Cola de lectura/ruta, no dictamen. A4 conserva título/DOI/año; no contiene tipo de fuente. No se consultó proveedor.",
+            "limite": "Priorización inicial retrospectiva, no cola operativa. Revisar antecedentes y acreditar ruta nueva; no autoriza consulta ni dictamen.",
             "fuente_metadata": "cribado-r6-local-20261222/fuente-cruce-a4.csv",
             "fuente_saldo": "e05-saldo419-posibles-20261227/saldo/proyeccion-1549-SOLO-SI-419.csv",
         })
     queue=csv_bytes(qrows,list(qrows[0]))
     if a.generar:
         target=a.generar.resolve();target.mkdir(mode=0o700,parents=False,exist_ok=False)
-        (target/"saldo-1534.csv").write_bytes(saldo);(target/"prioridad-17.csv").write_bytes(queue)
+        (target/"saldo-1534.csv").write_bytes(saldo);(target/"prioridad-17.csv").write_bytes(queue);(target/"antecedentes-gestiones.csv").write_bytes(antecedente_bytes)
     else:
         assert (ROOT/"saldo-1534.csv").read_bytes()==saldo
         assert (ROOT/"prioridad-17.csv").read_bytes()==queue
+        assert (ROOT/"antecedentes-gestiones.csv").read_bytes()==antecedente_bytes
     print(f"OK corte #445 main {COMMIT}; 1549 - 15 = {len(current)} únicas; "
           f"{states}; cola {len(qrows)}; no provider calls.")
-    print("CSV: saldo-1534.csv; cola: prioridad-17.csv")
+    print(f"Gestiones: {len(antecedentes)} referencias, {sum(bool(v) for v in matches.values())} claves; 17 iniciales con antecedentes: {sum(bool(matches[k]) for k,_ in PRIORITY)}")
 
 if __name__ == "__main__":
     main()
