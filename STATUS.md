@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Saldo de 1.534 por identidad y 17 prioridades
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md): 1.549 claves menos 15 dictámenes comprobados individualmente en piloto de #445; 1.523 P + 11 A, 360 cierres de ruta específicos, 25 otros cierres, 1.138 sin cierre acreditado. 17 prioridades con metadato exacto preexistente; no nuevo acceso ni dictamen. 812/2.346 definitivas y citas de #446 intactas. Fase 1 abierta.
+
 ### E-05 · Citas propias de las tres I de #445
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-tres-445-20261228/README.md): 201 referencias, 56 citantes, 257 pares distintos, cinco coincidencias en unión histórica exacta de 23.896 pares (252 no localizados allí). Tres listas y tres recibos terminales; de integrarse, 291/308 recibos y 292/308 listas. 812/2.346 definitivas, 1.534 P/A, sin cambio de maestros o saturación. Fase 1 abierta.
