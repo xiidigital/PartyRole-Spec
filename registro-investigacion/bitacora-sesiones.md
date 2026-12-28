@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 · E-05 · 1.190 contrapartes #439 y 28 prioridades
+
+Del lote de citas propio de #439, 1.190 W no localizadas en el alcance histórico cotejado. Consulté 12 lotes exactos de metadatos: 1.176 devueltas, 14 ausentes del corpus core; cuatro bloques de 294 asignaron provisionalmente 28 directas, 645 posibles, 119 reservas y 384 ajenas (no E1). De las 28 directas, 16 resúmenes indexados y 12 nulos; cuatro cotejos acotados y huellas verificadas en [expediente](replicacion/fase-1-roles/e05-criba-contrapartes-439-1190-20261227/README.md). Sin resúmenes protegidos en Git, sin consulta temática o reintentos, sin crear nuevas decisiones en piloto. #441 conserva 810/2.346 y 1.536 P/A, 303 I. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). No saturación, Fase 1 abierta.
+
 ## 2026-12-27 · E-05 · W83426704 y citas propias OBAA++
 
 Dos frentes independientes sobre #440: [copia autoral W83426704](replicacion/fase-1-roles/e05-w83426704-20261227/README.md) íntegra, doble lectura concordante y propuesta E1 por objeto temático (no falta de acceso); [citas propias W7124211771](replicacion/fase-1-roles/e05-citas-propias-obaapp-20261227/README.md) autenticadas dentro de cuota gratuita, 8 salientes y cero citantes terminales a fecha de corte, un par histórico exacto. Verificadores y siete controles negativos entre ambos expedientes. Proyección condicionada a revisión: 810/2.346 definitivas, 1.536 P/A, 303 I, 286 recibos y 287 listas; no maestro de aristas, sin PDF restringido ni ampliación de cohorte fija. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Fase 1 abierta.
