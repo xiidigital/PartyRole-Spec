@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · Resultados de 17 gestiones · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-resultados-17-dos-fijas-20261228/README.md) y [#448](https://github.com/xiidigital/PartyRole-Spec/pull/448): cuatro originales, dos I fijas, 15 P; custodia anterior y reiteración reconocidas, no reconsulta de rutas. Dos reservas E2 condicionales por versión, sin traslado de DOI. Revisión exacta antes de integrar.
+
 ## E-05 · Censo del saldo y conciliación documental · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md) y [#447](https://github.com/xiidigital/PartyRole-Spec/pull/447): 1.534 claves, 940 referencias a 22 insumos versionados, 785 claves con antecedentes. Se conserva la priorización titular inicial como retrospectiva, no operativa (14 antecedentes de 17). No se reabren rutas ni se crean dictámenes; revisión exacta.

@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Resultados textuales y administrativos de 17 gestiones
+
+[Expediente](replicacion/fase-1-roles/e05-resultados-17-dos-fijas-20261228/README.md): dos I fijas por doble lectura, W4389000967 (custodia histórica, copia de taller) y W2282664606 (coautor, DOI impreso). 15 P, incluidas dos reservas de manifestación y vías terminales; no repetir. Se registra el antecedente omitido corregido en #447. Si se integra: 814 definitivas/1.532 pendientes, 310 I globales. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## 2026-12-27 (CDMX) · Conciliación de 1.534 pendientes y antecedentes
 
 [Expediente](replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/README.md): 1.549 menos 15 dictámenes integrados (13 I, 2 E1) verificados en piloto #445. Cruce de 22 registros: 940 referencias, 785 claves; W2145548735 HTTP403/no reintento y W1512603003/W4389000967 custodia previa, entre otros. 17 claves iniciales no operativas; 1.523 P, 11 A. No nuevas consultas en este cruce ni cambio de decisiones. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
