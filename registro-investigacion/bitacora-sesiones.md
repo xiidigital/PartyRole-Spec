@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Citas propias de #448
+
+[Expediente](replicacion/fase-1-roles/e05-citas-propias-dos-448-20261228/README.md): cinco solicitudes cuota gratuita para dos IDs exactos, 59 salientes y 16 entrantes, 75 pares distintos y cuatro coincidencias. Cobertura propuesta 293/310 recibos y 294/310 listas; 17/16 reservas históricas sin reintento. 814 decisiones fijas, sin cambios de maestros. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## 2026-12-27 (CDMX) · Resultados textuales y administrativos de 17 gestiones
 
 [Expediente](replicacion/fase-1-roles/e05-resultados-17-dos-fijas-20261228/README.md): dos I fijas por doble lectura, W4389000967 (custodia histórica, copia de taller) y W2282664606 (coautor, DOI impreso). 15 P, incluidas dos reservas de manifestación y vías terminales; no repetir. Se registra el antecedente omitido corregido en #447. Si se integra: 814 definitivas/1.532 pendientes, 310 I globales. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
