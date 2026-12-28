@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · Citas de dos I fijas · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-448-20261228/README.md) y [#449](https://github.com/xiidigital/PartyRole-Spec/pull/449): 75 pares, cuatro coincidencias históricas; dos entradas terminales y dos listas. Las 17/16 reservas existentes se conservan, sin repetir rutas ni ampliar selección. Revisión exacta previa a integración.
+
 ## E-05 · Resultados de 17 gestiones · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-resultados-17-dos-fijas-20261228/README.md) y [#448](https://github.com/xiidigital/PartyRole-Spec/pull/448): cuatro originales, dos I fijas, 15 P; custodia anterior y reiteración reconocidas, no reconsulta de rutas. Dos reservas E2 condicionales por versión, sin traslado de DOI. Revisión exacta antes de integrar.
