@@ -1,12 +1,27 @@
-import datetime as dt,getpass,hashlib,json,pathlib,time,urllib.error,urllib.parse,urllib.request,re
+import argparse,datetime as dt,getpass,hashlib,json,pathlib,time,urllib.error,urllib.parse,urllib.request,re
 from decimal import Decimal
-P=pathlib.Path(__file__).resolve().parent; key=getpass.getpass('OpenAlex API key (no echo): '); assert key
-ids=(P/'semillas.txt').read_text().splitlines();assert len(ids)==len(set(ids))==1190 and all(re.fullmatch(r'W\d+',w) for w in ids)
+SRC=pathlib.Path(__file__).resolve().parent
+parser=argparse.ArgumentParser(description='Procedimiento histórico, no repetir sin nueva autorización.')
+parser.add_argument('--verificar-plan',action='store_true',help='Valida la lista sin red, clave ni escritura.')
+parser.add_argument('--salida-privada',type=pathlib.Path,help='Directorio nuevo, fuera del expediente y de cualquier checkout del repositorio.')
+args=parser.parse_args()
+seed=(SRC/'semillas.txt').read_bytes(); assert hashlib.sha256(seed).hexdigest()=='0bf7001c59d7512f2c7d71583b0eadb4641309304c6f1434faae5267061fa1fa'
+ids=seed.decode().splitlines();assert len(ids)==len(set(ids))==1190 and all(re.fullmatch(r'W\d+',w) for w in ids)
+if args.verificar_plan:
+ print('PLAN SIN RED: metadatos, 1190 W, fuente semillas.txt; salida recibos-metadatos.jsonl y proyecciones-metadatos.jsonl')
+ raise SystemExit(0)
+if args.salida_privada is None:parser.error('se requiere --salida-privada en un directorio nuevo')
+P=args.salida_privada.resolve()
+checkout=next((p for p in (SRC,*SRC.parents) if (p/'.git').exists()),None)
+if P.exists() or P.is_relative_to(SRC) or (checkout is not None and P.is_relative_to(checkout)):
+ parser.error('la salida debe ser nueva y quedar fuera del expediente y checkout; no se sobrescribe nada')
+P.mkdir(mode=0o700,parents=False,exist_ok=False)
+key=getpass.getpass('OpenAlex API key (no echo): '); assert key
 class NC(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args,**kwargs):return None
 op=urllib.request.build_opener(NC());sha=lambda b:hashlib.sha256(b).hexdigest();now=lambda:dt.datetime.now(dt.timezone.utc).isoformat();spent=Decimal(0);receipts=[];projections=[]
 def checkpoint():
- for f,rows in [('recibos.jsonl',receipts),('proyecciones.jsonl',projections)]:
+ for f,rows in [('recibos-metadatos.jsonl',receipts),('proyecciones-metadatos.jsonl',projections)]:
   b=''.join(json.dumps(x,ensure_ascii=False,sort_keys=True)+'\n' for x in rows).encode();assert key.encode() not in b;(P/f).write_bytes(b)
 def req(path,params):
  global spent
