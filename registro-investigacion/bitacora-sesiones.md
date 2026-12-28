@@ -1,5 +1,10 @@
 # Bitácora de sesiones
 
+## 2026-12-27 (CDMX) · Frontera de citas de #451
+
+[Expediente](replicacion/fase-1-roles/e05-frontera-451-1573-20261228/README.md): 1.573 contrapartes fuera del subconjunto histórico y exclusiones explícitas, 1.572 metadatos mínimos, cuatro prioridades titulares; dos I parciales externas con doble lectura y custodia privada y dos P. Sin reintento ni ampliación de cohorte. Si se integra: 313 I globales, 897 filas piloto, 425 fuentes; 815/2.346 definitivas (34,74 %), 1.531 P/A. Recibos/listas propias 294/313 y 295/313 hasta nuevas capturas; Fase 1 abierta, sin prueba de saturación. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
+
 ## 2026-12-27 (CDMX) · Citas propias W2799899844
 
 [Expediente](replicacion/fase-1-roles/e05-citas-propias-w2799899844-20261228/README.md): 17 solicitudes en cuota gratuita, 154 salientes, 1.478 citantes en 15 páginas, 1.632 pares, cinco coincidencias históricas. Cruce 25 P de 1.531 pendientes con restricciones históricas. Cobertura propuesta 294/311 y 295/311, sin cambio de 815 definitivas ni maestros. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
