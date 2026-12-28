@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Dos inclusiones fijas, una externa y una reserva textual
+
+[Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-compromisos-dos-fijos-20261228/README.md): dos W fijas (De Sanctis y Capezzuto 2020) y una I externa (El-Menshawy); W2795096336 P externo. El comparador 2020 se adjudica con el mismo criterio de #436 para 2021, sin afirmar otro mecanismo autónomo ni equivalencia de versión. Resultado condicionado a revisión exacta: 812/2.346 (34,61 %), 1.534 P/A; 308 I globales; 288/308 recibos, 289/308 listas. Fase 1 abierta.
+
 ### E-05 · Citas propias de las dos I externas de #443
 
 [Expediente y verificador](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-443-20261228/README.md): W4360617840 y W1991237325, dos listas propias (44 referencias), dos recibos entrantes HTTP200 terminales (78 citantes), 122 pares distintos. Dos coincidencias exactas en #439, no recuento; 120 no localizados en la unión histórica cotejada, no novedad global. Si se integra, 288/305 entradas y 289/305 listas. #443 conserva 810/2.346 definitivas fijas, 1.536 P/A y 305 I globales. No cambia selección, catálogo ni maestro de aristas, Fase 1 abierta. [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
