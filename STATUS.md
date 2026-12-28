@@ -4,6 +4,11 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Citas propias de #452
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-dos-452-20261228/README.md): Dos listas, dos recibos entrantes terminales, 42 salientes, un citante, 43 pares; dos coincidencias exactas en subconjunto de 25.846 y un P fijo W2071644147 con cierre histórico, no reabrir. Si se integra: 296/313 recibos y 297/313 listas; sin cambio de 815/2.346 ni 1.531 P/A, Fase 1 abierta.
+
+
 ### E-05 · Frontera de #451 y dos I externas
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-frontera-451-1573-20261228/README.md): 1.573 contrapartes fuera del subconjunto histórico y exclusiones explícitas, 1.572 metadatos mínimos, cuatro prioridades titulares; dos I parciales externas con doble lectura y custodia privada y dos P. Sin reintento ni ampliación de cohorte. Si se integra: 313 I globales, 897 filas piloto, 425 fuentes; 815/2.346 definitivas (34,74 %), 1.531 P/A. Recibos/listas propias 294/313 y 295/313 hasta nuevas capturas; Fase 1 abierta, sin prueba de saturación.
