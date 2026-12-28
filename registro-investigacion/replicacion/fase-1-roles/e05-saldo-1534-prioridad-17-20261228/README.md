@@ -26,12 +26,12 @@ Reconstrucción individual de las 1.549 claves de la proyección [#420](https://
 
 [Saldo individual](saldo-1534.csv): una fila por identidad con estado e indicaciones científicas y administrativas heredadas. Se mantiene el nombre de columna `estado_414` del insumo histórico; no se usa como medición global sin restar las 15 claves posteriores. No se replican metadatos titulares masivos ni archivos históricos existentes.
 
-## Verificación de los dos insumos
+## Verificación de los insumos y dictámenes integrados
 
-`reconciliar.py` ancla los blobs originales de la proyección 1.549 y `fuente-cruce-a4.csv` al commit #445. Comprueba unicidad, presencia de las 15 claves P, cardinalidades por estado/causal/cierre, trazabilidad exacta de las 17 prioridades. En un checkout, ejecutar desde la raíz:
+`reconciliar.py` ancla los blobs originales de la proyección 1.549 y `fuente-cruce-a4.csv` al commit #445. Además ancla el blob exacto del piloto al mismo commit y verifica que cada una de las 15 claves retiradas tenga su dictamen integrado (13 I, 2 E1) una sola vez. Comprueba unicidad, presencia previa de las 15 claves P, cardinalidades por estado/causal/cierre, trazabilidad exacta de las 17 prioridades. En un checkout, ejecutar desde la raíz:
 
 ```sh
 python registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/reconciliar.py --repo .
 ```
 
-Por defecto verifica los dos CSV sin modificar archivos. `--generar` solo admite directorio nuevo separado y reproduce las tablas; no consulta red. Fase 1 abierta y saturación no acreditada.
+Por defecto verifica los dos CSV de salida sin modificar archivos. `--generar` solo admite directorio nuevo separado y reproduce las tablas; no consulta red. Fase 1 abierta y saturación no acreditada.
