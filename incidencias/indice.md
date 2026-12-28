@@ -1,5 +1,10 @@
 # Índice y seguimiento de issues
 
+## Contraste normativo y E-05 posterior a #454 · #3/#131
+
+[Norma](../registro-investigacion/replicacion/fase-1-roles/contraste-normativo-itu-x911-20261228/README.md) · [Citas](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-w4407248674-20261228/README.md) · [Gestiones](../registro-investigacion/replicacion/fase-1-roles/e05-gestiones-seis-454-20261228/README.md) y [#455](https://github.com/xiidigital/PartyRole-Spec/pull/455): Contraste primario ITU-T X.911 (09/2014) idéntica ISO/IEC 15414:2015, seis ejes conceptuales, antecedente de W440 y SRC-0217, fuente complementaria fuera E-05; citas propias W440 (17 salientes y cuatro citantes terminales, 21 pares, uno histórico, cero P/A en cruce); seis gestiones posteriores conservan P, diez prioridades secundarias sin gestión. Si se integra: catálogo 427, 297/314 recibos y 298/314 listas; 815/2.346 definitivas fijas, 1.531 P/A y 314 I globales intactas, Fase 1 abierta. Revisión exacta antes de integrar.
+
+
 ## E-05 · Segunda lectura titular de #452 · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-segunda-lectura-frontera-452-20261228/README.md) y [#454](https://github.com/xiidigital/PartyRole-Spec/pull/454): Segunda criba de 979 posibles; unión de 27 prioridades, 11 gestiones, una I parcial externa W4407248674 en manifestación de conferencia delimitada y diez P. Dos originales en privado, sin extrapolar VOR, ODP-EL atribuido al estándar. Si se integra: 314 I globales, 898 filas piloto, 426 fuentes, 815/2.346 definitivas fijas (34,74 %), 1.531 P/A, 296/314 recibos y 297/314 listas; fase abierta. Revisión exacta previa a integración.
