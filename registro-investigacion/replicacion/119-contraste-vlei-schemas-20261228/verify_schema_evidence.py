@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 from pathlib import Path
@@ -12,10 +13,17 @@ from jsonschema.exceptions import ValidationError
 
 
 ROOT = Path(__file__).resolve().parent
-AUTH_FILE = "ecr-authorization-vlei-credential.json"
-ROLE_FILE = "legal-entity-engagement-context-role-vLEI-credential.json"
-ENTITY_FILE = "legal-entity-vLEI-credential.json"
+REPO_ROOT = ROOT.parents[2]
+SOURCE_DIR = REPO_ROOT / "ref/pub"
+AUTH_FILE = "SRC-0448_gleif-it-ecr-authorization-vlei-credential-v1.0.0.json"
+ROLE_FILE = "SRC-0449_gleif-it-legal-entity-engagement-context-role-vlei-credential-v1.0.0.json"
+ENTITY_FILE = "SRC-0450_gleif-it-legal-entity-vlei-credential-v1.0.0.json"
 LICENSE_FILE = "LICENSE"
+OLD_SCHEMA_FILES = (
+    "ecr-authorization-vlei-credential.json",
+    "legal-entity-engagement-context-role-vLEI-credential.json",
+    "legal-entity-vLEI-credential.json",
+)
 
 EXPECTED = {
     AUTH_FILE: (
@@ -40,6 +48,27 @@ EXPECTED = {
     ),
 }
 
+CATALOG_EXPECTED = {
+    "SRC-0448": (
+        AUTH_FILE,
+        "https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/ecr-authorization-vlei-credential.json",
+        EXPECTED[AUTH_FILE][0],
+        EXPECTED[AUTH_FILE][2],
+    ),
+    "SRC-0449": (
+        ROLE_FILE,
+        "https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/legal-entity-engagement-context-role-vLEI-credential.json",
+        EXPECTED[ROLE_FILE][0],
+        EXPECTED[ROLE_FILE][2],
+    ),
+    "SRC-0450": (
+        ENTITY_FILE,
+        "https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/legal-entity-vLEI-credential.json",
+        EXPECTED[ENTITY_FILE][0],
+        EXPECTED[ENTITY_FILE][2],
+    ),
+}
+
 AUTH_ID = EXPECTED[AUTH_FILE][2]
 ROLE_ID = EXPECTED[ROLE_FILE][2]
 ENTITY_ID = EXPECTED[ENTITY_FILE][2]
@@ -49,16 +78,39 @@ DATE = "2026-12-28T14:00:00Z"
 
 def check_hashes() -> None:
     for filename, (expected_git, expected_sha256, _) in EXPECTED.items():
-        payload = (ROOT / filename).read_bytes()
+        path = ROOT / filename if filename == LICENSE_FILE else SOURCE_DIR / filename
+        payload = path.read_bytes()
         header = f"blob {len(payload)}\0".encode("ascii")
         actual_git = hashlib.sha1(header + payload).hexdigest()
         actual_sha256 = hashlib.sha256(payload).hexdigest()
         assert actual_git == expected_git, f"SHA de blob distinto: {filename}"
         assert actual_sha256 == expected_sha256, f"SHA-256 distinto: {filename}"
 
+    for filename in OLD_SCHEMA_FILES:
+        assert not (ROOT / filename).exists(), f"copia duplicada en el expediente: {filename}"
+
+
+def check_catalog() -> None:
+    catalog_path = REPO_ROOT / "02-bibliografia/fuentes.csv"
+    with catalog_path.open(encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream))
+    for source_id, (filename, url, git_blob, schema_id) in CATALOG_EXPECTED.items():
+        matches = [row for row in rows if row.get("id") == source_id]
+        assert len(matches) == 1, f"el catálogo debe contener una fila única {source_id}"
+        row = matches[0]
+        assert row["url"] == url, f"URL fijada distinta para {source_id}"
+        assert row["status"] == "Documental complementaria PR-11 fuera E-05", f"estado distinto para {source_id}"
+        for expected_text in (
+            "97850396f504bf8c4e19a42af3290e4b2618f50e",
+            git_blob,
+            schema_id,
+            f"ref/pub/{filename}",
+        ):
+            assert expected_text in row["notes"], f"falta {expected_text} en {source_id}"
+
 
 def load_schema(filename: str) -> dict:
-    schema = json.loads((ROOT / filename).read_text(encoding="utf-8"))
+    schema = json.loads((SOURCE_DIR / filename).read_text(encoding="utf-8"))
     Draft7Validator.check_schema(schema)
     return schema
 
@@ -225,12 +277,14 @@ def check_synthetic_structure(auth: dict, role: dict, entity: dict) -> int:
 
 def main() -> None:
     check_hashes()
+    check_catalog()
     auth = load_schema(AUTH_FILE)
     role = load_schema(ROLE_FILE)
     entity = load_schema(ENTITY_FILE)
     check_schema_shape(auth, role, entity)
     valid_count = check_synthetic_structure(auth, role, entity)
-    print("OK: cuatro SHA de blob Git y cuatro SHA-256 coinciden")
+    print("OK: tres originales en ref/pub y LICENSE coinciden en SHA de blob Git y SHA-256")
+    print("OK: catálogo único por SRC-0448–0450, commit, blob, $id y ruta canónica")
     print("OK: tres schemas Draft 7, IDs, campos requeridos y alternativas de enlace")
     print(f"OK: {valid_count} instancias sintéticas válidas; dos controles inválidos rechazados")
     print("Límite: no se validaron SAID/AID reales, firmas, confianza ni ejecución")

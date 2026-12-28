@@ -4,13 +4,13 @@
 
 ## Custodia y reproducción
 
-Se preservan sin cambios los tres esquemas y el `LICENSE` Apache-2.0 de la raíz del mismo commit. El listado de raíz en ese corte contiene `LICENSE` y los tres archivos citados; no contiene `NOTICE`. La procedencia y los SHA de Git se comprueban junto con SHA-256 en [`SHA256SUMS`](SHA256SUMS).
+Los tres esquemas se preservan sin cambios como fuentes públicas canónicas en `ref/pub/`, con los identificadores de fuente SRC-0448–SRC-0450. El `LICENSE` Apache-2.0 se conserva una sola vez en este expediente. El listado de raíz en ese corte contiene `LICENSE` y los tres archivos citados; no contiene `NOTICE`. La procedencia y los SHA de Git se comprueban junto con SHA-256 en [`SHA256SUMS`](SHA256SUMS); el verificador también coteja las filas del catálogo de fuentes.
 
-| Archivo fijado | `$id` / versión | SHA de blob Git | SHA-256 |
+| ID y copia canónica en `ref/pub/` | `$id` / versión | SHA de blob Git | SHA-256 |
 | --- | --- | --- | --- |
-| [`ecr-authorization-vlei-credential.json`](ecr-authorization-vlei-credential.json) | `EH6ekLjSr8V32WyFbGe1zXjTzFs9PkTYmupJ9H65O14g` / `1.0.0` | `9bf403fcfcef5445a110e4db34eb9b65f21dcbe4` | `b980ae686d2bc9f8116699204986e311c6c3fc347dd0440270093c6c8bf09850` |
-| [`legal-entity-engagement-context-role-vLEI-credential.json`](legal-entity-engagement-context-role-vLEI-credential.json) | `EEy9PkikFcANV1l7EHukCeXqrzT1hNZjGlUk7wuMO5jw` / `1.0.0` | `d5c6828be1e83db692f3a6b62716ab3dd07123cd` | `8fa4579ada66684eb49a2f91cd0786a91699bb1360fb50e80cbc3a3386618dd0` |
-| [`legal-entity-vLEI-credential.json`](legal-entity-vLEI-credential.json) | `ENPXp1vQzRF6JwIuS-mp2U8Uf1MoADoP_GqQ62VsDZWY` / `1.0.0` | `77996d61ad146681dece66bf90399161c3aa52ea` | `0d6eab3918a945ac66199fb45a506d6ec3db2687aa4498b0672c18a282a5da7a` |
+| SRC-0448 · [`SRC-0448_gleif-it-ecr-authorization-vlei-credential-v1.0.0.json`](../../../ref/pub/SRC-0448_gleif-it-ecr-authorization-vlei-credential-v1.0.0.json) | `EH6ekLjSr8V32WyFbGe1zXjTzFs9PkTYmupJ9H65O14g` / `1.0.0` | `9bf403fcfcef5445a110e4db34eb9b65f21dcbe4` | `b980ae686d2bc9f8116699204986e311c6c3fc347dd0440270093c6c8bf09850` |
+| SRC-0449 · [`SRC-0449_gleif-it-legal-entity-engagement-context-role-vlei-credential-v1.0.0.json`](../../../ref/pub/SRC-0449_gleif-it-legal-entity-engagement-context-role-vlei-credential-v1.0.0.json) | `EEy9PkikFcANV1l7EHukCeXqrzT1hNZjGlUk7wuMO5jw` / `1.0.0` | `d5c6828be1e83db692f3a6b62716ab3dd07123cd` | `8fa4579ada66684eb49a2f91cd0786a91699bb1360fb50e80cbc3a3386618dd0` |
+| SRC-0450 · [`SRC-0450_gleif-it-legal-entity-vlei-credential-v1.0.0.json`](../../../ref/pub/SRC-0450_gleif-it-legal-entity-vlei-credential-v1.0.0.json) | `ENPXp1vQzRF6JwIuS-mp2U8Uf1MoADoP_GqQ62VsDZWY` / `1.0.0` | `77996d61ad146681dece66bf90399161c3aa52ea` | `0d6eab3918a945ac66199fb45a506d6ec3db2687aa4498b0672c18a282a5da7a` |
 | [`LICENSE`](LICENSE) | Apache License 2.0 | `261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64` | `c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4` |
 
 Rutas fuente fijadas: [autorización ECR](https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/ecr-authorization-vlei-credential.json), [rol ECR](https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/legal-entity-engagement-context-role-vLEI-credential.json), [credencial de entidad legal](https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/legal-entity-vLEI-credential.json) y [licencia](https://github.com/GLEIF-IT/vLEI-schema/blob/97850396f504bf8c4e19a42af3290e4b2618f50e/LICENSE). El commit lista las tres fuentes entre sus archivos añadidos. La copia de `LICENSE` conserva los términos originales; este registro no atribuye derechos distintos de los declarados allí.

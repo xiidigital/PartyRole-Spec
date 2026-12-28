@@ -10,7 +10,7 @@ Fecha de actualización: 2026-12-28
 
 ### PR-11 · #119 · Esquemas vLEI como complemento documental · 28-12-2026 UTC
 
-[Expediente y copias fijadas](registro-investigacion/replicacion/119-contraste-vlei-schemas-20261228/README.md): tres JSON Schema v1.0.0 del commit GLEIF-IT/vLEI-schema `97850396f504bf8c4e19a42af3290e4b2618f50e`, su LICENSE Apache-2.0, manifiesto y verificador sintético. Distinguen entidad legal, autorización para emitir ECR y credencial ECR de rol; no expresan por sí solos ID/intervalo de adscripción, mandato de negocio o acto. Complemento documental aislado en revisión; los seis comparadores base y las 36 filas `resultado_h11` siguen intactos, E-05 no cambia, H-11 continúa indeterminada y la Fase 1 permanece abierta.
+[Expediente y copias fijadas](registro-investigacion/replicacion/119-contraste-vlei-schemas-20261228/README.md): tres JSON Schema v1.0.0 del commit GLEIF-IT/vLEI-schema `97850396f504bf8c4e19a42af3290e4b2618f50e`, conservados como originales canónicos `SRC-0448`–`SRC-0450` en `ref/pub/`; LICENSE Apache-2.0, manifiesto y verificador sintético en el expediente. Distinguen entidad legal, autorización para emitir ECR y credencial ECR de rol; no expresan por sí solos ID/intervalo de adscripción, mandato de negocio o acto. La corrección del P1 de custodia en #463 está pendiente de nueva revisión exacta; el catálogo pasa a 433 fuentes si se integra. Los seis comparadores base y las 36 filas `resultado_h11` siguen intactos, E-05 no cambia, H-11 continúa indeterminada y la Fase 1 permanece abierta.
 
 ### RM-ODP · Fundamentos y arquitectura · 27-12-2026 CDMX
 
