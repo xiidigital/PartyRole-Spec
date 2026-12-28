@@ -4,6 +4,11 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Frontera de #451 y dos I externas
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-frontera-451-1573-20261228/README.md): 1.573 contrapartes fuera del subconjunto histórico y exclusiones explícitas, 1.572 metadatos mínimos, cuatro prioridades titulares; dos I parciales externas con doble lectura y custodia privada y dos P. Sin reintento ni ampliación de cohorte. Si se integra: 313 I globales, 897 filas piloto, 425 fuentes; 815/2.346 definitivas (34,74 %), 1.531 P/A. Recibos/listas propias 294/313 y 295/313 hasta nuevas capturas; Fase 1 abierta, sin prueba de saturación.
+
+
 ### E-05 · W2799899844, citas propias y 25 P fijas cotejadas
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-w2799899844-20261228/README.md): 154 salientes, 1.478 citantes terminales en 15 páginas, 14 transiciones verificadas; 1.632 pares y cinco coincidencias en subconjunto de 24.219. Cruce exacto de 25 P sin nueva adjudicación/gestión. De integrarse, 294/311 recibos y 295/311 listas; 815/2.346, 1.531 P/A, maestros intactos, fase abierta.
