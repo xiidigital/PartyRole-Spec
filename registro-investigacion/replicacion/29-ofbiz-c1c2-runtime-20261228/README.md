@@ -20,19 +20,20 @@ Las escrituras se hicieron mediante `webtools/control/setSyncServiceParameters` 
 5. **C1 rectificación solicitada:** `updatePartyRelationship` con las mismas partes, roles, tipo y `thruDate`, enviando `fromDate=2025-01-05 00:00:00.000`. WebTools devolvió HTTP 200, pero el dispatcher reportó: `Error running Groovy method [updatePartyRelationship] ... (Cannot invoke method setNonPKFields() on null object)`. No hubo retorno `success`.
 6. **C2:** `createPartyRelationship` C→D para `2025-01-01`–`2025-02-01` y `2025-03-01`–`2025-04-01`; E→F, fixture independiente, para `2025-01-01`–`2025-04-01`. Los tres retornaron `success`. Todas las fechas de entrada se enviaron como `yyyy-MM-dd HH:mm:ss.SSS`; el servidor informó UTC.
 
-## Lectura persistente y límites
+## Lecturas conservadas, traza y límites
 
-Después de reiniciar el mismo contenedor y volver a entrar en WebTools, Entity Engine encontró una fila A→B con PK `fromDate=2025-01-10`, ninguna fila A→B con `fromDate=2025-01-05`, dos filas C→D y una fila E→F. La lectura anterior al reinicio también mostraba la fila original A→B. La consulta de `EntityAuditLog` por `changedEntityName=PartyRelationship` y clave sintética A no encontró registros.
+Las salidas HTML de servicios de la primera corrida y las lecturas anteriores al reinicio quedaron capturadas. Los valores de servicio, respuestas saneadas, filtros efectivos y filas completas relevantes están normalizados en [`trazas.json`](trazas.json); el expediente conserva SHA-256 y tamaños de las 36 páginas fuente. No publica HTML bruto: se retiraron `externalLoginKey`, cookies, credenciales, enlaces de sesión y atributos que pudieran portar tokens. Los mapas de servicio conservan todos los parámetros de transporte y de negocio observados; se omiten solo autenticación y sesión. No se registraron contraseñas. El extracto saneado [`reinicio.log`](reinicio.log) retiene los marcadores temporales de Tomcat/OFBiz y la línea `is started and ready` del proceso que dio soporte al primer reinicio documentado.
 
-Para instantes internos a cada tramo, la lectura aplicó `fromDate < instante` y `thruDate > instante`. Resultados después del reinicio:
+Las lecturas previas al reinicio encontraron A→B con `fromDate=2025-01-10`, dos filas C→D y una E→F. Para C→D, la búsqueda por instante devolvió 1, 0 y 1 fila en 15 de enero, 15 de febrero y 15 de marzo de 2025. Las marcas de las filas y sus campos completos se conservaron en la traza.
 
-| Par sintético | 2025-01-15 | 2025-02-15 | 2025-03-15 |
-|---|---:|---:|---:|
-| C→D, dos tramos disjuntos | 1 | 0 | 1 |
-| E→F, tramo continuo de control | 1 | 1 | 1 |
+El resumen operativo de las lecturas tras el reinicio documentado a las 07:00Z existe, pero las respuestas HTML originales de esa lectura no fueron guardadas. No se reconstruyen aquí como si fueran la captura inicial. El 28-XII-2026, a las 07:23:40Z, se volvió a arrancar el mismo contenedor con su volumen intacto y se hizo otra serie, solo de lectura, entre 07:24 y 07:25:27Z. Esa nueva serie encontró cuatro filas del fixture: la original A→B, dos C→D disjuntas y una E→F continua; la consulta de clave C1 corregida no devolvió fila y la consulta de `EntityAuditLog` indicó `No Records Found`. Los intervalos C→D dieron 1/0/1 y el control E→F 1/1/1. Estas son lecturas nuevas y quedan identificadas aparte en la traza. Después se detuvo el contenedor; sus cuatro volúmenes se preservaron.
 
-El ensayo documenta la excepción y la fila original conservada para esta solicitud C1; no demuestra una regla universal de rectificación ni que exista una bitácora de auditoría. C2 demuestra que estas entradas sintéticas se almacenaron como filas con esos intervalos y sobreviven el reinicio, y que la consulta temporal distingue los tramos y el hueco. No demuestra identidad histórica común, asignación contextual, autoridad, mandato ni ejercicio real. No se ensayó `createUpdatePartyRelationshipAndRoles`, una baja+alta, ni suites del proyecto upstream. No se cambian recuentos ni estado global de #29; la revisión del issue debe aplicar sus criterios antes de asignar cobertura.
+`python3 verificar_trazas.py` valida los mapas y salidas saneadas, exige filas idénticas para las lecturas antes/después, deriva los conteos temporales C2 y contrasta sus resultados con las capturas. No vuelve a invocar OFBiz. La prueba corresponde únicamente a este fixture sintético: la llamada C1 de actualización produjo una excepción y la fila de clave original persistió; esto no establece una regla universal de rectificación. C2 demuestra almacenamiento y lectura de estos intervalos concretos, no identidad histórica compartida, asignación contextual, facultad, mandato ni ejercicio real. No se ensayaron el servicio especial `createUpdatePartyRelationshipAndRoles`, baja+alta ni las suites de upstream. El expediente no cambia el marcador global de #29: su cobertura comparada permanece pendiente de revisión contra los criterios del issue; no cuenta como cierre ni como saturación.
 
 ## Relación con el preflight
 
 El diseño y las fuentes fijadas permanecen en [el preflight del 26-12](../29-ofbiz-c1c2-runtime-20261226/README.md). Esta instancia de 2026-12-28 es evidencia acotada de ejecución, no una suite de integración añadida al upstream. El fixture vive solo en el volumen dedicado al contenedor de esta instancia.
+
+## Verificación de integridad
+
+Desde la raíz del repositorio, ejecutar `python3 registro-investigacion/replicacion/29-ofbiz-c1c2-runtime-20261228/verificar_trazas.py` y `sha256sum -c registro-investigacion/replicacion/29-ofbiz-c1c2-runtime-20261228/SHA256SUMS`. El verificador trabaja solo con las trazas saneadas del repositorio; los hashes de HTML bruto se mantienen como referencia de origen y el material con tokens no se publica.

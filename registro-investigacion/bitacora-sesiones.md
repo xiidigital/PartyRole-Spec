@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## PR-10 · Ensayo acotado OFBiz C1/C2 · 28-12-2026 UTC
+
+[Expediente y trazas saneadas](replicacion/29-ofbiz-c1c2-runtime-20261228/README.md): 18 llamadas del dispatcher real sobre fixture sintético (17 `success`, una excepción de actualización C1); seis lecturas previas al reinicio y doce lecturas de solo lectura en una nueva serie tras reabrir el mismo contenedor. El expediente separa la captura postreinicio nueva del resumen inicial cuyos HTML no se preservaron, conserva entradas completas, salidas saneadas, filas y hashes de 36 fuentes HTML. Verificador reproducible: 1/0/1 intervalos C→D y 1/1/1 control E→F. Contenedor detenido con volúmenes intactos; cobertura global #29 sigue 0/6 pendiente de revisión, sin cambio E-05 ni de los recuentos científicos.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
