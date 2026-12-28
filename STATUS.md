@@ -4,6 +4,10 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · W2799899844, citas propias y 25 P fijas cotejadas
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-w2799899844-20261228/README.md): 154 salientes, 1.478 citantes terminales en 15 páginas, 14 transiciones verificadas; 1.632 pares y cinco coincidencias en subconjunto de 24.219. Cruce exacto de 25 P sin nueva adjudicación/gestión. De integrarse, 294/311 recibos y 295/311 listas; 815/2.346, 1.531 P/A, maestros intactos, fase abierta.
+
 ### E-05 · W2799899844, I parcial secundaria de cohorte fija
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2799899844-20261228/README.md): nueva ruta de coautor y doble lectura de estructura organizacional §V-F, comparador atribuido, no teoría independiente. Dos contrapartes P conservadas por identidad/ruta. De integrarse: 815/2.346 (34,74 %), 1.531 P/A y 311 I globales, 293/311 recibos y 294/311 listas. Fase 1 abierta.

@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · Citas y cruce de W2799899844 · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-w2799899844-20261228/README.md) y [#451](https://github.com/xiidigital/PartyRole-Spec/pull/451): 1.632 pares, cinco coincidencias históricas, recibo terminal y lista propia. 25 P fijas cruzadas sin elegibilidad ni reapertura. Revisión exacta antes de integrar.
+
 ## E-05 · W2799899844 · #131
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w2799899844-20261228/README.md) y [#450](https://github.com/xiidigital/PartyRole-Spec/pull/450): comparador secundario de organizaciones y pertenencia contextual, nueva copia de coautor cotejada y conservada en privado. Una I fija propuesta; dos P del cruce permanecen. No se repiten rutas; revisión exacta.
