@@ -1,5 +1,10 @@
 # Índice y seguimiento de issues
 
+## Contraste normativo UML y E-05 frontera #455 · #3/#131
+
+[Norma](../registro-investigacion/replicacion/fase-1-roles/contraste-normativo-itu-x906-20261228/README.md) · [Frontera](../registro-investigacion/replicacion/fase-1-roles/e05-frontera-455-13-20261228/README.md) y [#456](https://github.com/xiidigital/PartyRole-Spec/pull/456): X.906 (10/2014) idéntica ISO/IEC 19793:2015, representación UML de X.911, referencia 5 SRC-0217, ejemplo informativo distingue pedido, delegación, entrega y confirmación; no H-11 ni identidad de episodio. Frontera #455: 21 contrapartes, 8 históricos, 13 títulos exactos, tres reservas, dos RFC, dos prioridades, seis otras; cuatro gestiones P, una copia autoral privada. Si se integra: catálogo 428, piloto898, 314 I globales, 297/314 recibos y 298/314 listas, 815/2.346 fijas y 1.531 P/A intactas, fase abierta. Revisión exacta antes de integrar.
+
+
 ## Contraste normativo y E-05 posterior a #454 · #3/#131
 
 [Norma](../registro-investigacion/replicacion/fase-1-roles/contraste-normativo-itu-x911-20261228/README.md) · [Citas](../registro-investigacion/replicacion/fase-1-roles/e05-citas-propias-w4407248674-20261228/README.md) · [Gestiones](../registro-investigacion/replicacion/fase-1-roles/e05-gestiones-seis-454-20261228/README.md) y [#455](https://github.com/xiidigital/PartyRole-Spec/pull/455): Contraste primario ITU-T X.911 (09/2014) idéntica ISO/IEC 15414:2015, seis ejes conceptuales, antecedente de W440 y SRC-0217, fuente complementaria fuera E-05; citas propias W440 (17 salientes y cuatro citantes terminales, 21 pares, uno histórico, cero P/A en cruce); seis gestiones posteriores conservan P, diez prioridades secundarias sin gestión. Si se integra: catálogo 427, 297/314 recibos y 298/314 listas; 815/2.346 definitivas fijas, 1.531 P/A y 314 I globales intactas, Fase 1 abierta. Revisión exacta antes de integrar.
