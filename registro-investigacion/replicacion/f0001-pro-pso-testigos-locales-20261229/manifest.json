@@ -1,0 +1,59 @@
+{
+  "artifact": "F-0001 · testigos finitos locales de PRO/PSO",
+  "publication_base": {
+    "repository": "xiidigital/PartyRole-Spec",
+    "commit": "58914a5579c52c296058e235e3d99fda1e71f4d9",
+    "canonical_path": "registro-investigacion/replicacion/f0001-pro-pso-testigos-locales-20261229"
+  },
+  "scientific_anchor": {
+    "commit": "974a15085c0248c93fe8f993dee838965c4c675e",
+    "record": "08-vacios-investigacion/f0001-spar-20261227/README.md"
+  },
+  "sources": [
+    {
+      "id": "SRC-0416",
+      "version": "PRO 1.6.3",
+      "path": "ref/pub/SRC-0416_pro-1.6.3.ttl",
+      "sha256": "cad9f00b00dd661cc7ac29b6966c75ec706afd53d224a9bba2bfed7e7308acc1",
+      "git_blob": "4f759e196c42fbd2540185e854a18dd0d1686170",
+      "anchors": [
+        "pro:withRole lines 972–990",
+        "pro:RoleInTime lines 1101–1131"
+      ]
+    },
+    {
+      "id": "SRC-0417",
+      "version": "PSO 1.8.3",
+      "path": "ref/pub/SRC-0417_pso-1.8.3.ttl",
+      "sha256": "cf1bdf2a9def2a3fab778d2eaf2c67a2ce5ed89ae3c1e2ef0f2887283c401dbb",
+      "git_blob": "d938bea1acc47e8a2da4c7fb06489c5514e0f42e",
+      "anchors": [
+        "pso:isLostAsConsequenceOf lines 952–964",
+        "pso:isAcquiredAsConsequenceOf lines 1043–1055",
+        "pso:StatusInTime lines 1152–1181"
+      ]
+    }
+  ],
+  "review": {
+    "independent_read": "A second read confirmed the scope and corrected the PRO isHeldBy range check before qualified cardinality; the PSO holder cardinality is unqualified.",
+    "negative_controls": [
+      "two distinct PRO role fillers",
+      "two distinct PRO agents",
+      "closed PRO structure without interval",
+      "closed PSO structure without acquisition event"
+    ],
+    "open_world": "Missing an asserted edge alone does not establish absence; an anonymous filler completion is included."
+  },
+  "limits": [
+    "Finite witnesses for the selected local restrictions, not an OWL parser or full ontology consistency check.",
+    "Imports are not resolved; no reasoner is used.",
+    "No claim about jurisdiction, authority, mandate, exercise, legal rectification, or future specification conformity.",
+    "F-0001 remains provisional; no E-05 decision or count changes."
+  ],
+  "runtime": {
+    "python": "3 standard library only",
+    "network": false,
+    "reasoner": false
+  },
+  "prepared_utc_date": "2026-12-29"
+}
