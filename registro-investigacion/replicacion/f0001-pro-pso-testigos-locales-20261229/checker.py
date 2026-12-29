@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check finite witnesses for a manually frozen local PRO/PSO fragment."""
+"""Comprueba testigos finitos para un fragmento local de PRO/PSO fijado manualmente."""
 import argparse
 import hashlib
 import json
@@ -75,7 +75,7 @@ def check_pro(model):
         require(
             all(holder in agents for holder in holders),
             "pro_holder_range",
-            f"Cada filler de pro:isHeldBy debe pertenecer a foaf:Agent por su rango: {holders}.",
+            f"Cada valor de pro:isHeldBy debe pertenecer a foaf:Agent por su rango: {holders}.",
         )
         agent_holders = set(holders)
         if len(agent_holders) > 1:
@@ -98,7 +98,7 @@ def check_pro(model):
         require(
             len(role_values) >= 1,
             "pro_role_existential",
-            f"{rit} no tiene filler para pro:withRole.",
+            f"{rit} no tiene valor para pro:withRole.",
         )
         distinct_roles = listed_pairs(model, "explicitly_distinct_roles")
         unique_roles = set(role_values)
@@ -110,35 +110,35 @@ def check_pro(model):
                     for right in sorted(unique_roles)[i + 1 :]
                 ),
                 "pro_negative_requires_distinct_roles",
-                "El control de funcionalidad debe declarar fillers de rol distintos en su interpretación finita.",
+                "El control de funcionalidad debe declarar valores de rol distintos en su interpretación finita.",
             )
             raise ModelViolation(
                 "pro_with_role_functional",
-                f"{rit} tiene varios fillers que denotan objetos distintos para pro:withRole: {role_values}.",
+                f"{rit} tiene varios valores que denotan objetos distintos para pro:withRole: {role_values}.",
             )
         require(
             all(value in roles for value in role_values),
             "pro_role_range",
-            f"Un filler de pro:withRole no pertenece a pro:Role en la interpretación: {role_values}.",
+            f"Un valor de pro:withRole no pertenece a pro:Role en la interpretación: {role_values}.",
         )
 
         contexts = list(model["relates_to_entity"].get(rit, []))
         require(
             len(contexts) >= 1,
             "pro_context_existential",
-            f"{rit} no tiene filler para pro:relatesToEntity.",
+            f"{rit} no tiene valor para pro:relatesToEntity.",
         )
 
         times = list(model["at_time"].get(rit, []))
         require(
             len(times) >= 1,
             "pro_interval_existential",
-            f"{rit} no tiene filler para tvc:atTime.",
+            f"{rit} no tiene valor para tvc:atTime.",
         )
         require(
             all(interval in intervals for interval in times),
             "pro_interval_range",
-            f"Todos los fillers de tvc:atTime deben estar tipados como ti:TimeInterval: {times}.",
+            f"Todos los valores de tvc:atTime deben estar tipados como ti:TimeInterval: {times}.",
         )
 
     for interval, dates in model.get("interval_dates", {}).items():
@@ -185,46 +185,46 @@ def check_pso(model):
         require(
             len(holders) == 1 and next(iter(holders)) in holder_objects,
             "pso_holder_cardinality",
-            f"{sit} debe tener exactamente un filler para pso:isStatusHeldBy; observados {sorted(holders)}.",
+            f"{sit} debe tener exactamente un valor para pso:isStatusHeldBy; observados {sorted(holders)}.",
         )
         status_values = list(model["with_status"].get(sit, []))
         require(
             len(status_values) >= 1,
             "pso_status_existential",
-            f"{sit} no tiene filler para pso:withStatus.",
+            f"{sit} no tiene valor para pso:withStatus.",
         )
         require(
             all(value in statuses for value in status_values),
             "pso_status_range",
-            f"Un filler de pso:withStatus no está tipado como pso:Status: {status_values}.",
+            f"Un valor de pso:withStatus no está tipado como pso:Status: {status_values}.",
         )
         times = list(model["at_time"].get(sit, []))
         require(
             len(times) >= 1,
             "pso_interval_existential",
-            f"{sit} no tiene filler para tvc:atTime.",
+            f"{sit} no tiene valor para tvc:atTime.",
         )
         require(
             all(interval in intervals for interval in times),
             "pso_interval_range",
-            f"Todos los fillers de tvc:atTime deben estar tipados como ti:TimeInterval: {times}.",
+            f"Todos los valores de tvc:atTime deben estar tipados como ti:TimeInterval: {times}.",
         )
         acquisitions = list(model["acquired_as_consequence_of"].get(sit, []))
         require(
             len(acquisitions) >= 1,
             "pso_acquisition_existential",
-            f"{sit} no tiene filler para pso:isAcquiredAsConsequenceOf.",
+            f"{sit} no tiene valor para pso:isAcquiredAsConsequenceOf.",
         )
         require(
             all(event in events for event in acquisitions),
             "pso_acquisition_event_range",
-            f"Un filler de adquisición no pertenece a part:Event: {acquisitions}.",
+            f"Un valor de adquisición no pertenece a part:Event: {acquisitions}.",
         )
         losses = list(model["lost_as_consequence_of"].get(sit, []))
         require(
             all(event in events for event in losses),
             "pso_loss_event_range",
-            f"Un filler de pérdida no pertenece a part:Event: {losses}.",
+            f"Un valor de pérdida no pertenece a part:Event: {losses}.",
         )
 
     for interval, dates in model.get("interval_dates", {}).items():
@@ -350,16 +350,16 @@ def run(repo, artifact_dir):
         },
         "negative_controls": negatives,
         "interpretation_limit": (
-            "Finite witnesses for selected local constraints only. This script is not an OWL parser or reasoner; "
-            "imports and the complete ontologies are not resolved. Rejected closed finite structures do not make "
-            "an open-world RDF graph unsatisfiable merely because an assertion is omitted."
+            "Solo se consideran testigos finitos de restricciones locales seleccionadas. Este script no analiza OWL ni actúa como razonador; "
+            "no resuelve las importaciones ni las ontologías completas. El rechazo de una estructura finita cerrada no vuelve "
+            "insatisfacible un grafo RDF de mundo abierto por la mera omisión de una afirmación."
         ),
     }
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repo", required=True, help="checkout that contains the pinned local Turtle files")
+    parser.add_argument("--repo", required=True, help="copia de trabajo que contiene los archivos Turtle locales fijados")
     args = parser.parse_args()
     artifact_dir = Path(__file__).resolve().parent
     repo = Path(args.repo).resolve()
