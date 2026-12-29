@@ -1,0 +1,109 @@
+{
+  "artifact": "Complemento documental F-0001 · control de enlaces dinámicos en OCEL",
+  "status": "candidato local; no integrado; fuera de E-05 y del piloto",
+  "base_commit": "58914a5579c52c296058e235e3d99fda1e71f4d9",
+  "local_branch": "codex/f0001-ocel-dynamic-relationships-20261229",
+  "issue": 3,
+  "source_id": "SRC-0451",
+  "source": {
+    "authors": [
+      "Alessandro Gianola",
+      "Zeeshan Hameed",
+      "Marco Montali",
+      "Anjo Seidel",
+      "Mathias Weske",
+      "Sarah Winkler"
+    ],
+    "title": "Detecting Dynamic Relationships in Object-Centric Event Logs",
+    "year": 2026,
+    "version": "arXiv:2604.13053v1",
+    "posted_date": "2026-03-17",
+    "doi": "10.48550/arXiv.2604.13053",
+    "official_pdf_url": "https://arxiv.org/pdf/2604.13053v1",
+    "official_html_url": "https://arxiv.org/html/2604.13053v1",
+    "license": "CC BY 4.0",
+    "license_evidence": "La página HTML oficial de la misma versión indica CC BY 4.0; atribución en ref/pub/SRC-0451_gianola-et-al-arxiv-2604.13053v1_ATTRIBUTION.txt.",
+    "path": "ref/pub/SRC-0451_gianola-et-al-arxiv-2604.13053v1.pdf",
+    "bytes": 394160,
+    "pages": 8,
+    "sha256": "b008e4cb6f1ae6adf6cb4ec55a85cc6215bf45d0b7ae4e5540f39f4f0aa63ed3"
+  },
+  "source_id_allocation": {
+    "catalogue_base_max": "SRC-0447",
+    "open_pull_requests_checked": {
+      "460": {
+        "head": "9db067bceb1c6fc198f2ac6a007cf3f22ec15369",
+        "source_ids": [
+          "SRC-0437"
+        ]
+      },
+      "461": {
+        "head": "072140de9d6e736a5938fc1d0aa324d250ac6d40",
+        "source_ids": []
+      },
+      "462": {
+        "head": "3ca52fb84e1b9b34cfdc79a7e21490f3ca1ffdce",
+        "source_ids": []
+      },
+      "463": {
+        "head": "a3baf6c7e6f2d5bdc348cbb41cdc0ca204528503",
+        "source_ids": [
+          "SRC-0448",
+          "SRC-0449",
+          "SRC-0450"
+        ]
+      },
+      "464": {
+        "head": "df5d967190e5c78e87e841b09b60e23df3581a4c",
+        "source_ids": []
+      }
+    },
+    "next_unclaimed_local_id": "SRC-0451",
+    "claim_status": "local provisional allocation; reconcile catalog placement after #463"
+  },
+  "control": {
+    "fixture": "fixture.json",
+    "checker": "checker.py",
+    "result": "result.json",
+    "comparison": "comparison.json",
+    "positive_branch_assertion": "one[\"status\"] == \"conditional_projection\"",
+    "other_positive_branch": "many[\"status\"] == \"diagnostic_only\"; synthetic additive diagnostic only",
+    "negative_controls": [
+      "missing_cardinality",
+      "parameter_semantics_without_update_rules",
+      "multiple_reference_objects",
+      "same_type_endpoints",
+      "snapshot_many_to_many_without_reification"
+    ],
+    "result_sha256": "2ca1f233ea43582edbd9a4ec320e44baa7515329c671542829f9280488aa2183",
+    "previous_corrected_package_zip_sha256": "4396075ec77f362c9f191c3950902358dc00716adb4b9d26d90270271f27a3b2"
+  },
+  "limits": [
+    "Control sintético de una proyección construida; no es una implementación general de OCEL ni un razonador.",
+    "No prueba ejecución federada, identidad de episodio, cese, mandato, autoridad ni ejercicio real.",
+    "No es una decisión E-05, no se cuenta como I y no altera piloto ni cohorte."
+  ],
+  "verification": {
+    "two_runs_byte_identical": true,
+    "run_output_sha256": [
+      "2ca1f233ea43582edbd9a4ec320e44baa7515329c671542829f9280488aa2183",
+      "2ca1f233ea43582edbd9a4ec320e44baa7515329c671542829f9280488aa2183"
+    ],
+    "result_json_sha256": "2ca1f233ea43582edbd9a4ec320e44baa7515329c671542829f9280488aa2183",
+    "source_pdf_hash_unchanged": true,
+    "fixture_hash_unchanged": true,
+    "git_diff_check": "pasó",
+    "routes": [
+      "ref/pub/SRC-0451_gianola-et-al-arxiv-2604.13053v1.pdf",
+      "ref/pub/SRC-0451_gianola-et-al-arxiv-2604.13053v1_ATTRIBUTION.txt",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/README.md",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/fixture.json",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/checker.py",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/result.json",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/comparison.json",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/executions.json",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/manifest.json",
+      "registro-investigacion/replicacion/f0001-ocel-dynamic-relationships-20261229/SHA256SUMS"
+    ]
+  }
+}

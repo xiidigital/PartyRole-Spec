@@ -1,0 +1,29 @@
+{
+  "purpose": "Synthetic event log for a bounded interpretation check; no source data.",
+  "times_are_fixed": true,
+  "events": [
+    {
+      "id": "event-01",
+      "activity": "set_calibration_profile",
+      "time": "2032-01-15T10:00:00Z",
+      "reference_type": "sensor",
+      "reference_object": "sensor-amber",
+      "objects": [
+        {"type": "sensor", "id": "sensor-amber"},
+        {"type": "profile", "id": "profile-lab-1"}
+      ]
+    },
+    {
+      "id": "event-02",
+      "activity": "change_calibration_profile",
+      "time": "2032-02-15T10:00:00Z",
+      "reference_type": "sensor",
+      "reference_object": "sensor-amber",
+      "objects": [
+        {"type": "sensor", "id": "sensor-amber"},
+        {"type": "profile", "id": "profile-lab-2"}
+      ]
+    }
+  ],
+  "relation_types": {"many_type": "sensor", "one_type": "profile"}
+}
