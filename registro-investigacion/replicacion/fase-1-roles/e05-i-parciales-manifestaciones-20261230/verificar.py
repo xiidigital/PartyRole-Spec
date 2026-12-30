@@ -41,6 +41,10 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals):
  for ident in set(EXPECTED)|EXCLUDED:
   if ident not in saldo or saldo[ident]["estado_414"]!="P":fail("no estaba P en saldo "+ident)
  if sum(1 for r in source_rows if r["id"] in {v[0] for v in EXPECTED.values()})!=14:fail("SRC nuevos incorrectos")
+ w281=sm["SRC-0462"]
+ if "Applied Ontology 13(3), pp. 181–200" not in w281["notes"] or "Comparative Philosophy 13(3)" in w281["notes"]:fail("revista incorrecta en SRC-0462")
+ p281=next((x for x in proposals if x["identidad"]=="W2810426850"),None)
+ if not p281 or "Applied Ontology 13(3), pp. 181–200" not in p281["manifestacion"]:fail("revista incorrecta en propuesta W281")
  w=sm["SRC-0471"]
  if w["doi"]!="10.55917/2151-6014.1808" or "10.31979/2151-6014(2025).160208" not in w["notes"]:fail("DOI recomendado/impreso no se conservan por separado")
  if "no se afirma equivalencia binaria" not in w["notes"].lower():fail("límite de equivalencia de W714 ausente")
@@ -61,6 +65,8 @@ def main():
  source_rows=rows((repo/SOURCES).read_bytes());pilot_rows=rows((repo/PILOT).read_bytes())
  saldo_rows=rows(gitshow(repo,BASE+":"+SALDO));proposals=rows((P/"propuestas.csv").read_bytes())
  out=validate(source_rows,pilot_rows,saldo_rows,proposals)
+ w281_work=m["identity_crosswalks"].get("W2810426850",{}).get("identified_published_work","")
+ if w281_work!="Applied Ontology 13(3), pp. 181–200":fail("revista incorrecta en crosswalk W281")
  for r in m["raw_record_bindings"]:
   data=json.loads(gitshow(repo,BASE+":"+r["path"]));rec=data["results"][r["index_zero_based"]]
   if rec.get("title")!=r["title"] or (rec.get("doi") or "")!=r["doi"]:fail("identidad RAW discordante")
@@ -76,11 +82,15 @@ def main():
   def badmap():
    p=[dict(x) for x in proposals];p[0]["source_id"]="SRC-0470";validate(source_rows,pilot_rows,saldo_rows,p)
   def missing():validate(source_rows,pilot_rows,saldo_rows,proposals[:-1])
+  def wrongvenue():
+   s=[dict(x) for x in source_rows]
+   next(x for x in s if x["id"]=="SRC-0462")["notes"]=next(x for x in s if x["id"]=="SRC-0462")["notes"].replace("Applied Ontology 13(3)","Comparative Philosophy 13(3)")
+   validate(s,pilot_rows,saldo_rows,proposals)
   def wrongdoi():
    s=[dict(x) for x in source_rows]
    next(x for x in s if x["id"]=="SRC-0471")["doi"]="10.31979/2151-6014(2025).160208"
    validate(s,pilot_rows,saldo_rows,proposals)
-  for f in (badstage,badmap,missing,wrongdoi):reject(f);tests+=1
+  for f in (badstage,badmap,missing,wrongdoi,wrongvenue):reject(f);tests+=1
   out["controles_negativos_rechazados"]=tests
  print(json.dumps(out,ensure_ascii=False,sort_keys=True))
 if __name__=="__main__":main()
