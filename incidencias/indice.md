@@ -930,3 +930,8 @@ César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Diez cotejos textuales de E-05
 
 César Benjamín · [Expediente de diez decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). Se proponen nueve I parciales y una E1 de etapa 2, todas con P en etapa 1. Las claves históricas SRC-007 y SRC-S-1071 se preservan; no se transfieren los identificadores W como filas nuevas. No se cambia la cohorte de 2.346 ni los recibos. La propuesta requiere revisión exacta; Fase 1 abierta.
+
+
+### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Tres I parciales con manifestación abierta y licencia explícita
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): se proponen W7150830168 (arXiv v1, CC BY 4.0), W4380086090 (versión final IEEE Access, artículo CC BY 4.0 separado de la cubierta institucional VTT) y W4406802503 (PDF editorial Informatica, CC BY 3.0). Etapa 1 conserva P; etapa 2 propone I parcial con límites explícitos. Trece identidades del grupo de 16 y las reservas SRC-S-0358, SRC-S-1103 y SRC-S-1108 permanecen P. Proyección condicionada, no integrada ni sumada a #468–#470; exige reconciliación posterior.

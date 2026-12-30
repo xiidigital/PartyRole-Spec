@@ -4,6 +4,12 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · tres I parciales con manifestación y licencia fijadas · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): desde la base `58914a5579c52c296058e235e3d99fda1e71f4d9` se proponen tres I parciales de etapa 2 para W7150830168, W4380086090 y W4406802503, con P preservada en etapa 1, identificadores SRC-0455–0457, versiones y licencias explícitas y PDF atribuido bajo `ref/pub/`. La publicación de la revista de 2023 se conserva sin la cubierta VTT; el PDF de Informatica presenta discrepancia entre el año impreso 2024 y la cita autogenerada 2025. Las otras 13 I parciales del bloque anterior permanecen P; SRC-S-0358, SRC-S-1103 y SRC-S-1108 no cambian. La reserva consta en [#76/8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029). No se modifican recibos ni listas de citas.
+
+Proyección solo de este lote sobre la base exacta, si llegara a integrarse sin cambios previos: 818/2.346 decisiones (286 I, 492 E1, 30 E2, 10 D), 1.528 pendientes (1.517 P y 11 A), 317 I globales, 901 filas de piloto y 433 fuentes. El estado integrado permanece en 815/2.346, 1.531 P/A, 314 I, 898 filas de piloto y 430 fuentes. Reconciliar después de #460–#470; la revisión automática limpia de #470 no equivale a aprobación formal ni fusión. Fase 1 sigue abierta, sin saturación acreditada.
+
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.

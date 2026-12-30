@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-30 (CDMX) · E-05 · tres I parciales con fuentes abiertas exactas
+
+[Expediente](replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): con base exacta `58914a5579c52c296058e235e3d99fda1e71f4d9`, añadí tres propuestas I parciales de etapa 2 para W7150830168, W4380086090 y W4406802503; etapa 1 permanece P. La identidad y pertinencia se apoyan en dos cotejos concordantes informados en #131/8206666652. Verifiqué manifestación, DOI, licencia, bytes y SHA-256; el artículo de IEEE Access conserva solo pp. físicas 2–28 del VTT y excluye su cubierta. La discrepancia 2024/2025 en la cita OJS de Informatica queda explícita. Se reservaron SRC-0455–0457 en #76/8208680029. Trece propuestas del grupo original de 16 permanecen P por puertas no resueltas; SRC-S-0358, SRC-S-1103 y SRC-S-1108 tampoco cambian. Sin nuevas consultas de citas, sin modificación de recibos y sin decisión integrada. La propuesta requiere revisión exacta y conciliación después de #460–#470. La fase 1 permanece abierta.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
