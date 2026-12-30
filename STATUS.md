@@ -2,6 +2,10 @@
 
 Fecha de actualización: 2026-12-27
 
+## E-05 · Tres dictámenes para revisión · 30-12-2026 CDMX
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-tres-dictamenes-w185-w300-w201981-20261230/README.md), vinculado a [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131): propuestas para W1853045484 (I parcial de etapa 2, conserva P en etapa 1), W3008751917 (E1 de etapa 1) y W2019818855 (E1 de etapa 1). No se adjuntan originales, resúmenes literales, respuestas crudas, huellas privadas ni datos de adquisición. Estado integrado de main permanece en 815/2.346 definitivas, 1.531 P/A, 314 I, 430 fuentes y 898 filas piloto. Si se integra el lote: 818/2.346, 1.528 P/A (1.517 P y 11 A), 315 I globales, 431 fuentes y 901 filas; sin nuevos recibos, las cifras de citas quedarían en 297/315 entrantes y 298/315 salientes. La fase sigue abierta.
+
 ## Estado general
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
