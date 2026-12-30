@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## 2026-12-30 (CDMX) · W2538601868 · cotejo textual de manifestación preprint
+
+[Expediente](replicacion/fase-1-roles/e05-w2538601868-20261230/README.md): dos lecturas concordantes de la manifestación que declara ser preprint del manuscrito publicado por Springer y lleva el DOI exacto. La propuesta conserva P en etapa 1 y plantea I parcial de etapa 2 solo para composición de equipos/recursos y roles en procesos. Localizadores: fig. 1, p. 3; §3.1 y def. 1, pp. 8–9; def. 2 y ejemplo, pp. 9–10; §§3.4–3.5, pp. 13–16. No se infieren continuidad de adscripción, mandato, autoridad jurídica ni acto; no se presenta como VOR ni se adjunta el PDF. Base `58914a5579c52c296058e235e3d99fda1e71f4d9`; revisión e integración pendientes; sin cambios integrados a 815/2.346 ni a 1.531 P/A.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
