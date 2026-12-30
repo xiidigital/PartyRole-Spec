@@ -930,3 +930,7 @@ César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Diez cotejos textuales de E-05
 
 César Benjamín · [Expediente de diez decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). Se proponen nueve I parciales y una E1 de etapa 2, todas con P en etapa 1. Las claves históricas SRC-007 y SRC-S-1071 se preservan; no se transfieren los identificadores W como filas nuevas. No se cambia la cohorte de 2.346 ni los recibos. La propuesta requiere revisión exacta; Fase 1 abierta.
+
+### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Lote E-05 sin alta de catálogo
+
+César Benjamín · [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md). Se proponen 23 disposiciones en 39 claves del saldo fijo (9 E1, 12 E2 y 2 D) y se separan 16 propuestas de I, que permanecen P. W7124141022 enlaza a la fila P retenida W2214661414; no hay alta de fuente ni cambio del saldo o adjudicación semántica. SRC-S-0358 permanece P por límite de criterio. Proyección condicionada, no integrada; Fase 1 sigue abierta.

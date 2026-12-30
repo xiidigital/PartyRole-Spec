@@ -1,8 +1,12 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-30
 
 ## Estado general
+
+### E-05 · Lote sin alta de catálogo de #131 · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md): se preparan 23 disposiciones para 39 claves P del saldo fijo: 9 E1 textuales de etapa 2, 12 E2 de etapa 2 y 2 D de etapa 1. Dieciséis I parciales quedan separadas y P por puertas de versión, acceso, licencia o reserva. W2214661414 permanece P y se agrega como fila retenida para el destino directo de W7124141022; no añade decisión. No se modifica catálogo, adjudicación semántica ni saldo. SRC-S-0358, SRC-S-1103 y SRC-S-1108 siguen P. Proyección solo de este paquete sobre la base 58914a55: 838/2.346 decisiones, 1.508 P/A, 314 I globales, 922 filas de piloto y 430 fuentes. No está integrado ni se suma a #468/#469; revisión formal pendiente.
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
