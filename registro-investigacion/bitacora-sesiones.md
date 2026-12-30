@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+### 30-12-2026 · E-05 · Custodia documental de W7239712623
+
+César Benjamín · Se verificó la manifestación pública de Riley Moher, *Mining For Meaning: Formalization and Implementation of Ontology-Driven Process Mining*, CEUR-WS Vol. 4274. El registro de recuperación fija el acceso en 2026-12-30, sin hora conservada; el original de siete páginas declara CC BY 4.0 en portada, tiene 1.101.216 bytes y SHA-256 `ee78475c960b9bd8f8a6a7f01d20d80e94d52d638df1724546e0c7201d821ece`. La primera lectura fue selectiva (pp. 3–4); una segunda lectura independiente confirmó la arquitectura conceptual inspeccionable y las semánticas de participación. No se acredita lectura integral ni una regla explícita de asignación de instancia de rol a una parte. SRC-0473 queda reservado provisionalmente; W7239712623 permanece P. La corrección de custodia está propuesta en [#473](https://github.com/xiidigital/PartyRole-Spec/pull/473); no cambia catálogo, piloto, saldo o conteos.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.

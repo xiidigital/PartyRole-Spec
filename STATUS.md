@@ -1,8 +1,12 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-30
 
 ## Estado general
+
+### E-05 · Custodia de W7239712623 · 30-12-2026
+
+[Expediente de custodia](registro-investigacion/replicacion/fase-1-roles/custodia-w7239712623-20261230/README.md) y [PR #473](https://github.com/xiidigital/PartyRole-Spec/pull/473): la manifestación CEUR-WS Vol. 4274 de Riley Moher declara CC BY 4.0 en portada y queda preservada íntegra con atribución y verificador. Acceso registrado el 30-12-2026; lectura selectiva de pp. 3–4 y segunda lectura independiente de arquitectura conceptual y semánticas de participación, sin acreditar lectura integral. SRC-0473 está reservado provisionalmente y aún no se añade al catálogo. W7239712623 permanece P; no cambian piloto, saldo ni conteos. PR #473 sigue abierto a revisión exacta.
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 

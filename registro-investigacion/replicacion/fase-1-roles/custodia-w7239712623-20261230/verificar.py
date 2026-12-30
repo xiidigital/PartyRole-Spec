@@ -19,6 +19,10 @@ def main() -> None:
     assert len(data) == manifest["bytes"], (len(data), manifest["bytes"])
     assert actual_sha == manifest["sha256"], (actual_sha, manifest["sha256"])
     assert data.startswith(b"%PDF-") and b"%%EOF" in data[-2048:]
+    assert manifest["access_date"] == "2026-12-30"
+    assert manifest["reading_level"]["full_text_read"] is False
+    assert "lectura selectiva" in manifest["reading_level"]["scope"].lower()
+    assert manifest["scientific_state"].startswith("P;")
 
     info = subprocess.run(["pdfinfo", str(PDF)], check=True, capture_output=True, text=True).stdout
     pages_match = re.search(r"^Pages:\s+(\d+)\s*$", info, re.MULTILINE)
