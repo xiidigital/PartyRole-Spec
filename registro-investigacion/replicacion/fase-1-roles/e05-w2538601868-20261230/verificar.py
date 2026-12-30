@@ -5,6 +5,8 @@ import io
 import json
 import pathlib
 import subprocess
+import re
+from urllib.parse import urlsplit
 
 BASE = '58914a5579c52c296058e235e3d99fda1e71f4d9'
 W = 'W2538601868'
@@ -22,6 +24,19 @@ def strip_once(data,block,label):
     block=block.encode('utf-8'); require(data.count(block)==1,f'adenda faltante o duplicada: {label}'); return data.replace(block,b'',1)
 def csv_bytes(records):
     out=io.StringIO(newline=''); w=csv.DictWriter(out,fieldnames=list(records[0].keys()),lineterminator='\n'); w.writeheader(); w.writerows(records); return out.getvalue().encode('utf-8')
+def contains_private_reference(text):
+    without_urls = re.sub(r"(?i)https?://[^\s<>\"')\]]+", "", text)
+    if re.search(r"(?i)file://|\blocalhost\b", without_urls):
+        return True
+    if re.search(r"(?<![A-Za-z0-9])/(?:[A-Za-z0-9._-]+/)+", without_urls):
+        return True
+    if re.search(r"(?<![0-9])(?:10(?:\.[0-9]{1,3}){3}|127(?:\.[0-9]{1,3}){3}|192\.168(?:\.[0-9]{1,3}){2}|172\.(?:1[6-9]|2[0-9]|3[01])(?:\.[0-9]{1,3}){2})(?![0-9])", text):
+        return True
+    for host in re.findall(r"(?i)https?://([^/\s?#)]+)", text):
+        host = host.rsplit('@', 1)[-1].split(':', 1)[0].lower().rstrip('.')
+        if host not in {'github.com', 'www.github.com', 'api.github.com', 'doi.org', 'www.doi.org'}:
+            return True
+    return False
 def validate(base,candidate,decision,evidence_dir):
     pilot0,pilot1=rows(base['pilot']),rows(candidate['pilot']); sources0,sources1=rows(base['sources']),rows(candidate['sources']); cohort=rows(base['cohort'])
     require(len(cohort)==2346 and len({r['identidad'] for r in cohort})==2346 and sum(r['identidad']==W for r in cohort)==1,'identidad fija o censo incorrecto')
@@ -53,7 +68,7 @@ def validate(base,candidate,decision,evidence_dir):
     for k in PATHS: require(decision['base_file_blobs'][k]==blob_sha(base[k]),f'blob base incorrecto: {k}')
     require(not any(p.name.lower().endswith('.pdf') for p in evidence_dir.iterdir()),'PDF en expediente')
     text=(evidence_dir/'README.md').read_text()+ (evidence_dir/'decision.json').read_text()
-    require('/workspace/' not in text and 'bd01de6597f04f022e62a4946f80961c947627b363b46a85a0ea67e87000a8fa' not in text and 'idus.us' not in text,'detalle privado de adquisición')
+    require(not contains_private_reference(text),'el expediente incluye referencias privadas de adquisición')
     return True
 def run_tests(base,candidate,decision,evidence_dir):
     bad=dict(candidate); r=rows(bad['pilot']); r[-1]=dict(r[-1]); r[-1]['etapa1']='I'; bad['pilot']=csv_bytes(r); reject(base,bad,decision,evidence_dir,'cambio de P en etapa 1')
