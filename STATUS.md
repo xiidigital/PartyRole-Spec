@@ -1,8 +1,8 @@
 # Estado de la investigación
 
-### E-05 · cotejo de manifestaciones con localizador textual · 30-12-2026
+### E-05 · lote textual y cruce bibliográfico · 30-12-2026
 
-[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md): desde la base 58914a55 se proponen 12 I parciales de etapa 2 y una E2 limitada al artículo JADEL W2726351085. Las 13 conservan P de etapa 1. W7148305360 permanece P por conflicto de DOI/manifestación; W41333509 y W7143260395, por falta de texto exacto y doble lectura trazables. No se redistribuyen ni se declara custodia de originales. Proyección de esta propuesta: 828/2.346, 1.507 P + 11 A, 326 I globales, 911 filas de piloto y 443 fuentes; main sigue 815/2.346, fase abierta.
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md): sobre la base 58914a55 se proponen 13 I parciales de etapa 2 y una E2 limitada al artículo JADEL W2726351085. Las 14 conservan P de etapa 1. W7148305360 se vincula a nivel de obra por título, autor, revista, volumen/número, año y páginas; los DOI recomendado e impreso se mantienen separados, sin equivalencia binaria. W41333509 y W7143260395 permanecen P por falta de texto exacto y doble lectura trazables. No se redistribuyen ni se declara custodia de originales. Proyección condicionada: 829/2.346, 1.506 P + 11 A, 327 I globales, 912 filas de piloto y 444 fuentes; main sigue 815/2.346, fase abierta.
 
 
 Fecha de actualización: 2026-12-27

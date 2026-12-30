@@ -2,7 +2,7 @@
 
 ## E-05 · manifestaciones leídas y decisiones parciales · 30-12-2026
 
-[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md), #131: se proponen 12 I parciales y E2 acotada a W2726351085. Las etapas 1 permanecen P. El lote excluye las tres filas ya propuestas en #471. W7148305360 permanece P por DOI/manifestación; W41333509 y W7143260395 por ausencia de doble lectura exacta trazable. Sin PDFs ni licencia inferida. Propuesta no integrada.
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md), #131: se proponen 13 I parciales y una E2 acotada a W2726351085. Las 14 etapas 1 permanecen P. Se excluyen las tres filas propuestas en #471. W7148305360 queda vinculado a nivel bibliográfico sin equiparar los DOI ni los archivos; W41333509 y W7143260395 siguen P por falta de cotejo textual exacto y doble lectura trazables. Sin PDF ni licencia inferida. Propuesta no integrada.
 
 
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX

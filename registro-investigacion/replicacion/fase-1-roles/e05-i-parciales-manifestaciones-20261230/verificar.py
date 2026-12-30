@@ -5,8 +5,8 @@ P=pathlib.Path(__file__).resolve().parent
 SALDO="registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/saldo-1534.csv"
 SOURCES="02-bibliografia/fuentes.csv"
 PILOT="registro-investigacion/piloto.csv"
-EXPECTED={"W1816593978":("SRC-0458","I"),"W4309648030":("SRC-0459","I"),"W2271630994":("SRC-0460","I"),"W7235830506":("SRC-0461","I"),"W2810426850":("SRC-0462","I"),"W2928296830":("SRC-0463","I"),"W136459803":("SRC-0464","I"),"W2298390610":("SRC-0465","I"),"W2939138998":("SRC-0466","I"),"W4396628904":("SRC-0467","I"),"W27809497":("SRC-0468","I"),"SRC-S-1083":("SRC-0469","I"),"W2726351085":("SRC-0470","E2")}
-EXCLUDED={"W7148305360","W41333509","W7143260395"}
+EXPECTED={"W7148305360":("SRC-0471","I"),"W1816593978":("SRC-0458","I"),"W4309648030":("SRC-0459","I"),"W2271630994":("SRC-0460","I"),"W7235830506":("SRC-0461","I"),"W2810426850":("SRC-0462","I"),"W2928296830":("SRC-0463","I"),"W136459803":("SRC-0464","I"),"W2298390610":("SRC-0465","I"),"W2939138998":("SRC-0466","I"),"W4396628904":("SRC-0467","I"),"W27809497":("SRC-0468","I"),"SRC-S-1083":("SRC-0469","I"),"W2726351085":("SRC-0470","E2")}
+EXCLUDED={"W41333509","W7143260395"}
 def sha(b):return hashlib.sha256(b).hexdigest()
 def blob(b):return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
 def rows(b):return list(csv.DictReader(io.StringIO(b.decode("utf-8"),newline="")))
@@ -19,9 +19,9 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals):
   if r["id"] in pm:fail("ID duplicado en piloto: "+r["id"])
   pm[r["id"]]=r
  if len(sm)!=len(source_rows):fail("ID duplicado en catálogo")
- if len(source_rows)!=443:fail("conteo de fuentes incorrecto")
- if len(pilot_rows)!=911:fail("conteo de piloto incorrecto")
- if len(proposals)!=13 or len({r["identidad"] for r in proposals})!=13:fail("propuestas incompletas o duplicadas")
+ if len(source_rows)!=444:fail("conteo de fuentes incorrecto")
+ if len(pilot_rows)!=912:fail("conteo de piloto incorrecto")
+ if len(proposals)!=14 or len({r["identidad"] for r in proposals})!=14:fail("propuestas incompletas o duplicadas")
  for ident,(src,decision) in EXPECTED.items():
   p=pm.get(ident)
   if not p:fail("falta fila de piloto "+ident)
@@ -40,10 +40,16 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals):
  saldo={r["clave"]:r for r in saldo_rows}
  for ident in set(EXPECTED)|EXCLUDED:
   if ident not in saldo or saldo[ident]["estado_414"]!="P":fail("no estaba P en saldo "+ident)
- if sum(1 for r in source_rows if r["id"] in {v[0] for v in EXPECTED.values()})!=13:fail("SRC nuevos incorrectos")
- return {"base":BASE,"propuestas":13,"I_parciales":12,"E2":1,"P_preservadas":3,"etapa1_P":13,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion":{"decisiones":828,"universo":2346,"P":1507,"A":11,"I_globales":326,"piloto":911,"catalogo":443}}
+ if sum(1 for r in source_rows if r["id"] in {v[0] for v in EXPECTED.values()})!=14:fail("SRC nuevos incorrectos")
+ w=sm["SRC-0471"]
+ if w["doi"]!="10.55917/2151-6014.1808" or "10.31979/2151-6014(2025).160208" not in w["notes"]:fail("DOI recomendado/impreso no se conservan por separado")
+ if "no se afirma equivalencia binaria" not in w["notes"].lower():fail("límite de equivalencia de W714 ausente")
+ if not any(x["identidad"]=="W7148305360" and "10.55917/2151-6014.1808" in x["doi"] and "10.31979/2151-6014(2025).160208" in x["manifestacion"] for x in proposals):fail("crosswalk bibliográfico de W714 incompleto")
+ j=next(x for x in proposals if x["identidad"]=="W2726351085")
+ if not all(s in j["localizador"] for s in ("figs. 7–8","reglas 10–16","§V")):fail("anclas de segunda lectura JADEL incompletas")
+ return {"base":BASE,"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion":{"decisiones":829,"universo":2346,"P":1506,"A":11,"I_globales":327,"piloto":912,"catalogo":444}}
 def main():
- ap=argparse.ArgumentParser();ap.add_argument("--repo",type=pathlib.Path,default=P.parents[5]);ap.add_argument("--pruebas",action="store_true");args=ap.parse_args();repo=args.repo.resolve()
+ ap=argparse.ArgumentParser();ap.add_argument("--repo",type=pathlib.Path,default=None);ap.add_argument("--pruebas",action="store_true");args=ap.parse_args();repo=(args.repo.resolve() if args.repo else pathlib.Path(subprocess.check_output(["git","-C",str(P),"rev-parse","--show-toplevel"],text=True).strip()).resolve())
  m=json.loads((P/"manifest.json").read_text(encoding="utf-8"))
  if m["base_commit"]!=BASE:fail("base distinta")
  for path,i in m["base_files"].items():
@@ -70,7 +76,11 @@ def main():
   def badmap():
    p=[dict(x) for x in proposals];p[0]["source_id"]="SRC-0470";validate(source_rows,pilot_rows,saldo_rows,p)
   def missing():validate(source_rows,pilot_rows,saldo_rows,proposals[:-1])
-  for f in (badstage,badmap,missing):reject(f);tests+=1
+  def wrongdoi():
+   s=[dict(x) for x in source_rows]
+   next(x for x in s if x["id"]=="SRC-0471")["doi"]="10.31979/2151-6014(2025).160208"
+   validate(s,pilot_rows,saldo_rows,proposals)
+  for f in (badstage,badmap,missing,wrongdoi):reject(f);tests+=1
   out["controles_negativos_rechazados"]=tests
  print(json.dumps(out,ensure_ascii=False,sort_keys=True))
 if __name__=="__main__":main()

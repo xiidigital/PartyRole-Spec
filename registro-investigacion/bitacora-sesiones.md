@@ -1,8 +1,8 @@
 # Bitácora de sesiones
 
-## E-05 · lote de manifestaciones y localizadores · 30-12-2026
+## E-05 · lote textual y cruce bibliográfico · 30-12-2026
 
-[Expediente](replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md): se proponen doce I parciales y una E2 limitada al artículo JADEL; las trece etapas 1 se mantienen P. El lote reutiliza los cotejos ya documentados en #131, no consulta ni descarga fuentes y no incorpora originales. W7148305360, W41333509 y W7143260395 permanecen P por los límites del expediente. Base integrada 815/2.346; proyección condicionada 828/2.346, no integrada.
+[Expediente](replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md): se proponen 13 I parciales y una E2 limitada a JADEL; las catorce etapas 1 conservan P. Se reutilizan cotejos y localizadores archivados, se añaden los anclajes de la segunda lectura reportada de JADEL y el cruce bibliográfico de W7148305360. Se mantienen separados los dos DOI, sin equivalencia binaria; no se descarga ni incorpora el PDF. W41333509 y W7143260395 permanecen P. Base integrada 815/2.346; proyección 829/2.346, no integrada.
 
 
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
