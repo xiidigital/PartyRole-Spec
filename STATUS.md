@@ -1,8 +1,13 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-30
 
 ## Estado general
+
+### E-05 · W2288284502 · I parcial de etapa 2 propuesta · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md): dos lecturas concordantes del §2.2, p. 10 impresa, en un extracto institucional de ocho páginas físicas de la tesis de Ghijsen. Se conserva P en etapa 1; la propuesta I parcial de etapa 2 se limita a la estructura organizacional de agentes, tareas, roles y relaciones que el pasaje explicita. La copia permanece privada y el PDF no se incorpora. No se afirma lectura íntegra, identidad persistente de adscripción, autoridad jurídica, mandato ni acto. Si se integra, la proyección será 816/2.346 decisiones (34,78 %), 1.530 P/A (1.519 P + 11 A), 315 I globales, 899 filas piloto y 431 fuentes; son cifras condicionadas, no el estado integrado. Sin cambios de citas, recibos o listas; la Fase 1 permanece abierta.
+
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
