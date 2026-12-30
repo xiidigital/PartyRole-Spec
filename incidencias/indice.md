@@ -930,3 +930,8 @@ César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Diez cotejos textuales de E-05
 
 César Benjamín · [Expediente de diez decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). Se proponen nueve I parciales y una E1 de etapa 2, todas con P en etapa 1. Las claves históricas SRC-007 y SRC-S-1071 se preservan; no se transfieren los identificadores W como filas nuevas. No se cambia la cohorte de 2.346 ni los recibos. La propuesta requiere revisión exacta; Fase 1 abierta.
+
+
+### 30-12-2026 UTC · E-05 · Cuatro disposiciones del saldo fijo (#131)
+
+[Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md). Responsable: César Benjamín. Desde main 58914a5579c52c296058e235e3d99fda1e71f4d9, se proponen tres D bibliográficos con destino directo a filas retenidas y una I parcial de etapa 2 para W4281395301. No se añade fuente para los D; SRC-0454 corresponde solo al artículo de Havur et al. y su PDF CC BY 4.0 intacto. El verificador exige preservar íntegros los archivos históricos de saldo, semántica y raw, además de las filas previas. Tres identidades adicionales siguen P tras 403/503. Proyección condicionada: 819/2.346 decisiones, 1.527 P/A, 315 I globales; nada se cuenta como integrado. Revisión exacta y conciliación con PRs de maestros anteriores pendientes.

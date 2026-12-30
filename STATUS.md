@@ -1104,3 +1104,8 @@ Los [dos contrastes posteriores a #431](registro-investigacion/replicacion/fase-
 ### 27-12-2026 · RQ-04 · Duración de la tenencia y del ejercicio
 
 El [contraste temporal](registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md) conserva un ejemplo de tenencia durante un lapso en Beretta al retirar PRO. En Hulstijn los extremos delimitan el ejercicio. Las dos pruebas mantienen indeterminadas la unicidad a igualdad de intervalo, la rectificación y la continuidad tras una baja. Siguen abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) en Fase 1, sin cambios en la selección.
+
+
+### 30-12-2026 UTC · E-05 · Lote de tres D y una I parcial propuesta
+
+La propuesta local de [cuatro disposiciones sobre el saldo fijo](registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md), vinculada con [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), enlaza tres duplicados a filas retenidas (W4307627311 → W7239505276; W2346845295 y W2401907043 → W7124211771) y propone I parcial de etapa 2 para W4281395301, preservando P de etapa 1. La copia de Havur et al. es CC BY 4.0, 15 páginas y se conserva intacta con atribución. W7170086280, W2217881103 y W4391957742 continúan P por falta de cotejo verificable del ejemplar exacto. Nada está integrado. Proyección únicamente sobre la base fijada: 819/2.346 decisiones y 1.527 P/A si se integra el lote; no se declara saturación ni cierre de Fase 1.
