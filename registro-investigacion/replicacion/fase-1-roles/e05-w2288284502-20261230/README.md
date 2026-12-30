@@ -28,4 +28,4 @@ Desde un checkout con el commit base exacto disponible, ejecutar:
 python registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/verificar.py --repo . --candidate-dir . --pruebas
 ```
 
-La verificación no necesita el PDF privado ni conexión de red. Si se tiene autorización personal para verificar el ejemplar en el entorno privado donde se conserva, se puede añadir `--pdf <ruta-privada>`; el programa comprueba sus bytes y SHA-256, sin copiar el archivo. Los controles negativos rechazan cambio de etapa, duplicación de la identidad o alteración de filas previas.
+La verificación no necesita el PDF privado ni conexión de red. Si se tiene autorización personal para verificar el ejemplar en el entorno privado donde se conserva, se puede añadir `--pdf <ruta-privada>`; el programa comprueba sus bytes y SHA-256, sin copiar el archivo. Cinco controles negativos rechazan el cambio de P en etapa 1, la duplicación de identidad, la desvinculación entre fuente e identidad y la mutación de P en los insumos de saldo y adjudicación semántica.

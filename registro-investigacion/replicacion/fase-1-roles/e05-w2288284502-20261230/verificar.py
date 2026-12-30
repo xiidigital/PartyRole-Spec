@@ -49,6 +49,8 @@ def validate(base, candidate, decision):
     sem = [r for r in rows(base['semantic']) if r['identidad'] == W]
     require(len(saldo) == 1 and saldo[0]['estado_414'] == 'P', 'la identidad no conserva P única en el saldo base')
     require(len(sem) == 1 and sem[0]['decision_semantica'] == 'P', 'la adjudicación semántica base no conserva P única')
+    require(candidate['saldo'] == base['saldo'], 'se modificó el saldo del candidato')
+    require(candidate['semantic'] == base['semantic'], 'se modificó la adjudicación semántica del candidato')
     require(cr[:-1] == br and cs[:-1] == bs, 'se alteró, reordenó o eliminó una fila anterior')
     require(len(cr) == 899 and sum(r['etapa2'] == 'I' for r in cr) == 315, 'conteo piloto propuesto incorrecto')
     require(len(cs) == 431, 'conteo de catálogo propuesto incorrecto')
@@ -116,6 +118,19 @@ def main():
         try: validate(base, bad, decision)
         except AssertionError: print('negativo correcto: desvinculación de fuente e identidad rechazada')
         else: raise AssertionError('no se rechazó la desvinculación')
+        for key, selector, field, label in [
+            ('saldo', 'clave', 'estado_414', 'saldo'),
+            ('semantic', 'identidad', 'decision_semantica', 'adjudicación semántica'),
+        ]:
+            bad = dict(candidate); records = rows(bad[key])
+            target = [record for record in records if record[selector] == W]
+            require(len(target) == 1 and target[0][field] == 'P', f'precondición de prueba negativa incumplida: {label}')
+            target[0][field] = 'I'
+            buf = io.StringIO(newline=''); writer = csv.DictWriter(buf, fieldnames=records[0].keys(), lineterminator='\n'); writer.writeheader(); writer.writerows(records)
+            bad[key] = buf.getvalue().encode()
+            try: validate(base, bad, decision)
+            except AssertionError: print(f'negativo correcto: cambio de P en {label} rechazado')
+            else: raise AssertionError(f'no se rechazó cambio de P en {label}')
     print('OK: fila P de origen preservada; una I parcial de etapa 2; 899 filas piloto, 431 fuentes; proyección 816/2346 y 1530 P/A no integrada.')
 
 if __name__ == '__main__':
