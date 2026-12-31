@@ -4,6 +4,11 @@ Fecha de actualización: 2026-12-27
 
 ## Estado general
 
+### E-05 · Custodia de W3186680930 · 30-12-2026
+
+[Expediente de custodia](registro-investigacion/replicacion/fase-1-roles/custodia-w3186680930-20261230/README.md): se preserva en `ref/pub/` la manifestación institucional exacta con atribución y aviso CC BY-SA 4.0. `SRC-S-0257` es la clave histórica de cohorte; `SRC-0475` se reserva provisionalmente para custodia y no se añade al catálogo. El expediente registra integridad y páginas, sin afirmar lectura analítica. W3186680930 permanece P; no cambian piloto, saldo ni conteos.
+
+
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.

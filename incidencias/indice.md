@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · Custodia documental de W3186680930 · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/custodia-w3186680930-20261230/README.md) · [seguimiento de la cohorte](https://github.com/xiidigital/PartyRole-Spec/issues/131): se preserva la manifestación institucional exacta, con atribución y aviso CC BY-SA 4.0. El ID `SRC-0475` es provisional y solo de custodia; no se agrega al catálogo. W3186680930 permanece P y no cambia la selección científica.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.

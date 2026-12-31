@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+### 30-12-2026 · E-05 · Custodia documental de W3186680930
+
+César Benjamín · Se conserva el PDF institucional exacto de Jaime Ramos Romero en e-Spacio UNED bajo `ref/pub/SRC-0475_ramos-romero-2016.pdf`. El registro de acceso disponible fija la fecha en 2026-12-30, sin hora. La copia tiene 80 páginas, 4.106.705 bytes y SHA-256 `3a08de497746213219d0913100632c84dcd0ca569835270ad97f95dc610cbed9`; el aviso de licencia consignado para el ejemplar es CC BY-SA 4.0 y se mantiene la atribución. Esta anotación documenta custodia e integridad, no lectura analítica. W3186680930 permanece P; no se agrega una fila al catálogo ni cambia el piloto, saldo o conteos. `SRC-0475` queda provisional para custodia.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
