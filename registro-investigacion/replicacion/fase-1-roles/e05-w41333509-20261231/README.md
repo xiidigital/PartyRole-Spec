@@ -14,9 +14,9 @@ La lectura dirigida de §4.5.1 y tabla 4.1, pp. impresas 68–69, separa respons
 
 La propuesta es un comparador conceptual parcial de asignación, cumplimiento y responsabilidad. No demuestra identidad persistente de una adscripción, continuidad temporal, autoridad jurídica, mandato ni un acto real ejecutado por una persona u organización. No se afirma lectura integral.
 
-## Derechos y datos de custodia
+## Derechos y consulta analítica
 
-El ejemplar tiene derechos reservados. El PDF no se adjunta ni se redistribuye. Este expediente no contiene la fecha de acceso de la copia, su huella, ruta de adquisición ni otros datos de custodia. El ID `SRC-0476` se reserva provisionalmente para el dictamen; no se añade a `main` hasta la integración.
+Fecha UTC de consulta analítica del ejemplar: **2026-12-30**. El nivel fue una lectura dirigida de la portada, §4.5.1, tabla 4.1 y §5; no se afirma lectura integral. La obra tiene derechos reservados y no se afirma permiso de redistribución. `SRC-0476` se reserva provisionalmente para la fuente bibliográfica; no se añade a `main` hasta la integración.
 
 ## Proyección condicionada
 

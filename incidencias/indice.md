@@ -2,7 +2,7 @@
 
 ## E-05 · W41333509 · propuesta I parcial de etapa 2 · #131
 
-[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/README.md). Responsable: César Benjamín. La identidad fija conserva P en etapa 1; se propone I parcial de etapa 2, acotada a §4.5.1, tabla 4.1, pp. impresas 68–69, y §5, pp. 79–80. No se incorpora el PDF ni datos de custodia. `SRC-0476` queda provisional y no se cuenta hasta revisión e integración legítimas. Reserva coordinada en [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753); seguimiento científico en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/README.md). Responsable: César Benjamín. La identidad fija conserva P en etapa 1; se propone I parcial de etapa 2, acotada a §4.5.1, tabla 4.1, pp. impresas 68–69, y §5, pp. 79–80. No se divulgan datos de custodia. `SRC-0476` queda provisional y no se cuenta hasta revisión e integración legítimas. Reserva coordinada en [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753); seguimiento científico en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
 
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 

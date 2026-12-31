@@ -6,7 +6,7 @@ Fecha de actualización: 2026-12-27
 
 ### E-05 · W41333509 · I parcial de etapa 2 propuesta · 30-12-2026
 
-[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/README.md): dos lecturas concordantes de pasajes localizados en la tesis doctoral identificada por DOI. Se conserva P en etapa 1; la propuesta de etapa 2 se limita a asignación de sujetos/agentes a roles de actor, cumplimiento, delegación y responsabilidad dentro del modelo conceptual. No se publica el PDF ni datos de custodia. `SRC-0476` queda propuesto provisionalmente. Si se integra sobre esta base, el corte fijo pasaría condicionalmente a 816/2.346 decisiones y 1.530 pendientes (1.519 P + 11 A); el piloto pasaría a 899 filas y el catálogo a 431 fuentes. El estado integrado sigue en 815/2.346, 1.531 P/A, 898 filas y 430 fuentes hasta que ocurra una integración legítima. No cambian citas, recibos ni listas.
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/README.md): dos lecturas concordantes de pasajes localizados en la tesis doctoral identificada por DOI. Se conserva P en etapa 1; la propuesta de etapa 2 se limita a asignación de sujetos/agentes a roles de actor, cumplimiento, delegación y responsabilidad dentro del modelo conceptual. No se divulgan datos de custodia. `SRC-0476` queda propuesto provisionalmente. Si se integra sobre esta base, el corte fijo pasaría condicionalmente a 816/2.346 decisiones y 1.530 pendientes (1.519 P + 11 A); el piloto pasaría a 899 filas y el catálogo a 431 fuentes. El estado integrado sigue en 815/2.346, 1.531 P/A, 898 filas y 430 fuentes hasta que ocurra una integración legítima. No cambian citas, recibos ni listas.
 
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX

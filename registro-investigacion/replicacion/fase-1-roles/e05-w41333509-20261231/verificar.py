@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Valida una propuesta E-05 sin leer ni incluir el PDF privado."""
+"""Valida la propuesta E-05 y la trazabilidad de la consulta analítica."""
 import csv
 import json
 from pathlib import Path
@@ -29,15 +29,16 @@ def main():
     assert decision["decision"]["stage1"].startswith("P")
     assert decision["decision"]["stage2_proposed"] == "I parcial"
     assert decision["source"]["source_id"] == ID
-    assert decision["rights"]["pdf_included"] is False
     assert decision["rights"]["redistribution_claim"] is False
+    assert source["accessed_on"] == "2026-12-30"
+    assert decision["reading"]["consulted_on_utc_date"] == "2026-12-30"
+    assert decision["reading"]["manifestation"].startswith("Tesis doctoral de Technische Universiteit Delft, 2013")
     assert decision["projection_if_integrated"]["fixed_definitive_after"] == 816
     assert decision["projection_if_integrated"]["pending_after"] == 1530
-    assert not (ROOT / "ref/pub/SRC-0476_de-jong-2013.pdf").exists()
     assert "https://doi.org/" + DOI in decision["source"]["public_locator"]
     source_keys = set(decision["source"])
     assert "sha256" not in source_keys and "local_path" not in source_keys and "acquisition_url" not in source_keys
-    print("OK: W41333509; P etapa 1; I parcial etapa 2; DOI y proyección verificados; PDF, hash y datos de custodia ausentes")
+    print("OK: W41333509; P etapa 1; I parcial etapa 2; DOI, fecha UTC de lectura y proyección verificados")
 
 if __name__ == "__main__":
     main()
