@@ -1,8 +1,12 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-31
 
 ## Estado general
+
+### PR-10 · OFBiz: fila sintética observada tras reinicio · 31-12-2026 UTC
+
+[Expediente](registro-investigacion/replicacion/29-ofbiz-relacion-vigente-reinicio-20261231/README.md): una llamada a `createUpdatePartyRelationshipAndRoles` respondió HTTP 200 / `success` cuando la fila estaba dentro de su intervalo; la lectura posterior mantuvo una fila sin cambiar `fromDate`. Tras un reinicio, una consulta GET sin repetir la llamada devolvió la misma fila, aunque el reloj ya superaba `thruDate`. El control vencido de #462 y el servicio distinto de #461 se separan explícitamente. Es evidencia de una secuencia sintética acotada, no una regla general ni una decisión de cobertura. #29 sigue abierta; E-05 y los recuentos integrados no cambian.
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 

@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## PR-10 · OFBiz · relación sintética y lectura tras reinicio · 31-12-2026 UTC
+
+[Expediente](replicacion/29-ofbiz-relacion-vigente-reinicio-20261231/README.md). Se verificó una llamada a `createUpdatePartyRelationshipAndRoles` con HTTP 200 / `success` y una fila igual antes/después, con `fromDate` original pese a un parámetro de inicio distinto. Después de un reinicio del contenedor de prueba, una lectura GET, sin repetir la actualización, halló la misma fila; al momento de esa lectura el reloj ya había superado `thruDate`, por lo que se registra persistencia de la fila y no vigencia actual. El par negativo continuó vacío. #462 documenta el mismo servicio con una relación vencida y dos filas; #461 documenta otra llamada (`updatePartyRelationship`). Los resultados no son una comparación pareada ni una regla universal. Sin cambio de E-05 ni de cobertura global; #29 sigue abierta.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
