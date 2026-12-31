@@ -6,6 +6,8 @@
 
 Johannes de Jong, *A Method for Enterprise Ontology based Design of Enterprise Information Systems*, tesis doctoral, Technische Universiteit Delft, 2013. DOI público: <https://doi.org/10.4233/uuid:66c177e8-9da2-407a-83b4-fa80789a676e>. Se identifica una tesis; no se la presenta como artículo editorial.
 
+La fila del piloto conserva la clave fija `W41333509`; `SRC-0476` identifica únicamente el registro bibliográfico de la fuente.
+
 ## Alcance del dictamen
 
 La lectura dirigida de §4.5.1 y tabla 4.1, pp. impresas 68–69, separa responsabilidades de diseño de modelos, asignación de sujetos o agentes a `actor roles` y ejecución operacional. En §5, pp. impresas 79–80, reglas 6–9 y 14, el texto distingue cumplimiento concurrente o colectivo, delegación con responsabilidad retenida, automatización y trazabilidad de un hecho dentro del modelo organizacional. Parte de los fundamentos se atribuye a Dietz, ψ-theory y GSDP; no se reivindica originalidad de esas distinciones.

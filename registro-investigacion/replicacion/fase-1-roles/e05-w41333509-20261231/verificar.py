@@ -18,12 +18,14 @@ def main():
     catalog = rows(ROOT / "02-bibliografia/fuentes.csv")
     pilot = rows(ROOT / "registro-investigacion/piloto.csv")
     source_rows = [r for r in catalog if r["id"] == ID]
-    pilot_rows = [r for r in pilot if r["id"] == ID]
+    pilot_rows = [r for r in pilot if r["id"] == "W41333509"]
     assert len(source_rows) == 1 and len(pilot_rows) == 1
     source, item = source_rows[0], pilot_rows[0]
     assert source["doi"] == DOI and source["status"] == "I parcial etapa 2 propuesta"
+    assert item["id"] == "W41333509"
     assert item["etapa1"] == "P" and item["etapa2"] == "I"
     assert decision["decision"]["fixed_identity"] == "W41333509"
+    assert decision["decision"]["pilot_id"] == "W41333509"
     assert decision["decision"]["stage1"].startswith("P")
     assert decision["decision"]["stage2_proposed"] == "I parcial"
     assert decision["source"]["source_id"] == ID
