@@ -20,7 +20,7 @@ Fecha UTC de consulta analítica del ejemplar: **2026-12-30**. El nivel fue una 
 
 ## Proyección condicionada
 
-Sobre la base exacta `58914a5579c52c296058e235e3d99fda1e71f4d9`, si la propuesta se integrara: 816/2.346 decisiones fijas y 1.530 pendientes (1.519 P + 11 A); 315 I globales; 899 filas de piloto y 431 fuentes. Los recibos entrantes (297/314) y las listas salientes (298/314) no cambian. Estas cifras son solo proyección de la propuesta; el estado integrado permanece 815/2.346, 1.531 P/A, 314 I, 898 filas y 430 fuentes.
+Sobre la base exacta `58914a5579c52c296058e235e3d99fda1e71f4d9`, si la propuesta se integrara: 816/2.346 decisiones fijas y 1.530 pendientes (1.519 P + 11 A); 315 I globales; 899 filas de piloto y 431 fuentes. Sin capturas nuevas, la cobertura proyectada sería 297/315 recibos entrantes y 298/315 listas salientes. Estas cifras son solo proyección de la propuesta; el estado integrado permanece 815/2.346, 1.531 P/A, 314 I, 898 filas y 430 fuentes, con coberturas actuales de 297/314 y 298/314.
 
 Seguimiento científico: [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Reserva provisional: [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753).
 

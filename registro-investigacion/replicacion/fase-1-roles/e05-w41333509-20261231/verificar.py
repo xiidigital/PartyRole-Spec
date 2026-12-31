@@ -35,6 +35,8 @@ def main():
     assert decision["reading"]["manifestation"].startswith("Tesis doctoral de Technische Universiteit Delft, 2013")
     assert decision["projection_if_integrated"]["fixed_definitive_after"] == 816
     assert decision["projection_if_integrated"]["pending_after"] == 1530
+    assert decision["projection_if_integrated"]["receipts_incoming"] == "297/315 proyectado; numerador sin cambio"
+    assert decision["projection_if_integrated"]["outgoing_lists"] == "298/315 proyectado; numerador sin cambio"
     assert "https://doi.org/" + DOI in decision["source"]["public_locator"]
     source_keys = set(decision["source"])
     assert "sha256" not in source_keys and "local_path" not in source_keys and "acquisition_url" not in source_keys
