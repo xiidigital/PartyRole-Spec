@@ -1,0 +1,32 @@
+# Propuesta E-05 de I parcial para W41333509
+
+**Estado:** P en etapa 1; se propone I parcial en etapa 2. La propuesta aún requiere revisión independiente exacta e integración legítima.
+
+## Identidad
+
+Johannes de Jong, *A Method for Enterprise Ontology based Design of Enterprise Information Systems*, tesis doctoral, Technische Universiteit Delft, 2013. DOI público: <https://doi.org/10.4233/uuid:66c177e8-9da2-407a-83b4-fa80789a676e>. Se identifica una tesis; no se la presenta como artículo editorial.
+
+## Alcance del dictamen
+
+La lectura dirigida de §4.5.1 y tabla 4.1, pp. impresas 68–69, separa responsabilidades de diseño de modelos, asignación de sujetos o agentes a `actor roles` y ejecución operacional. En §5, pp. impresas 79–80, reglas 6–9 y 14, el texto distingue cumplimiento concurrente o colectivo, delegación con responsabilidad retenida, automatización y trazabilidad de un hecho dentro del modelo organizacional. Parte de los fundamentos se atribuye a Dietz, ψ-theory y GSDP; no se reivindica originalidad de esas distinciones.
+
+La propuesta es un comparador conceptual parcial de asignación, cumplimiento y responsabilidad. No demuestra identidad persistente de una adscripción, continuidad temporal, autoridad jurídica, mandato ni un acto real ejecutado por una persona u organización. No se afirma lectura integral.
+
+## Derechos y datos de custodia
+
+El ejemplar tiene derechos reservados. El PDF no se adjunta ni se redistribuye. Este expediente no contiene la fecha de acceso de la copia, su huella, ruta de adquisición ni otros datos de custodia. El ID `SRC-0476` se reserva provisionalmente para el dictamen; no se añade a `main` hasta la integración.
+
+## Proyección condicionada
+
+Sobre la base exacta `58914a5579c52c296058e235e3d99fda1e71f4d9`, si la propuesta se integrara: 816/2.346 decisiones fijas y 1.530 pendientes (1.519 P + 11 A); 315 I globales; 899 filas de piloto y 431 fuentes. Los recibos entrantes (297/314) y las listas salientes (298/314) no cambian. Estas cifras son solo proyección de la propuesta; el estado integrado permanece 815/2.346, 1.531 P/A, 314 I, 898 filas y 430 fuentes.
+
+Seguimiento científico: [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Reserva provisional: [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753).
+
+## Verificación local
+
+Desde la raíz del repositorio, con Python 3:
+
+```sh
+python3 registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/verificar.py
+sha256sum -c registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/SHA256SUMS
+```
