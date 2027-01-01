@@ -1,12 +1,16 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-27
+Fecha de actualización: 2026-12-28
 
 ## Estado general
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
+
+### PR-11 · #119 · Esquemas vLEI como complemento documental · 28-12-2026 UTC
+
+[Expediente y copias fijadas](registro-investigacion/replicacion/119-contraste-vlei-schemas-20261228/README.md): tres JSON Schema v1.0.0 del commit GLEIF-IT/vLEI-schema `97850396f504bf8c4e19a42af3290e4b2618f50e`, conservados como originales canónicos `SRC-0448`–`SRC-0450` en `ref/pub/`; LICENSE Apache-2.0, manifiesto y verificador sintético en el expediente. Distinguen entidad legal, autorización para emitir ECR y credencial ECR de rol; no expresan por sí solos ID/intervalo de adscripción, mandato de negocio o acto. La corrección del P1 de custodia en #463 está pendiente de nueva revisión exacta; el catálogo pasa a 433 fuentes si se integra. Los seis comparadores base y las 36 filas `resultado_h11` siguen intactos, E-05 no cambia, H-11 continúa indeterminada y la Fase 1 permanece abierta.
 
 ### RM-ODP · Fundamentos y arquitectura · 27-12-2026 CDMX
 
