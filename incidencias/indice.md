@@ -953,3 +953,7 @@ César Benjamín · [Complemento documental reproducible](../registro-investigac
 
 ### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Lote E-05 sin alta de catálogo
 César Benjamín · [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md). Se proponen 23 disposiciones en 39 claves del saldo fijo (9 E1, 12 E2 y 2 D) y se separan 16 propuestas de I, que permanecen P. W7124141022 enlaza a la fila P retenida W2214661414; no hay alta de fuente ni cambio del saldo o adjudicación semántica. SRC-S-0358 permanece P por límite de criterio. Proyección condicionada, no integrada; Fase 1 sigue abierta.
+
+### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Tres I parciales con manifestación abierta y licencia explícita
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): se proponen W7150830168 (arXiv v1, CC BY 4.0), W4380086090 (versión final IEEE Access, artículo CC BY 4.0 separado de la cubierta institucional VTT) y W4406802503 (PDF editorial Informatica, CC BY 3.0). Etapa 1 conserva P; etapa 2 propone I parcial con límites explícitos. Trece identidades del grupo de 16 y las reservas SRC-S-0358, SRC-S-1103 y SRC-S-1108 permanecen P. Predecesor acumulado #470; proyección condicional 846/2.346, 1.500 P/A, 319 I globales, 930 filas piloto y 438 fuentes. No integrada.
