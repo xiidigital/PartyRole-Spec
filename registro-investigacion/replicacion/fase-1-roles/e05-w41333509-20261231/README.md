@@ -1,34 +1,26 @@
 # Propuesta E-05 de I parcial para W41333509
 
-**Estado:** P en etapa 1; se propone I parcial en etapa 2. La propuesta aún requiere revisión independiente exacta e integración legítima.
+**Estado:** P en etapa 1; se propone I parcial en etapa 2. Sigue pendiente de revisión independiente exacta e integración legítima.
 
-## Identidad
+## Identidad y fuente
 
-Johannes de Jong, *A Method for Enterprise Ontology based Design of Enterprise Information Systems*, tesis doctoral, Technische Universiteit Delft, 2013. DOI público: <https://doi.org/10.4233/uuid:66c177e8-9da2-407a-83b4-fa80789a676e>. Se identifica una tesis; no se la presenta como artículo editorial.
+Johannes de Jong, *A Method for Enterprise Ontology based Design of Enterprise Information Systems*, tesis doctoral, Technische Universiteit Delft, 2013. DOI: <https://doi.org/10.4233/uuid:66c177e8-9da2-407a-83b4-fa80789a676e>. `SRC-0476` identifica solo el registro bibliográfico; la fila del piloto conserva `W41333509`. La cita `@phdthesis{SRC0476,...}` en `02-bibliografia/referencias.bib` usa estos metadatos y no implica permiso para redistribuir el original. El expediente no incorpora PDF.
 
-La fila del piloto conserva la clave fija `W41333509`; `SRC-0476` identifica únicamente el registro bibliográfico de la fuente.
+La consulta analítica se registró el 2026-12-30. Fue una lectura dirigida de la portada, §4.5.1, tabla 4.1, pp. impresas 68–69, y §5, pp. impresas 79–80, reglas 6–9 y 14; no se afirma lectura integral. El texto separa diseño, asignación de sujetos o agentes a `actor roles`, cumplimiento, delegación y ejecución operacional. Parte de los fundamentos se atribuye a Dietz, ψ-theory y GSDP. No se reivindica originalidad de esas distinciones.
 
-## Alcance del dictamen
+La propuesta compara parcialmente asignación, cumplimiento y responsabilidad en el modelo organizacional. No demuestra identidad persistente de una adscripción, continuidad temporal, autoridad jurídica, mandato ni un acto real ejecutado por una persona u organización. No se afirma permiso de redistribución.
 
-La lectura dirigida de §4.5.1 y tabla 4.1, pp. impresas 68–69, separa responsabilidades de diseño de modelos, asignación de sujetos o agentes a `actor roles` y ejecución operacional. En §5, pp. impresas 79–80, reglas 6–9 y 14, el texto distingue cumplimiento concurrente o colectivo, delegación con responsabilidad retenida, automatización y trazabilidad de un hecho dentro del modelo organizacional. Parte de los fundamentos se atribuye a Dietz, ψ-theory y GSDP; no se reivindica originalidad de esas distinciones.
+## Reconciliación local y proyección
 
-La propuesta es un comparador conceptual parcial de asignación, cumplimiento y responsabilidad. No demuestra identidad persistente de una adscripción, continuidad temporal, autoridad jurídica, mandato ni un acto real ejecutado por una persona u organización. No se afirma lectura integral.
+El snapshot histórico publicado de #476 usó como base `58914a5579c52c296058e235e3d99fda1e71f4d9`; sus cifras antiguas quedan preservadas en esa historia. La base exacta de esta reconciliación es el candidato local corregido de #475 `e640f8b5f8c1a5a237e4ebce176dc6dfae3b04c4`, árbol `479cd3f9277d8b96cd23ebd92aa46560a4749a5f`. El head publicado actual de #476 es `0d3fe3cb3bb52983eaaf3907f1366b9154f8542a`; conserva como ancestro su head original `d9d73f138557bda7a29be3746031cc8d5c20ec7c`. La nueva base local #475 todavía no era ancestro de ese head. El merge local `53d64fb44236132fedccb46ea64a5d0de5adb24d` (árbol `46b08d3606f9c688a45f6b838c08ca560903d5a9`) tiene como padres, en orden, el predecesor local #475 y el head publicado actual #476.
 
-## Derechos y consulta analítica
+Contra la base local #475, el delta añade solo `W41333509` y `SRC-0476`, sin borrar ni cambiar filas previas. La proyección condicional acumulada sería 864/2.346 decisiones fijas y 1.482 pendientes (1.471 P + 11 A), 334 I globales, 948 filas de piloto y 454 fuentes. Las coberturas proyectadas serían 297/334 recibos entrantes y 298/334 listas salientes. Son cifras de candidato; el estado integrado no cambia aquí.
 
-Fecha UTC de consulta analítica del ejemplar: **2026-12-30**. El nivel fue una lectura dirigida de la portada, §4.5.1, tabla 4.1 y §5; no se afirma lectura integral. La obra tiene derechos reservados y no se afirma permiso de redistribución. `SRC-0476` se reserva provisionalmente para la fuente bibliográfica; no se añade a `main` hasta la integración.
+## Verificación reproducible
 
-## Proyección condicionada
-
-La base histórica `58914a5579c52c296058e235e3d99fda1e71f4d9` permanece documentada para la proyección. El predecesor local real es el candidato #475 `c9e48e16f514a21c4a347c3d2f603fe35dd01620`, tree `9561ef57c2054136834fdaa3922506f5f927a9e6`; el merge #476 `99c64495bdabfcb349055dd127e7e2bab0290398`, tree `b968f87798ce7412928aaea7ebac594c53c262d0`, tiene ese commit como primer padre y el head publicado #476 como segundo. Contra ese predecesor real, el delta añade solo W41333509 y SRC-0476. El head publicado #476 se conserva como segundo padre y sus dos filas nuevas se cotejan exactamente; su snapshot remoto no contiene por sí solo todas las filas acumuladas de #469–#475, que se preservan desde el primer padre local. Si la propuesta se integrara: 816/2.346 decisiones fijas y 1.530 pendientes (1.519 P + 11 A); 315 I globales; 899 filas de piloto y 431 fuentes. Sin capturas nuevas, la cobertura proyectada sería 297/315 recibos entrantes y 298/315 listas salientes. Estas cifras son solo proyección de la propuesta; el estado integrado permanece 815/2.346, 1.531 P/A, 314 I, 898 filas y 430 fuentes, con coberturas actuales de 297/314 y 298/314.
-
-Seguimiento científico: [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Reserva provisional: [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753).
-
-## Verificación local
-
-Desde la raíz del repositorio, con Python 3; `--pruebas` comprueba ancestry, árbol, padres, lista exacta de rutas, delta real, identidad/licencia y tres mutaciones negativas:
+Desde la raíz del repositorio, con Python 3, el verificador coteja los blobs exactos del predecesor y del merge, el head publicado actual y el histórico, la lista de rutas, los conteos, los metadatos bibliográficos y cuatro mutaciones negativas:
 
 ```sh
 python3 registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/verificar.py --pruebas
-sha256sum -c registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/SHA256SUMS
+(cd registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231 && sha256sum -c SHA256SUMS)
 ```
