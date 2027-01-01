@@ -16,9 +16,9 @@ Se conserva `etapa1 = P`: el resumen exacto asignable a la identidad no permití
 
 ## Efecto condicionado y orden
 
-La integración, si supera la revisión independiente y las puertas del repositorio, cambiaría la cohorte fija de 815 a 816 decisiones de 2.346 (34,78 %) y el saldo de 1.531 a 1.530 P/A (1.519 P y 11 A). El piloto pasaría de 898 a 899 filas, las I globales de 314 a 315 y el catálogo de 430 a 431 fuentes. Estas son proyecciones del PR, no cifras de `main`. Fase 1 continúa abierta; no se declara saturación.
+La integración, si supera la revisión independiente y las puertas del repositorio, cambiaría la cohorte fija de 815 a 816 decisiones de 2.346 (34,78 %) y el saldo de 1.531 a 1.530 P/A (1.519 P y 11 A). El piloto pasaría de 898 a 899 filas, las I globales de 314 a 315 y el catálogo de 433 a 434 fuentes en el predecesor acumulado exacto. Estas son proyecciones del PR, no cifras de `main`. Fase 1 continúa abierta; no se declara saturación.
 
-La reserva provisional SRC-0453 y el orden propuesto después de #460–#467 constan en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125). Este expediente no modifica las ramas de esos PR ni la cobertura integrada.
+La verificación toma como predecesor acumulado exacto `de60b868f36ff7e8200086750a7cf5f58850c714`; la reserva provisional SRC-0453 y el orden propuesto después de #460–#467 constan en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125). Este expediente no modifica las ramas de esos PR ni la cobertura integrada.
 
 ## Reproducción
 
