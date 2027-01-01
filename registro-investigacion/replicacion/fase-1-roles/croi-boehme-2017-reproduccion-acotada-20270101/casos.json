@@ -1,0 +1,50 @@
+{
+  "scope": "Synthetic finite fixtures for Böhme (2017), Definition 2.9 constraints 3-4 only",
+  "natural_types": ["Person"],
+  "role_types": ["MemberRole"],
+  "compartment_types": ["Organization"],
+  "relationship_types": ["Supervises"],
+  "fills": [["Person", "MemberRole"]],
+  "parts": [["Organization", "MemberRole"]],
+  "rel": [["MemberRole", "MemberRole"]],
+  "cases": [
+    {
+      "id": "one_assignment",
+      "objects": {"o1": "Person"},
+      "compartments": {"c1": "Organization"},
+      "roles": {"r1": "MemberRole"},
+      "plays": [["o1", "c1", "r1"]],
+      "links": [{"relation_type": "Supervises", "compartment": "c1", "pairs": []}]
+    },
+    {
+      "id": "two_same_type_instances_same_context",
+      "objects": {"o1": "Person"},
+      "compartments": {"c1": "Organization"},
+      "roles": {"r1": "MemberRole", "r2": "MemberRole"},
+      "plays": [["o1", "c1", "r1"], ["o1", "c1", "r2"]],
+      "links": [{"relation_type": "Supervises", "compartment": "c1", "pairs": []}]
+    },
+    {
+      "id": "same_instance_two_contexts",
+      "objects": {"o1": "Person"},
+      "compartments": {"c1": "Organization", "c2": "Organization"},
+      "roles": {"r1": "MemberRole"},
+      "plays": [["o1", "c1", "r1"], ["o1", "c2", "r1"]],
+      "links": [
+        {"relation_type": "Supervises", "compartment": "c1", "pairs": []},
+        {"relation_type": "Supervises", "compartment": "c2", "pairs": []}
+      ]
+    },
+    {
+      "id": "distinct_instances_two_contexts",
+      "objects": {"o1": "Person"},
+      "compartments": {"c1": "Organization", "c2": "Organization"},
+      "roles": {"r1": "MemberRole", "r2": "MemberRole"},
+      "plays": [["o1", "c1", "r1"], ["o1", "c2", "r2"]],
+      "links": [
+        {"relation_type": "Supervises", "compartment": "c1", "pairs": []},
+        {"relation_type": "Supervises", "compartment": "c2", "pairs": []}
+      ]
+    }
+  ]
+}
