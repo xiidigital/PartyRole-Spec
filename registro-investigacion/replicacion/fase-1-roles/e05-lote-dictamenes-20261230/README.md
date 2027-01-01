@@ -1,6 +1,6 @@
 # Lote E-05: tres duplicados y una inclusión parcial
 
-**Corte base.** Main 58914a5579c52c296058e235e3d99fda1e71f4d9. Issue [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Este paquete propone cuatro disposiciones sobre identidades ya pertenecientes al universo fijo. No modifica los insumos históricos de saldo ni las adjudicaciones semánticas previas.
+**Predecesor acumulado.** #468, commit `2a3a5b8c2e913d7647ddd4575d6a62590a7be15b`. Issue [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Este paquete propone cuatro disposiciones sobre identidades ya pertenecientes al universo fijo. No modifica los insumos históricos de saldo ni las adjudicaciones semánticas previas.
 
 La reserva provisional de SRC-0454, el estado de los tres casos que permanecen P y el orden de conciliación están registrados en [#76, comentario 8207135368](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8207135368).
 
@@ -29,7 +29,7 @@ La lectura no establece identidad persistente de la asignación, continuidad tra
 
 ## Estado y proyección
 
-Nada de este paquete está integrado. El corte integrado indicado para la base es 815 decisiones de 2.346 (283 I, 492 E1, 30 E2 y 10 D), con 1.531 pendientes (1.520 P y 11 A), 314 I globales, 898 filas de piloto y 430 fuentes. Si se integra este lote sobre la base exacta, la proyección es 819 decisiones (284 I, 492 E1, 30 E2 y 13 D), 1.527 pendientes (1.516 P y 11 A), 315 I globales, 902 filas de piloto y 431 fuentes. Estos valores no son el estado integrado; un merge previo de PR #468 u otra adenda compartida requiere conciliación y recálculo desde el head real.
+Nada de este paquete está integrado. El predecesor acumulado #468 proyecta 816 decisiones (284 I, 492 E1, 30 E2 y 10 D), 1.530 pendientes (1.519 P y 11 A), 315 I globales, 899 filas de piloto y 434 fuentes. Después de este delta #469, la proyección de la cadena es 820 decisiones (285 I, 492 E1, 30 E2 y 13 D), 1.526 pendientes (1.515 P y 11 A), 316 I globales, 903 filas de piloto y 435 fuentes. Son proyecciones, no integración; el verificador ancla al predecesor exacto y valida solo las cuatro filas y una fuente nuevas.
 
 ## Reproducción
 

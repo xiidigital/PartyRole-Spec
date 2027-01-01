@@ -1,8 +1,13 @@
 # Bitácora de sesiones
 
+### 01-01-2027 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 · Testigos finitos locales · PR #464
+
+El [expediente](replicacion/f0001-pro-pso-testigos-locales-20261229/README.md) registra un control reproducible de restricciones seleccionadas en PRO 1.6.3 y PSO 1.8.3. Los casos muestran que, con los mismos atributos, los nombres de `RoleInTime` admiten interpretaciones co-denotantes o distintas; en PSO se representa adquisición y pérdida sin orden ni sucesor impuesto por el fragmento. Pasaron los cuatro controles negativos especificados. Es una prueba acotada de testigos finitos: no se usó razonador, no se resolvieron importaciones ni se estableció consistencia OWL global; ese análisis queda pendiente. F-0001 sigue provisional y E-05 no cambia. El seguimiento está en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [PR #464](https://github.com/xiidigital/PartyRole-Spec/pull/464).
+
 ## PR-10 · Runtime OFBiz C1/C2 · PR #461 · 28-12-2026 UTC
 
 [Expediente y trazas saneadas](replicacion/29-ofbiz-c1c2-runtime-20261228/README.md): 18 llamadas del dispatcher real sobre fixture sintético (17 `success`, una excepción de actualización C1); seis lecturas previas al reinicio y doce lecturas de solo lectura en una nueva serie tras reabrir el mismo contenedor. El expediente separa la captura postreinicio nueva del resumen inicial cuyos HTML no se preservaron, conserva entradas completas, salidas saneadas, filas y hashes de 36 fuentes HTML. Verificador reproducible: 1/0/1 intervalos C→D y 1/1/1 control E→F. Contenedor detenido con volúmenes intactos; cobertura global #29 sigue 0/6 pendiente de revisión, sin cambio E-05 ni de los recuentos científicos. Esta entrada corresponde al runtime de #461; el ensayo discriminante separado de [#462](https://github.com/xiidigital/PartyRole-Spec/pull/462) se registra al final de esta bitácora.
+
 ## 2026-12-30 (CDMX) · W2288284502 · lectura localizada de tesis
 [Expediente](replicacion/fase-1-roles/e05-w2288284502-20261230/README.md): cotejo de la manifestación institucional de capítulo 2, ocho páginas físicas, con dos lecturas concordantes. §2.2, p. 10 impresa, sustenta una I parcial de etapa 2; P de etapa 1 se conserva. El PDF queda en almacenamiento local privado y no se incorpora por la restricción de uso comunicada. Reserva SRC-0453 en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125); revisión exacta pendiente. Sin cambios integrados a 815/2.346 ni a 1.531 P/A.
 

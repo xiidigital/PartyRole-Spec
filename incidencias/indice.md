@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## F-0001 · Testigos finitos locales de PRO y PSO · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3)
+
+[Expediente y reproducción](../registro-investigacion/replicacion/f0001-pro-pso-testigos-locales-20261229/README.md) · [PR #464](https://github.com/xiidigital/PartyRole-Spec/pull/464): el control sintético acepta dos interpretaciones para nombres de `RoleInTime` con iguales atributos y una estructura PSO con adquisición y pérdida sin relación de orden ni sucesor; rechaza los cuatro negativos del expediente. Son testigos finitos de restricciones seleccionadas, no consistencia OWL global. F-0001 permanece provisional; resolver importaciones y ejecutar un razonador siguen pendientes. No cambia E-05.
+
 ## E-05 · W2288284502 · #131 · propuesta parcial de etapa 2 · 30-12-2026
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md). Responsable: César Benjamín. La identidad fija conserva P en etapa 1; se propone I parcial, limitada a §2.2, p. 10 impresa, a partir de un extracto de ocho páginas leído en privado. El original no se incorpora. La reserva provisional SRC-0453 y el orden de conciliación posterior a #460–#467 están documentados en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125). Próxima acción: revisión exacta e independiente; bloqueo: no contar la propuesta ni actualizar el estado integrado antes de revisión y fusión legítimas.
@@ -939,7 +943,10 @@ César Benjamín · [Expediente de diez decisiones](../registro-investigacion/re
 ### 28-12-2026 · PR-10 / [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · Ensayo OFBiz C1/C2
 
 César Benjamín · [Expediente sintético](../registro-investigacion/replicacion/29-ofbiz-c1c2-discriminante-20261228/README.md) · [PR #462](https://github.com/xiidigital/PartyRole-Spec/pull/462). C1 observó la conservación de la clave original durante la actualización ordinaria y dos filas después de la llamada específica con un nuevo inicio; C2 dio 1/0/1 para dos tramos y 1/1/1 para uno continuo, con lecturas coincidentes tras reinicio. Resultado acotado a esta fixture, pendiente de revisión exacta; no modifica la cobertura global integrada ni cierra #29. Orden y colisiones de archivos compartidos registrados en [#76, comentario 8147798927](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8147798927).
+
 ### 28-12-2026 UTC · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) · Esquemas vLEI
+
 César Benjamín · [Complemento documental reproducible](../registro-investigacion/replicacion/119-contraste-vlei-schemas-20261228/README.md) sobre tres JSON Schema fijados al commit `97850396f504bf8c4e19a42af3290e4b2618f50e`. Distingue autorización para emisión de ECR y sus enlaces de un mandato o acto de negocio; `dt` es emisión, no inicio efectivo de adscripción. No añade escenarios ni cambia E-05 o las 36 valoraciones H-11 ND; revisión exacta pendiente.
+
 ### 30-12-2026 UTC · E-05 · Cuatro disposiciones del saldo fijo (#131)
 [Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md). Responsable: César Benjamín. Desde main 58914a5579c52c296058e235e3d99fda1e71f4d9, se proponen tres D bibliográficos con destino directo a filas retenidas y una I parcial de etapa 2 para W4281395301. No se añade fuente para los D; SRC-0454 corresponde solo al artículo de Havur et al. y su PDF CC BY 4.0 intacto. El verificador exige preservar íntegros los archivos históricos de saldo, semántica y raw, además de las filas previas. Tres identidades adicionales siguen P tras 403/503. Proyección condicionada: 819/2.346 decisiones, 1.527 P/A, 315 I globales; nada se cuenta como integrado. Revisión exacta y conciliación con PRs de maestros anteriores pendientes.

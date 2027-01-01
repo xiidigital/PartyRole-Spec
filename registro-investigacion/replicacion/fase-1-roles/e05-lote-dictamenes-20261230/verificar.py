@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import argparse,csv,hashlib,io,json,subprocess,sys
-BASE="58914a5579c52c296058e235e3d99fda1e71f4d9"
+BASE="2a3a5b8c2e913d7647ddd4575d6a62590a7be15b"
 PKG=Path("registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230")
 PILOT=Path("registro-investigacion/piloto.csv")
 SOURCES=Path("02-bibliografia/fuentes.csv")
@@ -55,7 +55,7 @@ def validate(repo,p,s):
  req(file_rows(repo/PKG/"adenda-fuentes.csv")==news,"adenda fuentes difiere")
  result=json.loads((repo/PKG/"resultado.json").read_text(encoding="utf-8"))
  req(result["status"]=="propuesta_local_no_integrada" and result["base_commit"]==BASE,"resultado/base inválidos")
- req(result["projection_if_integrated_directly_on_base"]["fixed_decisions"]==819,"proyección inválida")
+ req(result["projection_after_predecessor"]["fixed_decisions"]==820,"proyección acumulada inválida")
  return len(p),len(s)
 def neg(fn,p,s,repo,label):
  a=[dict(x) for x in p];b=[dict(x) for x in s];fn(a,b)

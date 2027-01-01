@@ -6,7 +6,7 @@ import json
 import pathlib
 import subprocess
 
-BASE = '58914a5579c52c296058e235e3d99fda1e71f4d9'
+BASE = 'de60b868f36ff7e8200086750a7cf5f58850c714'
 W = 'W2288284502'
 S = 'SRC-0453'
 DIR = 'registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230'
@@ -42,7 +42,7 @@ def validate(base, candidate, decision):
     cohort = rows(base['cohort'])
     require(len(cohort) == 2346 and len({r['identidad'] for r in cohort}) == 2346 and W in {r['identidad'] for r in cohort}, 'identidad fuera de la cohorte fija o censo incorrecto')
     require(len(br) == 898 and sum(r['etapa2'] == 'I' for r in br) == 314, 'conteo piloto base no coincide con main')
-    require(len(bs) == 430 and bs[-1]['id'] == 'SRC-0447', 'catálogo base no coincide con main')
+    require(len(bs) == 433 and bs[-1]['id'] == 'SRC-0450', 'catálogo del predecesor acumulado no coincide')
     require(sum(r['id'] == W for r in br) == 0, 'W2288284502 ya aparece en piloto base')
     require(sum(r['id'] == S for r in bs) == 0, 'SRC-0453 ya aparece en catálogo base')
     saldo = [r for r in rows(base['saldo']) if r['clave'] == W]
@@ -53,7 +53,7 @@ def validate(base, candidate, decision):
     require(candidate['semantic'] == base['semantic'], 'se modificó la adjudicación semántica del candidato')
     require(cr[:-1] == br and cs[:-1] == bs, 'se alteró, reordenó o eliminó una fila anterior')
     require(len(cr) == 899 and sum(r['etapa2'] == 'I' for r in cr) == 315, 'conteo piloto propuesto incorrecto')
-    require(len(cs) == 431, 'conteo de catálogo propuesto incorrecto')
+    require(len(cs) == 434, 'conteo de catálogo propuesto incorrecto')
     pr = cr[-1]; sr = cs[-1]
     require(pr['id'] == W and pr['etapa1'] == 'P' and pr['etapa2'] == 'I' and not pr['duplicado_de'], 'etapas o identidad propuestas incorrectas')
     require('§2.2, p. 10 impresa' in pr['motivo_etapa2'] and 'No establece identidad' in pr['motivo_etapa2'], 'alcance o límites no constan en la fila de piloto')
@@ -71,8 +71,6 @@ def validate(base, candidate, decision):
         require(text.count(start) == 1, f'adenda faltante o duplicada: {key}')
         i = text.index(start); j = text.index(end, i)
         restored_text = text[:i] + text[j:]
-        if key == 'status':
-            restored_text = restored_text.replace('Fecha de actualización: 2026-12-30', 'Fecha de actualización: 2026-12-27', 1)
         restored = restored_text.encode('utf-8')
         require(restored == base[key], f'se alteró contenido previo en {key}')
     require('816/2.346' in candidate['status'].decode('utf-8') and '1.530 P/A' in candidate['status'].decode('utf-8'), 'proyección condicionada ausente del STATUS')
@@ -131,7 +129,7 @@ def main():
             try: validate(base, bad, decision)
             except AssertionError: print(f'negativo correcto: cambio de P en {label} rechazado')
             else: raise AssertionError(f'no se rechazó cambio de P en {label}')
-    print('OK: fila P de origen preservada; una I parcial de etapa 2; 899 filas piloto, 431 fuentes; proyección 816/2346 y 1530 P/A no integrada.')
+    print('OK: fila P de origen preservada; una I parcial de etapa 2; 899 filas piloto, 434 fuentes; proyección 816/2346 y 1530 P/A no integrada.')
 
 if __name__ == '__main__':
     main()
