@@ -1,12 +1,16 @@
 # Estado de la investigación
 
-Fecha de actualización: 2026-12-28
+Fecha de actualización: 2027-01-01
 
 ## Estado general
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
+
+### F-0001 · Testigos finitos locales de PRO y PSO · #3 · 01-01-2027 UTC
+
+El [expediente reproducible](registro-investigacion/replicacion/f0001-pro-pso-testigos-locales-20261229/README.md), preparado para [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y registrado en [PR #464](https://github.com/xiidigital/PartyRole-Spec/pull/464), contrasta restricciones locales seleccionadas de PRO 1.6.3 y PSO 1.8.3 con testigos finitos sintéticos. Los controles distinguen nombres de `RoleInTime` co-denotantes o distintos con los mismos atributos y muestran adquisición/pérdida sin orden ni sucesor exigidos por el fragmento. Pasaron los controles negativos descritos en el expediente. No se ejecutó un razonador, no se resolvieron importaciones y no se probó la consistencia OWL global; esa prueba queda pendiente. F-0001 sigue provisional y E-05 no cambia.
 
 ### PR-11 · #119 · Esquemas vLEI como complemento documental · 28-12-2026 UTC
 
