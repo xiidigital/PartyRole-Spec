@@ -22,14 +22,25 @@ def require(ok, message):
 def parse(s):
     return datetime.strptime(s, "%Y-%m-%d %H:%M:%S.%f")
 
+def validate_runtime(rt):
+    require(rt["image_ref"].endswith(INDEX.split(":",1)[1]) and rt["image_index_digest"] == INDEX, "digest de índice OCI")
+    require(rt["image_platform_digest"] == PLATFORM and rt["image_config_digest"] == CONFIG, "manifest amd64 y digest de configuración")
+    require(rt["image_inspect"][0] == CONFIG, "docker image inspect .Id debe ser el digest de configuración")
+    require(rt["image_inspect"][1:5] == ["linux","amd64","24.09.09",REVISION], "versión, arquitectura y revisión")
+
 def main():
     ev = json.loads(EVIDENCE.read_text(encoding="utf-8"))
     require(ev["schema_version"] == 1 and ev["execution_completed"] is True and ev["halt_reason"] is None, "registro de ejecución completo")
     require(set(ev) == {"schema_version","run_id","runtime","fixture","preflight_reads","service_calls","reads","execution_completed","halt_reason","interpretation_limit","references","security","post_restart_check"}, "campos públicos permitidos")
     rt = ev["runtime"]
-    require(rt["image_ref"].endswith(INDEX.split(":",1)[1]) and rt["image_index_digest"] == INDEX, "digest de índice OCI")
-    require(rt["image_platform_digest"] == PLATFORM and rt["image_config_digest"] == CONFIG, "manifest amd64 y digest de configuración")
-    require(rt["image_inspect"][1:5] == ["linux","amd64","24.09.09",REVISION], "versión, arquitectura y revisión")
+    validate_runtime(rt)
+    wrong_first = dict(rt); wrong_first["image_inspect"] = [INDEX] + rt["image_inspect"][1:]
+    try:
+        validate_runtime(wrong_first)
+    except SystemExit:
+        pass
+    else:
+        require(False, "se aceptó el índice OCI como image_inspect .Id")
     require(rt["network_mode"] == "none" and rt["published_ports"] == "{}", "red aislada y sin puertos publicados")
     fixture = ev["fixture"]
     require(fixture["active_at_call"] is True, "intervalo vigente al instante de la llamada")
@@ -74,6 +85,7 @@ def main():
         require(forbidden not in serialized, "no incluir metadatos locales o de sesión")
     require("No se infiere una regla general" in ev["interpretation_limit"], "límite de interpretación")
     print("OK: OFBiz 24.09.09 y digests fijados")
+    print("CONTROL: image_inspect .Id se valida como config; índice, manifiesto y config permanecen separados")
     print("OK: fixture sintética y llamada compuesta única con relación vigente al reloj")
     print("OBSERVADO: HTTP 200/success; una fila conserva fromDate y thruDate")
     print("OBSERVADO: tras un reinicio, GET halló la misma fila; el reloj ya superaba thruDate")

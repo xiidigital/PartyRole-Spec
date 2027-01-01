@@ -17,11 +17,13 @@ Son fixtures y ejecuciones separados, no una comparación pareada de todos los d
 
 ## Entorno declarado
 
-OFBiz 24.09.09, revisión `71067f24d15fb567b00af4dedba5b6a626d2051b`; índice OCI `sha256:40e78b49325159ce105fa993e33a50dd99ce521c349766a5231c1f15df1e1f7d` y manifiesto linux/amd64 `sha256:6509a859846710e9d25be95df7013876059ac6002c79651b3e1494d543241fbb`. El registro declara `network=none`, sin puertos publicados, sin SQL y solo datos sintéticos. Se omiten el inventario local, IDs de contenedor y volumen, rutas del host, cookies, cuerpos HTML y referencias privadas de Library.
+OFBiz 24.09.09, revisión `71067f24d15fb567b00af4dedba5b6a626d2051b`; el pin de referencia y `image_index_digest` identifican el índice OCI, `image_platform_digest` identifica el manifiesto linux/amd64 y `image_config_digest` coincide con el primer elemento de `image_inspect` (`docker image inspect .Id`). Son objetos distintos del mismo pin; el registro no sustituye el índice por el config digest. El índice OCI `sha256:40e78b49325159ce105fa993e33a50dd99ce521c349766a5231c1f15df1e1f7d` y manifiesto linux/amd64 `sha256:6509a859846710e9d25be95df7013876059ac6002c79651b3e1494d543241fbb`. El registro declara `network=none`, sin puertos publicados, sin SQL y solo datos sintéticos. Se omiten el inventario local, IDs de contenedor y volumen, rutas del host, cookies, cuerpos HTML y referencias privadas de Library.
 
 ## Archivos y verificación
 
 `evidence.json` contiene la secuencia de servicios, las filas normalizadas, el reloj y las referencias públicas a #461/#462. `verify_evidence.py` valida el registro de forma local, sin red, Docker ni llamadas a OFBiz. `run_active_fixture.py` conserva una ruta de reproducción futura para la llamada sintética inicial y exige confirmación explícita; no reproduce automáticamente la lectura posterior al reinicio. El runner no se ejecutó al preparar este expediente.
+
+El control de runtime distingue los tres digests del mismo pin: el `image_ref` y `image_index_digest` nombran el índice OCI; `image_platform_digest` es el manifiesto linux/amd64; `image_config_digest` es el config digest. El primer elemento de `image_inspect` debe ser el config digest (`docker image inspect .Id`). Un fixture negativo sustituye ese valor por el índice y el verificador lo rechaza sin Docker.
 
 ```sh
 python3 verify_evidence.py
@@ -34,3 +36,10 @@ sha256sum -c SHA256SUMS
 ## Derechos y alcance de publicación
 
 No se redistribuyen imágenes, PDFs, páginas web, HTML de respuestas ni código fuente de OFBiz. Los archivos incluidos son una traza sintética saneada, documentación y scripts de acompañamiento. No se redistribuye material de terceros. La procedencia de ejecución se resume solo al nivel necesario para entender el resultado; el paquete no incluye datos locales del Mac.
+
+
+## Alcance acumulado de la rama
+
+El head publicado de #477 es `e24a8c8fd25bed44b261c6deddd0939df0c4619a`; conserva en su historia el #476 publicado `0d3fe3cb…` y el head original de #477 `f60b5926…`. El predecesor local corregido de #476 es `7db749368f6470c7abb3cf3b01070f020568cf50`; no se atribuye a ese head publicado una ascendencia que no tiene. El merge local `3d8401df2ff432474521691d1d182a622b14ad9a` tiene como padres, en orden, el candidato local #476 y el head publicado #477.
+
+La vista acumulada de la rama publicada puede mostrar expedientes heredados de #469–#476 antes de integrar esos predecesores. Al integrarlos en orden con `Create a merge commit`, el diff de #477 se reduce al expediente OFBiz #29 propio. La corrección de `image_inspect` y esta nota de alcance no cambian E-05 ni el catálogo.
