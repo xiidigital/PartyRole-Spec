@@ -1104,3 +1104,8 @@ Los [dos contrastes posteriores a #431](registro-investigacion/replicacion/fase-
 ### 27-12-2026 · RQ-04 · Duración de la tenencia y del ejercicio
 
 El [contraste temporal](registro-investigacion/replicacion/fase-1-roles/rq04-vigencia-433-20261227.md) conserva un ejemplo de tenencia durante un lapso en Beretta al retirar PRO. En Hulstijn los extremos delimitan el ejercicio. Las dos pruebas mantienen indeterminadas la unicidad a igualdad de intervalo, la rectificación y la continuidad tras una baja. Siguen abiertos [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) y [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) en Fase 1, sin cambios en la selección.
+
+
+### 28-12-2026 · PR-10 / #29 · OFBiz C1/C2 pendiente de revisión
+
+El ensayo sintético del [expediente C1/C2](registro-investigacion/replicacion/29-ofbiz-c1c2-discriminante-20261228/README.md) observó que la actualización ordinaria de `thruDate` conservó el `fromDate` original y que la llamada posterior al servicio específico, con `fromDate=2025-01-05`, dejó dos filas en esta fixture con fechas históricas. Para C2, dos tramos dieron 1/0/1 y uno continuo 1/1/1 en los mismos tres puntos; las lecturas posteriores al reinicio coincidieron con las previas. Son observaciones de este fixture y secuencia, no una regla general ni evidencia de una asignación real. [PR #462](https://github.com/xiidigital/PartyRole-Spec/pull/462) permanece pendiente de revisión exacta; la cobertura integrada C1/C2 sigue en 0/6 y #29 continúa abierto. No hay cambio E-05.

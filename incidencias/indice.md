@@ -930,3 +930,8 @@ César Benjamín · [Seguimiento abierto](../registro-investigacion/replicacion/
 ### 27-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Diez cotejos textuales de E-05
 
 César Benjamín · [Expediente de diez decisiones](../registro-investigacion/replicacion/fase-1-roles/e05-diez-cotejos-textuales-20261227/README.md). Se proponen nueve I parciales y una E1 de etapa 2, todas con P en etapa 1. Las claves históricas SRC-007 y SRC-S-1071 se preservan; no se transfieren los identificadores W como filas nuevas. No se cambia la cohorte de 2.346 ni los recibos. La propuesta requiere revisión exacta; Fase 1 abierta.
+
+
+### 28-12-2026 · PR-10 / [#29](https://github.com/xiidigital/PartyRole-Spec/issues/29) · Ensayo OFBiz C1/C2
+
+César Benjamín · [Expediente sintético](../registro-investigacion/replicacion/29-ofbiz-c1c2-discriminante-20261228/README.md) · [PR #462](https://github.com/xiidigital/PartyRole-Spec/pull/462). C1 observó la conservación de la clave original durante la actualización ordinaria y dos filas después de la llamada específica con un nuevo inicio; C2 dio 1/0/1 para dos tramos y 1/1/1 para uno continuo, con lecturas coincidentes tras reinicio. Resultado acotado a esta fixture, pendiente de revisión exacta; no modifica la cobertura global integrada ni cierra #29. Orden y colisiones de archivos compartidos registrados en [#76, comentario 8147798927](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8147798927).
