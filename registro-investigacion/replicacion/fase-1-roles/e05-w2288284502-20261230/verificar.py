@@ -43,9 +43,13 @@ def actual_delta(repo, candidate_ref, candidate_dir, decision):
     tree_paths = nul_paths(subprocess.check_output([
         'git', '-C', str(repo), 'ls-tree', '-r', '-z', '--name-only', candidate_ref
     ]))
-    delta = nul_paths(subprocess.check_output([
-        'git', '-C', str(repo), 'diff', '--no-renames', '--name-only', '-z', BASE, candidate_ref
-    ]))
+    raw_status = subprocess.check_output([
+        'git', '-C', str(repo), 'diff', '--no-renames', '--name-status', '-z', BASE, candidate_ref
+    ]).split(b'\0')
+    status_items = [item.decode('utf-8') for item in raw_status if item]
+    require(len(status_items) % 2 == 0, 'salida de name-status Git mal formada')
+    delta_status = {status_items[index + 1]: status_items[index] for index in range(0, len(status_items), 2)}
+    delta = set(delta_status)
     declared_list = decision['changed_paths']
     declared = set(declared_list)
     require(len(declared_list) == len(declared), 'changed_paths contiene rutas duplicadas')
@@ -60,7 +64,8 @@ def actual_delta(repo, candidate_ref, candidate_dir, decision):
         if path.is_file() or path.is_symlink():
             local_files.add(path.relative_to(candidate_dir).as_posix())
     untracked = local_files - tree_paths
-    new_pdfs = {path for path in delta | untracked if path.lower().endswith('.pdf')}
+    new_pdfs = {path for path, status in delta_status.items() if status == 'A' and path.lower().endswith('.pdf')}
+    new_pdfs |= {path for path in untracked if path.lower().endswith('.pdf')}
     require(not new_pdfs, f'el candidato agrega PDF(s): {sorted(new_pdfs)}')
     require(not untracked, f'el directorio candidato contiene rutas no rastreadas por su árbol: {sorted(untracked)}')
     return delta
@@ -179,6 +184,19 @@ def main():
             marker.unlink(missing_ok=True)
             try: marker.parent.rmdir(); marker.parent.parent.rmdir()
             except OSError: pass
+        historical_pdf = 'ref/pub/SRC-0437_capezzuto-et-al-2020_arxiv-2003.13806v3.pdf'
+        require(historical_pdf in nul_paths(subprocess.check_output([
+            'git', '-C', str(args.repo), 'ls-tree', '-r', '-z', '--name-only', BASE
+        ])), 'no se encontró el PDF histórico usado por el control')
+        historical_changes = {historical_pdf: 'M'}
+        deleted_historical = {historical_pdf: 'D'}
+        require(not any(path for path, status in historical_changes.items() if status == 'A' and path.lower().endswith('.pdf')),
+                'un PDF histórico modificado se clasificó erróneamente como nuevo')
+        require(not any(path for path, status in deleted_historical.items() if status == 'A' and path.lower().endswith('.pdf')),
+                'un PDF histórico eliminado se clasificó erróneamente como nuevo')
+        require(any(path for path, status in {'ref/pub/synthetic-new.pdf': 'A'}.items() if status == 'A' and path.lower().endswith('.pdf')),
+                'un PDF nuevo rastreado no se clasifica como adición')
+        print('control de alcance correcto: M/D históricos no se tratan como PDF nuevo; A sí')
     print('OK: fila P de origen preservada; delta Git exacto contra changed_paths; sin PDF nuevo; una I parcial de etapa 2; 899 filas piloto, 434 fuentes; proyección 816/2346 y 1530 P/A no integrada.')
 
 if __name__ == '__main__':

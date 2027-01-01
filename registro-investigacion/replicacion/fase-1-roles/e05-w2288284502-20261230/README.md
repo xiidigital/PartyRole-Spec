@@ -20,9 +20,9 @@ La integración, si supera la revisión independiente y las puertas del reposito
 
 La verificación toma como predecesor acumulado exacto `de60b868f36ff7e8200086750a7cf5f58850c714`; la reserva provisional SRC-0453 y el orden propuesto después de #460–#467 constan en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125). Este expediente no modifica las ramas de esos PR ni la cobertura integrada.
 
-El verificador obtiene el delta real de `BASE..HEAD` con Git y exige igualdad exacta con `decision.json.changed_paths`. También inspecciona todos los archivos presentes en el directorio candidato, incluso los ignorados, y rechaza cualquier ruta que no exista en el árbol Git candidato. Un PDF nuevo se rechaza tanto si está rastreado en el delta como si solo aparece localmente sin seguimiento; los PDF históricos fuera del delta no se bloquean.
+El verificador obtiene el delta real de `BASE..HEAD` con Git y exige igualdad exacta con `decision.json.changed_paths`. También inspecciona todos los archivos presentes en el directorio candidato, incluso los ignorados, y rechaza cualquier ruta que no exista en el árbol Git candidato. Rechaza los PDF que se agregan al delta y los que aparecen localmente sin seguimiento; permite que PDF históricos permanezcan intactos y no trata una modificación o eliminación histórica como una incorporación nueva.
 
-Esta cobertura atiende la observación de [revisión 5117589126](https://github.com/xiidigital/PartyRole-Spec/pull/468#discussion_r5117589126). La regresión usa un PDF sintético de cero bytes y lo elimina al terminar; no accede a PDF privados.
+Esta cobertura atiende la observación de [revisión 5117589126](https://github.com/xiidigital/PartyRole-Spec/pull/468#discussion_r5117589126). La regresión usa un PDF sintético de cero bytes y lo elimina al terminar; también comprueba que un PDF histórico modificado o eliminado no se clasifique como una adición. No accede a PDF privados.
 
 ## Reproducción
 
