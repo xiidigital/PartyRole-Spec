@@ -4,6 +4,16 @@
 
 [Expediente y reproducción](../registro-investigacion/replicacion/f0001-pro-pso-testigos-locales-20261229/README.md) · [PR #464](https://github.com/xiidigital/PartyRole-Spec/pull/464): el control sintético acepta dos interpretaciones para nombres de `RoleInTime` con iguales atributos y una estructura PSO con adquisición y pérdida sin relación de orden ni sucesor; rechaza los cuatro negativos del expediente. Son testigos finitos de restricciones seleccionadas, no consistencia OWL global. F-0001 permanece provisional; resolver importaciones y ejecutar un razonador siguen pendientes. No cambia E-05.
 
+## E-05 · W2288284502 · #131 · propuesta parcial de etapa 2 · 30-12-2026
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md). Responsable: César Benjamín. La identidad fija conserva P en etapa 1; se propone I parcial, limitada a §2.2, p. 10 impresa, a partir de un extracto de ocho páginas leído en privado. El original no se incorpora. La reserva provisional SRC-0453 y el orden de conciliación posterior a #460–#467 están documentados en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125). Próxima acción: revisión exacta e independiente; bloqueo: no contar la propuesta ni actualizar el estado integrado antes de revisión y fusión legítimas.
+## E-05 · manifestaciones leídas y decisiones parciales · 30-12-2026
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md), #131: se proponen 13 I parciales y una E2 acotada a W2726351085. Las 14 etapas 1 permanecen P. Se excluyen las tres filas propuestas en #471. W7148305360 queda vinculado a nivel bibliográfico sin equiparar los DOI ni los archivos; W41333509 y W7143260395 siguen P por falta de cotejo textual exacto y doble lectura trazables. Sin PDF ni licencia inferida. Propuesta no integrada.
+
+## E-05 · tres disposiciones puntuales · #131 · 30-12-2026
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-tres-dictamenes-w185-w300-w201981-20261230/README.md): W1853045484, I parcial propuesta de etapa 2 con P conservada en etapa 1; W3008751917 y W2019818855, E1 de etapa 1. No incluye PDFs, abstracts literales ni datos privados. Proyección acumulada tras #474: 863/2.346; no integrada. Próxima acción: revisión exacta; bloqueo: no actualizar el estado integrado antes de una integración legítima.
+
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
@@ -943,3 +953,17 @@ César Benjamín · [Expediente sintético](../registro-investigacion/replicacio
 ### 28-12-2026 UTC · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) · Esquemas vLEI
 
 César Benjamín · [Complemento documental reproducible](../registro-investigacion/replicacion/119-contraste-vlei-schemas-20261228/README.md) sobre tres JSON Schema fijados al commit `97850396f504bf8c4e19a42af3290e4b2618f50e`. Distingue autorización para emisión de ECR y sus enlaces de un mandato o acto de negocio; `dt` es emisión, no inicio efectivo de adscripción. No añade escenarios ni cambia E-05 o las 36 valoraciones H-11 ND; revisión exacta pendiente.
+
+### 30-12-2026 UTC · E-05 · Cuatro disposiciones del saldo fijo (#131)
+[Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md). Responsable: César Benjamín. Desde main 58914a5579c52c296058e235e3d99fda1e71f4d9, se proponen tres D bibliográficos con destino directo a filas retenidas y una I parcial de etapa 2 para W4281395301. No se añade fuente para los D; SRC-0454 corresponde solo al artículo de Havur et al. y su PDF CC BY 4.0 intacto. El verificador exige preservar íntegros los archivos históricos de saldo, semántica y raw, además de las filas previas. Tres identidades adicionales siguen P tras 403/503. Proyección condicionada: 819/2.346 decisiones, 1.527 P/A, 315 I globales; nada se cuenta como integrado. Revisión exacta y conciliación con PRs de maestros anteriores pendientes.
+
+### Aclaración acumulativa de #469 · corrección de revisión
+
+La proyección 819/2.346, 1.527 pendientes y 315 I globales conservada arriba corresponde al snapshot histórico de #469 calculado sobre main antes de #468. Sobre el predecesor acumulado #468 (816 decisiones, 1.530 pendientes y 315 I globales), #469 proyecta 820 decisiones, 1.526 pendientes (1.515 P + 11 A), 316 I globales, 903 filas piloto y 435 fuentes. Ninguna de estas cifras condicionales se cuenta como integración.
+
+### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Lote E-05 sin alta de catálogo
+César Benjamín · [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md). Se proponen 23 disposiciones en 39 claves del saldo fijo (9 E1, 12 E2 y 2 D) y se separan 16 propuestas de I, que permanecen P. W7124141022 enlaza a la fila P retenida W2214661414; no hay alta de fuente ni cambio del saldo o adjudicación semántica. SRC-S-0358 permanece P por límite de criterio. Proyección condicionada, no integrada; Fase 1 sigue abierta.
+
+### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Tres I parciales con manifestación abierta y licencia explícita
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): se proponen W7150830168 (arXiv v1, CC BY 4.0), W4380086090 (versión final IEEE Access, artículo CC BY 4.0 separado de la cubierta institucional VTT) y W4406802503 (PDF editorial Informatica, CC BY 3.0). Etapa 1 conserva P; etapa 2 propone I parcial con límites explícitos. Trece identidades del grupo de 16 y las reservas SRC-S-0358, SRC-S-1103 y SRC-S-1108 permanecen P. Predecesor acumulado #470; proyección condicional 846/2.346, 1.500 P/A, 319 I globales, 930 filas piloto y 438 fuentes. No integrada.

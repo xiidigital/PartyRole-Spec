@@ -1,8 +1,22 @@
 # Estado de la investigación
 
 Fecha de actualización: 2027-01-01
+### E-05 · lote textual y cruce bibliográfico · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md): sobre el predecesor acumulado #471 se proponen 13 I parciales de etapa 2 y una E2 limitada al artículo JADEL W2726351085. Las 14 conservan P de etapa 1. W7148305360 se vincula a nivel de obra por título, autor, revista, volumen/número, año y páginas; los DOI recomendado e impreso se mantienen separados, sin equivalencia binaria. W41333509 y W7143260395 permanecen P por falta de texto exacto y doble lectura trazables. No se redistribuyen ni se declara custodia de originales. Proyección acumulada condicionada tras #472: 860/2.346 (301 I, 501 E1, 43 E2, 15 D), 1.486 P/A (1.475 P + 11 A), 332 I globales, 944 filas de piloto y 452 fuentes; main sigue 815/2.346, fase abierta.
+
+
 
 ## Estado general
+
+### E-05 · tres disposiciones propuestas · #131 · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-tres-dictamenes-w185-w300-w201981-20261230/README.md): W1853045484 conserva P en etapa 1 y propone I parcial de etapa 2; W3008751917 y W2019818855 proponen E1 de etapa 1. No se incluyen PDFs, abstracts literales, respuestas crudas ni datos privados. Proyección acumulada tras #474: 863/2.346, 1.483 P/A (1.472 P + 11 A), 333 I globales, 947 filas de piloto y 453 fuentes; main permanece 815/2.346. No integrada; revisión exacta pendiente.
+
+### E-05 · W2288284502 · I parcial de etapa 2 propuesta · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md): dos lecturas concordantes del §2.2, p. 10 impresa, en un extracto institucional de ocho páginas físicas de la tesis de Ghijsen. Se conserva P en etapa 1; la propuesta I parcial de etapa 2 se limita a la estructura organizacional de agentes, tareas, roles y relaciones que el pasaje explicita. La copia permanece privada y el PDF no se incorpora. No se afirma lectura íntegra, identidad persistente de adscripción, autoridad jurídica, mandato ni acto. Si se integra, la proyección será 816/2.346 decisiones (34,78 %), 1.530 P/A (1.519 P + 11 A), 315 I globales, 899 filas piloto y 434 fuentes; son cifras condicionadas, no el estado integrado. Sin cambios de citas, recibos o listas; la Fase 1 permanece abierta.
+
 
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
@@ -1117,3 +1131,17 @@ El [contraste temporal](registro-investigacion/replicacion/fase-1-roles/rq04-vig
 ### 28-12-2026 · PR-10 / #29 · OFBiz C1/C2 pendiente de revisión
 
 El ensayo sintético del [expediente C1/C2](registro-investigacion/replicacion/29-ofbiz-c1c2-discriminante-20261228/README.md) observó que la actualización ordinaria de `thruDate` conservó el `fromDate` original y que la llamada posterior al servicio específico, con `fromDate=2025-01-05`, dejó dos filas en esta fixture con fechas históricas. Para C2, dos tramos dieron 1/0/1 y uno continuo 1/1/1 en los mismos tres puntos; las lecturas posteriores al reinicio coincidieron con las previas. Son observaciones de este fixture y secuencia, no una regla general ni evidencia de una asignación real. [PR #462](https://github.com/xiidigital/PartyRole-Spec/pull/462) permanece pendiente de revisión exacta; la cobertura integrada C1/C2 sigue en 0/6 y #29 continúa abierto. No hay cambio E-05.
+### 30-12-2026 UTC · E-05 · Lote de tres D y una I parcial propuesta
+La propuesta local de [cuatro disposiciones sobre el saldo fijo](registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md), vinculada con [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), enlaza tres duplicados a filas retenidas (W4307627311 → W7239505276; W2346845295 y W2401907043 → W7124211771) y propone I parcial de etapa 2 para W4281395301, preservando P de etapa 1. La copia de Havur et al. es CC BY 4.0, 15 páginas y se conserva intacta con atribución. W7170086280, W2217881103 y W4391957742 continúan P por falta de cotejo verificable del ejemplar exacto. Nada está integrado. Proyección únicamente sobre la base fijada: 819/2.346 decisiones y 1.527 P/A si se integra el lote; no se declara saturación ni cierre de Fase 1.
+
+### Aclaración acumulativa de #469 · corrección de revisión
+
+La cifra 819/2.346 decisiones, 1.527 pendientes y 315 I globales que aparece en el corte anterior de #469 es la proyección histórica de ese PR calculada directamente sobre main, antes de incorporar el predecesor #468. La base acumulada de #468 es 816 decisiones y 1.530 pendientes; al aplicar el delta #469, la proyección acumulada es 820 decisiones, 1.526 pendientes (1.515 P + 11 A), 316 I globales, 903 filas piloto y 435 fuentes. Son proyecciones condicionales; el estado integrado no cambia.
+
+### E-05 · Lote sin alta de catálogo de #131 · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md): se preparan 23 disposiciones para 39 claves P del saldo fijo: 9 E1 textuales de etapa 2, 12 E2 de etapa 2 y 2 D de etapa 1. Dieciséis I parciales quedan separadas y P por puertas de versión, acceso, licencia o reserva. W2214661414 permanece P y se agrega como fila retenida para el destino directo de W7124141022; no añade decisión. No se modifica catálogo, adjudicación semántica ni saldo. SRC-S-0358, SRC-S-1103 y SRC-S-1108 siguen P. Sobre el predecesor acumulado #469, la proyección condicional es 843/2.346 decisiones, 1.503 P/A, 316 I globales, 927 filas de piloto y 435 fuentes. No está integrado; revisión formal pendiente.
+
+### E-05 · tres I parciales con manifestación y licencia fijadas · 30-12-2026
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): desde la base `58914a5579c52c296058e235e3d99fda1e71f4d9` se proponen tres I parciales de etapa 2 para W7150830168, W4380086090 y W4406802503, con P preservada en etapa 1, identificadores SRC-0455–0457, versiones y licencias explícitas y PDF atribuido bajo `ref/pub/`. La publicación de la revista de 2023 se conserva sin la cubierta VTT; el PDF de Informatica presenta discrepancia entre el año impreso 2024 y la cita autogenerada 2025. Las otras 13 I parciales del bloque anterior permanecen P; SRC-S-0358, SRC-S-1103 y SRC-S-1108 no cambian. La reserva consta en [#76/8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029). No se modifican recibos ni listas de citas.
+Sobre el predecesor acumulado #470, esta propuesta deja la proyección en 846/2.346 decisiones (288 I, 501 E1, 42 E2 y 15 D), 1.500 pendientes (1.489 P y 11 A), 319 I globales, 930 filas de piloto y 438 fuentes. Es una proyección, no integración; la Fase 1 sigue abierta.
