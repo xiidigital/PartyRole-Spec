@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse, csv, hashlib, io, json, subprocess, sys
 
-BASE="dd1e2425f2cccb6c340ccb42d7537c17cc0c7165"
+BASE="7152420e084f5ea14d26a54a6d46ed209963b53c"
 PKG=Path("registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230")
 PILOT=Path("registro-investigacion/piloto.csv")
 SOURCES=Path("02-bibliografia/fuentes.csv")
