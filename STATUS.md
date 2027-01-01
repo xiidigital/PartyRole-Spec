@@ -4,6 +4,11 @@ Fecha de actualización: 2027-01-01
 
 ## Estado general
 
+### E-05 · W2288284502 · I parcial de etapa 2 propuesta · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md): dos lecturas concordantes del §2.2, p. 10 impresa, en un extracto institucional de ocho páginas físicas de la tesis de Ghijsen. Se conserva P en etapa 1; la propuesta I parcial de etapa 2 se limita a la estructura organizacional de agentes, tareas, roles y relaciones que el pasaje explicita. La copia permanece privada y el PDF no se incorpora. No se afirma lectura íntegra, identidad persistente de adscripción, autoridad jurídica, mandato ni acto. Si se integra, la proyección será 816/2.346 decisiones (34,78 %), 1.530 P/A (1.519 P + 11 A), 315 I globales, 899 filas piloto y 434 fuentes; son cifras condicionadas, no el estado integrado. Sin cambios de citas, recibos o listas; la Fase 1 permanece abierta.
+
+
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
