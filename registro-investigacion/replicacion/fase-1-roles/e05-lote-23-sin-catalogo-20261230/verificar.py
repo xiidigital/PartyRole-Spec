@@ -2,8 +2,10 @@
 from pathlib import Path
 import argparse, csv, hashlib, io, json, subprocess, sys
 
-BASE="7152420e084f5ea14d26a54a6d46ed209963b53c"
+BASE="4b7b476e8dd83e91f3fc44494dfcc4d750ae0825"
 PKG=Path("registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230")
+EVIDENCE=PKG/"evidencia.json"
+MANIFEST=PKG/"manifest.json"
 PILOT=Path("registro-investigacion/piloto.csv")
 SOURCES=Path("02-bibliografia/fuentes.csv")
 SALDO=Path("registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/saldo-1534.csv")
@@ -27,16 +29,32 @@ def req(ok,msg):
     if not ok: raise Invalid(msg)
 def show(repo,path):
     return subprocess.check_output(["git","show",f"{BASE}:{path.as_posix()}"],cwd=repo)
+def show_head(repo,path):
+    return subprocess.check_output(["git","show",f"HEAD:{path.as_posix()}"],cwd=repo)
 def parse(data):
     return list(csv.DictReader(io.StringIO(data.decode("utf-8-sig"),newline="")))
 def read_rows(path):
     return parse(path.read_bytes())
 def sha(data):
     return hashlib.sha256(data).hexdigest()
+def validate_base_provenance(repo,evidence=None,manifest=None):
+    if evidence is None: evidence=json.loads((repo/EVIDENCE).read_text(encoding="utf-8"))
+    if manifest is None: manifest=json.loads((repo/MANIFEST).read_text(encoding="utf-8"))
+    req(evidence.get("base_commit")==BASE,"evidencia.json no fija el predecesor #469 real")
+    req(manifest.get("base_commit")==BASE,"manifest.json no fija el predecesor #469 real")
+    hashes=evidence.get("base_file_hashes")
+    req(isinstance(hashes,dict) and hashes==manifest.get("base_file_hashes"),"hashes de base no coinciden entre evidencia y manifest")
+    req(bool(hashes),"faltan hashes de archivos de base")
+    for name,info in hashes.items():
+        data=show(repo,Path(name))
+        blob=subprocess.check_output(["git","rev-parse",f"{BASE}:{name}"],cwd=repo,text=True).strip()
+        req(info.get("bytes")==len(data) and info.get("git_blob")==blob and info.get("sha256")==sha(data),"evidencia de base no coincide con el objeto real: "+name)
+    return True
 def doi_norm(value):
     return (value or "").lower().removeprefix("https://doi.org/").removeprefix("http://doi.org/").strip()
 def validate(repo,pilot_rows=None,source_data=None,strict_artifact=True):
     req(subprocess.check_output(["git","merge-base","HEAD",BASE],cwd=repo,text=True).strip()==BASE,"la propuesta no parte de la base exacta")
+    validate_base_provenance(repo)
     base_pilot= parse(show(repo,PILOT))
     base_sources=show(repo,SOURCES)
     base_saldo=show(repo,SALDO)
@@ -95,10 +113,10 @@ def validate(repo,pilot_rows=None,source_data=None,strict_artifact=True):
     for path,info in evidence["raw_files"].items():
         data=show(repo,Path(path))
         blob=subprocess.check_output(["git","rev-parse",f"{BASE}:{path}"],cwd=repo,text=True).strip()
-        req(len(data)==info["bytes"] and sha(data)==info["sha256"] and blob==info["git_blob"],"raw base difiere: "+path)
-        req((repo/path).read_bytes()==data,"raw de trabajo difiere: "+path)
+        head_blob=subprocess.check_output(["git","rev-parse",f"HEAD:{path}"],cwd=repo,text=True).strip()
+        req(len(data)==info["bytes"] and sha(data)==info["sha256"] and blob==info["git_blob"] and head_blob==blob,"raw base/candidato Git difiere: "+path)
     for rec in evidence["raw_record_matches"]:
-        obj=json.loads((repo/rec["path"]).read_text(encoding="utf-8-sig"))
+        obj=json.loads(show_head(repo,Path(rec["path"])).decode("utf-8-sig"))
         item=obj["results"][rec["index_zero_based"]]
         wid=item.get("id","").rsplit("/",1)[-1]
         req(wid==rec["record_id"],"puntero raw no coincide: "+rec["record_id"])
@@ -111,11 +129,13 @@ def validate(repo,pilot_rows=None,source_data=None,strict_artifact=True):
     base_status=show(repo,Path("STATUS.md")).decode("utf-8")
     current_status=(repo/"STATUS.md").read_text(encoding="utf-8")
     normalized=current_status
+    req(normalized.count(STATUS_BLOCK)==1,"bloque de estado #470 ausente o duplicado")
     normalized=normalized.replace("\n"+STATUS_BLOCK+"\n","",1)
     req(normalized==base_status,"STATUS contiene cambios fuera de la adenda")
     for path in [Path("incidencias/indice.md"),Path("registro-investigacion/bitacora-sesiones.md")]:
         req((repo/path).read_bytes().startswith(show(repo,path)),"bitácora o índice no es aditivo: "+str(path))
     result=json.loads((repo/PKG/"resultado.json").read_text(encoding="utf-8"))
+    req(result.get("base_commit")==BASE,"resultado.json no fija el predecesor real")
     proj=result["projection_after_predecessor"]
     req(result["status"]=="propuesta_no_integrada" and proj["fixed_decisions"]==843 and proj["I"]==285 and proj["E1"]==501 and proj["E2"]==42 and proj["D"]==15 and proj["pending"]["total"]==1503 and proj["pilot_rows"]==927 and proj["catalog_sources"]==435,"proyección incorrecta")
     req(evidence["source_id_policy"]["catalog_rows_added"]==0 and evidence["integrated"] is False,"se añadió fuente o se afirmó integración")
@@ -130,6 +150,10 @@ def main():
     result=validate(repo)
     negatives=[]
     if a.pruebas:
+        bad_evidence=json.loads((repo/EVIDENCE).read_text(encoding="utf-8")); bad_evidence["base_commit"]="dd1e2425f2cccb6c340ccb42d7537c17cc0c7165"
+        try: validate_base_provenance(repo,evidence=bad_evidence)
+        except Invalid: negatives.append({"caso":"evidencia.json con base histórica distinta","resultado":"rechazado"})
+        else: raise Invalid("el control negativo de base fue aceptado")
         def expect_reject(label,mutator,source_data=None):
             rows=read_rows(repo/PILOT)
             mutator(rows)
