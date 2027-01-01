@@ -7,6 +7,8 @@
 ## E-05 · W2288284502 · #131 · propuesta parcial de etapa 2 · 30-12-2026
 
 [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md). Responsable: César Benjamín. La identidad fija conserva P en etapa 1; se propone I parcial, limitada a §2.2, p. 10 impresa, a partir de un extracto de ocho páginas leído en privado. El original no se incorpora. La reserva provisional SRC-0453 y el orden de conciliación posterior a #460–#467 están documentados en [#76, comentario 8205862125](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8205862125). Próxima acción: revisión exacta e independiente; bloqueo: no contar la propuesta ni actualizar el estado integrado antes de revisión y fusión legítimas.
+## E-05 · manifestaciones leídas y decisiones parciales · 30-12-2026
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md), #131: se proponen 13 I parciales y una E2 acotada a W2726351085. Las 14 etapas 1 permanecen P. Se excluyen las tres filas propuestas en #471. W7148305360 queda vinculado a nivel bibliográfico sin equiparar los DOI ni los archivos; W41333509 y W7143260395 siguen P por falta de cotejo textual exacto y doble lectura trazables. Sin PDF ni licencia inferida. Propuesta no integrada.
 
 ## E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
