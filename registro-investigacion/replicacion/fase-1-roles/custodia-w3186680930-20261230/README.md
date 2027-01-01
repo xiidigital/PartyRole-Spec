@@ -8,7 +8,7 @@ El manifiesto registra la URL institucional, la fecha de acceso conservada en el
 
 ## Verificación y alcance
 
-La copia comprobada tiene 80 páginas, 4.106.705 bytes y SHA-256 `3a08de497746213219d0913100632c84dcd0ca569835270ad97f95dc610cbed9`. La verificación completa requiere Python 3, `pdfinfo` (Poppler) y el PDF presente. En una recuperación dispersa que omite el PDF, el modo `--masters-only --pruebas` verifica los blobs reales de piloto y catálogo contra #474, los recuentos, la fila P de `SRC-S-0257` en el saldo y la adjudicación P real de `W3186680930`; también rechaza cuatro mutaciones negativas. No verifica tamaño, SHA-256 ni páginas del PDF en ese modo. Desde la raíz del repositorio se puede repetir:
+La copia comprobada tiene 80 páginas, 4.106.705 bytes y SHA-256 `3a08de497746213219d0913100632c84dcd0ca569835270ad97f95dc610cbed9`. La verificación completa requiere Python 3, `pdfinfo` (Poppler) y el PDF presente. En una recuperación dispersa que omite el PDF, el modo `--masters-only --pruebas` verifica los blobs reales de piloto y catálogo contra el predecesor local #474, los recuentos, la fila P de `SRC-S-0257` en el saldo y la adjudicación P real de `W3186680930`; también rechaza cuatro mutaciones negativas. No verifica tamaño, SHA-256 ni páginas del PDF en ese modo. Desde la raíz del repositorio se puede repetir:
 
 ```sh
 python3 registro-investigacion/replicacion/fase-1-roles/custodia-w3186680930-20261230/verificar.py
@@ -16,9 +16,9 @@ python3 registro-investigacion/replicacion/fase-1-roles/custodia-w3186680930-202
 sha256sum -c registro-investigacion/replicacion/fase-1-roles/custodia-w3186680930-20261230/SHA256SUMS
 ```
 
-Este es un expediente de custodia. No afirma una lectura analítica del contenido. La verificación de maestros comprueba que W3186680930 conserva P en la adjudicación semántica y que SRC-S-0257 sigue P en el saldo; los blobs actuales de piloto y catálogo son idénticos a #474. SRC-0475 no aparece en el catálogo y no se agrega fila de piloto.
+Este es un expediente de custodia. No afirma una lectura analítica del contenido. La verificación de maestros comprueba que W3186680930 conserva P en la adjudicación semántica y que SRC-S-0257 sigue P en el saldo; los blobs actuales de piloto y catálogo son idénticos al predecesor local #474 y al head publicado #475. SRC-0475 no aparece en el catálogo y no se agrega fila de piloto.
 
 
 ## Reconciliación local del head publicado
 
-El merge local conserva como padres el candidato acumulado y el head exacto de #475. En este checkout disperso el PDF no se materializó y no se ejecutó `pdfinfo`. Sí se leyó su blob Git publicado en streaming, sin escribir el PDF: object `f5ade39d2f9720487baa2e54a18c62f19d5d0fb3`, 4.106.705 bytes, SHA-256 `3a08de497746213219d0913100632c84dcd0ca569835270ad97f95dc610cbed9`, coincidente con el manifiesto. Esto confirma el blob y no la cantidad de páginas. `--masters-only --pruebas` valida masters/P y marca los bytes PDF como omitidos.
+El merge local `795efc137fafd89b159898dfe1c22b7ba8ffe7b8` (árbol `6692ff34884da6afed0f4a36393148b47eb1dc65`) conserva como primer padre el predecesor local #474 `3b70eb18459ba2ee5b6cfb5254dc47ad5248c803` (árbol `3942a9f4fb7a7601018b95c3d941bcd20d44d580`) y como segundo padre el head exacto de #475. En este checkout disperso el PDF no se materializó y no se ejecutó `pdfinfo`. Sí se leyó su blob Git publicado en streaming, sin escribir el PDF: object `f5ade39d2f9720487baa2e54a18c62f19d5d0fb3`, 4.106.705 bytes, SHA-256 `3a08de497746213219d0913100632c84dcd0ca569835270ad97f95dc610cbed9`, coincidente con el manifiesto. Esto confirma el blob y no la cantidad de páginas. `--masters-only --pruebas` valida masters/P y marca los bytes PDF como omitidos.
