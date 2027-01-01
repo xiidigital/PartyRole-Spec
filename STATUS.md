@@ -1,6 +1,11 @@
 # Estado de la investigación
 
 Fecha de actualización: 2027-01-01
+### E-05 · lote textual y cruce bibliográfico · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-manifestaciones-20261230/README.md): sobre el predecesor acumulado #471 se proponen 13 I parciales de etapa 2 y una E2 limitada al artículo JADEL W2726351085. Las 14 conservan P de etapa 1. W7148305360 se vincula a nivel de obra por título, autor, revista, volumen/número, año y páginas; los DOI recomendado e impreso se mantienen separados, sin equivalencia binaria. W41333509 y W7143260395 permanecen P por falta de texto exacto y doble lectura trazables. No se redistribuyen ni se declara custodia de originales. Proyección acumulada condicionada tras #472: 860/2.346 (301 I, 501 E1, 43 E2, 15 D), 1.486 P/A (1.475 P + 11 A), 332 I globales, 944 filas de piloto y 452 fuentes; main sigue 815/2.346, fase abierta.
+
+
 
 ## Estado general
 
