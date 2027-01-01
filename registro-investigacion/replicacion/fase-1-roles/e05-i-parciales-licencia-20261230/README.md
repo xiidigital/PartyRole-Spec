@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Sobre el predecesor acumulado #470 `85e4cd4a9d6b4d8b8a2b52c390a9d2dffb7042c6` se proponen tres inclusiones parciales de etapa 2 para claves que permanecían P en la cohorte fija. La etapa 1 se conserva P. Las lecturas de pertinencia y sus límites constan en [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652); las puertas pendientes de manifestación, acceso y derechos se resolvieron con archivos y páginas oficiales ya disponibles en la sesión. Los identificadores SRC-0455–0457 se reservaron en [#76, comentario 8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029).
+Sobre el predecesor acumulado #470, head público exacto `04dcfb27f33b0ad1b8230166e416dc4c3f2ef721` se proponen tres inclusiones parciales de etapa 2 para claves que permanecían P en la cohorte fija. La etapa 1 se conserva P. Las lecturas de pertinencia y sus límites constan en [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652); las puertas pendientes de manifestación, acceso y derechos se resolvieron con archivos y páginas oficiales ya disponibles en la sesión. Los identificadores SRC-0455–0457 se reservaron en [#76, comentario 8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029).
 
 La propuesta no cambia el criterio E-05 ni añade obras al universo fijo. Tampoco afirma persistencia de una adscripción, autoridad jurídica, mandato, acto válido o ejecución real. Los mecanismos se presentan como evidencia parcial dentro del alcance de cada texto.
 

@@ -41,7 +41,7 @@ python3 registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-2026
 
 El verificador usa solo biblioteca estándar, archivos locales y objetos Git de la base indicada. Comprueba append-only del piloto, catálogo, bibliografía, seguimiento e índice; preservación exacta de saldo/semántica/raw; destinos D; identidad y huella del PDF; y cinco negativos. No consulta la red.
 
-La salida conservada en `verificacion.json` corresponde a dos ejecuciones consecutivas byte a byte idénticas; su SHA-256 es `41db639554ede90b8e21277f60d0ed4100609253b961849d9f9401a08f5b50b9`. Ambas registran 902 filas de piloto, 431 fuentes y los cinco negativos rechazados.
+La salida conservada en `verificacion.json` corresponde a dos ejecuciones consecutivas byte a byte idénticas; su SHA-256 se registra en `manifest.json` y en la salida exacta de `verificacion.json`. Ambas registran 903 filas de piloto, 435 fuentes y los cinco negativos rechazados.
 
 ## Artefactos
 

@@ -1,6 +1,6 @@
 # Lote E-05 de 23 disposiciones sin alta de catálogo
 
-Estado: propuesta no integrada. Base exacta: 58914a5579c52c296058e235e3d99fda1e71f4d9.
+Estado: propuesta no integrada. Corte científico de referencia: `main` 58914a5579c52c296058e235e3d99fda1e71f4d9. La reproducción incremental de esta rama se ancla al head público exacto de #469 (`7152420e084f5ea14d26a54a6d46ed209963b53c`), que conserva ese corte y las adiciones conciliadas anteriores.
 
 Este expediente procesa las propuestas de [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652) y [#131, comentario 8207152245](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8207152245). No incorpora fuentes ni originales y no vuelve a ejecutar búsquedas externas.
 
