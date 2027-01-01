@@ -4,9 +4,9 @@ Esta nota complementa la lectura del manuscrito arXiv `2605.09184v1`. Mantiene i
 
 ## Fuentes posteriores fijadas
 
-- [`docs/determinism.md`](https://github.com/xiidigital/PartyRole-Spec/blob/4be779dadc18a57eb6853c9c7558e9ccd8be5335/docs/determinism.md)
-- [`docs/benchmarks.md`](https://github.com/xiidigital/PartyRole-Spec/blob/4be779dadc18a57eb6853c9c7558e9ccd8be5335/docs/benchmarks.md)
-- [`benchmark/oaei/README.md`](https://github.com/xiidigital/PartyRole-Spec/blob/4be779dadc18a57eb6853c9c7558e9ccd8be5335/benchmark/oaei/README.md)
+- [`docs/determinism.md`](https://github.com/fabio-rovai/open-ontologies/blob/4be779dadc18a57eb6853c9c7558e9ccd8be5335/docs/determinism.md)
+- [`docs/benchmarks.md`](https://github.com/fabio-rovai/open-ontologies/blob/4be779dadc18a57eb6853c9c7558e9ccd8be5335/docs/benchmarks.md)
+- [`benchmark/oaei/README.md`](https://github.com/fabio-rovai/open-ontologies/blob/4be779dadc18a57eb6853c9c7558e9ccd8be5335/benchmark/oaei/README.md)
 
 La coordinación registró el cotejo de esos tres archivos en [#478, comentario 8285663328](https://github.com/xiidigital/PartyRole-Spec/issues/478#issuecomment-8285663328). Esta adenda consigna ese cotejo y no afirma una nueva ejecución de los benchmarks.
 
@@ -23,4 +23,4 @@ La documentación posterior describe el acceso MCP como apoyo a consultas audita
 
 ## Límite de cotejo de esta copia local
 
-Los números y la identidad del commit se incorporan desde el cotejo de coordinación enlazado arriba. En esta sesión aislada, el conector de GitHub devolvió `404 No commit found` al pedir ese SHA; por eso no se registran hashes de blob calculados aquí para los tres documentos. El enlace fija el ref inmutable y permite una revisión posterior. Este límite no altera ni sustituye el hash del PDF arXiv v1 conservado arriba.
+Los números y la identidad del commit se incorporan desde el cotejo de coordinación enlazado arriba. En esta sesión aislada, el conector de GitHub devolvió `404 No commit found` al pedir ese SHA; por eso no se registran hashes de blob calculados aquí para los tres documentos. Los enlaces fijan el ref inmutable y permiten una revisión posterior. Este límite no altera ni sustituye el hash del PDF arXiv v1 conservado arriba.

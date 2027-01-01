@@ -56,6 +56,9 @@ def check_masters(repo, root):
         require(after.startswith(before), f'{rel} no conserva íntegro el predecesor')
         suffix = after[len(before):].decode('utf-8')
         require('SRC-0477' in suffix and 'Open Ontologies' in suffix, f'{rel} no documenta la adenda SRC-0477 al final')
+        suffix_lower = suffix.casefold()
+        for marker in ['borrador', '#479', '#478', 'Responsable de seguimiento', 'Siguiente paso', 'El orden depende', 'no está integrado']:
+            require(marker.casefold() in suffix_lower, f'{rel} no aclara el estado de propuesta: falta {marker!r}')
 
 
 def check_pdf(root, evidence):
@@ -96,6 +99,8 @@ def validate(repo, root, overrides=None):
     require(evidence['preflight']['main_commit'] == BASE, 'preflight no está fijado al main de esta rama')
     require(evidence['preflight']['main_fuentes_rows_before'] == 433, 'conteo base de fuentes incorrecto')
     require(evidence['source']['source_id'] == 'SRC-0477' and evidence['source']['doi'] == DOI, 'identidad de fuente incorrecta')
+    require(decision.get('integrated') is False and evidence['classification'].get('integrated') is False, 'la propuesta debe seguir marcada como no integrada')
+    require('no informó coincidencias de DOI o título' in evidence['preflight']['repository_wide_remote_search'], 'la nota de búsqueda de repositorio no está en español')
     require(decision['fixed_cohort_decision'] is False and decision['pilot_row_added'] is False and decision['phase2_started'] is False, 'clasificación viola el alcance solicitado')
     require(evidence['classification']['fixed_cohort_decision'] is False and evidence['classification']['pilot_row_added'] is False and evidence['classification']['phase2_started'] is False, 'evidence.json altera la cohorte o fase')
     check_masters(repo, root)
@@ -103,6 +108,14 @@ def validate(repo, root, overrides=None):
 
     note = (root / PACKAGE / 'adenda-metodologica-upstream-4be779d.md').read_text(encoding='utf-8')
     require(UPSTREAM_COMMIT in note and UPSTREAM_COMMIT in json.dumps(evidence), 'adenda no fija el commit upstream')
+    upstream = 'https://github.com/fabio-rovai/open-ontologies/blob/' + UPSTREAM_COMMIT + '/'
+    for path in ['docs/benchmarks.md', 'docs/determinism.md', 'benchmark/oaei/README.md']:
+        require(upstream + path in note, f'el enlace upstream no apunta al repositorio y commit fijados: {path}')
+    require('github.com/xiidigital/PartyRole-Spec/blob/' + UPSTREAM_COMMIT not in note, 'hay un enlace upstream con el repositorio incorrecto')
+    attribution = (root / ATTRIBUTION).read_text(encoding='utf-8')
+    for marker in ['Atribución:', 'Fuente:', 'Licencia: CC BY 4.0', 'PDF fijado: 10 páginas']:
+        require(marker in attribution, f'la atribución en español no contiene {marker!r}')
+    require('note = {Versión v1, 9 de mayo de 2026; manuscrito con licencia CC BY 4.0}' in bib_text, 'la nota bibliográfica no está en español')
     for marker in ['0.829', '0.960', '0.730', '0.833', '0.438', '0.451', '0.768', '0.713', '0.397', '0.686', '0.717']:
         require(marker in note, f'falta cifra metodológica posterior {marker}')
     require('benchmark_reproduced_here' in evidence['post_v1_methodological_update'] and evidence['post_v1_methodological_update']['benchmark_reproduced_here'] is False, 'el suplemento atribuye una reproducción inexistente')

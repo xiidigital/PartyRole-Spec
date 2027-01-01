@@ -1,6 +1,6 @@
 # Open Ontologies · complemento documental de Fase 1
 
-**Estado:** fuente catalogada como complemento documental de Fase 1, fuera de E-05. No se suma una decisión a la cohorte fija, no se añade una fila al piloto y no se inicia fase 2. El registro queda como delta local separado sobre main `0498893659c6c6902c9e68d26f0ab86e7dd92849`; no se publica contra una base anterior.
+**Estado:** propuesta de incorporación como complemento documental de Fase 1, fuera de E-05. El PR [#479](https://github.com/xiidigital/PartyRole-Spec/pull/479), vinculado a [#478](https://github.com/xiidigital/PartyRole-Spec/issues/478), permanece en borrador y no está integrado. Responsable de seguimiento: César Benjamín, autor de #478 (sin persona asignada formalmente). Siguiente paso: revisión técnica independiente del head corregido y, antes de integrar, reconciliación con `main` vigente. El orden depende de completar la revisión y actualizar la base; este expediente permanece separado de las correcciones E-05. No se suma una decisión a la cohorte fija, no se añade una fila al piloto y no se inicia fase 2.
 
 ## Identidad y versión
 
