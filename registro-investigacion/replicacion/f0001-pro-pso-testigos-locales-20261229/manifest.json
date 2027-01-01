@@ -1,0 +1,59 @@
+{
+  "artifact": "F-0001 · testigos finitos locales de PRO/PSO",
+  "publication_base": {
+    "repository": "xiidigital/PartyRole-Spec",
+    "commit": "58914a5579c52c296058e235e3d99fda1e71f4d9",
+    "canonical_path": "registro-investigacion/replicacion/f0001-pro-pso-testigos-locales-20261229"
+  },
+  "scientific_anchor": {
+    "commit": "974a15085c0248c93fe8f993dee838965c4c675e",
+    "record": "08-vacios-investigacion/f0001-spar-20261227/README.md"
+  },
+  "sources": [
+    {
+      "id": "SRC-0416",
+      "version": "PRO 1.6.3",
+      "path": "ref/pub/SRC-0416_pro-1.6.3.ttl",
+      "sha256": "cad9f00b00dd661cc7ac29b6966c75ec706afd53d224a9bba2bfed7e7308acc1",
+      "git_blob": "4f759e196c42fbd2540185e854a18dd0d1686170",
+      "anchors": [
+        "pro:withRole, líneas 972–990",
+        "pro:RoleInTime, líneas 1101–1131"
+      ]
+    },
+    {
+      "id": "SRC-0417",
+      "version": "PSO 1.8.3",
+      "path": "ref/pub/SRC-0417_pso-1.8.3.ttl",
+      "sha256": "cf1bdf2a9def2a3fab778d2eaf2c67a2ce5ed89ae3c1e2ef0f2887283c401dbb",
+      "git_blob": "d938bea1acc47e8a2da4c7fb06489c5514e0f42e",
+      "anchors": [
+        "pso:isLostAsConsequenceOf, líneas 952–964",
+        "pso:isAcquiredAsConsequenceOf, líneas 1043–1055",
+        "pso:StatusInTime, líneas 1152–1181"
+      ]
+    }
+  ],
+  "review": {
+    "independent_read": "La segunda lectura confirmó el alcance y corrigió la comprobación del rango de pro:isHeldBy antes de aplicar la cardinalidad cualificada; la cardinalidad de pso:isStatusHeldBy no está cualificada.",
+    "negative_controls": [
+      "dos valores de rol PRO distintos",
+      "dos agentes PRO distintos como portadores",
+      "estructura PRO finita cerrada sin intervalo",
+      "estructura PSO finita cerrada sin evento de adquisición"
+    ],
+    "open_world": "La omisión de una arista explícita no demuestra ausencia; se incluye una completación con un valor anónimo."
+  },
+  "limits": [
+    "Testigos finitos de las restricciones locales seleccionadas; no es un analizador OWL ni una comprobación de consistencia de la ontología completa.",
+    "No se resuelven las importaciones ni se usa un razonador.",
+    "No se afirma nada sobre jurisdicción, autoridad, mandato, ejercicio, rectificación jurídica ni conformidad con una especificación futura.",
+    "F-0001 permanece provisional; no cambian las decisiones ni los recuentos de E-05."
+  ],
+  "runtime": {
+    "python": "3; solo biblioteca estándar de Python",
+    "network": false,
+    "reasoner": false
+  },
+  "prepared_utc_date": "2026-12-29"
+}

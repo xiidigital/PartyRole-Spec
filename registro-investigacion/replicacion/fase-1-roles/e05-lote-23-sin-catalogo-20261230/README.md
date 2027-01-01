@@ -49,7 +49,7 @@ SRC-S-0358 permanece P. La tercera lectura encuentra un tratamiento conceptual p
 
 ## Proyección condicionada
 
-Si este lote se integrara solo sobre la base exacta, el saldo pasaría a 838/2.346 decisiones (283 I, 501 E1, 42 E2 y 12 D), con 1.508 pendientes (1.497 P y 11 A), 314 I globales, 922 filas de piloto y 430 fuentes. La proyección incluye la fila P de W2214661414, que no cambia el saldo. No se suma con #468 o #469 ni representa estado integrado. Ambos PR continúan abiertos; la revisión técnica limpia de #469 (recibo 8207236321) no es aprobación formal ni fusión.
+Sobre el predecesor acumulado #469, el delta de este lote proyecta 843/2.346 decisiones (285 I, 501 E1, 42 E2 y 15 D), con 1.503 pendientes (1.492 P y 11 A), 316 I globales, 927 filas de piloto y 435 fuentes. La proyección incluye la fila P de W2214661414, que no cambia el saldo. Es una proyección acumulada condicionada, no estado integrado. Ambos PR continúan abiertos; la revisión técnica limpia de #469 (recibo 8207236321) no es aprobación formal ni fusión.
 
 ## Verificación reproducible
 

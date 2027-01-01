@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse, csv, hashlib, io, json, subprocess, sys
 
-BASE="58914a5579c52c296058e235e3d99fda1e71f4d9"
+BASE="dd1e2425f2cccb6c340ccb42d7537c17cc0c7165"
 PKG=Path("registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230")
 PILOT=Path("registro-investigacion/piloto.csv")
 SOURCES=Path("02-bibliografia/fuentes.csv")
@@ -21,7 +21,7 @@ CANDIDATES=E1|E2|set(D)|DEFERRED
 OTHER44={"W2288284502","W4307627311","W2346845295","W2401907043","W4281395301"}
 STATUS_BLOCK="""### E-05 · Lote sin alta de catálogo de #131 · 30-12-2026
 
-[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md): se preparan 23 disposiciones para 39 claves P del saldo fijo: 9 E1 textuales de etapa 2, 12 E2 de etapa 2 y 2 D de etapa 1. Dieciséis I parciales quedan separadas y P por puertas de versión, acceso, licencia o reserva. W2214661414 permanece P y se agrega como fila retenida para el destino directo de W7124141022; no añade decisión. No se modifica catálogo, adjudicación semántica ni saldo. SRC-S-0358, SRC-S-1103 y SRC-S-1108 siguen P. Proyección solo de este paquete sobre la base 58914a55: 838/2.346 decisiones, 1.508 P/A, 314 I globales, 922 filas de piloto y 430 fuentes. No está integrado ni se suma a #468/#469; revisión formal pendiente."""
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md): se preparan 23 disposiciones para 39 claves P del saldo fijo: 9 E1 textuales de etapa 2, 12 E2 de etapa 2 y 2 D de etapa 1. Dieciséis I parciales quedan separadas y P por puertas de versión, acceso, licencia o reserva. W2214661414 permanece P y se agrega como fila retenida para el destino directo de W7124141022; no añade decisión. No se modifica catálogo, adjudicación semántica ni saldo. SRC-S-0358, SRC-S-1103 y SRC-S-1108 siguen P. Sobre el predecesor acumulado #469, la proyección condicional es 843/2.346 decisiones, 1.503 P/A, 316 I globales, 927 filas de piloto y 435 fuentes. No está integrado; revisión formal pendiente."""
 class Invalid(Exception): pass
 def req(ok,msg):
     if not ok: raise Invalid(msg)
@@ -73,7 +73,9 @@ def validate(repo,pilot_rows=None,source_data=None,strict_artifact=True):
     req(all(k in saldo and saldo[k]["estado_414"]=="P" for k in OTHER44),"una clave #468/#469 no está P en saldo base")
     req(saldo.get("W2214661414",{}).get("estado_414")=="P","destino W221 no está P en saldo")
     all44=CANDIDATES|OTHER44
-    req(not (all44 & {r["id"] for r in base_pilot}),"alguna de las 44 identidades ya tenía fila en piloto")
+    base_ids={r["id"] for r in base_pilot}
+    req(not (CANDIDATES & base_ids),"una clave de las 39 ya estaba en el predecesor")
+    req(OTHER44 <= base_ids,"no están las cinco identidades de #468/#469 en el predecesor")
     req(not (all44 & {r["clave"] for r in base_admin}),"solapamiento de las 44 con conciliación administrativa #459")
     req(len(CANDIDATES)==39 and len(CANDIDATES|OTHER44)==44,"el anti-join de 44 identidades no es exacto")
     req("SRC-S-0358" not in CANDIDATES and saldo["SRC-S-0358"]["estado_414"]=="P","SRC-S-0358 debe permanecer P")
@@ -108,14 +110,14 @@ def validate(repo,pilot_rows=None,source_data=None,strict_artifact=True):
     # Append-only status/index/session records; status adds one current proposal block and changes only its date line.
     base_status=show(repo,Path("STATUS.md")).decode("utf-8")
     current_status=(repo/"STATUS.md").read_text(encoding="utf-8")
-    normalized=current_status.replace("Fecha de actualización: 2026-12-30","Fecha de actualización: 2026-12-27",1)
-    normalized=normalized.replace(STATUS_BLOCK+"\n\n","",1)
+    normalized=current_status
+    normalized=normalized.replace("\n"+STATUS_BLOCK+"\n","",1)
     req(normalized==base_status,"STATUS contiene cambios fuera de la adenda")
     for path in [Path("incidencias/indice.md"),Path("registro-investigacion/bitacora-sesiones.md")]:
         req((repo/path).read_bytes().startswith(show(repo,path)),"bitácora o índice no es aditivo: "+str(path))
     result=json.loads((repo/PKG/"resultado.json").read_text(encoding="utf-8"))
-    proj=result["projections_if_integrated_directly_on_base"]
-    req(result["status"]=="propuesta_no_integrada" and proj["fixed_decisions"]==838 and proj["E1"]==501 and proj["E2"]==42 and proj["D"]==12 and proj["pending"]["total"]==1508 and proj["pilot_rows"]==922 and proj["catalog_sources"]==430,"proyección incorrecta")
+    proj=result["projection_after_predecessor"]
+    req(result["status"]=="propuesta_no_integrada" and proj["fixed_decisions"]==843 and proj["I"]==285 and proj["E1"]==501 and proj["E2"]==42 and proj["D"]==15 and proj["pending"]["total"]==1503 and proj["pilot_rows"]==927 and proj["catalog_sources"]==435,"proyección incorrecta")
     req(evidence["source_id_policy"]["catalog_rows_added"]==0 and evidence["integrated"] is False,"se añadió fuente o se afirmó integración")
     return {"base":BASE,"candidate_keys":len(CANDIDATES),"dispositions":{"E1":len(E1),"E2":len(E2),"D":len(D),"total":len(E1)+len(E2)+len(D)},"deferred_I":len(DEFERRED),"supporting_P_rows":1,"pilot_rows":len(current_pilot),"catalog_sources":len(parse(current_sources))}
 
