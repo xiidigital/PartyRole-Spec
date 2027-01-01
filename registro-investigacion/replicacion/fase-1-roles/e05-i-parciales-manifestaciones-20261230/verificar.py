@@ -4,6 +4,10 @@ BASE_TREE="31e42d31137659ed69ba8b4b0c417bbde2837cb6"
 BASE_COMMIT="2f55727eaaf86369e6e2196639d0d734f588a032"
 CANDIDATE_HEAD="c31f06f7b59e9d8eb5f302e6aca4cc3d85dce4d3"
 PR471_HEAD="8d161765983601b900de13ec6acfabe5e70ad1f2"
+REAL_PREDECESSOR="d74937254d54f1b7a97bd60eef6599cb9d9fff20"
+REAL_PREDECESSOR_TREE="3488eeedc9678117e57684b467f5a44bd78007c8"
+REAL_CANDIDATE="2353be195328be5fddd949039eb90e43dc1e10f5"
+REAL_CANDIDATE_TREE="be844c09651955753696a03885cf14f9f246fd5a"
 BIB="02-bibliografia/referencias.bib"
 P=pathlib.Path(__file__).resolve().parent
 SALDO="registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/saldo-1534.csv"
@@ -16,6 +20,13 @@ def blob(b):return hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()
 def rows(b):return list(csv.DictReader(io.StringIO(b.decode("utf-8"),newline="")))
 def gitshow(repo,spec):return subprocess.check_output(["git","-C",str(repo),"show",spec])
 def fail(msg):raise AssertionError(msg)
+def exact_delta(before,after,key,expected,label):
+ old={r[key]:r for r in before};new={r[key]:r for r in after}
+ if len(old)!=len(before) or len(new)!=len(after):fail("IDs duplicados al medir delta real: "+label)
+ if set(old)-set(new):fail("se eliminó una fila del predecesor real: "+label)
+ if any(new[k]!=v for k,v in old.items()):fail("se alteró una fila del predecesor real: "+label)
+ added=set(new)-set(old)
+ if added!=set(expected):fail("delta real inesperado en "+label+": "+str(sorted(added)))
 def bib_entries(text):
  headers=list(__import__('re').finditer(r"(?im)^@([A-Za-z]+)\s*\{(SRC-?0?4[5-7][0-9]),?\s*$",text))
  wanted=[f"SRC{n:04d}" for n in range(457,471)]
@@ -84,17 +95,26 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals,bib_text):
  if not any(x["identidad"]=="W7148305360" and "10.55917/2151-6014.1808" in x["doi"] and "10.31979/2151-6014(2025).160208" in x["manifestacion"] for x in proposals):fail("crosswalk bibliográfico de W714 incompleto")
  j=next(x for x in proposals if x["identidad"]=="W2726351085")
  if not all(s in j["localizador"] for s in ("figs. 7–8","reglas 10–16","§V")):fail("anclas de segunda lectura JADEL incompletas")
- return {"base_tree":BASE_TREE,"base_commit":BASE_COMMIT,"published_pr472_head":CANDIDATE_HEAD,"local_head":head,"pr471_head_in_published_pr472_ancestry":False,"pr471_head_in_local_chain":True,"candidate_bibliography_sha256":sha(bib_text.encode("utf-8")),"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion_acumulada":{"decisiones":860,"universo":2346,"I":301,"E1":501,"E2":43,"D":15,"P":1475,"A":11,"I_globales":332,"piloto":944,"catalogo":452}}
+ return {"base_tree":BASE_TREE,"base_commit":BASE_COMMIT,"published_pr472_head":CANDIDATE_HEAD,"pr471_head_in_published_pr472_ancestry":False,"pr471_head_in_local_chain":True,"candidate_bibliography_sha256":sha(bib_text.encode("utf-8")),"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion_acumulada":{"decisiones":860,"universo":2346,"I":301,"E1":501,"E2":43,"D":15,"P":1475,"A":11,"I_globales":332,"piloto":944,"catalogo":452}}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--repo",type=pathlib.Path,default=None);ap.add_argument("--pruebas",action="store_true");args=ap.parse_args();repo=(args.repo.resolve() if args.repo else pathlib.Path(subprocess.check_output(["git","-C",str(P),"rev-parse","--show-toplevel"],text=True).strip()).resolve())
  m=json.loads((P/"manifest.json").read_text(encoding="utf-8"))
  if m.get("base_tree")!=BASE_TREE:fail("árbol predecesor distinto")
  head=subprocess.check_output(["git","-C",str(repo),"rev-parse","HEAD"],text=True).strip()
+ if subprocess.check_output(["git","-C",str(repo),"rev-parse",REAL_PREDECESSOR+"^{tree}"],text=True).strip()!=REAL_PREDECESSOR_TREE:fail("árbol del predecesor local real distinto")
+ if subprocess.check_output(["git","-C",str(repo),"rev-parse",REAL_CANDIDATE+"^{tree}"],text=True).strip()!=REAL_CANDIDATE_TREE:fail("árbol del candidato local real distinto")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",REAL_PREDECESSOR,REAL_CANDIDATE]).returncode!=0:fail("el predecesor local real no es ancestro del merge #472")
+ parents=subprocess.check_output(["git","-C",str(repo),"rev-list","--parents","-n","1",REAL_CANDIDATE],text=True).split()
+ if parents[1:]!=[REAL_PREDECESSOR,CANDIDATE_HEAD]:fail("padres del merge #472 no coinciden con predecesor real y head publicado")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",REAL_CANDIDATE,head]).returncode!=0:fail("el merge local #472 no es ancestro de HEAD")
+ expected_paths=m.get("real_candidate_reconciliation",{}).get("changed_paths",[])
+ actual_paths=subprocess.check_output(["git","-C",str(repo),"diff","--name-only",REAL_PREDECESSOR,REAL_CANDIDATE],text=True).splitlines()
+ if not expected_paths or sorted(expected_paths)!=actual_paths:fail("lista exacta de archivos #471→#472 distinta")
  if subprocess.check_output(["git","-C",str(repo),"rev-parse",BASE_COMMIT+"^{tree}"],text=True).strip()!=BASE_TREE:fail("el commit base real no produce el árbol declarado")
  subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",BASE_COMMIT,CANDIDATE_HEAD],check=True)
  if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",CANDIDATE_HEAD,head]).returncode!=0:fail("el head publicado de #472 no es ancestro del candidato local")
  if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,CANDIDATE_HEAD]).returncode==0:fail("la historia publicada de #472 no debe falsear ascendencia de #471")
- if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,head]).returncode!=0:fail("falta el head publicado actual de #471 en la conciliación local")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,REAL_PREDECESSOR]).returncode!=0:fail("el head publicado #471 no es ancestro del predecesor local real")
  for path,i in m["base_files"].items():
   b=gitshow(repo,BASE_TREE+":"+path)
   if blob(b)!=i["git_blob"] or sha(b)!=i["sha256"]:fail("objeto base incorrecto "+path)
@@ -102,12 +122,22 @@ def main():
   b=gitshow(repo,BASE_TREE+":"+path)
   if blob(b)!=i["git_blob"] or sha(b)!=i["sha256"]:fail("RAW base incorrecto "+path)
  source_rows=rows((repo/SOURCES).read_bytes());pilot_rows=rows((repo/PILOT).read_bytes());bib_text=(repo/BIB).read_text(encoding="utf-8")
+ for path in (SOURCES,PILOT,BIB):
+  if (repo/path).read_bytes()!=gitshow(repo,REAL_CANDIDATE+":"+path):fail("el master actual difiere del árbol del merge #472: "+path)
+ real_source_rows=rows(gitshow(repo,REAL_PREDECESSOR+":"+SOURCES));real_pilot_rows=rows(gitshow(repo,REAL_PREDECESSOR+":"+PILOT))
+ exact_delta(real_pilot_rows,pilot_rows,"id",EXPECTED,"piloto")
+ exact_delta(real_source_rows,source_rows,"id",{v[0] for v in EXPECTED.values()},"catálogo")
  if sha(bib_text.encode("utf-8"))!=m["verification"].get("candidate_bibliography_sha256"):fail("SHA bibliográfico candidato distinto")
  base_sources=rows(gitshow(repo,BASE_TREE+":"+SOURCES));base_pilot=rows(gitshow(repo,BASE_TREE+":"+PILOT))
  if source_rows[:len(base_sources)]!=base_sources:fail("filas previas de catálogo alteradas")
  if pilot_rows[:len(base_pilot)]!=base_pilot:fail("filas previas de piloto alteradas")
  saldo_rows=rows(gitshow(repo,BASE_TREE+":"+SALDO));proposals=rows((P/"propuestas.csv").read_bytes())
  out=validate(source_rows,pilot_rows,saldo_rows,proposals,bib_text)
+ out["verified_candidate_merge"]=REAL_CANDIDATE
+ out["real_predecessor"]=REAL_PREDECESSOR
+ out["real_predecessor_tree"]=REAL_PREDECESSOR_TREE
+ out["real_candidate_merge"]=REAL_CANDIDATE
+ out["real_candidate_tree"]=REAL_CANDIDATE_TREE
  w281_work=m["identity_crosswalks"].get("W2810426850",{}).get("identified_published_work","")
  if w281_work!="Applied Ontology 13(3), pp. 181–200":fail("revista incorrecta en crosswalk W281")
  for r in m["raw_record_bindings"]:
@@ -136,7 +166,12 @@ def main():
   def badbibheader():bib_entries(bib_text.replace("@article{SRC0458,", "@article{SRC0458},", 1))
   def badbibclose():bib_entries(bib_text.replace("  url = {https://www.informatica.si/index.php/informatica/article/view/5845}\n}","  url = {https://www.informatica.si/index.php/informatica/article/view/5845}\n",1))
   def badbibvenue():validate(source_rows,pilot_rows,saldo_rows,proposals,bib_text.replace("journaltitle = {Applied Ontology}","journaltitle = {Comparative Philosophy}",1))
-  for f in (badstage,badmap,missing,wrongdoi,wrongvenue,badbibheader,badbibclose,badbibvenue):reject(f);tests+=1
+  def changed_old_pilot():
+   q=[dict(x) for x in pilot_rows];q[0]["etapa1"]="I";exact_delta(real_pilot_rows,q,"id",EXPECTED,"piloto")
+  def missing_old_source():exact_delta(real_source_rows,source_rows[1:],"id",{v[0] for v in EXPECTED.values()},"catálogo")
+  def extra_pilot_identity():
+   q=[dict(x) for x in pilot_rows];z=dict(q[-1]);z["id"]="W9999999999";q.append(z);exact_delta(real_pilot_rows,q,"id",EXPECTED,"piloto")
+  for f in (badstage,badmap,missing,wrongdoi,wrongvenue,badbibheader,badbibclose,badbibvenue,changed_old_pilot,missing_old_source,extra_pilot_identity):reject(f);tests+=1
   out["controles_negativos_rechazados"]=tests
  print(json.dumps(out,ensure_ascii=False,sort_keys=True))
 if __name__=="__main__":main()
