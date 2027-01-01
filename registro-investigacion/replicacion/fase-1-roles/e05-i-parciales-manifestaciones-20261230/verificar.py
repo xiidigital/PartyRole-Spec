@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import argparse,csv,hashlib,io,json,pathlib,subprocess
-BASE="58914a5579c52c296058e235e3d99fda1e71f4d9"
+BASE_TREE="31e42d31137659ed69ba8b4b0c417bbde2837cb6"
 P=pathlib.Path(__file__).resolve().parent
 SALDO="registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/saldo-1534.csv"
 SOURCES="02-bibliografia/fuentes.csv"
@@ -19,8 +19,8 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals):
   if r["id"] in pm:fail("ID duplicado en piloto: "+r["id"])
   pm[r["id"]]=r
  if len(sm)!=len(source_rows):fail("ID duplicado en catálogo")
- if len(source_rows)!=444:fail("conteo de fuentes incorrecto")
- if len(pilot_rows)!=912:fail("conteo de piloto incorrecto")
+ if len(source_rows)!=452:fail("conteo de fuentes incorrecto")
+ if len(pilot_rows)!=944:fail("conteo de piloto incorrecto")
  if len(proposals)!=14 or len({r["identidad"] for r in proposals})!=14:fail("propuestas incompletas o duplicadas")
  for ident,(src,decision) in EXPECTED.items():
   p=pm.get(ident)
@@ -51,24 +51,27 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals):
  if not any(x["identidad"]=="W7148305360" and "10.55917/2151-6014.1808" in x["doi"] and "10.31979/2151-6014(2025).160208" in x["manifestacion"] for x in proposals):fail("crosswalk bibliográfico de W714 incompleto")
  j=next(x for x in proposals if x["identidad"]=="W2726351085")
  if not all(s in j["localizador"] for s in ("figs. 7–8","reglas 10–16","§V")):fail("anclas de segunda lectura JADEL incompletas")
- return {"base":BASE,"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion":{"decisiones":829,"universo":2346,"P":1506,"A":11,"I_globales":327,"piloto":912,"catalogo":444}}
+ return {"base_tree":BASE_TREE,"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion_acumulada":{"decisiones":860,"universo":2346,"I":301,"E1":501,"E2":43,"D":15,"P":1475,"A":11,"I_globales":332,"piloto":944,"catalogo":452}}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--repo",type=pathlib.Path,default=None);ap.add_argument("--pruebas",action="store_true");args=ap.parse_args();repo=(args.repo.resolve() if args.repo else pathlib.Path(subprocess.check_output(["git","-C",str(P),"rev-parse","--show-toplevel"],text=True).strip()).resolve())
  m=json.loads((P/"manifest.json").read_text(encoding="utf-8"))
- if m["base_commit"]!=BASE:fail("base distinta")
+ if m.get("base_tree")!=BASE_TREE:fail("árbol predecesor distinto")
  for path,i in m["base_files"].items():
-  b=gitshow(repo,BASE+":"+path)
+  b=gitshow(repo,BASE_TREE+":"+path)
   if blob(b)!=i["git_blob"] or sha(b)!=i["sha256"]:fail("objeto base incorrecto "+path)
  for path,i in m["raw_files"].items():
-  b=gitshow(repo,BASE+":"+path)
+  b=gitshow(repo,BASE_TREE+":"+path)
   if blob(b)!=i["git_blob"] or sha(b)!=i["sha256"]:fail("RAW base incorrecto "+path)
  source_rows=rows((repo/SOURCES).read_bytes());pilot_rows=rows((repo/PILOT).read_bytes())
- saldo_rows=rows(gitshow(repo,BASE+":"+SALDO));proposals=rows((P/"propuestas.csv").read_bytes())
+ base_sources=rows(gitshow(repo,BASE_TREE+":"+SOURCES));base_pilot=rows(gitshow(repo,BASE_TREE+":"+PILOT))
+ if source_rows[:len(base_sources)]!=base_sources:fail("filas previas de catálogo alteradas")
+ if pilot_rows[:len(base_pilot)]!=base_pilot:fail("filas previas de piloto alteradas")
+ saldo_rows=rows(gitshow(repo,BASE_TREE+":"+SALDO));proposals=rows((P/"propuestas.csv").read_bytes())
  out=validate(source_rows,pilot_rows,saldo_rows,proposals)
  w281_work=m["identity_crosswalks"].get("W2810426850",{}).get("identified_published_work","")
  if w281_work!="Applied Ontology 13(3), pp. 181–200":fail("revista incorrecta en crosswalk W281")
  for r in m["raw_record_bindings"]:
-  data=json.loads(gitshow(repo,BASE+":"+r["path"]));rec=data["results"][r["index_zero_based"]]
+  data=json.loads(gitshow(repo,BASE_TREE+":"+r["path"]));rec=data["results"][r["index_zero_based"]]
   if rec.get("title")!=r["title"] or (rec.get("doi") or "")!=r["doi"]:fail("identidad RAW discordante")
   if str(rec.get("id","")).rsplit("/",1)[-1]!=r["openalex_id"]:fail("ID RAW discordante")
  if args.pruebas:

@@ -1,6 +1,6 @@
 # E-05 · Lote de manifestaciones leídas y decisiones parciales
 
-Estado: propuesta no integrada. Base exacta: 58914a5579c52c296058e235e3d99fda1e71f4d9. Issue rector: #131.
+Estado: propuesta no integrada. Predecesor acumulado exacto: #471, árbol 31e42d31137659ed69ba8b4b0c417bbde2837cb6 (HEAD conciliado local 452a0a506ff3361e1b156200249c7a49dd38348d). Issue rector: #131.
 
 ## Alcance
 
@@ -31,6 +31,6 @@ El verificador coteja base y objetos Git, saldo fijo, catorce registros, P conse
 
 ## Proyección y orden
 
-Si se integrara solo sobre esta base: 829/2.346 (296 I, 492 E1, 31 E2 y 10 D), 1.517 P/A (1.506 P y 11 A), 327 I globales, 912 filas de piloto y 444 fuentes. Es proyección de esta propuesta, no suma de #468–#472. Main permanece en el corte 815/2.346 hasta una integración legítima.
+Proyección acumulada condicionada tras #472: 860/2.346 (301 I, 501 E1, 43 E2 y 15 D), 1.486 P/A (1.475 P y 11 A), 332 I globales, 944 filas de piloto y 452 fuentes. Main permanece en 815/2.346 hasta integraciones legítimas; estas cifras no son el estado integrado.
 
-El lote comparte archivos de maestros con PR abiertos #460–#471. Debe conciliarse con el main real después de las revisiones y en el orden que corresponda. No se declara aprobación, integración, saturación ni cierre de Fase 1.
+La rama de este PR conserva como primer padre el head original de #472 y como segundo padre el head acumulado de #471. Debe integrarse en secuencia y tras las revisiones legítimas. No se declara aprobación, integración, saturación ni cierre de Fase 1.
