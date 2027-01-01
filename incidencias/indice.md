@@ -954,3 +954,6 @@ César Benjamín · [Complemento documental reproducible](../registro-investigac
 ### Aclaración acumulativa de #469 · corrección de revisión
 
 La proyección 819/2.346, 1.527 pendientes y 315 I globales conservada arriba corresponde al snapshot histórico de #469 calculado sobre main antes de #468. Sobre el predecesor acumulado #468 (816 decisiones, 1.530 pendientes y 315 I globales), #469 proyecta 820 decisiones, 1.526 pendientes (1.515 P + 11 A), 316 I globales, 903 filas piloto y 435 fuentes. Ninguna de estas cifras condicionales se cuenta como integración.
+
+### 30-12-2026 · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131) · Lote E-05 sin alta de catálogo
+César Benjamín · [Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md). Se proponen 23 disposiciones en 39 claves del saldo fijo (9 E1, 12 E2 y 2 D) y se separan 16 propuestas de I, que permanecen P. W7124141022 enlaza a la fila P retenida W2214661414; no hay alta de fuente ni cambio del saldo o adjudicación semántica. SRC-S-0358 permanece P por límite de criterio. Proyección condicionada, no integrada; Fase 1 sigue abierta.

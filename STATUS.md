@@ -1128,3 +1128,7 @@ La propuesta local de [cuatro disposiciones sobre el saldo fijo](registro-invest
 ### Aclaración acumulativa de #469 · corrección de revisión
 
 La cifra 819/2.346 decisiones, 1.527 pendientes y 315 I globales que aparece en el corte anterior de #469 es la proyección histórica de ese PR calculada directamente sobre main, antes de incorporar el predecesor #468. La base acumulada de #468 es 816 decisiones y 1.530 pendientes; al aplicar el delta #469, la proyección acumulada es 820 decisiones, 1.526 pendientes (1.515 P + 11 A), 316 I globales, 903 filas piloto y 435 fuentes. Son proyecciones condicionales; el estado integrado no cambia.
+
+### E-05 · Lote sin alta de catálogo de #131 · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md): se preparan 23 disposiciones para 39 claves P del saldo fijo: 9 E1 textuales de etapa 2, 12 E2 de etapa 2 y 2 D de etapa 1. Dieciséis I parciales quedan separadas y P por puertas de versión, acceso, licencia o reserva. W2214661414 permanece P y se agrega como fila retenida para el destino directo de W7124141022; no añade decisión. No se modifica catálogo, adjudicación semántica ni saldo. SRC-S-0358, SRC-S-1103 y SRC-S-1108 siguen P. Sobre el predecesor acumulado #469, la proyección condicional es 843/2.346 decisiones, 1.503 P/A, 316 I globales, 927 filas de piloto y 435 fuentes. No está integrado; revisión formal pendiente.
