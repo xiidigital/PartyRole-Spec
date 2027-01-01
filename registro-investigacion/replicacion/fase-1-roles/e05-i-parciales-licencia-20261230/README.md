@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Desde la base exacta `58914a5579c52c296058e235e3d99fda1e71f4d9` se proponen tres inclusiones parciales de etapa 2 para claves que permanecían P en la cohorte fija. La etapa 1 se conserva P. Las lecturas de pertinencia y sus límites constan en [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652); las puertas pendientes de manifestación, acceso y derechos se resolvieron con archivos y páginas oficiales ya disponibles en la sesión. Los identificadores SRC-0455–0457 se reservaron en [#76, comentario 8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029).
+Sobre el predecesor acumulado #470 `85e4cd4a9d6b4d8b8a2b52c390a9d2dffb7042c6` se proponen tres inclusiones parciales de etapa 2 para claves que permanecían P en la cohorte fija. La etapa 1 se conserva P. Las lecturas de pertinencia y sus límites constan en [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652); las puertas pendientes de manifestación, acceso y derechos se resolvieron con archivos y páginas oficiales ya disponibles en la sesión. Los identificadores SRC-0455–0457 se reservaron en [#76, comentario 8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029).
 
 La propuesta no cambia el criterio E-05 ni añade obras al universo fijo. Tampoco afirma persistencia de una adscripción, autoridad jurídica, mandato, acto válido o ejecución real. Los mecanismos se presentan como evidencia parcial dentro del alcance de cada texto.
 
@@ -30,9 +30,9 @@ De las 16 I parciales separadas en el lote anterior, siguen P W1816593978, W4309
 
 ## Proyección condicionada y orden
 
-El estado integrado de la base sigue en 815/2.346 decisiones fijas y 1.531 pendientes (1.520 P y 11 A). Si solo esta propuesta se integrara sobre esa base y no hubiera otra integración previa, proyectaría 818/2.346 decisiones (286 I, 492 E1, 30 E2 y 10 D), 1.528 pendientes (1.517 P y 11 A), 317 I globales, 901 filas de piloto y 433 fuentes. Son cifras condicionales, no el estado actual. No se modifican listas, recibos ni otras métricas de citas.
+El predecesor acumulado #470 proyecta 843/2.346 decisiones (285 I, 501 E1, 42 E2 y 15 D), 1.503 pendientes (1.492 P y 11 A), 316 I globales, 927 filas de piloto y 435 fuentes. Si se integra este delta, la proyección acumulada pasa a 846/2.346 (288 I, 501 E1, 42 E2 y 15 D), 1.500 pendientes (1.489 P y 11 A), 319 I globales, 930 filas de piloto y 438 fuentes. Son cifras condicionales, no el estado actual. No se modifican listas, recibos ni otras métricas de citas.
 
-El PR se prepara desde `main` exacto `58914a5579c52c296058e235e3d99fda1e71f4d9`. Debe reconciliarse después de las revisiones y cambios previos #460–#470: el lote #470 deja estas claves entre sus 16 propuestas P, por lo que cualquier integración previa exige volver a verificar el saldo y la lista de pendientes. La revisión automática limpia de #470 en su head `9a7571678c73dd93e03908145d18175d2f2ddbcf` no es una aprobación formal ni una fusión.
+El verificador ancla al predecesor acumulado #470 y valida las tres filas y fuentes nuevas; las otras trece propuestas del paquete anterior permanecen P. No se publica como estado integrado. La revisión automática limpia de #470 en su head `9a7571678c73dd93e03908145d18175d2f2ddbcf` no es una aprobación formal ni una fusión.
 
 ## Verificación
 
