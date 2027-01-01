@@ -1,0 +1,69 @@
+{
+  "explicit_assumptions": {
+    "distinct_relation_types": true,
+    "one_reference_object_per_event": true,
+    "reference_type": "sensor",
+    "relation_types": "sensor-to-profile",
+    "snapshot_semantics_for_many_to_one": true
+  },
+  "fixture_sha256": "0cbeb544d30b11e778f798fd8f0df71c21fbf41ce2bf09f6e636103594470a71",
+  "many_to_many_rival_before_reification": {
+    "links": [
+      [
+        "sensor-amber",
+        "profile-lab-1"
+      ],
+      [
+        "sensor-amber",
+        "profile-lab-2"
+      ]
+    ],
+    "reason": "acumulación sintética de coocurrencias; no es snapshot ni regla de reificación del artículo",
+    "status": "diagnostic_only"
+  },
+  "many_to_one_hypothesis": {
+    "links": [
+      [
+        "sensor-amber",
+        "profile-lab-2"
+      ]
+    ],
+    "reason": "proyección de este fixture bajo snapshot y muchos-a-uno explícitos",
+    "status": "conditional_projection"
+  },
+  "negative_controls": {
+    "missing_cardinality": {
+      "reason": "falta la cardinalidad de la relación",
+      "status": "ND"
+    },
+    "multiple_reference_objects": {
+      "reason": "el fixture no cumple objeto de referencia y extremo únicos",
+      "status": "ND"
+    },
+    "parameter_semantics_without_update_rules": {
+      "reason": "la semántica de parámetros necesita reglas transaccionales",
+      "status": "ND"
+    },
+    "same_type_endpoints": {
+      "reason": "los tipos de los extremos deben ser distintos (Supuesto 2)",
+      "status": "ND"
+    },
+    "snapshot_many_to_many_without_reification": {
+      "reason": "snapshot muchos-a-muchos sin reificación no está cubierto por el método directo",
+      "status": "ND"
+    }
+  },
+  "same_event_log_under_both_hypotheses": true,
+  "scenario_semantics": {
+    "many_to_many_rival_before_reification": {
+      "cardinality": "many_to_many",
+      "event_semantics": "cooccurrence_additive_diagnostic",
+      "paper_method_applied": false
+    },
+    "many_to_one_hypothesis": {
+      "cardinality": "many_to_one",
+      "event_semantics": "snapshot"
+    }
+  },
+  "scope": "Control sintético de dos eventos fijados, no es una implementación OCEL ni un razonador general. La rama aditiva es una hipótesis diagnóstica construida para el fixture; no se atribuye al método del artículo."
+}
