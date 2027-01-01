@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""Verifica custodia y los maestros públicos; admite omitir bytes PDF en checkout disperso."""
+"""Verifica custodia y maestros desde archivos o blobs Git en checkout disperso."""
 import argparse
 import csv
 import hashlib
 import json
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 CASE = ROOT / "registro-investigacion/replicacion/fase-1-roles/custodia-w3186680930-20261230"
-BASE_COMMIT = "59a8e8905fd266cd1413f0744716142801be85d2"
-CANDIDATE_HEAD = "b6dd1093c2bc177a445d39d715afc335a03eca1e"
-REAL_PREDECESSOR = "3b70eb18459ba2ee5b6cfb5254dc47ad5248c803"
-REAL_PREDECESSOR_TREE = "3942a9f4fb7a7601018b95c3d941bcd20d44d580"
-REAL_CANDIDATE = "795efc137fafd89b159898dfe1c22b7ba8ffe7b8"
-REAL_CANDIDATE_TREE = "6692ff34884da6afed0f4a36393148b47eb1dc65"
+HISTORICAL_PR474_HEAD = "59a8e8905fd266cd1413f0744716142801be85d2"
+PUBLISHED_PR474_HEAD = "3b70eb18459ba2ee5b6cfb5254dc47ad5248c803"
+PUBLISHED_PR475_HEAD = "c9e48e16f514a21c4a347c3d2f603fe35dd01620"
+REAL_PREDECESSOR = "a01d1d78563763c79b66c98b9834266c4f5a6908"
+REAL_PREDECESSOR_TREE = "402ded1e4aa4b59738a6a7042485a335df5ca3d3"
+REAL_CANDIDATE = "a7d89317918b8a96b9d22327e5d7f0972872c754"
+REAL_CANDIDATE_TREE = "1e419a7317b2546fb3e7e15ecb719175a2c074eb"
 PILOT = "registro-investigacion/piloto.csv"
 SOURCES = "02-bibliografia/fuentes.csv"
 SALDO = "registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/saldo-1534.csv"
@@ -78,14 +80,16 @@ def main() -> None:
     args = ap.parse_args()
     manifest = json.loads((CASE / "manifest.json").read_text(encoding="utf-8"))
     head = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
-    subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", CANDIDATE_HEAD, head], check=True)
-    subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", BASE_COMMIT, CANDIDATE_HEAD], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", PUBLISHED_PR475_HEAD, head], check=True)
+    subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", PUBLISHED_PR474_HEAD, PUBLISHED_PR475_HEAD], check=True)
+    if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", REAL_PREDECESSOR, PUBLISHED_PR475_HEAD]).returncode == 0:
+        raise AssertionError("el candidato #474 reanclado no debe atribuirse a la ascendencia histórica de #475")
     if subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", REAL_PREDECESSOR + "^{tree}"], text=True).strip() != REAL_PREDECESSOR_TREE:
         raise AssertionError("árbol del predecesor local #474 distinto")
     if subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", REAL_CANDIDATE + "^{tree}"], text=True).strip() != REAL_CANDIDATE_TREE:
         raise AssertionError("árbol del merge local #475 distinto")
     parents = subprocess.check_output(["git", "-C", str(ROOT), "rev-list", "--parents", "-n", "1", REAL_CANDIDATE], text=True).split()[1:]
-    if parents != [REAL_PREDECESSOR, CANDIDATE_HEAD]:
+    if parents != [REAL_PREDECESSOR, PUBLISHED_PR475_HEAD]:
         raise AssertionError("padres del merge local #475 no coinciden con #474 real y head publicado")
     if subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", REAL_CANDIDATE, head]).returncode != 0:
         raise AssertionError("el merge local #475 no es ancestro de HEAD")
@@ -95,6 +99,8 @@ def main() -> None:
         raise AssertionError("lista exacta de archivos del delta #474→#475 distinta")
     if manifest["scientific_status"] != "P; no se propone decisión de etapa 2 ni cambio de selección":
         raise AssertionError("estado científico del expediente inesperado")
+    if manifest["predecessor"].get("commit") != REAL_PREDECESSOR or manifest["predecessor"].get("candidate_pr475_head") != PUBLISHED_PR475_HEAD:
+        raise AssertionError("referencias del manifiesto #474/#475 están desactualizadas")
     if manifest["catalog_row_added"] is not False or manifest["pilot_changed"] is not False or manifest["counts_changed"] is not False:
         raise AssertionError("las banderas del manifiesto prometen cambio de maestros")
     pilot = (ROOT / PILOT).read_bytes()
@@ -103,7 +109,7 @@ def main() -> None:
     candidate_sources = gitshow(REAL_CANDIDATE + ":" + SOURCES)
     if pilot != candidate_pilot or sources != candidate_sources:
         raise AssertionError("archivos maestros actuales difieren del árbol del merge local #475")
-    if candidate_pilot != gitshow(CANDIDATE_HEAD + ":" + PILOT) or candidate_sources != gitshow(CANDIDATE_HEAD + ":" + SOURCES):
+    if candidate_pilot != gitshow(PUBLISHED_PR475_HEAD + ":" + PILOT) or candidate_sources != gitshow(PUBLISHED_PR475_HEAD + ":" + SOURCES):
         raise AssertionError("el merge local #475 no conserva los masters exactos del head publicado")
     base_pilot = gitshow(REAL_PREDECESSOR + ":" + PILOT)
     base_sources = gitshow(REAL_PREDECESSOR + ":" + SOURCES)
@@ -128,25 +134,32 @@ def main() -> None:
         if negatives != 4:
             raise AssertionError("no se rechazaron cuatro mutaciones negativas")
     if args.masters_only:
-        print(json.dumps({"result": "OK", "candidate_head": CANDIDATE_HEAD, "local_head": head, "base_commit": BASE_COMMIT,
+        print(json.dumps({"result": "OK", "published_candidate_head": PUBLISHED_PR475_HEAD, "local_head": head,
             "real_predecessor": REAL_PREDECESSOR, "real_predecessor_tree": REAL_PREDECESSOR_TREE,
             "real_candidate_merge": REAL_CANDIDATE, "real_candidate_tree": REAL_CANDIDATE_TREE,
             **master_result, "negative_mutations_rejected": negatives, "pdf_verification": "SKIPPED_BY_REQUEST"}, ensure_ascii=False, sort_keys=True))
         return
     pdf = ROOT / manifest["local_path"]
-    data = pdf.read_bytes()
+    candidate_pdf = gitshow(REAL_CANDIDATE + ":" + manifest["local_path"])
+    data = pdf.read_bytes() if pdf.is_file() else candidate_pdf
+    if data != candidate_pdf:
+        raise AssertionError("los bytes PDF locales difieren del blob del candidato local #475")
     digest = hashlib.sha256(data).hexdigest()
     assert len(data) == manifest["bytes"], (len(data), manifest["bytes"])
     assert digest == manifest["sha256"], (digest, manifest["sha256"])
-    info = subprocess.run(["pdfinfo", str(pdf)], check=True, capture_output=True, text=True).stdout
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as temporary_pdf:
+        temporary_pdf.write(data)
+        temporary_pdf.flush()
+        info = subprocess.run(["pdfinfo", temporary_pdf.name], check=True, capture_output=True, text=True).stdout
     match = re.search(r"^Pages:\s+(\d+)\s*$", info, re.MULTILINE)
     assert match, "pdfinfo no informó el número de páginas"
     pages = int(match.group(1))
     assert pages == manifest["pages"], (pages, manifest["pages"])
-    print(json.dumps({"result": "OK", "candidate_head": CANDIDATE_HEAD, "local_head": head,
+    print(json.dumps({"result": "OK", "published_candidate_head": PUBLISHED_PR475_HEAD, "local_head": head,
         "real_predecessor": REAL_PREDECESSOR, "real_predecessor_tree": REAL_PREDECESSOR_TREE,
         "real_candidate_merge": REAL_CANDIDATE, "real_candidate_tree": REAL_CANDIDATE_TREE, **master_result,
         "pdf_bytes": len(data), "pdf_sha256": digest, "pdf_pages": pages,
+        "pdf_source": "working_tree" if pdf.is_file() else "local_git_blob_via_tempfile",
         "negative_mutations_rejected": negatives}, ensure_ascii=False, sort_keys=True))
 
 if __name__ == "__main__":
