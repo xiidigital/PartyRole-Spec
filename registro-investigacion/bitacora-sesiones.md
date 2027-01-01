@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+## PR-10 · OFBiz · relación sintética y lectura tras reinicio · 31-12-2026 UTC
+
+[Expediente](replicacion/29-ofbiz-relacion-vigente-reinicio-20261231/README.md). Se verificó una llamada a `createUpdatePartyRelationshipAndRoles` con HTTP 200 / `success` y una fila igual antes/después, con `fromDate` original pese a un parámetro de inicio distinto. Después de un reinicio del contenedor de prueba, una lectura GET, sin repetir la actualización, halló la misma fila; al momento de esa lectura el reloj ya había superado `thruDate`, por lo que se registra persistencia de la fila y no vigencia actual. El par negativo continuó vacío. #462 documenta el mismo servicio con una relación vencida y dos filas; #461 documenta otra llamada (`updatePartyRelationship`). Los resultados no son una comparación pareada ni una regla universal. Sin cambio de E-05 ni de cobertura global; #29 sigue abierta.
+
 ### 30-12-2026 · E-05 · propuesta I parcial de W41333509
 
 César Benjamín · Se prepara para revisión una I parcial de etapa 2 para Johannes de Jong, *A Method for Enterprise Ontology based Design of Enterprise Information Systems*, tesis doctoral de TU Delft (2013), DOI 10.4233/uuid:66c177e8-9da2-407a-83b4-fa80789a676e. Dos lecturas concordantes se limitan a §4.5.1 y tabla 4.1, pp. impresas 68–69, y §5, pp. 79–80. La comparación se restringe a diseño, asignación de sujetos/agentes a `actor roles`, ejecución operacional, delegación y responsabilidad conceptual. Fecha UTC de consulta analítica: 2026-12-30. No se divulgan datos de custodia. La etapa 1 permanece P; la etapa 2 se propone como I parcial, sin identidad persistente, continuidad, autoridad jurídica, mandato ni acto real. `SRC-0476` es provisional; reserva en [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753).
