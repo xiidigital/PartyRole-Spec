@@ -1,0 +1,67 @@
+{
+  "interpretation_limit": "Solo se consideran testigos finitos de restricciones locales seleccionadas. Este script no analiza OWL ni actúa como razonador; no resuelve las importaciones ni las ontologías completas. El rechazo de una estructura finita cerrada no vuelve insatisfacible un grafo RDF de mundo abierto por la mera omisión de una afirmación.",
+  "negative_controls": [
+    {
+      "id": "pro_two_distinct_role_fillers_conflict_with_functional_withRole",
+      "reason_code": "pro_with_role_functional",
+      "rejected": true
+    },
+    {
+      "id": "pro_two_agent_holders_conflict_with_qualified_cardinality_one",
+      "reason_code": "pro_holder_qualified_cardinality",
+      "rejected": true
+    },
+    {
+      "id": "pro_closed_finite_structure_without_interval",
+      "reason_code": "pro_interval_existential",
+      "rejected": true
+    },
+    {
+      "id": "pso_closed_finite_structure_without_acquisition_event",
+      "reason_code": "pso_acquisition_existential",
+      "rejected": true
+    }
+  ],
+  "pro": {
+    "different_denotation_attributes_equal": true,
+    "different_denotation_is_a_witness": true,
+    "equal_attributes": {
+      "context": [
+        "context_1"
+      ],
+      "holder": [
+        "agent_1"
+      ],
+      "interval": [
+        "interval_1"
+      ],
+      "role": [
+        "role_1"
+      ]
+    },
+    "same_denotation_is_a_witness": true
+  },
+  "pso": {
+    "absence_of_explicit_loss_is_allowed_by_selected_local_constraints": true,
+    "acquisition_and_loss_with_no_order_or_successor_edges_is_a_witness": true,
+    "anonymous_acquisition_completion_is_a_finite_witness": true,
+    "witness_has_zero_event_order_edges": true,
+    "witness_has_zero_successor_status_edges": true
+  },
+  "source_checks": [
+    {
+      "id": "SRC-0416",
+      "match": true,
+      "path": "ref/pub/SRC-0416_pro-1.6.3.ttl",
+      "sha256": "cad9f00b00dd661cc7ac29b6966c75ec706afd53d224a9bba2bfed7e7308acc1",
+      "version": "PRO 1.6.3"
+    },
+    {
+      "id": "SRC-0417",
+      "match": true,
+      "path": "ref/pub/SRC-0417_pso-1.8.3.ttl",
+      "sha256": "cf1bdf2a9def2a3fab778d2eaf2c67a2ce5ed89ae3c1e2ef0f2887283c401dbb",
+      "version": "PSO 1.8.3"
+    }
+  ]
+}
