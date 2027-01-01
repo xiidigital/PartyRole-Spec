@@ -4,6 +4,10 @@ import argparse, csv, hashlib, io, json, pathlib, subprocess
 BASE_TREE = "bd4a085be1c8bd626495c9f6dd7a3cc5bbb8cd5e"
 BASE_COMMIT = "16d0140c15a1dbea464b32d1a7859cb4a27c92a4"
 CANDIDATE_HEAD = "59a8e8905fd266cd1413f0744716142801be85d2"
+REAL_PREDECESSOR = "0a98ddc3883def0b27d83d2940611f2b3243f358"
+REAL_PREDECESSOR_TREE = "798aa0938ed63bbdc3c2d4a60dd1f812a319aaf2"
+REAL_CANDIDATE = "b0d1045dcac481c46ddd8d78556d5b9414d0a246"
+REAL_CANDIDATE_TREE = "ef6b58eeaa34457be5a1b4f371b95c487c1ee36c"
 PILOT = "registro-investigacion/piloto.csv"
 SOURCES = "02-bibliografia/fuentes.csv"
 HERE = pathlib.Path(__file__).resolve().parent
@@ -76,6 +80,19 @@ def main():
         fail("árbol predecesor o estado del expediente inesperado")
     head = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
     subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", CANDIDATE_HEAD, head], check=True)
+    if subprocess.check_output(["git", "-C", str(repo), "rev-parse", REAL_PREDECESSOR + "^{tree}"], text=True).strip() != REAL_PREDECESSOR_TREE:
+        fail("el árbol del predecesor local real no coincide")
+    if subprocess.check_output(["git", "-C", str(repo), "rev-parse", REAL_CANDIDATE + "^{tree}"], text=True).strip() != REAL_CANDIDATE_TREE:
+        fail("el árbol del merge local #474 no coincide")
+    parents = subprocess.check_output(["git", "-C", str(repo), "rev-list", "--parents", "-n", "1", REAL_CANDIDATE], text=True).split()[1:]
+    if parents != [REAL_PREDECESSOR, CANDIDATE_HEAD]:
+        fail("padres del merge local #474 no coinciden con el predecesor y head publicados")
+    if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", REAL_CANDIDATE, head]).returncode != 0:
+        fail("el merge candidato #474 no es ancestro del HEAD local")
+    expected_changed_paths = manifest["verification"]["local_reconciliation"].get("changed_paths", [])
+    actual_changed_paths = subprocess.check_output(["git", "-C", str(repo), "diff", "--name-only", REAL_PREDECESSOR, REAL_CANDIDATE], text=True).splitlines()
+    if not expected_changed_paths or sorted(expected_changed_paths) != actual_changed_paths:
+        fail("la lista de archivos del delta local #473→#474 no coincide")
     if subprocess.check_output(["git", "-C", str(repo), "rev-parse", BASE_COMMIT + "^{tree}"], text=True).strip() != BASE_TREE:
         fail("el commit base real no produce el árbol declarado")
     subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", BASE_COMMIT, CANDIDATE_HEAD], check=True)
@@ -85,10 +102,12 @@ def main():
             fail("objeto del predecesor alterado: " + path)
     current_pilot = (repo / PILOT).read_bytes()
     current_sources = (repo / SOURCES).read_bytes()
-    candidate_pilot = gitshow(repo, CANDIDATE_HEAD + ":" + PILOT)
-    candidate_sources = gitshow(repo, CANDIDATE_HEAD + ":" + SOURCES)
-    base_pilot = gitshow(repo, BASE_TREE + ":" + PILOT)
-    base_sources = gitshow(repo, BASE_TREE + ":" + SOURCES)
+    candidate_pilot = gitshow(repo, REAL_CANDIDATE + ":" + PILOT)
+    candidate_sources = gitshow(repo, REAL_CANDIDATE + ":" + SOURCES)
+    if candidate_pilot != gitshow(repo, CANDIDATE_HEAD + ":" + PILOT) or candidate_sources != gitshow(repo, CANDIDATE_HEAD + ":" + SOURCES):
+        fail("el merge local #474 no conserva los masters exactos del head publicado")
+    base_pilot = gitshow(repo, REAL_PREDECESSOR + ":" + PILOT)
+    base_sources = gitshow(repo, REAL_PREDECESSOR + ":" + SOURCES)
     pilot, sources = validate_content(current_pilot, current_sources, base_pilot, base_sources, candidate_pilot, candidate_sources)
     controls = manifest["public_content_controls"]
     if any(controls.values()):
@@ -118,6 +137,8 @@ def main():
             fail("no se rechazaron las tres mutaciones negativas")
     print(json.dumps({"result": "OK", "base_tree": BASE_TREE, "base_commit": BASE_COMMIT,
         "candidate_head": CANDIDATE_HEAD, "local_head": head, "base_is_ancestor": True,
+        "real_predecessor": REAL_PREDECESSOR, "real_predecessor_tree": REAL_PREDECESSOR_TREE,
+        "real_candidate_merge": REAL_CANDIDATE, "real_candidate_tree": REAL_CANDIDATE_TREE,
         "identities": sorted(EXPECTED_IDS), "pilot_rows": len(pilot), "stage1_E1": 481,
         "stage2_I": 333, "catalog_sources": len(sources), "source_files_or_private_traces": False,
         "integrated": False, "negative_mutations_rejected": rejected}, ensure_ascii=False, sort_keys=True))
