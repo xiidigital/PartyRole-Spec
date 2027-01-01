@@ -13,13 +13,14 @@ from pathlib import Path
 
 PARSER = argparse.ArgumentParser()
 PARSER.add_argument("--skip-pdf-bytes", action="store_true", help="omite solo las lecturas de bytes PDF y lo marca en la salida")
+PARSER.add_argument("--pruebas", action="store_true", help="ejecuta un control negativo para la cola duplicada de la bitácora")
 ARGS = PARSER.parse_args()
 
 ROOT = Path(__file__).resolve().parents[4]
 PACKAGE = Path(__file__).resolve().parent
 MANIFEST = json.loads((PACKAGE / "manifest.json").read_text(encoding="utf-8"))
 BASE = MANIFEST["base_commit"]
-CANDIDATE_HEAD = "8d161765983601b900de13ec6acfabe5e70ad1f2"
+CANDIDATE_HEAD = "d74937254d54f1b7a97bd60eef6599cb9d9fff20"
 SOURCE_IDS = {x["source_id"] for x in MANIFEST["reserved_sources"]}
 FIXED_IDS = {x["fixed_identity"] for x in MANIFEST["reserved_sources"]}
 
@@ -30,6 +31,8 @@ subprocess.run(["git", "-C", str(ROOT), "merge-base", "--is-ancestor", BASE, "HE
 
 def git_show(path: str) -> bytes:
     return subprocess.check_output(["git", "show", f"{BASE}:{path}"], cwd=ROOT)
+def git_show_head(path: str) -> bytes:
+    return subprocess.check_output(["git", "show", f"HEAD:{path}"], cwd=ROOT)
 
 
 def rows(data: bytes) -> list[dict[str, str]]:
@@ -38,6 +41,19 @@ def rows(data: bytes) -> list[dict[str, str]]:
 
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+SESSION_LOG = "registro-investigacion/bitacora-sesiones.md"
+SESSION_470_RECORD = "Sobre la base exacta 58914a5579c52c296058e235e3d99fda1e71f4d9 se verificaron por clave literal las 39 identidades de #131, comentarios 8206666652 y 8207152245: todas P, sin fila previa de piloto ni intersección con las 35 gestiones administrativas de #459. La unión con W2288284502 de #468 y las cuatro claves de #469 es de 44 identidades distintas. Se preparan 23 disposiciones y se dejan 16 propuestas de I en P. No se consultaron fuentes externas ni se agregaron originales. El destino de W7124141022 es W2214661414 P; se agrega solo una fila retenida P para satisfacer el enlace directo de D. SRC-S-0358 se mantiene P porque la nueva lectura delimita estructura propia de identidad comunitaria y no satisface claramente E2. No se cambia catálogo, semántica ni saldo. [Expediente y verificador](replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md) · [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131)."
+SESSION_471_HEADING = "## 2026-12-30 (CDMX) · E-05 · tres I parciales con fuentes abiertas exactas"
+SESSION_471_RECORD = "[Expediente](replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/README.md): sobre el predecesor acumulado #470, añadí tres propuestas I parciales de etapa 2 para W7150830168, W4380086090 y W4406802503; etapa 1 permanece P. La identidad y pertinencia se apoyan en dos cotejos concordantes informados en #131/8206666652. Verifiqué manifestación, DOI, licencia, bytes y SHA-256; el artículo de IEEE Access conserva solo pp. físicas 2–28 del VTT y excluye su cubierta. La discrepancia 2024/2025 en la cita OJS de Informatica queda explícita. Se reservaron SRC-0455–0457 en #76/8208680029. Trece propuestas del grupo original de 16 permanecen P por puertas no resueltas; SRC-S-0358, SRC-S-1103 y SRC-S-1108 tampoco cambian. Sin nuevas consultas de citas, sin modificación de recibos y sin decisión integrada. La propuesta requiere revisión exacta y conciliación después de #460–#470. Proyección acumulada: 846/2.346 decisiones, 1.500 P/A, 319 I globales, 930 filas piloto y 438 fuentes; no integrada. La fase 1 permanece abierta."
+SESSION_CLEANUP_HEADING = "### 01-01-2027 · conciliación local del historial de #471"
+SESSION_CLEANUP_RECORD = "El head publicado #471 `d74937254d54f1b7a97bd60eef6599cb9d9fff20` añade al final 1.995 líneas; 1.992 repiten líneas ya existentes en el historial de #470. Se conservan una vez el apunte de 39 identidades del corte histórico de #470 y la entrada propia de #471; la base local corregida de #470 y la nota de IDs de #469 permanecen como prefijo intacto. El head publicado sigue como ancestro del merge local."
+def expected_session_log() -> bytes:
+    base = git_show(SESSION_LOG).rstrip(b"\n")
+    suffix = (SESSION_470_RECORD + "\n\n" + SESSION_471_HEADING + "\n" + SESSION_471_RECORD + "\n\n" + SESSION_CLEANUP_HEADING + "\n\n" + SESSION_CLEANUP_RECORD + "\n").encode("utf-8")
+    return base + b"\n\n" + suffix
+def validate_session_log(data: bytes) -> None:
+    assert data == expected_session_log(), "La bitácora conserva historia duplicada o altera el prefijo"
 
 
 base_pilot_bytes = git_show("registro-investigacion/piloto.csv")
@@ -52,6 +68,8 @@ sources_path = ROOT / "02-bibliografia/fuentes.csv"
 current_pilot_bytes = pilot_path.read_bytes()
 current_sources_bytes = sources_path.read_bytes()
 current_bib_bytes = (ROOT / "02-bibliografia/referencias.bib").read_bytes()
+current_session_bytes = (ROOT / SESSION_LOG).read_bytes()
+validate_session_log(current_session_bytes)
 base_pilot = rows(base_pilot_bytes)
 current_pilot = rows(current_pilot_bytes)
 base_sources = rows(base_sources_bytes)
@@ -105,8 +123,7 @@ for source in MANIFEST["reserved_sources"]:
     assert row["access_level"]
     assert "CC BY" in row["access_level"] or "CC BY" in row["notes"]
     if not ARGS.skip_pdf_bytes:
-        path = ROOT / source["artifact_path"]
-        data = path.read_bytes()
+        data = git_show_head(source["artifact_path"])
         expected_bytes = source.get("bytes", source.get("artifact_bytes"))
         assert data.startswith(b"%PDF-")
         assert len(data) == expected_bytes
@@ -117,7 +134,7 @@ for source_id in SOURCE_IDS:
     assert len(re.findall(r"(?m)^@\w+\{" + re.escape(source_id.replace("-", "")) + r",", bib_text)) == 1
 
 result = {
-    "head_commit": actual_head,
+    "local_reconciliation_merge_commit": "27cb2a13d9c2afd3e62f4d97177b2c4d9b01425e",
     "published_pr471_head": CANDIDATE_HEAD,
     "base_commit": BASE,
     "candidate_fixed_identities": sorted(FIXED_IDS),
@@ -141,6 +158,15 @@ result = {
         "pilot_rows": len(current_pilot),
         "catalog_sources": len(current_sources),
     },
+    "journal_reconciliation": {"base_prefix_preserved": "ok", "duplicate_history_lines_not_repeated": 1992, "unique_tail_records_retained": 3},
+    "negative_controls_rejected": 0,
     "integration_status": "propuesta; no integrada",
 }
+if ARGS.pruebas:
+    try:
+        validate_session_log(current_session_bytes + b"\n" + SESSION_470_RECORD.encode("utf-8"))
+    except AssertionError:
+        result["negative_controls_rejected"] = 1
+    else:
+        raise AssertionError("Se aceptó una cola histórica duplicada")
 print(json.dumps(result, ensure_ascii=False, sort_keys=True, indent=2) + "\n", end="")

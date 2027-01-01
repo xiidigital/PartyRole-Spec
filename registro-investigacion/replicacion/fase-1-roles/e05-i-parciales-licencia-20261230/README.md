@@ -2,7 +2,7 @@
 
 ## Alcance
 
-Sobre el predecesor acumulado #470, head público exacto `04dcfb27f33b0ad1b8230166e416dc4c3f2ef721` se proponen tres inclusiones parciales de etapa 2 para claves que permanecían P en la cohorte fija. La etapa 1 se conserva P. Las lecturas de pertinencia y sus límites constan en [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652); las puertas pendientes de manifestación, acceso y derechos se resolvieron con archivos y páginas oficiales ya disponibles en la sesión. Los identificadores SRC-0455–0457 se reservaron en [#76, comentario 8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029).
+Sobre el candidato local reencadenado #470 (`ca6a54423bebd281a11231fac1b0371a9dec7617`), que conserva como ancestro su head público anterior, se proponen tres inclusiones parciales de etapa 2 para claves que permanecían P en la cohorte fija. La etapa 1 se conserva P. Las lecturas de pertinencia y sus límites constan en [#131, comentario 8206666652](https://github.com/xiidigital/PartyRole-Spec/issues/131#issuecomment-8206666652); las puertas pendientes de manifestación, acceso y derechos se resolvieron con archivos y páginas oficiales ya disponibles en la sesión. Los identificadores SRC-0455–0457 se reservaron en [#76, comentario 8208680029](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8208680029).
 
 La propuesta no cambia el criterio E-05 ni añade obras al universo fijo. Tampoco afirma persistencia de una adscripción, autoridad jurídica, mandato, acto válido o ejecución real. Los mecanismos se presentan como evidencia parcial dentro del alcance de cada texto.
 
@@ -32,15 +32,19 @@ De las 16 I parciales separadas en el lote anterior, siguen P W1816593978, W4309
 
 El predecesor acumulado #470 proyecta 843/2.346 decisiones (285 I, 501 E1, 42 E2 y 15 D), 1.503 pendientes (1.492 P y 11 A), 316 I globales, 927 filas de piloto y 435 fuentes. Si se integra este delta, la proyección acumulada pasa a 846/2.346 (288 I, 501 E1, 42 E2 y 15 D), 1.500 pendientes (1.489 P y 11 A), 319 I globales, 930 filas de piloto y 438 fuentes. Son cifras condicionales, no el estado actual. No se modifican listas, recibos ni otras métricas de citas.
 
-El verificador ancla al predecesor acumulado exacto #470 (`04dcfb27f33b0ad1b8230166e416dc4c3f2ef721`) y exige que el head publicado #471 (`8d161765983601b900de13ec6acfabe5e70ad1f2`) sea ancestro del candidato local, que contiene ese predecesor en su ascendencia real. Comprueba que la proyección condicional coincide campo por campo con los conteos calculados para el candidato. Las otras trece propuestas del paquete anterior permanecen P. No se publica como estado integrado. La revisión automática limpia de #470 en su head `9a7571678c73dd93e03908145d18175d2f2ddbcf` no es una aprobación formal ni una fusión.
+El verificador ancla al predecesor acumulado exacto #470 (`ca6a54423bebd281a11231fac1b0371a9dec7617`) y exige que el head publicado y reencadenado #471 (`d74937254d54f1b7a97bd60eef6599cb9d9fff20`) sea ancestro del candidato local, que contiene ese predecesor en su ascendencia real. Comprueba que la proyección condicional coincide campo por campo con los conteos calculados para el candidato. Las otras trece propuestas del paquete anterior permanecen P. No se publica como estado integrado. La revisión automática limpia de #470 en su head `9a7571678c73dd93e03908145d18175d2f2ddbcf` no es una aprobación formal ni una fusión.
+
+## Conciliación de bitácora
+
+El head publicado #471 `d74937254d54f1b7a97bd60eef6599cb9d9fff20` conserva una cola de 1.995 líneas; 1.992 repiten líneas que ya estaban en el historial de #470. La conciliación local mantiene intacto el prefijo del candidato #470 corregido (incluida la nota de IDs de #469) y conserva una vez el apunte histórico de 39 identidades de #470 y la entrada de #471. El verificador rechaza una copia duplicada de esa cola; el head publicado #471 permanece como segundo padre del merge local.
 
 ## Verificación
 
 Desde la raíz del repositorio:
 
 ```sh
-python3 registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/verificar.py
+python3 registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/verificar.py --pruebas
 sha256sum -c registro-investigacion/replicacion/fase-1-roles/e05-i-parciales-licencia-20261230/SHA256SUMS
 ```
 
-El verificador usa solo la biblioteca estándar de Python y Git. Comprueba que las tres claves estaban P y sin fila de piloto en la base, que las filas añadidas conservan etapa 1 P y proponen etapa 2 I, que las demás filas maestras no cambiaron y que la base es antecesora del head exacto. La ejecución completa también compara los PDF con el manifiesto. Para correr los controles de maestros y proyección sin materializar bytes PDF, se puede usar `python3 .../verificar.py --skip-pdf-bytes`; la salida marca explícitamente esa comprobación como omitida. La comparación del texto de SRC-0456 se ejecutó por separado con `pdftotext -layout`; no es una validación científica adicional.
+El verificador usa solo la biblioteca estándar de Python y Git. Comprueba que las tres claves estaban P y sin fila de piloto en la base, que las filas añadidas conservan etapa 1 P y proponen etapa 2 I, que las demás filas maestras no cambiaron y que la base es antecesora del head exacto. La ejecución completa compara los PDF con el manifiesto leyendo los blobs del `HEAD` exacto; no necesita expandir los archivos PDF al árbol de trabajo. `--skip-pdf-bytes` omite esa comprobación de forma explícita y la salida lo marca como omitido. La comparación del texto de SRC-0456 se ejecutó por separado con `pdftotext -layout`; no es una validación científica adicional.
