@@ -1,5 +1,10 @@
 # Estado de la investigación
 
+### E-05 · W41333509 · I parcial de etapa 2 propuesta · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/README.md): dos lecturas concordantes de pasajes localizados en la tesis doctoral identificada por DOI. Se conserva P en etapa 1; la propuesta de etapa 2 se limita a asignación de sujetos/agentes a roles de actor, cumplimiento, delegación y responsabilidad dentro del modelo conceptual. No se divulgan datos de custodia. `SRC-0476` queda provisional. En esta cadena local, la propuesta añade una fila al piloto y una fuente: la proyección acumulada llega a 864/2.346 decisiones, 948 filas y 454 fuentes, con P conservada en etapa 1. No modifica main; sigue pendiente revisión independiente y publicación. No cambian citas, recibos ni listas.
+
+
 Fecha de actualización: 2027-01-01
 ### E-05 · lote textual y cruce bibliográfico · 30-12-2026
 

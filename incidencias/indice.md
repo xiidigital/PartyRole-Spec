@@ -1,5 +1,9 @@
 # Índice y seguimiento de issues
 
+## E-05 · W41333509 · propuesta I parcial de etapa 2 · #131
+
+[Expediente](../registro-investigacion/replicacion/fase-1-roles/e05-w41333509-20261231/README.md). Responsable: César Benjamín. La identidad fija conserva P en etapa 1; se propone I parcial de etapa 2, acotada a §4.5.1, tabla 4.1, pp. impresas 68–69, y §5, pp. 79–80. No se divulgan datos de custodia. `SRC-0476` queda provisional y no se cuenta hasta revisión e integración legítimas. Reserva coordinada en [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753); seguimiento científico en [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131).
+
 ## F-0001 · Testigos finitos locales de PRO y PSO · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3)
 
 [Expediente y reproducción](../registro-investigacion/replicacion/f0001-pro-pso-testigos-locales-20261229/README.md) · [PR #464](https://github.com/xiidigital/PartyRole-Spec/pull/464): el control sintético acepta dos interpretaciones para nombres de `RoleInTime` con iguales atributos y una estructura PSO con adquisición y pérdida sin relación de orden ni sucesor; rechaza los cuatro negativos del expediente. Son testigos finitos de restricciones seleccionadas, no consistencia OWL global. F-0001 permanece provisional; resolver importaciones y ejecutar un razonador siguen pendientes. No cambia E-05.

@@ -1,5 +1,9 @@
 # Bitácora de sesiones
 
+### 30-12-2026 · E-05 · propuesta I parcial de W41333509
+
+César Benjamín · Se prepara para revisión una I parcial de etapa 2 para Johannes de Jong, *A Method for Enterprise Ontology based Design of Enterprise Information Systems*, tesis doctoral de TU Delft (2013), DOI 10.4233/uuid:66c177e8-9da2-407a-83b4-fa80789a676e. Dos lecturas concordantes se limitan a §4.5.1 y tabla 4.1, pp. impresas 68–69, y §5, pp. 79–80. La comparación se restringe a diseño, asignación de sujetos/agentes a `actor roles`, ejecución operacional, delegación y responsabilidad conceptual. Fecha UTC de consulta analítica: 2026-12-30. No se divulgan datos de custodia. La etapa 1 permanece P; la etapa 2 se propone como I parcial, sin identidad persistente, continuidad, autoridad jurídica, mandato ni acto real. `SRC-0476` es provisional; reserva en [#76, comentario 8239844753](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8239844753).
+
 ### 01-01-2027 UTC · [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) · F-0001 · Testigos finitos locales · PR #464
 
 El [expediente](replicacion/f0001-pro-pso-testigos-locales-20261229/README.md) registra un control reproducible de restricciones seleccionadas en PRO 1.6.3 y PSO 1.8.3. Los casos muestran que, con los mismos atributos, los nombres de `RoleInTime` admiten interpretaciones co-denotantes o distintas; en PSO se representa adquisición y pérdida sin orden ni sucesor impuesto por el fragmento. Pasaron los cuatro controles negativos especificados. Es una prueba acotada de testigos finitos: no se usó razonador, no se resolvieron importaciones ni se estableció consistencia OWL global; ese análisis queda pendiente. F-0001 sigue provisional y E-05 no cambia. El seguimiento está en [#3](https://github.com/xiidigital/PartyRole-Spec/issues/3) y [PR #464](https://github.com/xiidigital/PartyRole-Spec/pull/464).
