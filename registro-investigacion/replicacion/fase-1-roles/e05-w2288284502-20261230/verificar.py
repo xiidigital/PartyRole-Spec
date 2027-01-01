@@ -36,7 +36,36 @@ def require(condition, message):
     if not condition:
         raise AssertionError(message)
 
-def validate(base, candidate, decision):
+def nul_paths(data):
+    return {item.decode('utf-8') for item in data.split(b'\0') if item}
+
+def actual_delta(repo, candidate_ref, candidate_dir, decision):
+    tree_paths = nul_paths(subprocess.check_output([
+        'git', '-C', str(repo), 'ls-tree', '-r', '-z', '--name-only', candidate_ref
+    ]))
+    delta = nul_paths(subprocess.check_output([
+        'git', '-C', str(repo), 'diff', '--no-renames', '--name-only', '-z', BASE, candidate_ref
+    ]))
+    declared_list = decision['changed_paths']
+    declared = set(declared_list)
+    require(len(declared_list) == len(declared), 'changed_paths contiene rutas duplicadas')
+    require(declared == delta,
+            f'changed_paths no coincide con delta Git {BASE}..{candidate_ref}: '
+            f'omitidas={sorted(delta - declared)} adicionales={sorted(declared - delta)}')
+
+    local_files = set()
+    for path in candidate_dir.rglob('*'):
+        if any(part == '.git' for part in path.parts):
+            continue
+        if path.is_file() or path.is_symlink():
+            local_files.add(path.relative_to(candidate_dir).as_posix())
+    untracked = local_files - tree_paths
+    new_pdfs = {path for path in delta | untracked if path.lower().endswith('.pdf')}
+    require(not new_pdfs, f'el candidato agrega PDF(s): {sorted(new_pdfs)}')
+    require(not untracked, f'el directorio candidato contiene rutas no rastreadas por su árbol: {sorted(untracked)}')
+    return delta
+
+def validate(base, candidate, decision, repo, candidate_ref, candidate_dir):
     br = rows(base['pilot']); cr = rows(candidate['pilot'])
     bs = rows(base['sources']); cs = rows(candidate['sources'])
     cohort = rows(base['cohort'])
@@ -84,20 +113,21 @@ def validate(base, candidate, decision):
     require(decision['source']['sha256'] == PDF_SHA and decision['source']['bytes'] == PDF_BYTES, 'huella del original incorrecta')
     require(decision['source']['physical_pages'] == 8 and decision['source']['locator'] == 'capítulo 2, §2.2, p. 10 impresa / p. 3 física', 'manifestación o localizador incorrectos')
     require(decision['projection_if_integrated']['fixed_definitive_after'] == 816 and decision['projection_if_integrated']['pending_after'] == 1530 and decision['projection_if_integrated']['integrated'] is False, 'proyección confundida con estado integrado')
-    require(not any(path.lower().endswith('.pdf') for path in decision['changed_paths']), 'el manifiesto incluye una ruta de PDF')
+    actual_delta(repo, candidate_ref, candidate_dir, decision)
     return True
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--repo', required=True, type=pathlib.Path)
     parser.add_argument('--candidate-dir', required=True, type=pathlib.Path)
+    parser.add_argument('--candidate-ref', default='HEAD', help='ref Git de la punta del candidato (predeterminado: HEAD)')
     parser.add_argument('--pdf', type=pathlib.Path, help='PDF privado opcional; el programa solo calcula tamaño y SHA-256')
     parser.add_argument('--pruebas', action='store_true')
     args = parser.parse_args()
     base = load_base(args.repo)
     candidate = {key: (args.candidate_dir / path).read_bytes() for key, path in PATHS.items()}
     decision = json.loads((args.candidate_dir / DIR / 'decision.json').read_text(encoding='utf-8'))
-    validate(base, candidate, decision)
+    validate(base, candidate, decision, args.repo, args.candidate_ref, args.candidate_dir)
     if args.pdf:
         data = args.pdf.read_bytes()
         require(len(data) == PDF_BYTES and hashlib.sha256(data).hexdigest() == PDF_SHA, 'el PDF privado no coincide con el manifiesto')
@@ -105,15 +135,15 @@ def main():
     if args.pruebas:
         bad = dict(candidate); rows_bad = rows(bad['pilot']); rows_bad[-1] = dict(rows_bad[-1]); rows_bad[-1]['etapa1'] = 'I'
         buf = io.StringIO(newline=''); w = csv.DictWriter(buf, fieldnames=rows_bad[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows_bad); bad['pilot'] = buf.getvalue().encode()
-        try: validate(base, bad, decision)
+        try: validate(base, bad, decision, args.repo, args.candidate_ref, args.candidate_dir)
         except AssertionError: print('negativo correcto: cambio de P en etapa 1 rechazado')
         else: raise AssertionError('no se rechazó cambio de etapa 1')
         bad = dict(candidate); rows_bad = rows(bad['pilot']); rows_bad.append(dict(rows_bad[-1])); buf = io.StringIO(newline=''); w = csv.DictWriter(buf, fieldnames=rows_bad[0].keys(), lineterminator='\n'); w.writeheader(); w.writerows(rows_bad); bad['pilot'] = buf.getvalue().encode()
-        try: validate(base, bad, decision)
+        try: validate(base, bad, decision, args.repo, args.candidate_ref, args.candidate_dir)
         except AssertionError: print('negativo correcto: identidad duplicada rechazada')
         else: raise AssertionError('no se rechazó duplicado')
         bad = dict(candidate); bad['sources'] = bad['sources'].replace(b'W2288284502', b'W2288284503', 1)
-        try: validate(base, bad, decision)
+        try: validate(base, bad, decision, args.repo, args.candidate_ref, args.candidate_dir)
         except AssertionError: print('negativo correcto: desvinculación de fuente e identidad rechazada')
         else: raise AssertionError('no se rechazó la desvinculación')
         for key, selector, field, label in [
@@ -126,10 +156,30 @@ def main():
             target[0][field] = 'I'
             buf = io.StringIO(newline=''); writer = csv.DictWriter(buf, fieldnames=records[0].keys(), lineterminator='\n'); writer.writeheader(); writer.writerows(records)
             bad[key] = buf.getvalue().encode()
-            try: validate(base, bad, decision)
+            try: validate(base, bad, decision, args.repo, args.candidate_ref, args.candidate_dir)
             except AssertionError: print(f'negativo correcto: cambio de P en {label} rechazado')
             else: raise AssertionError(f'no se rechazó cambio de P en {label}')
-    print('OK: fila P de origen preservada; una I parcial de etapa 2; 899 filas piloto, 434 fuentes; proyección 816/2346 y 1530 P/A no integrada.')
+        bad_decision = dict(decision)
+        bad_decision['changed_paths'] = [path for path in decision['changed_paths'] if path != PATHS['pilot']]
+        try: validate(base, candidate, bad_decision, args.repo, args.candidate_ref, args.candidate_dir)
+        except AssertionError: print('negativo correcto: changed_paths incompleto frente al delta Git rechazado')
+        else: raise AssertionError('no se rechazó changed_paths incompleto')
+
+        marker = args.candidate_dir / 'ref' / 'pub' / 'negative-empty-marker.pdf'
+        require(not marker.exists(), 'la ruta temporal de regresión ya existe')
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            marker.write_bytes(b'')
+            try: validate(base, candidate, decision, args.repo, args.candidate_ref, args.candidate_dir)
+            except AssertionError as error:
+                require('PDF' in str(error) or 'no rastreadas' in str(error), 'el PDF sintético falló por una causa ajena')
+                print('negativo correcto: PDF vacío sintético no declarado rechazado')
+            else: raise AssertionError('no se rechazó PDF vacío sintético')
+        finally:
+            marker.unlink(missing_ok=True)
+            try: marker.parent.rmdir(); marker.parent.parent.rmdir()
+            except OSError: pass
+    print('OK: fila P de origen preservada; delta Git exacto contra changed_paths; sin PDF nuevo; una I parcial de etapa 2; 899 filas piloto, 434 fuentes; proyección 816/2346 y 1530 P/A no integrada.')
 
 if __name__ == '__main__':
     main()
