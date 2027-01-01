@@ -943,3 +943,7 @@ César Benjamín · [Expediente sintético](../registro-investigacion/replicacio
 ### 28-12-2026 UTC · [#119](https://github.com/xiidigital/PartyRole-Spec/issues/119) · Esquemas vLEI
 
 César Benjamín · [Complemento documental reproducible](../registro-investigacion/replicacion/119-contraste-vlei-schemas-20261228/README.md) sobre tres JSON Schema fijados al commit `97850396f504bf8c4e19a42af3290e4b2618f50e`. Distingue autorización para emisión de ECR y sus enlaces de un mandato o acto de negocio; `dt` es emisión, no inicio efectivo de adscripción. No añade escenarios ni cambia E-05 o las 36 valoraciones H-11 ND; revisión exacta pendiente.
+
+### 2027-01-01 · Fase 1 · Open Ontologies
+
+Se incorpora `SRC-0477` como complemento documental de Fase 1 fuera de E-05: alineación de clases ontológicas y acceso a herramientas MCP. El PDF arXiv v1 de 10 páginas declara CC BY 4.0; se conserva con atribución y SHA-256 `bf1198a5017b310512ae6648c597dda6bab61f1119cda469a3581025de7713c6`. La adenda posterior fijada al commit `4be779dadc18a57eb6853c9c7558e9ccd8be5335` distingue resultados corregidos de los históricos de v1. Ningún benchmark se reprodujo. No se añade fila al piloto, no cambia el universo fijo y no se inicia fase 2. Expediente: `registro-investigacion/replicacion/fase-1-roles/phase-1-open-ontologies-2605.09184v1-20270101/README.md`.

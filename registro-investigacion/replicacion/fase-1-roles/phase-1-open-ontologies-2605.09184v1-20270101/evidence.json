@@ -1,0 +1,82 @@
+{
+  "schema": "phase1-arxiv-source-v1",
+  "preflight": {
+    "main_commit": "0498893659c6c6902c9e68d26f0ab86e7dd92849",
+    "main_fuentes_rows_before": 433,
+    "source_id_absent_on_main": "SRC-0477",
+    "doi_absent_on_main": "10.48550/arXiv.2605.09184",
+    "title_absent_on_main": "Open Ontologies: Tool-Augmented Ontology Engineering with Stable Matching Alignment",
+    "latest_published_candidate_checked": "e24a8c8fd25bed44b261c6deddd0939df0c4619a",
+    "source_id_absent_on_latest_candidate": "SRC-0477",
+    "doi_and_title_absent_on_latest_candidate": true,
+    "repository_wide_remote_search": "Prior coordinator search reported no DOI/title collision; this package independently checks main and the latest published candidate trees."
+  },
+  "source": {
+    "source_id": "SRC-0477",
+    "author": "Fabio Rovai",
+    "title": "Open Ontologies: Tool-Augmented Ontology Engineering with Stable Matching Alignment",
+    "arxiv_id": "2605.09184",
+    "version": "v1",
+    "category": "cs.AI",
+    "published_date": "2026-05-09",
+    "doi": "10.48550/arXiv.2605.09184",
+    "doi_resolved_http_status": 200,
+    "doi_resolved_url": "https://arxiv.org/abs/2605.09184"
+  },
+  "license": {
+    "manuscript": "CC BY 4.0",
+    "evidence_url": "https://arxiv.org/html/2605.09184v1",
+    "evidence_text": "License: CC BY 4.0",
+    "software_license_note": "The MIT license mentioned in the conclusion refers to the software and is separate from the manuscript license."
+  },
+  "pdf": {
+    "path": "ref/pub/SRC-0477_rovai-open-ontologies-2605.09184v1.pdf",
+    "download_url": "https://arxiv.org/pdf/2605.09184v1",
+    "pages": 10,
+    "bytes": 280746,
+    "sha256": "bf1198a5017b310512ae6648c597dda6bab61f1119cda469a3581025de7713c6",
+    "download_count": 1,
+    "downloaded_on_utc": "2027-01-01"
+  },
+  "classification": {
+    "phase": "Fase 1",
+    "scope": "complemento documental fuera de E-05",
+    "fixed_cohort_decision": false,
+    "pilot_row_added": false,
+    "phase2_started": false,
+    "benchmark_reproduced": false
+  },
+  "reading": {
+    "first_read": "La coordinación comunicó lectura íntegra previa en el issue #478.",
+    "independent_check": "Cotejo local de la versión v1: título/autor/fecha/licencia; resumen; §§3–8; tabla 3 y limitaciones; páginas 1–10.",
+    "interpretive_limit": "La obra estudia matching 1:1 entre clases de ontologías y acceso a herramientas MCP. No presenta una regla Party–Role ni evidencia de membresía, autoridad, mandato o acto real."
+  },
+  "post_v1_methodological_update": {
+    "upstream_commit": "4be779dadc18a57eb6853c9c7558e9ccd8be5335",
+    "files": [
+      "docs/determinism.md",
+      "docs/benchmarks.md",
+      "benchmark/oaei/README.md"
+    ],
+    "provenance_url": "https://github.com/xiidigital/PartyRole-Spec/issues/478#issuecomment-8285663328",
+    "anatomy_tie_order_fix": {
+      "f1": 0.829,
+      "precision": 0.960,
+      "recall": 0.730,
+      "reported_1152_figure": "1,152",
+      "default_f1_separate": 0.833
+    },
+    "conference": {
+      "f1": 0.438,
+      "pairs_without_new_rerun": "15/21"
+    },
+    "ontoaxiom_claude": {
+      "macro_f1_names_raw_mcp": [0.451, 0.768, 0.713],
+      "micro_f1_names_raw_mcp": [0.397, 0.686, 0.717],
+      "interpretation": "The raw OWL result is higher than names in this table; MCP is described as supporting auditable queries and is not a general accuracy winner."
+    },
+    "benchmark_reproduced_here": false,
+    "v1_pdf_changed": false,
+    "fetch_note": "Coordinator reported exact GitHub fetch of the pinned files. This continuation's GitHub connector request for the commit returned 404 No commit found, so no blob SHA was independently recorded here."
+  }
+}
