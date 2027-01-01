@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 import argparse,csv,hashlib,io,json,pathlib,subprocess,re
-BASE_TREE="31e42d31137659ed69ba8b4b0c417bbde2837cb6"
-BASE_COMMIT="2f55727eaaf86369e6e2196639d0d734f588a032"
-CANDIDATE_HEAD="c31f06f7b59e9d8eb5f302e6aca4cc3d85dce4d3"
-PR471_HEAD="8d161765983601b900de13ec6acfabe5e70ad1f2"
-REAL_PREDECESSOR="d74937254d54f1b7a97bd60eef6599cb9d9fff20"
-REAL_PREDECESSOR_TREE="3488eeedc9678117e57684b467f5a44bd78007c8"
-REAL_CANDIDATE="2353be195328be5fddd949039eb90e43dc1e10f5"
-REAL_CANDIDATE_TREE="be844c09651955753696a03885cf14f9f246fd5a"
+BASE_TREE="467531505f442c3332283e3fbc2e63704ec1dcae"
+BASE_COMMIT="d29ae03386133557f54fc5025a021b63a61334d7"
+CANDIDATE_HEAD="881e4ff544b999d239bc3355c406f63380ae20fd"
+PR471_HEAD="d74937254d54f1b7a97bd60eef6599cb9d9fff20"
+REAL_PREDECESSOR="d29ae03386133557f54fc5025a021b63a61334d7"
+REAL_PREDECESSOR_TREE="467531505f442c3332283e3fbc2e63704ec1dcae"
+REAL_CANDIDATE="001f6726244e73204772cb11a9ca48808517f84b"
+REAL_CANDIDATE_TREE="67ca98b029758fd1fea3fac5c54e0ee569ae6feb"
 BIB="02-bibliografia/referencias.bib"
 P=pathlib.Path(__file__).resolve().parent
 SALDO="registro-investigacion/replicacion/fase-1-roles/e05-saldo-1534-prioridad-17-20261228/saldo-1534.csv"
@@ -95,7 +95,7 @@ def validate(source_rows,pilot_rows,saldo_rows,proposals,bib_text):
  if not any(x["identidad"]=="W7148305360" and "10.55917/2151-6014.1808" in x["doi"] and "10.31979/2151-6014(2025).160208" in x["manifestacion"] for x in proposals):fail("crosswalk bibliográfico de W714 incompleto")
  j=next(x for x in proposals if x["identidad"]=="W2726351085")
  if not all(s in j["localizador"] for s in ("figs. 7–8","reglas 10–16","§V")):fail("anclas de segunda lectura JADEL incompletas")
- return {"base_tree":BASE_TREE,"base_commit":BASE_COMMIT,"published_pr472_head":CANDIDATE_HEAD,"pr471_head_in_published_pr472_ancestry":False,"pr471_head_in_local_chain":True,"candidate_bibliography_sha256":sha(bib_text.encode("utf-8")),"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion_acumulada":{"decisiones":860,"universo":2346,"I":301,"E1":501,"E2":43,"D":15,"P":1475,"A":11,"I_globales":332,"piloto":944,"catalogo":452}}
+ return {"base_tree":BASE_TREE,"base_commit":BASE_COMMIT,"published_pr471_head":PR471_HEAD,"published_pr472_head":CANDIDATE_HEAD,"pr471_published_head_in_published_pr472_ancestry":True,"reanchored_pr471_candidate_in_published_pr472_ancestry":False,"reanchored_pr471_candidate_in_local_chain":True,"candidate_bibliography_sha256":sha(bib_text.encode("utf-8")),"propuestas":14,"I_parciales":13,"E2":1,"P_preservadas":2,"etapa1_P":14,"pdfs_nuevos":0,"busquedas_nuevas":0,"proyeccion_acumulada":{"decisiones":860,"universo":2346,"I":301,"E1":501,"E2":43,"D":15,"P":1475,"A":11,"I_globales":332,"piloto":944,"catalogo":452}}
 def main():
  ap=argparse.ArgumentParser();ap.add_argument("--repo",type=pathlib.Path,default=None);ap.add_argument("--pruebas",action="store_true");args=ap.parse_args();repo=(args.repo.resolve() if args.repo else pathlib.Path(subprocess.check_output(["git","-C",str(P),"rev-parse","--show-toplevel"],text=True).strip()).resolve())
  m=json.loads((P/"manifest.json").read_text(encoding="utf-8"))
@@ -111,10 +111,12 @@ def main():
  actual_paths=subprocess.check_output(["git","-C",str(repo),"diff","--name-only",REAL_PREDECESSOR,REAL_CANDIDATE],text=True).splitlines()
  if not expected_paths or sorted(expected_paths)!=actual_paths:fail("lista exacta de archivos #471→#472 distinta")
  if subprocess.check_output(["git","-C",str(repo),"rev-parse",BASE_COMMIT+"^{tree}"],text=True).strip()!=BASE_TREE:fail("el commit base real no produce el árbol declarado")
- subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",BASE_COMMIT,CANDIDATE_HEAD],check=True)
- if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",CANDIDATE_HEAD,head]).returncode!=0:fail("el head publicado de #472 no es ancestro del candidato local")
- if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,CANDIDATE_HEAD]).returncode==0:fail("la historia publicada de #472 no debe falsear ascendencia de #471")
- if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,REAL_PREDECESSOR]).returncode!=0:fail("el head publicado #471 no es ancestro del predecesor local real")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",BASE_COMMIT,CANDIDATE_HEAD]).returncode==0:fail("el candidato reencadenado #471 no debe ser ancestro de la rama publicada #472")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,CANDIDATE_HEAD]).returncode!=0:fail("el head publicado #471 no es ancestro del head publicado #472")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",CANDIDATE_HEAD,REAL_CANDIDATE]).returncode!=0:fail("el head publicado #472 no es ancestro del merge local")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",BASE_COMMIT,REAL_CANDIDATE]).returncode!=0:fail("el candidato reencadenado #471 no es ancestro del merge local #472")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",PR471_HEAD,REAL_PREDECESSOR]).returncode!=0:fail("el head publicado #471 no es ancestro del predecesor reencadenado")
+ if subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",REAL_CANDIDATE,head]).returncode!=0:fail("el merge local #472 no es ancestro de HEAD")
  for path,i in m["base_files"].items():
   b=gitshow(repo,BASE_TREE+":"+path)
   if blob(b)!=i["git_blob"] or sha(b)!=i["sha256"]:fail("objeto base incorrecto "+path)

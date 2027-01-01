@@ -1,6 +1,6 @@
 # E-05 · Lote de manifestaciones leídas y decisiones parciales
 
-Estado: propuesta no integrada. El árbol histórico de referencia `31e42d31137659ed69ba8b4b0c417bbde2837cb6` pertenece al commit `2f55727eaaf86369e6e2196639d0d734f588a032`, segundo padre del head publicado de #472 `c31f06f7b59e9d8eb5f302e6aca4cc3d85dce4d3`; se conserva para reproducir el expediente, pero no es el predecesor local real de la cadena. El predecesor local real es el merge #471 `d74937254d54f1b7a97bd60eef6599cb9d9fff20` (árbol `3488eeedc9678117e57684b467f5a44bd78007c8`). El merge #472 `2353be195328be5fddd949039eb90e43dc1e10f5` (árbol `be844c09651955753696a03885cf14f9f246fd5a`) tiene como padres ese #471 local y el head publicado de #472, en ese orden. El head publicado original de #472 no tiene el head publicado de #471 como ancestro. La ascendencia doble es exclusiva del candidato local y no se atribuye a la historia publicada de #472. Issue rector: #131.
+Estado: propuesta no integrada. El árbol histórico de referencia 31e42d31137659ed69ba8b4b0c417bbde2837cb6 pertenece al commit 2f55727eaaf86369e6e2196639d0d734f588a032; se conserva solo como antecedente y no es el predecesor de este candidato. El predecesor acumulado local #471 reencadenado es d29ae03386133557f54fc5025a021b63a61334d7 (árbol 467531505f442c3332283e3fbc2e63704ec1dcae). El head público vigente de #471 es d74937254d54f1b7a97bd60eef6599cb9d9fff20, ancestro del head público de #472 881e4ff544b999d239bc3355c406f63380ae20fd; el candidato local #471 d29ae… todavía no es ancestro de ese head público. El merge local #472 001f6726244e73204772cb11a9ca48808517f84b tiene como primer padre el candidato local #471 y como segundo padre el head publicado #472. El merge anterior 2353be195328be5fddd949039eb90e43dc1e10f5 se conserva como historia del head publicado, no se usa como candidato vigente. Issue rector: #131.
 
 ## Alcance
 
@@ -33,4 +33,9 @@ El verificador fija por separado los heads publicados, el predecesor local real 
 
 Proyección acumulada condicionada tras #472: 860/2.346 (301 I, 501 E1, 43 E2 y 15 D), 1.486 P/A (1.475 P y 11 A), 332 I globales, 944 filas de piloto y 452 fuentes. Main permanece en 815/2.346 hasta integraciones legítimas; estas cifras no son el estado integrado.
 
-El head remoto de este PR tiene como padres `a62217389274f26bce6d695f5beef7e2bd0f0421` y `2f55727eaaf86369e6e2196639d0d734f588a032`. El merge local documentado tiene como primer padre el candidato acumulado corregido #471 y como segundo padre el head publicado de #472; ambos heads remotos siguen intactos y son ancestros verificables. No se declara aprobación, integración, saturación ni cierre de Fase 1.
+El head público vigente de #472 881e4ff544b999d239bc3355c406f63380ae20fd desciende del merge histórico 2353be195328be5fddd949039eb90e43dc1e10f5. El candidato local 001f6726244e73204772cb11a9ca48808517f84b conserva como padres exactos el #471 reencadenado d29ae03386133557f54fc5025a021b63a61334d7 y el head público #472 881e4ff544b999d239bc3355c406f63380ae20fd, en ese orden. El head público #471 d74937254d54f1b7a97bd60eef6599cb9d9fff20 ya es ancestro del head público #472; el nuevo candidato local #471 no lo es, y se incorpora por el primer padre del merge local. No se declara aprobación, integración, saturación ni cierre de Fase 1.
+
+
+## Recibo de revisión
+
+`resultado-historico-antes-de-5117332177.json` conserva el recibo anterior, con 8 controles y hashes que ya no corresponden al verificador vigente. `resultado.json` se regenera desde la corrida actual del verificador; el hash activo y el conteo vigente se registran en `manifest.json`.
