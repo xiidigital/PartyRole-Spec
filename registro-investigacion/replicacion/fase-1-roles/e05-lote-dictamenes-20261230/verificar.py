@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 from pathlib import Path
 import argparse,csv,hashlib,io,json,subprocess,sys
-BASE="2a3a5b8c2e913d7647ddd4575d6a62590a7be15b"
+BASE="82c6a0c22e264666cad20f511d30f6d5692ff4aa"
 PKG=Path("registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230")
 PILOT=Path("registro-investigacion/piloto.csv")
 SOURCES=Path("02-bibliografia/fuentes.csv")
