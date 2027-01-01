@@ -12,9 +12,16 @@ MANIFEST = CASE / "manifest.json"
 PDF = ROOT / "ref/pub/SRC-0473_moher-2026.pdf"
 
 
+def bytes_at(path: Path) -> bytes:
+    if path.is_file():
+        return path.read_bytes()
+    relative = path.relative_to(ROOT).as_posix()
+    return subprocess.check_output(["git", "-C", str(ROOT), "show", f"HEAD:{relative}"])
+
+
 def main() -> None:
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    data = PDF.read_bytes()
+    data = bytes_at(PDF)
     actual_sha = hashlib.sha256(data).hexdigest()
     assert len(data) == manifest["bytes"], (len(data), manifest["bytes"])
     assert actual_sha == manifest["sha256"], (actual_sha, manifest["sha256"])
@@ -24,7 +31,7 @@ def main() -> None:
     assert "lectura selectiva" in manifest["reading_level"]["scope"].lower()
     assert manifest["scientific_state"].startswith("P;")
 
-    info = subprocess.run(["pdfinfo", str(PDF)], check=True, capture_output=True, text=True).stdout
+    info = subprocess.run(["pdfinfo", "-"], input=data, check=True, capture_output=True).stdout.decode()
     pages_match = re.search(r"^Pages:\s+(\d+)\s*$", info, re.MULTILINE)
     assert pages_match, "pdfinfo no reportó el total de páginas"
     pages = int(pages_match.group(1))
@@ -41,7 +48,7 @@ def main() -> None:
         "registro-investigacion/replicacion/fase-1-roles/custodia-w7239712623-20261230/manifest.json",
         "registro-investigacion/replicacion/fase-1-roles/custodia-w7239712623-20261230/verificar.py",
     ):
-        actual = hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+        actual = hashlib.sha256(bytes_at(ROOT / path)).hexdigest()
         assert entries.get(path) == actual, (path, entries.get(path), actual)
 
     print(f"OK: {manifest['source_id']} · {pages} páginas · {len(data)} bytes · SHA-256 {actual_sha}")
