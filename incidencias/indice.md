@@ -950,3 +950,7 @@ César Benjamín · [Complemento documental reproducible](../registro-investigac
 
 ### 30-12-2026 UTC · E-05 · Cuatro disposiciones del saldo fijo (#131)
 [Expediente reproducible](../registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md). Responsable: César Benjamín. Desde main 58914a5579c52c296058e235e3d99fda1e71f4d9, se proponen tres D bibliográficos con destino directo a filas retenidas y una I parcial de etapa 2 para W4281395301. No se añade fuente para los D; SRC-0454 corresponde solo al artículo de Havur et al. y su PDF CC BY 4.0 intacto. El verificador exige preservar íntegros los archivos históricos de saldo, semántica y raw, además de las filas previas. Tres identidades adicionales siguen P tras 403/503. Proyección condicionada: 819/2.346 decisiones, 1.527 P/A, 315 I globales; nada se cuenta como integrado. Revisión exacta y conciliación con PRs de maestros anteriores pendientes.
+
+### Aclaración acumulativa de #469 · corrección de revisión
+
+La proyección 819/2.346, 1.527 pendientes y 315 I globales conservada arriba corresponde al snapshot histórico de #469 calculado sobre main antes de #468. Sobre el predecesor acumulado #468 (816 decisiones, 1.530 pendientes y 315 I globales), #469 proyecta 820 decisiones, 1.526 pendientes (1.515 P + 11 A), 316 I globales, 903 filas piloto y 435 fuentes. Ninguna de estas cifras condicionales se cuenta como integración.

@@ -1,6 +1,6 @@
 # Lote E-05: tres duplicados y una inclusión parcial
 
-**Predecesor acumulado.** #468, commit `2a3a5b8c2e913d7647ddd4575d6a62590a7be15b`. Issue [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Este paquete propone cuatro disposiciones sobre identidades ya pertenecientes al universo fijo. No modifica los insumos históricos de saldo ni las adjudicaciones semánticas previas.
+**Predecesor acumulado.** #468, commit `9c4561851dc7d63e8f118b2226a20239808d0069`. Issue [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131). Este paquete propone cuatro disposiciones sobre identidades ya pertenecientes al universo fijo. No modifica los insumos históricos de saldo ni las adjudicaciones semánticas previas.
 
 La reserva provisional de SRC-0454, el estado de los tres casos que permanecen P y el orden de conciliación están registrados en [#76, comentario 8207135368](https://github.com/xiidigital/PartyRole-Spec/issues/76#issuecomment-8207135368).
 
@@ -39,9 +39,9 @@ Desde la raíz del repositorio en la base indicada, con el original CC BY 4.0 de
 python3 registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/verificar.py --repo . --pruebas
 ~~~
 
-El verificador usa solo biblioteca estándar, archivos locales y objetos Git de la base indicada. Comprueba append-only del piloto, catálogo, bibliografía, seguimiento e índice; preservación exacta de saldo/semántica/raw; destinos D; identidad y huella del PDF; y cinco negativos. No consulta la red.
+El verificador usa solo biblioteca estándar, archivos locales y objetos Git de la base indicada. Comprueba append-only del piloto, catálogo, bibliografía, seguimiento e índice; preservación exacta de saldo/semántica/raw; destinos D; identidad y huella del PDF; y seis negativos. No consulta la red.
 
-La salida conservada en `verificacion.json` corresponde a dos ejecuciones consecutivas byte a byte idénticas; su SHA-256 se registra en `manifest.json` y en la salida exacta de `verificacion.json`. Ambas registran 903 filas de piloto, 435 fuentes y los cinco negativos rechazados.
+La salida conservada en `verificacion.json` registra una corrida contra el predecesor acumulado exacto: 903 filas de piloto, 435 fuentes y seis controles negativos rechazados, incluido un ID de búsqueda duplicado. Su SHA-256 está en `manifest.json`.
 
 ## Artefactos
 
