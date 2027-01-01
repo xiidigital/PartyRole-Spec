@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 import argparse, csv, hashlib, io, json, pathlib, subprocess
 
-BASE_TREE = "bd4a085be1c8bd626495c9f6dd7a3cc5bbb8cd5e"
-BASE_COMMIT = "16d0140c15a1dbea464b32d1a7859cb4a27c92a4"
-CANDIDATE_HEAD = "59a8e8905fd266cd1413f0744716142801be85d2"
-REAL_PREDECESSOR = "0a98ddc3883def0b27d83d2940611f2b3243f358"
-REAL_PREDECESSOR_TREE = "798aa0938ed63bbdc3c2d4a60dd1f812a319aaf2"
-REAL_CANDIDATE = "b0d1045dcac481c46ddd8d78556d5b9414d0a246"
-REAL_CANDIDATE_TREE = "ef6b58eeaa34457be5a1b4f371b95c487c1ee36c"
+BASE_TREE = "4c61f4fefe9581ed65e9ed8365a05bfdd392761c"
+BASE_COMMIT = "0c7d9268058ff9d4802b5bc8622d37a8c055f029"
+CANDIDATE_HEAD = "3b70eb18459ba2ee5b6cfb5254dc47ad5248c803"
+REAL_PREDECESSOR = "0c7d9268058ff9d4802b5bc8622d37a8c055f029"
+REAL_PREDECESSOR_TREE = "4c61f4fefe9581ed65e9ed8365a05bfdd392761c"
+REAL_CANDIDATE = "f09a712b5c9181b6d168e5287983b57f2744721d"
+REAL_CANDIDATE_TREE = "1cbd1a30eb6130f1fafbeb758a39a06cd84b2a30"
 PILOT = "registro-investigacion/piloto.csv"
 SOURCES = "02-bibliografia/fuentes.csv"
 HERE = pathlib.Path(__file__).resolve().parent
 EXPECTED_IDS = {"W1853045484", "W3008751917", "W2019818855"}
 EXPECTED_STAGE = {"W1853045484": ("P", "I"), "W3008751917": ("E1", ""), "W2019818855": ("E1", "")}
+PUBLISHED_PR473_HEAD = "0a98ddc3883def0b27d83d2940611f2b3243f358"
 
 
 def fail(message):
@@ -95,7 +96,11 @@ def main():
         fail("la lista de archivos del delta local #473→#474 no coincide")
     if subprocess.check_output(["git", "-C", str(repo), "rev-parse", BASE_COMMIT + "^{tree}"], text=True).strip() != BASE_TREE:
         fail("el commit base real no produce el árbol declarado")
-    subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", BASE_COMMIT, CANDIDATE_HEAD], check=True)
+    if subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", BASE_COMMIT, CANDIDATE_HEAD]).returncode == 0:
+        fail("el candidato reencadenado #473 no debe ser ancestro del head público #474")
+    subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", PUBLISHED_PR473_HEAD, CANDIDATE_HEAD], check=True)
+    subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", BASE_COMMIT, REAL_CANDIDATE], check=True)
+    subprocess.run(["git", "-C", str(repo), "merge-base", "--is-ancestor", CANDIDATE_HEAD, REAL_CANDIDATE], check=True)
     for path, expected in manifest["base_files"].items():
         data = gitshow(repo, BASE_TREE + ":" + path)
         if len(data) != expected["bytes"] or sha(data) != expected["sha256"] or git_blob(data) != expected["git_blob"]:
@@ -136,7 +141,9 @@ def main():
         if rejected != 3:
             fail("no se rechazaron las tres mutaciones negativas")
     print(json.dumps({"result": "OK", "base_tree": BASE_TREE, "base_commit": BASE_COMMIT,
-        "candidate_head": CANDIDATE_HEAD, "local_head": head, "base_is_ancestor": True,
+        "candidate_head": CANDIDATE_HEAD, "published_pr473_head": PUBLISHED_PR473_HEAD, "local_head": head,
+        "published_pr473_head_in_published_pr474_ancestry": True, "reanchored_pr473_candidate_in_published_pr474_ancestry": False,
+        "reanchored_pr473_candidate_in_local_chain": True,
         "real_predecessor": REAL_PREDECESSOR, "real_predecessor_tree": REAL_PREDECESSOR_TREE,
         "real_candidate_merge": REAL_CANDIDATE, "real_candidate_tree": REAL_CANDIDATE_TREE,
         "identities": sorted(EXPECTED_IDS), "pilot_rows": len(pilot), "stage1_E1": 481,
