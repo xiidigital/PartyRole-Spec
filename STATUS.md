@@ -9,6 +9,10 @@ Fecha de actualización: 2027-01-01
 
 ## Estado general
 
+### E-05 · tres disposiciones propuestas · #131 · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-tres-dictamenes-w185-w300-w201981-20261230/README.md): W1853045484 conserva P en etapa 1 y propone I parcial de etapa 2; W3008751917 y W2019818855 proponen E1 de etapa 1. No se incluyen PDFs, abstracts literales, respuestas crudas ni datos privados. Proyección acumulada tras #474: 863/2.346, 1.483 P/A (1.472 P + 11 A), 333 I globales, 947 filas de piloto y 453 fuentes; main permanece 815/2.346. No integrada; revisión exacta pendiente.
+
 ### E-05 · W2288284502 · I parcial de etapa 2 propuesta · 30-12-2026
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md): dos lecturas concordantes del §2.2, p. 10 impresa, en un extracto institucional de ocho páginas físicas de la tesis de Ghijsen. Se conserva P en etapa 1; la propuesta I parcial de etapa 2 se limita a la estructura organizacional de agentes, tareas, roles y relaciones que el pasaje explicita. La copia permanece privada y el PDF no se incorpora. No se afirma lectura íntegra, identidad persistente de adscripción, autoridad jurídica, mandato ni acto. Si se integra, la proyección será 816/2.346 decisiones (34,78 %), 1.530 P/A (1.519 P + 11 A), 315 I globales, 899 filas piloto y 434 fuentes; son cifras condicionadas, no el estado integrado. Sin cambios de citas, recibos o listas; la Fase 1 permanece abierta.
