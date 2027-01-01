@@ -4,6 +4,11 @@ Fecha de actualización: 2027-01-01
 
 ## Estado general
 
+### E-05 · W2288284502 · I parcial de etapa 2 propuesta · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-w2288284502-20261230/README.md): dos lecturas concordantes del §2.2, p. 10 impresa, en un extracto institucional de ocho páginas físicas de la tesis de Ghijsen. Se conserva P en etapa 1; la propuesta I parcial de etapa 2 se limita a la estructura organizacional de agentes, tareas, roles y relaciones que el pasaje explicita. La copia permanece privada y el PDF no se incorpora. No se afirma lectura íntegra, identidad persistente de adscripción, autoridad jurídica, mandato ni acto. Si se integra, la proyección será 816/2.346 decisiones (34,78 %), 1.530 P/A (1.519 P + 11 A), 315 I globales, 899 filas piloto y 434 fuentes; son cifras condicionadas, no el estado integrado. Sin cambios de citas, recibos o listas; la Fase 1 permanece abierta.
+
+
 ### E-05 · Conciliación administrativa del saldo 1.531 · 27-12-2026 CDMX
 
 [Expediente](registro-investigacion/replicacion/fase-1-roles/e05-conciliacion-administrativa-saldo1531-20261228/README.md): Sobre #458 y la proyección #447 actualizada por tres I, concilié 35 claves únicas previamente sin cierre administrativo heredado: 10 rutas literales con impedimento/no reconsulta y 25 gestiones sin URL solicitada literalmente acreditada. De 1.135 NO_CIERRE_ACCESO, 142 reservas no exportadas, 351 de 993 restantes con antecedentes, 35 positivos; otras 958 no certifican cierre nuevo. Proyección administrativa aditiva: 360 heredados +35 (10 rutas/25 gestiones) =395, 1.100 sin esta conciliación, 25 otros límites y 11 A. No nuevas solicitudes ni resolución científica; 815/2.346 definitivas, 1.531 P/A, 314 I globales, 430 fuentes, 898 piloto, 297/314 recibos y 298/314 listas. Fase abierta.
@@ -1117,3 +1122,13 @@ El [contraste temporal](registro-investigacion/replicacion/fase-1-roles/rq04-vig
 ### 28-12-2026 · PR-10 / #29 · OFBiz C1/C2 pendiente de revisión
 
 El ensayo sintético del [expediente C1/C2](registro-investigacion/replicacion/29-ofbiz-c1c2-discriminante-20261228/README.md) observó que la actualización ordinaria de `thruDate` conservó el `fromDate` original y que la llamada posterior al servicio específico, con `fromDate=2025-01-05`, dejó dos filas en esta fixture con fechas históricas. Para C2, dos tramos dieron 1/0/1 y uno continuo 1/1/1 en los mismos tres puntos; las lecturas posteriores al reinicio coincidieron con las previas. Son observaciones de este fixture y secuencia, no una regla general ni evidencia de una asignación real. [PR #462](https://github.com/xiidigital/PartyRole-Spec/pull/462) permanece pendiente de revisión exacta; la cobertura integrada C1/C2 sigue en 0/6 y #29 continúa abierto. No hay cambio E-05.
+### 30-12-2026 UTC · E-05 · Lote de tres D y una I parcial propuesta
+La propuesta local de [cuatro disposiciones sobre el saldo fijo](registro-investigacion/replicacion/fase-1-roles/e05-lote-dictamenes-20261230/README.md), vinculada con [#131](https://github.com/xiidigital/PartyRole-Spec/issues/131), enlaza tres duplicados a filas retenidas (W4307627311 → W7239505276; W2346845295 y W2401907043 → W7124211771) y propone I parcial de etapa 2 para W4281395301, preservando P de etapa 1. La copia de Havur et al. es CC BY 4.0, 15 páginas y se conserva intacta con atribución. W7170086280, W2217881103 y W4391957742 continúan P por falta de cotejo verificable del ejemplar exacto. Nada está integrado. Proyección únicamente sobre la base fijada: 819/2.346 decisiones y 1.527 P/A si se integra el lote; no se declara saturación ni cierre de Fase 1.
+
+### Aclaración acumulativa de #469 · corrección de revisión
+
+La cifra 819/2.346 decisiones, 1.527 pendientes y 315 I globales que aparece en el corte anterior de #469 es la proyección histórica de ese PR calculada directamente sobre main, antes de incorporar el predecesor #468. La base acumulada de #468 es 816 decisiones y 1.530 pendientes; al aplicar el delta #469, la proyección acumulada es 820 decisiones, 1.526 pendientes (1.515 P + 11 A), 316 I globales, 903 filas piloto y 435 fuentes. Son proyecciones condicionales; el estado integrado no cambia.
+
+### E-05 · Lote sin alta de catálogo de #131 · 30-12-2026
+
+[Expediente](registro-investigacion/replicacion/fase-1-roles/e05-lote-23-sin-catalogo-20261230/README.md): se preparan 23 disposiciones para 39 claves P del saldo fijo: 9 E1 textuales de etapa 2, 12 E2 de etapa 2 y 2 D de etapa 1. Dieciséis I parciales quedan separadas y P por puertas de versión, acceso, licencia o reserva. W2214661414 permanece P y se agrega como fila retenida para el destino directo de W7124141022; no añade decisión. No se modifica catálogo, adjudicación semántica ni saldo. SRC-S-0358, SRC-S-1103 y SRC-S-1108 siguen P. Sobre el predecesor acumulado #469, la proyección condicional es 843/2.346 decisiones, 1.503 P/A, 316 I globales, 927 filas de piloto y 435 fuentes. No está integrado; revisión formal pendiente.
