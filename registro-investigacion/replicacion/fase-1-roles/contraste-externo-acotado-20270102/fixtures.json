@@ -100,5 +100,55 @@
       "provisional_signal": "prior note describes emergent specialization and does not document a formal role relation",
       "expected": {"formal_role_mechanism_established": false, "absence_of_mechanism_established": false, "conclusion_provisional": true}
     }
+  ],
+  "second_read_record": {
+    "work_id": "W7147738205",
+    "source_url": "https://arxiv.org/html/2603.28990v1",
+    "version": "arXiv v1",
+    "license": "CC BY 4.0",
+    "locators": ["§III-A eq. 1", "§III-B", "§IV-F.1 Fig. 4", "§IV-G Fig. 6", "§V-C/D", "§V-F", "Data Availability", "Fig. 5", "§III-E Table II"],
+    "reported_findings": [
+      "discrete state includes roles, topology, and memory",
+      "coordinator assignment and fixed order are contrasted with self-selection of function and abstention",
+      "Fig. 4 reports label and name counts that do not identify assignment instances",
+      "accumulated skill-profile and free regimes have distinct reported RSI trajectories",
+      "the evaluation is synthetic and uses changing LLM judges between series"
+    ],
+    "reported_counts": {
+      "fig4_role_labels": 115,
+      "fig4_tasks": 10,
+      "fig4_agents": 16,
+      "fig4_names_at_n8": 5006,
+      "fig6_skill_profile_rsi_start": 0.75,
+      "fig6_skill_profile_rsi_end": 0.906,
+      "fig6_free_rsi": "approximately 0",
+      "fig5_labeled_voluntary_percent": 38,
+      "fig5_text_count": 38,
+      "fig5_text_denominator": 60,
+      "fig5_text_ratio_percent": 63.33,
+      "table_ii_sum": 20810,
+      "abstract_execution_count_claim": "25,000+"
+    },
+    "limitations": [
+      "no experiment or benchmark was rerun",
+      "the Fig. 5 38% label and 38/60 text discrepancy is preserved without reconciliation",
+      "the table II total 20,810 and abstract 25,000+ executions are not reconciled",
+      "no general ontology of affiliation, entitlement, or persistent assignment is inferred"
+    ],
+    "classification": "external comparator; provisional partial I; not E-05"
+  },
+  "synthetic_controls": [
+    {
+      "id": "C2",
+      "topic": "Observed label counts are not assignment identities",
+      "synthetic_only": true,
+      "observed_labels": ["planner", "summarizer", "reviewer"],
+      "assignment_records": [
+        {"agent_id": "a1", "role": "planner"},
+        {"agent_id": "a2", "role": "reviewer"}
+      ],
+      "label_without_assignment_record": "summarizer",
+      "expected": {"distinct_label_count": 3, "assignment_record_count": 2, "label_count_does_not_identify_assignment_instances": true}
+    }
   ]
 }

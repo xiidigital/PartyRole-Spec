@@ -49,7 +49,10 @@ def main() -> None:
     check("C1 exact identifier and license recorded", c1["work_id"] == "W7147738205" and c1["license"].startswith("CC BY 4.0"))
     check("C1 does not claim a second primary read", not c1["independent_second_primary_read"])
     check("C1 absence in note is not treated as proof of absence", not c1["expected"]["formal_role_mechanism_established"] and not c1["expected"]["absence_of_mechanism_established"] and c1["expected"]["conclusion_provisional"])
-    print(f"RESULT fixtures={len(cases)} evidence_controls={len(DATA['evidence_controls'])} checks=18 status=pass")
+
+    c2 = DATA["synthetic_controls"][0]
+    check("C2 synthetic label count does not identify assignment instances", c2["synthetic_only"] and len(set(c2["observed_labels"])) == 3 and len(c2["assignment_records"]) == 2 and c2["label_without_assignment_record"] not in {row["role"] for row in c2["assignment_records"]})
+    print(f"RESULT fixtures={len(cases)} evidence_controls={len(DATA['evidence_controls'])} synthetic_controls={len(DATA['synthetic_controls'])} checks=19 status=pass")
 
 
 if __name__ == "__main__":
