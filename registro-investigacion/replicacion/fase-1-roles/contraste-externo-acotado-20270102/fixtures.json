@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "scope": "Original synthetic fixtures for a bounded external literature contrast. Not implementations of the cited models and not E-05 decisions.",
+  "cases": [
+    {
+      "id": "A1",
+      "topic": "RBAC membership without activation",
+      "person": "u1",
+      "context": "expediente-X",
+      "assigned_role": "revisor",
+      "role_permission": "leer",
+      "session_active_roles": [],
+      "execution_event": null,
+      "commitment": null,
+      "expected": {"member": true, "permission_assigned_to_role": true, "authorized_in_session": false, "execution_observed": false, "obligation_recorded": false}
+    },
+    {
+      "id": "A2",
+      "topic": "Active permission without execution",
+      "person": "u2",
+      "context": "expediente-Y",
+      "assigned_role": "aprobador",
+      "role_permission": "aprobar",
+      "session_active_roles": ["aprobador"],
+      "execution_event": null,
+      "commitment": null,
+      "expected": {"member": true, "permission_assigned_to_role": true, "authorized_in_session": true, "execution_observed": false, "obligation_recorded": false}
+    },
+    {
+      "id": "A3",
+      "topic": "Commitment without RBAC permission",
+      "person": "u3",
+      "context": "coordinacion",
+      "assigned_role": null,
+      "role_permission": null,
+      "session_active_roles": [],
+      "execution_event": null,
+      "commitment": {"debtor": "u3", "creditor": "coordinacion", "task": "enviar-aviso"},
+      "expected": {"member": false, "permission_assigned_to_role": false, "authorized_in_session": false, "execution_observed": false, "obligation_recorded": true}
+    },
+    {
+      "id": "A4",
+      "topic": "Delegation without completion",
+      "person": "u4",
+      "context": "expediente-Z",
+      "assigned_role": "analista",
+      "role_permission": "preparar-informe",
+      "session_active_roles": ["analista"],
+      "execution_event": null,
+      "commitment": {"debtor": "u4", "creditor": "orgA", "task": "preparar-informe"},
+      "delegated": true,
+      "completed": false,
+      "expected": {"member": true, "permission_assigned_to_role": true, "authorized_in_session": true, "execution_observed": false, "obligation_recorded": true, "delegated": true, "completed": false}
+    },
+    {
+      "id": "A5",
+      "topic": "Static exclusion without observed transition",
+      "person": "u5",
+      "context": "expediente-X",
+      "assigned_role": "capturista",
+      "excluded_role": "validador",
+      "session_active_roles": [],
+      "execution_event": null,
+      "commitment": null,
+      "expected": {"member": true, "permission_assigned_to_role": false, "authorized_in_session": false, "execution_observed": false, "obligation_recorded": false, "transition_observed": false}
+    },
+    {
+      "id": "B1",
+      "topic": "AgentCoRe role transition preserves agent identity",
+      "agent_before": {"id": "a03", "current_role": "AmbulanceRole", "capabilities": ["AmbulanceRole", "LocalManagerRole"]},
+      "agent_after": {"id": "a03", "current_role": "LocalManagerRole", "capabilities": ["AmbulanceRole", "LocalManagerRole"]},
+      "expected": {"same_identity": true, "role_changed": true}
+    },
+    {
+      "id": "B2",
+      "topic": "AgentCoRe task assignment is distinct from role state",
+      "agent": {"id": "a03", "current_role": "LocalManagerRole"},
+      "task_assignment": {"id": "T7-assignment", "task": "T7", "agent": "a03", "created": "t1"},
+      "separate_role_assignment_entity": false,
+      "expected": {"task_assignment_present": true, "separate_role_assignment_entity": false}
+    },
+    {
+      "id": "B3",
+      "topic": "Authority relation does not imply task assignment",
+      "authority": {"subordinate": "a02", "supervisor": "a03"},
+      "task_assignment": null,
+      "expected": {"authority_present": true, "task_assignment_present": false}
+    }
+  ],
+  "evidence_controls": [
+    {
+      "id": "C1",
+      "topic": "W7147738205 primary-reading sufficiency gate",
+      "work_id": "W7147738205",
+      "doi": "10.48550/arXiv.2603.28990",
+      "version": "arXiv v1",
+      "license": "CC BY 4.0 (as recorded in the existing metadata dossier)",
+      "preserved_material": "prior reading note and bibliographic metadata only",
+      "independent_second_primary_read": false,
+      "provisional_signal": "prior note describes emergent specialization and does not document a formal role relation",
+      "expected": {"formal_role_mechanism_established": false, "absence_of_mechanism_established": false, "conclusion_provisional": true}
+    }
+  ]
+}
